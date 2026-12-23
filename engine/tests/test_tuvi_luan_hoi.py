@@ -50,23 +50,31 @@ def _chu_hien(lh_: dict):
             yield h["nganh"]
 
 
+def _tuoi(s) -> int:
+    return NGAY_XEM.year - int(str(s["ngay"])[:4])
+
+
 def test_nam_chuong_co_du_phan(cac_bc):
-    for bc in cac_bc:
+    for bc, s in zip(cac_bc, SINH):
         co = {c["ma"]: c["luan_hoi"] for c in bc["chuong"] if "luan_hoi" in c}
         assert set(co) == set(lh.CHUONG_CUNG)
         for ch, x in co.items():
             ma_kb = [c["ma"] for c in kb.cau(ch)]
-            assert [t["ma"] for t in x["tra_loi"]] == [m for m in ma_kb if m in {t["ma"] for t in x["tra_loi"]}]   # đúng thứ tự KB
-            assert len(x["tra_loi"]) >= len(ma_kb) - 1
+            co_ma = [t["ma"] for t in x["tra_loi"]]
+            if _tuoi(s) < 52:                                                   # đúng thứ tự KB; từ 52 tuổi thứ tự theo tuổi
+                assert co_ma == [m for m in ma_kb if m in co_ma]
+            assert len(set(co_ma)) == len(co_ma) and set(co_ma) <= set(ma_kb)
+            assert len(x["tra_loi"]) >= (len(ma_kb) - 1 if _tuoi(s) < 52 else 1)      # từ 52 tuổi: bỏ câu không còn hợp tuổi
             for t in x["tra_loi"]:
                 assert t["cau"].endswith("?") and len(t["tra_loi"]) >= 20 and t["can_cu"], t
                 assert SQL_MA.match(t["ma_mau"]) and len(t["ma_mau"]) <= 60, t["ma_mau"]
                 assert t["sac"] in ("thuan", "can_bang", "can_chu_dong")
             hg = x["hoa_giai"]
-            assert hg["phat_huy"] and hg["can_sua"] and hg["dan_gian"] and hg["ghi_chu_dan_gian"]
+            # RIÊNG-1: tập quán hết hợp tuổi (cưới muộn, bán khoán…) bỏ từ 40 tuổi, nên mục này được phép trống
+            assert (hg["phat_huy"] or hg["can_sua"]) and hg["ghi_chu_dan_gian"] and (hg["dan_gian"] or _tuoi(s) >= 35)
             assert all(d.get("duong", "/").startswith("/") for d in hg["dan_gian"])          # link chỉ trong site
             assert [d["nam"] for d in x["dong_mang"]] == list(range(x["dong_mang"][0]["nam"], x["dong_mang"][0]["nam"] + 10))
-            assert [n["ma"] for n in x["nguoi"]] == list(lh.NGUOI_CHUONG.get(ch, ()))
+            assert [n["ma"] for n in x["nguoi"]] == [v for v in lh.NGUOI_CHUONG.get(ch, ()) if v != "sep" or _tuoi(s) < 60]
         assert "nghe" in co["su_nghiep"] and len(co["su_nghiep"]["nghe"]["hanh"]) == 5
         assert sum(h["cap"] == "chinh" for h in co["su_nghiep"]["nghe"]["hanh"]) <= 1
 
@@ -75,7 +83,7 @@ def test_nguoi_quanh_bay_vai(cac_bc):
     ma_chuong = {c[0] for c in tvd.CHUONG}
     for bc, s in zip(cac_bc, SINH):
         nq = bc["nguoi_quanh"]
-        assert [n["ma"] for n in nq] == list(kb.vai())
+        assert [n["ma"] for n in nq] == [v for v in kb.vai() if v != "sep" or _tuoi(s) < 60]      # từ 60 tuổi: không thẻ "Sếp"
         for n in nq:
             assert n["tu_chuong"] in ma_chuong and n["muc"] in ("thuan", "can_bang", "can_chu_dong") and n["chan_dung"]
         assert nq[0]["ten"] == ("Vợ" if s["gioi_tinh"] == "nam" else "Chồng")
@@ -113,7 +121,7 @@ def test_kb_du_o_va_sach_cum_cam():
     cam = kb_ds.cum_cam()
     for ma, ds in lh.NHAN.items():
         for nhan in ds:
-            assert kb.tra_loi(ma, nhan).get("tl"), (ma, nhan)
+            assert kb.tra_loi(ma, nhan).get("tl") or ma == "tac_dong_nha", (ma, nhan)          # câu này dựng từ thẻ người nhà
             assert nhan in lh.SAC, nhan
     assert {c["ma"] for ch in lh.CHUONG_CUNG for c in kb.cau(ch)} >= set(lh.NHAN)
     for sao in CHINH_TINH:

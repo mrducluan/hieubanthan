@@ -100,7 +100,7 @@ def test_kb_cau_theo_khai_chi_tro_ma_co_that():
     for ch, theo in luat.items():
         ma = {c["ma"] for c in lkb.cau(ch)}
         for gt, l in theo.items():
-            assert gt in gia_tri[ch], (ch, gt)
+            assert gt in gia_tri[ch] or gt.startswith("_tuoi_"), (ch, gt)          # RIÊNG-1: luật theo tuổi
             for khoa in ("truoc", "bo"):
                 assert set(l.get(khoa) or ()) <= ma, (ch, gt, khoa)
             for khoa in ("doi_cau", "voi_ban"):
@@ -265,16 +265,16 @@ def test_kb_luan_theo_khai_tro_ma_co_that():
     gia_tri = set(hc.TINH_TRANG_KHAI + hc.CON_CAI + hc.CONG_VIEC)
     l = LTK()
     for gt, theo in l["tra_loi"].items():
-        assert gt in gia_tri
+        assert gt in gia_tri or gt.startswith("_tuoi_")
         for ma, nhan in theo.items():
             assert ma in tv["tra_loi"] and set(nhan) <= set(tv["tra_loi"][ma]), (gt, ma)
     ma_dg = {it["ma"] for ds in tv["dan_gian"].values() for it in ds}
     for gt, ds in l["bo_dan_gian"].items():
-        assert gt in gia_tri and set(ds) <= ma_dg, gt
+        assert (gt in gia_tri or gt.startswith("_tuoi_")) and set(ds) <= ma_dg, gt
     for gt, vai in l["nguoi"].items():
-        assert gt in gia_tri and set(vai) <= set(lkb.vai()), gt
+        assert (gt in gia_tri or gt.startswith("_tuoi_")) and set(vai) <= set(lkb.vai()), gt
     for ch, theo in l["khung"].items():
-        assert ch in hc.CHUONG and set(theo) <= gia_tri, ch
+        assert ch in hc.CHUONG and {g for g in theo if not g.startswith("_tuoi_")} <= gia_tri, ch
     cam = [c.lower() for c in tvkb.cum_cam()] + list(CAM_THEM)
     chu = [x for theo in l["khung"].values() for x in theo.values()]
     chu += [o[k] for theo in l["tra_loi"].values() for nh in theo.values() for o in nh.values() for k in ("tl", "gt")]

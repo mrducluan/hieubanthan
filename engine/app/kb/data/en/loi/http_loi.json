@@ -99,6 +99,11 @@
  "lh.mang.su_nghiep": "career",
  "lh.mang.tien_bac": "finances",
  "lh.mang.quan_he": "friends and life outside the home",
+ "lh.mang.tong_quan": "your own way of living",
+ "lh.mang.nha_cua": "home and property",
+ "lh.mang.hoc_tap": "learning",
+ "lh.mang.suc_khoe": "looking after your health",
+ "lh.mang.ngu_hanh": "energy",
  "lh.tv.khong_ghi": "not listed",
  "lh.tv.muon_cung_doi": ", borrowed from the opposite palace",
  "lh.tv.vo_chinh_dieu": "no major star",
@@ -195,5 +200,6 @@
  "pyd.Cần hướng nhà (số độ hoặc tên hướng).": "Please give the facing degree or the facing direction.",
  "pyd.Mỗi chỗ cần đúng một cách ghi: đo bằng la bàn hoặc chạm trên sơ đồ.": "Each item needs either a compass reading or a point on the floor plan, not both.",
  "pyd.Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.": "Room size and door direction only go with a point on the floor plan.",
- "http.ky_mon_khong_lap": "A Qi Men chart can't be built for this moment. Charts cover the years 1890–2140, and directions must be one of the eight compass points."
+ "http.ky_mon_khong_lap": "A Qi Men chart can't be built for this moment. Charts cover the years 1890–2140, and directions must be one of the eight compass points.",
+ "lh.nam_van_han": "The year-by-year advice for {ds} also falls in this area."
 }

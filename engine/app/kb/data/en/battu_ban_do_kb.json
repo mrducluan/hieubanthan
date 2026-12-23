@@ -203,7 +203,41 @@
       "nguoc": "The two readings disagree about {hanh}: check it against what you have lived through."
     },
     "nam_muc": " Overall level that year: {muc}.",
-    "noi_mat_khac": "With the same {chu_kia} in {tru_kia}, there is another side: {y}"
+    "noi_mat_khac": "With the same {chu_kia} in {tru_kia}, there is another side: {y}",
+    "nam_ve_tru": {
+      "0": {
+        "hop": "you grow closer to relatives and your hometown, and an elder can help with something",
+        "xung": "you may move away from home, drop old ways or handle a big family matter",
+        "hinh": "old family matters get stirred up; it helps to give way a little",
+        "hai": "relatives misread things passed along by word of mouth, so ask the person directly",
+        "pha": "family or hometown plans get postponed or interrupted",
+        "trung": "family and hometown matters land in your hands once more"
+      },
+      "1": {
+        "hop": "parents, siblings and your workplace tend to stand with you",
+        "xung": "a change of job or school, or moving out on your own, becomes likely",
+        "hinh": "irritation with parents, siblings or colleagues tends to go unsaid",
+        "hai": "family and colleagues expect more of you than they say",
+        "pha": "plans at home or at work get cut off midway",
+        "trung": "an old matter with family or work returns, a chance to finish it"
+      },
+      "2": {
+        "hop": "the two of you pull together; if you're single, you may meet someone who fits",
+        "xung": "you may move house or change how the two of you live",
+        "hinh": "small hurts between you tend to be kept inside, so say them the same day",
+        "hai": "you may want different things about money, children or home; ask and be clear",
+        "pha": "plans the two of you share tend to be pushed back",
+        "trung": "something the two of you left unfinished is back on the table"
+      },
+      "3": {
+        "hop": "you're closer to children and younger people, and a long-held project finds helpers",
+        "xung": "a long-term plan may change direction; if you have children, one may move away or out",
+        "hinh": "you may grow impatient over children or work that is slow to show results",
+        "hai": "you and younger people may want different things; listen before you advise",
+        "pha": "long-term work keeps getting interrupted by urgent matters",
+        "trung": "a long-held project gets a second chance"
+      }
+    }
   },
   "cap": {
     "hop": {

@@ -834,6 +834,16 @@
  "cau_theo_khai": {
   "_ghi_chu": "LH-1: chỉ ĐỔI THỨ TỰ, ẩn câu không hợp, đổi cách hỏi và thêm một câu 'Với bạn' — không đổi nhãn, mức, câu trả lời.",
   "tinh_cam": {
+   "_tuoi_35": {
+    "truoc": [
+     "hanh_phuc",
+     "nguoi_ay",
+     "ben"
+    ],
+    "doi_cau": {
+     "som_muon": "Đường tình duyên của tôi nhìn lại thế nào?"
+    }
+   },
    "doc_than": {
     "truoc": [
      "som_muon",
@@ -1043,6 +1053,40 @@
  "luan_theo_khai": {
   "_ghi_chu": "HC-2b: lời câu trả lời theo hoàn cảnh tự khai (thay phần lời gốc của KB, giữ phần dữ kiện riêng của lá số nối phía sau), khung đọc từng chương, tên thẻ người, mục dân gian không hợp. Không đổi nhãn, mức, mã kiểm chứng.",
   "tra_loi": {
+   "_tuoi_35": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Duyên của bạn là duyên thuận: mối thời trẻ dễ thành, ít phải đi vòng.",
+      "gt": "Nếu đang một mình, gặp người hợp thì cứ tiến tới, không cần đợi thời."
+     },
+     "muon_thi_ben": {
+      "tl": "Duyên của bạn là duyên muộn: mối thời trẻ hay dở dang, mối đến sau mới là mối ở lại.",
+      "gt": "Nếu đang một mình thì bây giờ chưa phải là trễ; nếu đã có gia đình thì càng về sau càng êm."
+     },
+     "lan_dan": {
+      "tl": "Đường tình của bạn nhiều khúc quanh, thường qua vài mối mới yên.",
+      "gt": "Đó là nhịp của lá số, không phải lỗi của bạn. Nếu đang một mình, chọn người cùng nếp sống trước rồi mới tính chuyện lâu dài."
+     }
+    },
+    "ben": {
+     "mot_moi_ben": {
+      "tl": "Hôn nhân của bạn thuộc nhóm bền: ít dấu hiệu dang dở, giữ nếp sống chung là ở với nhau lâu dài.",
+      "gt": "Điều cần giữ là đừng chủ quan; lá số cho nền thuận, phần còn lại là cách hai người sống với nhau mỗi ngày."
+     },
+     "ben_neu_vun": {
+      "tl": "Hôn nhân của bạn bền, nhưng có một hai giai đoạn sóng gió hai người phải cùng nhau vượt.",
+      "gt": "Dấu hiệu dang dở không nhiều; chỗ cần để ý là những lần im lặng kéo dài."
+     },
+     "muon_moi_ben": {
+      "tl": "Lá số thuộc thế muộn mới yên. Với người đã cưới, điều này nói những năm đầu hay sóng, càng về sau càng vững.",
+      "gt": "Giai đoạn khó thường là lúc hai người chưa quen nếp sống chung; qua được thì bền."
+     },
+     "hai_lan_do": {
+      "tl": "Nói thẳng: lá số thuộc nhóm hai lần đò. Với người đã cưới, đây là lời nhắc hôn nhân hiện tại cần được giữ kỹ hơn người khác, không phải lời báo trước.",
+      "gt": "Những cặp cùng thế này mà giữ được nếp nói chuyện, chia việc rõ và không xa nhau lâu vẫn ở với nhau tới già."
+     }
+    }
+   },
    "ket_hon": {
     "ben": {
      "mot_moi_ben": {
@@ -1243,6 +1287,11 @@
    }
   },
   "bo_dan_gian": {
+   "_tuoi_35": [
+    "truoc_cuoi",
+    "cuoi_muon",
+    "cau_duyen"
+   ],
    "ket_hon": [
     "truoc_cuoi",
     "cuoi_muon",
@@ -1559,8 +1608,14 @@
     "giai đoạn có con"
    ],
    "thay": [
-    ["chuyện con cái đến chậm hơn dự tính, hoặc bạn và con cần thời gian mới hiểu nhau", "bạn và con cần thời gian mới hiểu nhau"],
-    ["chuyện con cái thường đến muộn và cần bạn chủ động nhiều hơn người khác", "con cái cần bạn chủ động gần gũi nhiều hơn người khác"],
+    [
+     "chuyện con cái đến chậm hơn dự tính, hoặc bạn và con cần thời gian mới hiểu nhau",
+     "bạn và con cần thời gian mới hiểu nhau"
+    ],
+    [
+     "chuyện con cái thường đến muộn và cần bạn chủ động nhiều hơn người khác",
+     "con cái cần bạn chủ động gần gũi nhiều hơn người khác"
+    ],
     [
      "Nên lên kế hoạch sớm cho giai đoạn có con, cả về công việc lẫn tài chính.",
      "Nên sắp lịch công việc và chi tiêu theo từng giai đoạn lớn của con."
@@ -1577,8 +1632,14 @@
     "giai đoạn có con"
    ],
    "thay": [
-    ["chuyện con cái đến chậm hơn dự tính, hoặc bạn và con cần thời gian mới hiểu nhau", "bạn và con cần thời gian mới hiểu nhau"],
-    ["chuyện con cái thường đến muộn và cần bạn chủ động nhiều hơn người khác", "con cái cần bạn chủ động gần gũi nhiều hơn người khác"],
+    [
+     "chuyện con cái đến chậm hơn dự tính, hoặc bạn và con cần thời gian mới hiểu nhau",
+     "bạn và con cần thời gian mới hiểu nhau"
+    ],
+    [
+     "chuyện con cái thường đến muộn và cần bạn chủ động nhiều hơn người khác",
+     "con cái cần bạn chủ động gần gũi nhiều hơn người khác"
+    ],
     [
      "Mỗi tuần dành một buổi xem bài vở hoặc hỏi chuyện trường lớp của con, ghi lại điều con kể.",
      "Mỗi tuần hỏi chuyện con một lần, nghe con kể việc học, việc làm mà không vội góp ý."
@@ -1602,6 +1663,216 @@
     "bài vở"
    ],
    "thay": []
+  },
+  "_tuoi_35": {
+   "chuong": [
+    "tinh_cam"
+   ],
+   "gap": [],
+   "thay": [
+    [
+     "Đừng cưới cho kịp tuổi; quen đủ lâu để thấy người ấy xử lý một lần cãi nhau và một lần thiếu tiền.",
+     "Nhìn cách người ấy xử lý một lần cãi nhau và một lần thiếu tiền; đó là chỗ hai người nên tập cùng nhau."
+    ],
+    [
+     "Năm có duyên gặp gỡ, cưới hỏi trong mười năm tới",
+     "Năm ấm cho chuyện đôi lứa trong mười năm tới"
+    ],
+    [
+     "Thế hôn nhân của bạn dễ dang dở ở lần đầu: tránh cưới sớm, cưới vội hoặc cưới vì áp lực gia đình.",
+     "Thế hôn nhân của bạn dễ có sóng gió: việc lớn trong nhà bàn chậm, đừng quyết lúc đang giận."
+    ],
+    [
+     "Cưới trước khi hai người đi qua một lần khó khăn chung là điều nên tránh với lá số này.",
+     "Việc lớn của hai người nên chờ qua lúc khó khăn chung rồi hãy quyết."
+    ],
+    [
+     "Đừng vội so với bạn bè đã cưới",
+     "Đừng so mình với bạn bè"
+    ]
+   ]
+  },
+  "_tuoi_52": {
+   "chuong": [
+    "gia_dinh"
+   ],
+   "gap": [
+    "quát con",
+    "dán lên tủ lạnh",
+    "bài vở",
+    "trường lớp",
+    "chơi với con",
+    "cho con thử nhiều thứ",
+    "dạy con",
+    "kèm cặp con",
+    "ở tuổi bạn bây giờ"
+   ],
+   "thay": [],
+   "toan_bai": [
+    [
+     "ôm hết việc của con thay vì để con tự làm",
+     "ôm hết việc của con cháu"
+    ],
+    [
+     "giao cho con một việc nhà rõ ràng mỗi tuần",
+     "để con tự lo việc của con, mình góp ý khi được hỏi"
+    ],
+    [
+     "Mỗi ngày hỏi con một câu về điều con thích, không phải về điểm.",
+     "Mỗi tuần hỏi thăm con một lần, nghe con kể mà chưa vội góp ý."
+    ],
+    [
+     "Mỗi ngày dành chút thời gian nghe con kể chuyện",
+     "Mỗi tuần dành một buổi nghe con cháu kể chuyện"
+    ],
+    [
+     "Khen con về một việc cụ thể mỗi tuần",
+     "Nói với con một điều bạn thấy con làm tốt"
+    ],
+    [
+     "Mỗi ngày chỉ nhắc con một việc quan trọng nhất",
+     "Góp ý với con một việc mỗi lần, nói một lần rồi để con tự quyết"
+    ],
+    [
+     "chuyện học của con",
+     "chuyện con cháu"
+    ],
+    [
+     "to tiếng trước mặt con",
+     "to tiếng trước mặt con cháu"
+    ],
+    [
+     "Nên dành thời gian chơi với con, đó là lúc con học từ bạn nhiều nhất.",
+     "Nên giữ một bữa cơm chung đều đặn; con cháu học từ bạn nhiều nhất ở những lúc ấy."
+    ],
+    [
+     "Khi thấy bị áp đặt, nói 'cho con nghĩ thêm' thay vì từ chối ngay, rồi trả lời",
+     "Khi thấy bị áp đặt, xin thời gian nghĩ thêm thay vì từ chối ngay, rồi trả lời"
+    ]
+   ]
+  },
+  "_tuoi_60": {
+   "chuong": [
+    "su_nghiep",
+    "tien_bac"
+   ],
+   "gap": [],
+   "thay": [],
+   "gap_tieu_de": [
+    "sếp",
+    "cấp trên",
+    "thăng tiến",
+    "đổi việc",
+    "đổi nghề",
+    "chỗ làm",
+    "lên vị trí"
+   ],
+   "toan_bai": [
+    [
+     "cha mẹ hay sếp",
+     "người trên"
+    ],
+    [
+     "cha mẹ hay cấp trên",
+     "người trên"
+    ],
+    [
+     "Cha mẹ hay sếp",
+     "Người trên"
+    ],
+    [
+     "Cha mẹ hay cấp trên",
+     "Người trên"
+    ],
+    [
+     "cha mẹ hoặc sếp",
+     "người trên"
+    ],
+    [
+     "cha mẹ, thầy cô hay sếp",
+     "người lớn tuổi, thầy cô"
+    ],
+    [
+     "Cha mẹ, thầy cô hay sếp",
+     "Người lớn tuổi, thầy cô"
+    ],
+    [
+     "lớn tuổi hoặc cấp trên",
+     "lớn tuổi hoặc bạn làm cũ"
+    ],
+    [
+     "thầy, sếp, hoặc người quen",
+     "người lớn tuổi, bạn cũ hoặc người quen"
+    ],
+    [
+     "giữ lời trước cấp trên",
+     "giữ lời trong giấy tờ"
+    ],
+    [
+     "quan hệ với cấp trên căng hơn",
+     "làm việc với nơi xét giấy tờ dễ căng hơn"
+    ],
+    [
+     "lời nói, giấy tờ, cấp trên",
+     "lời nói, giấy tờ"
+    ],
+    [
+     "làm việc với cấp trên",
+     "làm việc với cơ quan giấy tờ"
+    ],
+    [
+     "cẩn thận lời nói với cấp trên",
+     "cẩn thận lời nói với người trên"
+    ],
+    [
+     "ngày nhận lương hưu",
+     "ngày nhận lương"
+    ],
+    [
+     "ngày nhận lương",
+     "ngày nhận lương hưu"
+    ],
+    [
+     "tiền lương, tích luỹ",
+     "khoản thu đều, tích luỹ"
+    ],
+    [
+     "khoản ngoài lương",
+     "khoản thu thêm"
+    ],
+    [
+     "đổi chỗ làm, học thêm, gặp người mới",
+     "đi thăm bạn cũ, học một thứ mới, gặp người mới"
+    ],
+    [
+     "đừng ngại công tác xa hoặc chuyển vùng",
+     "đừng ngại chuyến đi dài ngày"
+    ],
+    [
+     "Đừng từ chối công tác xa, dự án ở nơi khác; cơ hội của bạn hay nằm ngoài chỗ ngồi quen.",
+     "Đừng từ chối lời mời đi xa, việc ở nơi khác; niềm vui của bạn hay nằm ngoài chỗ quen."
+    ],
+    [
+     "ở chỗ làm bạn cũng khó tập trung",
+     "việc đang làm bạn cũng khó tập trung"
+    ],
+    [
+     "đừng trông vào tình thân ở chỗ làm",
+     "đừng để tình thân lẫn vào việc chung"
+    ],
+    [
+     "không bỏ việc khi chưa có chỗ mới",
+     "không ôm thêm việc quá sức"
+    ],
+    [
+     "Hợp xin nhận phần việc lớn hơn, thi lấy chứng chỉ hoặc bắt đầu dự án riêng.",
+     "Hợp nhận việc họ, việc hội, kèm người trẻ hoặc làm nốt một việc mình ấp ủ."
+    ],
+    [
+     "Giữ việc đang có cho chắc rồi mới tính chuyện mới; nhận thêm việc thì hỏi rõ hạn và quyền.",
+     "Bớt đầu mối, không đứng mũi chịu sào; nhận lời giúp ai thì nói rõ làm được tới đâu."
+    ]
+   ]
   },
   "_tuoi_50": {
    "chuong": [

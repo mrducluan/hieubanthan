@@ -97,8 +97,12 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
   // BD-1: khối khác trên trang (Bản đồ lá số Bát tự) xin mở một chương: sự kiện `hbt:mo-chuong` {mo_dun, ma}.
   useEffect(() => {
     const nghe = (e: Event) => {
-      const d = (e as CustomEvent<{ mo_dun?: string; ma: string }>).detail;
-      if (!d || (d.mo_dun && d.mo_dun !== bc.mo_dun)) return;
+      const goc = (e as CustomEvent<{ mo_dun?: string; ma: string }>).detail;
+      if (!goc || (goc.mo_dun && goc.mo_dun !== bc.mo_dun)) return;
+      // RIÊNG-1: bài từ 60 tuổi không có chương công việc / học hành → mở chương Nghỉ ngơi & hưởng thụ thay cho nút bấm không
+      // phản hồi (chương do engine dựng; bài khác thiếu chương thì như cũ)
+      const thieu = !bc.chuong.some((c) => c.ma === goc.ma) && bc.chuong.some((c) => c.ma === "an_nhan");
+      const d = thieu ? { ...goc, ma: "an_nhan" } : goc;
       if (doc.some((c) => c.ma === d.ma)) moChuong(d.ma, true);
       else if (bc.chuong.some((c) => c.ma === d.ma)) {   // chương còn khoá → tới phần mời mở khoá
         (document.getElementById(`lg-${d.ma}`) ?? document.querySelector('[data-testid="lg-phan-khoa"]'))

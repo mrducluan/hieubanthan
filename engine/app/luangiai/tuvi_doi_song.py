@@ -31,7 +31,7 @@ from app.kb import ten as _tk
 from app.kb.loi import L
 from app.luangiai import tuvi_nhip_3_thang as nhip3
 from app.luangiai import tuvi_phi_hoa as phl
-from app.luangiai import loi_tre, tuvi_sao_luu as tvsl
+from app.luangiai import loi_cao_tuoi, loi_tre, tuvi_sao_luu as tvsl
 from app.luangiai import doi_song_chung as dsc
 from app.luangiai import doi_song_khuon as kh
 from app.luangiai import hoan_canh as hc
@@ -324,7 +324,8 @@ def _hop_cung(ch: str, ten: str, cc: dict, ghep: bool) -> list[dict]:
         # Có vế chi tiết theo sao (KB `nhom_sao_chi_tiet`) → tiêu đề riêng, thân giữ trọn câu (cắt ở ";" sẽ tách vế chi
         # tiết thành câu chung đứng một mình, lặp ở nhiều bài).
         if nhom == "cat":
-            td = L("tvds.td.nguoi_giup", f"Người giúp bạn trong chuyện {t}", t=t)
+            td = (L("tvds.td.nguoi_giup_menh", "Bạn hay có người giúp") if ten == "Mệnh"
+                  else L("tvds.td.nguoi_giup", f"Người giúp bạn trong chuyện {t}", t=t))
             ra.append(_hop("diem_manh", td if ve else _tieu_de(y, td), y, [cu],
                            _ma("ds", ch, goc, "co", "manh"), 0.6 + 0.3 * len(sao), loi_khuyen=lk))
         else:
@@ -439,7 +440,7 @@ def ly_do(x: dict) -> list[tuple[str, int]]:
     for s in x["chinh"][:1]:                                  # chính tinh đầu (cung có hai sao: sao đứng trước)
         ds = s["do_sang"] or "Bình"
         if s["muon"]:
-            ra.append((L("tvds.ly.muon", "không có nét riêng nổi hẳn, bạn hay làm theo nếp của người bên cạnh"), 0, 1.0))
+            ra.append((L("tvds.ly.muon", "mảng này không theo một nếp cố định, mỗi giai đoạn một khác"), 0, 1.0))
         else:
             ld = L(f"tvds.ly.sang_sk.{slug(ds)}", _LY_DO_SANG_SK[ds]) if x.get("ten") == "Tật Ách" else (
                 _ly_do_sao(s["ten"], ds, x.get("ten")) or L(f"tvds.ly.sang.{slug(ds)}", _LY_DO_SANG[ds]))
@@ -498,9 +499,9 @@ def _bo_day(s: str) -> str:
 
 def _sua_ld_menh(s: str) -> str:
     """Lý do của cung Mệnh nói thẳng về "bạn" (bản Việt + bản Anh; mỗi chuỗi chỉ khớp ngôn ngữ của nó)."""
-    return (s.replace("không có nét riêng nổi hẳn", "bạn không có một nét nổi hẳn").replace(" ở đây", "")
+    return (s.replace("mảng này không theo một nếp cố định", "bạn không đóng khung vào một nét").replace(" ở đây", "")
             .replace("cho mảng này", "cho bạn").replace("về mảng này", "về chính mình")
-            .replace("no trait of your own stands out strongly", "you don't have one trait that stands out strongly")
+            .replace("this area doesn't follow one fixed pattern", "you don't fit into one fixed mold")
             .replace(" here", "").replace("to this area", "to you").replace("about this area", "about yourself"))
 
 
@@ -785,7 +786,10 @@ def thoi_gian_bieu(ls: dict, cc: dict, tuoi_mu: int | None, nam_am_sinh: int) ->
         tu, den = c["dai_han"]
         if tu > TUOI_BAT_DAU_TOI_DA and not (tuoi_mu is not None and tu <= tuoi_mu <= den):
             continue
-        k = kb.dai_han(c["ten"]) or {}
+        # RIÊNG-1: giai đoạn từ 60 tuổi (kể cả giai đoạn đang đi của người đã đủ 60) nói sức khoẻ, con cháu, nghỉ ngơi
+        dang = tuoi_mu is not None and tu <= tuoi_mu <= den
+        cao = tu > config.TUOI_CAO or (dang and tuoi_mu > config.TUOI_CAO)
+        k = {**(kb.dai_han(c["ten"]) or {}), **(loi_cao_tuoi.dai_han(c["ten"]) if cao else {})}
         chu_de = k.get("chu_de") or tuvi_kb.chu_de_han_ngan(c["ten"]) or _ten(c["ten"])
         muc = cc[c["ten"]]["muc"]
         mot = L(f"tvds.tgb.mot.{muc}", {"thuan": "Giai đoạn thuận", "can_bang": "Giai đoạn cân bằng",
@@ -845,7 +849,7 @@ def _chuong_cuoc_doi(tgb: list[dict], tuoi_mu: int, hoc: tuple) -> dict:
     da_noi = {tgb[j]["cung"] for j in (i_ht, (i_ht or 0) + 1) if i_ht is not None and j < len(tgb)}
     sap = [g for g in tgb if g["den_tuoi"] >= tuoi_mu and g["tu_tuoi"] <= tuoi_mu + 30 and g["cung"] not in da_noi] or \
         [g for g in tgb if g["den_tuoi"] >= tuoi_mu and g["cung"] not in da_noi]
-    thuan = next((g for g in sap if g["muc"] == "thuan"), None)
+    thuan = next((g for g in sap if g["muc"] == "thuan" and g["tu_tuoi"] < dsc.TUOI_TAN_DUNG), None)
     chu_dong = next((g for g in sap if g["muc"] == "can_chu_dong"), None)
     if thuan:
         cand.append(_hop("diem_manh", L("tvds.cd.td_tan_dung", "Giai đoạn nên tận dụng"), nd(thuan), cu(thuan),
@@ -886,7 +890,7 @@ def _chuong_cuoc_doi(tgb: list[dict], tuoi_mu: int, hoc: tuple) -> dict:
         cur = cur + [g] if g["muc"] == "thuan" else []
         if len(cur) > len(dai):
             dai = cur
-    quang = ("" if len(dai) == len(tgb) else
+    quang = ("" if len(dai) == len(tgb) or (dai and dai[-1]["den_tuoi"] < tuoi_mu) else      # quãng đã qua hẳn thì không nhắc lại
              L("tvds.cd.quang", f" Quãng thuận dài nhất của bạn là từ {dai[0]['tu_tuoi']} đến {dai[-1]['den_tuoi']} tuổi.",
                tu=dai[0]["tu_tuoi"], den=dai[-1]["den_tuoi"]) if len(dai) >= 2
              else L("tvds.cd.quang_1", f" Giai đoạn thuận đầu tiên bắt đầu từ {dai[0]['tu_tuoi']} tuổi.",
@@ -904,18 +908,20 @@ def _sinh_kw(sinh: dict) -> dict:
             "thang_nhuan": sinh.get("thang_nhuan", "thang_sau"), "lich": sinh.get("lich", "viet")}
 
 
-def _kd_tuoi(cung: str, nho: bool) -> dict:
+def _kd_tuoi(cung: str, nho: bool, cao: bool = False) -> dict:
     """Lời giai đoạn của cung; người chưa đủ 16 tuổi (TUOI-16) thì chủ đề + việc nên làm lấy ô trẻ (`chu_de_nho`,
     `tuoi_nho`) ở MỌI cung có ô ấy — không nói vợ chồng, con cái, tăng thu nhập, vị trí trong nghề với đứa trẻ
     (DUYET-2: trước chỉ Phu Thê, Tử Nữ)."""
     kd = kb.dai_han(cung) or {}
     if nho:
         kd = {**kd, "chu_de": kd.get("chu_de_nho") or kd.get("chu_de"), "nen_lam": kd.get("tuoi_nho") or kd.get("nen_lam")}
+    elif cao:
+        kd = {**kd, **loi_cao_tuoi.dai_han(cung)}
     return kd
 
 
 def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date, hoc: tuple,
-                    nam_vh: dict | None = None, nho: bool = False) -> dict:
+                    nam_vh: dict | None = None, nho: bool = False, cao: bool = False) -> dict:
     """`nam_vh` = dòng Vận hạn của năm đang xem (`dong_muoi_nam(...)[0]`). EN-2: mức NĂM của hộp lưu niên lấy từ đây —
     một báo cáo chỉ có một mức "năm nay" (trước: mức gốc của cung lưu niên, có lá ngược dòng 10 năm). Mức gốc của cung
     vẫn ghi ở "Vì sao nói vậy"; lớp tiểu hạn chỉ thêm chủ đề, không mang chip mức riêng."""
@@ -925,7 +931,7 @@ def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date,
     for k, lop in enumerate(_THU_TU_LOP):
         o = vh[lop]
         cung = ls["cung"][o["chi_so"]]["ten"]
-        kd = _kd_tuoi(cung, nho)
+        kd = _kd_tuoi(cung, nho, cao)
         chu_de = kd.get("chu_de") or _ten(cung)
         muc = cc[cung]["muc"]
         if lop == "luu_nien" and nam_vh:
@@ -976,6 +982,10 @@ def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date,
             else:
                 nd = L("tvds.nn.th", f"Thêm một lớp riêng của năm nay: việc hay xoay quanh {chu_de}. {nen}",
                        chu_de=chu_de, nen=nen)
+            m10 = cc[ls["cung"][vh["dai_han"]["chi_so"]]["ten"]]["muc"]
+            if lop == "luu_nien" and nam_vh and m10 != muc and vh["tuoi_mu"] >= (vh["dai_han"].get("tu_tuoi") or 0):
+                nd = nd.rstrip() + L("tvds.nn.lech", " Nền mười năm này {a}, riêng năm nay {b}.",      # RIÊNG-1
+                                     a=kb.nhan_muc(m10).lower(), b=kb.nhan_muc(muc).lower())
             tieu = (L("tvds.nn.td_ln", f"Năm nay: {chu_de}", chu_de=chu_de) if lop == "luu_nien"
                     else L("tvds.nn.td_th", f"Lớp riêng của năm: {chu_de}", chu_de=chu_de))
         cand.append(_hop("thoi_diem", tieu if kh.quyet(("tvds.nn.td60", lop), len(tieu) <= 60) else ten_lop[lop],
@@ -1003,8 +1013,8 @@ def _chuong_nam_nay(sinh: dict, ls: dict, cc: dict, vh: dict, ngay_xem: dt.date,
     cung_dh = ls["cung"][vh["dai_han"]["chi_so"]]["ten"]
     muc = cc[cung_dh]["muc"]
     cung_ln = ls["cung"][vh["luu_nien"]["chi_so"]]["ten"]
-    cd_dh = _kd_tuoi(cung_dh, nho).get("chu_de") or _ten(cung_dh)
-    cd_ln = _kd_tuoi(cung_ln, nho).get("chu_de") or _ten(cung_ln)
+    cd_dh = _kd_tuoi(cung_dh, nho, cao).get("chu_de") or _ten(cung_dh)
+    cd_ln = _kd_tuoi(cung_ln, nho, cao).get("chu_de") or _ten(cung_ln)
     tom = (L("tvds.nn.tom_2", f"Mười năm này xoay quanh {cd_dh}; năm nay thêm chuyện {cd_ln}.", dh=cd_dh, ln=cd_ln)
            if cung_ln != cung_dh else L("tvds.nn.tom_1", f"Mười năm này xoay quanh {cd_dh}.", dh=cd_dh))
     doan = [tom, (L("tvds.nn.ba_thang", f"Ba tháng tới: {nhip['tom_tat_3_thang'][:1].lower()}{nhip['tom_tat_3_thang'][1:]}",
@@ -1038,6 +1048,8 @@ def _loi_vh(loai: str, cung: str | None, gd: str) -> dict:
     lam) đè bởi ô của giai đoạn tuổi (tre / lon, thiếu thì giai đoạn kia). Dưới 18 tuổi: lời cho cha mẹ (`nho`)."""
     if not cung:
         return {}
+    if gd == "cao":                          # RIÊNG-1: năm đã đủ 60 tuổi
+        return loi_cao_tuoi.van_han_tv(loai, cung)
     if gd == "nho":                          # lời cho cha mẹ, theo mảng của con (sức, tiền tiêu vặt, học, bạn, chỗ ở)
         nhom = "loc" if loai in ("loc_nhap", "song_loc") else "ky"
         return {**{k: v for k, v in (kb.van_han_loi("nho", nhom) or {}).items() if v},
@@ -1066,7 +1078,7 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
         # DUYET-7 (TUOI-16 theo tuổi TRÒN): `tuoi_nay` = tuổi tròn ở ngày xem → năm thứ k là tuoi_nay + k; không có thì
         # lấy tuổi mụ − 1. Dưới 16 tuổi tròn → lời cho cha mẹ đọc hộ (trước so tuổi mụ: 14–15 tuổi tròn bị coi người lớn).
         tron = tuoi_nay + k if tuoi_nay is not None else tuoi - 1
-        gd = "nho" if tron < config.TUOI_NGUOI_LON else dsc.giai_doan_tuoi(tuoi)
+        gd = dsc.giai_doan_tuoi(tron if tron < config.TUOI_NGUOI_LON or tron >= config.TUOI_CAO - 1 else tuoi)
         hoa = {x["hoa"]: x for x in phi_calc.phi_tu_can(can, ls["cung"])}
         c_ln = next(c["ten"] for c in ls["cung"] if c["chi"] == chi)
         dh = next((c["ten"] for c in ls["cung"] if c["dai_han"][0] <= tuoi <= c["dai_han"][1]), None)
@@ -1118,7 +1130,7 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
         # Cần lưu ý = điểm âm VÀ Kỵ năm chạm một cung chính (nhập / chiếu) — luôn gọi được tên mảng chịu tác động.
         muc = "thuan" if diem >= NGUONG_NAM[0] else "can_chu_dong" if diem < 0 and tac else "can_bang"
         co = dsc.co_dan_gian(chi_sinh, chi)
-        kd_ln = kb.dai_han(c_ln) or {}
+        kd_ln = {**(kb.dai_han(c_ln) or {}), **(loi_cao_tuoi.dai_han(c_ln) if gd == "cao" else {})}
         # DUYET-7: năm người được xem còn nhỏ (TUOI-16) → chủ đề trẻ của cung (`chu_de_nho`: Phu Thê, Tử Nữ…).
         chu_de = (kd_ln.get("chu_de_nho") if gd == "nho" else None) or kd_ln.get("chu_de") or _ten(c_ln)
         nen_tranh = nen_lam = mang = None
@@ -1177,7 +1189,7 @@ def _hop_nam(g: dict) -> list[dict]:
                                                                     mang=g["mang"])
         loai = "loc_nhap" if cung in CUNG_VAN_HAN else "song_loc"
         ra.append(_hop("diem_manh", L("tvds.vh.td_nam", f"Năm {nam}: {tieu}", nam=nam, x=tieu), nd, g["can_cu"][:1],
-                       _ma("ds", "van_han", loai, slug(cung), "nho" if g["_gd"] == "nho" else ""), 2.5 - 0.01 * k,
+                       _ma("ds", "van_han", loai, slug(cung), g["_gd"] if g["_gd"] in ("nho", "cao") else ""), 2.5 - 0.01 * k,
                        _vai="thuan", nam=nam, muc=g["muc"]))
     return ra
 
@@ -1191,7 +1203,7 @@ def _hop_du_phong(dong: list[dict], hop: list[dict]) -> list[dict]:
     con = [g for g in dong if g["nam"] not in da]
     if con:
         g = min(con, key=lambda x: (x["_diem"], x["nam"]))
-        k = kb.dai_han(g["_cln"]) or {}
+        k = (loi_cao_tuoi.dai_han(g["_cln"]) if g["_gd"] == "cao" else None) or kb.dai_han(g["_cln"]) or {}
         ra.append(_hop("luu_y", L("tvds.vh.td_giu_nhip", f"Năm {g['nam']}: năm nên giữ nhịp hơn cả", nam=g["nam"]),
                        g["y"], g["can_cu"][:1],
                        _ma("ds", "van_han", "giu_nhip", slug(g["_cln"])), 1.1, nam=g["nam"], muc=g["muc"],
@@ -1200,28 +1212,31 @@ def _hop_du_phong(dong: list[dict], hop: list[dict]) -> list[dict]:
     con = [g for g in dong if g["nam"] not in da]
     if con and len(hop) + len(ra) < 2:
         g = max(con, key=lambda x: (x["_diem"], -x["nam"]))
-        k = kb.dai_han(g["_cln"]) or {}
+        k = (loi_cao_tuoi.dai_han(g["_cln"]) if g["_gd"] == "cao" else None) or kb.dai_han(g["_cln"]) or {}
         ra.append(_hop("diem_manh", L("tvds.vh.td_don_suc", f"Năm {g['nam']}: năm đáng dồn sức nhất", nam=g["nam"]),
                        f"{g['y']} {k.get('thuan') or ''}".strip(), g["can_cu"][:1],
                        _ma("ds", "van_han", "don_suc", slug(g["_cln"])), 1.0, nam=g["nam"], muc=g["muc"]))
     return ra
 
 
-def _chuong_van_han(dong: list[dict], vh: dict, ls: dict, hoc: tuple, sao_luu: dict | None = None) -> dict:
+def _chuong_van_han(dong: list[dict], vh: dict, ls: dict, hoc: tuple, sao_luu: dict | None = None,
+                    ngay_xem: dt.date | None = None) -> dict:
     hop, xem_lai = dsc.chon_hop_van_han(dong, hoc)
     hop += _hop_du_phong(dong, hop)
-    thuan = [g for g in dong if g["muc"] == "thuan"]
+    # RIÊNG-1: năm sắp hết (từ tháng 10) thì không hẹn "năm thuận gần nhất" là chính năm ấy
+    thuan = [g for g in dong if g["muc"] == "thuan" and not (g is dong[0] and ngay_xem and lhoi.sap_het_nam(ngay_xem))]
     can = [g for g in dong if g["muc"] == "can_chu_dong"]
     if thuan:
         g = thuan[0]
         nhan = _loi_vh('loc_nhap', g['_tot'], g['_gd']).get('nhan') or L("tvds.vh.hop_don_suc", "hợp để dồn sức")
         tom = L("tvds.vh.tom_thuan", f"Trong mười năm tới, năm thuận gần nhất là {g['nam']}: {nhan}.", nam=g["nam"], x=nhan)
     else:
-        g = max(dong, key=lambda x: (x["_diem"], -x["nam"]))
+        con = dong[1:] if ngay_xem and lhoi.sap_het_nam(ngay_xem) else dong
+        g = max(con, key=lambda x: (x["_diem"], -x["nam"]))
         tom = L("tvds.vh.tom_khong", f"Mười năm tới của bạn không có năm nào vượt hẳn; năm đáng dồn sức nhất là {g['nam']}.",
                 nam=g["nam"])
     if can:
-        ds = ", ".join(f"{g['nam']} ({g['mang']})" for g in can[:4])
+        ds = ", ".join(f"{g['nam']} ({g['mang']})" for g in can)
         cham = L("tvds.vh.cham", f"Những năm nên đi chậm: {ds}.", ds=ds)
     else:
         g = min(dong, key=lambda x: (x["_diem"], x["nam"]))
@@ -1325,6 +1340,14 @@ def _chuong_duong_bay(ls: dict, hoc: tuple, nho: bool = False) -> dict:
     # (≥ 4 / ≤ −2) cho 60% lá "Cần lưu ý" vì thẻ nổi bật vốn ưu tiên đường Kỵ.
     d_bay = n_loc - n_ky
     muc = "thuan" if d_bay >= NGUONG_BAY[0] else "can_chu_dong" if d_bay <= NGUONG_BAY[1] else "can_bang"
+    da_den: set[tuple] = set()             # RIÊNG-1: hai đường Kỵ về cùng một mảng là cùng một lời đổi danh từ → giữ hộp nặng hơn
+    giu = []
+    for i, h in enumerate(hop):
+        k = (h["_duong"]["hoa"], h["_duong"]["den_cung"]) if h.get("_duong") and not h["_duong"]["tu_hoa"] else None
+        if k not in da_den or k is None:
+            giu.append(i)
+        da_den.add(k)
+    hop = [hop[i] for i in kh.quyet(("tv.bay.trung_dich",), giu) if i < len(hop)]
     do = next((_vat(h["_linh"]) for h in hop if h["loai"] == "diem_manh" and h.get("_linh")), None)
     keo = next((_vat(h["_linh"]) for h in hop if h["loai"] == "luu_y" and h.get("_linh")), None)
     if do and keo and do != keo:
@@ -1414,7 +1437,12 @@ def _chuong_loi_khuyen(ds_chuong: list[dict], muc: str, hoc: tuple) -> dict:
     m_vap = [_ten_mang(h) for h in vap]
     goi_vap = (L("tvds.lk.go_truoc", "chỗ nên gỡ trước") if vap and _muc_cua(vap[0]) != "thuan"
                else L("tvds.lk.de_y_them", "chỗ nên để ý thêm"))
-    if m_manh:
+    khac = [m for m in m_vap if not m_manh or m != m_manh[0]]                    # hai vế cùng một mảng thì lấy mảng kế tiếp
+    if m_manh and m_vap and not khac:
+        tom = L("tvds.lk.tom_cung", "Nét mạnh nhất và chỗ cần gỡ của bạn cùng nằm ở {manh}: dùng vừa thì được việc, quá đà thì mệt.",
+                manh=m_manh[0])
+    elif m_manh:
+        m_vap = khac
         tom = (L("tvds.lk.tom_2", f"Chỗ dựa lớn nhất của bạn nằm ở {m_manh[0]}; {goi_vap} nằm ở {m_vap[0]}.",
                  manh=m_manh[0], goi=goi_vap, vap=m_vap[0]) if m_vap
                else L("tvds.lk.tom_manh", f"Chỗ dựa lớn nhất của bạn nằm ở {m_manh[0]}.", manh=m_manh[0]))
@@ -1444,15 +1472,17 @@ def _ten_mang(h: dict) -> str:
                               else L("tvds.mang_nay", "mảng này"))
 
 
-def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5) -> list[dict]:
+def chon_cot_loi(ds_chuong: list[dict], toi_da: int = 5, cao: bool = False) -> list[dict]:
     """3–5 hộp quan trọng nhất cả bài: |trọng số| lớn nhất, ưu tiên Mệnh/Quan Lộc/Tài Bạch/Phu Thê; luôn có ít nhất
     một điểm mạnh và một lưu ý (kèm hướng xử lý). Bỏ hộp đang xem lại và hộp người này đã bấm "chưa đúng"."""
-    nguon = [h for c in ds_chuong if c["ma"] in CHUONG_COT_LOI for h in c["hop"]
+    # RIÊNG-1: bài từ 60 tuổi ưu tiên con cháu, người bạn đời, nghỉ ngơi (thay công việc, tiền bạc)
+    nguon = [h for c in ds_chuong if c["ma"] in CHUONG_COT_LOI or (cao and c["ma"] == "an_nhan") for h in c["hop"]
              if h["loai"] in ("diem_manh", "luu_y") and not h.get("_chua_dung") and not h.get("dang_xem_lai") and not h.get("it_lien_quan")
              and not h.get("_pha_cach")]
 
     def diem(h: dict) -> float:
-        return h["_w"] + (0.6 if h.get("_cung") in CUNG_UU_TIEN else 0)
+        uu = h.get("_ch") in loi_cao_tuoi.CHUONG_UU_TIEN if cao else h.get("_cung") in CUNG_UU_TIEN
+        return h["_w"] + (0.6 if uu else 0)
 
     nguon.sort(key=lambda h: -diem(h))
     chon: list[dict] = []
@@ -1525,6 +1555,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         sl = None
     # TV-YBS: ý bổ sung khớp lá số (một lần cho cả bài) — không đổi mức nào.
     nho = hc.tuoi_tron(sinh["ngay"], ngay_xem) < config.TUOI_NGUOI_LON     # TUOI-16: bài cho cha mẹ đọc hộ
+    cao = loi_cao_tuoi.cao(hc.tuoi_tron(sinh["ngay"], ngay_xem))           # RIÊNG-1: từ 60 tuổi
     bs = yb.chuan_bi(ls, sinh.get("gioi_tinh"), nam_am_xem, nam_am_sinh, vh, nho=nho) if y_bo_sung else None
 
     # TUOI-16 (như Bát tự): người được xem chưa đủ 16 tuổi tròn → bài cho cha mẹ đọc hộ; không có chương "Tình yêu & hôn
@@ -1538,6 +1569,8 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         if nho and ma == "tinh_cam":
             continue
         if nho and gon_tre and ma in CHUONG_BO_TRE:
+            continue
+        if cao and gon_tre and ma in loi_cao_tuoi.CHUONG_BO:
             continue
         if nho and ma == "gia_dinh":
             cung = [t for t in cung if t != "Tử Nữ"]
@@ -1557,10 +1590,12 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         elif ma == "duong_bay":
             c = _chuong_duong_bay(ls, hoc, nho)
         elif ma == "nam_nay":
-            c = _chuong_nam_nay(sinh, ls, cc, vh, ngay_xem, hoc, nam_vh=dong[0] if dong else None, nho=nho)
+            c = _chuong_nam_nay(sinh, ls, cc, vh, ngay_xem, hoc, nam_vh=dong[0] if dong else None, nho=nho, cao=cao)
         elif ma == "van_han":
-            c = _chuong_van_han(dong, vh, ls, hoc, sl)
+            c = _chuong_van_han(dong, vh, ls, hoc, sl, ngay_xem)
         elif ma == "loi_khuyen":
+            if cao and gon_tre:                       # RIÊNG-1: lời khuyên chỉ rút từ hộp hợp tuổi
+                loi_cao_tuoi.truoc(ds, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv.khuyen")
             c = _chuong_loi_khuyen(ds, None, hoc)     # VH-1: chương tổng hợp không mang mức riêng
         else:
             c = _chuong_cung(ma, cung, cc, hoc, da_dung)
@@ -1571,10 +1606,18 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         for h in c["hop"]:
             h["_ch"] = ma
         ds.append(c)
+    if cao and gon_tre:
+        c = loi_cao_tuoi.an_nhan_tuvi(ls, cc, lambda h: _ap_hoc(h, *hoc), _hop, slug)
+        for h in c["hop"]:
+            h["_ch"] = "an_nhan"
+        ds.insert(len(ds) - 1, c)
     if bs:                                        # pha 1: làm giàu hộp đang có (trước khi chọn "Điều quan trọng nhất")
         yb.lam_giau(ds, bs)
     loi_tre.gap_truoc(ds, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv")   # CUA-TRE: trước khi chọn cốt lõi
-    cot_loi = dsc.them_cot_loi_van_han(chon_cot_loi(ds), ds, nam_am_xem)
+    if gon_tre:
+        loi_cao_tuoi.truoc(ds, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv")
+    hc.gap_truoc_tuoi(ds, hc.khai(sinh, hc.tuoi_tron(sinh["ngay"], ngay_xem)), hc.tuoi_tron(sinh["ngay"], ngay_xem))     # RIÊNG-1
+    cot_loi = dsc.them_cot_loi_van_han(chon_cot_loi(ds, cao=cao and gon_tre), ds, nam_am_xem)
     if bs:                                        # pha 2: hộp mới (≤ 2 / chương) + khung "Góc nhìn khác"
         yb.them_vao(ds, bs, hoc)
     # CY-1: "Năm nên chú ý {mảng} hơn" ở các chương mảng đời (cùng thang SK-1, cung theo mảng) — sau cốt lõi, không đổi mức.
@@ -1587,8 +1630,8 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     hc.ap(ds, sinh["ngay"], ngay_xem, khai, "ds", hoc)
     # LH-1: lớp "Luận theo câu hỏi" (trả lời thẳng · người quanh bạn · hoá giải · dòng mười năm từng mảng) — không đổi mức.
     nguoi_quanh = lhoi.ap(ds, ls, cc, dong, tgb, nam_am_xem, nam_am_sinh, vh["tuoi_mu"], sinh.get("gioi_tinh"), sl,
-                          tuoi_tron=hc.tuoi_tron(sinh["ngay"], ngay_xem))
-    hc.sap_cau(ds, khai)
+                          tuoi_tron=hc.tuoi_tron(sinh["ngay"], ngay_xem), ngay_xem=ngay_xem)
+    hc.sap_cau(ds, khai, hc.tuoi_tron(sinh["ngay"], ngay_xem))
     hc.luan_theo_khai(ds, khai, nguoi_quanh, hc.tuoi_tron(sinh["ngay"], ngay_xem))
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
@@ -1613,10 +1656,11 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     if cach_doc:      # phương án C (2026-11-30): "Các cách đọc" — Sách xưa · Tổ hợp sao · Đường bay; không đổi mức / hộp / mã.
         from app.luangiai import tuvi_cach_doc  # noqa: PLC0415
         tuvi_cach_doc.ap(ds, ls, hc.tuoi_tron(sinh["ngay"], ngay_xem), trong_so, ca_nhan)
-    return _sach({"phien_ban": PHIEN_BAN, "cot_loi": cot_loi, "thoi_gian_bieu": tgb, "chuong": ds, "luu_y_mang": luu_y_mang,
+    bc = hc.thay_toan_bai(_sach({"phien_ban": PHIEN_BAN, "cot_loi": cot_loi, "thoi_gian_bieu": tgb, "chuong": ds, "luu_y_mang": luu_y_mang,
                   **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "tuoi_mu": vh["tuoi_mu"], "ngay_xem": ngay_xem.isoformat(),
-                  **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem)), **kb.meta()})
+                  **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem)), **kb.meta()}), khai, hc.tuoi_tron(sinh["ngay"], ngay_xem))
+    return loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv") if gon_tre else bc
 
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:

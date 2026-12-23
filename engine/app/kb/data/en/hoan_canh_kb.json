@@ -828,6 +828,11 @@
  },
  "cau_theo_khai": {
   "tinh_cam": {
+   "_tuoi_35": {
+    "doi_cau": {
+     "som_muon": "Looking back, how has love gone for me?"
+    }
+   },
    "doc_than": {
     "doi_cau": {
      "hanh_phuc": "Will my future marriage be happy?",
@@ -933,6 +938,40 @@
  },
  "luan_theo_khai": {
   "tra_loi": {
+   "_tuoi_35": {
+    "som_muon": {
+     "som_thuan": {
+      "tl": "Love has come to you smoothly: early relationships tended to work out without many detours.",
+      "gt": "If you're on your own now and meet someone who fits, go ahead; there's no need to wait for the right time."
+     },
+     "muon_thi_ben": {
+      "tl": "Yours is a late love: relationships in youth often stopped halfway, and the later one is the one that stays.",
+      "gt": "If you're on your own, it isn't too late; if you have a family, it gets calmer with the years."
+     },
+     "lan_dan": {
+      "tl": "Your love life has many turns and usually settles only after a few relationships.",
+      "gt": "That is the rhythm of the chart, not a fault of yours. If you're on your own, look for someone who lives the way you do before planning for the long run."
+     }
+    },
+    "ben": {
+     "mot_moi_ben": {
+      "tl": "Your marriage sits in the steady group: few signs of disruption, and keeping consistent daily habits helps the bond endure.",
+      "gt": "The main safeguard is not taking each other for granted; your chart offers a solid base, and everyday care does the rest."
+     },
+     "ben_neu_vun": {
+      "tl": "Your marriage has staying power, though one or two testing stretches will ask both of you to pull together.",
+      "gt": "Signs of rupture are limited; the main pattern to watch is letting silence drag on after disagreements."
+     },
+     "muon_moi_ben": {
+      "tl": "Your chart settles more smoothly with time. For someone already married, early years can bring sharper adjustments before the partnership steadies.",
+      "gt": "The roughest stretch usually comes while you are still learning each other's daily rhythms; once past that, the bond grows firmer."
+     },
+     "hai_lan_do": {
+      "tl": "Speaking plainly: your chart carries a pattern tradition links with marital strain. Since you are married, treat this as a reminder to guard your relationship with extra care—not as a prediction of breakup.",
+      "gt": "Couples with this exact pattern who talk openly, divide responsibilities clearly, and avoid long stretches apart stay together for life."
+     }
+    }
+   },
    "ket_hon": {
     "ben": {
      "mot_moi_ben": {
@@ -1235,6 +1274,21 @@
   "_tuoi_50": {
    "gap": [],
    "thay": null
+  },
+  "_tuoi_35": {
+   "gap": [],
+   "thay": null
+  },
+  "_tuoi_52": {
+   "gap": [],
+   "thay": null,
+   "toan_bai": null
+  },
+  "_tuoi_60": {
+   "gap": [],
+   "thay": null,
+   "toan_bai": null,
+   "gap_tieu_de": null
   }
  }
 }

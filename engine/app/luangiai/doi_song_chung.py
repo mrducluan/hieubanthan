@@ -127,6 +127,7 @@ def _sach(x):
 # ------------------------------------------------------------------ VH-1: vận hạn 10 năm (dùng chung Tử vi + Bát tự)
 SO_NAM_VAN_HAN = 10
 NAM_GAN_COT_LOI = 3                      # năm "Cần lưu ý" trong 3 năm tới (kể cả năm nay) → một hộp ở "Điều quan trọng nhất"
+TUOI_CAO = __import__("app.config", fromlist=["x"]).TUOI_CAO     # RIÊNG-1
 TUOI_VH_NHO, TUOI_VH_LON = __import__("app.config", fromlist=["x"]).TUOI_NGUOI_LON, 35  # TUOI-16: < 16 lời cho cha mẹ đọc · 16–34: tuổi trẻ · ≥ 35: tuổi lớn
 CO_DAN_GIAN = ("nam_tuoi", "xung_tuoi", "va_tuoi", "tam_tai")
 NHAN_CO = {"nam_tuoi": "năm tuổi", "xung_tuoi": "năm xung tuổi", "va_tuoi": "năm va tuổi", "tam_tai": "năm tam tai",
@@ -178,9 +179,13 @@ def bo_hop_nguoi_lon(c: dict, ma_cam: frozenset[str], giu: tuple[str, ...] = ())
     return c
 
 
+# RIÊNG-1: giai đoạn thuận bắt đầu từ tuổi này trở đi không gọi là "giai đoạn nên tận dụng" (đọc thấy như bị trêu)
+TUOI_TAN_DUNG = 75
+
+
 def giai_doan_tuoi(tuoi: int) -> str:
     """Giai đoạn đời để chọn lời "nên tránh / nên làm" hợp tuổi (không khuyên trẻ con chuyện vay, bảo lãnh)."""
-    return "nho" if tuoi < TUOI_VH_NHO else "tre" if tuoi < TUOI_VH_LON else "lon"
+    return "nho" if tuoi < TUOI_VH_NHO else "tre" if tuoi < TUOI_VH_LON else "cao" if tuoi >= TUOI_CAO else "lon"
 
 
 def co_dan_gian(chi_sinh: str, chi_nam: str) -> list[str]:

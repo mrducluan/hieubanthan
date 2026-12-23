@@ -8,14 +8,14 @@
 1000
 ],
 "chu_y": [
-817,
+698,
 122,
-817
+698
 ],
 "kep_loc": [
-963,
+932,
 113,
-963
+932
 ],
 "ket_hop/diep/can_cu": [
 64,
@@ -43,14 +43,14 @@
 35
 ],
 "ket_hop/loc_ma/loi": [
-35,
+31,
 2,
-35
+31
 ],
 "ket_hop/loc_ma/nen_lam": [
-33,
+29,
 0,
-33
+29
 ],
 "ket_hop/loc_ma/nen_lam_nho": [
 2,
@@ -118,14 +118,14 @@
 63
 ],
 "sao/bach_ho/theo_cung/Quan Lộc/loi": [
-63,
+32,
 0,
-63
+32
 ],
 "sao/bach_ho/theo_cung/Quan Lộc/nen_lam": [
-63,
+32,
 0,
-63
+32
 ],
 "sao/bach_ho/theo_cung/Thiên Di/loi": [
 73,
@@ -188,9 +188,9 @@
 63
 ],
 "sao/da/theo_cung/Mệnh/nen_lam": [
-63,
+33,
 0,
-63
+33
 ],
 "sao/da/theo_cung/Phu Thê/loi": [
 81,
@@ -203,14 +203,14 @@
 81
 ],
 "sao/da/theo_cung/Quan Lộc/loi": [
-71,
+39,
 0,
-71
+39
 ],
 "sao/da/theo_cung/Quan Lộc/nen_lam": [
-71,
+39,
 0,
-71
+39
 ],
 "sao/da/theo_cung/Thiên Di/loi": [
 63,
@@ -253,14 +253,14 @@
 75
 ],
 "sao/khoi_viet/loi": [
-989,
+918,
 139,
-989
+917
 ],
 "sao/khoi_viet/nen_lam": [
-850,
+778,
 0,
-850
+778
 ],
 "sao/khoi_viet/nen_lam_nho": [
 139,
@@ -303,14 +303,14 @@
 73
 ],
 "sao/kinh/theo_cung/Quan Lộc/loi": [
-58,
+32,
 0,
-58
+32
 ],
 "sao/kinh/theo_cung/Quan Lộc/nen_lam": [
-58,
+32,
 0,
-58
+32
 ],
 "sao/kinh/theo_cung/Thiên Di/loi": [
 71,
@@ -338,9 +338,9 @@
 70
 ],
 "sao/kinh/theo_cung/Tật Ách/nen_lam": [
-74,
+71,
 0,
-74
+71
 ],
 "sao/kinh/theo_cung/Điền Trạch/loi": [
 67,
@@ -388,14 +388,14 @@
 75
 ],
 "sao/loc/theo_cung/Quan Lộc/loi": [
-75,
+44,
 0,
-75
+44
 ],
 "sao/loc/theo_cung/Quan Lộc/nen_lam": [
-75,
+44,
 0,
-75
+44
 ],
 "sao/loc/theo_cung/Thiên Di/loi": [
 70,
@@ -473,14 +473,14 @@
 63
 ],
 "sao/tang_mon/theo_cung/Quan Lộc/loi": [
-63,
+33,
 0,
-63
+33
 ],
 "sao/tang_mon/theo_cung/Quan Lộc/nen_lam": [
-63,
+33,
 0,
-63
+33
 ],
 "sao/tang_mon/theo_cung/Thiên Di/loi": [
 58,
@@ -558,14 +558,14 @@
 73
 ],
 "sao/thai_tue/theo_cung/Quan Lộc/loi": [
-58,
+32,
 0,
-58
+32
 ],
 "sao/thai_tue/theo_cung/Quan Lộc/nen_lam": [
-58,
+32,
 0,
-58
+32
 ],
 "sao/thai_tue/theo_cung/Thiên Di/loi": [
 71,
@@ -608,9 +608,9 @@
 67
 ],
 "sao/xuong_khuc/loi": [
-850,
+794,
 0,
-850
+794
 ],
 "sao/xuong_khuc/loi_nho": [
 144,
@@ -618,9 +618,9 @@
 144
 ],
 "sao/xuong_khuc/nen_lam": [
-850,
+463,
 0,
-850
+463
 ],
 "sao/xuong_khuc/nen_lam_nho": [
 144,
@@ -638,16 +638,17 @@
 57
 ],
 "tat_ach/nen_lam": [
-459,
+425,
 75,
-457
+422
 ],
 "tat_ach/nen_lam_nho": [
-399,
+386,
 57,
-398
+385
 ]
 },
+"ngan": 13,
 "so_la": 1000,
 "so_tre": 150
 }

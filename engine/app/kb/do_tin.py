@@ -299,6 +299,8 @@ SO: dict[str, dict] = {
     "trach_nhat_hiep_ky_kb.json": {"mang": "lich", "muc": "bien_tap", "ghi_chu": "Chặng 4.3: nháp đối chiếu Trạch Nhật Hiệp Kỷ Biện Phương Thư (câu Hán khớp hiep_ky_bien_phuong_thu_du_bo, lời Việt tóm ý theo đúng chữ sách), chủ dự án đọc duyệt 2026-12-09; chỗ thẻ ngày lệch sách ghi ở docs/GHI-CHU-HIEP-KY-TU-LY.md"},
     "doanh_chu_gop_von_kb.json": {"mang": "battu", "muc": "bien_tap",
                                   "ghi_chu": "GV-1: nhóm ba khâu + điều lệ gợi ý khi góp vốn (nháp); vai trò từng người lấy từ Bản đồ đội ngũ"},
+    "tuoi_cao_kb.json": {"mang": "chung", "muc": "nhap_ai_cho_duyet",
+                         "ghi_chu": "RIÊNG-1: lời cho người từ 60 tuổi (giai đoạn, năm, tháng, chương Nghỉ ngơi & hưởng thụ) + cụm việc làm nói lại — nháp ban biên tập"},
     "loi_tre_kb.json": {"mang": "chung", "muc": "bien_tap",
                         "ghi_chu": "CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập"},
     "hoan_canh_kb.json": {"mang": "chung", "muc": "bien_tap",
@@ -483,6 +485,14 @@ DUYET: dict[str, dict] = {
         ("kinhdich_legge.json", "nguyên văn Legge 1882"),
         ("kinhdich_dich_lam.json", "nguyên văn Tiêu Thị Dịch Lâm, chưa có lời Việt"),
         ("kinhdich_truyen_nghia.json", "bản dịch Ngô Tất Tố ghép theo chữ Hán, không phải lời AI"))},
+    # RIÊNG-1 (2026-12-23): các tệp đã duyệt nhưng vừa có lời MỚI chưa ai đọc — ghi lại là duyệt một phần, không để sổ nói quá.
+    **{f: {"kieu": "chu_du_an_mot_phan", "ngay": ngay, "ghi_chu": f"Phần có trước RIÊNG-1 đã duyệt; lời mới chưa duyệt: {moi} "
+                                                                  "(docs/soat/2026-12-rieng-1.md)"}
+       for f, ngay, moi in (
+           ("tuvi_luan_hoi_kb.json", "2026-12-16", "hai_mat, nam_viec, vi_sao_muon, sao_kiem_tien, dong_mang.hai_chieu"),
+           ("battu_luan_hoi_kb.json", "2026-12-16", "câu thẻ người và lý do duyên muộn"),
+           ("battu_ban_do_kb.json", "2026-12-22", "mau.nam_ve_tru"),
+           ("hoan_canh_kb.json", "2026-12-03", "luật theo tuổi _tuoi_35 / _tuoi_52 / _tuoi_60"))},
 }
 
 

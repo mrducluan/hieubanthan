@@ -307,6 +307,126 @@
 150,
 0
 ],
+"mau/nam_ve_tru/0/hai": [
+679,
+22,
+0
+],
+"mau/nam_ve_tru/0/hinh": [
+869,
+23,
+0
+],
+"mau/nam_ve_tru/0/hop": [
+937,
+87,
+0
+],
+"mau/nam_ve_tru/0/pha": [
+435,
+16,
+0
+],
+"mau/nam_ve_tru/0/trung": [
+902,
+52,
+0
+],
+"mau/nam_ve_tru/0/xung": [
+921,
+71,
+0
+],
+"mau/nam_ve_tru/1/hai": [
+669,
+31,
+0
+],
+"mau/nam_ve_tru/1/hinh": [
+882,
+35,
+0
+],
+"mau/nam_ve_tru/1/hop": [
+926,
+76,
+0
+],
+"mau/nam_ve_tru/1/pha": [
+444,
+15,
+0
+],
+"mau/nam_ve_tru/1/trung": [
+899,
+49,
+0
+],
+"mau/nam_ve_tru/1/xung": [
+910,
+60,
+0
+],
+"mau/nam_ve_tru/2/hai": [
+645,
+21,
+0
+],
+"mau/nam_ve_tru/2/hinh": [
+884,
+40,
+0
+],
+"mau/nam_ve_tru/2/hop": [
+923,
+73,
+0
+],
+"mau/nam_ve_tru/2/pha": [
+445,
+20,
+0
+],
+"mau/nam_ve_tru/2/trung": [
+425,
+24,
+0
+],
+"mau/nam_ve_tru/2/xung": [
+901,
+56,
+0
+],
+"mau/nam_ve_tru/3/hai": [
+641,
+32,
+0
+],
+"mau/nam_ve_tru/3/hinh": [
+882,
+44,
+0
+],
+"mau/nam_ve_tru/3/hop": [
+924,
+74,
+0
+],
+"mau/nam_ve_tru/3/pha": [
+417,
+20,
+0
+],
+"mau/nam_ve_tru/3/trung": [
+901,
+55,
+0
+],
+"mau/nam_ve_tru/3/xung": [
+898,
+49,
+0
+],
 "mau/nguoi": [
 1000,
 150,
@@ -528,8 +648,8 @@
 0
 ],
 "noi_bat/than_yeu": [
-512,
-71,
+581,
+77,
 0
 ],
 "noi_bat/thieu": [
@@ -603,8 +723,8 @@
 0
 ],
 "tru/1/ngan": [
-936,
-86,
+850,
+0,
 0
 ],
 "tru/1/ngan_tre": [

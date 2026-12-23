@@ -191,19 +191,23 @@ def ap(chuong_ds: list[dict], ngay_sinh: dt.date, ngay_xem: dt.date, tinh_trang:
 _YEU_TO_CAU = {"tinh_cam": "tinh_trang", "gia_dinh": "con_cai", "su_nghiep": "cong_viec", "tien_bac": "cong_viec"}
 
 
-def sap_cau(chuong_ds: list[dict], k: dict) -> None:
+def sap_cau(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> None:
     """Sắp lại câu hỏi của lớp LH-1 / LH-2 theo điều người dùng tự khai (sửa tại chỗ): đưa câu hợp hoàn cảnh lên trước,
     ẩn câu không hợp (đã cưới thì không hỏi "nên cưới sớm hay muộn"), đổi cách hỏi, thêm MỘT câu "với bạn" (KB
     `cau_theo_khai`). Không đổi nhãn, mức, câu trả lời; không có điều tự khai thì không làm gì (đầu ra như cũ)."""
     luat_kb = _kb().get("cau_theo_khai") or {}
-    if not k or not luat_kb:
+    kt = theo_tuoi(k, tuoi)
+    if "_tuoi_35" in _luat_tuoi(k, tuoi):
+        kt["tinh_trang"] = "_tuoi_35"
+    if not kt or not luat_kb:
         return
     doi = False
     for c in chuong_ds:
         lh = c.get("luan_hoi") or {}
         if not lh.get("tra_loi"):
             continue
-        luat = _lay(luat_kb.get(c["ma"]), k.get(_YEU_TO_CAU.get(c["ma"], "")))
+        khoa = _YEU_TO_CAU.get(c["ma"], "")
+        luat = _lay(luat_kb.get(c["ma"]), kt.get(khoa))
         if not luat:
             continue
         bo, truoc = set(luat.get("bo") or ()), list(luat.get("truoc") or ())
@@ -214,7 +218,7 @@ def sap_cau(chuong_ds: list[dict], k: dict) -> None:
         for t in ds:
             if t["ma"] in (luat.get("doi_cau") or {}):
                 t["cau"] = luat["doi_cau"][t["ma"]]
-            if t["ma"] in (luat.get("voi_ban") or {}):
+            if t["ma"] in (luat.get("voi_ban") or {}) and k.get(khoa):      # "bạn đã nghỉ hưu…" chỉ khi người đọc tự khai
                 t["voi_ban"] = luat["voi_ban"][t["ma"]]
         lh["tra_loi"] = ds
         doi = True
@@ -287,11 +291,12 @@ def luan_theo_khai(chuong_ds: list[dict], k: dict, nguoi_quanh: list[dict] | Non
         giữ dữ kiện riêng của lá số nối phía sau;
       · thẻ người đổi tên / ẩn (nghỉ hưu: không thẻ "Sếp"); mục "Dân gian thường làm" không hợp hoàn cảnh bị bỏ.
     HC-2c: cuối cùng gập phần ít liên quan + thay câu theo hoàn cảnh (`gap_theo_khai`; luật tuổi từ 50 áp cả khi không khai)."""
-    if not k:
+    kt = theo_tuoi(k, tuoi)
+    if not kt and not _luat_tuoi(k, tuoi):
         gap_theo_khai(chuong_ds, k, tuoi)
         return
     l = _kb().get("luan_theo_khai") or {}
-    gia_tri = [k[x] for x in _KHOA_KHAI if k.get(x)]
+    gia_tri = [kt[x] for x in _KHOA_KHAI if kt.get(x)] + (["_tuoi_35"] if "_tuoi_35" in _luat_tuoi(k, tuoi) else [])
     khung = l.get("khung") or {}
     for c in chuong_ds:
         v = yeu_to(c.get("ma", ""), k)
@@ -341,12 +346,95 @@ def _thay(chu: str, thay: list) -> str:
     return chu
 
 
+# RIÊNG-1: chưa khai gì thì TUỔI vẫn nói được vài điều chắc hơn lời mặc định viết cho người 25–40 tuổi. Chỉ dùng để CHỌN LỜI
+# (gập / đổi câu), không bao giờ nói với người đọc "bạn đã nghỉ hưu", không ghi ra đầu ra. Người dùng khai thì lời khai thắng.
+TUOI_NGHI, TUOI_CON_LON, TUOI_QUA_CUOI = 60, 52, 35
+
+
+def theo_tuoi(k: dict, tuoi: int | None) -> dict:
+    """Điều khai + giá trị ngầm theo tuổi (chỉ cho luật chọn lời): ≥ 60 → như nghỉ hưu; ≥ 52 → con đã lớn; dưới 28 → chưa có con."""
+    if tuoi is None or tuoi < TUOI_TOI_THIEU:
+        return k
+    ra = dict(k)
+    if tuoi >= TUOI_NGHI:
+        ra.setdefault("cong_viec", "nghi_huu")
+    if tuoi >= TUOI_CON_LON:
+        ra.setdefault("con_cai", "con_lon")
+    elif tuoi < 28:
+        ra.setdefault("con_cai", "chua_co")
+    return ra
+
+
+def _rx_gap(cum) -> re.Pattern | None:
+    return re.compile("|".join(map(re.escape, sorted(cum, key=len, reverse=True))), re.I) if cum else None
+
+
+def _ns(chuong_ds: list[dict]) -> str:
+    """Tách khoá quyết định Tử vi ↔ Bát tự (Chân dung, Thời gian tới dựng cả hai bài trong một lượt)."""
+    ma = next((h["ma_mau"] for c in chuong_ds for h in c.get("hop") or [] if h.get("ma_mau")), "")
+    return "bt" if ma.startswith("ds.bt.") else "tv"
+
+
+def gap_truoc_tuoi(chuong_ds: list[dict], k: dict, tuoi: int | None) -> None:
+    """RIÊNG-1: TRƯỚC khi chọn "Điều quan trọng nhất" — hộp nói chuyện của lứa tuổi khác (sếp, thăng tiến với người từ 60; quát
+    con, bài vở với người từ 52) được gập và dời cuối chương, để không lên đầu bài. Không xoá, không đổi mức."""
+    bang = _kb().get("lech_khai") or {}
+    ma_luat = _luat_tuoi(k, tuoi)
+    td = _rx_gap([g for m in ma_luat for g in (bang.get(m) or {}).get("gap_tieu_de") or ()])
+    than = _rx_gap([g for m in ma_luat for g in (bang.get(m) or {}).get("gap") or ()])
+    if not (td or than):
+        return
+    for i, c in enumerate(chuong_ds):
+        if c.get("ma") in ("cuoc_doi", "nam_nay", "van_han", "loi_khuyen"):
+            continue
+        gap = kh.quyet(("hc.gap_tuoi", _ns(chuong_ds), i), [j for j, h in enumerate(c.get("hop") or [])
+                                            if (td and td.search(h.get("tieu_de") or ""))
+                                            or (than and than.search(f"{h.get('tieu_de', '')} {h.get('noi_dung', '')}"))])
+        if not gap or len(gap) >= len(c["hop"]):
+            continue
+        for j in gap:
+            if j < len(c["hop"]):
+                c["hop"][j]["it_lien_quan"] = True
+        c["hop"] = [h for h in c["hop"] if not h.get("it_lien_quan")] + [h for h in c["hop"] if h.get("it_lien_quan")]
+
+
+_KHOA_LOI = ("tieu_de", "noi_dung", "huong_xu_ly", "loi_khuyen", "tom_tat", "luu_y", "viec", "tra_loi", "giai_thich", "y", "nen_tranh",
+             "nen_lam", "mang", "diem", "chan_dung", "song_chung")
+
+
+def thay_toan_bai(bc: dict, k: dict, tuoi: int | None) -> dict:
+    """RIÊNG-1: bước cuối — đổi câu viết cho lứa tuổi khác ở MỌI chỗ hiển thị của bài (hộp, dòng mười năm, đoạn, khung đầu bài)."""
+    bang = _kb().get("lech_khai") or {}
+    cap = [c for m in _luat_tuoi(k, tuoi) for c in (bang.get(m) or {}).get("toan_bai") or ()]
+    if not cap:
+        return bc
+
+    def di(o, khoa=None):
+        if isinstance(o, dict):
+            return {kk: di(v, kk) for kk, v in o.items()}
+        if isinstance(o, list):
+            return [di(v, khoa) for v in o]
+        return _thay(o, cap) if isinstance(o, str) and khoa in (*_KHOA_LOI, "doan", *_DS_HOA_GIAI, "it_lien_quan", "ban_voi_ho", "ho_voi_ban") else o
+
+    return di(bc)
+
+
+def _luat_tuoi(k: dict, tuoi: int | None) -> list[str]:
+    """Khoá luật theo tuổi trong `lech_khai`: `_tuoi_50`, `_tuoi_35` (chưa khai tình trạng), `_tuoi_52`, `_tuoi_60`."""
+    if tuoi is None:
+        return []
+    return [m for m, co in (("_tuoi_50", tuoi >= 50), ("_tuoi_35", tuoi >= TUOI_QUA_CUOI and not k.get("tinh_trang")),
+                            ("_tuoi_52", tuoi >= TUOI_CON_LON and k.get("con_cai") in (None, "con_lon")),
+                            ("_tuoi_60", tuoi >= TUOI_NGHI and k.get("cong_viec") in (None, "nghi_huu"))) if co]
+
+
 def luat_lech(k: dict, tuoi: int | None = None) -> list[tuple[str, dict]]:
-    """Các luật `lech_khai` áp cho điều người dùng tự khai (+ `_tuoi_50` theo tuổi tròn)."""
+    """Các luật `lech_khai` áp cho điều người dùng tự khai (+ giá trị ngầm và luật riêng theo tuổi tròn)."""
+    goc_k = k
+    k = theo_tuoi(k, tuoi)
     bang = _kb().get("lech_khai") or {}
     ds = [(gt, o) for gt in (k.get(x) for x in _KHOA_KHAI) if gt for o in [_lay(bang, gt)] if o]
-    if tuoi is not None and tuoi >= 50 and bang.get("_tuoi_50"):
-        ds.append(("_tuoi_50", bang["_tuoi_50"]))
+    ds += [(m, bang[m]) for m in _luat_tuoi(goc_k, tuoi) if bang.get(m)]
     return ds
 
 
@@ -373,11 +461,12 @@ def gap_theo_khai(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> No
         rx = re.compile("|".join(map(re.escape, gap)), re.I) if gap else None
         trung = (lambda chu: bool(rx and rx.search(chu)))
         if c.get("hop"):
-            for h in c["hop"]:
-                for f in ("tieu_de", "noi_dung"):
-                    if h.get(f):
+            for i, h in enumerate(c["hop"]):
+                for f in ("tieu_de", "noi_dung", "huong_xu_ly", "loi_khuyen"):
+                    if isinstance(h.get(f), str) and h[f]:
                         h[f] = _thay(h[f], thay)
-                if trung(f"{h.get('tieu_de', '')} {h.get('noi_dung', '')}"):
+                # gập hay không: theo quyết định của bản Việt (bản Anh cùng thứ tự hộp)
+                if kh.quyet(("hc.gap_khai", _ns(chuong_ds), ma, i), trung(f"{h.get('tieu_de', '')} {h.get('noi_dung', '')}")):
                     h["it_lien_quan"] = True
             c["hop"] = [h for h in c["hop"] if not h.get("it_lien_quan")] + [h for h in c["hop"] if h.get("it_lien_quan")]
         lh = c.get("luan_hoi")
@@ -388,7 +477,7 @@ def gap_theo_khai(chuong_ds: list[dict], k: dict, tuoi: int | None = None) -> No
             for f in ("tra_loi", "giai_thich"):
                 if t.get(f):
                     t[f] = _thay(t[f], thay)
-            if t.get("ma") not in doi_cau and trung(f"{t.get('cau', '')} {t.get('tra_loi', '')}"):
+            if t.get("ma") not in doi_cau and kh.quyet(("hc.gap_khai", _ns(chuong_ds), ma, "tl", t.get("ma")), trung(f"{t.get('cau', '')} {t.get('tra_loi', '')}")):
                 t["it_lien_quan"] = True
         if lh.get("tra_loi"):
             lh["tra_loi"] = ([t for t in lh["tra_loi"] if not t.get("it_lien_quan")]

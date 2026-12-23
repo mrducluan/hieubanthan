@@ -149,7 +149,8 @@ def test_ky_xung_nghia_theo_cung_xung_khong_theo_cung_dich():
          "xung_cung": "Quan Lộc", "tu_hoa": False, "den_tuan_triet": []}
     n = luan._noi_bat("ky_xung", {**d, "nghia": luan.nghia_duong(d)})
     # DUYET-6: cung PHÁT Tật Ách đọc là sức lực, thể trạng (nguồn của hoá), không phải "chuyện sức khoẻ"
-    assert n["tieu_de"] == "Sức lực kéo bận tâm sang công việc"
+    # RIÊNG-1: tiêu đề nói về mảng Kỵ rơi vào (thân hộp mở bằng chính mảng ấy); mảng bị chiếu nằm trong thân
+    assert n["tieu_de"] == "Sức lực hay làm bạn bận lòng về tình cảm"
     assert pkb.ky_chieu("Quan Lộc").replace("{chu_tu}", "sức lực, thể trạng của bạn") in n["nghia"]   # nói cả mảng bị chiếu
     assert "chiếu Quan Lộc" in n["can_cu"][0]
     assert n["ma_mau"] is None

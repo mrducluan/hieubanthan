@@ -3,9 +3,9 @@
 "bo": "tuvi",
 "cau": {
 "chuoi_chuyen_ky/ky_chuyen_ky/can_cu": [
-999,
+992,
 149,
-995
+953
 ],
 "chuoi_chuyen_ky/ky_chuyen_ky/nghia": [
 0,
@@ -23,9 +23,9 @@
 0
 ],
 "chuoi_chuyen_ky/loc_chuyen_ky/can_cu": [
-999,
+992,
 149,
-995
+953
 ],
 "chuoi_chuyen_ky/loc_chuyen_ky/nghia": [
 0,
@@ -233,9 +233,9 @@
 0
 ],
 "ky_chieu/Mệnh": [
-154,
+3,
 0,
-154
+3
 ],
 "ky_chieu/Nô Bộc": [
 0,
@@ -258,9 +258,9 @@
 0
 ],
 "ky_chieu/Quan Lộc": [
-474,
+244,
 0,
-474
+244
 ],
 "ky_chieu/Thiên Di": [
 0,
@@ -268,9 +268,9 @@
 0
 ],
 "ky_chieu/Tài Bạch": [
-488,
+448,
 0,
-488
+448
 ],
 "ky_chieu/Tật Ách": [
 0,
@@ -293,19 +293,19 @@
 0
 ],
 "mau_duong_bay/0/nghia": [
-80,
+49,
 0,
-80
+49
 ],
 "mau_duong_bay/0/tieu_de": [
-80,
+49,
 0,
-80
+49
 ],
 "mau_duong_bay/0/viec_nen_lam": [
-80,
+49,
 0,
-80
+49
 ],
 "mau_duong_bay/1/cau_tu_soi": [
 0,
@@ -318,9 +318,9 @@
 79
 ],
 "mau_duong_bay/1/tieu_de": [
-79,
+48,
 0,
-79
+48
 ],
 "mau_duong_bay/1/viec_nen_lam": [
 79,
@@ -333,19 +333,19 @@
 0
 ],
 "mau_duong_bay/10/nghia": [
-83,
+53,
 0,
-83
+53
 ],
 "mau_duong_bay/10/tieu_de": [
-103,
+73,
 0,
-103
+73
 ],
 "mau_duong_bay/10/viec_nen_lam": [
-83,
+53,
 0,
-83
+53
 ],
 "mau_duong_bay/11/cau_tu_soi": [
 0,
@@ -353,14 +353,14 @@
 0
 ],
 "mau_duong_bay/11/nghia": [
-64,
+35,
 0,
-64
+35
 ],
 "mau_duong_bay/11/viec_nen_lam": [
-64,
+35,
 0,
-64
+35
 ],
 "mau_duong_bay/12/cau_tu_soi": [
 0,
@@ -368,19 +368,19 @@
 0
 ],
 "mau_duong_bay/12/nghia": [
-55,
+32,
 0,
-55
+32
 ],
 "mau_duong_bay/12/tieu_de": [
-55,
+32,
 0,
-55
+32
 ],
 "mau_duong_bay/12/viec_nen_lam": [
-55,
+32,
 0,
-55
+32
 ],
 "mau_duong_bay/13/cau_tu_soi": [
 0,
@@ -508,9 +508,9 @@
 60
 ],
 "mau_duong_bay/2/viec_nen_lam": [
-60,
+34,
 0,
-60
+34
 ],
 "mau_duong_bay/3/cau_tu_soi": [
 0,
@@ -548,19 +548,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Huynh Đệ/nghia": [
-52,
+28,
 0,
-52
+28
 ],
 "mau_duong_bay/4/theo_cung_phat/Huynh Đệ/tieu_de": [
-52,
+28,
 0,
-52
+28
 ],
 "mau_duong_bay/4/theo_cung_phat/Huynh Đệ/viec_nen_lam": [
-52,
+28,
 0,
-52
+28
 ],
 "mau_duong_bay/4/theo_cung_phat/Mệnh/cau_tu_soi": [
 0,
@@ -568,19 +568,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Mệnh/nghia": [
-37,
+21,
 0,
-37
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Mệnh/tieu_de": [
-37,
+21,
 0,
-37
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Mệnh/viec_nen_lam": [
-37,
+21,
 0,
-37
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Nô Bộc/cau_tu_soi": [
 0,
@@ -588,19 +588,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Nô Bộc/nghia": [
-31,
+19,
 0,
-31
+19
 ],
 "mau_duong_bay/4/theo_cung_phat/Nô Bộc/tieu_de": [
-31,
+19,
 0,
-31
+19
 ],
 "mau_duong_bay/4/theo_cung_phat/Nô Bộc/viec_nen_lam": [
-31,
+19,
 0,
-31
+19
 ],
 "mau_duong_bay/4/theo_cung_phat/Phu Thê/cau_tu_soi": [
 0,
@@ -608,9 +608,9 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Phu Thê/nghia": [
-49,
+26,
 0,
-49
+26
 ],
 "mau_duong_bay/4/theo_cung_phat/Phu Thê/tieu_de": [
 49,
@@ -628,19 +628,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Phúc Đức/nghia": [
-29,
+14,
 0,
-29
+14
 ],
 "mau_duong_bay/4/theo_cung_phat/Phúc Đức/tieu_de": [
-29,
+14,
 0,
-29
+14
 ],
 "mau_duong_bay/4/theo_cung_phat/Phúc Đức/viec_nen_lam": [
-29,
+14,
 0,
-29
+14
 ],
 "mau_duong_bay/4/theo_cung_phat/Quan Lộc/cau_tu_soi": [
 0,
@@ -648,19 +648,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Quan Lộc/nghia": [
-39,
+16,
 0,
-39
+16
 ],
 "mau_duong_bay/4/theo_cung_phat/Quan Lộc/tieu_de": [
-39,
+16,
 0,
-39
+16
 ],
 "mau_duong_bay/4/theo_cung_phat/Quan Lộc/viec_nen_lam": [
-39,
+16,
 0,
-39
+16
 ],
 "mau_duong_bay/4/theo_cung_phat/Thiên Di/cau_tu_soi": [
 0,
@@ -678,9 +678,9 @@
 35
 ],
 "mau_duong_bay/4/theo_cung_phat/Thiên Di/viec_nen_lam": [
-35,
+14,
 0,
-35
+14
 ],
 "mau_duong_bay/4/theo_cung_phat/Tài Bạch/cau_tu_soi": [
 0,
@@ -688,19 +688,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Tài Bạch/nghia": [
-39,
+16,
 0,
-39
+16
 ],
 "mau_duong_bay/4/theo_cung_phat/Tài Bạch/tieu_de": [
-94,
+71,
 0,
-94
+71
 ],
 "mau_duong_bay/4/theo_cung_phat/Tài Bạch/viec_nen_lam": [
-39,
+16,
 0,
-39
+16
 ],
 "mau_duong_bay/4/theo_cung_phat/Tật Ách/cau_tu_soi": [
 0,
@@ -728,19 +728,19 @@
 0
 ],
 "mau_duong_bay/4/theo_cung_phat/Tử Nữ/nghia": [
-32,
+21,
 0,
-32
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Tử Nữ/tieu_de": [
-32,
+21,
 0,
-32
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Tử Nữ/viec_nen_lam": [
-32,
+21,
 0,
-32
+21
 ],
 "mau_duong_bay/4/theo_cung_phat/Điền Trạch/cau_tu_soi": [
 0,
@@ -773,9 +773,9 @@
 0
 ],
 "mau_duong_bay/5/can_cu": [
-489,
+488,
 0,
-489
+488
 ],
 "mau_duong_bay/5/cau_tu_soi": [
 0,
@@ -798,9 +798,9 @@
 52
 ],
 "mau_duong_bay/5/theo_cung_phat/Huynh Đệ/tieu_de": [
-58,
+52,
 0,
-58
+52
 ],
 "mau_duong_bay/5/theo_cung_phat/Huynh Đệ/viec_nen_lam": [
 52,
@@ -838,9 +838,9 @@
 42
 ],
 "mau_duong_bay/5/theo_cung_phat/Nô Bộc/tieu_de": [
-42,
+21,
 0,
-42
+21
 ],
 "mau_duong_bay/5/theo_cung_phat/Nô Bộc/viec_nen_lam": [
 42,
@@ -853,19 +853,19 @@
 39
 ],
 "mau_duong_bay/5/theo_cung_phat/Phu Thê/nghia": [
-41,
+22,
 0,
-41
+22
 ],
 "mau_duong_bay/5/theo_cung_phat/Phu Thê/tieu_de": [
-41,
+22,
 0,
-41
+22
 ],
 "mau_duong_bay/5/theo_cung_phat/Phu Thê/viec_nen_lam": [
-41,
+22,
 0,
-41
+22
 ],
 "mau_duong_bay/5/theo_cung_phat/Phúc Đức/cau_tu_soi": [
 0,
@@ -893,19 +893,19 @@
 0
 ],
 "mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/nghia": [
-38,
+21,
 0,
-38
+21
 ],
 "mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/tieu_de": [
-38,
+21,
 0,
-38
+21
 ],
 "mau_duong_bay/5/theo_cung_phat/Phụ Mẫu/viec_nen_lam": [
-38,
+21,
 0,
-38
+21
 ],
 "mau_duong_bay/5/theo_cung_phat/Quan Lộc/cau_tu_soi": [
 0,
@@ -913,19 +913,19 @@
 0
 ],
 "mau_duong_bay/5/theo_cung_phat/Quan Lộc/nghia": [
-36,
+14,
 0,
-36
+14
 ],
 "mau_duong_bay/5/theo_cung_phat/Quan Lộc/tieu_de": [
-36,
+14,
 0,
-36
+14
 ],
 "mau_duong_bay/5/theo_cung_phat/Quan Lộc/viec_nen_lam": [
-36,
+14,
 0,
-36
+14
 ],
 "mau_duong_bay/5/theo_cung_phat/Tài Bạch/cau_tu_soi": [
 0,
@@ -968,19 +968,19 @@
 0
 ],
 "mau_duong_bay/5/theo_cung_phat/Tử Nữ/nghia": [
-49,
+24,
 0,
-49
+24
 ],
 "mau_duong_bay/5/theo_cung_phat/Tử Nữ/tieu_de": [
-49,
+24,
 0,
-49
+24
 ],
 "mau_duong_bay/5/theo_cung_phat/Tử Nữ/viec_nen_lam": [
-49,
+24,
 0,
-49
+24
 ],
 "mau_duong_bay/5/theo_cung_phat/Điền Trạch/cau_tu_soi": [
 0,
@@ -1008,9 +1008,9 @@
 0
 ],
 "mau_duong_bay/5/viec_nen_lam": [
-165,
+5,
 0,
-165
+5
 ],
 "mau_duong_bay/6/cau_tu_soi": [
 0,
@@ -1018,14 +1018,14 @@
 0
 ],
 "mau_duong_bay/6/nghia": [
-79,
+48,
 0,
-79
+48
 ],
 "mau_duong_bay/6/viec_nen_lam": [
-79,
+48,
 0,
-79
+48
 ],
 "mau_duong_bay/7/cau_tu_soi": [
 0,
@@ -1078,14 +1078,14 @@
 75
 ],
 "nhip_3_thang/bo_sung/ca_ba_can_than": [
-257,
+224,
 33,
-257
+224
 ],
 "nhip_3_thang/bo_sung/chon_thang": [
-337,
+201,
 49,
-337
+201
 ],
 "nhip_3_thang/bo_sung/chong_ky": [
 0,
@@ -1108,9 +1108,9 @@
 9
 ],
 "nhip_3_thang/bo_sung/khong_thuan": [
-379,
+337,
 41,
-379
+337
 ],
 "nhip_3_thang/bo_sung/ky_vao_thang": [
 0,
@@ -1143,24 +1143,24 @@
 0
 ],
 "nhip_3_thang/bo_sung/tieu_de_tiep": [
-25,
+21,
 11,
-25
+21
 ],
 "nhip_3_thang/bo_sung/trung_dai_han": [
-255,
+243,
 34,
-255
+243
 ],
 "nhip_3_thang/bo_sung/trung_luu_nien": [
-432,
+409,
 72,
-432
+409
 ],
 "nhip_3_thang/bo_sung/trung_tieu_han": [
-220,
+204,
 28,
-220
+204
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/chu_de": [
 0,
@@ -1173,9 +1173,9 @@
 122
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/binh/nen_lam": [
-296,
+274,
 46,
-296
+274
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/ket_luan": [
 21,
@@ -1183,9 +1183,9 @@
 21
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/nen_lam": [
-19,
+16,
 0,
-19
+16
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/can_than/nho/nen_lam": [
 2,
@@ -1198,14 +1198,14 @@
 0
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/ket_luan": [
-3,
+2,
 1,
-3
+2
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/nen_lam": [
-6,
+5,
 2,
-6
+5
 ],
 "nhip_3_thang/cung_thang/Huynh Đệ/muc/thuan/viec": [
 0,
@@ -1233,9 +1233,9 @@
 110
 ],
 "nhip_3_thang/cung_thang/Mệnh/muc/binh/nen_lam": [
-130,
+125,
 24,
-130
+125
 ],
 "nhip_3_thang/cung_thang/Mệnh/muc/binh/viec": [
 0,
@@ -1248,9 +1248,9 @@
 412
 ],
 "nhip_3_thang/cung_thang/Mệnh/muc/can_than/nen_lam": [
-47,
+43,
 6,
-47
+43
 ],
 "nhip_3_thang/cung_thang/Mệnh/muc/can_than/viec": [
 0,
@@ -1293,9 +1293,9 @@
 132
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/binh/nen_lam": [
-316,
+298,
 43,
-316
+298
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/ket_luan": [
 26,
@@ -1303,9 +1303,9 @@
 26
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/nen_lam": [
-20,
+19,
 0,
-20
+19
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/can_than/nho/nen_lam": [
 4,
@@ -1318,14 +1318,14 @@
 0
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/ket_luan": [
-4,
+1,
 0,
-4
+1
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/nen_lam": [
-11,
+10,
 2,
-11
+10
 ],
 "nhip_3_thang/cung_thang/Nô Bộc/muc/thuan/viec": [
 0,
@@ -1353,9 +1353,9 @@
 58
 ],
 "nhip_3_thang/cung_thang/Phu Thê/muc/binh/nen_lam": [
-99,
+93,
 0,
-99
+93
 ],
 "nhip_3_thang/cung_thang/Phu Thê/muc/binh/viec": [
 0,
@@ -1368,9 +1368,9 @@
 3
 ],
 "nhip_3_thang/cung_thang/Phu Thê/muc/can_than/nen_lam": [
-27,
+17,
 0,
-27
+17
 ],
 "nhip_3_thang/cung_thang/Phu Thê/muc/thuan/ket_luan": [
 3,
@@ -1403,9 +1403,9 @@
 74
 ],
 "nhip_3_thang/cung_thang/Phúc Đức/muc/binh/nen_lam": [
-124,
+118,
 19,
-124
+118
 ],
 "nhip_3_thang/cung_thang/Phúc Đức/muc/binh/viec": [
 0,
@@ -1463,9 +1463,9 @@
 113
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/binh/nen_lam": [
-292,
+275,
 48,
-292
+275
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/binh/viec": [
 0,
@@ -1478,9 +1478,9 @@
 31
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/can_than/nen_lam": [
-25,
+24,
 0,
-25
+24
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/can_than/nho/nen_lam": [
 2,
@@ -1493,14 +1493,14 @@
 0
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/ket_luan": [
-2,
 0,
-2
+0,
+0
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/nen_lam": [
-9,
+6,
 0,
-9
+6
 ],
 "nhip_3_thang/cung_thang/Phụ Mẫu/muc/thuan/nho/ket_luan": [
 1,
@@ -1538,9 +1538,9 @@
 63
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/muc/binh/nen_lam": [
-101,
+51,
 0,
-101
+51
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/muc/binh/nho/ket_luan": [
 8,
@@ -1553,14 +1553,14 @@
 13
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/muc/can_than/ket_luan": [
-352,
+192,
 0,
-352
+192
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/muc/can_than/nen_lam": [
-49,
+31,
 0,
-49
+31
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/muc/can_than/nho/ket_luan": [
 52,
@@ -1588,9 +1588,9 @@
 0
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/tu_soi/0": [
-171,
+103,
 21,
-171
+103
 ],
 "nhip_3_thang/cung_thang/Quan Lộc/tu_soi/1": [
 0,
@@ -1608,9 +1608,9 @@
 85
 ],
 "nhip_3_thang/cung_thang/Thiên Di/muc/binh/nen_lam": [
-130,
+119,
 0,
-130
+119
 ],
 "nhip_3_thang/cung_thang/Thiên Di/muc/binh/nho/nen_lam": [
 23,
@@ -1628,9 +1628,9 @@
 4
 ],
 "nhip_3_thang/cung_thang/Thiên Di/muc/can_than/nen_lam": [
-22,
+11,
 0,
-22
+11
 ],
 "nhip_3_thang/cung_thang/Thiên Di/muc/can_than/nho/nen_lam": [
 5,
@@ -1683,9 +1683,9 @@
 71
 ],
 "nhip_3_thang/cung_thang/Tài Bạch/muc/binh/nen_lam": [
-110,
+100,
 0,
-110
+100
 ],
 "nhip_3_thang/cung_thang/Tài Bạch/muc/binh/nho/ket_luan": [
 14,
@@ -1738,9 +1738,9 @@
 0
 ],
 "nhip_3_thang/cung_thang/Tài Bạch/muc/thuan/ket_luan": [
-672,
+595,
 0,
-672
+595
 ],
 "nhip_3_thang/cung_thang/Tài Bạch/muc/thuan/nen_lam": [
 0,
@@ -1783,14 +1783,14 @@
 0
 ],
 "nhip_3_thang/cung_thang/Tật Ách/muc/binh/ket_luan": [
-154,
+149,
 25,
-154
+149
 ],
 "nhip_3_thang/cung_thang/Tật Ách/muc/binh/nen_lam": [
-319,
+302,
 56,
-319
+302
 ],
 "nhip_3_thang/cung_thang/Tật Ách/muc/binh/viec": [
 0,
@@ -1818,9 +1818,9 @@
 8
 ],
 "nhip_3_thang/cung_thang/Tật Ách/muc/thuan/nen_lam": [
-19,
+18,
 2,
-19
+18
 ],
 "nhip_3_thang/cung_thang/Tật Ách/muc/thuan/viec": [
 0,
@@ -1843,14 +1843,14 @@
 0
 ],
 "nhip_3_thang/cung_thang/Tử Nữ/muc/binh/ket_luan": [
-114,
+61,
 0,
-114
+61
 ],
 "nhip_3_thang/cung_thang/Tử Nữ/muc/binh/nen_lam": [
-243,
+105,
 0,
-243
+105
 ],
 "nhip_3_thang/cung_thang/Tử Nữ/muc/binh/viec": [
 0,
@@ -1863,9 +1863,9 @@
 29
 ],
 "nhip_3_thang/cung_thang/Tử Nữ/muc/can_than/nen_lam": [
-24,
+16,
 0,
-24
+16
 ],
 "nhip_3_thang/cung_thang/Tử Nữ/muc/can_than/viec": [
 0,
@@ -1913,9 +1913,9 @@
 100
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/binh/nen_lam": [
-239,
+213,
 0,
-239
+213
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/binh/nho/ket_luan": [
 17,
@@ -1943,9 +1943,9 @@
 23
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/nen_lam": [
-20,
+17,
 0,
-20
+17
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/nho/ket_luan": [
 5,
@@ -1963,9 +1963,9 @@
 0
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/can_than/viec": [
-83,
+79,
 0,
-83
+79
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/ket_luan": [
 111,
@@ -1973,9 +1973,9 @@
 111
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/nen_lam": [
-22,
+20,
 0,
-22
+20
 ],
 "nhip_3_thang/cung_thang/Điền Trạch/muc/thuan/nho/ket_luan": [
 22,
@@ -2598,9 +2598,9 @@
 0
 ],
 "phi_vao_cung/Khoa/Điền Trạch/y": [
+4,
 0,
-0,
-0
+4
 ],
 "phi_vao_cung/Kỵ/Huynh Đệ/viec_nen_lam": [
 0,
@@ -2633,24 +2633,24 @@
 0
 ],
 "phi_vao_cung/Kỵ/Phu Thê/viec_nen_lam": [
-500,
+485,
 0,
-500
+485
 ],
 "phi_vao_cung/Kỵ/Phu Thê/y": [
-500,
+485,
 0,
-500
+485
 ],
 "phi_vao_cung/Kỵ/Phúc Đức/viec_nen_lam": [
-512,
+492,
 0,
-512
+492
 ],
 "phi_vao_cung/Kỵ/Phúc Đức/y": [
-512,
+492,
 0,
-512
+492
 ],
 "phi_vao_cung/Kỵ/Phụ Mẫu/viec_nen_lam": [
 0,
@@ -2673,19 +2673,19 @@
 0
 ],
 "phi_vao_cung/Kỵ/Thiên Di/can_cu": [
-489,
+488,
 0,
-489
+488
 ],
 "phi_vao_cung/Kỵ/Thiên Di/viec_nen_lam": [
-165,
+5,
 0,
-165
+5
 ],
 "phi_vao_cung/Kỵ/Thiên Di/y": [
-165,
+5,
 0,
-165
+5
 ],
 "phi_vao_cung/Kỵ/Tài Bạch/viec_nen_lam": [
 0,
@@ -2743,14 +2743,14 @@
 0
 ],
 "phi_vao_cung/Lộc/Mệnh/viec_nen_lam": [
-260,
+246,
 0,
-260
+246
 ],
 "phi_vao_cung/Lộc/Mệnh/y": [
-260,
+246,
 0,
-260
+246
 ],
 "phi_vao_cung/Lộc/Nô Bộc/viec_nen_lam": [
 0,
@@ -2793,14 +2793,14 @@
 0
 ],
 "phi_vao_cung/Lộc/Quan Lộc/viec_nen_lam": [
-263,
+138,
 0,
-263
+138
 ],
 "phi_vao_cung/Lộc/Quan Lộc/y": [
-263,
+138,
 0,
-263
+138
 ],
 "phi_vao_cung/Lộc/Thiên Di/viec_nen_lam": [
 0,
@@ -2813,14 +2813,14 @@
 0
 ],
 "phi_vao_cung/Lộc/Tài Bạch/viec_nen_lam": [
-226,
+105,
 0,
-226
+105
 ],
 "phi_vao_cung/Lộc/Tài Bạch/y": [
-226,
+105,
 0,
-226
+105
 ],
 "phi_vao_cung/Lộc/Tật Ách/viec_nen_lam": [
 0,
@@ -2843,14 +2843,14 @@
 0
 ],
 "phi_vao_cung/Lộc/Điền Trạch/viec_nen_lam": [
-256,
+237,
 0,
-256
+237
 ],
 "phi_vao_cung/Lộc/Điền Trạch/y": [
-256,
+237,
 0,
-256
+237
 ],
 "phi_vao_cung/Quyền/Huynh Đệ/viec_nen_lam": [
 2,
@@ -3058,9 +3058,9 @@
 0
 ],
 "tu_hoa_cung/Lộc/tieu_de": [
-103,
+73,
 0,
-103
+73
 ],
 "tu_hoa_cung/Lộc/viec_nen_lam": [
 20,
@@ -3093,9 +3093,9 @@
 22
 ],
 "tuan_triet_ghi_chu/y": [
-688,
+687,
 0,
-688
+687
 ],
 "vai_tro_sao/Cự Môn/can_luu_y": [
 0,
@@ -3578,6 +3578,7 @@
 0
 ]
 },
+"ngan": 238,
 "so_la": 1000,
 "so_tre": 150
 }

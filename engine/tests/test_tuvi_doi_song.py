@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app import config
+from app.luangiai import hoan_canh as hc, loi_cao_tuoi as lct  # noqa: F401
 from app.calc import tuvi_an_sao as az
 from app.hoidap.tuvi import tom_tat
 from app.kb import tuvi_doi_song_kb as kb
@@ -351,7 +353,10 @@ def test_golden_60_la(ca):
     b = toan_bo.tuvi(sinh, ngay_xem=XEM)
     tre = b.get("vai_doc") == "cha_me"            # TUOI-16: trẻ chưa đủ 16 tuổi không có chương tình cảm
     bo_tre = {"tinh_cam"} | ds.CHUONG_BO_TRE      # DUYET-2 phương án a: bài của trẻ chỉ giữ chương hợp tuổi
-    assert [c["ma"] for c in b["chuong"]] == [m for m in THU_TU if not (tre and m in bo_tre)]
+    cao = hc.tuoi_tron(sinh["ngay"], XEM) >= config.TUOI_CAO       # RIÊNG-1: từ 60 tuổi — thứ tự + chương riêng
+    thu_tu = [m for m in THU_TU if not (tre and m in bo_tre)] if not cao else \
+        [m for m in lct._kb()["thu_tu"] if m in (set(THU_TU) - lct.CHUONG_BO) | {"an_nhan"}]
+    assert [c["ma"] for c in b["chuong"]] == thu_tu
     assert 3 <= len(b["cot_loi"]) <= 5 and {"diem_manh", "luu_y"} <= {h["loai_goc"] for h in b["cot_loi"]}
     assert 8 <= len(b["thoi_gian_bieu"]) <= 9 and sum(g["hien_tai"] for g in b["thoi_gian_bieu"]) <= 1
     assert all(g["tu_tuoi"] <= ds.TUOI_BAT_DAU_TOI_DA for g in b["thoi_gian_bieu"])
@@ -451,7 +456,7 @@ PHA = {"ngay": dt.date(1951, 5, 17), "ti": 5, "gioi_tinh": "nam"}       # Cơ Ng
 
 
 def test_pha_cach_ha_trong_so_khong_vao_cot_loi():
-    b = toan_bo.tuvi(PHA, ngay_xem=XEM)
+    b = ds.lap(PHA, XEM)            # người 75 tuổi: bài Luận giải toàn bộ bỏ hộp nói chuyện nghề (RIÊNG-1) — xem bản đủ
     tq = next(c for c in b["chuong"] if c["ma"] == "tong_quan")
     pha = [h for h in tq["hop"] if h["ma_mau"].startswith("ds.tong_quan.cach.") and h["ma_mau"].endswith(".pha")]
     assert pha, "lá có cách tốt bị sát tinh hội về phải ra hộp phá cách"

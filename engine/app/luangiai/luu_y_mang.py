@@ -20,6 +20,7 @@ def _skn_bo(van: str) -> str:
     from app.luangiai import suc_khoe_nam  # noqa: PLC0415 — tránh vòng import
     return suc_khoe_nam.bo_ve_benh(van)
 
+_TU_CON = [r"(?<!\w)con(?!\s*người)", r"với con", r"trẻ"]
 MANG = [
     # (mã, tên, chương Tử vi, cung Tử vi lấy mức, chương Bát tự, từ khoá chọn hộp)
     ("tien_bac", "Tiền bạc", "tien_bac", ["Tài Bạch"], "tien_bac", [r"tiền", r"nợ", r"vay", r"chi tiêu", r"thu nhập"]),
@@ -27,11 +28,11 @@ MANG = [
      [r"công việc", r"việc", r"cấp trên", r"sếp", r"nghề", r"thăng", r"ghi nhận"]),
     ("tinh_cam", "Tình cảm & hôn nhân", "tinh_cam", ["Phu Thê"], "tinh_cam",
      [r"người ấy", r"hai người", r"tình cảm", r"vợ", r"chồng", r"bạn đời"]),
-    ("con_cai", "Con cái", "gia_dinh", ["Tử Nữ"], "gia_dinh", [r"(?<!\w)con(?!\s*người)", r"với con", r"trẻ"]),
+    ("con_cai", "Con cái", "gia_dinh", ["Tử Nữ"], "gia_dinh", _TU_CON),
     ("di_lai", "Đi lại & an toàn", "quan_he", ["Thiên Di", "Tật Ách"], "quan_he",
      [r"ra ngoài", r"đi xa", r"đi lại", r"(?<!\w)xe(?!\w)", r"đi đường", r"chân tay", r"thể thao", r"đường xa"]),
     ("giay_to", "Giấy tờ & pháp lý", "quan_he", ["Nô Bộc", "Quan Lộc"], "quan_he",
-     [r"giấy tờ", r"hợp đồng", r"tranh chấp", r"ký", r"đứng tên", r"thị phi", r"giấy"]),
+     [r"hợp đồng", r"tranh chấp", r"(?<!\w)ký giấy", r"đứng tên", r"giấy tờ rõ"]),
     ("suc_khoe", "Sức khoẻ & năng lượng", "suc_khoe", ["Tật Ách"], "suc_khoe",
      [r"sức", r"ngủ", r"khám", r"cơ thể", r"vận động", r"ăn"]),
 ]
@@ -88,9 +89,10 @@ def _chon_hop(chuong: dict | None, tu_khoa: list[str], da_dung: set[str]) -> dic
     """Hộp "nên để ý" của chương khớp từ khoá mảng (ưu tiên hộp cốt lõi), mỗi hộp chỉ dùng cho MỘT mảng; không có → None."""
     if not chuong:
         return None
-    hop = [h for h in chuong.get("hop") or [] if h.get("loai") == "luu_y" and h.get("noi_dung")
+    hop = [h for h in chuong.get("hop") or [] if h.get("loai") == "luu_y" and h.get("noi_dung") and not h.get("it_lien_quan")
            and (h.get("ma_mau") or h.get("tieu_de")) not in da_dung]
-    khop = [h for h in hop if any(re.search(k, (h["tieu_de"] + " " + h["noi_dung"]).lower()) for k in tu_khoa)]
+    khop = [h for h in hop if any(re.search(k, (h["tieu_de"] + " " + h["noi_dung"]).lower()) for k in tu_khoa)
+            and not (tu_khoa is _TU_CON and re.search(r"cha mẹ|sếp|người trên|bề trên", h["tieu_de"].lower()))]
     khop.sort(key=lambda h: 0 if h.get("tham_chieu") == "cot_loi" else 1)
     return khop[0] if khop else None
 
@@ -119,7 +121,7 @@ def dung(bc_chuong: list[dict], mo_dun: str, muc_cung: dict[str, str] | None = N
             if ma == "giay_to":
                 muc = _muc_thap([(muc_mang or {}).get("quan_he"), (muc_mang or {}).get("su_nghiep")])
             if ma == "con_cai":
-                muc = (muc_mang or {}).get("gia_dinh") or muc
+                muc = (muc_mang or {}).get("con_cai") or (muc_mang or {}).get("gia_dinh") or muc
         h = _chon_hop(c, tu_khoa, da_dung)
         # EN-ALL: hộp chọn theo từ khoá TIẾNG VIỆT → bản dịch lấy đúng hộp bản Việt đã chọn (theo mã kiểm chứng)
         m_vi = kh.quyet(("luu_y_mang", mo_dun, ma), h.get("ma_mau") if h else None)
@@ -128,12 +130,15 @@ def dung(bc_chuong: list[dict], mo_dun: str, muc_cung: dict[str, str] | None = N
         o = (kb.get(ma) or {}).get(muc) or {k: L(f"bt_ds.lym.mac_dinh.{k}", v) for k, v in _MAC_DINH.items()}  # KB thiếu ô vẫn chạy
         if h:
             da_dung.add(h.get("ma_mau") or h.get("tieu_de"))
-            viec = h.get("huong_xu_ly") or h.get("loi_khuyen") or o["viec"]
+            viec = viec_goc = h.get("huong_xu_ly") or h.get("loi_khuyen") or o["viec"]
             # SK-2: khung tóm tắt giữ gọn — vế nêu tên bệnh hay gặp chỉ nằm ở chương Sức khoẻ đầy đủ
             viec = re.sub(r"\s+([.;])", r"\1", _skn_bo(viec)).strip()
             viec = viec if viec.endswith(".") else viec + "."
             # thân hộp đã nối sẵn "hướng xử lý" ở cuối → bỏ để không lặp với dòng "Nên làm"
-            than = h["noi_dung"].replace(viec, "").replace(viec.rstrip("."), "").strip()
+            than = h["noi_dung"]
+            for v in (viec_goc, viec_goc.rstrip("."), viec, viec.rstrip(".")):
+                than = than.replace(v, "")
+            than = re.sub(r"\s+", " ", than).strip(" .") + "." if than.strip(" .") else ""
             td = h["tieu_de"].rstrip(".")
             # tiêu đề hộp chỉ thêm khi câu đầu của thân chưa nói cùng ý (tránh "Dễ gánh nhiều. Trong tình cảm, bạn dễ gánh nhiều")
             tu_td = set(re.findall(r"\w+", td.lower()))
