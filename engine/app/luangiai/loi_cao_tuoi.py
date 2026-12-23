@@ -235,7 +235,9 @@ def _them_loi(bc: dict, ns: str) -> None:
                                 ma=f"{tien}.suc_khoe.kham_tuoi_cao.khuyen"))
     vh = ch.get("van_han")
     if vh and isinstance(vh.get("tom_tat"), str) and any(g.get("muc") == "can_chu_dong" for g in vh.get("dong_nam") or []):
-        vh["tom_tat"] = f"{vh['tom_tat']} {them['yen_long']}"
+        cu, vh["tom_tat"] = vh["tom_tat"], f"{vh['tom_tat']} {them['yen_long']}"
+        if (vh.get("doan") or [None])[0] == cu:              # thân bài luôn mở bằng đúng câu tóm tắt (lời mời SAO-2 cắt từ đây)
+            vh["doan"] = [vh["tom_tat"], *vh["doan"][1:]]
     tc = ch.get("tinh_cam")
     if tc and not tc.get("khung_khai"):
         tc["khung_khai"] = them["mot_minh"]
