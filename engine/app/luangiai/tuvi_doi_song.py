@@ -576,6 +576,30 @@ def _hop_muc(ma: str, ten: str, cc: dict, ghep: bool) -> dict:
                 _ma("ds", ma, goc, x["muc"], "manh"), 0.3, loi_khuyen=nen, _cung=ten)
 
 
+_MA_SAO_CUNG = re.compile(r"^ds\.[a-z_]+\.([a-z_]+)\+([a-z_]+)\.(?:sang|ham|binh)\.(manh|vap)$")
+
+
+def _noi_hai_net(hop: list[dict], ds_cung=()) -> None:
+    """RIÊNG-2 — hai chính tinh đồng cung: hộp điểm mạnh của sao này và hộp nên để ý của sao kia đứng cạnh nhau dễ đọc thành
+    bài tự nói ngược ("giữ tiền giỏi" rồi "cuối tháng chẳng còn bao nhiêu"). Hộp nên để ý kết bằng một câu nhắc lại ĐÚNG điểm
+    mạnh ấy thuộc cùng mảng và hai nét thay nhau trội — không đổi tiêu đề, mức, mã (sửa tại chỗ)."""
+    manh: dict[str, set[str]] = {}
+    for h in hop:
+        m = _MA_SAO_CUNG.match(h.get("ma_mau") or "")
+        if m and m.group(3) == "manh" and not h.get("it_lien_quan") and not h.get("tham_chieu"):
+            manh.setdefault(m.group(2), set()).add(m.group(1))
+    for h in hop:
+        m = _MA_SAO_CUNG.match(h.get("ma_mau") or "")
+        if m and m.group(3) == "vap" and not h.get("tham_chieu") and manh.get(m.group(2), set()) - {m.group(1)}:
+            cung = next((t for t in ds_cung if slug(t) == m.group(2)), None)
+            if not cung or cung == "Mệnh":            # chương "Con người bạn": hai nét của chính mình, không gọi là "chuyện …"
+                return
+            h["noi_dung"] = ((h.get("noi_dung") or "") + " " + L(
+                "tvds.hai_net", f"Ở chuyện {_ten(cung)}, nét này đi cùng điểm mạnh nói ở trên: lúc nét này trội, lúc nét kia trội.",
+                mang=_ten(cung))).strip()
+            return
+
+
 def _chuong_cung(ma: str, cung: list[str], cc: dict, hoc: tuple, da_dung: set[str], them_cand=(),
                  chi_phu: dict | None = None, loc: dict | None = None) -> dict:
     ghep = len(cung) > 1
@@ -1161,7 +1185,7 @@ def dong_muoi_nam(ls: dict, cc: dict, nam_am_xem: int, nam_am_sinh: int, gioi_ti
                    "mang": mang, "y": L("tvds.vh.y_nam", f"Năm {nam}, {y_nam}", nam=nam, y=y_nam),
                    "nen_tranh": _sua_menh(nen_tranh),
                    "nen_lam": _sua_menh(nen_lam), "can_cu": cu, "_tac": tac, "_tot": tot, "_gd": gd, "_diem": diem, "_k": k,
-                   "_cln": c_ln})
+                   "_cln": c_ln, "_dh": dh, "_loc": loc["den_cung"], "_ky": ky["den_cung"]})
     for g in ra:
         g["_hop"] = _hop_nam(g)
     return ra
@@ -1192,6 +1216,38 @@ def _hop_nam(g: dict) -> list[dict]:
                        _ma("ds", "van_han", loai, slug(cung), g["_gd"] if g["_gd"] in ("nho", "cao") else ""), 2.5 - 0.01 * k,
                        _vai="thuan", nam=nam, muc=g["muc"]))
     return ra
+
+
+SO_NGAY_NAM_TOI = 75      # RIÊNG-2: còn ≤ 75 ngày tới Tết thì chương "Năm nay" mở bằng hộp năm sắp tới
+
+
+def _hop_nam_toi(dong: list[dict], ngay_xem: dt.date, nho: bool, cao: bool, hoc: tuple) -> list[dict]:
+    """RIÊNG-2 — cuối năm âm lịch người đọc vào để xem NĂM TỚI: thêm một hộp đứng đầu chương "Năm nay", chép đúng dòng năm ấy
+    của chương Mười năm tới (một nguồn: mức, ý chính, nên tránh / nên làm) + câu báo sang giai đoạn mười năm mới khi đổi đại
+    hạn. Không đổi mức nào; chương này vốn nằm sau cổng Sao như chương Mười năm tới."""
+    if len(dong) < 2:
+        return []
+    g0, g = dong[0], dong[1]
+    d, m, y = lunar.lunar_to_solar(1, 1, g["nam"], 0, config.TZ_LICH_AM["viet"])
+    con = (dt.date(y, m, d) - ngay_xem).days
+    if not 0 < con <= SO_NGAY_NAM_TOI:
+        return []
+    nd = g["y"]
+    if g.get("nen_tranh"):
+        nd += L("tvds.vh.nen_tranh", f" Nên tránh: {_thuong_dau(g['nen_tranh'])}.", x=_thuong_dau(g["nen_tranh"]))
+    lc, kc = g.get("_loc"), g.get("_ky")
+    if lc and kc and lc != kc and not (nho and {lc, kc} & set(_CUNG_NGUOI_LON)):
+        nd += " " + L("tvds.nn.nam_toi_mang", f"Mảng dễ có thêm thuận lợi trong năm là {_ten(lc)}; mảng nên nhẹ tay hơn là {_ten(kc)}.",
+                      loc=_ten(lc), ky=_ten(kc))
+    if g.get("_dh") and g["_dh"] != g0.get("_dh"):
+        cd = _kd_tuoi(g["_dh"], nho, cao).get("chu_de") or _ten(g["_dh"])
+        nd += " " + L("tvds.nn.nam_toi_doi_han", f"Cũng từ năm {g['nam']}, bạn bước sang giai đoạn mười năm mới, xoay quanh {cd}.",
+                      nam=g["nam"], cd=cd)
+    huong = L("tvds.vh.nen_lam", f"Nên làm: {_thuong_dau(g['nen_lam'])}.", x=_thuong_dau(g["nen_lam"])) if g.get("nen_lam") else None
+    h = _hop("thoi_diem", L("tvds.nn.nam_toi_td", f"Năm {g['nam']} sắp tới (còn {con} ngày nữa là Tết): {g['nhan_muc']}",
+                            nam=g["nam"], con=con, muc=g["nhan_muc"]),
+             nd, g["can_cu"][:2], _ma("ds", "nam_nay", "nam_toi", g["muc"]), 3.5, loi_khuyen=huong, nam=g["nam"], muc=g["muc"])
+    return _ap_hoc([h], *hoc)[0]
 
 
 def _hop_du_phong(dong: list[dict], hop: list[dict]) -> list[dict]:
@@ -1591,6 +1647,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
             c = _chuong_duong_bay(ls, hoc, nho)
         elif ma == "nam_nay":
             c = _chuong_nam_nay(sinh, ls, cc, vh, ngay_xem, hoc, nam_vh=dong[0] if dong else None, nho=nho, cao=cao)
+            c["hop"][:0] = _hop_nam_toi(dong, ngay_xem, nho, cao, hoc)
         elif ma == "van_han":
             c = _chuong_van_han(dong, vh, ls, hoc, sl, ngay_xem)
         elif ma == "loi_khuyen":
@@ -1636,6 +1693,8 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     hc.dat_hoan_canh_mau(ds, khai)
     # Trục 1: thân hộp không lặp tiêu đề · một mã một hộp đầy đủ · đoạn thân không chép hộp (chỉ cắt câu đã có).
     kh.gon_bao_cao({"cot_loi": cot_loi, "chuong": ds})
+    for c in ds:                                  # RIÊNG-2: trên các hộp CUỐI CÙNG của chương (sau khi cắt, gập)
+        _noi_hai_net(c["hop"], next((cg for m_, _, _, cg in CHUONG if m_ == c["ma"]), ()))
     # NL-1: Tầng 2 (khắc, ly hôn, tai nạn…) chỉ ở thân hộp có căn cứ + việc nên làm, không tới trẻ < 16 — máy lọc lúc chạy.
     _nl = {"cot_loi": cot_loi, "chuong": ds, **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem))}
     kh.chan_tang_2(_nl)

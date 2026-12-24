@@ -610,7 +610,7 @@
       },
       {
         "ma": "cuoi_muon",
-        "khi": "muon",
+        "khi": "muon_tre",
         "loi": "Người duyên đến chậm, ông bà thường khuyên cưới sau tuổi hai mươi tám, ba mươi cho bền."
       },
       {
@@ -1750,6 +1750,14 @@
       "chuong": ["tinh_cam"],
       "tl": "Có, ở cả hai phía: hai người đều coi trọng gia đình thật, nhưng ai cũng có duyên với người ngoài.",
       "gt": "Gắn bó lâu được là nhờ hai người chọn như vậy; duyên bên ngoài là phần tự tới. Hẹn trước với nhau vài điều không làm thì yên hơn. Đây là thế của lá số, không phải việc đã định."
+    },
+    {
+      "cau": "hanh_phuc",
+      "nhan": ["thuan"],
+      "tu_khoa": [],
+      "voi": {"som_muon": ["lan_dan"], "ben": ["muon_moi_ben", "hai_lan_do"]},
+      "tl": "Có, sau khi qua chặng đầu: đường tới hôn nhân của bạn nhiều khúc quanh, còn khi đã yên thì đây là chỗ bạn dựa được.",
+      "gt": "Mảng này có nền tốt, nhưng duyên đến chậm và dễ lỡ một lần. Chọn kỹ và cưới khi đã chín thì phần tốt mới phát ra."
     }
   ],
   "sao_kiem_tien": {

@@ -3,7 +3,7 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-1; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-1; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
@@ -20,6 +20,11 @@
 - [ ] Mở `/phong-thuy`, bấm một ô trên bàn Huyền Không: có "Ba tháng tới ở phía này". Mở `/tarot`, lật lá của ngày: có từ khoá + các nút lĩnh vực.
 - [ ] Còn lại chưa làm: hai tay cạnh nhau (chỉ tay) và số đo ảnh trong bài Nhân tướng — cần ảnh thật để thử; khối "cục lúc xây ↔ vận đang đi" cho nhà ở — cần lời KB mới.
 - [ ] Phần đo chỉ tay trên ảnh em chưa thử được (máy phiên không có ảnh bàn tay thật) — nhờ anh thử trên điện thoại.
+## RIÊNG-2 — bài Tử vi không tự nói ngược (đợt 1, 2026-12-24)
+
+- [ ] Deploy engine trước web. Không migration, không env mới.
+- [ ] Đọc 5 câu lời mới (chờ anh duyệt, đang là nháp): hai câu "hôn nhân hai mặt" ở `tuvi_luan_hoi_kb.json → hai_mat` (mục cuối), và ba câu khuôn của hộp "Năm N sắp tới" + câu "hai nét cùng có" trong `engine/app/luangiai/tuvi_doi_song.py` (`_hop_nam_toi`, `_noi_hai_net`).
+- [ ] Chọn làm tiếp đợt 2 (sắp lại trang, hỏi hoàn cảnh ở màn đầu) và đợt 3 (bước ngoặt đổi đại hạn, "hai lá số giống và khác ở đâu", "chạm vào sao").
 ## MENU-HN — menu "Bản thân" trỏ thẳng /hom-nay (2026-12-24)
 
 - [ ] Deploy web và CMS (không cần engine, không migration Supabase, không env mới). CMS tự chạy migration dữ liệu `menu_hn_ban_than` lúc deploy.

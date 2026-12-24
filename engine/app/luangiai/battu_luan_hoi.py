@@ -596,6 +596,8 @@ def ap(ds_chuong: list[dict], pt: dict, cm: dict, dong: list[dict], tgb: list[di
         if ch == "tinh_cam":
             if nhan_som_muon(pt) != "som_thuan":
                 dk.add("muon")
+                if pt.get("tuoi", 0) < 28:          # RIÊNG-2 (như Tử vi)
+                    dk.add("muon_tre")
             dk.add(nhan["ben"])
         elif ch == "gia_dinh":
             if nq["con"]["muc"] == "can_chu_dong":

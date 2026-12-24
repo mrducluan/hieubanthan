@@ -1834,6 +1834,7 @@
     },
     {
       "id": "yb.sao.khong_kiep_nam_kinh_doanh",
+      "mang_nam_cham": "tien_bac",
       "loai": "thoi_diem",
       "dieu_kien": {
         "sao_mot_trong": [
@@ -1886,6 +1887,7 @@
     },
     {
       "id": "yb.sao.hoa_linh_nam_cong_su",
+      "mang_nam_cham": "su_nghiep",
       "loai": "thoi_diem",
       "dieu_kien": {
         "sao_mot_trong": [
