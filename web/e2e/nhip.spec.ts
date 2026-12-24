@@ -55,9 +55,9 @@ test("mã thẻ ngày giả: không lời mời, ảnh mặc định, không l�
   expect((await request.get(`/og/ngay?ma=${gia}`)).status()).toBe(200);
 });
 
-test("/ban-than: Nhịp của bạn — tháng tới, năm còn N ngày, năm tới khớp engine", async ({ page, request }) => {
+test("Hôm nay, nhịp Tuần & tháng: Nhịp của bạn — tháng tới, năm còn N ngày, năm tới khớp engine", async ({ page, request }) => {
   await napHoSo(page);
-  await page.goto("/ban-than");
+  await page.goto("/hom-nay#tuan-thang");   // HN-GOP: nhịp tháng / năm dời từ /ban-than sang nhịp này
   const api = await (await request.post("/api/thanso/nhip", { data: SINH })).json();
   const k = page.getByTestId("nhip-ca-nhan");
   await expect(k).toBeVisible();

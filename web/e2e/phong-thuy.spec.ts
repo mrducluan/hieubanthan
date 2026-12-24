@@ -226,6 +226,7 @@ test("KC-2: hồ sơ nhà lưu trên máy sau khi đọc → Hôm nay có thẻ 
     await thuan.getByRole("button", { name: "Nhắc tôi hôm đó" }).click();
   }
   await page.goto("/hom-nay");
+  await page.getByTestId("nhip-tab-tuan").click();   // HN-GOP: thẻ nhà theo tháng ở nhịp Tuần & tháng
   const the = page.getByTestId("thang-nay-nha");
   await expect(the).toBeVisible();
   await expect(the).toContainText("phía cửa Nam");

@@ -46,7 +46,7 @@ test("Hôm nay: Việc 0 đồng tuần này từ hồ sơ nhà, bấm Đã làm
     localStorage.setItem("hbt.nha.v1", JSON.stringify({ v: 1, huong: "Nam", theo: "cua", thanh_vien: [],
       bo_cuc: { dau_hieu: ["guong_giuong", "xa_ngang"] }, cap_nhat_luc: new Date().toISOString() }));
   });
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");   // HN-GOP: việc tuần ở nhịp Tuần & tháng
   const the = page.getByTestId("viec-tuan");
   await expect(the).toContainText("Giường, bàn dưới xà ngang");        // còn dấu hiệu veto → ưu tiên veto
   await expect(the.getByRole("link", { name: "Vì sao nên làm →" })).toHaveAttribute("href", "/phong-thuy/dau-hieu/giuong-ban-duoi-xa-ngang");
@@ -75,6 +75,6 @@ test("Hôm nay: Việc tuần tính cả dấu hiệu suy từ vị trí phòng 
     localStorage.setItem("hbt.nha.v1", JSON.stringify({ v: 1, huong: "Nam", theo: "cua", thanh_vien: [],
       bo_cuc: { vi_tri: { ve_sinh: "Trung cung" }, dau_hieu: ["guong_giuong"] }, cap_nhat_luc: new Date().toISOString() }));
   });
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");
   await expect(page.getByTestId("viec-tuan")).toContainText("Nhà vệ sinh ở giữa nhà");
 });

@@ -3,7 +3,7 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — RIÊNG-2; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — RIÊNG-2; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
@@ -14,6 +14,30 @@
 - [ ] Deploy engine trước web. Không migration, không env mới.
 - [ ] Đọc 5 câu lời mới (chờ anh duyệt, đang là nháp): hai câu "hôn nhân hai mặt" ở `tuvi_luan_hoi_kb.json → hai_mat` (mục cuối), và ba câu khuôn của hộp "Năm N sắp tới" + câu "hai nét cùng có" trong `engine/app/luangiai/tuvi_doi_song.py` (`_hop_nam_toi`, `_noi_hai_net`).
 - [ ] Chọn làm tiếp đợt 2 (sắp lại trang, hỏi hoàn cảnh ở màn đầu) và đợt 3 (bước ngoặt đổi đại hạn, "hai lá số giống và khác ở đâu", "chạm vào sao").
+## HN-HOI — ô "định làm gì, đang thắc mắc gì" dẫn tới nơi có lời giải (2026-12-24)
+
+- [ ] **Deploy engine trước, rồi web** (không migration, không env mới). Engine cũ thì web chỉ không hiện khối.
+- [ ] Mở `hieuban.com/hom-nay`, gõ vào ô "Hôm nay bạn định làm gì, đang thắc mắc gì?" một câu hỏi (vd "Tôi có nên đổi việc không?") → dưới ô hiện khối "Lời giải cho điều bạn hỏi nằm ở đây" với các lối sang từng môn; bấm "Hỏi một quyết định" thì trang Cố vấn đã điền sẵn câu.
+- [ ] Đọc thử nhãn các lối: đều là chữ sẵn có của sổ ý định chung (`y_dinh_chung.json`), em không viết câu mới. Tiêu đề ô sửa được ở CMS "Trang website" → /hom-nay → "Tiêu đề mục ý định" (nếu anh đã sửa tay ở CMS thì chữ cũ vẫn giữ).
+- [ ] Sau deploy xem PostHog `cross_cta_clicked{tu=hom_nay_hoi}` theo `den`.
+
+## HN-NL — khối "Hôm nay nên làm, nên cân nhắc" (2026-12-23)
+
+- [ ] **Deploy engine trước, rồi web** (không migration, không env mới). Engine cũ thì web chỉ không hiện khối.
+- [ ] Mở `hieuban.com/hom-nay`: dưới thẻ ngày có khối "Hôm nay nên làm, nên cân nhắc" — mỗi dòng ghi nguồn (Thần số / Lịch), ba dòng đầu hiện sẵn, bấm "Xem thêm" ra phần còn lại.
+- [ ] Đọc thử vài ngày xem lời có hợp không: lời dòng Thần số là câu `cach_lam` sẵn có của kho `thanso_hom_nay` (em không viết câu mới); dòng Lịch là câu của trang ngày.
+- [ ] Sau deploy xem PostHog `chart_interacted{kind=nen_lam_them}`.
+- [x] Ô "Hôm nay bạn đang thắc mắc gì?": đã làm ở HN-HOI (mục trên).
+
+## HN-GOP — /ban-than gộp vào /hom-nay, ba nhịp (2026-12-23)
+
+- [ ] Deploy web (không cần engine, không migration, không env mới).
+- [ ] Mở `hieuban.com/hom-nay` trên điện thoại: dải tên + bốn con số, ba tab, thẻ ngày kiểu mặt số (kim quay tới số hôm nay). Bấm "Tuần & tháng", "Về tôi" xem đủ khối.
+- [ ] Mở `hieuban.com/ban-than`: phải tự chuyển sang `/hom-nay#ve-toi`.
+- [ ] Bấm một thông báo nhắc cũ (hoặc mở `/hom-nay#tuan-nay`): phải mở đúng nhịp "Tuần & tháng".
+- [ ] Xem PostHog 30 ngày: `hub_viewed` so với lượt xem `/hom-nay` (em chưa có số), và sau deploy `chart_interacted{kind=nhip_doi}` theo `muc`.
+- [ ] Quyết: có đổi mục menu "Bản thân" (code + CMS, cần migration Payload) sang trỏ thẳng `/hom-nay` không. Hiện vẫn trỏ `/ban-than` và đi qua chuyển hướng.
+- [x] Khối "Nên làm · nên cân nhắc": đã làm ở HN-NL (mục trên).
 
 ## SOAT-V2 — trọng tài bằng phiếu, phiếu cho người rành nghề (2026-12-23)
 

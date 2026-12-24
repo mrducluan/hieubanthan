@@ -48,18 +48,78 @@ test("API từ chối đầu vào lạ / ngày không tồn tại; nhận ngày 
   expect((await r.json()).ngay_xem).toBe(mai);
 });
 
-test("Bản thân có lối vào Hôm nay", async ({ page }) => {
+test("HN-GOP: /ban-than chuyển hướng về nhịp 'Về tôi' của Hôm nay; ô 'Hôm nay của bạn' đổi nhịp tại chỗ", async ({ page }) => {
   await napHoSo(page);
+  const r = await page.request.get("/ban-than", { maxRedirects: 0 });
+  expect(r.status()).toBe(308);
+  expect(r.headers().location).toBe("/hom-nay#ve-toi");
+  expect((await page.request.get("/ban-than/bai-da-luu", { maxRedirects: 0 })).status()).toBe(200);   // trang con giữ nguyên
   await page.goto("/ban-than");
-  await page.getByTestId("lien-ket-hom-nay").click();
-  await expect(page).toHaveURL(/\/hom-nay$/);
+  await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);
+  await expect(page.getByTestId("nhip-tab-toi")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+  await page.getByTestId("ban-than-loi-di").getByRole("link", { name: /Hôm nay của bạn/ }).click();
+  await expect(page.getByTestId("nhip-tab-hom_nay")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("the-hom-nay")).toBeVisible();
+  await expect(page.getByTestId("the-danh-tinh")).toBeHidden();
+});
+
+test("HN-GOP: ba nhịp — mặt số khớp số engine, dải danh tính mở 'Về tôi', neo #tuan-nay mở nhịp tuần, bàn phím đổi nhịp", async ({ page, request }) => {
+  await napHoSo(page);
+  await page.goto("/hom-nay");
+  const ngay = await page.evaluate(() => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+  const hn = (await (await request.post("/api/thanso/hom-nay", { data: { ngay: 17, thang: 5, nam: 1990, ngay_xem: ngay } })).json()) as { ngay_ca_nhan: { so: number } };
+  const lg = (await (await request.post("/api/thanso/luan-giai", { data: { ho_ten: ["Nguyễn Đức Luân"], ngay: 17, thang: 5, nam: 1990, quy_uoc_duong_doi: "tung_phan" } })).json()) as { cac_vi_tri: { vi_tri: string; gia_tri: number }[] };
+  const mat = page.getByTestId("mat-so-ngay");
+  await expect(mat).toHaveAttribute("data-so", String(hn.ngay_ca_nhan.so));
+  await expect(page.getByTestId("so-ngay-ca-nhan")).toHaveText(String(hn.ngay_ca_nhan.so));
+  await expect(page.getByTestId("mat-so-kim")).toHaveAttribute("data-goc", String((hn.ngay_ca_nhan.so % 9) * 40));
+  // Bốn con số trên dải danh tính và dòng chú thích = đúng số engine trả (web không tính, không rút gọn).
+  const bon = lg.cac_vi_tri.filter((v) => ["duong_doi", "su_menh", "linh_hon", "nhan_cach"].includes(v.vi_tri)).map((v) => String(v.gia_tri));
+  await expect(page.getByTestId("dai-so").locator("b")).toHaveText(bon);
+  await expect(page.getByTestId("mat-so-chu-thich").locator("b")).toHaveText(bon);
+  // Chấm trên vòng: mỗi số 1–9 khác số hôm nay một chấm.
+  const canCham = [...new Set(lg.cac_vi_tri.map((v) => v.gia_tri).filter((n) => n >= 1 && n <= 9 && n !== hn.ngay_ca_nhan.so))];
+  await expect(mat.getByTestId("mat-so-cham")).toHaveCount(canCham.length);
+  // Nhịp chưa mở thì chưa dựng; mở rồi thì giữ.
+  await expect(page.getByTestId("nhip-tuan")).toHaveCount(0);
+  await page.getByTestId("nhip-tab-hom_nay").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("nhip-tab-tuan")).toHaveAttribute("aria-selected", "true");
+  await expect(page).toHaveURL(/#tuan-thang$/);
+  await expect(page.getByTestId("tuan-cua-toi")).toBeVisible();
+  await expect(page.getByTestId("thang-nam")).toBeVisible();
+  await expect(page.getByTestId("the-hom-nay")).toBeHidden();
+  await page.getByTestId("dai-danh-tinh").click();
+  await expect(page).toHaveURL(/#ve-toi$/);
+  await expect(page.getByTestId("bay-cach-nhin")).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+  // Link neo của khối ở nhịp khác (thông báo sáng thứ Hai mở /hom-nay#tuan-nay).
+  await page.goto("/hom-nay#tuan-nay");
+  await expect(page.getByTestId("nhip-tab-tuan")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("tuan-cua-toi")).toBeVisible();
+  const sk = await page.evaluate(() => (window as unknown as { __hbt_su_kien?: Record<string, unknown>[] }).__hbt_su_kien ?? []);
+  expect(sk.filter((e) => e.kind === "nhip_doi").map((e) => e.muc)).toEqual(["tuan", "toi"]);   // hai lần người dùng đổi; mở bằng neo không ghi thêm
+});
+
+test("HN-GOP (điện thoại 390px): ba nhịp không tràn ngang, tab cao ≥ 44px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await napHoSo(page);
+  for (const neo of ["", "#tuan-thang", "#ve-toi"]) {
+    await page.goto(`/hom-nay${neo}`);
+    await expect(page.getByTestId("thanh-nhip")).toBeVisible();
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  for (const b of await page.getByTestId("thanh-nhip").getByRole("tab").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 
 test("HN-2: chọn ý định + gõ câu → engine trả nhịp, cách làm, câu tự soi; chỉ mã ý định được nhớ/đo", async ({ page }) => {
   await napHoSo(page);
   await page.goto("/hom-nay");
   const khoi = page.getByTestId("y-dinh");
-  await expect(khoi.getByRole("heading", { name: "Hôm nay bạn định làm gì?" })).toBeVisible();
+  await expect(khoi.getByRole("heading", { name: "Hôm nay bạn định làm gì, đang thắc mắc gì?" })).toBeVisible();
   await khoi.getByRole("button", { name: "Việc ở chỗ làm" }).click();
   await khoi.getByLabel("Dự định hôm nay").fill("tối nay đi tập gym với Nguyễn Văn B");
   await khoi.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
@@ -154,7 +214,7 @@ test("DC-MB: có hồ sơ cửa hàng trên máy → thẻ 'Tháng này cửa h�
   await page.addInitScript((v) => localStorage.setItem("hbt.mat_bang.v1", v),
     JSON.stringify({ v: 1, loai_hinh: "cua_hang", do_huong: 180, cach_nam: "khong_ro" }));
   const yc = page.waitForRequest((r) => r.url().includes("/api/phongthuy/thang-nay") && r.method() === "POST");
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");
   const body = (await yc).postDataJSON() as Record<string, unknown>;
   expect(body).toEqual({ huong_do: 180 });
   const the = page.getByTestId("thang-nay-cua-hang");
@@ -173,7 +233,7 @@ test("DC-MB: hồ sơ cửa hàng biết năm xây → gửi năm xây", async (
   await page.addInitScript((v) => localStorage.setItem("hbt.mat_bang.v1", v),
     JSON.stringify({ v: 1, loai_hinh: "cua_hang", do_huong: 90, cach_nam: "khoang", nam_xay: 2010 }));
   const yc = page.waitForRequest((r) => r.url().includes("/api/phongthuy/thang-nay") && r.method() === "POST");
-  await page.goto("/hom-nay");
+  await page.goto("/hom-nay#tuan-thang");
   expect((await yc).postDataJSON()).toEqual({ huong_do: 90, nam_xay: 2010 });
   await expect(page.getByTestId("thang-nay-cua-hang")).toBeVisible({ timeout: 15000 });
 });
@@ -195,3 +255,64 @@ test("CN-BV: hồ sơ cửa hàng + gần Lập xuân → thẻ 'khu giữ yên 
   await expect(the).toContainText("Phía cửa Bắc nằm trong khu giữ yên năm 2027");
 });
 
+
+// HN-NL — khối "Hôm nay nên làm, nên cân nhắc": web chỉ vẽ danh sách engine trả (nhịp ý định × ngày cá nhân + việc lịch).
+test("HN-NL: khối nên làm / nên cân nhắc khớp engine, ba dòng hiện sẵn, phần còn lại gập", async ({ page }) => {
+  await napHoSo(page);
+  const cho = page.waitForResponse((r) => r.url().includes("/api/thanso/hom-nay") && r.request().method() === "POST" && r.ok());
+  await page.goto("/hom-nay");
+  const the = await (await cho).json();
+  const nl = the.nen_lam as { nen: { ten: string; loi: string; nhan_nguon: string }[]; can_nhac: { ten: string }[]; luu_y: string };
+  expect(nl.nen.length + nl.can_nhac.length).toBeGreaterThan(0);
+  const khoi = page.getByTestId("nen-lam");
+  await expect(khoi.getByRole("heading", { name: "Hôm nay nên làm, nên cân nhắc" })).toBeVisible();
+  for (const [loai, ds] of [["nen", nl.nen], ["can_nhac", nl.can_nhac]] as const) {
+    if (!ds.length) continue;
+    const cot = page.getByTestId(`nen-lam-${loai}`);
+    await expect(cot.getByTestId("nen-lam-dong").first()).toContainText(ds[0]!.ten);
+    await expect(cot.locator("> ul").getByTestId("nen-lam-dong")).toHaveCount(Math.min(3, ds.length));
+    if (ds.length > 3) {
+      await expect(cot.getByTestId("nen-lam-dong").nth(3)).toBeHidden();
+      await cot.getByTestId(`nen-lam-them-${loai}`).click();
+      await expect(cot.getByTestId("nen-lam-dong")).toHaveCount(ds.length);
+      await expect(cot.getByTestId("nen-lam-dong").nth(3)).toBeVisible();
+    }
+  }
+  await expect(khoi).toContainText(nl.nen[0]?.loi ?? nl.can_nhac[0]!.ten);
+  await expect(khoi).toContainText(nl.luu_y);
+  // 390px: không tràn ngang.
+  await page.setViewportSize({ width: 390, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+// HN-HOI — ô "đang thắc mắc gì": câu hỏi gõ ở ô Hôm nay → engine trả lối tới nơi có lời giải; web chỉ vẽ.
+test("HN-HOI: gõ một câu hỏi → khối lối giải; lối 'Hỏi một quyết định' điền sẵn câu, không qua URL; câu khủng hoảng không có lối", async ({ page }) => {
+  await napHoSo(page);
+  await page.goto("/hom-nay");
+  const cau = "Tôi có nên đổi việc không?";
+  await page.getByLabel("Dự định hôm nay").fill(cau);
+  const cho = page.waitForResponse((r) => r.url().includes("/api/thanso/hom-nay") && r.request().method() === "POST" && r.ok());
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  const the = await (await cho).json();
+  expect(JSON.stringify(the)).not.toContain(cau);                     // engine không trả lại câu gõ
+  const lg = page.getByTestId("loi-giai");
+  await expect(lg).toBeVisible();
+  await expect(lg).toHaveAttribute("data-ma", "cong_viec");
+  const loi = lg.getByTestId("loi-giai-loi");
+  await expect(loi).toHaveCount(the.loi_giai.loi.length);
+  const dau = loi.first();
+  await expect(dau).toHaveAttribute("data-mo-dun", "co_van");
+  for (const a of await loi.all()) expect(await a.getAttribute("href")).toMatch(/^\/[^?]*$|^\/[a-z-]+\?[a-z_]+=[a-z_]+$/);   // câu không lên URL
+
+  await page.getByLabel("Dự định hôm nay").fill("mình không muốn sống nữa");
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  await expect(page.getByTestId("ho-tro")).toBeVisible();
+  await expect(page.getByTestId("loi-giai")).toHaveCount(0);
+
+  // Lối "Hỏi một quyết định": câu đi qua bộ nhớ phiên, trang Cố vấn điền sẵn (không tự gửi), URL không mang câu.
+  await page.getByLabel("Dự định hôm nay").fill(cau);
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  await page.getByTestId("loi-giai").getByTestId("loi-giai-loi").first().click();
+  await expect(page).toHaveURL(/\/co-van$/);
+  await expect(page.getByTestId("co-van-o-cau-hoi")).toHaveValue(cau);
+});

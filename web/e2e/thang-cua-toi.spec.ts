@@ -168,10 +168,9 @@ test("thẻ 'Tháng của tôi': máy chủ ký (engine tính tháng cá nhân) 
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await napHoSo(page);
   await page.addInitScript((nk) => { (navigator as unknown as { share?: unknown }).share = undefined; localStorage.setItem("hbt.nhat_ky.v1", nk); }, nhatKyThangTruoc(HO_SO_MAU, 5));
-  await page.goto("/ban-than");
+  await page.goto("/hom-nay");   // HN-GOP: tổng kết tháng chỉ còn ở nhịp Hôm nay (nhịp Về tôi không lặp)
   const tk = page.getByTestId("tong-ket-thang");
   await expect(tk).toBeVisible({ timeout: 45_000 });
-  await expect(tk.getByTestId("tong-ket-thang-nay")).toHaveCount(0);   // Bản thân đã có nhịp tháng này ở khối trên
   await tk.getByTestId("tong-ket-chia-se").click();
   await page.getByTestId("hop-chia-se").getByTestId("kenh-chep").click({ timeout: 20_000 });   // HCS-1: hộp chia sẻ chung
   await expect(page.getByTestId("bao-chia-se")).toBeVisible();

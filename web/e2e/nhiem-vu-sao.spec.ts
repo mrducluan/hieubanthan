@@ -12,7 +12,7 @@ async function moBanThan(page: Page) {
   await napHoSo(page);
   await page.goto("/ban-than");
   // Lần đầu biên dịch /ban-than ở dev có thể chậm.
-  await expect(page.getByTestId("lien-ket-hom-nay")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 45_000 });
 }
 
 test("chưa bật tài khoản: API báo tai_khoan=false, /ban-than không hiện hộp nhiệm vụ", async ({ page, request }) => {
@@ -37,7 +37,7 @@ test("khách, thưởng đang bật: ba nhiệm vụ + mời đăng nhập qua h
   await expect(thoai).toHaveAttribute("data-can", "dang_nhap");
   await expect(thoai).toContainText("Đăng nhập để nhận Sao");
   await expect(thoai.getByTestId("qua-dang-nhap")).toContainText("nhận ngay 10 Sao");
-  await expect(page.getByTestId("sao-dang-nhap")).toHaveAttribute("href", /\/dang-nhap\?tiep=%2Fban-than/);
+  await expect(page.getByTestId("sao-dang-nhap")).toHaveAttribute("href", /\/dang-nhap\?tiep=%2Fhom-nay/);
 });
 
 test("khách, thưởng đang tắt: không hiện hộp (không hứa Sao chưa phát)", async ({ page }) => {
@@ -83,7 +83,7 @@ test("đã đăng nhập, thưởng tắt: vẫn hiện tiến độ, không có
   await expect(page.getByRole("button", { name: /Nhận \d+ Sao/ })).toHaveCount(0);
   sanSang = false;
   await page.reload();
-  await expect(page.getByTestId("lien-ket-hom-nay")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 45_000 });
   await page.waitForTimeout(500);
   await expect(hop).toHaveCount(0);
 });

@@ -182,10 +182,15 @@ test("Máy tính: thẻ ngày và Ba lá cùng hàng; lật đủ ba không đ�
   await page.goto("/hom-nay");
   for (const m of ["tarot", "so", "thoi_khac"]) await page.getByTestId(`ba-la-${m}`).click();
   await expect(page.getByTestId("ba-la-ghep")).toBeVisible();
-  const [the, la, yd] = await Promise.all(["the-hom-nay", "ba-la", "y-dinh"].map(async (t) => (await page.getByTestId(t).boundingBox())!));
-  expect(Math.abs(the!.y - la!.y)).toBeLessThan(3);
+  const [the, la, nl] = await Promise.all(["the-hom-nay", "ba-la", "nen-lam"].map(async (t) => (await page.getByTestId(t).boundingBox())!));
+  // Buổi sáng (đồng hồ máy) cột Ba lá có nhãn "Bây giờ" phía trên → so mép trên của CỘT, không phải của khối Ba lá.
+  const cotBen = (await page.getByTestId("ba-la").locator("xpath=..").boundingBox())!;
+  expect(Math.abs(the!.y - cotBen.y)).toBeLessThan(3);
   expect(la!.x).toBeGreaterThan(the!.x + the!.width);
-  expect(yd!.y - (the!.y + the!.height)).toBeLessThan(40);
+  // HN-NL: ngay dưới thẻ ngày là khối "nên làm, nên cân nhắc", rồi tới ô ý định — không khoảng trống.
+  expect(nl!.y - (the!.y + the!.height)).toBeLessThan(40);
+  const yd = (await page.getByTestId("y-dinh").boundingBox())!;
+  expect(yd.y - (nl!.y + nl!.height)).toBeLessThan(40);
 });
 
 test("Buổi tối: ý định chọn từ sớm của hôm nay được hỏi 'Hôm nay thế nào?' — hàm nenHoi", () => {
