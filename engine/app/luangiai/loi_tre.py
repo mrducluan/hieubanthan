@@ -108,6 +108,12 @@ def _hop(h: dict, khoa: tuple) -> dict:
     h = _chuoi(h)
     if isinstance(h.get("lop"), list):       # hộp tháng của Thời gian tới: hàng cách xem còn chuyện người lớn thì bỏ hàng ấy
         h["lop"] = [x for i, x in enumerate(h["lop"]) if not _q(khoa + ("lop", i), con_nguoi_lon(x.get("loi")) or con_nguoi_lon(x.get("tieu")))]
+    if ".tong_hop." in (h.get("ma_mau") or ""):
+        # RIÊNG-2: hộp GOM ("Ba việc nên làm"…) chỉ bỏ CÂU lệch tuổi, giữ hộp — gập cả hộp thì cha mẹ mất luôn hai việc hợp tuổi
+        con = {k: _cau(h[k]) for k in ("noi_dung", "huong_xu_ly") if isinstance(h.get(k), str)}
+        if _q(khoa + ("gom",), bool((con.get("noi_dung") or "").strip()) and not con_nguoi_lon(h.get("tieu_de"))):
+            h.update(con)
+            return h
     if _q(khoa, any(con_nguoi_lon(h.get(k)) for k in _TRUONG_HOP if isinstance(h.get(k), str))):
         h["it_lien_quan"] = True
     return h

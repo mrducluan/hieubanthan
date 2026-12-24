@@ -42,7 +42,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
-import { tenGoi, useHoSo } from "@/lib/hoso";
+import { tenChao, tenGoi, useHoSo } from "@/lib/hoso";
 import { BauTroiThangNay } from "@/components/chiem-tinh/BauTroiThangNay";
 import { ghi } from "@/lib/do-luong";
 import { NutChiaSeNgay } from "@/components/chia-se/NutChiaSeNgay";
@@ -412,7 +412,7 @@ export function HomNay() {
           <div className="flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:items-start">
           <div className="contents lg:col-span-7 lg:flex lg:flex-col lg:gap-5" data-testid="cot-chinh">
           <Card id="the-hom-nay" data-neo className="ktt-san order-1 scroll-mt-24 space-y-4" data-testid="the-hom-nay">
-            <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenGoi(hoSo)}, hôm nay là</>}</p>
+            <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenChao(hoSo)}, hôm nay là</>}</p>
             <h2 className="sr-only">{h("the.ngay_cn")}{the.ngay_ca_nhan.so}</h2>
             <MatSoNgay so={the.ngay_ca_nhan.so} nhan={h("mat.nhan")} cacSo={cacSo} aria={h("mat.aria", { so: String(the.ngay_ca_nhan.so) })}
               vien={the.thang_ca_nhan?.so && the.nam_ca_nhan?.so ? h("mat.vien", { thang: String(the.thang_ca_nhan.so), nam: String(the.nam_ca_nhan.so) }) : undefined} />

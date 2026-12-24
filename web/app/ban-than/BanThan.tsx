@@ -25,7 +25,7 @@ import { DieuDaXacNhan } from "@/components/ban-than/DieuDaXacNhan";
 import { TheDanhTinh } from "@/components/than-so/TheDanhTinh";
 import { BanDoTomTat } from "@/components/than-so/BanDoTomTat";
 import { useBaiDoc } from "@/lib/bai-doc";
-import { tenGoi, useHoSo } from "@/lib/hoso";
+import { tenChao, useHoSo } from "@/lib/hoso";
 import { useGiaDinh } from "@/lib/gia-dinh";
 import { useKyUc } from "@/lib/ky-uc";
 import { useQuyUocDD } from "@/lib/quy-uoc-dd";
@@ -91,7 +91,7 @@ export function BanThan({ veHomNay }: { /** Ô "Hôm nay của bạn": đổi sa
     <div className="space-y-12">
       <section aria-labelledby="muc-chao">
         <p className="eyebrow">{c("bt.eyebrow")}</p>
-        <h2 id="muc-chao" className="mt-2 text-3xl">{c("bt.chao", { ten: tenGoi(hoSo) })}</h2>
+        <h2 id="muc-chao" className="mt-2 text-3xl">{c("bt.chao", { ten: tenChao(hoSo) })}</h2>
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-stretch">
           <TheDanhTinh kq={kq} tenHienThi={hoSo.ho_ten} className="h-full"
             chan={<ChiaSeTheHoSo hoSo={hoSo} soDuongDoi={kq.cac_vi_tri[0]?.gia_tri} matSauMo={matSau} onMatSau={() => setMatSau(true)} />} />
