@@ -20,6 +20,7 @@ import {
 import type { ChartInputVao, LaSoOutputT, LuuNguyetOutputT, PhaiLuuNguyet, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { KhungChat } from "@/components/hoi/KhungChat";
 import { HanhDongTrucQuan } from "@/components/hoi/TrucQuan";
+import { HaiLaSo } from "@/components/chan-dung/HaiLaSo";
 import { CuoiBaiDoc, MocDocXong, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { TruongPhai, type ThangNhuan } from "@/components/huyen-hoc/TruongPhai";
 import { CachCuc } from "@/components/huyen-hoc/CachCuc";
@@ -326,6 +327,8 @@ export function TuVi() {
                   <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
                   {/* TV-UI3: mốc "đọc xong" (Gate 1) ở ngay cuối bài luận; góp ý + "Đọc tiếp về bạn" xuống cuối trang, sau hỏi đáp. */}
                   <MocDocXong moDun="tuvi" />
+                  {/* D3: hai lá số của cùng người đặt cạnh nhau (chỉ mức engine đã chấm) — ngay sau bài luận. */}
+                  <HaiLaSo moDun="tuvi" />
                 </section>
               )}
 
@@ -427,7 +430,7 @@ export function TuVi() {
                 <div ref={chiTietRef} id="chi-tiet-cung" className="scroll-mt-20">
                   <ChiTietCung ls={ls} chi={chiChon} phai={phaiDoSang} vanHan={lop.dai_han || lop.luu_nien ? vh : null} lop={lop}
                     hanSao={vh && vh.nam_xem === namXem ? vh : null} onHoi={hoi} onDienCau={dienCau} onChonCung={xemCung} chiDangDi={dangDi?.chi}
-                    laSo={!khongBietGio ? laSoGocChuan : null} namXem={namXem} />
+                    laSo={!khongBietGio ? laSoGocChuan : null} namXem={namXem} hienSach={!nt} />
                 </div>
 
                 {/* TẦNG 5: Lưu Nguyệt 12 Tháng & Sub-Tab 4 Công Cụ Chuyên Sâu */}

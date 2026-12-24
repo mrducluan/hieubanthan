@@ -187,6 +187,7 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "hinh.hoa": "hoa",
     # EN-ALL GĐ 4 (agent D) — lá số Tử vi: dict nghĩa sao nhỏ theo MÃ tên sao (khoá), giá trị là lời của bản phủ.
     "nghia_sao_nho": "sao_nho",
+    "vai_tro_sao": "sao_nho",      # D3: vai trò sao trong cung — cùng kiểu khoá MÃ tên sao
     # EN-ALL GĐ 5 — Phong thuỷ (mệnh quái, đo hướng, bố cục, Huyền Không, cung phi, Nhà của bạn): quái, hướng, sơn, du niên,
     # nhóm Đông/Tây, sao bay, cục, trạng thái sao — web dùng làm khoá (la bàn tô hướng, sơ đồ nhà theo phương, bàn 9 cung).
     "quai": "quai", "menh_quai": "quai", "quai_nam": "quai", "quai_nu": "quai", "nhom": "nhom_trach", "nhom_nam": "nhom_trach",

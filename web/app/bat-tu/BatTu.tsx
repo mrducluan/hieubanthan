@@ -14,6 +14,7 @@ import {
   Download, Layers, MessageCircleQuestion, Moon, ScrollText, Sparkles, TableProperties,
 } from "lucide-react";
 import { KhungChat } from "@/components/hoi/KhungChat";
+import { HaiLaSo } from "@/components/chan-dung/HaiLaSo";
 import { CuoiBaiDoc, MocDocXong, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { BangTuTru, DaiVanLuuNien, DungThan, NguGiacNguHanh, VongDiaChi } from "@/components/huyen-hoc/BatTuTrucQuan";
 import { DauMang } from "@/components/huyen-hoc/KhungMang";
@@ -224,6 +225,8 @@ export function BatTu() {
           </CachChinhBatTu.Provider>
           {/* Mốc "đọc xong" (Gate 1) ở ngay sau bài luận; góp ý + "Đọc tiếp về bạn" để CUỐI TRANG (sau hỏi đáp). */}
           <MocDocXong moDun="battu" />
+          {/* D3: hai lá số của cùng người đặt cạnh nhau (chỉ mức engine đã chấm) — ngay sau bài luận. */}
+          <HaiLaSo moDun="battu" />
         </section>
       )}
 
