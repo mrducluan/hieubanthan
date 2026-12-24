@@ -5,6 +5,7 @@
 //  Tầng 3: Bản đồ lá số Bát tự tương tác (Bánh xe đời & Năm hành)
 //  Tầng 4: Bảng Tứ trụ chuyên sâu (gập sẵn, nhớ trạng thái mở) + Sách xưa
 //  Tầng 5: Hỏi đáp Bát tự chiếm trọn chiều ngang ở cuối trang.
+import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -198,6 +199,9 @@ export function BatTu() {
                 <span className="text-xs text-fg-faint">{cb("nut.doc_luan_giai_phu")}</span>
               </div>
             </div>
+
+            {/* UI-D2: hỏi hoàn cảnh ngay sau lời mở đầu, trước mọi chương (bài tự đọc lại khi lưu). */}
+            {laSo && <HoiHoanCanhNhanh moDun="battu" />}
 
             {/* TẦNG 1b: Trục "Bây Giờ" Bát Tự + Dụng Thần Song Song + 12 Lưu Nguyệt Thập Thần */}
             <TrucBayGioBatTu

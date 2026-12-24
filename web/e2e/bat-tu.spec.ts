@@ -192,9 +192,12 @@ test("BT-UI3b điện thoại: nút nổi không che lối tắt ở màn đầu
   await ml.getByTestId("lg-muc-luc-nut").click();
   await expect(ml.getByRole("link")).toHaveCount(13);
   // Câu hỏi "Điều này có đúng với bạn?" chỉ còn cho trình đọc màn hình; hai nút vẫn đủ lớn.
-  const kc = page.getByTestId("lg-cot-loi").getByTestId("kiem-chung").first();
+  // UI-D2: hai nút nhỏ canh phải (hình 32px), vùng chạm vẫn ≥ 44px nhờ lớp `vung-cham`.
+  const kc = page.getByTestId("luan-giai-toan-bo").getByTestId("kiem-chung").first();
   expect((await kc.locator("p").first().boundingBox())!.height).toBeLessThanOrEqual(2);
-  expect((await kc.getByRole("button").first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const nutKc = kc.getByRole("button").first();
+  expect((await nutKc.boundingBox())!.height).toBeGreaterThanOrEqual(32);
+  expect(await nutKc.evaluate((e) => parseFloat(getComputedStyle(e, "::after").height))).toBeGreaterThanOrEqual(44);
   await page.goto("/tu-vi");
   await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible({ timeout: 90_000 });
   const mang = page.getByTestId("mang-ban-khoan");

@@ -30,7 +30,14 @@ test("Bát tự đời sống: cốt lõi, 13 chương, sức tự thân, 5 hàn
   await moBaoCao(page);
   const bc = page.getByTestId("luan-giai-toan-bo");
   await expect(bc.getByRole("heading", { level: 2 })).toHaveText("Luận giải Bát tự");
-  await expect(page.getByTestId("lg-cot-loi").getByTestId("hop-noi-bat")).toHaveCount(BC.cot_loi.length);
+  // UI-D2: chương 1 đứng trước; hộp đã có trong chương 1 không lặp lại ở "Điều quan trọng nhất".
+  const maDau = new Set(BC.chuong[0]!.hop.map((h) => (h as { ma_mau?: string }).ma_mau));
+  const cotHien = BC.cot_loi.filter((h) => !maDau.has((h as { ma_mau?: string }).ma_mau));
+  expect(cotHien.length).toBeLessThan(BC.cot_loi.length);
+  await expect(page.getByTestId("lg-cot-loi").getByTestId("hop-noi-bat")).toHaveCount(cotHien.length);
+  const viTri = async (id: string) => (await page.getByTestId(id).first().boundingBox())!.y;
+  expect(await viTri("lg-chuong-tong_quan")).toBeLessThan(await viTri("lg-cot-loi"));
+  expect(await viTri("lg-cot-loi")).toBeLessThan(await viTri("lg-muc-luc"));
   await expect(page.getByTestId("lg-muc-luc").getByRole("link")).toHaveCount(13);
   await page.getByTestId("lg-mo-het").click();        // Trục 1: chương 2+ gập sẵn
   const NHAN: Record<string, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_dong: "Cần lưu ý" };
@@ -80,10 +87,11 @@ test("Bát tự đời sống: cốt lõi, 13 chương, sức tự thân, 5 hàn
 
 test("Bát tự: kiểm chứng gửi phái tu_binh + mã ds.bt.*, tỉ lệ công khai, lưu bài đúng tiêu đề", async ({ page }) => {
   const goi = await moBaoCao(page);
-  const cot = page.getByTestId("lg-cot-loi").getByTestId("hop-noi-bat");
-  await expect(cot.nth(0).getByTestId("ty-le-dung")).toContainText("78% trong 120 người");
-  await expect(cot.nth(1).getByTestId("ty-le-dung")).toContainText("80% trong 45 người");
-  await cot.nth(2).getByRole("button", { name: "Đúng với mình" }).click();
+  // UI-D2: hộp có thể nằm ở chương 1 (đứng trước) hoặc ở "Điều quan trọng nhất" → tìm theo mã kiểm chứng.
+  const hopMa = (i: number) => page.locator(`[data-testid=hop-noi-bat][data-ma-mau="${BC.cot_loi[i]!.ma_mau}"]`).first();
+  await expect(hopMa(0).getByTestId("ty-le-dung")).toContainText("78% trong 120 người");
+  await expect(hopMa(1).getByTestId("ty-le-dung")).toContainText("80% trong 45 người");
+  await hopMa(2).getByRole("button", { name: "Đúng với mình" }).click();
   await expect.poll(() => goi.kiemChung!.length).toBe(1);
   expect(goi.kiemChung![0]!.postDataJSON()).toEqual({ loai: "doi_song", mau: BC.cot_loi[2]!.ma_mau, phai: "tu_binh", ket_qua: "dung", ngon_ngu: "vi" });
   expect(BC.cot_loi[2]!.ma_mau).toMatch(/^ds\.bt\./);

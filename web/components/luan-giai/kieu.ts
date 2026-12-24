@@ -274,6 +274,8 @@ export interface BaoCaoDoiSong {
   thoi_gian_bieu?: MocDaiHan[];
   /** MT-ĐS B6: khung "Cần lưu ý ở từng mảng hay hỏi" (7 mảng; dòng của chương khoá SAO-2 chỉ còn tên + mức). */
   luu_y_mang?: LuuYMang[];
+  /** UI-D2: khối "Năm … của bạn" đầu bài (mảng thuộc chương khoá SAO-2 chỉ còn tên). */
+  nam_cua_ban?: NamCuaBan;
   /** LH-1: bản đồ người quanh bạn (người thuộc chương khoá SAO-2 chỉ còn tên + mức). */
   nguoi_quanh?: NguoiQuanh[];
   /** Chặng 1: gói Ứng dụng Ngũ hành & Điều hoà Vận 9 cho chế độ 'Học thuật Cổ điển & Ngũ hành' (< 3 KB, an toàn SAO-2). */
@@ -287,6 +289,11 @@ export interface BaoCaoDoiSong {
   chuong: (ChuongDoiSongMo | ChuongKhoa)[];
   phi?: { sao: number; ly_do: string; so_du?: number | null; khoa?: boolean; dang_nhap?: boolean; thuong_chao_mung?: number | null;
     /** SAO-V: chương bạn bè tặng. */ chuong_tang?: number; chuong_tang_ma?: string };
+}
+
+export interface NamCuaBan {
+  nam: number; sap_toi?: boolean; con_ngay?: number; muc?: Muc; nhan_muc?: string;
+  mang: { chuong: string; ten: string; muc?: Muc; nhan_muc?: string; y?: string; viec?: string; khoa?: boolean }[];
 }
 
 export interface LuuYMang {

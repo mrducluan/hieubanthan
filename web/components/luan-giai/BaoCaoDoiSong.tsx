@@ -36,7 +36,7 @@ import { KhaiHoanCanh } from "./KhaiHoanCanh";
 import { TuongPhan } from "./TuongPhan";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { useTen } from "@/components/khung/TenHien";
-import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc } from "./kieu";
+import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc, type NamCuaBan } from "./kieu";
 import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
 
 export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; className?: string }) {
@@ -50,13 +50,15 @@ export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; cl
   );
 }
 
-export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false }: {
+export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false, chuong1Truoc = false }: {
   bc: BaoCaoDoiSong; ten: string; /** hiện bản dữ liệu gốc thay bản diễn đạt AI */ goc?: boolean;
   hanhDong?: ReactNode; phanKhoa?: ReactNode; chanTrang?: ReactNode; /** tắt dòng kiểm chứng (vd bài đã lưu cũ) */ kiemChung?: boolean;
   /** Nhãn nhỏ trên tiêu đề (KC-1: mỗi mảng một tên gói). */ nhan?: string;
   /** SAO-V: mã chương bạn bè tặng — ghi "Chương này là quà của một người bạn". */ chuongQua?: string;
   /** HC-2b: hiện dòng "Bài đọc này đã chọn lời theo hoàn cảnh bạn khai" ở chương 1 — CHỈ khi đọc trực tiếp (bài đã lưu
    *  không hiện: hồ sơ hôm nay có thể khác lúc lưu). */ khaiHoanCanh?: boolean;
+  /** UI-D2: chương 1 đứng TRƯỚC các khối tóm tắt ("Điều quan trọng nhất", "Cần lưu ý", người quanh bạn, mục lục) — các khối ấy
+   *  thành cầu sang phần chương sau. Hộp đã có trong chương 1 không lặp lại ở "Điều quan trọng nhất". */ chuong1Truoc?: boolean;
   /** TR-4: chương mở sẵn ngoài chương 1 (vd Tarot "Câu chuyện các lá kể" — đọc liền với câu trả lời). */ moSan?: string[];
   /** UD-2: thẻ mở khoá (có ưu đãi) đặt ngay chỗ gặp chương khoá; trả null = giữ link "Xem các chương còn lại". */
   moKhoaNgay?: (nguon: string) => ReactNode;
@@ -66,7 +68,11 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
   const tyLe = useTyLe(kiemChung ? maMauBaoCao(bc) : []);
   const { c: chu, en } = useChuBaoCao();
   const nhan = nhanVao ?? chu("nhan_mac_dinh");
-  const cotLoi = (bc.cot_loi ?? []).filter((h) => !h.dang_xem_lai);
+  const docTruoc = bc.chuong.filter((c): c is ChuongDoiSongMo => !c.khoa);
+  const chuongDau = chuong1Truoc && bc.chuong.length > 1 ? docTruoc[0] : undefined;
+  const dauTruoc = Boolean(chuongDau);
+  const maDau = new Set((chuongDau?.hop ?? []).map((h) => h.ma_mau).filter((m): m is string => Boolean(m)));
+  const cotLoi = (bc.cot_loi ?? []).filter((h) => !h.dang_xem_lai && !(h.ma_mau && maDau.has(h.ma_mau)));
   // Số hộp lẻ → một hộp trải trọn hàng (máy tính): hộp đầu như cũ. UX v3 M7: hộp đầu chỉ còn tiêu đề (thân trùng tiêu đề
   // đã bỏ, KB không còn việc nên làm riêng) → nằm gọn trong lưới 2 cột, hộp CUỐI (nếu có thân) trải trọn hàng — không hở ô.
   const hopTronHang = tronHang(cotLoi, true);
@@ -162,6 +168,77 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
   const soChuong = (ma: string) => bc.chuong.findIndex((c) => c.ma === ma) + 1;
   const tenChuong = (ma: string) => bc.chuong.find((c) => c.ma === ma)?.tieu_de ?? "";
 
+  const veChuong = (c: ChuongDoiSongMo, i: number) => {
+    const k = doc.indexOf(c);
+    const tiep = doc[k + 1];
+    return (
+                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
+                    qua={c.ma === chuongQua} mo={mo.has(c.ma) || doc.length === 1} doiMo={() => doiChuong(c.ma)}
+                    thamChieu={thamChieu} soChuong={soChuong} tenChuong={tenChuong} moDich={(ma) => moChuong(ma, true)}
+                    tiep={tiep ? { ma: tiep.ma, so: soChuong(tiep.ma), tieu_de: tiep.tieu_de } : null}
+                    conKhoa={!tiep && doc.length < bc.chuong.length}
+                    moKhoa={!tiep && doc.length < bc.chuong.length ? moKhoaNgay?.("cuoi_chuong") : null}
+                    onCuoi={c.ma === cuoi ? () => setDaCuoi(true) : undefined} />
+    );
+  };
+  const denKhoa = () => document.querySelector('[data-testid="lg-phan-khoa"]')
+    ?.scrollIntoView({ behavior: giamChuyenDong() ? "auto" : "smooth", block: "start" });
+  const khoiTomTat = (
+    <>
+      {dauTruoc && <p className="eyebrow mt-10" data-testid="lg-tom-tat-dan">{chu("td.sau_chuong_1")}</p>}
+        {cotLoi.length > 0 && (
+          <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
+            <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
+            <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
+              {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={cn(i === hopTronHang && "md:col-span-2", i >= SO_DAU_DT && !moCot && "max-sm:hidden print:!block")} />)}
+            </div>
+            <NutXemThem con={cotLoi.length - SO_DAU_DT} mo={moCot} onMo={() => setMoCot(true)} testId="lg-cot-loi-them" />
+          </section>
+        )}
+
+        {bc.luu_y_mang && bc.luu_y_mang.length > 0 && (
+          <KhungLuuYMang ds={bc.luu_y_mang} soChuong={soChuong} tenChuong={tenChuong} onMo={(ma) => moChuong(ma, true)}
+            moKhoa={bc.luu_y_mang.some((r) => r.khoa) ? moKhoaNgay?.("luu_y_mang") : null} />
+        )}
+
+        {bc.nguoi_quanh && bc.nguoi_quanh.length > 0 && (
+          <BanDoNguoi ds={bc.nguoi_quanh} moDun={bc.mo_dun} soChuong={soChuong} tenChuong={tenChuong} onMo={(ma) => moChuong(ma, true)} />
+        )}
+
+        <nav aria-label={chu("muc_luc")} className="mt-6 print:hidden" data-testid="lg-muc-luc">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-sm text-fg-faint">{chu("muc_luc_dem", { so: String(bc.chuong.length) })}{doc.length > 1 ? <span className="max-sm:hidden">{chu("muc_luc_bam")}</span> : null}</p>
+            {doc.length > 1 && mo.size < doc.length && (
+              <button type="button" onClick={moTatCa} data-testid="lg-mo-het"
+                className="min-h-9 shrink-0 text-sm text-fg-muted underline-offset-4 hover:text-fg hover:underline">{chu("mo_het_chuong")}</button>
+            )}
+          </div>
+          <ChuThichMuc ds={dsMuc} className="mt-1.5" />
+          {/* Điện thoại: danh sách chương gập sau một nút — ngay dưới đã có các thẻ chương gập và thanh "Chương x/n" dính,
+              hiện sẵn cả 13 dòng là lặp một màn hình. Từ sm: luôn hiện. */}
+          <button type="button" aria-expanded={moMl} aria-controls={idMl} onClick={() => setMoMl((v) => !v)} data-testid="lg-muc-luc-nut"
+            className="mt-2 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line/70 px-3 text-left text-sm text-fg-muted sm:hidden">
+            {chu(moMl ? "muc_luc_thu" : "muc_luc_xem", { so: String(bc.chuong.length) })}
+            <ChevronDown className={cn("size-4 shrink-0 transition-transform", moMl && "rotate-180")} aria-hidden />
+          </button>
+          <ol id={idMl} className={cn("mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2", !moMl && "max-sm:hidden", luoiMucLuc(bc.chuong.length).ol)}>
+            {bc.chuong.map((c, i) => (
+              <li key={c.ma} className={cn("min-w-0", i === bc.chuong.length - 1 && luoiMucLuc(bc.chuong.length).cuoi)}>
+                <a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`}
+                  onClick={(e) => { if (!c.khoa) { e.preventDefault(); moChuong(c.ma, true); } }}
+                  className="flex min-h-11 items-center gap-2 rounded-xl border border-line/70 px-3 py-1.5 text-fg-muted hover:border-gold/60 hover:text-fg">
+                  {c.khoa && <LockKeyhole className="size-3 shrink-0 text-gold" aria-label={chu("dang_khoa")} />}
+                  <span className="min-w-0 flex-1">{i + 1}. {c.tieu_de}</span>
+                  {!c.khoa && c.muc && <ChamMuc muc={c.muc} />}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+    </>
+  );
+
   return (
     <KiemChungBai.Provider value={{ tyLe, phai, tat: !kiemChung }}>
       <article className="bao-cao-ds glass-read rounded-2xl p-5 sm:p-8 print:bg-white print:text-black" data-testid="luan-giai-toan-bo"
@@ -218,78 +295,25 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
           );
         })()}
 
-        {cotLoi.length > 0 && (
-          <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
-            <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
-            <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
-              {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={cn(i === hopTronHang && "md:col-span-2", i >= SO_DAU_DT && !moCot && "max-sm:hidden print:!block")} />)}
-            </div>
-            <NutXemThem con={cotLoi.length - SO_DAU_DT} mo={moCot} onMo={() => setMoCot(true)} testId="lg-cot-loi-them" />
-          </section>
-        )}
+        {bc.nam_cua_ban && <KhoiNamCuaBan d={bc.nam_cua_ban} onMo={(ma) => moChuong(ma, true)} denKhoa={denKhoa} />}
 
-        {bc.luu_y_mang && bc.luu_y_mang.length > 0 && (
-          <KhungLuuYMang ds={bc.luu_y_mang} soChuong={soChuong} tenChuong={tenChuong} onMo={(ma) => moChuong(ma, true)}
-            moKhoa={bc.luu_y_mang.some((r) => r.khoa) ? moKhoaNgay?.("luu_y_mang") : null} />
-        )}
+        {/* UI-D2: chương 1 trước, khối tóm tắt sau. Thanh chương (điện thoại) đặt ở đầu khối bọc → dính suốt từ chương 1. */}
+        <div className={cn(dauTruoc && "mt-6")}>
+          {dauTruoc && doc.length > 1 && <ThanhChuongGon ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} />}
+          {chuongDau && <div data-testid="lg-chuong-dau">{veChuong(chuongDau, bc.chuong.indexOf(chuongDau))}</div>}
 
-        {bc.nguoi_quanh && bc.nguoi_quanh.length > 0 && (
-          <BanDoNguoi ds={bc.nguoi_quanh} moDun={bc.mo_dun} soChuong={soChuong} tenChuong={tenChuong} onMo={(ma) => moChuong(ma, true)} />
-        )}
-
-        <nav aria-label={chu("muc_luc")} className="mt-6 print:hidden" data-testid="lg-muc-luc">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm text-fg-faint">{chu("muc_luc_dem", { so: String(bc.chuong.length) })}{doc.length > 1 ? <span className="max-sm:hidden">{chu("muc_luc_bam")}</span> : null}</p>
-            {doc.length > 1 && mo.size < doc.length && (
-              <button type="button" onClick={moTatCa} data-testid="lg-mo-het"
-                className="min-h-9 shrink-0 text-sm text-fg-muted underline-offset-4 hover:text-fg hover:underline">{chu("mo_het_chuong")}</button>
-            )}
-          </div>
-          <ChuThichMuc ds={dsMuc} className="mt-1.5" />
-          {/* Điện thoại: danh sách chương gập sau một nút — ngay dưới đã có các thẻ chương gập và thanh "Chương x/n" dính,
-              hiện sẵn cả 13 dòng là lặp một màn hình. Từ sm: luôn hiện. */}
-          <button type="button" aria-expanded={moMl} aria-controls={idMl} onClick={() => setMoMl((v) => !v)} data-testid="lg-muc-luc-nut"
-            className="mt-2 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line/70 px-3 text-left text-sm text-fg-muted sm:hidden">
-            {chu(moMl ? "muc_luc_thu" : "muc_luc_xem", { so: String(bc.chuong.length) })}
-            <ChevronDown className={cn("size-4 shrink-0 transition-transform", moMl && "rotate-180")} aria-hidden />
-          </button>
-          <ol id={idMl} className={cn("mt-2 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2", !moMl && "max-sm:hidden", luoiMucLuc(bc.chuong.length).ol)}>
-            {bc.chuong.map((c, i) => (
-              <li key={c.ma} className={cn("min-w-0", i === bc.chuong.length - 1 && luoiMucLuc(bc.chuong.length).cuoi)}>
-                <a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`}
-                  onClick={(e) => { if (!c.khoa) { e.preventDefault(); moChuong(c.ma, true); } }}
-                  className="flex min-h-11 items-center gap-2 rounded-xl border border-line/70 px-3 py-1.5 text-fg-muted hover:border-gold/60 hover:text-fg">
-                  {c.khoa && <LockKeyhole className="size-3 shrink-0 text-gold" aria-label={chu("dang_khoa")} />}
-                  <span className="min-w-0 flex-1">{i + 1}. {c.tieu_de}</span>
-                  {!c.khoa && c.muc && <ChamMuc muc={c.muc} />}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+          {khoiTomTat}
 
         <div className={cn("mt-8", coCot && "lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8")}>
           <div className="min-w-0">
-            {doc.length > 1 && <ThanhChuongGon ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} />}
+            {doc.length > 1 && !dauTruoc && <ThanhChuongGon ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} />}
             <div className="space-y-4">
-              {bc.chuong.map((c, i) => {
-                if (c.khoa) return null;
-                const k = doc.indexOf(c);
-                const tiep = doc[k + 1];
-                return (
-                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
-                    qua={c.ma === chuongQua} mo={mo.has(c.ma) || doc.length === 1} doiMo={() => doiChuong(c.ma)}
-                    thamChieu={thamChieu} soChuong={soChuong} tenChuong={tenChuong} moDich={(ma) => moChuong(ma, true)}
-                    tiep={tiep ? { ma: tiep.ma, so: soChuong(tiep.ma), tieu_de: tiep.tieu_de } : null}
-                    conKhoa={!tiep && doc.length < bc.chuong.length}
-                    moKhoa={!tiep && doc.length < bc.chuong.length ? moKhoaNgay?.("cuoi_chuong") : null}
-                    onCuoi={c.ma === cuoi ? () => setDaCuoi(true) : undefined} />
-                );
-              })}
+              {bc.chuong.map((c, i) => (c.khoa || (dauTruoc && c.ma === dau) ? null : veChuong(c as ChuongDoiSongMo, i)))}
             </div>
             {phanKhoa}
           </div>
           {coCot && <CotChuong ds={dsMuc} dang={dang} onChon={(ma) => moChuong(ma, true)} moTatCa={moTatCa} />}
+        </div>
         </div>
         {/* HTT-1: lớp 2 — ghép "điểm giao thoa" từ các hộp người đọc đã bấm "Đúng với mình" (≥ 2), tất định ở engine. */}
         {kiemChung && <GiaoThoa en={en} />}
@@ -578,6 +602,46 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
         ))}
       </ul>
       <NutXemThem con={ds.length - SO_DAU_DT} mo={moHet} onMo={() => setMoHet(true)} testId="lg-luu-y-mang-them" />
+    </section>
+  );
+}
+
+/** UI-D2: khối "Năm … của bạn" — chỉ vẽ điều engine đã ghép (mức năm + dòng năm của từng mảng). Mảng thuộc chương còn khoá
+ *  chỉ có tên (máy chủ đã cắt mức, lời, việc) → bấm xuống phần mở khoá. */
+function KhoiNamCuaBan({ d, onMo, denKhoa }: { d: NamCuaBan; onMo: (ma: string) => void; denKhoa: () => void }) {
+  const { c: chu, nhanMuc } = useChuBaoCao();
+  return (
+    <section aria-labelledby="lg-nam-cua-ban-td" className="mt-5 rounded-2xl border border-gold/30 bg-gold/5 p-4 sm:p-5" data-testid="lg-nam-cua-ban" data-nam={d.nam}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="lg-nam-cua-ban-td" className="font-serif text-xl sm:text-2xl">{chu("ncb.tieu_de", { nam: String(d.nam) })}</h3>
+        {d.muc && (
+          <p className="flex items-center gap-2 text-xs text-fg-muted">{chu("ncb.ca_nam")}
+            <span data-muc={d.muc} className="chip-muc rounded-full px-2.5 py-0.5 text-xs font-semibold">{d.nhan_muc ?? nhanMuc[d.muc]}</span>
+          </p>
+        )}
+      </div>
+      <p className="mt-1 text-sm text-fg-muted">{d.sap_toi && d.con_ngay ? chu("ncb.sap_toi", { so: String(d.con_ngay) }) : chu("ncb.nam_nay")}</p>
+      <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
+        {d.mang.map((m) => (
+          <li key={m.chuong} className="rounded-xl border border-line/70 bg-surface/60 p-3" data-testid="ncb-mang" data-chuong={m.chuong} data-khoa={m.khoa ? "1" : undefined}>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-medium text-fg">{m.ten}</p>
+              {!m.khoa && m.muc && <span data-muc={m.muc} className="chip-muc shrink-0 rounded-full px-2 py-0 text-xs font-semibold">{m.nhan_muc ?? nhanMuc[m.muc]}</span>}
+            </div>
+            {m.khoa ? (
+              <button type="button" onClick={denKhoa} className="vung-cham mt-1.5 inline-flex items-center gap-1 text-left text-sm text-gold underline">
+                <LockKeyhole className="size-3.5 shrink-0" aria-hidden />{chu("ncb.khoa", { nam: String(d.nam) })}
+              </button>
+            ) : (
+              <>
+                {m.y && <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{m.y}.</p>}
+                {m.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">{chu("ncb.viec")}</b> {m.viec}.</p>}
+                <button type="button" onClick={() => onMo(m.chuong)} className="vung-cham mt-1.5 text-sm text-gold underline print:hidden">{chu("ncb.doc")}</button>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

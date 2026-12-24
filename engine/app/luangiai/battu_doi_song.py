@@ -2047,7 +2047,12 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
     bc = hc.thay_toan_bai(_sach({"phien_ban": PHIEN_BAN, "phai": "tu_binh", **dsc.vai_doc(tuoi), "cot_loi": cot_loi, "thoi_gian_bieu": tgb_ra, "chuong": ds,
                   "luu_y_mang": luu_y_mang, **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "ngay_xem": ngay_xem.isoformat(), **kb.meta()}), khai, hc.tuoi_tron(sinh["lich"].date(), ngay_xem))
-    return loi_cao_tuoi.ap(bc, tuoi, "bt", khai) if gon_tre else bc
+    if not gon_tre:
+        return bc
+    bc = loi_cao_tuoi.ap(bc, tuoi, "bt", khai)
+    from app.luangiai import nam_cua_ban  # noqa: PLC0415
+    ncb = nam_cua_ban.lap(bc["chuong"], dong, ngay_xem)      # UI-D2: khối đầu bài, chỉ ghép dòng năm đã tính
+    return {**bc, "nam_cua_ban": ncb} if ncb else bc
 
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:

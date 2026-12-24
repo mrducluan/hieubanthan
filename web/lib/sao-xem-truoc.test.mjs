@@ -186,6 +186,12 @@ test("SAO-2 v2.0 (Default-Deny Allowlist): chặn 100% khoá cấp gốc lạ kh
         out.nguoi_quanh = bc.nguoi_quanh.map((r) => typeof r.tu_chuong === "string" && mo.has(r.tu_chuong) ? r
           : { ma: r.ma, ten: r.ten, muc: r.muc, nhan_muc: r.nhan_muc, tu_chuong: r.tu_chuong, khoa: true });
       }
+      // UI-D2: khối "Năm … của bạn" — mảng của chương khoá chỉ còn tên.
+      if (bc.nam_cua_ban) {
+        const nb = bc.nam_cua_ban;
+        out.nam_cua_ban = { nam: nb.nam, sap_toi: nb.sap_toi, con_ngay: nb.con_ngay, muc: nb.muc, nhan_muc: nb.nhan_muc,
+          mang: nb.mang.map((r) => (mo.has(r.chuong) ? r : { chuong: r.chuong, ten: r.ten, khoa: true })) };
+      }
       // RS-5 PR 3: từ điển thuật ngữ của bài chỉ giữ mục chương mở dùng tới.
       if (bc.thuat_ngu_bai) {
         const can = new Set(bc.chuong.slice(0, n).flatMap((c) => (Array.isArray(c.thuat_ngu) ? c.thuat_ngu.filter((x) => typeof x === "string") : [])));
@@ -325,4 +331,22 @@ test("RS-5 PR 3: từ điển thuật ngữ của bài — chương khoá không
   assert.deepEqual(Object.keys(khoa.thuat_ngu_bai), ["mieu"]);
   assert.equal(JSON.stringify(khoa).includes("Hoá Kỵ"), false);
   assert.deepEqual(Object.keys(catXemTruoc(bc, 2).thuat_ngu_bai).sort(), ["hoa_ky", "mieu"]);
+});
+
+test("UI-D2: khối Năm của bạn — mảng thuộc chương khoá không lộ mức, lời, việc", () => {
+  const bc = {
+    mo_dun: "tuvi",
+    chuong: [{ ma: "tong_quan", tieu_de: "Mở", doan: [] }, { ma: "su_nghiep", tieu_de: "Việc", doan: [] }, { ma: "tien_bac", tieu_de: "Tiền", doan: [] }],
+    nam_cua_ban: { nam: 2027, sap_toi: true, con_ngay: 44, muc: "can_bang", nhan_muc: "Cân bằng", truong_la: "LỘ",
+      mang: [{ chuong: "su_nghiep", ten: "Việc", muc: "thuan", nhan_muc: "Thuận lợi", y: "LỜI_VIỆC" },
+        { chuong: "tien_bac", ten: "Tiền", muc: "can_chu_dong", nhan_muc: "Cần lưu ý", y: "LỜI_TIỀN", viec: "VIỆC_TIỀN" }] },
+  };
+  const khoa = catXemTruoc(bc, 1);
+  assert.deepEqual(khoa.nam_cua_ban.mang, [{ chuong: "su_nghiep", ten: "Việc", khoa: true }, { chuong: "tien_bac", ten: "Tiền", khoa: true }]);
+  assert.equal(khoa.nam_cua_ban.muc, "can_bang");
+  assert.equal(/LỜI_|VIỆC_TIỀN|LỘ/.test(JSON.stringify(khoa)), false);
+  const mo2 = catXemTruoc(bc, 2);
+  assert.equal(mo2.nam_cua_ban.mang[0].y, "LỜI_VIỆC");
+  assert.equal(mo2.nam_cua_ban.mang[1].khoa, true);
+  assert.equal(catXemTruoc(bc, 3).nam_cua_ban.mang[1].viec, "VIỆC_TIỀN");
 });
