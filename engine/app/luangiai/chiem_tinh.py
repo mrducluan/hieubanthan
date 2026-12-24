@@ -48,6 +48,26 @@ def _kb_tr() -> dict:
     return nap.doc("chiem_tinh_transit_kb.json")
 
 
+def _vong_tuoi(transit: dict, kb_vh: dict, kb_nha: dict) -> dict | None:
+    """CT-VT — "Vòng tuổi này của bạn": Mặt Trời quay về rơi nhà nào (CALC đã tính) → chủ đề, điểm sáng, điều nên để ý,
+    việc nên làm của vòng tuổi đang đi và vòng tuổi tới. Cần giờ sinh (không giờ thì không có nhà); dưới 16 tuổi không đọc
+    (lời nói chuyện việc làm, tiền, đôi lứa — TUOI-16). Không đổi mức nào, không đoán sự việc."""
+    from app import config  # noqa: PLC0415
+    sr, kb = transit["solar_return"], kb_vh["solar_return"].get("nha")
+    if not kb or transit["tuoi_nam"] < config.TUOI_NGUOI_LON:
+        return None
+    dang, toi = (sr, sr.get("tiep_theo")) if sr.get("da_qua") else (sr.get("truoc"), sr)
+
+    def _mot(m: dict | None) -> dict | None:
+        nha = (m or {}).get("nha_mat_troi_solar_return")
+        if not nha:
+            return None
+        return {"nam": m["nam"], "thoi_diem_utc": m["thoi_diem_utc"], "nha": nha, "ten_nha": kb_nha["nha"][str(nha)]["ten"],
+                **kb[str(nha)], "ma_mau": f"ds.chiem_tinh.vong_tuoi.{nha}", "phai": "chiem_tinh_tay"}
+    ra = {"dang_di": _mot(dang), "sap_toi": _mot(toi), "cach_tinh": kb_vh["solar_return"]["cach_tinh"]}
+    return ra if ra["dang_di"] or ra["sap_toi"] else None
+
+
 def _kb_vh() -> dict:
     return nap.doc("chiem_tinh_van_han_kb.json")
 
@@ -470,7 +490,8 @@ def doc_ban_do_chiem_tinh(
         if qua and mau:
             m = qua[-1]
             sr_kb = {**sr_kb, "ten": mau["ten"].format(ten=m["ten"]),
-                     "y_nghia": mau["y_nghia"].format(ten=m["ten"], nam=m["nam"], tuoi=m["tuoi"])}
+                     "y_nghia": mau["y_nghia"].format(ten=m["ten"], nam=m["nam"], tuoi=m["tuoi"]),
+                     "viec_nen_lam": [v.format(nam=m["nam"]) for v in mau.get("viec_nen_lam", sr_kb["viec_nen_lam"])]}
     da_qua = [m for m in moc_doi if m["trang_thai"] == "da_qua"]
     con_lai = [m for m in moc_doi if m["trang_thai"] != "da_qua"]
     moc_gan = {"vua_qua": da_qua[-1] if da_qua else None, "sap_toi": con_lai[0] if con_lai else None}
@@ -511,6 +532,7 @@ def doc_ban_do_chiem_tinh(
         "hanh_tinh_transit": ds_ht_transit,
         "qua_nha": _qua_nha(natal, transit),
         "moc_gan": moc_gan,
+        "vong_tuoi": _vong_tuoi(transit, kb_vh, _kb_nha()),
         "moc_chu_ky_doi": moc_doi,
     }
 

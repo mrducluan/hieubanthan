@@ -54,6 +54,13 @@ test("CT-MOC: người 34 tuổi không nhận câu \"Chưa tới mốc Thổ ti
   const moc = vh.getByTestId("ct-moc-gan");
   await expect(moc).toContainText("Mốc vừa qua");
   await expect(moc).toContainText("Mốc sắp tới");
+  // CT-VT: vòng tuổi đang đi + vòng tới, mỗi vòng một nhà, đủ hai vế và việc nên làm; có nút nhắc ngày bắt đầu vòng tới.
+  const vt = vh.getByTestId("ct-vong-tuoi");
+  await expect(vt.getByTestId("ct-vong-dang-di")).toContainText(/Nhà \d+ · /);
+  await expect(vt.getByTestId("ct-vong-dang-di").getByTestId("ct-hai-ve")).toContainText("Nên để ý");
+  await expect(vt.getByTestId("ct-vong-dang-di").getByTestId("ct-viec-lam")).toBeVisible();
+  await expect(vt.getByTestId("ct-vong-sap-toi")).toContainText("Vòng tới, từ");
+  await expect(vt.getByTestId("ct-vong-sap-toi").getByRole("button").first()).toBeVisible();
   // Câu chung "ngoài vị trí gốc" (ai cũng nhận) không còn khi Mộc tinh không hồi quy.
   await expect(vh).not.toContainText("ngoài vị trí gốc");
 });

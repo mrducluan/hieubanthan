@@ -23,6 +23,7 @@ import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import { VongSaoNho } from "./VongSaoNho";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+import { VongTuoi, type VongTuoiDl } from "./VongTuoi";
 import { HaiVe, QuaNha, ThoiDiemTransit, ViecLam, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
@@ -74,6 +75,8 @@ interface KetQuaBanDo {
     jupiter_return: { dien_giai: string; dang_trong_chu_ky?: boolean };
     /** CT-MOC: mốc chu kỳ đời vừa qua / sắp tới của chính người xem (engine chọn từ `moc_chu_ky_doi`). */
     moc_gan?: { vua_qua?: MocChuKyDoi | null; sap_toi?: MocChuKyDoi | null } | null;
+    /** CT-VT: Mặt Trời quay về rơi nhà nào — vòng tuổi đang đi / sắp tới, lời engine soạn. */
+    vong_tuoi?: VongTuoiDl | null;
     solar_return: {
       nam: number;
       thoi_diem_utc: string;
@@ -912,6 +915,7 @@ export function KhungChiemTinh() {
             <section id="ct-van-han" className="scroll-mt-28 space-y-4 md:space-y-5 md:rounded-2xl md:border md:border-line/80 md:bg-surface/35 md:p-6" data-testid="ct-van-han">
               {/* UI-CT2: Thổ tinh + Mộc tinh hồi quy đi thành một hàng hai thẻ, các transit trải hết bề ngang bên dưới
                   (trước: hai cột lệch chiều cao, cột trái trống cả màn hình trên máy tính). */}
+              <VongTuoi dl={kq.van_han.vong_tuoi} en={en} />
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2 rounded-xl border border-gold/35 bg-gold/[0.05] p-4 text-sm">
                   <p className="eyebrow !text-gold">

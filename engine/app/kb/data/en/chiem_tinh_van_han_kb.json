@@ -30,7 +30,10 @@
     },
     "da_qua": {
       "ten": "Past your {ten}",
-      "y_nghia": "Saturn returned to its birth position around {nam}, when you were {tuoi}. What you chose to carry and what you chose to drop back then is the ground you are building on now."
+      "y_nghia": "Saturn returned to its birth position around {nam}, when you were {tuoi}. The upside: what you chose to carry then is now your footing. Watch for: a commitment from that time may no longer fit, and keeping it out of habit weighs on you.",
+      "viec_nen_lam": [
+        "Look back at one commitment you took on around {nam}: keep it if it still fits, plan to hand it back if it does not."
+      ]
     }
   },
   "jupiter_return": {
@@ -38,7 +41,85 @@
     "binh_thuong": "Jupiter is widening your experience in a new area away from its natal place. The upside: room to learn something new. Watch for: scaling up before you are steady leaves you short of breath — learn deeply first."
   },
   "solar_return": {
-    "giai_thich": "The moment the Sun returns to the exact zodiac degree it held at your birth marks the central theme of your new year of life."
+    "giai_thich": "The moment the Sun returns to the exact zodiac degree it held at your birth marks the central theme of your new year of life.",
+    "cach_tinh": "Worked out from the moment the Sun returns to its exact birth degree, with the chart set for your birthplace; the house the Sun lands in is where that year gathers. If you have moved, the house can differ.",
+    "nha": {
+      "1": {
+        "chu_de": "A year about you",
+        "diem_sang": "You are easier to see and quicker to decide; a good time to start something under your own name.",
+        "nen_de_y": "It is easy to take everything on yourself and forget to ask the people beside you.",
+        "viec": "Pick one thing you want your name on this year and tell one person you trust."
+      },
+      "2": {
+        "chu_de": "Money you earn yourself",
+        "diem_sang": "You see more clearly what your work is worth and which way of earning lasts.",
+        "nen_de_y": "It is easy to measure yourself by the balance, or to buy things for reassurance.",
+        "viec": "Track income and spending for the first three months before any large decision.",
+        "ranh_gioi": "This is a rhythm to plan around, not investment or financial advice."
+      },
+      "3": {
+        "chu_de": "Learning, writing and people nearby",
+        "diem_sang": "Your mind is quick; good for a short skill, writing, teaching, and reconnecting with siblings and neighbors.",
+        "nen_de_y": "It is easy to pile up small tasks and talk more than you finish.",
+        "viec": "Choose one skill to learn in 90 days and set a date to use it on something real."
+      },
+      "4": {
+        "chu_de": "Home and family",
+        "diem_sang": "You have the energy to fix where you live, look after parents and reset your private life.",
+        "nen_de_y": "It is easy to retreat indoors and let outside work slow down without telling anyone.",
+        "viec": "Pick one long-postponed home task and finish it in the first half of the year."
+      },
+      "5": {
+        "chu_de": "Joy, creativity and children",
+        "diem_sang": "You enjoy things more easily and make things of your own; good for hobbies, romance and time with children.",
+        "nen_de_y": "It is easy to overdo the fun, spend on the moment or stake too much on one bet.",
+        "viec": "Keep one fixed slot each week for something you do only because you like it."
+      },
+      "6": {
+        "chu_de": "Daily work and routines",
+        "diem_sang": "Good for resetting your schedule, dropping one draining habit and working more simply.",
+        "nen_de_y": "It is easy to take on other people's work and skip your own rest.",
+        "viec": "Keep a steady bedtime for the first 30 days, and book a general check-up if it has been over a year.",
+        "ranh_gioi": "A reminder about routines, not a substitute for medical advice."
+      },
+      "7": {
+        "chu_de": "The people beside you",
+        "diem_sang": "Partnership moves to the front; a good time to say plainly what each side hopes for.",
+        "nen_de_y": "It is easy to wait for the other person to decide, or to give in just to keep the peace.",
+        "viec": "Write down three things you need in one important relationship and tell that person one of them."
+      },
+      "8": {
+        "chu_de": "Shared money and deep change",
+        "diem_sang": "Good for clearing debt, reviewing insurance and shared assets, and letting go of something that has done its job.",
+        "nen_de_y": "It is easy to hold on out of fear of loss, or to leave shared money vague.",
+        "viec": "List your debts and shared contributions and put one of them clearly in writing.",
+        "ranh_gioi": "This is a rhythm to plan around, not investment or legal advice."
+      },
+      "9": {
+        "chu_de": "Study, travel and what you believe",
+        "diem_sang": "Your view widens; good for a long course, a far trip, or writing and teaching what you know.",
+        "nen_de_y": "It is easy to chase the big idea and drop what is in front of you.",
+        "viec": "Choose one trip or one course and put it in the calendar within the first three months."
+      },
+      "10": {
+        "chu_de": "Career and standing",
+        "diem_sang": "Your work is more likely to be noticed; good for taking on responsibility, changing role and setting a clear goal.",
+        "nen_de_y": "It is easy to let work take over the rest of your life.",
+        "viec": "Write one measurable career goal for this year and tell someone who can help."
+      },
+      "11": {
+        "chu_de": "Friends, groups and long-range goals",
+        "diem_sang": "You meet people heading the same way; good for joining a group, contributing to shared work and thinking five years ahead.",
+        "nen_de_y": "It is easy to spread yourself across too many groups while your own work stands still.",
+        "viec": "Choose one group to commit to and contribute one concrete thing each month."
+      },
+      "12": {
+        "chu_de": "Stepping back, resting and closing old matters",
+        "diem_sang": "Good for deep rest, behind-the-scenes work and finishing what has dragged on.",
+        "nen_de_y": "It is easy to withdraw for too long and carry a worry alone.",
+        "viec": "Keep one unscheduled block each week, and share one worry with a friend you trust."
+      }
+    }
   },
   "moc_chu_ky_doi": {
     "jupiter_1": {
