@@ -209,8 +209,24 @@ export function HomNay() {
       moNhip(n);
     };
     xet();
+    // MENU-HN: link trong site tới CHÍNH trang này (menu "Tuần & tháng này", "Về tôi", "Hôm nay của bạn") đi qua bộ định
+    // tuyến của Next (pushState) nên KHÔNG phát hashchange → nghe cú bấm, đọc neo từ chính link. Link không neo = nhịp đầu.
+    const bam = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank") return;
+      let u: URL;
+      try { u = new URL(a.href, location.href); } catch { return; }
+      if (u.origin !== location.origin || u.pathname !== location.pathname || u.search) return;
+      const n = u.hash ? nhipTuNeo(u.hash) : "hom_nay";
+      if (!n) return;
+      neoCho.current = u.hash ? u.hash.slice(1) : null;
+      moNhip(n);
+      if (!u.hash) window.scrollTo({ top: 0 });
+    };
+    document.addEventListener("click", bam);
     window.addEventListener("hashchange", xet);
-    return () => window.removeEventListener("hashchange", xet);
+    return () => { window.removeEventListener("hashchange", xet); document.removeEventListener("click", bam); };
   }, []);
   // Neo nằm trong nhịp vừa mở (bấm link "#tuan-nay" khi đang ở nhịp khác): chờ khối dựng xong rồi cuộn tới MỘT lần.
   useEffect(() => {

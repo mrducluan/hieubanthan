@@ -24,9 +24,11 @@ type Lk = { nhan: string; duong_dan: string };
 const lk = (duong_dan: string, nhan: string): Lk => ({ nhan, duong_dan });
 
 export const MENU_DAU_MAC_DINH: (Lk & { bieu_tuong: string; di_dong: boolean; con: (Lk & { mo_ta: string })[] })[] = [
-  { ...lk("/ban-than", "Bản thân"), bieu_tuong: "lap_lanh", di_dong: true, con: [
-    // MENU-TS: Thần số học chuyển sang Huyền học (migration menu_ts_huyen_hoc).
-    { ...lk("/hom-nay", "Hôm nay của bạn"), mo_ta: "Ngày cá nhân, âm lịch và một câu tự soi mỗi ngày" },
+  // MENU-HN: mục cha trỏ thẳng /hom-nay, ba menu con đầu = ba nhịp của trang (migration menu_hn_ban_than).
+  { ...lk("/hom-nay", "Bản thân"), bieu_tuong: "lap_lanh", di_dong: true, con: [
+    { ...lk("/hom-nay", "Hôm nay của bạn"), mo_ta: "Thẻ ngày, ba lá, việc nên làm và nên cân nhắc" },
+    { ...lk("/hom-nay#tuan-thang", "Tuần & tháng này"), mo_ta: "Bảy ngày tới, tháng và năm cá nhân của bạn" },
+    { ...lk("/hom-nay#ve-toi", "Về tôi"), mo_ta: "Bốn con số, các cách nhìn về bạn, huy hiệu, bài đã lưu" },
     { ...lk("/xem-ngay-tot", "Xem ngày tốt"), mo_ta: "Hoàng đạo, giờ tốt, việc nên làm, tìm ngày đẹp" },
     // CV-3: Cố vấn quyết định (migration cv_3_menu_co_van_chiem_tinh).
     { ...lk("/co-van", "Hỏi một quyết định"), mo_ta: "Mở shop, mua nhà, nghỉ việc: tháng nào hợp, cần chuẩn bị gì" },
