@@ -92,19 +92,24 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/than-so/y-nghia-so", ten: "Ý nghĩa 12 con số" }, { href: "/than-so/nghe-nghiep", ten: "Số chủ đạo hợp nghề gì" }, { href: "/than-so/nam-ca-nhan", ten: "Năm cá nhân 1–9" }, { href: "/than-so/no-nghiep", ten: "Nợ nghiệp" }, { href: "/than-so/so-kep", ten: "Số kép Chaldea" }, { href: "/hop-doi", ten: "Hợp đôi" }, { href: "/tu-dien", ten: "Từ điển thuật ngữ" }],
   } },
   { duong: "/hom-nay", nhom: "cong_cu", ten: "Hôm nay của bạn", o: O_CONG_CU, mac_dinh: { chu: CHU_HOM_NAY,
-    tieu_de_seo: "Hôm nay của bạn: ngày cá nhân, âm lịch, câu tự soi",
-    mo_ta_seo: "Mỗi ngày một thẻ theo thần số học: ngày, tháng, năm cá nhân của riêng bạn, ngày âm lịch và can chi hôm nay, một câu hỏi để tự soi.",
+    // MENU-HN (2026-12-24): trang đã gộp /ban-than (HN-GOP) và có "nên làm · nên cân nhắc" (HN-NL) — chữ SEO nói đúng trang đang có.
+    // Từ khoá của trang: "ngày cá nhân hôm nay", "hôm nay nên làm gì theo ngày sinh". KHÔNG nhắm "tử vi hôm nay 12 con giáp"
+    // (trang không viết dự đoán theo con giáp) và "ngày tốt / lịch âm hôm nay" (thuộc /xem-ngay-tot, /lich-am — SEO-1).
+    tieu_de_seo: "Hôm nay của bạn: ngày cá nhân, việc nên làm theo ngày sinh",
+    mo_ta_seo: "Mỗi ngày một trang theo ngày sinh của bạn: số ngày cá nhân, việc nên làm và nên cân nhắc, giờ tốt, ba lá của ngày, tuần này và tháng này. Miễn phí.",
     doan: [
       "Ngày cá nhân tính từ ngày và tháng sinh của bạn cộng với ngày đang xem, rút gọn về 1–9. Mỗi con số gợi một chủ đề cho ngày: bắt đầu, lắng nghe, gặp gỡ, sắp xếp, thay đổi, chăm sóc, suy ngẫm, quyết định, khép lại.",
-      "Thẻ có thêm tháng và năm cá nhân để thấy nhịp lớn hơn, ngày âm lịch Việt Nam và can chi của hôm nay, cùng một câu hỏi để bạn tự soi. Ngày mai có thẻ mới.",
+      "Trang chia ba nhịp. Hôm nay: thẻ ngày, việc nên làm và nên cân nhắc, ba lá của ngày, giờ tốt sắp tới. Tuần & tháng: bảy ngày tới, tháng và năm cá nhân. Về tôi: bốn con số của bạn, các cách nhìn khác về bạn, bài đã lưu.",
       "Hồ sơ lưu trên máy bạn; máy chủ chỉ tính rồi bỏ. Đây là nội dung văn hoá để tham khảo, gợi chủ đề chứ không dự báo việc sẽ xảy ra.",
     ],
     hoi_dap: [
       { hoi: "Ngày cá nhân tính thế nào?", dap: "Năm cá nhân = ngày sinh + tháng sinh + năm đang xem (rút gọn); tháng cá nhân = năm cá nhân + tháng đang xem; ngày cá nhân = tháng cá nhân + ngày đang xem, rút gọn về 1–9." },
+      { hoi: "Hôm nay nên làm gì, trang lấy từ đâu?", dap: "Từ hai nguồn, mỗi dòng ghi rõ nguồn: chủ đề của số ngày cá nhân (thần số học) và việc sách lịch ghi nên hay tránh trong ngày, có xét ngày xung tuổi bạn. Trang không chấm điểm và không gộp hai nguồn thành một mức." },
+      { hoi: "Trang này khác tử vi hôm nay theo 12 con giáp thế nào?", dap: "Tử vi hằng ngày theo con giáp chia mọi người thành 12 nhóm theo năm sinh. Trang này tính theo ngày và tháng sinh của riêng bạn, cộng lịch âm của ngày. Trang gợi chủ đề và việc nên làm, không viết lời dự đoán theo con giáp." },
       { hoi: "Mỗi ngày thẻ có khác không?", dap: "Có. Ngày cá nhân đổi mỗi ngày theo chu kỳ 1–9, thẻ cũng báo trước chủ đề của ngày mai." },
       { hoi: "Có cần tài khoản không?", dap: "Không. Chỉ cần hồ sơ (tên và ngày sinh) lưu trên máy bạn." },
     ],
-    lien_ket: [{ href: "/ban-than", ten: "Bản thân" }, { href: "/than-so/nam-ca-nhan", ten: "Năm cá nhân 1–9" }, { href: "/than-so", ten: "Thần số học" }, { href: "/hop-doi", ten: "Hợp đôi" }],
+    lien_ket: [{ href: "/xem-ngay-tot", ten: "Xem ngày tốt hôm nay" }, { href: "/than-so/nam-ca-nhan", ten: "Năm cá nhân 1–9" }, { href: "/than-so", ten: "Thần số học" }, { href: "/co-van", ten: "Hỏi một quyết định" }, { href: "/hop-doi", ten: "Hợp đôi" }],
   } },
   { duong: "/hop-doi", nhom: "cong_cu", ten: "Hợp đôi", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem hợp đôi theo ngày sinh ở đây thế nào?", "dap": "Chọn người ấy là người yêu, bạn bè, đồng nghiệp, sếp hay người thân, rồi nhập ngày sinh. Thần số so số chủ đạo và các cặp số theo tên, nói chỗ hai người dễ hoà, chỗ dễ va và việc nên cùng làm, không chấm điểm hợp hay khắc. Muốn điểm tham khảo theo Tử vi thì dùng mục Xem lá số 2 người.", "lien_ket": [{"href": "/tu-vi#hop-tham", "ten": "Xem lá số 2 người (Tử vi)"}, {"href": "/hop-doi/cap-so", "ten": "Số chủ đạo nào hợp nhau"}]}, chu: CHU_HOP_DOI,
     tieu_de_seo: "Xem hợp đôi theo ngày sinh: thần số học hai người",
