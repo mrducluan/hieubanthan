@@ -270,7 +270,11 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
                "can_chi": d["gio"]["can_chi"], "muc": d["gio"]["muc"], "muc_nhan": d["gio"]["muc_nhan"],
                "huong_thuan": d["huong_thuan"], "noi_bat": [h["phuong"] for h in d["huong"] if h["noi_bat"]],
                "hiem": d["hiem"], "luu_y": [c["ten"] for c in d["cach_gio"] if c["ma"] in GIO_CHAM],
-               "cuc": {"am_duong": ban["am_duong"], "cuc": ban["cuc"]}}
+               "cuc": {"am_duong": ban["am_duong"], "cuc": ban["cuc"]},
+               # KM-LUOI: mức + cửa của cả tám hướng trong giờ (thứ tự Bắc → Tây Bắc) — web vẽ bảng "hướng này, giờ nào"
+               # mà không phải gọi 13 lượt `/ban`. Cùng mức với bài đọc từng giờ (một bộ tính).
+               "huong_muc": [{"phuong": h["phuong"], "muc": h["muc"], "cua": h["cua"]["ten"], "noi_bat": h["noi_bat"]}
+                             for h in d["huong"]]}
         if viec:
             h = _chon_huong(d, viec)
             if h is not None and h["muc"] == "thuan":
@@ -283,7 +287,10 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
         if huong_hop is not None:
             muc["hop_menh"] = [p for p in d["huong_thuan"] if p in hop]
         gio.append(muc)
-    kq = {"luat": LUAT, "ngay": ngay.isoformat(), "gio": gio, "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi")}
+    kq = {"luat": LUAT, "ngay": ngay.isoformat(), "gio": gio, "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi"),
+          # KM-LUOI: mỗi hướng thuận ở những khung giờ nào trong ngày (đếm từ đúng `huong_muc` ở trên).
+          "huong_ngay": [{"phuong": p, "gio_thuan": [g["luc"] for g in gio if g["huong_muc"][i]["muc"] == "thuan"]}
+                         for i, p in enumerate(PHUONG)]}
     if huong_hop is not None:
         co = [g for g in gio if g["hop_menh"]]
         kq["hop_menh"] = {"gio": [g["chi"] for g in co], "loi": kb.mau("hop_ngay_co" if co else "hop_ngay_khong")}

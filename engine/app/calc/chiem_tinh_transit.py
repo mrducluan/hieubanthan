@@ -202,6 +202,8 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
     t_sr, sr_nay = _moc_sr(ngay_xem.year)
     da_qua_sr = t_sr < t_xem
     sr_tiep = _moc_sr(ngay_xem.year + 1)[1] if (da_qua_sr and ngay_xem.year + 1 <= 2049) else None
+    # CT-VT: vòng tuổi ĐANG ĐI khi sinh nhật năm xem chưa tới = lần Mặt Trời quay về của năm trước.
+    sr_truoc = _moc_sr(ngay_xem.year - 1)[1] if (not da_qua_sr and ngay_xem.year - 1 >= max(1926, ns.year + 1)) else None
 
     return {
         "ngay_xem": ngay_xem.isoformat(),
@@ -219,6 +221,7 @@ def tinh_transit(natal: dict, ngay_xem: dt.date) -> dict:
             **sr_nay,
             "da_qua": da_qua_sr,
             "tiep_theo": sr_tiep,
+            "truoc": sr_truoc,
         },
         "goc_chieu_transit": ds_transit[:12],
         "thien_the_transit": bau_troi_nay,

@@ -5,6 +5,7 @@ import { kemNgonNgu } from "@/lib/sao-client";
 // bấm một khung giờ → xin engine bàn của giờ ấy. Không tên, không ngày sinh; không lưu gì.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LaBanKyMonSvg } from "@/components/ky-mon/LaBanKyMonSvg";
+import { LuoiHuongGio } from "@/components/ky-mon/LuoiHuongGio";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { cn } from "@/lib/utils";
@@ -60,7 +61,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const [iana, setIana] = useState<string | null>(null);
   const [utcMayNay, setUtcMayNay] = useState<number | null>(null);
 
-  const tai = useCallback(async (o: { thoiDiem?: string; viec?: ViecKM | null; tc?: TuyChon; hien?: boolean }) => {
+  const tai = useCallback(async (o: { thoiDiem?: string; viec?: ViecKM | null; tc?: TuyChon; hien?: boolean; chonPhuong?: string }) => {
     let t = o.tc ?? tc;
     // Xem một ngày khác theo giờ máy: múi giờ có giờ mùa hè đổi độ lệch theo ngày → lấy độ lệch của chính ngày ấy.
     if (o.thoiDiem && cheDo === "may") { const u = utcMay(ngayCua(o.thoiDiem)); if (u !== null && u !== t.utc) { t = { ...t, utc: u }; setTc(t); } }
@@ -76,7 +77,9 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     if (toi !== luot.current) return;               // đã có lượt bấm mới hơn
     setDangTai(false);
     if (!b || !n) { setLoi(true); return; }
-    setBan(b); setNgay(n); setChonCung(null);
+    setBan(b); setNgay(n); setChonCung(o.chonPhuong ? b.doc.huong.find((h) => h.phuong === o.chonPhuong)?.cung ?? null : null);
+    // KM-LUOI: bấm một ô ở bảng hướng × giờ (cuối trang) → đưa phần đọc kỹ hướng ấy vào tầm mắt.
+    if (o.chonPhuong) requestAnimationFrame(() => document.querySelector('[data-testid="km-chi-tiet"]')?.scrollIntoView({ block: "center", behavior: "smooth" }));
     // Trả lời nhanh + bảng tám hướng theo giờ ĐỒNG HỒ (bàn theo giờ mặt trời chỉ vẽ ở la bàn, có dòng ghi rõ).
     if (o.hien && !b.gio_mat_troi) datBanHien({ ban: b, utc: t.utc, iana: t.utc === UTC_VN ? null : muiGioMay() });
   }, [tc, chonViec, cheDo]);
@@ -358,6 +361,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
           })}
         </ol>
       </section>
+
+      <LuoiHuongGio ngay={ngay} tieuDe={t.luoi_tieu_de(docNgay(ngay.ngay))} en={en} ten={ten}
+        dangXem={{ khung: ngay.ngay === ngayCua(tdBan) ? khungDangXem : null, phuong: dangXem?.phuong ?? null }}
+        onChon={(luc, phuong, muc) => {
+          ghi("chart_interacted", { mo_dun: "kymon", kind: "luoi_huong_gio", muc });
+          void tai({ thoiDiem: `${ngay.ngay}T${luc}`, chonPhuong: phuong });
+        }} />
 
       <details className="mt-6 rounded-2xl border border-line/70 p-4 text-sm" data-testid="km-cach-tinh">
         <summary className="cursor-pointer text-fg">{t.cach_tinh}</summary>

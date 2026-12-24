@@ -33,6 +33,13 @@
       ],
       "source_id": "bien_tap_chiem_tinh_2026",
       "school_id": "chiem_tinh_tay"
+    },
+    "da_qua": {
+      "ten": "Đã qua mốc {ten}",
+      "y_nghia": "Thổ tinh đã quay về đúng chỗ lúc bạn sinh vào quãng năm {nam}, khi bạn {tuoi} tuổi. Điểm tốt: những gì bạn tự chọn gánh ở quãng ấy nay là nền của bạn. Nên để ý: có cam kết nhận lúc đó nay không còn hợp, giữ tiếp chỉ vì quen thì nặng.",
+      "viec_nen_lam": [
+        "Nhìn lại một cam kết bạn nhận quanh năm {nam}: còn đúng với bạn thì giữ, hết đúng thì lên kế hoạch trả lại."
+      ]
     }
   },
   "jupiter_return": {
@@ -40,7 +47,85 @@
     "binh_thuong": "Mộc tinh đang mở rộng trải nghiệm ở lĩnh vực mới ngoài vị trí gốc. Điểm tốt: có chỗ để học thêm điều mới. Nên để ý: mở rộng quy mô khi chưa vững dễ hụt hơi; nên học sâu trước."
   },
   "solar_return": {
-    "giai_thich": "Thời điểm Mặt Trời trở về đúng độ hoàng đạo lúc sinh đánh dấu chủ đề trọng tâm của vòng tuổi mới."
+    "giai_thich": "Thời điểm Mặt Trời trở về đúng độ hoàng đạo lúc sinh đánh dấu chủ đề trọng tâm của vòng tuổi mới.",
+    "cach_tinh": "Tính từ thời điểm Mặt Trời trở lại đúng độ lúc bạn sinh, bản đồ lập tại nơi sinh; Mặt Trời rơi vào nhà nào thì vòng tuổi ấy dồn về mảng đó. Người đã chuyển nơi ở có thể ra nhà khác.",
+    "nha": {
+      "1": {
+        "chu_de": "Năm của chính bạn",
+        "diem_sang": "Bạn dễ được nhìn thấy và dễ tự quyết hơn; hợp để bắt đầu một việc mang tên mình.",
+        "nen_de_y": "Dễ ôm hết về mình và quên hỏi ý người đi cùng.",
+        "viec": "Chọn một việc bạn muốn đứng tên trong vòng tuổi này và nói ra với một người bạn tin."
+      },
+      "2": {
+        "chu_de": "Tiền bạn tự làm ra",
+        "diem_sang": "Bạn nhìn rõ hơn mình đáng giá bao nhiêu và kiếm tiền bằng cách nào thì bền.",
+        "nen_de_y": "Dễ đo mình bằng con số trong tài khoản, mua để thấy yên tâm.",
+        "viec": "Ghi thu chi ba tháng đầu của vòng tuổi rồi mới quyết khoản lớn.",
+        "ranh_gioi": "Đây là nhịp gợi ý, không phải lời khuyên đầu tư hay tài chính."
+      },
+      "3": {
+        "chu_de": "Học, viết và những mối quan hệ gần",
+        "diem_sang": "Đầu óc nhanh, hợp học một kỹ năng ngắn, viết, dạy lại, nối lại với anh chị em và hàng xóm.",
+        "nen_de_y": "Dễ ôm nhiều việc nhỏ, nói nhiều hơn làm xong.",
+        "viec": "Chọn một kỹ năng học trong 90 ngày và hẹn ngày dùng nó cho một việc thật."
+      },
+      "4": {
+        "chu_de": "Nhà cửa và gia đình",
+        "diem_sang": "Bạn có sức để sửa chỗ ở, chăm cha mẹ, đặt lại nền cho đời sống riêng.",
+        "nen_de_y": "Dễ thu mình trong nhà, để việc bên ngoài chậm lại mà không báo ai.",
+        "viec": "Chọn một việc của nhà đã hoãn lâu và làm xong trong nửa đầu vòng tuổi."
+      },
+      "5": {
+        "chu_de": "Niềm vui, sáng tạo và con trẻ",
+        "diem_sang": "Bạn dễ vui, dễ làm ra thứ của riêng mình; hợp cho sở thích, chuyện tình cảm và thời gian với con.",
+        "nen_de_y": "Dễ chơi quá tay, tiêu cho niềm vui trước mắt hoặc liều một ván lớn.",
+        "viec": "Đặt một buổi cố định mỗi tuần cho việc bạn làm chỉ vì thích."
+      },
+      "6": {
+        "chu_de": "Việc hằng ngày và nếp sống",
+        "diem_sang": "Hợp sắp lại lịch làm việc, bỏ một thói quen hao sức, học cách làm việc gọn hơn.",
+        "nen_de_y": "Dễ nhận thêm việc của người khác rồi quên giờ nghỉ.",
+        "viec": "Giữ giờ ngủ đều trong 30 ngày đầu và đi khám tổng quát nếu đã quá một năm chưa khám.",
+        "ranh_gioi": "Lời nhắc giữ nếp sống, không thay lời bác sĩ."
+      },
+      "7": {
+        "chu_de": "Người đi cùng bạn",
+        "diem_sang": "Chuyện đôi lứa và hợp tác lên hàng đầu; hợp để nói rõ điều hai bên mong ở nhau.",
+        "nen_de_y": "Dễ chờ người kia quyết thay, hoặc chiều theo để giữ yên.",
+        "viec": "Viết ra ba điều bạn cần ở một mối quan hệ quan trọng và nói với người ấy một điều."
+      },
+      "8": {
+        "chu_de": "Tiền chung và những thay đổi sâu",
+        "diem_sang": "Hợp dọn nợ, xem lại bảo hiểm, tài sản chung, và buông một điều đã hết vai trò.",
+        "nen_de_y": "Dễ giữ chặt vì sợ mất, hoặc để chuyện tiền chung mập mờ.",
+        "viec": "Lập danh sách khoản nợ và khoản góp chung, chọn một khoản để làm rõ bằng giấy.",
+        "ranh_gioi": "Đây là nhịp gợi ý, không phải lời khuyên đầu tư hay pháp lý."
+      },
+      "9": {
+        "chu_de": "Học cao, đi xa và điều bạn tin",
+        "diem_sang": "Tầm nhìn rộng ra; hợp học một khoá dài, đi một chuyến xa, viết hoặc dạy điều mình biết.",
+        "nen_de_y": "Dễ bay theo ý lớn mà bỏ việc trước mắt.",
+        "viec": "Chọn một chuyến đi hoặc một khoá học và đặt lịch ngay trong ba tháng đầu."
+      },
+      "10": {
+        "chu_de": "Nghề nghiệp và vị trí",
+        "diem_sang": "Việc bạn làm dễ được ghi nhận; hợp nhận thêm trách nhiệm, đổi vai, đặt mục tiêu nghề rõ.",
+        "nen_de_y": "Dễ để công việc lấn hết phần đời còn lại.",
+        "viec": "Viết một mục tiêu nghề đo được cho vòng tuổi này và báo với người có thể giúp bạn."
+      },
+      "11": {
+        "chu_de": "Bạn bè, hội nhóm và mục tiêu xa",
+        "diem_sang": "Bạn dễ gặp người cùng hướng; hợp vào một nhóm, góp sức cho việc chung, nghĩ về điều muốn có sau năm năm.",
+        "nen_de_y": "Dễ dàn mỏng cho quá nhiều nhóm, vui nhiều mà việc riêng đứng yên.",
+        "viec": "Chọn một nhóm để gắn bó và góp một việc cụ thể mỗi tháng."
+      },
+      "12": {
+        "chu_de": "Lui về, nghỉ và khép việc cũ",
+        "diem_sang": "Hợp nghỉ ngơi sâu, làm việc phía sau, kết thúc cho gọn điều đã kéo dài.",
+        "nen_de_y": "Dễ thu mình quá lâu, giữ nỗi lo một mình.",
+        "viec": "Mỗi tuần để một buổi không lịch hẹn, và kể một nỗi lo với một người bạn tin."
+      }
+    }
   },
   "moc_chu_ky_doi": {
     "jupiter_1": {

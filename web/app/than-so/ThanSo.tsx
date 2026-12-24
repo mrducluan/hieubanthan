@@ -220,6 +220,97 @@ export function ThanSo() {
   if (!kq) return <KhungTai dong={4} nhan={t("tai")} />;
 
   const cs = kq.chieu_sau;
+  // TS-PH-SAU: phần chiều sâu dùng cho cả hai phái. `gon` (phái Phillips): bỏ hai tab giai đoạn đời — bốn Đỉnh Kim Tự Tháp ở
+  // trên đã nói đúng phần ấy theo cách của Phillips — và mở sẵn Biểu đồ ngày sinh.
+  const chieuSau = (gon: boolean) => {
+    const tabHien = gon && (tab === "dai-doi" || tab === "dong-doi") ? (kq.mo_rong ? "bieu-do" : "nam") : tab;
+    return (
+      <section aria-labelledby="chieu-sau" id="dong-doi" className="scroll-mt-24">
+        <TieuDeMuc id="chieu-sau" nho={gon ? t("ph_sau.nho") : c("chieu_sau.nho")} lon={gon ? t("ph_sau.lon") : c("chieu_sau.lon")} mo_ta={gon ? t("ph_sau.mo_ta") : cs.cach_doc_chieu_sau} />
+        <Tabs value={tabHien} onValueChange={setTab}>
+          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]">
+            <TabsList>
+              {!gon && <TabsTrigger value="dai-doi">{t("tab.dai_doi")}</TabsTrigger>}
+              {!gon && cs.dong_doi && <TabsTrigger value="dong-doi">{t("tab.dong_doi")}</TabsTrigger>}
+              <TabsTrigger value="nam">{t("tab.nam")}</TabsTrigger>
+              {kq.mo_rong && <TabsTrigger value="bieu-do">{t("tab.bieu_do")}</TabsTrigger>}
+              {kq.mo_rong && <TabsTrigger value="phu">{t("tab.phu")}</TabsTrigger>}
+              {kq.chi_so_ten && <TabsTrigger value="theo-ten" data-testid="tab-theo-ten">{t("tab.theo_ten")}</TabsTrigger>}
+            </TabsList>
+          </div>
+
+          {!gon && <TabsContent value="dai-doi" className="space-y-4">
+            <DaiDoi dinhCao={cs.dinh_cao} tuoi={tuoi} />
+            <div className="grid gap-3 md:grid-cols-2">
+              {cs.dinh_cao.map((p, i) => {
+                if (!p.nghia) return null;
+                // Cùng số đã gặp ở đỉnh trước: một dòng nhắc, không in lại chủ đề / ý nghĩa / bóng tối.
+                const truoc = cs.dinh_cao.slice(0, i).find((q) => q.so === p.so && q.nghia);
+                // Thử thách cùng giai đoạn (engine trả trong dòng đời) — chỉ mô tả; đúng thử thách chính thì trỏ xuống thẻ dưới.
+                const gd = cs.dong_doi?.giai_doan.find((g) => g.dinh === p.dinh);
+                const tt = gd?.nghia_thu_thach;
+                const laChinh = gd != null && cs.thu_thach_chinh.nghia != null && gd.thu_thach === cs.thu_thach_chinh.so;
+                return (
+                  <article key={p.dinh} className="rounded-xl border border-line/70 bg-bg/40 p-4" data-testid={`dinh-${p.dinh}`}>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-lg">{p.nghia.chu_de}</h3>
+                      <span className="shrink-0 text-xs text-gold">{t("dinh.tag", { so: String(p.so), tuoi: p.den_tuoi ? `${p.tu_tuoi}–${p.den_tuoi}` : `${p.tu_tuoi}+` })}</span>
+                    </div>
+                    {truoc ? (
+                      <p className="mt-1 text-sm text-fg-muted" data-testid="dinh-lap">{t("dinh.lap", { so: String(p.so), truoc: String(truoc.dinh) })}</p>
+                    ) : (<>
+                      <p className="mt-1 text-sm">{p.nghia.y_nghia}</p>
+                      <p className="mt-1 text-sm text-cinnabar">{t("dinh.bong_toi")} {p.nghia.bong_toi}</p>
+                    </>)}
+                    {gd && (laChinh ? <p className="mt-2 text-xs text-fg-muted">{t("dinh.thu_thach_chinh", { so: String(gd.thu_thach) })}</p>
+                      : tt && <p className="mt-2 text-xs text-fg-muted">{t("dinh.thu_thach", { so: String(gd.thu_thach), mo_ta: tt.mo_ta })}</p>)}
+                  </article>
+                );
+              })}
+            </div>
+            {cs.thu_thach_chinh.nghia && (
+              <article className="rounded-xl border border-cinnabar/40 bg-cinnabar/[0.06] p-4">
+                <p className="eyebrow text-cinnabar">{t("thu_thach.nhan")}</p>
+                <h3 className="mt-1 text-lg">{t("thu_thach.so", { so: String(cs.thu_thach_chinh.so) })} — {cs.thu_thach_chinh.nghia.mo_ta}</h3>
+                <p className="mt-1 text-sm">{cs.thu_thach_chinh.nghia.y_nghia}</p>
+                <p className="mt-1 text-sm text-jade">{t("thu_thach.cach_vuot")} {cs.thu_thach_chinh.nghia.cach_vuot}</p>
+              </article>
+            )}
+          </TabsContent>}
+
+          {!gon && cs.dong_doi && (
+            <TabsContent value="dong-doi">
+              <DongDoi dd={cs.dong_doi} ngaySinh={{ ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam }} />
+            </TabsContent>
+          )}
+
+          <TabsContent value="nam">
+            <ol className="relative space-y-3 border-l border-line pl-5">
+              {cs.nam_ca_nhan.map((n, i) => n.nghia && (
+                <li key={n.nam} className="relative">
+                  <span className={`absolute -left-[1.6rem] top-5 size-2.5 rounded-full ${i === 0 ? "bg-gold shadow-glow" : "bg-line"}`} aria-hidden />
+                  <article className="rounded-xl border border-line/70 bg-bg/40 p-4">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-lg">{n.nam} — {n.nghia.chu_de}</h3>
+                      <span className="shrink-0 text-xs text-gold">{t("nam.tag", { so: String(n.so), tuoi: String(n.tuoi) })}</span>
+                    </div>
+                    <p className="mt-1 text-sm">{n.nghia.y_nghia}</p>
+                    <p className="mt-1 text-sm"><span className="text-jade">{t("nam.nen")}</span> {n.nghia.nen} · <span className="text-cinnabar">{t("nam.tranh")}</span> {n.nghia.tranh}</p>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </TabsContent>
+
+          {kq.mo_rong && <TabsContent value="bieu-do"><BieuDoNgaySinh mo={kq.mo_rong} /></TabsContent>}
+          {kq.mo_rong && <TabsContent value="phu"><ChiSoPhu mo={kq.mo_rong} /></TabsContent>}
+          {kq.chi_so_ten && <TabsContent value="theo-ten"><ChiSoTen cs={kq.chi_so_ten} /></TabsContent>}
+        </Tabs>
+        {cs.trich_nguon && (tabHien === "dai-doi" || tabHien === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
+      </section>
+    );
+  };
+
   const tuoi = cs.nam_ca_nhan[0]?.tuoi ?? 0;
   const ddVt = kq.cac_vi_tri.find((v) => v.vi_tri === "duong_doi") ?? kq.cac_vi_tri[0];
   // UI-TS: MỘT số chủ đạo cho cả trang = số của phái đang xem. Phái / cách tính kia ra số khác → nói một dòng ngay dưới số.
@@ -265,7 +356,7 @@ export function ThanSo() {
       />
       {dauCms.khoiTren}
 
-      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
+      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /><div data-testid="ph-chieu-sau">{chieuSau(true)}</div></>
         : phai === "chaldea" ? <><ChaldeaDoc hoSo={hoSo} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
         : phai === "tong_hop" ? <><TongHopDoc hoSo={hoSo} quyUoc={quyUoc} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></> : (<>
       <section aria-labelledby="bon-so">
@@ -285,89 +376,7 @@ export function ThanSo() {
 
       <BanDoConSo hoSo={hoSo} quyUoc={quyUoc} />
 
-      <section aria-labelledby="chieu-sau" id="dong-doi" className="scroll-mt-24">
-        <TieuDeMuc id="chieu-sau" nho={c("chieu_sau.nho")} lon={c("chieu_sau.lon")} mo_ta={cs.cach_doc_chieu_sau} />
-        <Tabs value={tab} onValueChange={setTab}>
-          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]">
-            <TabsList>
-              <TabsTrigger value="dai-doi">{t("tab.dai_doi")}</TabsTrigger>
-              {cs.dong_doi && <TabsTrigger value="dong-doi">{t("tab.dong_doi")}</TabsTrigger>}
-              <TabsTrigger value="nam">{t("tab.nam")}</TabsTrigger>
-              {kq.mo_rong && <TabsTrigger value="bieu-do">{t("tab.bieu_do")}</TabsTrigger>}
-              {kq.mo_rong && <TabsTrigger value="phu">{t("tab.phu")}</TabsTrigger>}
-              {kq.chi_so_ten && <TabsTrigger value="theo-ten" data-testid="tab-theo-ten">{t("tab.theo_ten")}</TabsTrigger>}
-            </TabsList>
-          </div>
-
-          <TabsContent value="dai-doi" className="space-y-4">
-            <DaiDoi dinhCao={cs.dinh_cao} tuoi={tuoi} />
-            <div className="grid gap-3 md:grid-cols-2">
-              {cs.dinh_cao.map((p, i) => {
-                if (!p.nghia) return null;
-                // Cùng số đã gặp ở đỉnh trước: một dòng nhắc, không in lại chủ đề / ý nghĩa / bóng tối.
-                const truoc = cs.dinh_cao.slice(0, i).find((q) => q.so === p.so && q.nghia);
-                // Thử thách cùng giai đoạn (engine trả trong dòng đời) — chỉ mô tả; đúng thử thách chính thì trỏ xuống thẻ dưới.
-                const gd = cs.dong_doi?.giai_doan.find((g) => g.dinh === p.dinh);
-                const tt = gd?.nghia_thu_thach;
-                const laChinh = gd != null && cs.thu_thach_chinh.nghia != null && gd.thu_thach === cs.thu_thach_chinh.so;
-                return (
-                  <article key={p.dinh} className="rounded-xl border border-line/70 bg-bg/40 p-4" data-testid={`dinh-${p.dinh}`}>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-lg">{p.nghia.chu_de}</h3>
-                      <span className="shrink-0 text-xs text-gold">{t("dinh.tag", { so: String(p.so), tuoi: p.den_tuoi ? `${p.tu_tuoi}–${p.den_tuoi}` : `${p.tu_tuoi}+` })}</span>
-                    </div>
-                    {truoc ? (
-                      <p className="mt-1 text-sm text-fg-muted" data-testid="dinh-lap">{t("dinh.lap", { so: String(p.so), truoc: String(truoc.dinh) })}</p>
-                    ) : (<>
-                      <p className="mt-1 text-sm">{p.nghia.y_nghia}</p>
-                      <p className="mt-1 text-sm text-cinnabar">{t("dinh.bong_toi")} {p.nghia.bong_toi}</p>
-                    </>)}
-                    {gd && (laChinh ? <p className="mt-2 text-xs text-fg-muted">{t("dinh.thu_thach_chinh", { so: String(gd.thu_thach) })}</p>
-                      : tt && <p className="mt-2 text-xs text-fg-muted">{t("dinh.thu_thach", { so: String(gd.thu_thach), mo_ta: tt.mo_ta })}</p>)}
-                  </article>
-                );
-              })}
-            </div>
-            {cs.thu_thach_chinh.nghia && (
-              <article className="rounded-xl border border-cinnabar/40 bg-cinnabar/[0.06] p-4">
-                <p className="eyebrow text-cinnabar">{t("thu_thach.nhan")}</p>
-                <h3 className="mt-1 text-lg">{t("thu_thach.so", { so: String(cs.thu_thach_chinh.so) })} — {cs.thu_thach_chinh.nghia.mo_ta}</h3>
-                <p className="mt-1 text-sm">{cs.thu_thach_chinh.nghia.y_nghia}</p>
-                <p className="mt-1 text-sm text-jade">{t("thu_thach.cach_vuot")} {cs.thu_thach_chinh.nghia.cach_vuot}</p>
-              </article>
-            )}
-          </TabsContent>
-
-          {cs.dong_doi && (
-            <TabsContent value="dong-doi">
-              <DongDoi dd={cs.dong_doi} ngaySinh={{ ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam }} />
-            </TabsContent>
-          )}
-
-          <TabsContent value="nam">
-            <ol className="relative space-y-3 border-l border-line pl-5">
-              {cs.nam_ca_nhan.map((n, i) => n.nghia && (
-                <li key={n.nam} className="relative">
-                  <span className={`absolute -left-[1.6rem] top-5 size-2.5 rounded-full ${i === 0 ? "bg-gold shadow-glow" : "bg-line"}`} aria-hidden />
-                  <article className="rounded-xl border border-line/70 bg-bg/40 p-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-lg">{n.nam} — {n.nghia.chu_de}</h3>
-                      <span className="shrink-0 text-xs text-gold">{t("nam.tag", { so: String(n.so), tuoi: String(n.tuoi) })}</span>
-                    </div>
-                    <p className="mt-1 text-sm">{n.nghia.y_nghia}</p>
-                    <p className="mt-1 text-sm"><span className="text-jade">{t("nam.nen")}</span> {n.nghia.nen} · <span className="text-cinnabar">{t("nam.tranh")}</span> {n.nghia.tranh}</p>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </TabsContent>
-
-          {kq.mo_rong && <TabsContent value="bieu-do"><BieuDoNgaySinh mo={kq.mo_rong} /></TabsContent>}
-          {kq.mo_rong && <TabsContent value="phu"><ChiSoPhu mo={kq.mo_rong} /></TabsContent>}
-          {kq.chi_so_ten && <TabsContent value="theo-ten"><ChiSoTen cs={kq.chi_so_ten} /></TabsContent>}
-        </Tabs>
-        {cs.trich_nguon && (tab === "dai-doi" || tab === "nam") && <p className="mt-3 text-xs text-fg-faint">{t("phu.nguon", { nguon: cs.trich_nguon })}</p>}
-      </section>
+      {chieuSau(false)}
 
       </>)}
       {phai !== "pitago" && <div ref={cuoiBaiKhac} aria-hidden="true" className="h-px" />}
