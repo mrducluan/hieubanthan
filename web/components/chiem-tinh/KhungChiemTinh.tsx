@@ -23,9 +23,11 @@ import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
 import { VongSaoNho } from "./VongSaoNho";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+import { VongTuoi, type VongTuoiDl } from "./VongTuoi";
 import { HaiVe, QuaNha, ThoiDiemTransit, ViecLam, type DocTransit, type KhungThoiGian } from "./KhungTransit";
 import {
   HeTrucQuanChiemTinh,
+  khoangMoc,
   type GocChieuDayDu,
   type MocChuKyDoi,
   type OHanhTinhMaTran,
@@ -70,7 +72,11 @@ interface KetQuaBanDo {
     ngay_xem: string;
     tuoi_nam: number;
     saturn_return: { ten: string; y_nghia: string; viec_nen_lam: string[]; goc_lech_tho_tinh: number };
-    jupiter_return: { dien_giai: string };
+    jupiter_return: { dien_giai: string; dang_trong_chu_ky?: boolean };
+    /** CT-MOC: mốc chu kỳ đời vừa qua / sắp tới của chính người xem (engine chọn từ `moc_chu_ky_doi`). */
+    moc_gan?: { vua_qua?: MocChuKyDoi | null; sap_toi?: MocChuKyDoi | null } | null;
+    /** CT-VT: Mặt Trời quay về rơi nhà nào — vòng tuổi đang đi / sắp tới, lời engine soạn. */
+    vong_tuoi?: VongTuoiDl | null;
     solar_return: {
       nam: number;
       thoi_diem_utc: string;
@@ -909,6 +915,7 @@ export function KhungChiemTinh() {
             <section id="ct-van-han" className="scroll-mt-28 space-y-4 md:space-y-5 md:rounded-2xl md:border md:border-line/80 md:bg-surface/35 md:p-6" data-testid="ct-van-han">
               {/* UI-CT2: Thổ tinh + Mộc tinh hồi quy đi thành một hàng hai thẻ, các transit trải hết bề ngang bên dưới
                   (trước: hai cột lệch chiều cao, cột trái trống cả màn hình trên máy tính). */}
+              <VongTuoi dl={kq.van_han.vong_tuoi} en={en} />
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2 rounded-xl border border-gold/35 bg-gold/[0.05] p-4 text-sm">
                   <p className="eyebrow !text-gold">
@@ -926,6 +933,21 @@ export function KhungChiemTinh() {
                       </ul>
                     </div>
                   )}
+                  {kq.van_han.moc_gan && (kq.van_han.moc_gan.vua_qua || kq.van_han.moc_gan.sap_toi) && (
+                    <dl className="grid gap-2 sm:grid-cols-2" data-testid="ct-moc-gan">
+                      {([["vua_qua", en ? "Last milestone" : "Mốc vừa qua"], ["sap_toi", en ? "Next milestone" : "Mốc sắp tới"]] as const).map(([k, nhan]) => {
+                        const m = kq.van_han?.moc_gan?.[k];
+                        if (!m) return null;
+                        return (
+                          <div key={k} className="rounded-lg border border-line/70 bg-bg/50 px-3 py-2">
+                            <dt className="text-xs text-fg-muted">{nhan}</dt>
+                            <dd className="mt-0.5 font-medium text-fg">{m.ky_hieu} {m.ten}</dd>
+                            <dd className="text-xs text-fg-muted">{khoangMoc(m)} · {en ? `age ${m.tuoi}` : `${m.tuoi} tuổi`}</dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                  )}
                   <p className="pt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-solar-return">
                     {loiSolarReturn(kq.van_han.solar_return, kq.van_han.ngay_xem, en, muiGioMay())}
                   </p>
@@ -934,7 +956,11 @@ export function KhungChiemTinh() {
                   <p className="eyebrow !text-jade">
                     {en ? "Active Outer-Planet Transits" : "Bầu trời ngày xem đang chạm vào đâu"}
                   </p>
-                  <p className="leading-relaxed text-fg">{kq.van_han.jupiter_return.dien_giai}</p>
+                  {/* CT-MOC: câu chung "Mộc tinh đang … ngoài vị trí gốc" ai cũng nhận — chỉ hiện khi Mộc tinh thật sự đang hồi quy;
+                      còn lại để danh sách nhà bên dưới (dữ kiện của chính bản đồ) nói. */}
+                  {(kq.van_han.jupiter_return.dang_trong_chu_ky ?? true) && (
+                    <p className="leading-relaxed text-fg">{kq.van_han.jupiter_return.dien_giai}</p>
+                  )}
                   <QuaNha ds={kq.van_han.qua_nha} en={en} />
                 </div>
               </div>

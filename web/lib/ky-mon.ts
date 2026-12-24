@@ -61,9 +61,13 @@ export interface GioNgayKM {
   hiem: { ten: string; phuong: string }[]; luu_y: string[]; hop_menh?: string[]; viec?: { phuong: string; cua: string; noi_bat: boolean };
   /** KM-TZ mục 5: khung theo đồng hồ khi bàn lập theo giờ mặt trời. */
   khung_dong_ho?: string;
+  /** KM-LUOI: mức + cửa của tám hướng trong giờ (Bắc → Tây Bắc theo chiều kim đồng hồ) — engine cũ chưa có. */
+  huong_muc?: { phuong: string; muc: MucKM; cua: string; noi_bat: boolean }[];
 }
 export interface NgayKM {
   ngay: string; gio: GioNgayKM[]; cach_dung: string; ten_hien?: TenHien; hop_menh?: { gio: string[]; loi: string };
+  /** KM-LUOI: mỗi hướng thuận ở những khung giờ nào (`luc`) trong ngày. */
+  huong_ngay?: { phuong: string; gio_thuan: string[] }[];
   viec?: { ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; loi?: string;
     gio_tot: { chi: string; khung: string; luc: string; phuong: string; cua: string; noi_bat: boolean; ban_dem: boolean; loi: string }[];
     /** Giờ có cửa mức vừa mà sách ghi đúng việc (Đỗ, Cảnh) — engine cũ chưa có. */
