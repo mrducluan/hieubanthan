@@ -92,3 +92,60 @@ def test_nha_cua_ban_cung_ban_voi_khoi_huyen_khong():
     assert b["phep"] == r["phep"] == "the_quai"
     assert {c["cung"]: (c["son"], c["huong"]) for c in b["cung"]} == {c["cung"]: (c["son"], c["huong"]) for c in r["cung"]}
     assert ds._trach_ban({"nam_xay": 2010}, 172.5, "Nam")["phep"] == "ha_quai"       # lệch ≤ 3°: hạ quái như cũ
+
+
+# ----------------------------------------------------------------------------- MASTER-1b: luật chấm mức Lục Hào theo sách
+def _nguon_tsbd() -> str:
+    import json
+    import pathlib
+    d = json.loads((pathlib.Path(__file__).parent.parent / "fixtures" / "nguon" / "tang_san_boc_dich.json").read_text(encoding="utf-8"))
+    return next(t["van"] for t in d["thien"] if t["ten"].startswith("元神忌神衰旺章"))
+
+
+def test_luat_luc_hao_co_nguyen_van_trong_kho_nguon():
+    van = _nguon_tsbd()
+    for cau in ("元神休囚動化退神", "元神休囚又逢自空月破", "動而休囚又被傷克", "元神旺相", "忌神與元神同動",
+                "用神無根謂之元神有力亦難生", "忌神衰動化退神"):
+        assert cau in van, cau
+
+
+def test_vo_luc_chi_khi_hao_dang_yeu():
+    from app.calc import luc_hao as lh
+    yeu = {"nguyet_lenh": "tù", "tong": "bình"}
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "thoái thần"}}) == "hoa_thoai"
+    assert lh.vo_luc({**yeu, "tuan_khong": True}) == "khong_pha"
+    assert lh.vo_luc({**yeu, "nhat_than": "nhật khắc"}) == "bi_khac"
+    assert lh.vo_luc(yeu) is None
+    # hào vượng tướng mà hoá lùi vẫn có lực («元神旺相…者一也») — đúng quẻ thử của đợt soát (Mão tướng, hoá thoái)
+    assert lh.vo_luc({"nguyet_lenh": "tướng", "tong": "bình", "hoa": {"loai": "thoái thần"}, "nhat_than": "nhật khắc"}) is None
+    assert lh.vo_luc({}) is None
+
+
+def _pt_lh(dung: dict, hao: list[dict], ng: list[int], ky: list[int]) -> dict:
+    return {"dung_than": {"ten": "Thê Tài", "vi_tri": [dung], "nguyen_than": {"ten": "Tử Tôn", "vi_tri": ng, "dong": ng},
+                          "ky_than": {"ten": "Huynh Đệ", "vi_tri": ky, "dong": ky}}, "hao": hao}
+
+
+def test_muc_luc_hao_nguyen_than_vo_luc_khong_cong():
+    dung = {"vi_tri": 1, "dia_chi": "Tỵ", "ngu_hanh": "Hỏa", "nguyet_lenh": "tù", "tong": "bình", "nhat_than": "bình"}
+    manh = {"vi_tri": 2, "nguyet_lenh": "tướng", "tong": "bình", "dong": True}
+    yeu = {"vi_tri": 2, "nguyet_lenh": "tù", "tong": "bình", "dong": True, "hoa": {"loai": "thoái thần"}}
+    assert kd.muc_luc_hao(_pt_lh(dung, [dung, manh], [2], []))[0] == "thuan"
+    muc, ly = kd.muc_luc_hao(_pt_lh(dung, [dung, yeu], [2], []))
+    assert muc == "can_bang" and any("đang yếu" in x for x in ly)
+
+
+def test_muc_luc_hao_cung_dong_khong_tru_va_ky_than_yeu_khong_tru():
+    dung = {"vi_tri": 1, "dia_chi": "Tỵ", "ngu_hanh": "Hỏa", "nguyet_lenh": "tù", "tong": "bình", "nhat_than": "bình"}
+    ng = {"vi_tri": 2, "nguyet_lenh": "tướng", "tong": "bình", "dong": True}
+    ky = {"vi_tri": 6, "nguyet_lenh": "vượng", "tong": "vượng", "dong": True}
+    ky_yeu = {"vi_tri": 6, "nguyet_lenh": "tử", "tong": "suy", "dong": True, "tuan_khong": True}
+    assert kd.muc_luc_hao(_pt_lh(dung, [dung, ng, ky], [2], [6]))[0] == "thuan"          # cùng động: không trừ, vẫn cộng
+    assert kd.muc_luc_hao(_pt_lh(dung, [dung, ky], [], [6]))[0] == "can_chu_dong"         # chỉ hào cản có lực động
+    assert kd.muc_luc_hao(_pt_lh(dung, [dung, ky_yeu], [], [6]))[0] == "can_bang"         # hào cản yếu lại trống: không trừ
+
+
+def test_muc_luc_hao_dung_than_vo_can_khong_nhan_tiep_suc():
+    dung = {"vi_tri": 1, "dia_chi": "Tỵ", "ngu_hanh": "Hỏa", "nguyet_lenh": "tử", "tong": "suy", "nhat_than": "nhật khắc"}
+    ng = {"vi_tri": 2, "nguyet_lenh": "tướng", "tong": "bình", "dong": True}
+    assert kd.muc_luc_hao(_pt_lh(dung, [dung, ng], [2], []))[0] == "can_chu_dong"

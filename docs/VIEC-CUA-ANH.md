@@ -15,7 +15,7 @@
 - [ ] Đọc hai câu KB mới của cục "ngoài bốn cục (bàn thế quái)" ở `engine/app/kb/data/phongthuy_huyen_khong.json` → `cuc.ngoai_bon_cuc` (em viết, chưa ai duyệt).
 - [ ] Mở `/phong-thuy` với nhà của anh: bàn Huyền Không màu sao theo vận 9; bấm một ô thấy lĩnh vực, mười năm tới, đặt nước, chăm nhà.
 - [ ] Mở `/kinh-dich`, gieo một quẻ: khung Lục Hào có "Hào đại diện cho việc bạn hỏi"; cuối bài có link sang trang quẻ.
-- [ ] **Quyết**: có siết luật chấm mức Lục Hào không (hào tiếp sức đang lùi hoặc bị khắc thì không cộng; hào cản đang đúng mùa thì trừ). Đổi mức của nhiều quẻ nên em chưa làm.
+- [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; 5,9 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
 - [ ] Chọn việc tiếp trong bảy đề xuất ở cuối `docs/soat/2026-12-master-1.md`.
 - [ ] Phần đo chỉ tay trên ảnh em chưa thử được (máy phiên không có ảnh bàn tay thật) — nhờ anh thử trên điện thoại.
 ## HN-HOI — ô "định làm gì, đang thắc mắc gì" dẫn tới nơi có lời giải (2026-12-24)

@@ -166,6 +166,32 @@ def trang_thai_hao(chi_hao: str, hanh_hao: str, dong: bool, tg: dict) -> dict:
     }
 
 
+# ------------------------------------------------------------------ nguyên thần / kỵ thần có lực hay không
+_HUU_TU = ("hưu", "tù", "tử")
+
+
+def vo_luc(h: dict) -> str | None:
+    """Hào nguyên thần / kỵ thần ĐANG ĐỘNG mà không đủ lực sinh / khắc dụng thần → mã lý do; None = có lực.
+    Theo Tăng San Bốc Dịch «元神忌神衰旺章»: «元神休囚動化退神», «元神休囚又逢自空月破», «動而休囚又被傷克»,
+    «休囚動而化絕化克化破化散», «入三墓» (và các câu song song cho kỵ thần). Chỉ xét phần engine đã tính: hào phải ĐANG YẾU
+    (tháng hưu / tù / tử và gộp tháng + ngày không ra "vượng") rồi mới xét trống, phá, mộ, hoá lùi, hoá khắc, bị ngày khắc —
+    hào vượng tướng mà hoá lùi vẫn là hào có lực («元神旺相…者一也»)."""
+    if h.get("nguyet_lenh") not in _HUU_TU or h.get("tong") == "vượng":
+        return None
+    if h.get("tuan_khong") or h.get("nguyet_pha"):
+        return "khong_pha"
+    if h.get("nhap_mo"):
+        return "nhap_mo"
+    loai = (h.get("hoa") or {}).get("loai")
+    if loai == "thoái thần":
+        return "hoa_thoai"
+    if loai == "hồi đầu khắc":
+        return "hoa_khac"
+    if h.get("nhat_than") == "nhật khắc":
+        return "bi_khac"
+    return None
+
+
 # ------------------------------------------------------------------ ứng kỳ
 def ngay_gan_nhat(chi: str, tu_ngay: dt.date) -> dt.date:
     """Ngày dương lịch gần nhất SAU `tu_ngay` có địa chi `chi` (1–12 ngày sau)."""
