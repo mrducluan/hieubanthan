@@ -1003,6 +1003,8 @@ def them_vao(ds: list[dict], bs: dict, hoc: tuple = (None, None)) -> None:
                 continue
             if len(x.get("_nam") or []) > 1:
                 _ghi_nam(y, x["_nam"][:3])
+            if x["m"].get("mang_nam_cham") and ch == "van_han":      # RIÊNG-2: năm dặn chậm ở một mảng → mảng ấy không gọi là năm thuận
+                y["_mang_cham"] = (x["m"]["mang_nam_cham"], [n for n in (x.get("_nam") or [])[:3] if n])
             dg = kh.danh_gia_phieu(trong_so.get(y["ma_mau"]))
             if dg:
                 y["ty_le_dung"], y["so_phieu"] = dg[0], dg[1]

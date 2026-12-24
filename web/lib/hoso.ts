@@ -163,6 +163,8 @@ export function tenGoi(h: Pick<HoSo, "ho_ten">): string {
   return phan[phan.length - 1] ?? h.ho_ten;
 }
 
+export { tenChao } from "./ten-chao";
+
 /** EN-ALL: tên gọi ở bản Anh. Hồ sơ dùng chung hai ngôn ngữ — tên Việt (có dấu) đặt họ trước nên gọi tên cuối như bản Việt;
  *  tên Anh / không dấu gọi tên đầu ("John Smith" → John). Tên thường gọi (`ten_khac`) có thì dùng luôn. */
 export function tenGoiEn(h: Pick<HoSo, "ho_ten" | "ten_khac">): string {

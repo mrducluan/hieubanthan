@@ -84,12 +84,24 @@ def _the_nguoi(ds_chuong: list[dict], l: dict) -> None:
                     n["chan_dung"] = n["chan_dung"].replace(v, l["tl"])
 
 
-def nam_thuan_khong_nguoc(dm: list[dict], chuong: dict, dong: dict[int, dict]) -> None:
+def nam_thuan_khong_nguoc(dm: list[dict], chuong: dict, dong: dict[int, dict], them=()) -> None:
     """Dòng mười năm của mảng: năm đã nằm trong hộp "Năm nên chú ý …" của chính chương, hoặc cả năm ở mức Cần lưu ý, thì không
     gọi là năm thuận của mảng — hạ về nhịp đều, nói rõ là năm hai chiều (sửa tại chỗ)."""
     can = {int(n) for h in chuong.get("hop") or [] for n in h.get("cac_nam") or ()}
     can |= {n for h in chuong.get("hop") or [] for ds in (h.get("nam_theo_mang") or {}).values() for n in ds}
+    can |= set(them)        # RIÊNG-2: năm một hộp ở chương KHÁC (Mười năm tới) đã dặn đi chậm ở đúng mảng này
     for x in dm:
         if x["muc"] == "thuan" and (x["nam"] in can or (dong.get(x["nam"]) or {}).get("muc") == "can_chu_dong"):
             from app.kb import tuvi_doi_song_kb as kb_ds  # noqa: PLC0415
             x.update(muc="can_bang", nhan_muc=kb_ds.nhan_muc("can_bang"), y=kb.chuoi("dong_mang", "hai_chieu"), hy=False)
+
+
+def nam_cham_chuong_khac(ds_chuong: list[dict]) -> dict[str, set[int]]:
+    """RIÊNG-2 — {mã chương mảng: các năm một hộp ở chương khác dặn đi chậm ở mảng ấy} (khoá nội bộ `_mang_cham` của hộp)."""
+    ra: dict[str, set[int]] = {}
+    for c in ds_chuong:
+        for h in c.get("hop") or []:
+            mc = h.get("_mang_cham")
+            if mc:
+                ra.setdefault(mc[0], set()).update(mc[1])
+    return ra

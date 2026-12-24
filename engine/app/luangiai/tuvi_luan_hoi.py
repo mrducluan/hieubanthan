@@ -340,9 +340,9 @@ def sap_het_nam(ngay_xem) -> bool:
     return ngay_xem is not None and ngay_xem.month >= 10
 
 
-def dong_sach(dm: list[dict], chuong: dict, dong: dict[int, dict], ngay_xem) -> list[dict]:
+def dong_sach(dm: list[dict], chuong: dict, dong: dict[int, dict], ngay_xem, them=()) -> list[dict]:
     """Dòng mười năm sau khi bỏ chỗ nói ngược hộp "Năm nên chú ý" + đánh dấu năm sắp hết (cờ nội bộ, `ap` gỡ trước khi trả)."""
-    hai_mat.nam_thuan_khong_nguoc(dm, chuong, dong)
+    hai_mat.nam_thuan_khong_nguoc(dm, chuong, dong, them)
     if sap_het_nam(ngay_xem):
         for x in dm:
             if x["hien_tai"]:
@@ -766,11 +766,12 @@ def ap(ds_chuong: list[dict], ls: dict, cc: dict, dong: list[dict], tgb: list[di
     dmap = {g["nam"]: g for g in dong}
     nq = {ma: nguoi(ls, cc, ma, gioi_tinh) for ma in kb.vai()}
     nghe, q, oq = _nghe(cc)
+    nam_cham = hai_mat.nam_cham_chuong_khac(ds_chuong)
     for c in ds_chuong:
         ch = c["ma"]
         if ch not in CHUONG_CUNG:
             continue
-        dm = dong_sach(dong_mang(ls, ch, nam_am_xem, nam_am_sinh, sao_luu, dmap), c, dmap, ngay_xem)
+        dm = dong_sach(dong_mang(ls, ch, nam_am_xem, nam_am_sinh, sao_luu, dmap), c, dmap, ngay_xem, nam_cham.get(ch, ()))
         tin = _tin_chuong(ls, cc, ch)
         nhan: dict[str, str] = {}
         dk = set(t for t in tin if t in TIN_AM)
@@ -781,6 +782,8 @@ def ap(ds_chuong: list[dict], ls: dict, cc: dict, dong: list[dict], tgb: list[di
             nhan = {x["ma"]: x["nhan"] for x in tl if x["ma"] in ("ben", "nguoi_thu_ba")}
             if nhan_som_muon(ls, cc) != "som_thuan":
                 dk.add("muon")
+                if tuoi_tron is None or tuoi_tron < 28:      # RIÊNG-2: lời "cưới sau hai mươi tám, ba mươi" chỉ cho người chưa tới tuổi ấy
+                    dk.add("muon_tre")
             dk.add(nhan["ben"])
         elif ch == "gia_dinh":
             tl = _tra_loi_gia_dinh(ls, cc, nq)

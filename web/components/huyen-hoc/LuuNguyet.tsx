@@ -12,7 +12,7 @@ import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
 type ChuLN = ReturnType<typeof useChuTuVi>;
 const tenLop = (l: "dai_han" | "luu_nien" | "tieu_han", t: ChuLN) => t.c(`lop.${l}_thuong`);
 const MAU_KET: Record<string, string> = {
-  "thuận hơn": "bg-jade", "nhiều thử thách hơn": "bg-cinnabar", "cân bằng": "bg-gold",
+  "thuận hơn": "bg-jade", "nhiều thử thách hơn": "bg-[rgb(var(--chuy))]", "cân bằng": "bg-gold",
 };
 
 const ngan = (iso: string) => { const [, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}`; };
@@ -87,7 +87,7 @@ export function LuuNguyet({ d, onChonCung, onHoi, chonNgoai }: {
           <ul className="grid gap-1 sm:grid-cols-2" aria-label={c("ln.tu_hoa_thang")}>
             {t.tu_hoa_thang.map((h) => (
               <li key={h.hoa} className={cn("rounded-lg px-2.5 py-1.5 text-xs", h.vao_cung_thang ? "bg-gold/15 text-fg" : "bg-surface-2/50 text-fg-muted")}>
-                <b className={h.hoa === "Kỵ" ? "text-cinnabar" : h.hoa === "Lộc" ? "text-jade" : "text-fg"}>{c("ln.hoa", { hoa: tv.hoa(h.hoa) })}</b> {ts(h.sao)} · {h.cung_goc ? tc(h.cung_goc) : "—"}
+                <b className={h.hoa === "Kỵ" ? "text-[rgb(var(--chuy-chu))]" : h.hoa === "Lộc" ? "text-jade" : "text-fg"}>{c("ln.hoa", { hoa: tv.hoa(h.hoa) })}</b> {ts(h.sao)} · {h.cung_goc ? tc(h.cung_goc) : "—"}
                 {h.vao_cung_thang ? c("ln.dung_cung") : h.vao_tam_phuong ? c("ln.tam_phuong") : ""}
               </li>
             ))}
