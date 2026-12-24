@@ -200,12 +200,30 @@ def muc_luc_hao(pt: dict) -> tuple[str, list[str]]:
         diem += int(k.get("muc", 0))
         ly.append(L("kd.ly.hoa", "hào động hoá {chi} — {loai}: {y}", chi=_tn.ten("chi", h["hoa"]["dia_chi"]),
                     loai=_tn.ten("hoa_hao", loai), y=k.get("doi_thuong", "")).rstrip(": "))
-    if d.get("ky_than", {}).get("dong") and h.get("tong") != "vượng":
+    # MASTER-1b (chủ dự án duyệt 2026-12-24): hào tiếp sức / hào cản đang động chỉ được tính khi CÓ LỰC, theo Tăng San Bốc
+    # Dịch «元神忌神衰旺章» (`luc_hao.vo_luc`). Trước đó cứ động là cộng / trừ, kể cả hào đang yếu lại trống, bị phá, hoá lùi.
+    from app.calc import luc_hao as _lh  # noqa: PLC0415
+    hao = {x.get("vi_tri"): x for x in pt.get("hao") or []}
+    ky_d, ng_d = d.get("ky_than", {}).get("dong") or [], d.get("nguyen_than", {}).get("dong") or []
+    ky_luc = [i for i in ky_d if not _lh.vo_luc(hao.get(i) or {})]
+    ng_luc = [i for i in ng_d if not _lh.vo_luc(hao.get(i) or {})]
+    # «用神無根謂之元神有力亦難生»: hào đại diện yếu theo tháng, gộp lại suy, lại bị ngày khắc → hào tiếp sức có động cũng khó đỡ
+    vo_can = h.get("tong") == "suy" and h.get("nguyet_lenh") in _lh._HUU_TU and h.get("nhat_than") == "nhật khắc"
+    if ky_luc and ng_luc:
+        # «忌神與元神同動» — hào cản quay sang nuôi hào tiếp sức, không còn khắc thẳng dụng thần: không trừ
+        ly.append(L("kd.ly.cung_dong", "hào cản và hào tiếp sức cùng động: lực cản chuyển sang nuôi hào tiếp sức"))
+    elif ky_luc and h.get("tong") != "vượng":
         diem -= 1
         ly.append(L("kd.ly.ky_dong", "hào kỵ thần (lực cản) đang động"))
-    if d.get("nguyen_than", {}).get("dong"):
+    elif ky_d and not ky_luc:
+        ly.append(L("kd.ly.ky_yeu", "hào cản có động nhưng đang yếu, chưa cản được việc"))
+    if ng_luc and not vo_can:
         diem += 1
         ly.append(L("kd.ly.nguyen_dong", "hào nguyên thần (nguồn tiếp sức) đang động"))
+    elif ng_luc:
+        ly.append(L("kd.ly.vo_can", "hào tiếp sức có động nhưng hào đại diện đang quá yếu, chưa nhận được"))
+    elif ng_d:
+        ly.append(L("kd.ly.nguyen_yeu", "hào tiếp sức có động nhưng đang yếu, chưa đỡ được việc"))
     for ma in ("tuan_khong", "nguyet_pha", "nhap_mo"):
         if h.get(ma):
             diem = min(diem, 0)
@@ -538,7 +556,23 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
             # TK-2: bài từ «Tiêu Thị Dịch Lâm» của quẻ bản → quẻ biến (nguyên văn, lớp học thuật; bài có chữ nặng không trả)
             "dich_lam": _dich_lam(que),
             "y_dinh_chung": _y_dinh_chung(ma), "goi_mo": _goi_mo(ma),
+            # MASTER-1: lối sang trang kiến thức của CHÍNH quẻ bản ("gieo được quẻ này khi hỏi một việc: đọc thế nào", ví dụ
+            # đời thường, bảng sáu hào) — trước đó bài đọc không có đường nào dẫn tới 64 trang quẻ.
+            "trang_que": _trang_que(que),
             "mot_que_mot_viec": kb.mau("mot_que_mot_viec"), **kb.meta()}
+
+
+def _trang_que(que: dict) -> dict | None:
+    from app.kb import trang  # noqa: PLC0415
+    from app.luangiai import hom_nay  # noqa: PLC0415
+    so = (que.get("quai_ban") or {}).get("so_king_wen")
+    ten = (hom_nay._kb_que().get(str(so)) or {}).get("ten") if so else None
+    if not ten:
+        return None
+    if ngon_ngu.la_viet():
+        return {"so": so, "duong": f"/kinh-dich/que/que-{so}-{trang._slug(ten)}"}
+    from app.kb import slug_en  # noqa: PLC0415
+    return {"so": so, "duong": f"/kinh-dich/que/{slug_en.tinh('que', so)}"}
 
 
 def _dich_lam(que: dict) -> dict | None:

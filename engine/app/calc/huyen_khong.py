@@ -53,7 +53,8 @@ THE_TINH = {**dict.fromkeys(["Tý", "Quý", "Giáp", "Thân"], 1), **dict.fromke
             **dict.fromkeys(["Càn", "Hợi", "Thìn", "Tốn", "Tỵ", "Tuất"], 6),
             **dict.fromkeys(["Dậu", "Tân", "Sửu", "Cấn", "Bính"], 7), **dict.fromkeys(["Dần", "Ngọ", "Canh", "Đinh"], 9)}
 CUC_TEN = {"vuong_son_vuong_huong": "Vượng sơn vượng hướng", "thuong_son_ha_thuy": "Thượng sơn hạ thuỷ",
-           "song_tinh_dao_huong": "Song tinh đáo hướng", "song_tinh_dao_toa": "Song tinh đáo toạ"}
+           "song_tinh_dao_huong": "Song tinh đáo hướng", "song_tinh_dao_toa": "Song tinh đáo toạ",
+           "ngoai_bon_cuc": "Ngoài bốn cục (bàn thế quái)"}
 
 
 def _w(n: int) -> int:
@@ -216,8 +217,13 @@ def trach_ban(nam_xay: int, toa: str, the_quai: bool = False) -> dict:
         cuc = "thuong_son_ha_thuy"
     elif son_huong and huong_huong:
         cuc = "song_tinh_dao_huong"
-    else:
+    elif son_toa and huong_toa:
         cuc = "song_tinh_dao_toa"
+    else:
+        # MASTER-1: bàn THẾ QUÁI thay sao nhập trung nên hai sao đương vận có thể không về toạ lẫn hướng — trước đó nhánh
+        # `else` gọi mọi bàn như vậy là "Song tinh đáo toạ" (nhà toạ Nhâm kiêm 5° vận 8: hai sao 8 nằm ở Chấn mà lời vẫn
+        # nói "cả hai sao vượng cùng về phía toạ"). Hạ quái luôn rơi vào một trong bốn cục nên không đổi.
+        cuc = "ngoai_bon_cuc"
     cung = {c: (vb[c], sb[c], hb[c]) for c in LO_TRINH}
     return {
         "nam_xay": nam_xay, "van": van, "toa": t, "huong": h, "cuc": cuc, "cuc_ten": CUC_TEN[cuc],

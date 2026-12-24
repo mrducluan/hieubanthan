@@ -3,12 +3,23 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
 
+## MASTER-1 — chạy thử năm mảng, sửa sáu lỗi, nối dữ kiện ra giao diện (2026-12-24)
+
+- [ ] **Deploy engine trước, rồi web.** Không migration, không env mới. `ENGINE_VERSION` lên 0.1.12.
+- [ ] Đọc hai câu KB mới của cục "ngoài bốn cục (bàn thế quái)" ở `engine/app/kb/data/phongthuy_huyen_khong.json` → `cuc.ngoai_bon_cuc` (em viết, chưa ai duyệt).
+- [ ] Mở `/phong-thuy` với nhà của anh: bàn Huyền Không màu sao theo vận 9; bấm một ô thấy lĩnh vực, mười năm tới, đặt nước, chăm nhà.
+- [ ] Mở `/kinh-dich`, gieo một quẻ: khung Lục Hào có "Hào đại diện cho việc bạn hỏi"; cuối bài có link sang trang quẻ.
+- [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; sau MASTER-1c: 5,5 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
+- [x] Các đề xuất còn tồn — em đã làm ở MASTER-1c (sao tháng từng phía, hộp Lập xuân năm tới, dải ba cách đọc quẻ, lá của ngày theo lĩnh vực, năm cột ngũ hình, Lục Hào thêm tuyệt / hoá mộ / hoá tuyệt / hoá phá).
+- [ ] Mở `/phong-thuy`, bấm một ô trên bàn Huyền Không: có "Ba tháng tới ở phía này". Mở `/tarot`, lật lá của ngày: có từ khoá + các nút lĩnh vực.
+- [ ] Còn lại chưa làm: hai tay cạnh nhau (chỉ tay) và số đo ảnh trong bài Nhân tướng — cần ảnh thật để thử; khối "cục lúc xây ↔ vận đang đi" cho nhà ở — cần lời KB mới.
+- [ ] Phần đo chỉ tay trên ảnh em chưa thử được (máy phiên không có ảnh bàn tay thật) — nhờ anh thử trên điện thoại.
 ## RIÊNG-2 — bài Tử vi không tự nói ngược (đợt 1, 2026-12-24)
 
 - [ ] Deploy engine trước web. Không migration, không env mới.

@@ -57,6 +57,12 @@ export const CHU_NHAN_TUONG_UI = {
   "bc.bam_vung": m(B, "Bấm một vùng trên bản đồ để tới chương nói về vùng đó. Màu là mức sách xưa gán cho nét bạn chọn, không phải điểm.", "Tap an area on the map to jump to the chapter about it. The color is the level the old books give the feature you chose, not a score."),
   "bc.bai_ca": m(B, "Sách xưa nói gì về tuổi {tuoi}", "What the old books say about age {tuoi}"),
   "bc.sach_xua": m(B, "Sách xưa", "The old books"),
+  // MASTER-1: dải bốn năm lưu niên (năm nay + ba năm tới) engine đã tính — bấm một năm là vùng ấy sáng trên bản đồ mặt.
+  "bc.ngu_hinh_ghi": m(B, "Số nét bạn chọn nghiêng về từng hình (đếm theo bảng ngũ hình công khai). Cột cao nhất là dáng mặt của bạn; đây là phép đếm, không phải điểm tốt xấu.", "How many of the features you picked lean toward each shape (counted with the public five-shape table). The tallest bar is your face shape; it is a tally, not a score."),
+  "bc.dai_nam_td": m(B, "Mỗi năm sách xem một chỗ trên mặt — bấm để xem năm đó", "Each year the old books look at one spot on the face — tap a year"),
+  "bc.dai_nam_nut": m(B, "{nam} · tuổi {tuoi}", "{nam} · age {tuoi}"),
+  "bc.dai_nam_nay": m(B, "năm nay", "this year"),
+  "bc.dai_nam_o": m(B, "Năm {nam} (tuổi mụ {tuoi}) sách xem ở {ten}: {bo_vi}{ben}.", "In {nam} (age {tuoi} by the traditional count) the books look at {ten}: {bo_vi}{ben}."),
   "bc.bai_ca_ghi": m(B, "Sách xưa viết cho người thời đó; đây là văn hoá để tham khảo và tự soi, không phải lời đoán trước.", "The old books were written for people of their time; read this as culture to reflect on, not a prediction."),
   "bc.nhan": m(B, "Gương mặt của bạn", "Your face"),
   "bc.in": m(B, "In / lưu PDF", "Print / save PDF"),

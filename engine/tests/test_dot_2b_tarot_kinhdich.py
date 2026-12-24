@@ -87,7 +87,12 @@ def test_kinhdich_goc_nhin_luc_hao_noi_song_thuc_chien():
     assert gn and gn.get("thuc_chien_luu_y"), "Phải nối sống được thuc_chien_luu_y vào _goc_nhin_luc_hao"
     # Hỏi đòi nợ (dụng thần Thê Tài): vế "thuận" của Thê Tài nói về tiền bạc → có; vế "nên chú ý" nói về thi cử / giấy tờ →
     # không gắn (chỉ vế hợp chủ đề — `kinhdich_luc_hao_dong.VE_THEO_CHU_DE`).
-    assert gn["thuc_chien_luu_y"]["dung_than"]["mat_tich_cuc"]
+    # MASTER-1: vế thuận là câu có điều kiện ("Thê Tài vượng tướng…"); quẻ này hào Thê Tài "tử" theo tháng, gộp lại "suy" →
+    # không hiện vế ấy (trước đó vẫn hiện dưới nhãn "Mặt thuận lợi"). Nghĩa đời thường của dụng thần vẫn có.
+    dt_hao = [h for h in gn["hao"] if h["luc_than"] == gn["dung_than"]]
+    assert dt_hao and all(h["nguyet_lenh"] not in ("vượng", "tướng") and h["tong"] != "vượng" for h in dt_hao)
+    assert "mat_tich_cuc" not in gn["thuc_chien_luu_y"]["dung_than"]
+    assert gn["thuc_chien_luu_y"]["dung_than"]["nghia_doi_thuong"]
     assert "mat_tieu_cuc_can_chu_y" not in gn["thuc_chien_luu_y"]["dung_than"]
     assert gn["thuc_chien_luu_y"]["nguyen_tac"]["sach_ghi"]["nguon"]
     assert "han" not in gn["thuc_chien_luu_y"]["nguyen_tac"]["sach_ghi"]

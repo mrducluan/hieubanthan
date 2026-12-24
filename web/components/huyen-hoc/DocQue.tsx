@@ -20,6 +20,8 @@ import { useChuKD } from "@/components/kinh-dich/chu-kinh-dich";
 import { VanTron } from "@/components/huyen-hoc/CauHan";
 import { PHONG_HAN } from "@/lib/phong-han";
 import { NapPhongHan } from "@/components/khung/NapPhongHan";
+import Lien from "@/components/khung/Lien";
+import { duongTheo } from "@/lib/duong-en";
 
 export interface GocNhin { muc: Muc; nhan: string; tom_tat?: string; can_cu: string[] }
 export interface ThucChienLucHaoMuc {
@@ -34,6 +36,7 @@ export interface ThucChienLucHaoMuc {
 export interface GocNhinLucHao extends GocNhin {
   dung_than: string | null; phuc: boolean | null; luc_thu: string[];
   hao: { vi_tri: number; dia_chi: string; ngu_hanh: string; luc_than: string; the_ung: string | null; luc_thu: string; dong: boolean; tong: string;
+    tuan_khong?: boolean; nguyet_pha?: boolean; nhat_pha?: boolean; am_dong?: boolean; nhap_mo?: boolean; nhat_hop?: boolean;
     hoa?: { dia_chi: string; loai: string } | null; phuc?: { luc_than: string; dia_chi: string } }[];
   ung_ky: { chi: string; ly_do: string; ngay_gan_nhat: string; sau_bao_nhieu_ngay: number }[];
   thuc_chien_luu_y?: { dung_than_ten?: string; dung_than?: ThucChienLucHaoMuc; nguyen_tac?: ThucChienLucHaoMuc & { ma?: string } } | null;
@@ -57,6 +60,8 @@ export interface DocQueKq {
   cau_lien_quan: string[];
   chu_de: { ma: string; ten: string; dung_than: string | null };
   mot_que_mot_viec?: string;
+  /** MASTER-1: lời thường của từng trạng thái hào (KB) + đường dẫn trang kiến thức của quẻ bản. Engine cũ chưa có → tự ẩn. */
+  trang_thai?: Record<string, string>; trang_que?: { so: number; duong: string } | null;
   /** KC-3: mã ý định chung + gợi mở sang mảng khác. */
   y_dinh_chung?: string | null; goi_mo?: GoiMo | null;
   /** WS-5: câu Tăng San Bốc Dịch của chương ứng với việc được hỏi (engine cũ chưa có → khối tự ẩn). */
@@ -65,7 +70,7 @@ export interface DocQueKq {
   dich_lam?: { han: string; tu: string; den: string; co_bien: boolean } | null;
   /** KD-V3: gói trả lời theo việc (engine): kiểu câu, vai, nghiêng, xu hướng hào làm chủ, dụng thần theo việc. Chỉ hiển thị. */
   tra_loi?: { kieu?: string; vai?: string; nghieng?: string; nhan_nghieng?: string; nhan_tag?: string | null; nguon_tag?: string | null;
-    khac_chieu?: string[]; dung_than?: { chinh?: string; ten?: string }; van_ai?: string } | null;
+    khac_chieu?: string[]; dung_than?: { chinh?: string; phu?: string; ten?: string; ten_phu?: string }; van_ai?: string } | null;
   /** KD-V3 hướng C: "tra_loi" = phần trả lời có bản AI diễn đạt (`tra_loi.van_ai`, đã qua bộ kiểm engine); "mau" = bản mẫu. */
   dien_dat?: "tra_loi" | "mau";
 }
@@ -122,6 +127,17 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
         )}
       </div>
       {!anKetLuan && <p className="text-lg leading-relaxed text-fg" data-testid="ket-luan">{dq.ket_luan}</p>}
+      {cac.length >= 2 && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-fg-muted" data-testid="ba-cach-dai">
+          <span>{c("dq.dai_td")}</span>
+          {cac.map((k) => (
+            <span key={k} className="inline-flex items-center gap-1.5" data-phai-dai={k}>
+              <span className={cn(k === gn.chinh && "font-semibold text-fg")}>{tenPhai(k)}</span><ChipMuc muc={gn[k]!.muc} nhan={gn[k]!.nhan} />
+            </span>
+          ))}
+          {dq.tra_loi?.khac_chieu && dq.tra_loi.khac_chieu.length > 0 && <span className="basis-full text-[rgb(var(--chuy-chu))]" data-testid="ba-cach-khac">{c("dq.dai_khac")}</span>}
+        </div>
+      )}
       {dq.hop.length > 0 && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {dq.hop.map((h, i) => <HopNoiBat key={`${h.loai}-${i}`} hop={h} thuatNgu={thuatNgu} />)}
@@ -154,6 +170,40 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
               {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.nghia_doi_thuong ?? gn.luc_hao.thuc_chien_luu_y.dung_than?.nghia_doi_thuong}
             </p>
           )}
+          {(() => {
+            // MASTER-1: hào đại diện cho việc được hỏi — sức theo tháng / ngày và trạng thái (trống, bị xung, bị giam…)
+            // engine đã tính; lời thường của từng trạng thái lấy từ KB (`dq.trang_thai`). Web chỉ vẽ.
+            const lh = gn.luc_hao;
+            const dt = lh.dung_than;
+            const haoDt = dt ? lh.hao.filter((h) => (dt === "Thế" || dt === "Ứng" ? h.the_ung === dt : h.luc_than === dt)) : [];
+            if (!haoDt.length) return null;
+            const CO = ["tuan_khong", "nguyet_pha", "nhat_pha", "nhap_mo", "am_dong", "nhat_hop"] as const;
+            return (
+              <div className="mt-3 rounded-xl border border-line/70 bg-bg/40 p-3" data-testid="hao-dai-dien">
+                <p className="eyebrow">{(() => {
+                  // Tên engine trả thường đã là "hào đại diện cho …" → không ghép thêm tiêu đề (trước lặp hai lần).
+                  const tenDt = dq.tra_loi?.dung_than?.ten;
+                  if (!tenDt) return c("dq.hd_td");
+                  return /^(hào đại diện|the line)/i.test(tenDt) ? tenDt : `${c("dq.hd_td")} — ${tenDt}`;
+                })()}</p>
+                <ul className="mt-1.5 space-y-2">
+                  {haoDt.map((h) => {
+                    const co = CO.filter((k) => h[k] && dq.trang_thai?.[k]);
+                    return (
+                      <li key={h.vi_tri} className="text-xs leading-relaxed">
+                        <p className="text-fg">
+                          <b>{c("dq.hd_hao", { vt: String(h.vi_tri), chi: ten("chi", h.dia_chi), hanh: ten("hanh", h.ngu_hanh) })}</b>
+                          {" — "}{c("dq.hd_suc", { tong: ten("vuong_suy", h.tong) })}
+                          {h.dong ? `; ${h.hoa ? c("dq.hd_dong_hoa", { chi: ten("chi", h.hoa.dia_chi), loai: ten("hoa_hao", h.hoa.loai) }) : c("dq.hd_dong")}` : ""}.
+                        </p>
+                        {co.map((k) => <p key={k} className="mt-0.5 text-[rgb(var(--chuy-chu))]" data-testid="hao-trang-thai">▸ {dq.trang_thai![k]}</p>)}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })()}
           {(() => {
             // Engine bỏ vế nói ngược mức của cách đọc (BD-1b) → chỉ vẽ ô có chữ.
             const tc = gn.luc_hao.thuc_chien_luu_y;
@@ -209,6 +259,13 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
         </section>
       )}
 
+      {dq.trang_que?.duong && tenQue && (
+        <p className="text-sm" data-testid="link-trang-que">
+          <Lien href={duongTheo(en ? "en" : "vi", dq.trang_que.duong)} className="text-gold underline underline-offset-4 hover:text-fg">
+            {c("dq.trang_que", { ten: ten("que_ten", tenQue) })} →
+          </Lien>
+        </p>
+      )}
       {dq.cau_tu_soi && (
         <p className="rounded-xl bg-moon/10 px-4 py-2.5 text-moon" data-testid="cau-tu-soi">
           <span className="text-xs font-semibold uppercase tracking-wider">{c("dq.tu_hoi")}</span>
