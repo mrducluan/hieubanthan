@@ -297,6 +297,9 @@ test("LANG-6: tab dưới điện thoại bản Anh đủ 5 tab như bản Việ
     await expect(page.locator("[data-thanh-duoi] li")).toHaveCount(5);
   }
   await page.goto("/en/tarot");
+  // Thanh tab nằm trong Suspense (khung chờ → bản có năm thật): lúc React đang đổi chỗ, trang có HAI thanh trong chốc lát →
+  // chờ còn một thanh rồi mới soi tab đang sáng (không thì locator báo "2 elements" ngay, không thử lại).
+  await expect(page.locator("[data-thanh-duoi]")).toHaveCount(1);
   await expect(page.locator("[data-thanh-duoi] a[aria-current=page]")).toHaveAttribute("href", "/en/tarot");
   // Menu đầu trang máy tính không thêm mục Tarot ngang hàng (Tarot vẫn nằm trong Metaphysics).
   await page.setViewportSize({ width: 1280, height: 800 });
