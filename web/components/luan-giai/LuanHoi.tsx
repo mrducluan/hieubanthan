@@ -172,13 +172,14 @@ function ChiTietNguoi({ n, thuatNgu }: { n: NguoiQuanh; thuatNgu?: ThuatNgu[] })
 
 // ------------------------------------------------------------------ trả lời thẳng
 /** D1 — câu trả lời mẫu ở chương 1 (miễn phí): cùng thẻ câu trả lời, thêm dòng dẫn sang các chương có lớp này. */
-export function CauMau({ mau, thuatNgu, onMo }: { mau: CauMauT; thuatNgu?: ThuatNgu[]; onMo?: (ma: string) => void }) {
+export function CauMau({ mau, thuatNgu, onMo, theoKhai = false }: { mau: CauMauT; thuatNgu?: ThuatNgu[]; onMo?: (ma: string) => void;
+  /** MP-3b: câu chọn theo điều người đọc tự khai (tiêu đề + dòng dưới riêng). */ theoKhai?: boolean }) {
   const { c: chu } = useChuBaoCao();
   return (
-    <div data-testid="lh-cau-mau">
-      <KhoiTraLoi ds={[mau]} thuatNgu={thuatNgu} tieuDe={chu("lh.mau_td")} />
+    <div data-testid={theoKhai ? "lh-cau-mau-khai" : "lh-cau-mau"}>
+      <KhoiTraLoi ds={[mau]} thuatNgu={thuatNgu} tieuDe={chu(theoKhai ? "lh.khai_td" : "lh.mau_td")} />
       <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-        {chu("lh.mau_chan", { so: String(mau.con), chuong: mau.ten_chuong })}{" "}
+        {theoKhai ? chu("lh.khai_chan", { chuong: mau.ten_chuong }) : chu("lh.mau_chan", { so: String(mau.con), chuong: mau.ten_chuong })}{" "}
         {onMo && (
           <button type="button" onClick={() => onMo(mau.tu_chuong)} data-testid="lh-cau-mau-nut"
             className="inline-flex min-h-11 items-center font-medium text-gold underline-offset-4 hover:underline print:hidden">

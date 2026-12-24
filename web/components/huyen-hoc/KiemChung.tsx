@@ -7,7 +7,7 @@
 // "Đã ghi" có chuyển động ngắn (tôn trọng giảm chuyển động). Cùng mã hiện hai nơi → bấm một nơi, nơi kia cũng xong.
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Check } from "lucide-react";
+import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { ghi, lanDauTrongPhien } from "@/lib/do-luong";
@@ -96,7 +96,7 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
     <div className="space-y-2 border-t border-line/50 pt-2.5 text-xs" data-testid="kiem-chung" data-da={da ? "1" : undefined}>
       {dongTyLe}
       {da ? (
-        <p className="flex min-h-11 items-center gap-2 text-sm" role="status">
+        <p className="flex min-h-8 items-center justify-end gap-2 text-sm" role="status">
           <motion.span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-jade/15 text-jade"
             initial={giam ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
             transition={giam ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 22 }}>
@@ -125,11 +125,13 @@ export function KiemChung({ loai, mau, phai, khoa, cauHoi, tyLe, tyLeEngine, the
         <div className="print:hidden">
           {/* Điện thoại: hai nút đã tự nói ("Đúng với mình / Chưa đúng") — câu hỏi lặp dưới mọi thẻ chỉ còn cho trình đọc màn hình. */}
           <p className="text-fg-muted max-sm:sr-only">{cauHoi ?? nhan?.hoi ?? c("kiem_chung.hoi")}</p>
-          <div className="grid grid-cols-2 gap-2 sm:mt-1.5">
-            {([["dung", nhan?.dung ?? c("kiem_chung.dung")], ["chua_dung", nhan?.chua_dung ?? c("kiem_chung.chua_dung")]] as const).map(([gt, chuNut]) => (
+          {/* UI-D2: hai nút nhỏ canh phải (trước là hai nút to chia đôi dưới MỌI hộp — bài đọc như phiếu khảo sát);
+              vùng chạm vẫn ≥ 44px nhờ `vung-cham`. */}
+          <div className="flex flex-wrap justify-end gap-1.5 sm:mt-1">
+            {([["dung", nhan?.dung ?? c("kiem_chung.dung"), ThumbsUp], ["chua_dung", nhan?.chua_dung ?? c("kiem_chung.chua_dung"), ThumbsDown]] as const).map(([gt, chuNut, Icon]) => (
               <button key={gt} type="button" onClick={() => bam(gt)}
-                className="min-h-11 min-w-0 rounded-full border border-line px-2 text-[0.8125rem] leading-tight text-fg-muted transition-colors hover:border-gold/60 hover:text-fg active:bg-surface">
-                {chuNut}
+                className="vung-cham inline-flex min-h-8 min-w-0 items-center gap-1 rounded-full border border-line/70 px-2.5 text-xs leading-tight text-fg-faint transition-colors hover:border-gold/60 hover:text-fg active:bg-surface">
+                <Icon className="size-3.5 shrink-0" aria-hidden />{chuNut}
               </button>
             ))}
           </div>

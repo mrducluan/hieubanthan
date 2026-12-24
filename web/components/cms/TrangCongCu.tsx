@@ -6,6 +6,7 @@ import { BaiLienQuanMang } from "@/components/blog/BaiLienQuanMang";
 import { DauCms } from "@/components/cms/DauCms";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { CumKienThucTru } from "@/components/kien-thuc/CumKienThucTru";
+import { GapKhiCoHoSo } from "@/components/khung/GapKhiCoHoSo";
 import { GioiThieuCongCu } from "@/components/seo/GioiThieuCongCu";
 import { locChu, taoChu } from "@/lib/chu-trang";
 import { TEN_MANG_SILO, dsCumTru } from "@/lib/kien-thuc";
@@ -44,6 +45,8 @@ async function loiDongGia(moDun: string, mienPhi: string): Promise<string | null
   } catch { return null; }
 }
 
+const GAP_DUOI = new Set(["/tu-vi", "/bat-tu"]);
+
 export async function TrangCongCu({ duong, mang, truoc, sau, kw, gia, children }: {
   /** Mảng cho "Bài viết liên quan" (không có → không hiện khối này). */ duong: string; mang?: string; truoc?: ReactNode; sau?: ReactNode;
   /** QC-G: mã nhóm quảng cáo (?kw=) → tiêu đề khớp từ khoá (danh sách cố định lib/kw-qc.ts). */ kw?: string;
@@ -69,6 +72,19 @@ export async function TrangCongCu({ duong, mang, truoc, sau, kw, gia, children }
   const tl = mucSoTrang(duong)?.mac_dinh.tra_loi_nhanh ?? null;
   const namTl = tl?.lien_ket?.some((l) => l.href.includes("{nam}") || l.ten.includes("{nam}")) ? String(await namTuoiSeo()) : "";
   const traLoi = tl ? { ...tl, lien_ket: tl.lien_ket?.map((l) => ({ href: l.href.replaceAll("{nam}", namTl), ten: l.ten.replaceAll("{nam}", namTl) })) } : null;
+  const duoi = (
+    <>
+      <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" className="mx-auto mt-12 max-w-5xl" />
+      {/* QH-URL: trang công cụ là trang trụ của silo → trỏ xuống các cụm kiến thức của mảng. */}
+      <CumKienThucTru tru={duong} className="mt-12" tieuDe={c("kien_thuc.tieu_de", { mang: TEN_MANG_SILO[duong] ?? "" }) || undefined} dau={dauCum} lapTuyChon={lapTuyChon} />
+      {mang && <Suspense fallback={null}><BaiLienQuanMang mang={mang} className="mt-12"
+        tru={dsCumTru(duong).length ? duong : undefined} boQua={daHien} duong={duong} /></Suspense>}
+      {nd.gioiThieu.doan.length > 0 && <GioiThieuCongCu {...gioiThieuTu(nd)}
+        nhan={{ tieuDe: c("gioi_thieu.tieu_de", { ten: nd.ten ?? "" }), hoiDap: c("gioi_thieu.hoi_dap"), docThem: c("gioi_thieu.doc_them") }} />}
+      {sau}
+      <KhoiCms ds={nd.khoi.cuoi} duong={duong} viTri="cuoi" className="mx-auto mt-12 max-w-5xl" />
+    </>
+  );
   return (
     <>
       {/* Một nguồn: dải hiển thị và BreadcrumbList JSON-LD cùng mảng (GioiThieuCongCu bỏ breadcrumb cho 6 trụ). */}
@@ -84,15 +100,8 @@ export async function TrangCongCu({ duong, mang, truoc, sau, kw, gia, children }
         </div> : null}>
         {children}
       </DauCms>
-      <KhoiCms ds={nd.khoi.duoi} duong={duong} viTri="duoi" className="mx-auto mt-12 max-w-5xl" />
-      {/* QH-URL: trang công cụ là trang trụ của silo → trỏ xuống các cụm kiến thức của mảng. */}
-      <CumKienThucTru tru={duong} className="mt-12" tieuDe={c("kien_thuc.tieu_de", { mang: TEN_MANG_SILO[duong] ?? "" }) || undefined} dau={dauCum} lapTuyChon={lapTuyChon} />
-      {mang && <Suspense fallback={null}><BaiLienQuanMang mang={mang} className="mt-12"
-        tru={dsCumTru(duong).length ? duong : undefined} boQua={daHien} duong={duong} /></Suspense>}
-      {nd.gioiThieu.doan.length > 0 && <GioiThieuCongCu {...gioiThieuTu(nd)}
-        nhan={{ tieuDe: c("gioi_thieu.tieu_de", { ten: nd.ten ?? "" }), hoiDap: c("gioi_thieu.hoi_dap"), docThem: c("gioi_thieu.doc_them") }} />}
-      {sau}
-      <KhoiCms ds={nd.khoi.cuoi} duong={duong} viTri="cuoi" className="mx-auto mt-12 max-w-5xl" />
+      {/* UI-D2: /tu-vi, /bat-tu — người đã có hồ sơ thì đuôi trang (viết cho người chưa có lá số) gập sau một nút. */}
+      {GAP_DUOI.has(duong) ? <GapKhiCoHoSo moDun={duong.slice(1)} nhan={`Giới thiệu, kiến thức và hỏi đáp về ${ten || "công cụ"}`}>{duoi}</GapKhiCoHoSo> : duoi}
     </>
   );
 }
@@ -112,14 +121,8 @@ async function TrangCongCuEn({ duong, truoc, sau, children }: { duong: string; t
   const traLoi = t ? { hoi: t.tra_loi_nhanh.hoi, dap: t.tra_loi_nhanh.dap,
     lien_ket: (t.tra_loi_nhanh.lien_ket ?? []).filter((l) => l.href.startsWith("/en"))
       .map((l) => ({ href: l.href.replaceAll("{nam}", namTl), ten: l.ten.replaceAll("{nam}", namTl) })) } : null;
-  return (
+  const duoiEn = (
     <>
-      {t && <>
-        <JsonLd data={ldDuongDanEn([{ ten: t.ten, duong: duongEn }])} />
-        <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, { ten: t.ten, duong: duongEn }]} className="-mt-2 mb-5 md:-mt-4" />
-      </>}
-      {truoc}
-      <DauCms bang={bang} chu={{}} traLoi={traLoi}>{children}</DauCms>
       {cum.length > 0 && (
         <nav aria-labelledby="kien-thuc-tru" className="mx-auto mt-12 max-w-5xl" data-testid="cum-kien-thuc-tru">
           <h2 id="kien-thuc-tru" className="text-2xl">{t!.kien_thuc!.tieu_de}</h2>
@@ -140,6 +143,18 @@ async function TrangCongCuEn({ duong, truoc, sau, children }: { duong: string; t
         lienKet={(t.gioi_thieu.doc_them?.lien_ket ?? []).filter((l) => l.href.startsWith("/en"))}
         nhan={{ tieuDe: t.gioi_thieu.tieu_de, hoiDap: t.gioi_thieu.hoi_dap_tieu_de, docThem: t.gioi_thieu.doc_them?.tieu_de }} />}
       {sau}
+    </>
+  );
+  return (
+    <>
+      {t && <>
+        <JsonLd data={ldDuongDanEn([{ ten: t.ten, duong: duongEn }])} />
+        <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, { ten: t.ten, duong: duongEn }]} className="-mt-2 mb-5 md:-mt-4" />
+      </>}
+      {truoc}
+      <DauCms bang={bang} chu={{}} traLoi={traLoi}>{children}</DauCms>
+      {/* UI-D2: như bản Việt — người đã có hồ sơ thì đuôi trang gập sau một nút. */}
+      {GAP_DUOI.has(duong) ? <GapKhiCoHoSo moDun={duong.slice(1)} nhan={`About ${t?.ten ?? "this tool"}: guides and common questions`}>{duoiEn}</GapKhiCoHoSo> : duoiEn}
     </>
   );
 }

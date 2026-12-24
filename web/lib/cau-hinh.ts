@@ -2,6 +2,7 @@
 // Không bao giờ chứa bí mật: khoá bí mật vẫn ở env. Web đọc bằng khoá anon qua hàm cau_hinh_cong_khai(),
 // cache 60 giây (tag "cau-hinh" — trang quản trị xoá cache ngay khi lưu). Thiếu Supabase / chưa chạy 0011 → {} →
 // mọi thứ chạy theo mặc định (hoặc env cũ), không vỡ trang.
+import { CHUONG_MIEN_PHI_MAC_DINH } from "@/lib/chuong-mien-phi";
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 
@@ -127,8 +128,8 @@ export const CAI_DAT: readonly CaiDat[] = [
     ten: "Số suất ưu đãi", moTa: "0 = không giới hạn suất (chỉ theo hạn chót). Lớn hơn 0 = trang hiện \"còn N suất\" đếm thật từ số lượt đã mở bằng giá ưu đãi; hết suất thì ưu đãi dừng. Cần điền mã đợt bên dưới." },
   { khoa: "luan_giai.uu_dai.ma", nhom: "Ưu đãi có hạn", loai: "chu", toiDa: 12, macDinh: "",
     ten: "Mã đợt (để đếm suất)", moTa: "2–12 chữ thường / số, không dấu, vd mb2611. Mỗi đợt mới đặt một mã mới để bộ đếm suất bắt đầu lại từ 0." },
-  { khoa: "luan_giai.chuong_mien_phi", nhom: "Luận giải toàn bộ", loai: "so", min: 0, max: 3, macDinh: 1,
-    ten: "Số chương xem miễn phí", moTa: "Khi đang thu Sao: ai cũng đọc trọn N chương đầu; chương sau hiện tiêu đề + điểm nhấn + câu hỏi, mở bằng Sao." },
+  { khoa: "luan_giai.chuong_mien_phi", nhom: "Luận giải toàn bộ", loai: "so", min: 0, max: 3, macDinh: CHUONG_MIEN_PHI_MAC_DINH,
+    ten: "Số chương xem miễn phí", moTa: "Khi đang thu Sao: ai cũng đọc trọn N chương đầu (mặc định 3); chương sau hiện tiêu đề + điểm nhấn + câu hỏi, mở bằng Sao. Bài ngắn không cho quá nửa số chương (bài 4 chương → 2)." },
   // EN-AI: lớp phân loại AI cho câu gõ tự do tiếng Anh (Bát tự, Tử vi). Cần CẢ env engine HOI_PHAN_LOAI_AI=1 lẫn công tắc này.
   { khoa: "hoi.phan_loai_ai_en", nhom: "Hỏi đáp", loai: "bat_tat", macDinh: false,
     ten: "Bản Anh: AI phân loại câu hỏi gõ tự do", moTa: "Bật = câu hỏi tiếng Anh (chỉ câu chữ, không dữ liệu sinh) được gửi tới nhà cung cấp AI để gán nhãn an toàn + chủ đề; AI chỉ được nâng mức an toàn, câu trả lời vẫn do engine dựng. Chỉ bật SAU khi Chính sách riêng tư bản Anh đã ghi ngày hiệu lực và env engine HOI_PHAN_LOAI_AI=1. Tốn lượt AI." },

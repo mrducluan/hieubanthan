@@ -170,6 +170,8 @@ export interface ChuongDoiSongMo {
   luan_hoi?: LuanHoi;
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
+  /** MP-3b: chương 1 (miễn phí) chép thêm MỘT câu trả lời thẳng hợp điều người đọc tự khai. */
+  cau_mau_khai?: CauMau;
   /** HC-2b: một câu hướng dẫn đọc chương theo hoàn cảnh người dùng tự khai (vd độc thân: "người ấy" là bạn đời sau này). */
   khung_khai?: string;
   /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
@@ -274,6 +276,8 @@ export interface BaoCaoDoiSong {
   thoi_gian_bieu?: MocDaiHan[];
   /** MT-ĐS B6: khung "Cần lưu ý ở từng mảng hay hỏi" (7 mảng; dòng của chương khoá SAO-2 chỉ còn tên + mức). */
   luu_y_mang?: LuuYMang[];
+  /** UI-D2: khối "Năm … của bạn" đầu bài (mảng thuộc chương khoá SAO-2 chỉ còn tên). */
+  nam_cua_ban?: NamCuaBan;
   /** LH-1: bản đồ người quanh bạn (người thuộc chương khoá SAO-2 chỉ còn tên + mức). */
   nguoi_quanh?: NguoiQuanh[];
   /** Chặng 1: gói Ứng dụng Ngũ hành & Điều hoà Vận 9 cho chế độ 'Học thuật Cổ điển & Ngũ hành' (< 3 KB, an toàn SAO-2). */
@@ -287,6 +291,13 @@ export interface BaoCaoDoiSong {
   chuong: (ChuongDoiSongMo | ChuongKhoa)[];
   phi?: { sao: number; ly_do: string; so_du?: number | null; khoa?: boolean; dang_nhap?: boolean; thuong_chao_mung?: number | null;
     /** SAO-V: chương bạn bè tặng. */ chuong_tang?: number; chuong_tang_ma?: string };
+}
+
+export interface NamCuaBan {
+  nam: number; sap_toi?: boolean; con_ngay?: number; muc?: Muc; nhan_muc?: string;
+  /** MP-3c: mùa Tết máy chủ mở trọn ba mảng cho mọi người. */ mua_tet?: boolean;
+  mang: { chuong: string; ten: string; muc?: Muc; nhan_muc?: string; y?: string; viec?: string; khoa?: boolean;
+    /** MP-3c: lời của mảng đã mở (mùa Tết) nhưng chương của mảng còn khoá → nút dẫn tới phần mở khoá. */ chuong_khoa?: boolean }[];
 }
 
 export interface LuuYMang {
@@ -304,6 +315,7 @@ export function maMauBaoCao(bc: Pick<BaoCaoDoiSong, "cot_loi" | "chuong">): stri
       ...(c.cach_doc?.the ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.luan_hoi?.tra_loi ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : []),
+      ...(c.cau_mau_khai ? [{ ma_mau: c.cau_mau_khai.ma_mau } as Hop] : []),
       ...(c.sao_luu?.ket_hop ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop)]))];
   return [...new Set(ds.filter((h) => !h.dang_xem_lai && h.ma_mau).map((h) => h.ma_mau!))].sort();
 }

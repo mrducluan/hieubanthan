@@ -119,7 +119,7 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
       : hop.loai_goc === "loi_khuyen" ? "soi" : undefined)
     : undefined;
   return (
-    <section role="note" aria-labelledby={idTieuDe} data-loai={hop.loai} data-muc={hop.muc || undefined} data-sac={sac} data-testid="hop-noi-bat"
+    <section role="note" aria-labelledby={idTieuDe} data-loai={hop.loai} data-muc={hop.muc || undefined} data-sac={sac} data-ma-mau={hop.ma_mau || undefined} data-testid="hop-noi-bat"
       data-chu-y={hop.chu_y?.join(" ") || undefined}
       className={cn("hop-nb flex flex-col rounded-2xl p-4", className)}>
       {/* Mức của hộp thời điểm đứng cùng hàng nhãn, góc phải — lướt qua lưới 12 tháng / dòng giai đoạn là thấy ngay
