@@ -119,7 +119,7 @@ test("HN-2: chọn ý định + gõ câu → engine trả nhịp, cách làm, c�
   await napHoSo(page);
   await page.goto("/hom-nay");
   const khoi = page.getByTestId("y-dinh");
-  await expect(khoi.getByRole("heading", { name: "Hôm nay bạn định làm gì?" })).toBeVisible();
+  await expect(khoi.getByRole("heading", { name: "Hôm nay bạn định làm gì, đang thắc mắc gì?" })).toBeVisible();
   await khoi.getByRole("button", { name: "Việc ở chỗ làm" }).click();
   await khoi.getByLabel("Dự định hôm nay").fill("tối nay đi tập gym với Nguyễn Văn B");
   await khoi.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
@@ -283,4 +283,36 @@ test("HN-NL: khối nên làm / nên cân nhắc khớp engine, ba dòng hiện 
   // 390px: không tràn ngang.
   await page.setViewportSize({ width: 390, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+// HN-HOI — ô "đang thắc mắc gì": câu hỏi gõ ở ô Hôm nay → engine trả lối tới nơi có lời giải; web chỉ vẽ.
+test("HN-HOI: gõ một câu hỏi → khối lối giải; lối 'Hỏi một quyết định' điền sẵn câu, không qua URL; câu khủng hoảng không có lối", async ({ page }) => {
+  await napHoSo(page);
+  await page.goto("/hom-nay");
+  const cau = "Tôi có nên đổi việc không?";
+  await page.getByLabel("Dự định hôm nay").fill(cau);
+  const cho = page.waitForResponse((r) => r.url().includes("/api/thanso/hom-nay") && r.request().method() === "POST" && r.ok());
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  const the = await (await cho).json();
+  expect(JSON.stringify(the)).not.toContain(cau);                     // engine không trả lại câu gõ
+  const lg = page.getByTestId("loi-giai");
+  await expect(lg).toBeVisible();
+  await expect(lg).toHaveAttribute("data-ma", "cong_viec");
+  const loi = lg.getByTestId("loi-giai-loi");
+  await expect(loi).toHaveCount(the.loi_giai.loi.length);
+  const dau = loi.first();
+  await expect(dau).toHaveAttribute("data-mo-dun", "co_van");
+  for (const a of await loi.all()) expect(await a.getAttribute("href")).toMatch(/^\/[^?]*$|^\/[a-z-]+\?[a-z_]+=[a-z_]+$/);   // câu không lên URL
+
+  await page.getByLabel("Dự định hôm nay").fill("mình không muốn sống nữa");
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  await expect(page.getByTestId("ho-tro")).toBeVisible();
+  await expect(page.getByTestId("loi-giai")).toHaveCount(0);
+
+  // Lối "Hỏi một quyết định": câu đi qua bộ nhớ phiên, trang Cố vấn điền sẵn (không tự gửi), URL không mang câu.
+  await page.getByLabel("Dự định hôm nay").fill(cau);
+  await page.getByRole("button", { name: "Xem nhịp hôm nay" }).click();
+  await page.getByTestId("loi-giai").getByTestId("loi-giai-loi").first().click();
+  await expect(page).toHaveURL(/\/co-van$/);
+  await expect(page.getByTestId("co-van-o-cau-hoi")).toHaveValue(cau);
 });
