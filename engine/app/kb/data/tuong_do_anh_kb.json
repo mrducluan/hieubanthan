@@ -273,7 +273,12 @@
    "can_xung": "Hai bàn tay có tỉ lệ rất cân xứng và cùng thuộc nhóm {ten}. Bản tính tự nhiên (Tiên Thiên) và cách bạn hành động hiện tại (Hậu Thiên) khá nhất quán.",
    "lech_nhe": "Cả hai tay cùng thuộc nhóm {ten}; số đo lệch nhau một chút, mức này thường do góc chụp. Chỗ hai tay khác nhau thật thường nằm ở đường chỉ, bạn so thêm ở phần đường chỉ.",
    "nhom_mac_dinh": "cân đối",
-   "luu_y": "Chênh lệch giữa hai tay đo trên ảnh còn phụ thuộc góc chụp và độ xoè ngón; nên chụp hai tay cùng tư thế, cùng ánh sáng. Nếu thấy chưa đúng, bạn chụp lại hoặc tự soi."
+   "luu_y": "Chênh lệch giữa hai tay đo trên ảnh còn phụ thuộc góc chụp và độ xoè ngón; nên chụp hai tay cùng tư thế, cùng ánh sáng. Nếu thấy chưa đúng, bạn chụp lại hoặc tự soi.",
+   "bang": {
+    "rong_long": "Lòng bàn tay: rộng so với dài",
+    "ngon_giua": "Ngón giữa so với lòng bàn tay",
+    "tro_ap_ut": "Ngón trỏ so với ngón áp út"
+   }
   }
  }
 }

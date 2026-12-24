@@ -1709,5 +1709,15 @@
    }
   }
  },
- "_nguon": "Flying Stars (Xuan Kong) — Shen's Xuan Kong Studies (Shen Zhureng, late Qing; public-domain classic), with the theory of the nine stars following the Green Bag Mysterious Sayings. Editorial draft, awaiting checking. Traditional beliefs are labeled as such; no objects to 'cure' anything are recommended."
+ "_nguon": "Flying Stars (Xuan Kong) — Shen's Xuan Kong Studies (Shen Zhureng, late Qing; public-domain classic), with the theory of the nine stars following the Green Bag Mysterious Sayings. Editorial draft, awaiting checking. Traditional beliefs are labeled as such; no objects to 'cure' anything are recommended.",
+ "van_doi": {
+  "mau": "This chart was drawn for Period {van_xay}, when the house was built. Period {van} began in {nam_dau}, so the two strongest stars right now are the two number {van} stars. The pattern named above describes the house as built; for daily use, read the lines just below.",
+  "huong_phia": "The {van} star for money and work now sits in the {phuong}. That side suits the main daily route, the living room and wherever the household passes most; keep it bright and open.",
+  "huong_giua": "The {van} star for money and work now sits in the centre of the house. Keep the centre open, bright and lightly furnished.",
+  "son_phia": "The {van} star for people and health now sits in the {phuong}. That side suits bedrooms and places where you sit for long; keep it calm and undisturbed.",
+  "son_giua": "The {van} star for people and health now sits in the centre of the house. Keep the centre tidy and calm, with no walkway cutting through a resting spot.",
+  "luu_y": "This is about using the house you have in step with the current period; nothing needs to be knocked down or moved. Any side that should be kept quiet this year still comes first.",
+  "chung_phia": "Both {van} stars sit together in the {phuong}. That side needs light and openness for work and money and calm for the people who live there: it suits a living or family room, not a storeroom or a noisy vehicle route.",
+  "chung_giua": "Both {van} stars sit together in the centre of the house. Keep the centre bright, tidy and calm."
+ }
 }

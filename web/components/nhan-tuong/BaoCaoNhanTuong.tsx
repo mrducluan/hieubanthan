@@ -14,8 +14,12 @@ import { BanDoMat } from "./BanDoMat";
 import { useChuNhanTuong } from "./chu-nhan-tuong";
 import { TEN_HINH, type BaoCaoNhanTuong as Bc, type BoVi, type VungMat } from "@/lib/nhan-tuong";
 
-export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCauPhiAnhThieu }: {
-  bc: Bc; boVi: Record<string, BoVi>; ten: string; chanTrang?: React.ReactNode;
+/** TON-1: số đo engine đã trả ở bước đo ảnh (`/api/nhan-tuong/do-mat` → `so_do`), giữ lại để người đọc thấy bài dựa trên số nào. */
+export type SoDoMat = { tam_dinh?: { thuong: number; trung: number; ha: number } | null; cao_rong?: number; tran_ma?: number; ham_ma?: number; mat_mat?: number; may_khoe?: number };
+const laSo = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+
+export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCauPhiAnhThieu, soDo }: {
+  bc: Bc; boVi: Record<string, BoVi>; ten: string; chanTrang?: React.ReactNode; soDo?: SoDoMat | null;
   onMoCauHoiPhu?: () => void; soCauPhiAnhThieu?: number;
 }) {
   const { t, en } = useChuNhanTuong();
@@ -98,6 +102,33 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
               <p className="mt-1 text-xs text-fg-faint">{t("bc.bai_ca_ghi")}</p>
             </div>
           )}
+          {soDo && (soDo.tam_dinh || laSo(soDo.cao_rong)) && (() => {
+            const td = soDo.tam_dinh && [soDo.tam_dinh.thuong, soDo.tam_dinh.trung, soDo.tam_dinh.ha].every(laSo) ? soDo.tam_dinh : null;
+            const dong = td ? ([["thuong", td.thuong], ["trung", td.trung], ["ha", td.ha]] as const) : [];
+            const ti: [string, number | undefined][] = [["do.sd_cao_rong", soDo.cao_rong], ["do.sd_tran_ma", soDo.tran_ma], ["do.sd_ham_ma", soDo.ham_ma], ["do.sd_mat_mat", soDo.mat_mat], ["do.sd_may_khoe", soDo.may_khoe]];
+            return (
+              <div className="mt-4 rounded-xl border border-line/60 bg-bg/40 p-3.5 text-sm" data-testid="nt-so-do-anh">
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-faint">{t("bc.sd_td")}</p>
+                {td && (
+                  <div className="mt-2 space-y-1.5" data-testid="nt-tam-dinh">
+                    {dong.map(([k, v]) => (
+                      <div key={k} className="grid grid-cols-[minmax(0,11rem)_1fr_2.75rem] items-center gap-2 text-xs">
+                        <span className="text-fg-muted">{t(`bc.sd_${k}`)}</span>
+                        <span className="h-2 rounded-full bg-line/40" aria-hidden><span className="block h-2 rounded-full bg-gold" style={{ width: `${Math.max(0, Math.min(100, v))}%` }} /></span>
+                        <span className="text-right tabular-nums text-fg">{v}%</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <dl className="mt-2 grid gap-x-4 gap-y-0.5 text-xs text-fg-muted sm:grid-cols-2">
+                  {ti.filter(([, v]) => laSo(v)).map(([k, v]) => (
+                    <div key={k}><dt className="inline">{t(k)}</dt><dd className="inline tabular-nums text-fg">{(v as number).toLocaleString(en ? "en-US" : "vi-VN", { maximumFractionDigits: 2 })}</dd></div>
+                  ))}
+                </dl>
+                <p className="mt-2 text-xs text-fg-faint">{t("bc.sd_ghi")}</p>
+              </div>
+            );
+          })()}
           {daiNam.length > 1 && (
             <div className="mt-3" data-testid="dai-luu-nien">
               <p className="text-xs text-fg-muted">{t("bc.dai_nam_td")}</p>

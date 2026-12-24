@@ -219,6 +219,9 @@ test("hai bàn tay song song (engine thật): tải cả Trái + Phải → so s
 
   await expect(page.getByTestId("ct-so-sanh-hai-tay")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("ct-so-sanh-hai-tay")).toContainText("Tiên Thiên");
+  // TON-1: số đo của từng tay đặt cạnh nhau (ba dòng, hai cột số)
+  await expect(page.getByTestId("ct-bang-hai-tay").locator("tbody tr")).toHaveCount(3);
+  await expect(page.getByTestId("ct-bang-hai-tay")).toContainText("Ngón trỏ so với ngón áp út");
   await expect(page.getByTestId("ct-chi-so-mo-rong")).toBeVisible();
   await expect(page.getByTestId("ct-chi-so-mo-rong")).toContainText("ngón cái");
   await expect(page.getByTestId("ct-duong-kinh-dien")).toContainText("Đường Sự Nghiệp");

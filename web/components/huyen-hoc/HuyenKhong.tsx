@@ -49,6 +49,8 @@ interface Ban {
   /** Engine từ DUYET-10: Thành Môn theo vận ĐANG ĐI (chỉ có khi khác vận xây) + số vận đang đi. */
   thanh_mon_hien_tai?: ThanhMon;
   van_nay?: number;
+  /** TON-1: nhà xây ở vận khác vận đang đi — engine nói hai sao đương vận đang ở phía nào (web chỉ vẽ). */
+  van_doi?: { van_xay: number; van_nay: number; loi: string; dong: { vai: string; loi: string }[]; luu_y: string };
   trang_thai_sao: { sao: number; ten: string; trang_thai: string }[];
   sao_y: Record<string, { hanh: string; y_vuong: string; y_suy: string }>;
   luu_nien: { nam: number; tam: number; sao_tam: string; cung: Record<string, number> };
@@ -235,6 +237,20 @@ export function HuyenKhong() {
             <p className="rounded-xl border border-moon/40 bg-moon/[0.06] px-4 py-2.5 text-sm text-fg" data-testid="hk-van-nay">
               {t("hk.van_nay", { van: String(ban.van), van_nay: String(ban.van_nay) })}
             </p>
+          )}
+          {ban.van_doi && (
+            <div className="rounded-xl border border-gold/35 bg-gold/[0.05] px-4 py-3 text-sm" data-testid="hk-van-doi">
+              <p className="text-fg">{ban.van_doi.loi}</p>
+              <ul className="mt-2 space-y-1.5">
+                {ban.van_doi.dong.map((d) => (
+                  <li key={d.vai} className="flex gap-2 text-fg-muted" data-testid={`hk-van-doi-${d.vai}`}>
+                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
+                    <span>{d.loi}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-fg-faint">{ban.van_doi.luu_y}</p>
+            </div>
           )}
           {ban.canh_bao.map((c) => <p key={c.loai} className="rounded-xl bg-cinnabar/10 px-4 py-2 text-sm text-cinnabar">{c.chi_tiet}</p>)}
           {ban.phep === "the_quai" && ban.the_tinh && (

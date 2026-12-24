@@ -34,7 +34,7 @@ export type ChuChupTay = {
   // Cung
   cac_cung_aria: string; dong: string; nhin_vung: string; thay_gi_aria: (ten: string) => string;
   // Kết quả
-  tong_hop: string; so_sanh: string; tuong_dong: (n: number) => string; can_doi: string;
+  tong_hop: string; so_sanh: string; tuong_dong: (n: number) => string; can_doi: string; bang_so_do: string;
   chenh_tieu_de: string; chenh: (long: string, ngon: string) => string;
   dong_do_duoc: string; sach_toan_bien: string; viec_nen_lam: string;
   nhom_c_hs: (n: number) => string; nhom_c_khach: (n: number) => string;
@@ -107,7 +107,7 @@ const VI: ChuChupTay = {
   cac_cung_aria: "Các cung trên ảnh", dong: "Đóng", nhin_vung: "Nhìn vùng này trên ảnh (hoặc trên tay thật). Bạn thấy:",
   thay_gi_aria: (ten) => `Bạn thấy gì ở ${ten}`,
   tong_hop: "Tổng hợp Chỉ Tay Đông – Tây", so_sanh: "So sánh Tay Trái (Tiên Thiên) & Tay Phải (Hậu Thiên)",
-  tuong_dong: (n) => `Tương đồng ~${n}%`, can_doi: "Cân đối",
+  tuong_dong: (n) => `Tương đồng ~${n}%`, can_doi: "Cân đối", bang_so_do: "Số đo trên ảnh (tỉ lệ)",
   chenh_tieu_de: "Chênh lệch tỉ lệ (Phải − Trái)", chenh: (l, n) => `Lòng ${l} · Ngón ${n}`,
   dong_do_duoc: "Phương Đông · Máy đo được trên ảnh", sach_toan_bien: "Thần Tướng Toàn Biên nói gì về dáng tay này",
   viec_nen_lam: "Việc nên làm:",
@@ -186,7 +186,7 @@ const EN: ChuChupTay = {
   cac_cung_aria: "Palaces on the photo", dong: "Close", nhin_vung: "Look at this area on the photo (or on your real hand). You see:",
   thay_gi_aria: (ten) => `What do you see at ${ten}`,
   tong_hop: "Eastern and Western palmistry together", so_sanh: "Left Hand (innate) vs. Right Hand (acquired)",
-  tuong_dong: (n) => `About ${n}% alike`, can_doi: "Balanced",
+  tuong_dong: (n) => `About ${n}% alike`, can_doi: "Balanced", bang_so_do: "Measured in the photo (ratio)",
   chenh_tieu_de: "Ratio difference (Right − Left)", chenh: (l, n) => `Palm ${l} · Finger ${n}`,
   dong_do_duoc: "Eastern · Measured from the photo", sach_toan_bien: "What Shen Xiang Quan Bian says about this hand shape",
   viec_nen_lam: "Something to do:",

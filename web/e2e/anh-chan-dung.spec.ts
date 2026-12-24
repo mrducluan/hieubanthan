@@ -76,6 +76,9 @@ test("đo trên ảnh (engine thật, không AI): chấm 20 điểm → gợi ý
   await page.getByTestId("do-xem-bai-doc").click();
   await expect(page.getByTestId("bao-cao-nhan-tuong")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId("nt-phuong-tay-bridges")).toBeVisible();
+  // TON-1: bài đọc giữ số đo ảnh vừa dùng (ba phần của mặt + tỉ lệ), số do engine trả
+  await expect(page.getByTestId("nt-tam-dinh")).toContainText("%");
+  await expect(page.getByTestId("nt-so-do-anh")).toContainText("Cao / ngang gò má: 1,63");
   // Lối bổ sung nhanh 4 câu phi hình ảnh (giọng nói, dáng đi, cốt nhục, chẩm cốt) không chặn luồng 1-click
   await page.getByTestId("nt-mo-popup-phi-anh").click();
   await expect(page.getByTestId("popup-cau-hoi-phu")).toBeVisible();

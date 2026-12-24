@@ -83,6 +83,7 @@ export function NhanTuong() {
     try {
       const laSo = laSoTuHoSo(hoSo);
       const sd = soDo ?? soDoMat;
+      if (soDo) setSoDoMat(soDo);
       const body = { tra_loi: tl, ...(hoSo?.nam && hoSo.thang && hoSo.ngay && hoSo.am == null ? { ngay_sinh: `${hoSo.nam}-${String(hoSo.thang).padStart(2, "0")}-${String(hoSo.ngay).padStart(2, "0")}` } : namSinh ? { nam_sinh: namSinh } : {}),
         ...(hoSo?.gioi_tinh ? { gioi_tinh: hoSo.gioi_tinh } : {}), ...(laSo ? { la_so: laSo } : {}), ...(sd ? { so_do_mat: sd } : {}) };
       const d = await postJson<Bc>("/api/nhan-tuong/luan-giai", body);
@@ -196,7 +197,7 @@ export function NhanTuong() {
       {bc && ks && (
         <section ref={refBaiDoc} aria-labelledby="bai-doc" id="bai-doc" className="mx-auto mb-10 max-w-5xl scroll-mt-24">
           <TieuDeMuc id="bai-doc" nho={c("bai_doc.nho")} lon={c("bai_doc.lon")} />
-          <BaoCaoNhanTuong bc={bc} boVi={ks.bo_vi} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten_ban")}
+          <BaoCaoNhanTuong bc={bc} boVi={ks.bo_vi} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten_ban")} soDo={soDoMat}
             onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu} />
           <div className="mt-6">
             <CuoiBaiDoc moDun="nhantuong" cauHoi={t("cuoi.hoi")} />
