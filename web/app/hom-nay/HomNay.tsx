@@ -40,7 +40,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
-import { tenGoi, useHoSo } from "@/lib/hoso";
+import { tenChao, tenGoi, useHoSo } from "@/lib/hoso";
 import { BauTroiThangNay } from "@/components/chiem-tinh/BauTroiThangNay";
 import { ghi } from "@/lib/do-luong";
 import { NutChiaSeNgay } from "@/components/chia-se/NutChiaSeNgay";
@@ -324,7 +324,7 @@ export function HomNay() {
           <Card id="the-hom-nay" data-neo className="order-1 scroll-mt-24 space-y-4" data-testid="the-hom-nay">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenGoi(hoSo)}, hôm nay là</>}</p>
+                <p className="text-sm text-fg-muted">{en ? h("the.chao", { ten: tenGoi(hoSo) }) : <>{tenChao(hoSo)}, hôm nay là</>}</p>
                 <h2 className="mt-1 text-2xl">{h("the.ngay_cn")}<span className="chu-sao font-semibold" data-testid="so-ngay-ca-nhan">{the.ngay_ca_nhan.so}</span></h2>
               </div>
               <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gold/15 font-serif text-4xl font-semibold" aria-hidden><span className="chu-sao">{the.ngay_ca_nhan.so}</span></span>

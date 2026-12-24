@@ -25,7 +25,7 @@ import { NhipHienTai } from "@/components/than-so/NhipHienTai";
 import { NhipCaNhan } from "@/components/than-so/NhipCaNhan";
 import { BanDoTomTat } from "@/components/than-so/BanDoTomTat";
 import { useBaiDoc } from "@/lib/bai-doc";
-import { tenGoi, useHoSo } from "@/lib/hoso";
+import { tenChao, useHoSo } from "@/lib/hoso";
 import { useGiaDinh } from "@/lib/gia-dinh";
 import { useKyUc } from "@/lib/ky-uc";
 import { useQuyUocDD } from "@/lib/quy-uoc-dd";
@@ -92,7 +92,7 @@ export function BanThan() {
     <div className="space-y-12">
       <section aria-labelledby="muc-chao">
         <p className="eyebrow">{c("bt.eyebrow")}</p>
-        <h1 id="muc-chao" className="mt-2 text-4xl">{c("bt.chao", { ten: tenGoi(hoSo) })}</h1>
+        <h1 id="muc-chao" className="mt-2 text-4xl">{c("bt.chao", { ten: tenChao(hoSo) })}</h1>
         <p className="mt-2 max-w-2xl text-fg-muted">{c("bt.mo_dau")}</p>
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-stretch">
           <TheDanhTinh kq={kq} tenHienThi={hoSo.ho_ten} className="h-full"
