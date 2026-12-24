@@ -108,8 +108,14 @@ test("Hôm nay: có hoàng lịch theo tuổi + quẻ đầu ngày", async ({ pa
   await expect(page.getByTestId("nhip-bat-tu")).toContainText("nhật chủ Nhâm");
   // HN-3: nút nhỏ "Giờ hoàng đạo" mở vòng 12 canh giờ tại chỗ; chip quẻ ngày nhảy tới khung quẻ
   const chip = page.getByTestId("chip-hom-nay");
-  await expect(page.getByTestId("gio-hoang-dao")).toHaveCount(0);
-  await chip.getByTestId("chip-gio").click();   // BT-UI: nút ghi luôn giờ tốt sắp tới ("Giờ tốt sắp tới: Ngọ 11:00–12:59")
+  // HN-GOP: giữa ngày (11:00–17:59 theo đồng hồ máy — trình duyệt test chạy giờ Việt Nam) trang TỰ mở bảng giờ tốt một lần;
+  // buổi khác bảng đóng tới khi bấm. Bài test đi theo đúng buổi lúc chạy (CI chạy giờ nào cũng đúng).
+  const gioMay = await page.evaluate(() => new Date().getHours());
+  if (gioMay >= 11 && gioMay < 18) await expect(chip.getByTestId("chip-gio")).toHaveAttribute("aria-expanded", "true");
+  else {
+    await expect(page.getByTestId("gio-hoang-dao")).toHaveCount(0);
+    await chip.getByTestId("chip-gio").click();   // BT-UI: nút ghi luôn giờ tốt sắp tới ("Giờ tốt sắp tới: Ngọ 11:00–12:59")
+  }
   await expect(page.getByTestId("gio-hoang-dao").locator("li")).toHaveCount(6);
   await expect(page.getByTestId("gio-hoang-dao").getByTestId("vong-gio")).toBeVisible();
   // 23:00–23:59 giờ VN đã là giờ Tý của ngày mai → vòng hôm nay cố ý không đánh dấu kim (VongGio.canhGioHienTai)
