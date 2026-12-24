@@ -3,7 +3,7 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — TON-1; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
@@ -18,6 +18,14 @@
 - [ ] Lời mới của khối vận (`phongthuy_huyen_khong.json → van_doi`, vi + en) do em viết và tự duyệt theo lời anh giao; anh muốn đọc thì ở đó.
 - [ ] Em đề xuất (chưa làm): câu `chi_tay.so_sanh.can_xung` vẫn nói "bản tính và cách hành động khá nhất quán" khi hai tay đo giống nhau —
       mà hai tay của hầu hết mọi người đều đo giống nhau, nên câu này gần như ai cũng nhận. Anh muốn bỏ vế ấy thì báo em.
+
+## D3 — bước ngoặt đổi giai đoạn, chạm vào sao, hai lá số giống và khác (2026-12-24)
+
+- [ ] **Deploy engine trước, rồi web.** Không migration, không env mới.
+- [ ] Mở `/tu-vi` trên điện thoại: bấm một sao trong "Chi tiết cung" thấy Thế mạnh · Cần lưu ý · Gợi ý; cung có câu sách thì có mục "Sách xưa ghi gì về cung … của bạn".
+- [ ] Cuộn qua bài luận ở `/tu-vi` và `/bat-tu`: khối "Hai lá số giống và khác ở đâu?" hiện mức Tử vi và Bát tự từng mảng.
+- [ ] Đọc 19 mục "vai trò sao" (`engine/app/kb/data/tuvi_phi_hoa_kb.json` → `vai_tro_sao`): lời có sẵn từ trước, nay mới hiện cho người dùng.
+- [ ] Người sắp đổi giai đoạn mười năm (còn ≤ 3 năm) sẽ thấy hộp "Bước ngoặt tuổi N" ở chương "Các giai đoạn cuộc đời" — anh thử một lá số như vậy.
 
 ## ANH-THAT — ảnh mặt + ảnh bàn tay thật, tự phóng vùng đo (2026-12-24)
 
@@ -56,7 +64,7 @@
 
 - [ ] Deploy engine trước web. Không migration, không env mới.
 - [ ] Đọc 5 câu lời mới (chờ anh duyệt, đang là nháp): hai câu "hôn nhân hai mặt" ở `tuvi_luan_hoi_kb.json → hai_mat` (mục cuối), và ba câu khuôn của hộp "Năm N sắp tới" + câu "hai nét cùng có" trong `engine/app/luangiai/tuvi_doi_song.py` (`_hop_nam_toi`, `_noi_hai_net`).
-- [ ] Chọn làm tiếp đợt 2 (sắp lại trang, hỏi hoàn cảnh ở màn đầu) và đợt 3 (bước ngoặt đổi đại hạn, "hai lá số giống và khác ở đâu", "chạm vào sao").
+- [x] Chọn làm tiếp đợt 2 và đợt 3 — anh đã duyệt cả hai; đợt 3 là mục D3.
 ## MENU-HN — menu "Bản thân" trỏ thẳng /hom-nay (2026-12-24)
 
 - [ ] Deploy web và CMS (không cần engine, không migration Supabase, không env mới). CMS tự chạy migration dữ liệu `menu_hn_ban_than` lúc deploy.

@@ -110,6 +110,8 @@ const Cung = z.object({
   tap_dieu: z.array(z.string()),
   /** KT-TT: nghĩa ngắn của tạp diệu + sao bốn vòng trong cung (engine tra KB; web chỉ hiện). */
   nghia_sao_nho: z.record(z.string(), z.object({ nhom: z.string(), y_nghia: z.string(), do_tin: z.string().optional(), trich: z.string().optional() })).optional(),
+  // D3 "chạm vào sao": vai trò · thế mạnh · cần lưu ý · gợi ý của sao trong cung (engine cũ không có trường).
+  vai_tro_sao: z.record(z.string(), z.object({ vai_tro: z.string().optional(), the_manh: z.string().optional(), can_luu_y: z.string().optional(), goi_y: z.string().optional() })).optional(),
   truong_sinh: z.string(),
   bac_si: z.string(),
   tuong_tien: z.string(),

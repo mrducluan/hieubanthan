@@ -306,6 +306,13 @@ export const CHU_TU_VI_UI = {
   "ct.khong_hoa_han": m(CT, "đại hạn và năm {nam} không hoá sao này", "neither the 10-year period nor {nam} transforms this star"),
   "ct.doc_ky": m(CT, "Đọc kỹ", "Read more"),
   "ct.hoi_sao": m(CT, "Hỏi về sao này", "Ask about this star"),
+  // D3 "chạm vào sao": vai trò của sao (engine trả) + câu sách xưa của đúng cung đang xem
+  "ct.vt_vai_tro": m(CT, "Vai trò", "Role"),
+  "ct.vt_the_manh": m(CT, "Thế mạnh:", "Strength:"),
+  "ct.vt_can_luu_y": m(CT, "Cần lưu ý:", "Watch for:"),
+  "ct.vt_goi_y": m(CT, "Gợi ý:", "Tip:"),
+  "ct.sach_cung": m(CT, "Sách xưa ghi gì về cung {cung} của bạn", "What the classics say about your {cung}"),
+  "ct.sach_so": m(CT, "{so} câu", "{so} lines"),
   // UX-TD: giai đoạn 10 năm của cung đang xem đã qua / đang đi / sắp tới + lối sang cung của giai đoạn đang đi
   "ct.tt_dang_chay": m(CT, "Đang đi", "Current period"),
   "ct.tt_sap_toi": m(CT, "Sắp tới", "Upcoming"),
