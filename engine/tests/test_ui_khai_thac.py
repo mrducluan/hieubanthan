@@ -70,6 +70,8 @@ def test_ct_vt_vong_tuoi_dang_di_va_sap_toi():
     for m in (vt["dang_di"], vt["sap_toi"]):
         assert all(m[k] for k in ("chu_de", "diem_sang", "nen_de_y", "viec", "ten_nha")) and m["ma_mau"] == f"ds.chiem_tinh.vong_tuoi.{m['nha']}"
     assert "nơi sinh" in vt["cach_tinh"]
+    assert vt["sap_toi"]["con_ngay"] == (dt.date(2027, 9, 14) - dt.date(2026, 12, 24)).days and "con_ngay" not in vt["dang_di"]
+    assert _ban_do("1992-09-14", "2026-08-20")["vong_tuoi"]["sap_toi"]["con_ngay"] == 25      # Hôm nay nhắc trong 30 ngày cuối
 
 
 def test_ct_vt_sinh_nhat_chua_toi_thi_vong_dang_di_la_nam_truoc():

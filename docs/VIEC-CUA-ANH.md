@@ -22,6 +22,7 @@
 - [ ] (Tuỳ chọn) Lướt 12 lời "Vòng tuổi này của bạn" em viết và tự duyệt theo lời anh giao: `chiem_tinh_van_han_kb.json` → `solar_return.nha`. Trên trang: `/chiem-tinh` → đầu khối Vận hạn.
 - [ ] Mở `/ky-mon`: dưới mười ba khung giờ có bảng "Hướng nào thuận vào giờ nào" — bấm một ô, la bàn phải chuyển sang giờ ấy và mở đúng hướng ấy.
 - [ ] Mở `/chiem-tinh` bằng hồ sơ của anh: thẻ "Chu kỳ Thổ tinh" phải nói đúng mốc anh đã qua + hai ô "Mốc vừa qua / Mốc sắp tới".
+- [ ] Hôm nay → "Tuần & tháng": trong 30 ngày trước sinh nhật (hồ sơ có giờ + nơi sinh) phải có thẻ "Vòng tuổi mới của bạn". Sau deploy xem PostHog `cross_cta_clicked{tu=hom_nay_vong_tuoi}`.
 - [ ] Mở `/than-so` (phái Phillips): sau "Bản đồ con số" có mục "Đọc sâu hơn" với Biểu đồ ngày sinh, Năm cá nhân, Theo tên.
 - [ ] Quyết ba việc em đề xuất làm tiếp: (a) ~~Vòng tuổi~~ đã làm; (b) Kỳ Môn — giờ "đứng yên / lật ngược" hợp việc gì + Không Vong (cần câu sách anh duyệt); (c) Bản đồ con số gọi "Số chủ đạo" khi đang xem Phillips.
 

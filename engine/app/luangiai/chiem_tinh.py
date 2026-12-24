@@ -65,6 +65,9 @@ def _vong_tuoi(transit: dict, kb_vh: dict, kb_nha: dict) -> dict | None:
         return {"nam": m["nam"], "thoi_diem_utc": m["thoi_diem_utc"], "nha": nha, "ten_nha": kb_nha["nha"][str(nha)]["ten"],
                 **kb[str(nha)], "ma_mau": f"ds.chiem_tinh.vong_tuoi.{nha}", "phai": "chiem_tinh_tay"}
     ra = {"dang_di": _mot(dang), "sap_toi": _mot(toi), "cach_tinh": kb_vh["solar_return"]["cach_tinh"]}
+    if ra["sap_toi"]:        # số ngày còn lại tới vòng tuổi mới (ngày theo giờ Việt Nam) — Hôm nay nhắc trước 30 ngày
+        moc = dt.datetime.strptime(ra["sap_toi"]["thoi_diem_utc"], "%Y-%m-%dT%H:%M:%SZ") + dt.timedelta(hours=7)
+        ra["sap_toi"]["con_ngay"] = (moc.date() - dt.date.fromisoformat(transit["ngay_xem"])).days
     return ra if ra["dang_di"] or ra["sap_toi"] else None
 
 

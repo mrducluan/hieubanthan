@@ -77,3 +77,28 @@ test("TS-PH-SAU: phái Phillips có Biểu đồ ngày sinh, Năm cá nhân, s�
   await expect(sau).toContainText("Đam mê ẩn");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 });
+
+// CT-VT ở Hôm nay: trong 30 ngày trước sinh nhật, nhịp "Tuần & tháng" nhắc vòng tuổi mới dồn về mảng nào (số ngày engine đếm).
+const hoSoSinhSau = (soNgay: number) => {
+  const d = new Date(Date.now() + 7 * 3600_000 + soNgay * 86_400_000);    // ngày theo giờ Việt Nam
+  return { v: 1, ho_ten: "Nguyễn Minh Anh", ngay: d.getUTCDate(), thang: d.getUTCMonth() + 1, nam: 1990, gio: "08:00", gioi_tinh: "nu", noi_sinh: "ha-noi", tao_luc: "2026-09-30T00:00:00Z" };
+};
+
+test("CT-VT Hôm nay: sinh nhật còn 10 ngày → có thẻ nhắc vòng tuổi mới với hai vế và lối sang bản đồ sao", async ({ page }) => {
+  await napHoSo(page, hoSoSinhSau(10));
+  await page.goto("/hom-nay#tuan-thang");
+  const nhac = page.getByTestId("nhac-vong-tuoi");
+  await expect(nhac).toBeVisible({ timeout: 30_000 });
+  await expect(nhac).toContainText(/Còn (9|10|11) ngày nữa/);
+  await expect(nhac).toContainText("Chủ đề của vòng tuổi tới:");
+  await expect(nhac.getByTestId("ct-hai-ve")).toContainText("Nên để ý");
+  await expect(nhac.getByRole("link")).toHaveAttribute("href", /\/chiem-tinh#ct-van-han$/);
+});
+
+test("CT-VT Hôm nay: sinh nhật còn 100 ngày → không nhắc", async ({ page }) => {
+  await napHoSo(page, hoSoSinhSau(100));
+  await page.goto("/hom-nay#tuan-thang");
+  await expect(page.getByTestId("tuan-nay").or(page.getByTestId("bau-troi-thang-nay")).first()).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2500);
+  await expect(page.getByTestId("nhac-vong-tuoi")).toHaveCount(0);
+});
