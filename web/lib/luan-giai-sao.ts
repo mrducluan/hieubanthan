@@ -12,7 +12,8 @@ import type { ZodTypeAny } from "zod";
 import { dauNguoiGoi, goiEngineDaKiem as goiEngine, laBanAnh, loiChung, mienPhiBanAnh } from "@/lib/proxy";
 import { layCauHinh } from "@/lib/cau-hinh";
 import { biMat, chaoMungConNhan, coTaiKhoan, phienNguoiDung } from "@/lib/cua-sao";
-import { boTinhTrangKhoa, catXemTruoc, khoaLaBiCat, khoaNguoiMacDinh, ngayVnLui, taoKhoaGiaoDichLuanGiai, taoKhoaVinhVien, xetQuyenDocHoi, type BaoCaoDay, type QuyenDocHoi } from "@/lib/sao-xem-truoc";
+import { chuongMienPhiCho } from "@/lib/chuong-mien-phi";
+import { boTinhTrangKhoa, catXemTruoc, khoaLaBiCat, khoaNguoiMacDinh, ngayVnLui, taoKhoaGiaoDichLuanGiai, taoKhoaVinhVien, THU_TU_CHUONG_HOI, xetQuyenDocHoi, type BaoCaoDay, type QuyenDocHoi } from "@/lib/sao-xem-truoc";
 import { baoLoi } from "@/lib/giam-sat";
 import { mangLuanGiai } from "@/lib/luan-giai-mang";
 import { congDangBat } from "@/lib/thanh-toan/cong";
@@ -207,13 +208,15 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
     const kq = await goiEngineDaKiem({ ...(parsed.data as Record<string, unknown>), dien_dat_toi_da: mienPhi + tang }, path, dauNguoiGoi(req));
     if (!kq.ok) return kq.res;
     const day = kq.body as BaoCaoDay;
-    const ban = catXemTruoc(day, mienPhi + tang);
+    // MP-3: số chương miễn phí theo cài đặt, bài ngắn không quá nửa số chương (lib/chuong-mien-phi.ts).
+    const soMienPhi = chuongMienPhiCho(mienPhi, day.chuong.length);
+    const ban = catXemTruoc(day, soMienPhi + tang);
     // SAO-2 Default-Deny: khoá cấp gốc chưa phân loại bị cắt im lặng → báo (chỉ tên khoá, không nội dung) để phân loại.
     if (ban.so_khoa > 0) {
       const la = khoaLaBiCat(day);
       if (la.length) baoLoi(new Error("sao2_khoa_la_bi_cat"), { noi: "luan_giai_sao", mo_dun: moDun, khoa: la.slice(0, 8).join(",") });
     }
-    const maTang = tang ? day.chuong[mienPhi]?.ma ?? null : null;
+    const maTang = tang ? day.chuong[soMienPhi]?.ma ?? null : null;
     let soDu: number | null = null;
     if (phien) { const { data } = await phien.sb.rpc("so_du_sao"); soDu = typeof data === "number" ? data : null; }
     return NextResponse.json({ ...ban, phi: { sao: gia, ly_do: "xem_truoc", khoa: ban.so_khoa > 0, dang_nhap: Boolean(phien), so_du: soDu,
@@ -279,7 +282,7 @@ export async function daMoBaoCaoHoi(req: Request, moDun: "tuvi" | "battu", laSo:
   }
   const [mienPhi, phien] = await Promise.all([layCauHinh<number>("luan_giai.chuong_mien_phi"), phienNguoiDung()]);
   const tang = await chuongDuocTang(phien, moDun);
-  const soChuongMo = mienPhi + tang;
+  const soChuongMo = chuongMienPhiCho(mienPhi, THU_TU_CHUONG_HOI[moDun].length) + tang;
   if (!phien) {
     return xetQuyenDocHoi({ coLaSo, mienPhiAnh, thuSaoBat: true, coPhien: false, chuSoHuu: false, hoiVien: false, coBiMat: Boolean(biMat()), daMoHomNay: false, moDun, soChuongMo });
   }
