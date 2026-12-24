@@ -199,11 +199,13 @@ def vo_luc(h: dict) -> str | None:
     hoa_ = h.get("hoa") or {}
     # «元神長生帝旺於日辰三也» · «動化回頭生及化進神者二也»: hào yếu theo tháng nhưng được NGÀY cho trường sinh / đế vượng, hoặc
     # hoá hồi đầu sinh / hoá tiến / hoá trường sinh, là hào có lực.
+    # «休囚又逢自空月破» sách xếp thẳng vào vô lực; ngoại lệ "gặp trống vẫn dùng được" sách chỉ nêu cho hào VƯỢNG động
+    # («元神旺動臨空化空») — nên hào hưu / tù đang trống hoặc bị tháng phá xét TRƯỚC các ngoại lệ có lực bên dưới.
+    if h.get("tuan_khong") or h.get("nguyet_pha"):
+        return "khong_pha"
     if h.get("ngoi_nhat") in ("truong_sinh", "de_vuong") or hoa_.get("loai") in ("hồi đầu sinh", "tiến thần") \
             or hoa_.get("ngoi") == "truong_sinh":
         return None
-    if h.get("tuan_khong") or h.get("nguyet_pha"):
-        return "khong_pha"
     if h.get("nhap_mo"):
         return "nhap_mo"
     if h.get("ngoi_nhat") == "tuyet":           # «元神衰而又絕»

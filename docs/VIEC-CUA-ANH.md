@@ -15,7 +15,7 @@
 - [ ] Đọc hai câu KB mới của cục "ngoài bốn cục (bàn thế quái)" ở `engine/app/kb/data/phongthuy_huyen_khong.json` → `cuc.ngoai_bon_cuc` (em viết, chưa ai duyệt).
 - [ ] Mở `/phong-thuy` với nhà của anh: bàn Huyền Không màu sao theo vận 9; bấm một ô thấy lĩnh vực, mười năm tới, đặt nước, chăm nhà.
 - [ ] Mở `/kinh-dich`, gieo một quẻ: khung Lục Hào có "Hào đại diện cho việc bạn hỏi"; cuối bài có link sang trang quẻ.
-- [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; 5,9 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
+- [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; sau MASTER-1c: 5,5 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
 - [x] Các đề xuất còn tồn — em đã làm ở MASTER-1c (sao tháng từng phía, hộp Lập xuân năm tới, dải ba cách đọc quẻ, lá của ngày theo lĩnh vực, năm cột ngũ hình, Lục Hào thêm tuyệt / hoá mộ / hoá tuyệt / hoá phá).
 - [ ] Mở `/phong-thuy`, bấm một ô trên bàn Huyền Không: có "Ba tháng tới ở phía này". Mở `/tarot`, lật lá của ngày: có từ khoá + các nút lĩnh vực.
 - [ ] Còn lại chưa làm: hai tay cạnh nhau (chỉ tay) và số đo ảnh trong bài Nhân tướng — cần ảnh thật để thử; khối "cục lúc xây ↔ vận đang đi" cho nhà ở — cần lời KB mới.

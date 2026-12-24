@@ -1176,6 +1176,27 @@ def bao_cao(trai_bai: str, la: list[dict], *, cau_hoi: str | None = None, chu_de
 
 
 # ------------------------------------------------------------------ lá ngày, bộ bài
+_LV_NGUOI_LON = ("tinh_cam", "tien_bac", "cong_viec")
+_LOI_NGUOI_LON = re.compile(r"mất việc|công tác|chỗ làm|lái xe|lương|sếp|đồng nghiệp|khách hàng|hôn nhân|vợ|chồng", re.I)
+
+
+def _lv_la_ngay(l: dict, tre: bool) -> list[dict]:
+    """Lời theo lĩnh vực của lá của ngày. Người chưa đủ 16 tuổi tròn (TUOI-16b, CUA-TRE): bỏ tình cảm, tiền bạc, công việc;
+    lời còn lại nói lại theo `loi_tre`, câu nào vẫn còn chuyện người lớn thì bỏ cả mục."""
+    from app.luangiai import loi_tre  # noqa: PLC0415
+    ra = []
+    for k in _TEN_LV_VI:
+        v = _lv(l, False, k)
+        if not v or (tre and k in _LV_NGUOI_LON):
+            continue
+        if tre:
+            v = loi_tre.thay(v)
+            if loi_tre.con_nguoi_lon(v) or _LOI_NGUOI_LON.search(v):
+                continue
+        ra.append({"ma": k, "ten": _ten_lv(k), "loi": v})
+    return ra
+
+
 def la_ngay(ngay: dt.date | None = None, ngay_sinh: dt.date | None = None) -> dict:
     ngay = ngay or config.hom_nay_vn()
     x = calc.la_ngay(ngay, ngay_sinh, muoi=config.LA_NGAY_MUOI)
@@ -1185,8 +1206,7 @@ def la_ngay(ngay: dt.date | None = None, ngay_sinh: dt.date | None = None) -> di
     ra = {"ngay": ngay.isoformat(), "rieng": x["rieng"],
           "la": {**_tom_la(l, False), "tu_khoa": _tu_khoa(l, False)[:3], "y_xuoi": l["y_xuoi"], "viec": l["viec"], "cau_tu_soi": l["cau_tu_soi"], "hinh_anh": l["hinh_anh"],
                  # MASTER-1c: lá của ngày nói gì về từng mảng (KB `linh_vuc` chiều xuôi, có sẵn) — trước chỉ có nghĩa chung
-                 "linh_vuc": [{"ma": k, "ten": _ten_lv(k), "loi": v} for k in _TEN_LV_VI
-                              if (v := _lv(l, False, k)) and not (tre and k in ("tinh_cam", "tien_bac"))]},
+                 "linh_vuc": _lv_la_ngay(l, tre)},
           "cach_tinh": L("tarot.la_ngay.cach_tinh", "Lá của ngày chọn tất định từ ngày (và ngày sinh khi là lá riêng) — cùng ngày thì cùng lá; luôn đọc xuôi.")}
     return ra
 

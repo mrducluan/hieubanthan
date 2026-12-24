@@ -180,7 +180,12 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
             const CO = ["tuan_khong", "nguyet_pha", "nhat_pha", "nhap_mo", "am_dong", "nhat_hop"] as const;
             return (
               <div className="mt-3 rounded-xl border border-line/70 bg-bg/40 p-3" data-testid="hao-dai-dien">
-                <p className="eyebrow">{c("dq.hd_td")}{dq.tra_loi?.dung_than?.ten ? ` — ${dq.tra_loi.dung_than.ten}` : ""}</p>
+                <p className="eyebrow">{(() => {
+                  // Tên engine trả thường đã là "hào đại diện cho …" → không ghép thêm tiêu đề (trước lặp hai lần).
+                  const tenDt = dq.tra_loi?.dung_than?.ten;
+                  if (!tenDt) return c("dq.hd_td");
+                  return /^(hào đại diện|the line)/i.test(tenDt) ? tenDt : `${c("dq.hd_td")} — ${tenDt}`;
+                })()}</p>
                 <ul className="mt-1.5 space-y-2">
                   {haoDt.map((h) => {
                     const co = CO.filter((k) => h[k] && dq.trang_thai?.[k]);

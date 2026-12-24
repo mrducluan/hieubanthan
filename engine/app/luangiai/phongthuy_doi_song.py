@@ -699,9 +699,9 @@ def _chuong_nam_nay(mq, sinh, huong, b, bc_luan, ngay_xem: dt.date) -> dict:
         ngay2 = f"{lap_xuan.day}/{lap_xuan.month}/{lap_xuan.year}"
         c["hop"].append(_hop(
             "thoi_diem", L("pt.c4.nam_toi.td", "Từ Lập xuân {ngay}: phía giữ yên đổi chỗ", ngay=ngay2),
-            (L("pt.c4.nam_toi.cham", "Sang năm {nam}, các phía nên giữ yên là {ds}; {cham} của bạn rơi vào đó.", nam=nam + 1, ds=ds2, cham=_ds(cham2))
+            (L("pt.c4.nam_toi.cham", "Từ ngày ấy (năm {nam} theo tiết khí), các phía nên giữ yên là {ds}; {cham} của bạn rơi vào đó.", nam=nam + 1, ds=ds2, cham=_ds(cham2))
              if cham2 else
-             L("pt.c4.nam_toi.khong", "Sang năm {nam}, các phía nên giữ yên là {ds}. Cửa chính và phòng chính của bạn không nằm ở đó.", nam=nam + 1, ds=ds2)),
+             L("pt.c4.nam_toi.khong", "Từ ngày ấy (năm {nam} theo tiết khí), các phía nên giữ yên là {ds}. Cửa chính và phòng chính của bạn không nằm ở đó.", nam=nam + 1, ds=ds2)),
             (L("pt.c4.nam_toi.xl_cham", "Việc đục phá, sửa lớn ở phía ấy nên làm xong trước ngày {ngay}, hoặc để sang năm sau nữa.", ngay=ngay2)
              if cham2 else
              L("pt.c4.nam_toi.xl_khong", "Việc sửa lớn định làm đầu năm nên tránh các phía này; phía đang phải giữ yên năm nay thì chờ qua ngày {ngay}.", ngay=ngay2))))

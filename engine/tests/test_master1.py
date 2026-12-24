@@ -175,7 +175,10 @@ def test_vo_luc_tuyet_hoa_tuyet_hoa_pha_va_duoc_ngay_cuu():
     assert lh.vo_luc({**yeu, "hoa": {"loai": "hoá tiết", "ngoi": "mo"}}) == "hoa_mo"
     assert lh.vo_luc({**yeu, "hoa": {"loai": "hoá tiết", "hoa_pha": True}}) == "hoa_pha"
     # yếu theo tháng nhưng ngày cho trường sinh / đế vượng, hoặc hoá hồi đầu sinh / hoá tiến → có lực, kể cả đang trống
-    assert lh.vo_luc({**yeu, "ngoi_nhat": "de_vuong", "tuan_khong": True}) is None
+    assert lh.vo_luc({**yeu, "ngoi_nhat": "de_vuong"}) is None
+    # «休囚又逢自空月破»: hào hưu / tù đang trống hoặc bị tháng phá là vô lực, kể cả khi ngày cho đế vượng hay hoá tiến
+    assert lh.vo_luc({**yeu, "ngoi_nhat": "de_vuong", "tuan_khong": True}) == "khong_pha"
+    assert lh.vo_luc({**yeu, "nguyet_pha": True, "hoa": {"loai": "tiến thần"}}) == "khong_pha"
     assert lh.vo_luc({**yeu, "hoa": {"loai": "hồi đầu sinh"}, "nhat_than": "nhật khắc"}) is None
     assert lh.vo_luc({**yeu, "hoa": {"loai": "tiến thần", "hoa_pha": True}}) is None
 
@@ -234,4 +237,13 @@ def test_la_cua_ngay_co_linh_vuc_va_tre_khong_nhan_tien_tinh_cam():
     ma = [x["ma"] for x in lon["la"]["linh_vuc"]]
     assert len(ma) >= 3 and all(x["loi"] for x in lon["la"]["linh_vuc"])
     nho = c.post("/v1/tarot/la-ngay", json={"ngay_sinh": "2015-05-12", "ngay": "2026-12-24"}).json()
-    assert not {"tinh_cam", "tien_bac"} & {x["ma"] for x in nho["la"]["linh_vuc"]}
+    assert not {"tinh_cam", "tien_bac", "cong_viec"} & {x["ma"] for x in nho["la"]["linh_vuc"]}
+    # quét 60 ngày × hai hồ sơ trẻ: không còn lời người lớn ở phần lĩnh vực (lỗi người soát #559 bắt được)
+    import datetime as dt, re
+    from app.luangiai import tarot as tr
+    xau = re.compile(r"mất việc|công tác|chỗ làm|lái xe|lương|sếp|đồng nghiệp|khách hàng|hôn nhân|vợ|chồng", re.I)
+    for ns in (dt.date(2015, 5, 12), dt.date(2012, 3, 1)):
+        for i in range(60):
+            la = tr.la_ngay(dt.date(2026, 12, 1) + dt.timedelta(days=i), ns)["la"]
+            for x in la["linh_vuc"]:
+                assert not xau.search(x["loi"]), (ns, i, x)
