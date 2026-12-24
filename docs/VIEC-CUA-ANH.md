@@ -3,11 +3,21 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## ANH-THAT — ảnh mặt + ảnh bàn tay thật, tự phóng vùng đo (2026-12-24)
+
+- [ ] Deploy **engine trước web** (web mới gửi thêm `chan_toc_may`; engine cũ bỏ qua nên không vỡ).
+- [ ] Đọc ba câu mới trong `engine/app/kb/data/tuong_do_anh_kb.json` (+ `en/`): `chi_tay.so_sanh.chuyen_dich`,
+      `chi_tay.so_sanh.lech_nhe`, `nhan_tuong.canh_bao_chan_toc`. Em viết, chưa ai đọc duyệt.
+- [ ] Quyết: câu so hai bàn tay nay KHÔNG còn nói "bạn đã chủ động rèn luyện" khi tỉ lệ hai tay lệch nhau (lý do: xương
+      hai tay một người gần bằng nhau, chênh là do góc chụp). Khung Tiên Thiên / Hậu Thiên vẫn giữ. Anh muốn giữ lời cũ thì báo em.
+- [ ] Muốn chỉnh ngưỡng "ngón ngắn", "cằm nhọn", "đầu mũi nhọn" cho sát người thật: cần ảnh của khoảng 20–30 người
+      (có đồng ý), một người chưa đủ.
 
 ## UI-D2 + MP-3 — sắp lại trang Tử vi / Bát tự, ba chương miễn phí (2026-12-24)
 

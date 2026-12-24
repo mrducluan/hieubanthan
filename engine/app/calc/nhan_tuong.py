@@ -55,7 +55,9 @@ def ngu_hinh(tra_loi: dict | None) -> dict:
     xep = sorted(diem.items(), key=lambda kv: (-kv[1], ("kim", "moc", "thuy", "hoa", "tho").index(kv[0])))
     nhat, nhi = xep[0], xep[1]
     hinh = nhat[0] if nhat[1] >= 2 and nhat[1] - nhi[1] >= 1 else "pha"
-    return {"hinh": hinh, "diem": diem, "troi": [h for h, d in xep if d > 0][:2], "can_cu": can_cu}
+    # `ve_cot`: dưới 3 nét có trong bảng thì năm cột gần như trống — vẽ ra chỉ gây hiểu nhầm (ANH-THAT).
+    return {"hinh": hinh, "diem": diem, "troi": [h for h, d in xep if d > 0][:2], "can_cu": can_cu,
+            "ve_cot": sum(diem.values()) >= 3}
 
 
 def luu_nien(tuoi_mu: int, gioi_tinh: str | None) -> dict | None:

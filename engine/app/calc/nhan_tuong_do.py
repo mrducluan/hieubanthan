@@ -457,6 +457,17 @@ def _ghep_dac_trung_3d(kq: dict, dac_trung_3d: dict[str, float]) -> dict:
     def _hien_co(cau: str) -> dict | None:
         return next((g for g in kq["goi_y"] if g["cau"] == cau), None)
 
+    # ANH-THAT: chân tóc máy dò theo màu mà người dùng chưa chỉnh = điểm kém chắc nhất (tóc mái rủ, ảnh chụp từ dưới lên
+    # → dò thấp hơn thật). Nét suy từ nó (ba đình, trán thấp) gắn độ tin thấp + lý do, kèm một lời nhắc; không bỏ gợi ý.
+    if d3.get("chan_toc_may") == 1:
+        dinh = False
+        for g in kq["goi_y"]:
+            if g.get("anh") == "thang" and (g["cau"] == "tam_dinh" or (g["cau"] == "tran" and g["lua_chon"] == "hep_thap")) \
+                    and not (g["cau"] == "tam_dinh" and g["lua_chon"] in ("mui_dai", "cam_dai", "cam_ngan")):
+                g["do_tin"], g["ly_do_tin"], dinh = "thap", "chan_toc", True
+        if dinh:
+            kq["canh_bao"].append(k3["canh_bao_chan_toc"])
+
     def _them(cau: str, lua: str, so: float | None = None, *, roi: bool = False, ghi_de_vua: bool = False) -> None:
         if cau not in hop_le_kb or lua not in hop_le_kb[cau]:
             return

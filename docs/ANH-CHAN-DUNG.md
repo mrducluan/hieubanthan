@@ -125,3 +125,23 @@ Lưới điểm mốc vẽ theo khuôn mặt chuẩn nên độ sâu ước từ
 - API: `POST /v1/nhan-tuong/do-mat` thêm `nghieng: [{goc, diem, ti_le}]` (≤ 2, mỗi bên một) — vẫn chỉ toạ độ, cùng thoả thuận `dm1`.
 - Kiểm: `engine/tests/test_nhan_tuong_nghieng.py` (mẫu dựng tay, từng ngưỡng, lật / xoay ±12° / khung 3:4, sai thứ tự, ghép hai ảnh,
   API), e2e `anh-chan-dung.spec.ts` (chấm 9 điểm → gửi kèm → "trán gồ"; thiếu điểm thì không gửi).
+
+## 8. ANH-THAT — chạy ảnh mặt thật qua trang (24/12/2026)
+
+Em chạy một ảnh chính diện thật (được người trong ảnh gửi để thử) qua đúng luồng trên trang. **Ảnh, toạ độ điểm mốc và
+số đo của người thật không ghi vào repo** — test dùng mặt mẫu tổng hợp.
+
+- Máy tự đặt đủ 20 điểm, đo ra 20 nét, bài đọc đủ chương. Luồng chạy trọn.
+- **Chân tóc dò thấp khi có tóc mái thưa rủ xuống trán.** Bản cũ gộp một dải ngang giữa trán và coi da trong bóng tóc
+  là "hết da" → phần trán đo ngắn → ra hai nét "trán ngắn rõ" và "trán hẹp hoặc thấp". `lib/diem-moc.timChanToc` nay
+  dò riêng 15 cột, mỗi cột có mốc "tóc thưa" và mốc "mảng tóc dày", da trong bóng vẫn tính là da, lấy trung vị → điểm
+  chân tóc lên cao hơn, sát chân tóc thật hơn (soi bằng mắt vẫn còn thấp một chút). Ảnh chụp từ dưới lên cũng làm trán
+  ngắn lại — máy không sửa được góc chụp.
+- **Vì vậy nét suy từ chân tóc máy dò mang nhãn "nên kiểm".** Web gửi `chan_toc_may = 1` khi người dùng chưa kéo điểm 1;
+  engine gắn `do_tin: thap`, `ly_do_tin: chan_toc` cho ba đình và trán thấp, kèm một lời nhắc kéo điểm lên đúng chỗ.
+- Biểu đồ năm cột ngũ hình chỉ vẽ khi có từ 3 nét trong bảng (`ngu_hinh.ve_cot`).
+- Tự phóng (`lib/tu-zoom.ts`): mặt chiếm khoảng một phần ba khung đo ra cùng ba đình với ảnh gốc (e2e `anh-tu-dong`,
+  dùng ảnh mẫu công khai).
+
+Chưa kiểm được bằng một ảnh: các nét ước lượng 3D và sắc ảnh (cằm, đầu mũi, sắc da, nếp trán) — có nét soi bằng mắt
+thấy chưa khớp; đều đã mang nhãn ước lượng và người dùng sửa được. Dời ngưỡng cần ảnh của nhiều người.

@@ -96,11 +96,38 @@ test.describe("trình duyệt thật + bộ đo thật", () => {
     expect(Object.keys(t.diem as object)).toHaveLength(20);
     const d3 = t.dac_trung_3d as Record<string, unknown>;
     expect(Object.keys(d3).length).toBeGreaterThan(5);
+    expect(d3.chan_toc_may).toBe(1);   // ANH-THAT: chân tóc máy dò, người dùng chưa chỉnh → engine gắn "nên kiểm" cho nét trán
     expect(Object.values(d3).every((v) => typeof v === "number" && Number.isFinite(v))).toBe(true);
     expect(JSON.stringify(t)).not.toContain("base64");
     expect(t.ti_le).toBeCloseTo(820 / 1024, 3);
     // bộ đo tự phục vụ + số liệu hiệu năng của nó bị CSP chặn → không có yêu cầu nào tới máy chủ ngoài (trừ đo lường trang: PostHog, Google, Meta Pixel — không mang ảnh)
     expect(ngoai.filter((o) => !o.includes("posthog") && !o.includes("google-analytics") && !o.includes("googletagmanager") && !o.includes("facebook"))).toEqual([]);
+  });
+
+  test("ANH-ZOOM: ảnh chụp xa (mặt chiếm ~1/3 khung 12 MP) → máy tự phóng vào mặt; số đo khớp ảnh chụp gần", async ({ page, browser }) => {
+    test.skip(!anh, "không tải được ảnh mẫu công khai (mạng CI)");
+    test.setTimeout(180_000);
+    // dựng ảnh "chụp xa" ngay trong test: đặt ảnh mẫu thu nhỏ giữa một khung 3000×4000 rồi chụp lại thành tệp
+    const ve = await (await browser.newContext({ viewport: { width: 1500, height: 2000 }, deviceScaleFactor: 2 })).newPage();
+    await ve.setContent(`<body style="margin:0;background:#c4c8be"><img id="a" src="data:image/jpeg;base64,${anh!.toString("base64")}" style="position:absolute;left:560px;top:760px;width:380px"></body>`);
+    await ve.locator("#a").evaluate((el: HTMLImageElement) => el.decode());
+    const xa = await ve.screenshot({ type: "jpeg", quality: 92 });
+    await ve.context().close();
+
+    const tamDinh: Record<string, number>[] = [];
+    page.on("response", async (r) => { if (r.url().includes("/api/nhan-tuong/do-mat") && r.ok()) tamDinh.push((await r.json()).so_do.tam_dinh); });
+    await napHoSo(page);
+    for (const [ten, buf] of [["gan.jpg", anh!], ["xa.jpg", xa]] as const) {
+      await page.goto("/nhan-tuong");
+      await page.getByTestId("do-input").setInputFiles({ name: ten, mimeType: "image/jpeg", buffer: buf });
+      await expect(page.getByTestId("do-tu-tim-xong")).toBeVisible({ timeout: 90_000 });
+      await expect(page.getByTestId("do-khung").locator("span.absolute")).toHaveCount(20);
+      const dy = page.getByTestId("do-dong-y");
+      if (await dy.count()) { await dy.check(); await page.getByTestId("do-tinh").click(); }
+      await expect(page.getByTestId("do-so-do")).toBeVisible({ timeout: 30_000 });
+    }
+    expect(tamDinh).toHaveLength(2);
+    for (const k of ["thuong", "trung", "ha"]) expect(Math.abs(tamDinh[0]![k]! - tamDinh[1]![k]!)).toBeLessThanOrEqual(2);
   });
 
   test("NT-2: đã đồng ý đo → chọn ảnh là máy tự đặt điểm + tự đo; một nút điền và xem bài đọc; không chương nào báo trống vì thiếu số đo", async ({ page }) => {

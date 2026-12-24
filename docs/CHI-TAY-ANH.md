@@ -184,3 +184,24 @@ vòng Thổ Tinh và Via Lasciva (chỉ phán xấu), vạch con cái, vạch du
 
 **Thoả thuận** đổi bản `ct3` (bản `ct2` ghi "ba đường chỉ"): vẫn chỉ con số (độ rõ, độ dài, độ cong) mỗi đường, đường phụ chỉ
 gửi khi máy thấy rõ. Chính sách riêng tư hiệu lực 05/12/2026.
+
+## 9. ANH-THAT — chạy ảnh bàn tay thật qua trang (24/12/2026)
+
+Em chạy một cặp ảnh hai bàn tay thật (được người trong ảnh gửi để thử) qua đúng luồng trên trang. **Ảnh và số đo của
+người thật không ghi vào repo** — test dùng số dựng rơi đúng tình huống đã gặp.
+
+Lỗi tìm ra và đã sửa:
+
+1. **Hai thước đo cho cùng một con số.** Nhãn phương Đông dùng ngưỡng KB (`ngon_ngan` 0,91), còn nhóm bốn dáng tay
+   (`tuong_fuzzy.cau_noi_chi_tay`) dùng mốc riêng 0,82 → một bàn tay có ngón giữa nằm giữa hai mốc vừa mang nhãn
+   "ngón ngắn" vừa bị xếp "Bàn tay Thuỷ · ngón dài". Nay nhóm đọc cùng ngưỡng KB `chi_tay_kb.do_tay.nguong`.
+2. **Lời về con người rút từ sai số góc chụp.** Hai tay của cùng một người đo lệch nhau vài phần trăm → ra hai nhóm →
+   trang viết "bạn đã chủ động rèn luyện…". Xương hai bàn tay một người gần bằng nhau; lời mới nói rõ chênh này nhiều
+   khả năng do góc chụp, mời chụp lại cùng tư thế.
+3. **Chụp xa thì không tìm ra tay.** Giả lập bàn tay chiếm khoảng một phần ba khung ảnh 12 MP: bản cũ báo "chưa thấy
+   bàn tay". `lib/tu-zoom.ts`: lượt 1 tìm trên cả khung → cắt sát bàn tay TỪ ẢNH GỐC → tìm lại; lượt 1 không thấy thì
+   thử 5 vùng 60 % rồi 9 vùng 40 %. Sau sửa: tìm ra, số đo lệch ảnh chụp gần khoảng 0,01. Không dùng mô hình "tái tạo
+   độ nét" (vẽ thêm nếp không có thật).
+
+Còn mở: ngưỡng `ngon_ngan` 0,91 đặt theo mẫu tay tổng hợp (tâm 0,99); ảnh thật cho số thấp hơn mốc ấy, nên nhãn
+"ngón ngắn" có thể đang gắn cho phần lớn bàn tay thật. Một người chưa đủ để dời ngưỡng — cần ảnh của nhiều người.

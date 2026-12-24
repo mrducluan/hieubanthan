@@ -243,7 +243,9 @@ export function DoMatTrenAnh({ ks, daTraLoi, onGoiY, onXem, onDungVaXem, onXongD
         ti_le: Number(tiLe.toFixed(4)),
         dong_y: true,
         ...(ng.length ? { nghieng: ng } : {}),
-        ...(dacTrung3d && Object.keys(dacTrung3d).length > 0 ? { dac_trung_3d: dacTrung3d } : {}),
+        // ANH-THAT: điểm chân tóc máy dò mà người dùng chưa kéo chỉnh (còn trong `canXem`) → engine gắn "nên kiểm" cho nét trán.
+        ...(dacTrung3d && Object.keys(dacTrung3d).length > 0
+          ? { dac_trung_3d: { ...dacTrung3d, chan_toc_may: tim === "xong" && canXem.includes("chan_toc") ? 1 : 0 } } : {}),
       });
       setKq(r);
       onXongDo?.(r);
