@@ -126,7 +126,7 @@ def test_viec_chon_dung_cua_va_khong_chon_huong_cham():
             if "cung" in x:
                 h = next(h for h in d["huong"] if h["cung"] == x["cung"])
                 assert h["cua"]["ma"] in v["cua"] and h["muc"] != "cham" and x["co"] == (h["muc"] == "thuan")
-                assert h["phuong"] in x["loi"]
+                assert h["phuong"] in x["loi"] or x.get("gio_sach")      # KM-KV: giờ đứng yên có lời riêng của sách
             else:
                 assert not [h for h in d["huong"] if h["cua"]["ma"] in v["cua"] and h["muc"] != "cham"]
 

@@ -29,6 +29,8 @@ export interface HuongKM {
   sao: { ma: string; ten: string; tom: string; loi: string; bac: string; kem_cam: boolean; sach: string | null };
   than: { ma: string; ten: string; tom: string; loi: string; sach: string | null };
   ky: string[]; cach: CachKM[]; cuu_don?: CuuDonKM[]; hop_viec: string[]; tom: string; can_cu: string[];
+  /** KM-KV: hướng trống (Không Vong) của giờ — chỉ đánh dấu, mức không đổi. Engine cũ chưa có. */
+  khong_vong?: boolean;
 }
 /** Kho chuyển nghĩa (dùng chung mọi mảng): khái niệm sách xưa → việc đời nay theo lĩnh vực. Engine trả; web chỉ hiển thị. */
 export interface ChuyenNghiaKM {
@@ -38,11 +40,15 @@ export interface ChuyenNghiaKM {
 }
 export interface ViecDocKM {
   ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; co: boolean; phuong?: string; cung?: number; muc?: MucKM; loi: string;
+  /** KM-KV: lời riêng khi giờ «Bàn đứng yên» được sách ghi đúng việc; lời nhắc khi hướng gợi là hướng trống. */
+  gio_sach?: string; khong_vong?: { loi: string; sach?: { han: string; am?: string; y: string; ham_y?: string; viec?: string } | null } | null;
   sach?: { han: string; am?: string; y: string; nhom?: string; ham_y?: string; viec?: string; nguyen_van?: boolean; cau_ket?: string } | null;
   chuyen_nghia?: ChuyenNghiaKM[]; nguyen_tac?: { ten_co: string; nghia: string; sach: { han: string; am: string; y: string } };
 }
 export interface DocGioKM {
-  gio: { chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string; khung_dong_ho?: string };
+  gio: { chi: string; khung: string; can_chi: string; muc: MucKM; muc_nhan: string; khung_dong_ho?: string;
+    hop_sach?: { ma: string; ten: string; loi: string; viec: string[] }[] };
+  khong_vong?: { ten: string; chi: string[]; phuong: string[]; loi: string; nen: string; sach: string | null; can_cu: string };
   tom_tat: string; luu_y_gio: string[]; cach_gio: CachKM[]; huong: HuongKM[]; huong_thuan: string[]; cau_ket?: string;
   hiem: { ma: string; ten: string; phuong: string; loi: string }[]; cach_dung: string; ranh_gioi: string; viec?: ViecDocKM;
 }
@@ -63,6 +69,8 @@ export interface GioNgayKM {
   khung_dong_ho?: string;
   /** KM-LUOI: mức + cửa của tám hướng trong giờ (Bắc → Tây Bắc theo chiều kim đồng hồ) — engine cũ chưa có. */
   huong_muc?: { phuong: string; muc: MucKM; cua: string; noi_bat: boolean }[];
+  /** KM-KV: (các) hướng trống của giờ. */
+  khong_vong?: string[];
 }
 export interface NgayKM {
   ngay: string; gio: GioNgayKM[]; cach_dung: string; ten_hien?: TenHien; hop_menh?: { gio: string[]; loi: string };
@@ -71,7 +79,9 @@ export interface NgayKM {
   viec?: { ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; loi?: string;
     gio_tot: { chi: string; khung: string; luc: string; phuong: string; cua: string; noi_bat: boolean; ban_dem: boolean; loi: string }[];
     /** Giờ có cửa mức vừa mà sách ghi đúng việc (Đỗ, Cảnh) — engine cũ chưa có. */
-    gio_vua?: { chi: string; khung: string; luc: string; phuong: string; cua: string; loi: string }[]; loi_vua?: string };
+    gio_vua?: { chi: string; khung: string; luc: string; phuong: string; cua: string; loi: string }[]; loi_vua?: string;
+    /** KM-KV: giờ «Bàn đứng yên» sách ghi đúng việc (Thu hồi) — danh sách riêng, không phải giờ thuận. */
+    gio_sach?: { chi: string; khung: string; luc: string; loi: string }[]; loi_sach_gio?: string };
 }
 export interface MucDanhMucKM { ma: string; ten: string; han?: string; hanh?: string; loai?: string; tom?: string; loi: string; nen?: string; tranh?: string; dieu_kien?: string; ten_khac?: string; sach: string | null }
 export interface DanhMucKM {
