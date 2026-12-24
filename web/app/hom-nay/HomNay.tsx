@@ -22,6 +22,7 @@ import { ChuoiNgay } from "@/components/khung/ChuoiNgay";
 import { LaBaiDauNgay } from "@/components/khung/LaBaiDauNgay";
 import { BaLaNgay } from "@/components/khung/BaLaNgay";
 import { NenLam, type KhoiNenLam } from "@/components/hom-nay/NenLam";
+import { LoiGiai, type KhoiLoiGiai } from "@/components/hom-nay/LoiGiai";
 import { MucGap } from "@/components/khung/MucGap";
 import { KyMonHomNay } from "@/components/ky-mon/KyMonHomNay";
 import { TroLucNamNay } from "@/components/huyen-hoc/TroLucNamNay";
@@ -71,6 +72,7 @@ interface TheHomNay {
   ba_la?: BaLa;
   /** HN-NL: engine mới trả; engine cũ / câu khủng hoảng → không có khối. */
   nen_lam?: KhoiNenLam | null;
+  loi_giai?: KhoiLoiGiai | null;
   ngay_xem: string;
   am_lich: { ngay: number; thang: number; nam: number; nhuan: boolean; can_chi_ngay: string; can_chi_thang: string; can_chi_nam: string };
   ngay_ca_nhan: NgayCN;
@@ -185,6 +187,7 @@ export function HomNay() {
   const daGhi = useRef(false);
   const [chon, setChon] = useState<string[]>([]);
   const [duDinh, setDuDinh] = useState("");
+  const [cauVua, setCauVua] = useState("");   // HN-HOI: câu vừa gửi — chỉ trong bộ nhớ, để điền sẵn ở "Hỏi một quyết định"
   const [dangXem, setDangXem] = useState(false);
   const [moGio, setMoGio] = useState(false);
   // HN-GOP: ba nhịp của trang. Nhịp theo neo trên URL (#ve-toi, #tuan-nay, #huy-hieu…); nhịp chưa mở thì chưa dựng
@@ -267,6 +270,7 @@ export function HomNay() {
       setChon(ma);
       ghi("daily_intent_set", { y_dinh: ma.join(","), go_tay: duDinh.trim() ? 1 : 0,
         ...(t.nhan_ra == null ? {} : { nhan_ra: t.nhan_ra ? 1 : 0, nhom_chua_ho_tro: (t.nhom_chua_ho_tro ?? []).join(",") }) });
+      setCauVua(duDinh);
       setDuDinh("");
     } catch (e) { setLoi(e instanceof Error ? e.message : h("loi.chung")); }
     finally { setDangXem(false); }
@@ -450,6 +454,7 @@ export function HomNay() {
                 <LifeBuoy className="mt-0.5 size-5 shrink-0 text-cinnabar" aria-hidden /><p>{the.ho_tro}</p>
               </div>
             )}
+            {!the.ho_tro && the.loi_giai && <LoiGiai khoi={the.loi_giai} cau={cauVua} />}
             {the.y_dinh_hom_nay.length > 0 && (
               <ul className="space-y-3" data-testid="y-dinh-ket-qua">
                 {the.y_dinh_hom_nay.map((x) => {
