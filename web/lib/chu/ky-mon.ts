@@ -10,6 +10,7 @@ type Chu = {
   gio_hop_viec: (ngay: string) => string; gio_dem: string; sach_viec_hoi: string; cau_sach_cua: string;
   ngay_nay: string; cham_huong: string; loi_tai: string;
   muoi_ba: (ngay: string) => string; bam_khung: string; cua_ngan: (cua: string) => string;
+  trong_nhan: string; trong_o: string; trong_ghi: string;
   luoi_tieu_de: (ngay: string) => string; luoi_mo_ta: string; luoi_gio: string; luoi_so_gio: string;
   luoi_o: (o: { gio: string; khung: string; huong: string; muc: string; cua: string }) => string; huong_tat: Record<string, string>;
   cach_tinh: string; phep: string; phep_sach_bo: string; phep_tri_nhuan: string; gio_23: string; gio_ty_da: string; gio_ty_sang: string;
@@ -44,6 +45,7 @@ const VI: Chu = {
   cau_sach_cua: "Câu sách về cửa hợp việc này", ngay_nay: "Ngày nay", cham_huong: "Chạm vào một hướng trên la bàn để đọc kỹ.",
   loi_tai: "Chưa lấy được bàn mới. Bạn thử lại sau ít phút.",
   muoi_ba: (n) => `Mười ba khung giờ của ngày ${n}`, bam_khung: "Bấm một khung giờ để xem la bàn của giờ ấy.",
+  trong_nhan: "Hướng trống của giờ này", trong_o: "hướng trống", trong_ghi: "◌ hướng trống của giờ (hẹn người, thu tiền nên chọn phía khác)",
   luoi_tieu_de: (n) => `Hướng nào thuận vào giờ nào trong ngày ${n}?`,
   luoi_mo_ta: "Bạn đã biết mình cần đi về hướng nào (chỗ hẹn, cửa hàng, công ty)? Dò theo cột hướng ấy để chọn giờ. Bấm một ô để đọc kỹ hướng đó ở giờ đó.",
   luoi_gio: "Giờ", luoi_so_gio: "Số giờ thuận",
@@ -105,6 +107,7 @@ const EN: Chu = {
   cau_sach_cua: "The book line on the gate that suits this", ngay_nay: "Today", cham_huong: "Tap a direction on the compass to read it in full.",
   loi_tai: "Couldn't load a new chart. Please try again in a few minutes.",
   muoi_ba: (n) => `Thirteen time slots on ${n}`, bam_khung: "Tap a time slot to see the compass for that hour.",
+  trong_nhan: "Empty direction this hour", trong_o: "empty direction", trong_ghi: "◌ empty direction of the hour (for meetings or collecting money, pick another side)",
   luoi_tieu_de: (n) => `Which direction is favorable at which hour on ${n}?`,
   luoi_mo_ta: "Already know which way you need to go (a meeting place, your shop, the office)? Read down that direction's column to pick an hour. Tap a cell to read that direction at that hour.",
   luoi_gio: "Hour", luoi_so_gio: "Favorable hours",

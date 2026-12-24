@@ -266,6 +266,9 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             <div className="rounded-2xl border border-gold/40 bg-gold/5 p-4" data-testid="km-viec">
               <p className="eyebrow">{d.viec.ten}</p>
               <p className="mt-1.5 leading-relaxed">{d.viec.loi}</p>
+              {d.viec.khong_vong && (
+                <p className="the-chuy mt-2 rounded-xl border p-3 text-sm leading-relaxed text-fg" data-testid="km-viec-trong">{d.viec.khong_vong.loi}</p>
+              )}
               {ngay.viec && ngay.viec.gio_tot.length > 0 && (
                 <>
                   <p className="mt-3 text-sm text-fg-muted">{t.gio_hop_viec(docNgay(ngay.ngay))}</p>
@@ -289,6 +292,20 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={g.luc}>
                         <button type="button" className="text-left underline decoration-line underline-offset-4 hover:text-gold"
                           onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_vua" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
+                          {g.loi}</button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {(ngay.viec?.gio_sach?.length ?? 0) > 0 && (
+                <div className="mt-3 text-sm text-fg-muted" data-testid="km-gio-sach">
+                  <p>{ngay.viec!.loi_sach_gio}</p>
+                  <ul className="mt-1.5 space-y-1">
+                    {ngay.viec!.gio_sach!.map((g) => (
+                      <li key={g.luc}>
+                        <button type="button" className="text-left underline decoration-line underline-offset-4 hover:text-gold"
+                          onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_sach" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
                           {g.loi}</button>
                       </li>
                     ))}
@@ -333,7 +350,18 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             </div>
           )}
           {d.luu_y_gio.map((l) => <p key={l} className="the-chuy rounded-xl border p-3 text-sm leading-relaxed text-fg">{l}</p>)}
+          {(d.gio.hop_sach ?? []).filter(() => !d.viec?.gio_sach).map((h) => (
+            <p key={h.ma} className="rounded-xl border border-line/60 bg-surface p-3 text-sm leading-relaxed text-fg" data-testid="km-hop-sach">{h.loi}</p>
+          ))}
           {d.hiem.map((h) => <p key={h.ma} className="the-tot rounded-xl border p-3 text-sm text-fg">{h.loi}</p>)}
+          {d.khong_vong && (
+            <details className="rounded-xl border border-line/60 bg-surface p-3 text-sm" data-testid="km-khong-vong">
+              <summary className="cursor-pointer leading-relaxed text-fg"><span aria-hidden>◌ </span>{d.khong_vong.loi}</summary>
+              <p className="mt-2 leading-relaxed text-fg-muted">{d.khong_vong.nen}</p>
+              <p className="mt-2 text-xs text-fg-faint">{d.khong_vong.can_cu}</p>
+              {d.khong_vong.sach && <p className="mt-1 text-xs text-fg-faint" lang={en ? undefined : "vi"}>{d.khong_vong.sach}</p>}
+            </details>
+          )}
 
           {dangXem ? <ChiTietHuong h={dangXem} cauKet={d.cau_ket} viec={viec} chonViec={chonViec} doiViec={doiViec} en={en} ten={ten} /> : <p className="text-sm text-fg-muted">{t.cham_huong}</p>}
           {loi && <p role="alert" className="text-sm font-medium text-[rgb(var(--chuy-chu))]">{t.loi_tai}</p>}
@@ -414,6 +442,7 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
     <article className="glass-read rounded-2xl p-4" data-testid="km-chi-tiet" aria-live="polite">
       <h3 className="text-lg text-fg">{t.huong_cua(ten("huong", h.phuong), h.cua.ten)} <span className={cn("ml-1 text-sm", MAU[h.muc].chu)}>· {h.muc_nhan}</span></h3>
       <p className="mt-2 leading-relaxed">{h.cua.loi}</p>
+      {h.khong_vong && <p className="mt-2 text-sm text-[rgb(var(--chuy-chu))]" data-testid="km-huong-trong"><span aria-hidden>◌ </span>{t.trong_nhan}</p>}
       {hop.length > 0 && doiViec && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5" data-testid="km-hop-viec">
           <span className="text-xs text-fg-muted">{t.hop_viec}</span>

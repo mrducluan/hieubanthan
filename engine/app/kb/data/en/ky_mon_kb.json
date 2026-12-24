@@ -491,6 +491,9 @@
     "y": "Zi arriving right on Zi is Fu Yin (the still board); that hour is not for military action, only for gathering money and goods.",
     "ham_y": "Note that this hour favors bringing things in over opening things up.",
     "viec": "Close out one payment you need to collect or clear one backlog item; hold off on anything new."
+   },
+   "hop": {
+    "loi": "The old books say this hour suits only gathering money and goods: follow up on a payment, close the books, bring things in. The whole board is still, so no direction needs choosing."
    }
   },
   "phan_ngam": {
@@ -503,6 +506,9 @@
     "y": "Zi arriving over Wu is Fan Yin (the reversed board); that hour does not favor raising troops or moving crowds, only caring for people and opening the granaries.",
     "ham_y": "Note that work started this hour tends to reverse direction.",
     "viec": "Reconfirm important appointments once; good for giving, donating, or clearing things out."
+   },
+   "hop": {
+    "loi": "The old books say this hour favors only helping people and opening the storehouse: giving away, donating, clearing out old stock. Anything that must stay as agreed should wait for a later hour."
    }
   },
   "cua_phuc_ngam": {
@@ -713,6 +719,39 @@
    "dong_tu": "meet with your team and reorganize work"
   }
  },
+ "khong_vong": {
+  "ten": "Empty direction",
+  "dieu_kien": "The ten hours counted from a Jia hour use only ten of the twelve branches; the two missing branches mark the empty side of the hour.",
+  "loi": "In the {gio} hour the {ds} side is \"empty\": anything that needs another person to respond there tends to fall short, and appointments tend not to hold.",
+  "nen": "For collecting money, negotiating a price or meeting someone, pick another direction or another hour; work you do on your own needs no such care.",
+  "can_cu": "The hour belongs to the {tuan} decade, which lacks the branches {chi} — matching the {ds} side.",
+  "sach": {
+   "am": null,
+   "y": "The void side is called the \"orphan\"; the side directly opposite it is called the \"hollow\".",
+   "ham_y": "Note that the empty side of the hour does not suit anything that needs another person to respond.",
+   "viec": "For anything that needs a response, pick another direction or another hour."
+  },
+  "viec": {
+   "tien": {
+    "loi": "The {phuong} direction is the empty side this hour — the old books warn that money sought on the empty side is hard to get. If you can move it, pick another hour.",
+    "sach": {
+     "am": null,
+     "y": "when it meets the void, what is sought is not obtained in the end.",
+     "ham_y": "Note that seeking money toward the empty side tends to fall short.",
+     "viec": "Set the collection or the price talk toward another direction, or move it to another hour."
+    }
+   },
+   "nguoi": {
+    "loi": "The {phuong} direction is the empty side this hour — for inviting someone, the old books want the invited side not to be empty. Confirm the appointment before you go.",
+    "sach": {
+     "am": null,
+     "y": "if the side you invite toward does not fall in the void and has the day-stem pattern, the person comes.",
+     "ham_y": "Note that meeting someone toward the empty side makes a missed appointment more likely.",
+     "viec": "Send one message confirming the time and place before you leave."
+    }
+   }
+  }
+ },
  "mau": {
   "cach_dung": "Directions are counted from where you are standing (home, work). \"Toward\" means heading that way, meeting somewhere in that direction, or sitting facing that way while you work.",
   "ranh_gioi": "This is a suggested rhythm from the old Qi Men books, one way to choose hours and directions, not a forecast of what will happen. The decision is still yours.",
@@ -741,6 +780,8 @@
   "hop_co": "In the {gio} hour, these directions suit your personal element and are favorable right now: {ds}. Give them priority.",
   "hop_khong": "The {gio} hour has no direction that both suits you personally and is favorable. If you need to pick a direction, check another time slot today.",
   "hop_ngay_co": "The time slots below have a direction that both suits you personally and is favorable on that hour's chart.",
-  "hop_ngay_khong": "Today no time slot has a direction that both suits you personally and is favorable; everyday tasks can go ahead as usual."
+  "hop_ngay_khong": "Today no time slot has a direction that both suits you personally and is favorable; everyday tasks can go ahead as usual.",
+  "viec_gio_sach": "The {gio} hour ({khung}) has the \"{cach}\" pattern. {loi}",
+  "viec_gio_sach_dau": "The old books name this task for the \"Still Board\" hour — it does not count as a favorable hour, and no direction needs choosing:"
  }
 }
