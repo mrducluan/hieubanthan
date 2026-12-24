@@ -160,7 +160,12 @@
    "can_xung": "Your two hands have very matched proportions and both belong to the {ten} group. Your natural temperament (Innate, Prior Heaven) and the way you act now (Acquired, Later Heaven) are fairly consistent.",
    "lech_nhe": "Both hands belong to the {ten} group; the measurements differ slightly, which at this size usually comes from camera angle. Real differences between two hands usually show in the lines, so compare those in the lines section.",
    "nhom_mac_dinh": "balanced",
-   "luu_y": "Differences between the two hands measured in photos also depend on camera angle and how far the fingers are spread; photograph both hands in the same pose and the same light. If it looks wrong, retake the photos or check by yourself."
+   "luu_y": "Differences between the two hands measured in photos also depend on camera angle and how far the fingers are spread; photograph both hands in the same pose and the same light. If it looks wrong, retake the photos or check by yourself.",
+   "bang": {
+    "rong_long": "Palm: width against length",
+    "ngon_giua": "Middle finger against palm length",
+    "tro_ap_ut": "Index finger against ring finger"
+   }
   }
  }
 }

@@ -129,7 +129,13 @@ def so_sanh_hai_tay(kq_trai: dict | None, kq_phai: dict | None) -> dict | None:
     else:
         nhan_xet = S["lech_nhe"].format(ten=ten_t or S["nhom_mac_dinh"])
     # `muc_tuong_dong` (0..1) = độ giống nhau của SỐ ĐO hai tay (hình học), không phải điểm đánh giá con người.
+    # TON-1: số đo của TỪNG tay đặt cạnh nhau (chỉ số, tên dòng ở KB) — web vẽ bảng, người xem tự thấy chỗ lệch.
+    sd_t, sd_p = kq_trai["so_do"], kq_phai["so_do"]
+    lay = {"rong_long": lambda s: s["rong_long"], "ngon_giua": lambda s: s["ngon"]["giua"], "tro_ap_ut": lambda s: s["tro_ap_ut"]}
+    bang = [{"ma": m, "ten": S["bang"][m], "trai": round(float(f(sd_t)), 2), "phai": round(float(f(sd_p)), 2)}
+            for m, f in lay.items()] if S.get("bang") else []
     return {x: v for x, v in c.items() if x != "tong_chenh"} | {
+        "bang": bang,
         "muc_tuong_dong": round(max(0.0, min(1.0, 1.0 - c["tong_chenh"] * 1.5)), 4),
         "nhan_xet": nhan_xet, "luu_y": S["luu_y"], "do_tin": DO_TIN}
 
