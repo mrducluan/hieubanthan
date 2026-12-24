@@ -483,6 +483,7 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         b["the_quai_y"] = phongthuy_kb.huyen_khong()["the_quai"]
     kb = phongthuy_kb.huyen_khong()
     nam_xem = inp.nam_xem or hk.nam_theo_lap_xuan(_bay_gio_utc())
+    from app.luangiai import phongthuy_doi_song as pt_ds  # noqa: PLC0415
     # GHÉP-LỜI (như CN-BV): bàn lập theo vận xây, còn trạng thái sao (vượng / sinh / suy / tử) của cặp sao và Thành Môn đọc
     # theo vận ĐANG ĐI — lời KB `to_hop_81` viết theo vận hiện tại.
     van_nay = hk.van_cua_nam(nam_xem)
@@ -546,6 +547,8 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         "van_nay": van_nay,
         "sao_y": kb["sao"],
         "luu_nien": hk.luu_nien(nam_xem),
+        # MASTER-1c: sao tháng của ba tháng tiết tới ở từng cung — chỉ khi đang xem năm hiện tại (tháng tính từ hôm nay).
+        **({"luu_nguyet": pt_ds.sao_thang_cac_cung(hom_nay_vn())} if nam_xem == hk.nam_theo_lap_xuan(_bay_gio_utc()) else {}),
         "luu_y": kb["luu_y"], "nguon": kb["_nguon"], "trang_thai": kb["trang_thai"],
         "canh_bao": canh_bao,
     }

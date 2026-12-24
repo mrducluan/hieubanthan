@@ -65,7 +65,7 @@ export interface BaoCaoTarot extends BaoCaoDoiSong {
     ngay_xem: string;
   };
 }
-export interface LaNgay { ngay: string; rieng: boolean; la: LaGon & { tu_khoa: string[]; y_xuoi: string; viec: string; cau_tu_soi: string; hinh_anh: string }; cach_tinh: string }
+export interface LaNgay { ngay: string; rieng: boolean; la: LaGon & { tu_khoa: string[]; y_xuoi: string; viec: string; cau_tu_soi: string; hinh_anh: string; linh_vuc?: { ma: string; ten: string; loi: string }[] }; cach_tinh: string }
 
 export const TEN_BO: Record<BoTarot, string> = { gay: "Gậy", coc: "Cốc", kiem: "Kiếm", tien: "Tiền" };
 export const TEN_NGUYEN_TO: Record<NguyenTo, string> = { hoa: "Lửa", thuy: "Nước", khi: "Khí", dat: "Đất" };

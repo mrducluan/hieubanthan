@@ -90,6 +90,8 @@ interface SoSanhHaiTayApi {
   chuyen_dich_hanh: boolean;
   muc_tuong_dong: number;
   nhan_xet: string;
+  /** MASTER-1: lời nhắc của engine "số đo trên ảnh còn phụ thuộc góc chụp" — trước đó web hiện "Tương đồng ~n %" mà bỏ lời này. */
+  luu_y?: string;
   do_tin?: string;
 }
 interface LuanGiaiHaiTayApi {
@@ -931,6 +933,7 @@ export function ChupBanTay() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{soSanh.nhan_xet}</p>
+                {soSanh.luu_y && <p className="mt-1.5 text-xs leading-relaxed text-fg-faint" data-testid="ct-so-sanh-luu-y">{soSanh.luu_y}</p>}
                 <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
                     <span className="text-fg-faint">{chu.nut_tay.trai}</span>

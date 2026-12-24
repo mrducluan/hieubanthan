@@ -25,7 +25,7 @@ from enum import Enum
 # 0.1.8 (Q5, 2026-11-12): bảng hỷ / kỵ cách cục Bát tự (dụng thần cách 2) sửa theo nguyên văn Tử Bình Chân Thuyên — Thất Sát,
 # Chính Ấn, Thiên Ấn; đổi mức chương / đại vận ở khoảng 3 % lá số. Tứ trụ không đổi.
 # 0.1.10 (Gói 1A-Plus): Thế quái Huyền Không sao 5 nhập trung giữ nguyên 5 theo Thẩm Thị Huyền Không Học (FS_SS1_CHART_P134).
-ENGINE_VERSION = "0.1.11"  # DUYET-3: năm cách cục Tử vi theo điều kiện Toàn Thư (Hùng tú triều nguyên, Tướng tinh đắc địa, Hoả Tham, Tài Lộc giáp Mã, Tử Vi cô quân)
+ENGINE_VERSION = "0.1.12"  # MASTER-1: bàn Huyền Không thế quái không còn bị gọi nhầm là "Song tinh đáo toạ" khi hai sao đương vận không về toạ
 
 
 # ---------------------------------------------------------------------------

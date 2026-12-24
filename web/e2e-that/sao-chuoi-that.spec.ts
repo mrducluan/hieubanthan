@@ -204,7 +204,7 @@ test("SAO-3 nhiệm vụ: tiến độ thật (hồ sơ, câu hỏi đã đếm,
   const id = await uid(EMAIL);
   await page.goto("/dang-nhap?tiep=/ban-than");
   await dangNhap(page, EMAIL);
-  await expect(page).toHaveURL(/\/ban-than/);
+  await expect(page).toHaveURL(/\/(ban-than|hom-nay)/);   // HN-GOP: /ban-than 308 → /hom-nay#ve-toi
   const hopNv = page.getByTestId("nhiem-vu-sao");
   await expect(hopNv).toHaveAttribute("data-trang-thai", "tai_khoan", { timeout: 60_000 });
   await expect(page.getByTestId("nhiem-vu-tien-do-luu_ho_so")).toHaveText("1/1");

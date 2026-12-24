@@ -117,17 +117,22 @@ def _trach_ban(nha: dict, do: float | None, huong: str | None, nam_xem: int | No
     nam_xay, uoc = _nam_xay(nha)
     if not nam_xay:
         return None
+    the_quai = False
     if nha.get("toa"):
         toa = nha["toa"]
     elif do is not None:
-        toa = hk.son_tu_do((do + 180) % 360)["son"]
+        # MASTER-1: một bộ tính với bàn Huyền Không cùng trang (`/v1/phongthuy/huyen-khong`), Mặt bằng (MB-1), "Đứng giữa nhà"
+        # (VT-1): lưng nhà lệch tâm sơn quá 3° thì lập THẾ QUÁI. Trước đó bài "Nhà của bạn" luôn lập hạ quái nên cùng một
+        # ngôi nhà, cùng một trang mà hai khối đọc hai cặp sao khác nhau ở phía cửa.
+        s_toa = hk.son_tu_do((do + 180) % 360)
+        toa, the_quai = s_toa["son"], s_toa["canh_bao"] == "kiem_huong"
     elif huong:
         q = _CUNG_QUAI[pt.DOI[huong]]
         toa = hk.QUAI[q][2][1][0]                   # sơn giữa (thiên nguyên) của quái toạ
     else:
         return None
     try:
-        b = hk.trach_ban(int(nam_xay), toa)
+        b = hk.trach_ban(int(nam_xay), toa, the_quai=the_quai)
     except ValueError:
         return None
     cung = {c["cung"]: c for c in b["cung"]}
@@ -631,6 +636,24 @@ def _chuong_tung_phong(mq, huong, b, bc_luan, bo_cuc_in, tvs=None, tuoi=None, nh
     return c
 
 
+def sao_thang_cac_cung(ngay_xem: dt.date, so: int = 3) -> list[dict]:
+    """MASTER-1c: sao tháng (lưu nguyệt) của `so` tháng tiết tới ở CẢ chín cung — cùng `hk.luu_nguyet` và cùng luật mức
+    `_muc_thang` với ba tháng phía cửa của chương "Năm nay" (một bộ tính). Chỉ là nhịp thời điểm (Q1): không đổi mức phòng."""
+    thang0 = hk.luu_nguyet_tai(ngay_xem)
+    y = kb.thang_sao().get("y", {})
+    ra = []
+    for i in range(so):
+        th = thang0["thang"] + i
+        n2, th2 = (thang0["nam"], th) if th <= 12 else (thang0["nam"] + 1, th - 12)
+        lm = hk.luu_nguyet(n2, th2)
+        kd = (315 + 30 * (th2 - 1)) % 360
+        tu_ngay = (tietkhi.thoi_diem(n2 + (1 if th2 == 12 else 0), kd) + dt.timedelta(hours=7)).date().isoformat()
+        ra.append({"nam": n2, "thang": th2, "chi_thang": lm["chi_thang"], "tu_ngay": tu_ngay, "sao_tam": lm["tam"],
+                   "cung": {q: {"sao": sao, "muc": _muc_thang(sao), "nhan_muc": kb.nhan_muc(_muc_thang(sao)), "y": y.get(_muc_thang(sao), "")}
+                            for q, sao in lm["cung"].items()}})
+    return ra
+
+
 # ----------------------------------------------------------------------------- chương 4
 def _chuong_nam_nay(mq, sinh, huong, b, bc_luan, ngay_xem: dt.date) -> dict:
     c = {"ma": "nam_nay", **kb.chuong("nam_nay"), "muc": None, "nhan_muc": None, "hop": [], "doan": [], "can_cu": [], "han_nam": [], "ba_thang": []}
@@ -659,6 +682,29 @@ def _chuong_nam_nay(mq, sinh, huong, b, bc_luan, ngay_xem: dt.date) -> dict:
                              L("pt.c4.khong_trung.nd", "Các phía năm nay nên giữ yên là {ds}. Cửa chính và phòng chính của bạn không nằm ở đó.",
                                ds=_ds(_h(p) for p in dict.fromkeys(x['phuong'] for x in c['han_nam'])))))
         muc_nam = "thuan"
+    # MASTER-1c: còn ≤ 60 ngày tới Lập xuân → nêu luôn các phía giữ yên của NĂM TỚI (cùng `han_nam_luan`, một bộ tính) để
+    # người định sửa nhà đầu năm biết trước; không đổi mức chương.
+    lap_xuan = (tietkhi.thoi_diem(nam + 1, 315) + dt.timedelta(hours=7)).date()
+    if 0 < (lap_xuan - ngay_xem).days <= 60:
+        hn2 = tdg_luan.han_nam_luan(nam + 1)
+        if not ngon_ngu.la_viet():
+            hn2 = _hien().han_nam(hn2)
+        ht2 = [{k2: v for k2, v in x.items()} for x in hn2["huong_tranh"]]
+        pt2 = {x["phuong"] for x in ht2}
+        cham2 = ([L("pt.c4.cham_cua", "phía cửa ({h})", h=_h(huong))] if huong and huong in pt2 else []) + [
+            f"{v['ten'].lower()} ({_h(v['cung'])})" for v in (bc_luan or {}).get("da_tinh", {}).get("vi_tri", [])
+            if v["cung"] in pt2 and v["phong"] in ("phong_ngu_chinh", "bep")]
+        c["nam_toi"] = {"nam": nam + 1, "can_chi": hn2["can_chi"], "tu_ngay": lap_xuan.isoformat(), "han_nam": ht2, "cham": cham2}
+        ds2 = _ds(_h(p) for p in dict.fromkeys(x["phuong"] for x in ht2))
+        ngay2 = f"{lap_xuan.day}/{lap_xuan.month}/{lap_xuan.year}"
+        c["hop"].append(_hop(
+            "thoi_diem", L("pt.c4.nam_toi.td", "Từ Lập xuân {ngay}: phía giữ yên đổi chỗ", ngay=ngay2),
+            (L("pt.c4.nam_toi.cham", "Từ ngày ấy (năm {nam} theo tiết khí), các phía nên giữ yên là {ds}; {cham} của bạn rơi vào đó.", nam=nam + 1, ds=ds2, cham=_ds(cham2))
+             if cham2 else
+             L("pt.c4.nam_toi.khong", "Từ ngày ấy (năm {nam} theo tiết khí), các phía nên giữ yên là {ds}. Cửa chính và phòng chính của bạn không nằm ở đó.", nam=nam + 1, ds=ds2)),
+            (L("pt.c4.nam_toi.xl_cham", "Việc đục phá, sửa lớn ở phía ấy nên làm xong trước ngày {ngay}, hoặc để sang năm sau nữa.", ngay=ngay2)
+             if cham2 else
+             L("pt.c4.nam_toi.xl_khong", "Việc sửa lớn định làm đầu năm nên tránh các phía này; phía đang phải giữ yên năm nay thì chờ qua ngày {ngay}.", ngay=ngay2))))
     # 3 tháng tới: sao tháng vào cung hướng (cửa) + lưu niên
     ln = hk.luu_nien(nam)
     q_huong = _CUNG_QUAI[huong] if huong else None

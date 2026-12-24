@@ -121,14 +121,8 @@ async function TrangCongCuEn({ duong, truoc, sau, children }: { duong: string; t
   const traLoi = t ? { hoi: t.tra_loi_nhanh.hoi, dap: t.tra_loi_nhanh.dap,
     lien_ket: (t.tra_loi_nhanh.lien_ket ?? []).filter((l) => l.href.startsWith("/en"))
       .map((l) => ({ href: l.href.replaceAll("{nam}", namTl), ten: l.ten.replaceAll("{nam}", namTl) })) } : null;
-  return (
+  const duoiEn = (
     <>
-      {t && <>
-        <JsonLd data={ldDuongDanEn([{ ten: t.ten, duong: duongEn }])} />
-        <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, { ten: t.ten, duong: duongEn }]} className="-mt-2 mb-5 md:-mt-4" />
-      </>}
-      {truoc}
-      <DauCms bang={bang} chu={{}} traLoi={traLoi}>{children}</DauCms>
       {cum.length > 0 && (
         <nav aria-labelledby="kien-thuc-tru" className="mx-auto mt-12 max-w-5xl" data-testid="cum-kien-thuc-tru">
           <h2 id="kien-thuc-tru" className="text-2xl">{t!.kien_thuc!.tieu_de}</h2>
@@ -149,6 +143,18 @@ async function TrangCongCuEn({ duong, truoc, sau, children }: { duong: string; t
         lienKet={(t.gioi_thieu.doc_them?.lien_ket ?? []).filter((l) => l.href.startsWith("/en"))}
         nhan={{ tieuDe: t.gioi_thieu.tieu_de, hoiDap: t.gioi_thieu.hoi_dap_tieu_de, docThem: t.gioi_thieu.doc_them?.tieu_de }} />}
       {sau}
+    </>
+  );
+  return (
+    <>
+      {t && <>
+        <JsonLd data={ldDuongDanEn([{ ten: t.ten, duong: duongEn }])} />
+        <DuongDan nhan="Breadcrumb" ds={[{ ten: "Hieuban", duong: "/en" }, { ten: t.ten, duong: duongEn }]} className="-mt-2 mb-5 md:-mt-4" />
+      </>}
+      {truoc}
+      <DauCms bang={bang} chu={{}} traLoi={traLoi}>{children}</DauCms>
+      {/* UI-D2: như bản Việt — người đã có hồ sơ thì đuôi trang gập sau một nút. */}
+      {GAP_DUOI.has(duong) ? <GapKhiCoHoSo moDun={duong.slice(1)} nhan={`About ${t?.ten ?? "this tool"}: guides and common questions`}>{duoiEn}</GapKhiCoHoSo> : duoiEn}
     </>
   );
 }
