@@ -48,14 +48,16 @@ export function LuoiHuongGio({ ngay, tieuDe, en, ten, dangXem, onChon }: {
                   </th>
                   {(g.huong_muc ?? []).map((h) => {
                     const dang = dongDang && dangXem.phuong === h.phuong;
+                    const trong = (g.khong_vong ?? []).includes(h.phuong);
                     return (
                       <td key={h.phuong} className="p-0">
                         <button type="button" data-muc={h.muc} aria-pressed={dang}
-                          aria-label={t.luoi_o({ gio: ten("chi", g.chi), khung: g.khung, huong: ten("huong", h.phuong), muc: t.muc[h.muc], cua: h.cua })}
+                          aria-label={t.luoi_o({ gio: ten("chi", g.chi), khung: g.khung, huong: ten("huong", h.phuong), muc: t.muc[h.muc], cua: h.cua }) + (trong ? `, ${t.trong_o}` : "")}
+                          data-trong={trong ? "1" : undefined}
                           onClick={() => onChon(g.luc, h.phuong, h.muc)}
                           className={cn("flex h-8 w-full items-center justify-center rounded-md border text-[0.65rem] leading-none transition hover:brightness-95",
                             O[h.muc], dang && "ring-2 ring-gold")}>
-                          <span className="hidden sm:inline">{h.cua}</span>{h.noi_bat ? <span aria-hidden className="sm:ml-0.5">★</span> : null}
+                          <span className="hidden sm:inline">{h.cua}</span>{h.noi_bat ? <span aria-hidden className="sm:ml-0.5">★</span> : null}{trong ? <span aria-hidden className="ml-0.5">◌</span> : null}
                         </button>
                       </td>
                     );
@@ -78,6 +80,7 @@ export function LuoiHuongGio({ ngay, tieuDe, en, ten, dangXem, onChon }: {
             <li key={m} className="flex items-center gap-1.5"><span className={cn("h-3 w-3 rounded border", O[m])} aria-hidden />{t.muc[m]}</li>
           ))}
           <li>{t.sao_ghi}</li>
+          {ngay.gio.some((g) => g.khong_vong?.length) && <li>{t.trong_ghi}</li>}
         </ul>
       </div>
     </section>
