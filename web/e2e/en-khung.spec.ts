@@ -92,8 +92,11 @@ test.describe("trên trình duyệt", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/en/tarot/cards/the-fool");
     const nav = page.getByTestId("menu-dau-trang");
-    // EN-ALL GĐ 8: /en/today + /en/auspicious-dates mở → mục cha "Me" có ≥ 2 con, không còn đẩy "Numerology" lên trên cùng.
-    await expect(nav.getByRole("link", { name: "Me", exact: true })).toBeVisible();
+    // MENU-HN (2026-12-24): mục cha trỏ thẳng /en/today, tên "Today" (trước là "Me" trỏ menu con đầu); menu con có "This week & month",
+    // không có "About me" (bản Anh chưa có nhịp ấy).
+    await expect(nav.getByRole("link", { name: "Today", exact: true })).toHaveAttribute("href", "/en/today");
+    expect(menuEn(MENU_DAU_TRANG).flatMap((m) => m.con.map((c) => c.href))).toContain("/en/today#tuan-thang");
+    expect(menuEn(MENU_DAU_TRANG).flatMap((m) => m.con.map((c) => c.href)).some((h) => h.includes("ve-toi"))).toBe(false);
     // EN-ALL GĐ 3d: Bát tự mở bản Anh → mục cha "Chinese Metaphysics" có ≥ 2 con (BaZi, Tarot), Tarot nằm trong bảng thả xuống;
     // mục cha sáng khi đang ở trang Tarot.
     await expect(nav.getByRole("link", { name: "Metaphysics", exact: true })).toHaveAttribute("aria-current", "page");
@@ -111,7 +114,7 @@ test.describe("trên trình duyệt", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/numerology");
     const tab = page.locator("[data-thanh-duoi]");
-    // MENU-TS: Numerology thuộc mục cha Huyền học ("Metaphysics"), không còn dưới "Me".
+    // MENU-TS: Numerology thuộc mục cha Huyền học ("Metaphysics"), không còn dưới "Today".
     await expect(tab.getByRole("link", { name: "Metaphysics", exact: true })).toHaveAttribute("aria-current", "page");
     // Lúc trang đang tải dần, nút của khung dự phòng (Suspense) và nút thật có thể cùng nằm trong DOM — bấm nút đang hiện.
     // Bấm trước khi trang hydrate xong thì nút chưa có trình xử lý → bấm lại tới khi menu mở.

@@ -185,7 +185,7 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
                 <p className="mt-1 text-sm text-fg-muted">{en ? "Your four core numbers: meaning, reflection checklist, and step-by-step math." : "Bốn con số cốt lõi: ý nghĩa, thẻ kiểm chứng, cách tính."}</p>
               </div>
               <Button asChild className="mt-4">
-                <Link href={en ? "/en/numerology" : "/ban-than"}>{en ? "Open my numerology" : "Mở hồ sơ của tôi"} <ArrowRight aria-hidden /></Link>
+                <Link href={en ? "/en/numerology" : "/hom-nay#ve-toi"}>{en ? "Open my numerology" : "Mở hồ sơ của tôi"} <ArrowRight aria-hidden /></Link>
               </Button>
             </Card>
             {/* HN-2: khép vòng — người mời mở link của bạn là thấy cùng kết quả hai người (giữ nguyên quan_he). */}

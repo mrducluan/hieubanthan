@@ -12,7 +12,9 @@ import type { CotChanTrang } from "@/lib/menu-chan-trang";
  *  Khoá mục cha có tiền tố "cha:" (cùng đường dẫn với một menu con vd "/hop-doi" vừa là mục cha vừa là menu con).
  *  e2e/en-khung.spec.ts kiểm mọi mục của MENU_DAU_TRANG đều có chữ ở đây — thêm mục menu bản Việt mà quên bản Anh là test đỏ. */
 export const TEN_MENU_EN: Readonly<Record<string, { ten: string; ten_di_dong?: string; mo_ta?: string }>> = {
-  "cha:/ban-than": { ten: "Me" },
+  "cha:/hom-nay": { ten: "Today" },   // MENU-HN: mục cha trỏ thẳng /hom-nay (/en/today)
+  "/hom-nay#tuan-thang": { ten: "This week & month", mo_ta: "The seven days ahead, your personal month and year" },
+  "/hom-nay#ve-toi": { ten: "About me", mo_ta: "Your four numbers, badges and saved readings" },
   "/than-so": { ten: "Numerology", mo_ta: "Your four core numbers, number map, personal year" },
   "/hom-nay": { ten: "Your day", mo_ta: "Personal day, lunar date and one question to reflect on" },
   "/xem-ngay-tot": { ten: "Auspicious dates", mo_ta: "Lucky hours, what suits the day, find a good date" },
@@ -56,6 +58,9 @@ export const TEN_MENU_EN: Readonly<Record<string, { ten: string; ten_di_dong?: s
   "/nap-sao": { ten: "Stars", mo_ta: "Your Stars balance" },
 };
 
+/** Menu con chỉ có ở bản Việt: nhịp "Về tôi" chưa có ở /en/today (HN-GOP — bản Anh hai nhịp). */
+const BO_EN: ReadonlySet<string> = new Set(["/hom-nay#ve-toi"]);
+
 /** Khoá mẫu của một mục (trước khi thay năm): giữ nguyên đường dẫn. */
 const tenMuc = (khoa: string) => TEN_MENU_EN[khoa];
 
@@ -70,6 +75,7 @@ export function menuEn(mau: readonly MucMenu[], nam: number | null = null): MucM
   const ra: MucMenu[] = [];
   for (const m of mau) {
     const con = m.con.flatMap((c) => {
+      if (BO_EN.has(c.href)) return [];
       const href = duong(banAnh(c.href));
       const t = tenMuc(c.href);
       return href && t && !href.includes("{nam}") ? [{ href, ten: chu(t.ten), ...(t.mo_ta ? { mo_ta: chu(t.mo_ta) } : {}) }] : [];

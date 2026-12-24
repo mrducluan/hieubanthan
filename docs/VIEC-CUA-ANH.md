@@ -3,11 +3,19 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — KT-UI; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — KT-UI; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## MENU-HN — menu "Bản thân" trỏ thẳng /hom-nay (2026-12-24)
+
+- [ ] Deploy web và CMS (không cần engine, không migration Supabase, không env mới). CMS tự chạy migration dữ liệu `menu_hn_ban_than` lúc deploy.
+- [ ] Mở `hieuban.com`, rê vào "Bản thân": sáu dòng, ba dòng đầu là Hôm nay của bạn · Tuần & tháng này · Về tôi. Bấm từng dòng xem có mở đúng phần của trang Hôm nay không (cả trên điện thoại, nút Menu).
+- [ ] Nếu menu ở CMS anh từng sửa tay mục "Bản thân": vào CMS → Menu đầu trang kiểm lại (migration chỉ đổi mục cha còn trỏ `/ban-than`, không đè dòng anh đã sửa).
+- [ ] Chữ SEO mới của `/hom-nay` chỉ áp khi CMS "Trang website" → /hom-nay chưa sửa tay tiêu đề / mô tả. Sau 4 tuần xem Search Console cụm "ngày cá nhân hôm nay", "hôm nay nên làm gì theo ngày sinh".
+- [ ] Việc để sau (chưa làm): muốn lấy cụm "tử vi hôm nay" thì cần một trang riêng đọc được ngay không cần hồ sơ.
 
 ## HN-HOI — ô "định làm gì, đang thắc mắc gì" dẫn tới nơi có lời giải (2026-12-24)
 
@@ -41,7 +49,7 @@
 - [ ] Mở `hieuban.com/ban-than`: phải tự chuyển sang `/hom-nay#ve-toi`.
 - [ ] Bấm một thông báo nhắc cũ (hoặc mở `/hom-nay#tuan-nay`): phải mở đúng nhịp "Tuần & tháng".
 - [ ] Xem PostHog 30 ngày: `hub_viewed` so với lượt xem `/hom-nay` (em chưa có số), và sau deploy `chart_interacted{kind=nhip_doi}` theo `muc`.
-- [ ] Quyết: có đổi mục menu "Bản thân" (code + CMS, cần migration Payload) sang trỏ thẳng `/hom-nay` không. Hiện vẫn trỏ `/ban-than` và đi qua chuyển hướng.
+- [x] Menu "Bản thân" trỏ thẳng `/hom-nay`: đã làm ở MENU-HN (mục trên, anh chốt 2026-12-24).
 - [x] Khối "Nên làm · nên cân nhắc": đã làm ở HN-NL (mục trên).
 
 ## SOAT-V2 — trọng tài bằng phiếu, phiếu cho người rành nghề (2026-12-23)
