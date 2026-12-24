@@ -10,6 +10,8 @@ type Chu = {
   gio_hop_viec: (ngay: string) => string; gio_dem: string; sach_viec_hoi: string; cau_sach_cua: string;
   ngay_nay: string; cham_huong: string; loi_tai: string;
   muoi_ba: (ngay: string) => string; bam_khung: string; cua_ngan: (cua: string) => string;
+  luoi_tieu_de: (ngay: string) => string; luoi_mo_ta: string; luoi_gio: string; luoi_so_gio: string;
+  luoi_o: (o: { gio: string; khung: string; huong: string; muc: string; cua: string }) => string; huong_tat: Record<string, string>;
   cach_tinh: string; phep: string; phep_sach_bo: string; phep_tri_nhuan: string; gio_23: string; gio_ty_da: string; gio_ty_sang: string;
   cuoi_cau: string;
   dun: (duong: boolean) => string; cuc: (n: number) => string;
@@ -42,6 +44,11 @@ const VI: Chu = {
   cau_sach_cua: "Câu sách về cửa hợp việc này", ngay_nay: "Ngày nay", cham_huong: "Chạm vào một hướng trên la bàn để đọc kỹ.",
   loi_tai: "Chưa lấy được bàn mới. Bạn thử lại sau ít phút.",
   muoi_ba: (n) => `Mười ba khung giờ của ngày ${n}`, bam_khung: "Bấm một khung giờ để xem la bàn của giờ ấy.",
+  luoi_tieu_de: (n) => `Hướng nào thuận vào giờ nào trong ngày ${n}?`,
+  luoi_mo_ta: "Bạn đã biết mình cần đi về hướng nào (chỗ hẹn, cửa hàng, công ty)? Dò theo cột hướng ấy để chọn giờ. Bấm một ô để đọc kỹ hướng đó ở giờ đó.",
+  luoi_gio: "Giờ", luoi_so_gio: "Số giờ thuận",
+  luoi_o: (o) => `Giờ ${o.gio} (${o.khung}), hướng ${o.huong}: ${o.muc}, cửa ${o.cua}`,
+  huong_tat: { "Bắc": "B", "Đông Bắc": "ĐB", "Đông": "Đ", "Đông Nam": "ĐN", "Nam": "N", "Tây Nam": "TN", "Tây": "T", "Tây Bắc": "TB" },
   cua_ngan: (c) => `cửa ${c}`,
   cach_tinh: "Cách tính của bàn này", phep: "Phép định cục",
   phep_sach_bo: "Sách bổ (theo tiết khí đang đi — phổ biến ngày nay)", phep_tri_nhuan: "Trí nhuận (phép sách cổ trình bày)",
@@ -98,6 +105,11 @@ const EN: Chu = {
   cau_sach_cua: "The book line on the gate that suits this", ngay_nay: "Today", cham_huong: "Tap a direction on the compass to read it in full.",
   loi_tai: "Couldn't load a new chart. Please try again in a few minutes.",
   muoi_ba: (n) => `Thirteen time slots on ${n}`, bam_khung: "Tap a time slot to see the compass for that hour.",
+  luoi_tieu_de: (n) => `Which direction is favorable at which hour on ${n}?`,
+  luoi_mo_ta: "Already know which way you need to go (a meeting place, your shop, the office)? Read down that direction's column to pick an hour. Tap a cell to read that direction at that hour.",
+  luoi_gio: "Hour", luoi_so_gio: "Favorable hours",
+  luoi_o: (o) => `${o.gio} hour (${o.khung}), ${o.huong}: ${o.muc}, ${o.cua} Gate`,
+  huong_tat: { "Bắc": "N", "Đông Bắc": "NE", "Đông": "E", "Đông Nam": "SE", "Nam": "S", "Tây Nam": "SW", "Tây": "W", "Tây Bắc": "NW" },
   cua_ngan: (c) => `${c} Gate`,
   cach_tinh: "How this chart is set up", phep: "Chart-setting method",
   phep_sach_bo: "Chai bu (by the current solar term — common today)", phep_tri_nhuan: "Zhi run (intercalary method set out in the old books)",
