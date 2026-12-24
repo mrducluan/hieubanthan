@@ -189,6 +189,17 @@ export function MaTranHaiChieu({
                     <span className="text-fg-faint">{CHU_DOANH_CHU.ma_tran.nam_ca_nhan} {namXem}: </span>
                     <strong className="tabular-nums text-gold">{soNamCaNhan(dangChon.chi_so.nam_ca_nhan)}</strong>
                   </div>
+                  {CHU_DOANH_CHU.ma_tran.con_giap_nhan[dangChon.chi_so.quan_he_dia_chi] && (
+                    <div className="rounded-xl border border-line/70 bg-bg/70 px-3 py-1.5" data-testid="chip-con-giap">
+                      <span className="text-fg-faint">{CHU_DOANH_CHU.ma_tran.con_giap}: </span>
+                      <strong className="text-fg">{CHU_DOANH_CHU.ma_tran.con_giap_nhan[dangChon.chi_so.quan_he_dia_chi]}</strong>
+                    </div>
+                  )}
+                  {dangChon.chi_so.so_tru === 3 && (
+                    <div className="rounded-xl border border-line/70 bg-bg/70 px-3 py-1.5 text-fg-faint" data-testid="chip-ba-tru">
+                      {CHU_DOANH_CHU.ma_tran.ba_tru}
+                    </div>
+                  )}
                 </div>
               </div>
 

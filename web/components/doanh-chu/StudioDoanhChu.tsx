@@ -3,7 +3,8 @@
 //   1. Xem thử 1 chạm (dữ liệu mẫu 4 vai trò giả lập phía server)
 //   2. Nhập trực tiếp 1–8 cộng sự (khi đã có thoả thuận & đồng ý theo Luật BVDLCN 91/2025/QH15 — checkbox chưa tích sẵn)
 //   3. Gửi link mời bảo mật AES-256-GCM (nhân sự tự xác nhận trên máy mình, không lộ ngày sinh cho ông chủ)
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { Building2, Check, Copy, Link2, Lock, Plus, Sparkles, Trash2, UserPlus, Users } from "lucide-react";
 import { CHU_DOANH_CHU } from "@/lib/chu/doanh-chu";
 import type { CapQuanLy, KetQuaDoanhChu, NhomViec } from "@/lib/doanh-chu";
@@ -37,9 +38,9 @@ function taoThanhVienTrong(thuTu: number): ThanhVienTuNhapForm {
     ten: "",
     vai_tro: "",
     nhom_viec: "",
-    ngay: "10",
-    thang: "3",
-    nam: "1992",
+    ngay: "",
+    thang: "",
+    nam: "",
     gio: "",
     gioi_tinh: "nam",
   };
@@ -61,17 +62,29 @@ export function StudioDoanhChu() {
   // Bước 1: Thông tin Ông chủ
   const [tenChu, setTenChu] = useState<string>("");
   const [vaiTroChu, setVaiTroChu] = useState<string>("Chủ doanh nghiệp");
-  const [ngayChu, setNgayChu] = useState<string>("15");
-  const [thangChu, setThangChu] = useState<string>("8");
-  const [namChu, setNamChu] = useState<string>("1986");
+  // MASTER-2: không điền sẵn ngày sinh mẫu; có hồ sơ trên máy thì lấy ngày sinh của chính người dùng (effect bên dưới).
+  const [ngayChu, setNgayChu] = useState<string>("");
+  const [thangChu, setThangChu] = useState<string>("");
+  const [namChu, setNamChu] = useState<string>("");
   const [gioChu, setGioChu] = useState<string>("");
   const [gioiTinhChu, setGioiTinhChu] = useState<"nam" | "nu">("nam");
 
   // Bước 2A: Nhập trực tiếp (theo DC-1, checkbox cam kết chưa tích sẵn)
   const [dsTuNhap, setDsTuNhap] = useState<ThanhVienTuNhapForm[]>([
-    { id: "tv-init-1", ten: "", vai_tro: "Vận hành", nhom_viec: "van_hanh", ngay: "10", thang: "3", nam: "1992", gio: "", gioi_tinh: "nu" },
+    { id: "tv-init-1", ten: "", vai_tro: "Vận hành", nhom_viec: "van_hanh", ngay: "", thang: "", nam: "", gio: "", gioi_tinh: "nu" },
   ]);
   const [camKetThoaThuan, setCamKetThoaThuan] = useState<boolean>(false);
+  // Hồ sơ đã có trên máy → điền ngày sinh của CHÍNH người dùng vào Bước 1 (một lần, khi ô còn trống); không có thì để trống.
+  const hoSo = useHoSo();
+  useEffect(() => {
+    if (!hoSo || ngayChu || thangChu || namChu) return;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ngaySinhIso(hoSo) ?? "");
+    if (!m) return;
+    setNamChu(String(Number(m[1]))); setThangChu(String(Number(m[2]))); setNgayChu(String(Number(m[3])));
+    if (hoSo.gioi_tinh === "nam" || hoSo.gioi_tinh === "nu") setGioiTinhChu(hoSo.gioi_tinh);
+    if (hoSo.gio && /^\d{2}:\d{2}$/.test(hoSo.gio)) setGioChu(hoSo.gio);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ điền khi hồ sơ vừa có
+  }, [hoSo]);
 
   // Bước 2B: Link mời bảo mật AES-256-GCM
   const [tenNhom, setTenNhom] = useState<string>("Ban điều hành");
@@ -171,7 +184,15 @@ export function StudioDoanhChu() {
     setLoi("");
     setXacNhanSao(null);
 
+    if (cheDoGoi !== "mau" && (!ngayChu || !thangChu || !namChu)) {
+      setLoi("Bạn chưa nhập đủ ngày, tháng, năm sinh của mình ở Bước 1.");
+      return;
+    }
     if (cheDoGoi === "tu_nhap") {
+      if (dsTuNhap.some((x) => !x.ngay || !x.thang || !x.nam)) {
+        setLoi("Có cộng sự chưa nhập đủ ngày, tháng, năm sinh.");
+        return;
+      }
       if (!camKetThoaThuan) {
         setLoi("Vui lòng tích xác nhận đã có thoả thuận riêng & sự đồng ý của từng thành viên trước khi phân tích.");
         return;
@@ -183,7 +204,7 @@ export function StudioDoanhChu() {
     try {
       const gioChuSach = GIO_HOP_LE.test(gioChu.trim()) ? gioChu.trim() : undefined;
       const ongChuPayload = {
-        ten: tenChu.trim() || "Ông chủ",
+        ten: tenChu.trim() || "Người quản lý",
         vai_tro: vaiTroChu.trim() || "Chủ doanh nghiệp",
         ngay: Number(ngayChu),
         thang: Number(thangChu),

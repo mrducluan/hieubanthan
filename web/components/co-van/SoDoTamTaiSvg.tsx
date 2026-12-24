@@ -370,9 +370,10 @@ export function SoDoTamTaiSvg({
                   x={boxX + 27}
                   y={boxY + 22}
                   fill="rgb(var(--fg))"
-                  fontSize="12.5"
+                  fontSize={tru.ten_tru.length > 18 ? "10.6" : "12.5"}
                   fontWeight="700"
                 >
+                  {/* KT-2: tên dài ("Nhân · Sức của chính bạn") từng tràn khỏi ô — chữ nhỏ lại cho vừa */}
                   {tru.ten_tru}
                 </text>
 

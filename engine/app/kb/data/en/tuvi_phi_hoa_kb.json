@@ -1402,12 +1402,18 @@
       "tieu_de": "A chain of concern moving from {ngan_a} through {ngan_b} into {ngan_c}",
       "nghia": "Worry starting in {ma_a} tends to spill into {ma_b}, with the real-world fallout settling in {ma_c}.",
       "viec_nen_lam": "When friction pops up in {ngan_a}, resist rushing to patch it by pulling from {ngan_c}; untangle the bottleneck right at {ngan_b}.",
+      "tieu_de_quay_ve": "A loop of concern from {ngan_a} to {ngan_b} and back to {ngan_a}",
+      "nghia_quay_ve": "Worry starting in {ma_a} tends to spill into {ma_b}, then circle back to {ma_a}: the two areas easily feed each other in a loop.",
+      "viec_nen_lam_quay_ve": "When you notice yourself circling between {ngan_a} and {ngan_b}, fix one concrete thing in {ngan_b} first; that is where the loop breaks.",
       "can_cu": "Hua Ji Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Ji ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung} (opposing {xung_cung})"
     },
     "loc_chuyen_ky": {
       "tieu_de": "Momentum from {ngan_a} to {ngan_b} calls for steady guardrails on {ngan_c}",
       "nghia": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results then gather in {ma_c}: that is where you collect, and also what you need to look after.",
       "viec_nen_lam": "Welcome the upside in {ngan_b}, while setting clear time and budget caps on {ngan_c} so your gains stay intact.",
+      "tieu_de_quay_ve": "Momentum from {ngan_a} to {ngan_b} that lands back on {ngan_a}",
+      "nghia_quay_ve": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results come back to {ma_a}: the more you gain, the more {ma_a} has to carry.",
+      "viec_nen_lam_quay_ve": "Welcome the upside in {ngan_b}, but set time and energy limits for {ngan_a} in advance so the extra work does not take everything.",
       "can_cu": "Hua Lu Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Lu ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung}"
     }
   },

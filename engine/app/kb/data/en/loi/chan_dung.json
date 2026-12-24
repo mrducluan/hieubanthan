@@ -4,6 +4,8 @@
  "cd.can_cu_chung": "{mon}: one shared rating for {mang} — {muc}",
  "cd.chung.cong_viec_tien": "work and money",
  "cd.chung.tinh_cam_gia_dinh": "love and family",
+ "cd.lech.nguoc": "Of the {so_khac} areas that differ, {so_gan} are only one step apart; the areas where the readings point in opposite directions are {ds}, so read that chapter first.",
+ "cd.lech.gan": "All {so_khac} areas that differ are only one step apart; in none of them do the readings point in opposite directions.",
  "cd.mat": "{mon} ({mat}) sees it as {muc}",
  "cd.chua_co": "not yet",
  "cd.thieu.khao_sat": "No face survey yet.",

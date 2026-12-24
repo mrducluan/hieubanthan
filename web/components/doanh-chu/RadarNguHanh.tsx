@@ -71,8 +71,16 @@ export function RadarNguHanh({
           <p className="mt-1 text-sm text-fg-muted">{CHU_DOANH_CHU.radar.phu_de}</p>
         </div>
         <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 text-xs text-gold">
-          <span>{CHU_DOANH_CHU.radar.ong_chu_can_bu}:</span>
-          <strong className="font-semibold">{ongChu.hanh_can_bu}</strong>
+          {/* MASTER-2b: "cần thêm" = hành lá số cần (engine: hanh_dung_than); "ít nhất" = hành có tỉ lệ thấp nhất. Hai điều khác nhau. */}
+          <span data-testid="radar-can-them">
+            {CHU_DOANH_CHU.radar.ong_chu_can_bu}:{" "}
+            <strong className="font-semibold">{(ongChu.hanh_dung_than?.length ? ongChu.hanh_dung_than : [ongChu.hanh_can_bu]).join(", ")}</strong>
+          </span>
+          {ongChu.hanh_dung_than?.length && !ongChu.hanh_dung_than.includes(ongChu.hanh_can_bu) ? (
+            <span data-testid="radar-it-nhat" className="text-fg-muted">
+              · {CHU_DOANH_CHU.radar.ong_chu_it_nhat}: <strong className="font-semibold">{ongChu.hanh_can_bu}</strong>
+            </span>
+          ) : null}
         </div>
       </div>
 

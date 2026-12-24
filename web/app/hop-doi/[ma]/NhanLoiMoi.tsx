@@ -34,15 +34,19 @@ interface Props {
   soMoi: number;
   tuKhoa: string | null;
   quanHeBanDau?: MaQuanHe;
+  /** MASTER-2: link gửi LẠI từ người sếp (`?dao=1`) — người mời là sếp, người xem là người cùng làm việc. */
+  sepLaNguoiMoi?: boolean;
 }
 
-export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_yeu" }: Props) {
+export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_yeu", sepLaNguoiMoi = false }: Props) {
   const hoSo = useHoSo();
   const { ngonNgu } = useNgonNgu();
   const dg = useDuong();
   const en = ngonNgu === "en";
   const { kq: baiDoc, loi: loiDoc } = useBaiDoc(hoSo);
   const [quanHe, setQuanHe] = useState<MaQuanHe>(quanHeBanDau);
+  const [sepMoi, setSepMoi] = useState(sepLaNguoiMoi);       // ai là sếp trong cặp này — người xem sửa được
+  const dao = quanHe === "sep" && sepMoi;
   const [kq, setKq] = useState<KetQuaHopDoiT | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
 
@@ -57,7 +61,7 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
     let huy = false;
     setLoi(null);
     const so = Object.fromEntries(baiDoc.cac_vi_tri.map((v) => [v.vi_tri, v.gia_tri]));
-    postJson<KetQuaHopDoiT>("/api/hop-doi/moi", { ma, b: so, quan_he: quanHe })
+    postJson<KetQuaHopDoiT>("/api/hop-doi/moi", { ma, b: so, quan_he: quanHe, ...(dao ? { dao: true } : {}) })
       .then((d) => {
         if (huy) return;
         setKq(d);
@@ -66,14 +70,15 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
       })
       .catch((e: unknown) => { if (!huy) setLoi(e instanceof Error ? e.message : (en ? "Could not compute this right now." : "Chưa tính được lúc này.")); });
     return () => { huy = true; };
-  }, [baiDoc, ma, quanHe, en]);
+  }, [baiDoc, ma, quanHe, dao, en]);
 
   const qhObj = QUAN_HE.find((q) => q.ma === quanHe);
   const tenQH = en ? (qhObj?.en ?? "Partner") : (qhObj?.ten ?? "Người yêu");
   const capChinh = kq?.cac_cap[0]?.nghia;
   const linkMoi = (m: string) => {
     const goc = dg(`/hop-doi/${m}`);
-    return quanHe === "nguoi_yeu" ? goc : `${goc}?qh=${quanHe}`;
+    // gửi lại cho người kia: vai sếp đổi chiều (người gửi lại là sếp ⇔ ở phía kia người MỜI là sếp)
+    return quanHe === "nguoi_yeu" ? goc : `${goc}?qh=${quanHe}${quanHe === "sep" && !sepMoi ? "&dao=1" : ""}`;
   };
 
   return (
@@ -119,12 +124,25 @@ export function NhanLoiMoi({ ma, tenMoi, soMoi, tuKhoa, quanHeBanDau = "nguoi_ye
         </div>
       )}
 
+      {hoSo && quanHe === "sep" && (
+        <div className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2 text-xs text-fg-muted" role="group"
+          aria-label={en ? "Who is the manager" : "Ai là sếp"} data-testid="chon-ai-la-sep">
+          <span>{en ? "Who is the manager?" : "Ai là sếp?"}</span>
+          {[{ k: false, nhan: en ? "Me" : "Tôi" }, { k: true, nhan: tenMoi }].map((o) => (
+            <button key={String(o.k)} type="button" onClick={() => setSepMoi(o.k)} aria-pressed={sepMoi === o.k}
+              data-testid={o.k ? "sep-la-nguoi-moi" : "sep-la-toi"}
+              className={cn("vung-cham rounded-full border px-3 py-1 font-medium transition-colors",
+                sepMoi === o.k ? "border-gold/60 bg-gold/10 text-fg" : "border-line bg-surface/75 hover:text-fg")}>{o.nhan}</button>
+          ))}
+        </div>
+      )}
+
       {(loi || loiDoc) && <p className="mx-auto max-w-lg rounded-xl bg-cinnabar/10 p-4 text-center text-sm text-cinnabar">{loi ?? loiDoc}</p>}
       {hoSo && !kq && !loi && !loiDoc && <KhungTai dong={2} />}
 
       {hoSo && kq && (
         <>
-          <KetQuaHopDoi kq={kq} tenA={tenMoi} tenB={tenGoi(hoSo)} />
+          <KetQuaHopDoi kq={kq} tenA={dao ? tenGoi(hoSo) : tenMoi} tenB={dao ? tenMoi : tenGoi(hoSo)} />
 
           {/* Mở khoá góc nhìn phối hợp 2 chiều khi người được mời nhập hồ sơ */}
           <Card className="the-tot mx-auto max-w-3xl" data-testid="mo-khoa-hai-chieu">

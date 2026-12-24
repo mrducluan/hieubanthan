@@ -77,6 +77,7 @@ interface KetQuaTamTai {
   };
   thoi_gian?: {
     nam: number;
+    so_thang?: number;
     luoi: { thang: string; nhip: Nhip }[];
     doan: { nhip: Nhip; nhan_nhip: string; nhan: string; ly_do: string; thang: string[]; thang_hoi: boolean }[];
     cach_lam: { nhip: Nhip; nhan_nhip: string; nhan: string; nen_lam: string }[];
@@ -124,8 +125,8 @@ const CHU_NHIP: Record<Nhip, string> = { day_manh: "font-semibold text-[rgb(var(
 const MAU_NGHIENG: Record<string, string> = {
   thuan: "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]", can_nhac: "border-gold/45 bg-gold/10 text-gold", chuan_bi: "border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]",
 };
-const CHU_NGHIENG: Record<string, string> = { thuan: "Nghiêng về thuận", can_nhac: "Làm được, chọn thời điểm", chuan_bi: "Nên chuẩn bị thêm" };
-const CHU_NGHIENG_EN: Record<string, string> = { thuan: "Leaning favorable", can_nhac: "Workable — pick the timing", chuan_bi: "Worth preparing more" };
+const CHU_NGHIENG: Record<string, string> = { thuan: "Nghiêng về thuận", can_nhac: "Làm được, chọn thời điểm", chuan_bi: "Nên chuẩn bị thêm", chua_du: "Chưa đủ dữ kiện để nghiêng" };
+const CHU_NGHIENG_EN: Record<string, string> = { thuan: "Leaning favorable", can_nhac: "Workable — pick the timing", chuan_bi: "Worth preparing more", chua_du: "Not enough data to lean" };
 
 function mauMuc(m: Muc | null) {
   if (m === "thuan") return "border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] text-[rgb(var(--tot-chu))]";
@@ -148,6 +149,13 @@ const Y_DINH_MACH: Record<string, string> = {
   su_nghiep_chuyen_viec: "cong_viec", tai_chinh_dau_tu: "kinh_doanh_tien", gop_von_hop_tac: "kinh_doanh_tien",
   nha_cua_mat_bang: "nha_cua", tinh_cam_cam_ket: "tinh_cam", gia_dao_hoa_giai: "gia_dinh", suc_ben_nang_luong: "suc_khoe",
   quyet_dinh_tong_hop: "thoi_diem",
+};
+
+// KT-2: việc mở cửa hàng, mở quán, mở chi nhánh, ra làm riêng, vay vốn là chuyện KINH DOANH — khối "xem thêm" trước đây theo
+// mạch (công việc) nên người hỏi mở chi nhánh được gợi "gieo quẻ cho việc đi hay ở".
+const Y_DINH_VIEC: Record<string, string> = {
+  mo_cua_hang: "kinh_doanh_tien", mo_quan: "kinh_doanh_tien", mo_rong: "kinh_doanh_tien", ra_lam_rieng: "kinh_doanh_tien", vay_von: "kinh_doanh_tien",
+  ky_hop_dong: "kinh_doanh_tien", tuyen_nguoi: "kinh_doanh_tien", dong_cua: "kinh_doanh_tien",
 };
 
 export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: "doi_song" | "kinh_doanh" }) {
@@ -554,9 +562,9 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
           {kq.thoi_gian && (
             <section className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5" data-testid="co-van-nhip-12">
               <h3 className="flex items-center gap-2 font-serif text-lg text-fg"><CalendarClock className="size-4 text-gold" aria-hidden /> {en
-                ? `Timing across ${kq.hieu_cau.khung.mac_dinh ? "the next 12 months" : kq.thoi_gian.nam}`
-                : `Thời điểm trong ${kq.hieu_cau.khung.mac_dinh ? "12 tháng tới" : `năm ${kq.thoi_gian.nam}`}`}</h3>
-              <div className="mt-3 grid grid-cols-12 gap-1" role="img"
+                ? `Timing across ${kq.thoi_gian.so_thang ? `the next ${kq.thoi_gian.so_thang} months` : kq.hieu_cau.khung.mac_dinh ? "the next 12 months" : kq.thoi_gian.nam}`
+                : `Thời điểm trong ${kq.thoi_gian.so_thang ? `${kq.thoi_gian.so_thang} tháng tới` : kq.hieu_cau.khung.mac_dinh ? "12 tháng tới" : `năm ${kq.thoi_gian.nam}`}`}</h3>
+              <div className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.max(1, kq.thoi_gian.luoi.length)}, minmax(0, 1fr))` }} role="img"
                 aria-label={en ? "Monthly rhythm: jade is favorable, gold is steady, amber is take it slow" : "Nhịp từng tháng: xanh là thuận, vàng là đều nhịp, hổ phách là nên đi chậm"}>
                 {kq.thoi_gian.luoi.map((t) => {
                   const hoi = kq.tra_loi?.thang_hoi?.nhan === t.thang;
@@ -680,7 +688,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
             </Link>
           )}
           {kq.ket && <p className="text-xs leading-relaxed text-fg-faint">{kq.ket}</p>}
-          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_MACH[kq.mach ?? ""] ?? null}
+          <CuoiBaiDoc moDun="tam_tai" maYDinh={Y_DINH_VIEC[kq.hieu_cau?.viec?.ma ?? ""] ?? Y_DINH_MACH[kq.mach ?? ""] ?? null}
             cauHoi={en ? "Did these three perspectives help you think through your decision?" : "Ba cách nhìn này có giúp bạn quyết định không?"} />
         </div>
       )}

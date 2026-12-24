@@ -21,25 +21,15 @@ const BAN_CO_RONG_VI: DuLieuBanCoKinhDoanh = {
   phien_ban: 1,
   ten_ban_co: "Sổ nháp đối tác & mặt bằng của tôi",
   ghi_chu: "",
-  doi_tac: [
-    { id: "dt-1", ten: "Đối tác A", vai_tro_du_kien: "Tài chính", ngay: 15, thang: 5, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 50 },
-    { id: "dt-2", ten: "Đối tác B", vai_tro_du_kien: "Thị trường", ngay: 20, thang: 9, nam: 1992, gioi_tinh: "nu", ty_le_du_kien: 50 },
-  ],
-  mat_bang: [
-    { id: "mb-1", ten_diem: "Mặt bằng dự kiến #1", loai_hinh: "cua_hang", do_huong: 180, nam_xay: null },
-  ],
+  doi_tac: [],
+  mat_bang: [],
 };
 const BAN_CO_RONG_EN: DuLieuBanCoKinhDoanh = {
   phien_ban: 1,
   ten_ban_co: "My partner & premises notebook",
   ghi_chu: "",
-  doi_tac: [
-    { id: "dt-1", ten: "Partner A", vai_tro_du_kien: "Finance", ngay: 15, thang: 5, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 50 },
-    { id: "dt-2", ten: "Partner B", vai_tro_du_kien: "Growth", ngay: 20, thang: 9, nam: 1992, gioi_tinh: "nu", ty_le_du_kien: 50 },
-  ],
-  mat_bang: [
-    { id: "mb-1", ten_diem: "Candidate site #1", loai_hinh: "cua_hang", do_huong: 180, nam_xay: null },
-  ],
+  doi_tac: [],
+  mat_bang: [],
 };
 
 export function BanCoMaHoaE2EE({
@@ -57,6 +47,8 @@ export function BanCoMaHoaE2EE({
   const [banCo, setBanCo] = useState<DuLieuBanCoKinhDoanh | null>(null);
   const [thongBao, setThongBao] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
+  // MASTER-2: chỉ người đã nhập ĐỦ ngày sinh hợp lệ mới được đưa sang "Khi góp vốn" (không còn ngày sinh mẫu điền sẵn)
+  const duNgay = (banCo?.doi_tac ?? []).filter((d) => d.ngay >= 1 && d.ngay <= 31 && d.thang >= 1 && d.thang <= 12 && d.nam >= 1900);
 
   useEffect(() => {
     setGoiTrenMay(docGoiBanCoMay());
@@ -208,7 +200,7 @@ export function BanCoMaHoaE2EE({
                 type="button"
                 onClick={() => setBanCo({
                   ...banCo,
-                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: en ? "New partner" : "Đối tác mới", vai_tro_du_kien: en ? "Operations" : "Vận hành", ngay: 1, thang: 1, nam: 1990, gioi_tinh: "nam", ty_le_du_kien: 30 }],
+                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: "", vai_tro_du_kien: "", ngay: 0, thang: 0, nam: 0, gioi_tinh: "nam", }],
                 })}
                 className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
               >
@@ -221,6 +213,7 @@ export function BanCoMaHoaE2EE({
                   type="text"
                   value={dtItem.ten}
                   aria-label={en ? "Partner name" : "Tên đối tác"}
+                  placeholder={en ? "Name or nickname" : "Tên gọi"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
                     m[idx] = { ...dtItem, ten: e.target.value };
@@ -230,7 +223,8 @@ export function BanCoMaHoaE2EE({
                 />
                 <input
                   type="number"
-                  value={dtItem.ngay}
+                  value={dtItem.ngay || ""}
+                  placeholder={en ? "Day" : "Ngày"}
                   aria-label={en ? "Birth day" : "Ngày sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
@@ -241,7 +235,8 @@ export function BanCoMaHoaE2EE({
                 />
                 <input
                   type="number"
-                  value={dtItem.thang}
+                  value={dtItem.thang || ""}
+                  placeholder={en ? "Month" : "Tháng"}
                   aria-label={en ? "Birth month" : "Tháng sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
@@ -252,7 +247,8 @@ export function BanCoMaHoaE2EE({
                 />
                 <input
                   type="number"
-                  value={dtItem.nam}
+                  value={dtItem.nam || ""}
+                  placeholder={en ? "Year" : "Năm"}
                   aria-label={en ? "Birth year" : "Năm sinh"}
                   onChange={(e) => {
                     const m = [...banCo.doi_tac];
@@ -271,16 +267,19 @@ export function BanCoMaHoaE2EE({
                 </button>
               </div>
             ))}
-            {banCo.doi_tac.length >= 2 && onChuyenSangGopVon && (
+            {banCo.doi_tac.length === 0 && (
+              <p className="text-xs text-fg-faint" data-testid="e2ee-chua-co-doi-tac">{en ? "No partners yet. Add the people you are actually considering." : "Chưa có ai. Bấm “Thêm đối tác” và nhập đúng người bạn đang cân nhắc."}</p>
+            )}
+            {duNgay.length >= 2 && onChuyenSangGopVon && (
               <button
                 type="button"
-                onClick={() => onChuyenSangGopVon(banCo.doi_tac)}
+                onClick={() => onChuyenSangGopVon(duNgay)}
                 data-testid="e2ee-dua-sang-gop-von"
                 className="mt-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-xs font-medium text-gold hover:bg-gold/20"
               >
                 {en
-                  ? `Send these ${banCo.doi_tac.length} partners to Co-founder roles →`
-                  : `Đưa ${banCo.doi_tac.length} người này sang Khi góp vốn (gửi ngày sinh để tính) →`}
+                  ? `Send these ${duNgay.length} partners to Co-founder roles →`
+                  : `Đưa ${duNgay.length} người này sang Khi góp vốn (gửi ngày sinh để tính) →`}
               </button>
             )}
           </div>
@@ -299,6 +298,9 @@ export function BanCoMaHoaE2EE({
                 <Plus className="size-3.5" /> {en ? "Add site" : "Thêm mặt bằng"}
               </button>
             </div>
+            {banCo.mat_bang.length === 0 && (
+              <p className="text-xs text-fg-faint">{en ? "No sites yet." : "Chưa có mặt bằng nào."}</p>
+            )}
             {banCo.mat_bang.map((mbItem, idx) => (
               <div key={mbItem.id} className="grid grid-cols-2 gap-2 rounded-xl border border-line/60 bg-bg/60 p-2.5 text-xs sm:grid-cols-5">
                 <input

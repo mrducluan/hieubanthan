@@ -7,7 +7,7 @@ import { NhanLoiMoi } from "./NhanLoiMoi";
 
 interface Props {
   params: Promise<{ ma: string }>;
-  searchParams: Promise<{ qh?: string }>;
+  searchParams: Promise<{ qh?: string; dao?: string }>;
 }
 
 const QUAN_HE_HOP_LE = new Set(["nguoi_yeu", "ban_be", "dong_nghiep", "sep", "gia_dinh"]);
@@ -49,5 +49,5 @@ export default async function Page({ params: thamSo, searchParams: thamSoTim }: 
     );
   }
   const qh = sp.qh && QUAN_HE_HOP_LE.has(sp.qh) ? (sp.qh as "nguoi_yeu" | "ban_be" | "dong_nghiep" | "sep" | "gia_dinh") : "nguoi_yeu";
-  return <NhanLoiMoi ma={params.ma} tenMoi={nd.t} soMoi={nd.so[0] ?? 0} tuKhoa={nd.k ?? null} quanHeBanDau={qh} />;
+  return <NhanLoiMoi ma={params.ma} tenMoi={nd.t} soMoi={nd.so[0] ?? 0} tuKhoa={nd.k ?? null} quanHeBanDau={qh} sepLaNguoiMoi={sp.dao === "1"} />;
 }

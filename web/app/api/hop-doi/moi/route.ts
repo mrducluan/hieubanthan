@@ -15,6 +15,9 @@ const Input = z.object({
   ma: z.string().min(10).max(600),
   b: z.object({ duong_doi: So, su_menh: So.optional(), linh_hon: So.optional(), nhan_cach: So.optional() }).strict(),
   quan_he: QuanHeZ,
+  // MASTER-2: vai "Sếp" có CHIỀU. Mặc định người xem (b) là sếp của người mời (a) — đúng lúc A mời sếp mình. Khi sếp gửi lại
+  // kết quả thì người mời mới là sếp → `dao: true` đổi chỗ a/b trước khi hỏi engine (engine luôn đọc b trong vai sếp).
+  dao: z.boolean().optional(),
 }).strict();
 
 const THU_TU = ["duong_doi", "su_menh", "linh_hon", "nhan_cach"] as const;
@@ -29,7 +32,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     const r = await fetch(`${ENGINE_URL}/v1/thanso/cap-so`, {
       method: "POST",
       headers: { "content-type": "application/json", ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...dauNguoiGoi(req) },
-      body: JSON.stringify({ a, b: p.data.b, ...(p.data.quan_he ? { quan_he: p.data.quan_he } : {}) }),
+      body: JSON.stringify({ ...(p.data.dao && p.data.quan_he === "sep" ? { a: p.data.b, b: a } : { a, b: p.data.b }),
+        ...(p.data.quan_he ? { quan_he: p.data.quan_he } : {}) }),
       cache: "no-store",
     });
     const body: unknown = await r.json().catch(() => null);

@@ -14,7 +14,7 @@ from app.calc import tuvi_an_sao
 from app.config import ENGINE_VERSION
 from app.luangiai import chan_dung_tong_hop as CD
 from app.nhan_tuong_api import _kiem_tra_loi
-from app.tuvi_api import TuanTrietInput, _DauVao, _loi_an_sao, _MaMau, _Phieu
+from app.tuvi_api import HourConfidence, TuanTrietInput, _DauVao, _loi_an_sao, _MaMau, _Phieu
 
 router = APIRouter(tags=["chan-dung"])
 _VN = _dt.timezone(_dt.timedelta(hours=7))
@@ -51,4 +51,8 @@ def api_chan_dung(inp: ChanDungInput) -> dict:
         raise _loi_an_sao(e)
     except ValueError as e:
         raise HTTPException(422, detail=str(e))
+    # KT-2: không biết giờ sinh (hồ sơ gửi giờ tạm) → dải nhắc đầu bài như Luận giải Tử vi / Bát tự; trước đó ma trận hiện như chắc chắn.
+    if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
+        from app.luangiai import toan_bo  # noqa: PLC0415
+        bc = toan_bo.gan_gio_tam(bc, "tuvi")
     return {"engine_version": ENGINE_VERSION, **bc, "co_canh_bao": list(dv.flags)}

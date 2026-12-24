@@ -140,6 +140,21 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
   await page.getByTestId("e2ee-nut-mo-khoa").click();
   await expect(page.getByTestId("e2ee-khung-da-mo")).toBeVisible();
 
+  // MASTER-2b: sổ mới mở là sổ TRỐNG — không còn hai "đối tác" mẫu có ngày sinh bịa sẵn; người dùng tự nhập người thật.
+  const so = page.getByTestId("e2ee-khung-da-mo");
+  await expect(page.getByTestId("e2ee-chua-co-doi-tac")).toBeVisible();
+  await expect(page.getByTestId("e2ee-dua-sang-gop-von")).toHaveCount(0);
+  for (const [i, ten, d, m, y] of [[0, "Đối tác A", "15", "8", "1982"], [1, "Đối tác B", "3", "3", "1990"]] as const) {
+    await so.getByRole("button", { name: "Thêm đối tác" }).click();
+    await so.getByLabel("Tên đối tác").nth(i).fill(ten);
+    if (i === 1) await expect(page.getByTestId("e2ee-dua-sang-gop-von")).toHaveCount(0);      // người thứ hai chưa đủ ngày sinh → chưa chuyển được
+    await so.getByLabel("Ngày sinh", { exact: true }).nth(i).fill(d);
+    await so.getByLabel("Tháng sinh").nth(i).fill(m);
+    await so.getByLabel("Năm sinh").nth(i).fill(y);
+  }
+  await page.getByTestId("e2ee-nut-luu").click();
+  await expect(page.getByTestId("e2ee-thong-bao")).toContainText("Đã lưu");
+
   const rawLs = await page.evaluate(() => localStorage.getItem("hbt.ban_co_kinh_doanh.e2ee.v1") ?? "");
   expect(rawLs).toContain("hbt_e2ee_v1");
   expect(rawLs).not.toContain("Đối tác A");

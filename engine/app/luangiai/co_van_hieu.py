@@ -24,20 +24,40 @@ _VIEC: list[tuple[str, str, str, str | None, list[str]]] = [
     ("mo_rong", "su_nghiep_chuyen_viec", "mat_bang", "cua_hang", [
         r"(chi nhanh|mo them (cua hang|quan|shop|diem)|diem ban thu hai)",
         r"\b(second (store|location|branch)|new branch|open another|expand .{0,15}(store|shop|cafe)|another location)\b"]),
+    # MASTER-2b: ba việc chủ cơ sở hay hỏi mà trước "chưa nhận ra". Đóng cửa / sang nhượng đứng trước mọi việc "mở";
+    # tuyển người CHỈ xem thời điểm và khâu chuẩn bị (chọn ai theo ngày sinh vẫn bị chặn ở cổng an toàn chung).
+    ("dong_cua", "tai_chinh_dau_tu", "khong", None, [
+        r"(dong cua (hang|quan|tiem|shop|cong ty|chi nhanh)|sang nhuong|sang lai (quan|cua hang|tiem|shop)|giai the|tra (lai )?mat bang|dung kinh doanh|thanh ly (cua hang|quan|tiem))",
+        r"\b(close (?:down )?(?:the |my )?(?:shop|store|business|cafe|restaurant|branch)|shut (?:it |the business )?down|wind down|sell (?:the|my) (?:shop|store|business))\b"]),
+    ("tuyen_nguoi", "su_nghiep_chuyen_viec", "khong", None, [
+        r"(tuyen (them )?(\d+ |mot |hai |ba |vai )?(nguoi|nhan vien|nhan su|tho|ke toan|quan ly|tro ly|ban hang)|thue (them )?(\d+ |mot |hai |ba |vai )?(nguoi lam|nhan vien|tho)|mo rong doi ngu)",
+        r"\b(hire (?:more |another |a |an |my first |new )?(?:people|staff|employee|assistant|manager|someone)|grow the team|new hire)\b"]),
     ("mo_quan", "su_nghiep_chuyen_viec", "mat_bang", "quan_ca_phe", [
         r"(mo (them )?quan|quan ca phe|ca phe|quan an\b|nha hang|quan nhau|quan com|tra sua|tiem banh|quan bia)",
         r"\b(open .{0,20}(cafe|coffee|restaurant|bar|bakery)|cafe|coffee shop|restaurant)\b"]),
     ("mo_cua_hang", "su_nghiep_chuyen_viec", "mat_bang", "cua_hang", [
         r"(mo (them )?(shop|cua hang|tiem|showroom|spa|salon|studio|phong kham|phong tap|trung tam)|thue mat bang|mat bang (moi|kinh doanh)|\bshop\b|cua hang)",
         r"\b(open .{0,20}(shop|store|boutique|studio|salon|spa|clinic)|retail|storefront|commercial lease|sign (?:a |the )?(?:new |commercial )?lease|lease (?:a |the )?(?:new )?(?:shop|store|storefront|space|office)|premises)\b"]),
+    # KT-2: vay vốn là một việc riêng (trước rơi vào "chưa nhận ra"); đứng trước các việc mở cửa hàng vì câu hay kèm "để nhập hàng".
+    ("vay_von", "tai_chinh_dau_tu", "khong", None, [
+        r"((?<!ban )(?<!anh )(?<!chi )(?<!em )(?<!ho )(?<!ta )(?<!nguoi )(?<!khac )vay (ngan hang|von|tien|them|no|the chap|tin chap|nong|lai|\d)|khoan vay|the chap (nha|so do|tai san)|vay de |di vay\b)",
+        r"\b(take (?:out )?a (?:bank |business )?loan|borrow (?:money|from the bank)|business loan|line of credit|mortgage the)\b"]),
+    ("ky_hop_dong", "tai_chinh_dau_tu", "khong", None, [
+        r"((ky|chot|dat but ky) (ket )?(hop dong|thoa thuan|bien ban ghi nho)(?! lao dong)|hop dong (voi|cung) (doi tac|khach|nha cung cap|ben))",
+        r"\b(sign (?:the |a |this )?(?:contract|deal|agreement)|close the deal)\b"]),
+    # KT-2: lời mời sang chỗ khác / chức danh có chữ "kinh doanh" (giám đốc kinh doanh, trưởng phòng kinh doanh) là CHUYỂN VIỆC,
+    # không phải tự kinh doanh — đứng trước mục "ra làm riêng" (mục ấy bắt chữ "kinh doanh" trần).
+    ("chuyen_viec", "su_nghiep_chuyen_viec", "khong", None, [
+        r"(nhan loi moi|loi moi (lam|ve lam|sang)|thu moi nhan viec|(sang|qua|ve) (lam (o |cho )?)?(cong ty|tap doan|doi thu) (khac|moi)|cong ty khac|nhay viec|chuyen viec|doi viec\b|chuyen (sang )?(bo phan|phong ban|nganh) khac)",
+        r"\b(job offer|accept (?:the|an|this) offer|move to another company|switch (?:jobs|companies))\b"]),
     ("ra_lam_rieng", "su_nghiep_chuyen_viec", "khong", None, [
-        r"(ra lam rieng|lam rieng|nghi viec|bo viec|khoi nghiep|mo cong ty|kinh doanh rieng|tu kinh doanh|buon ban|kinh doanh\b|lam an\b|nghi han|tach xuong)",
+        r"(ra lam rieng|lam rieng|nghi viec|bo viec|khoi nghiep|mo cong ty|kinh doanh rieng|tu kinh doanh|buon ban|(?<!giam doc )(?<!truong phong )(?<!pho phong )(?<!nhan vien )(?<!phong )(?<!khoi )(?<!nganh )(?<!mang )kinh doanh\b|lam an\b|nghi han|tach xuong)",
         r"\b(quit my job|leave .{0,20}job|work for myself|go independent|self[ -]?employ\w*|startup|side hustle|(?:launch|start|open) .{0,20}(?:small )?(?:business|company|venture|side hustle)|own business|freelanc\w*)\b"]),
     ("chuyen_viec", "su_nghiep_chuyen_viec", "khong", None, [
         r"(nhay viec|chuyen viec|doi (viec|nghe)|thang chuc|giam doc|san dau nguoi|offer|su nghiep)",
         r"\b(change jobs?|new job|career|headhunter|director|promotion|job offer)\b"]),
     ("dau_tu", "tai_chinh_dau_tu", "khong", None, [
-        r"(dau tu|xuong tien|giu tien|co phieu|trai phieu|gui ky han|so tiet kiem|dong tien|cong no|thu hoi no|vay them von|thanh khoan|lo dat)",
+        r"(dau tu|xuong tien|giu tien|co phieu|trai phieu|gui ky han|so tiet kiem|dong tien|cong no|thu hoi no|thanh khoan|lo dat)",
         r"\b(invest\w*|stocks|cashflow|receivables|debt|loan|liquidity|savings)\b"]),
     ("mua_nha", "nha_cua_mat_bang", "nha_o", None, [
         r"(mua nha|mua can ho|chung cu|nha pho|chuyen nha|chuyen cho o|chuyen dia diem|ra o rieng|sua nha|dat bep|xay nha)",
@@ -67,6 +87,10 @@ class Viec:
 
 def viec(t: str) -> Viec | None:
     """`t` = câu đã `chung.chuan_hoa_cau`. None = chưa nhận ra việc nào (không rơi về việc mặc định)."""
+    # KT-2: việc NGƯỢC chiều (cho người khác vay, cho nhân viên nghỉ) không phải "mở cửa hàng",
+    # "vay vốn" hay "ra làm riêng" — chưa có lời riêng thì nói thật là chưa nhận ra, không trả lời nhầm việc.
+    if re.search(r"(cho (nhan vien|nguoi lam|tho|ban|anh|chi|em|nguoi|ho)\b.{0,24}(nghi viec|vay)|sa thai|duoi viec)", t):
+        return None
     for ma, mach, kg, lh, mau in _VIEC:
         if chung.co(t, mau):
             return Viec(ma, mach, kg, lh)
@@ -104,9 +128,22 @@ def _moc_en(t: str, hom_nay: dt.date) -> list[dict]:
     return []
 
 
-def khung(t: str, hom_nay: dt.date) -> dict:
+_SO_EN = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "nine": 9, "twelve": 12}
+
+
+def khung(t: str, hom_nay: dt.date, raw: str | None = None) -> dict:
     """Khung thời gian được hỏi: {"nam", "thang"|None, "mac_dinh", "ngoai_pham_vi"|None}.
     Không có mốc / mốc đã qua → 12 tháng tới (`mac_dinh`); mốc xa hơn năm tới → nói thật `ngoai_pham_vi` rồi dùng khung mặc định."""
+    # KT-2: "trong 6 tháng tới", "nửa năm tới" là một KHUNG N tháng kể từ tháng này — trước bị đọc thành "tháng tới" (một tháng).
+    so_thang = hieu_cau.khung_thang(t, hom_nay, raw)
+    if so_thang is None and (m_en := re.search(r"\b(?:next|coming) (\d{1,2}|two|three|four|five|six|nine|twelve) months\b", t)):
+        so_thang = max(1, min(12, int(m_en.group(1)) if m_en.group(1).isdigit() else _SO_EN[m_en.group(1)]))
+    if so_thang is None and re.search(r"\bquy (toi|sau)\b", t):          # "quý tới" = ba tháng của quý kế tiếp
+        q_sau = ((hom_nay.month - 1) // 3) + 1
+        return ({"nam": hom_nay.year + 1, "thang": 1, "mac_dinh": False, "ngoai_pham_vi": None} if q_sau >= 4
+                else {"nam": hom_nay.year, "thang": q_sau * 3 + 1, "mac_dinh": False, "ngoai_pham_vi": None})
+    if so_thang:
+        return {"nam": hom_nay.year, "thang": None, "mac_dinh": True, "ngoai_pham_vi": None, "so_thang": so_thang}
     moc = [m for m in (hieu_cau.thoi_gian(t, hom_nay) or _moc_en(t, hom_nay)) if m["nam"] >= hom_nay.year]
     if not moc:
         return {"nam": hom_nay.year, "thang": None, "mac_dinh": True, "ngoai_pham_vi": None}
@@ -133,5 +170,5 @@ def kieu(t: str) -> str:
 
 def hieu(cau_hoi: str, t: str, hom_nay: dt.date) -> dict:
     v = viec(t)
-    return {"viec": v, "kieu": kieu(t), "khung": khung(t, hom_nay)}
+    return {"viec": v, "kieu": kieu(t), "khung": khung(t, hom_nay, cau_hoi)}
 

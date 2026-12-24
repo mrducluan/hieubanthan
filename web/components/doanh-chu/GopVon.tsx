@@ -18,7 +18,7 @@ interface PhanVai {
 interface KetQua {
   tong_quan: { nhan: string; tom_tat: string };
   phan_vai: PhanVai[];
-  khau_con_trong: { ma: string; ten: string; loi: string }[];
+  khau_con_trong: { ma: string; ten: string; loi: string; gan_nhat?: { ten: string; pt: number; loi: string } }[];
   dieu_le_goi_y: { ma: string; tieu_de: string; noi_dung: string }[];
   ranh_gioi_phap_ly: string;
 }
@@ -204,7 +204,13 @@ export function GopVon({ tuSoNhap }: { tuSoNhap?: DoiTacBanCo[] | null } = {}) {
           {kq.khau_con_trong.length > 0 && (
             <div className="the-chuy rounded-2xl border p-4 text-sm">
               <p className="font-medium text-fg">{en ? "Uncovered areas to plan for" : "Khâu chưa ai nghiêng hẳn"}</p>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-muted">{kq.khau_con_trong.map((k) => <li key={k.ma}>{k.loi}</li>)}</ul>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-muted">{kq.khau_con_trong.map((k) => (
+                <li key={k.ma}>
+                  {k.loi}
+                  {/* MASTER-2b: người gần khâu này nhất trong nhóm — engine tính từ cùng bảng năm hành, web chỉ vẽ */}
+                  {k.gan_nhat?.loi ? <span data-testid={`khau-gan-nhat-${k.ma}`} className="mt-1 block text-fg">{k.gan_nhat.loi}</span> : null}
+                </li>
+              ))}</ul>
             </div>
           )}
           <div className="rounded-2xl border border-line/70 bg-surface/30 p-4 text-sm">

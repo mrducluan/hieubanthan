@@ -152,6 +152,10 @@ test("QLNS-1: người được mời xác nhận xong nhận bản 'Cách làm 
   const { ma_moi } = (await r.json()) as { ma_moi: string };
   await page.goto(`/quan-ly-nhan-su/moi?ma=${encodeURIComponent(ma_moi)}`);
   await page.getByPlaceholder(/VD: Minh, An/).fill("An");
+  // MASTER-2b: ô ngày sinh để TRỐNG (trước điền sẵn 15/8/1995 — người vội bấm là gửi ngày sinh không phải của mình)
+  const so = page.locator('input[type="number"]');
+  await expect(so.nth(0)).toHaveValue("");
+  await so.nth(0).fill("15"); await so.nth(1).fill("8"); await so.nth(2).fill("1995");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /Xác nhận & Tạo mã/ }).click();
   const cn = page.getByTestId("ban-ca-nhan");

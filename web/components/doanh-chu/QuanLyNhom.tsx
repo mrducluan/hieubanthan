@@ -39,6 +39,12 @@ export function KeHoach30Ngay({ ds }: { ds: ViecKeHoach[] }) {
               <h3 className="text-base font-medium text-fg">{v.tieu_de}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{v.viec}</p>
               <p className="mt-2 text-xs leading-relaxed text-fg-faint"><span className="text-fg-muted">{C.ke_hoach.vi_sao}:</span> {v.vi_sao}</p>
+              {v.ai && v.ai.length > 0 && (
+                <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-fg-faint" data-testid="ke-hoach-ai">
+                  <span className="text-fg-muted">{C.ke_hoach.ai}:</span>
+                  {v.ai.map((n) => <span key={n} className="rounded-full border border-line/70 bg-surface/60 px-2 py-0.5 text-fg">{n}</span>)}
+                </p>
+              )}
               {v.cach_do && (
                 <p className="mt-1 text-xs leading-relaxed text-fg-faint"><span className="text-fg-muted">{C.ke_hoach.cach_do}:</span> {v.cach_do}</p>
               )}
@@ -63,6 +69,12 @@ function TheTinhHuong({ t }: { t: TinhHuongQuanLy }) {
   return (
     <article className="flex flex-col rounded-2xl border border-line/60 bg-surface/30 p-4" data-ma={t.ma}>
       <h3 className="text-base font-medium text-fg">{t.van_de}</h3>
+      {t.ai && t.ai.length > 0 && (
+        <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-faint">
+          <span className="text-fg-muted">{C.ke_hoach.ai}:</span>
+          {t.ai.map((n) => <span key={n} className="rounded-full border border-line/70 bg-surface/60 px-2 py-0.5 text-fg">{n}</span>)}
+        </p>
+      )}
       <p className="mt-2 text-sm leading-relaxed text-fg-muted"><strong className="text-fg">{C.tinh_huong.goc_nhin}:</strong> {t.goc_nhin}</p>
       <p className="mt-2 text-sm leading-relaxed text-fg-muted"><strong className="text-fg">{C.tinh_huong.viec}:</strong> {t.viec}</p>
       <div className="mt-3 rounded-xl border border-jade/30 bg-jade/5 p-3">

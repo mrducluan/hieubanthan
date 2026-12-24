@@ -99,11 +99,19 @@ def nhan_dien_mach(cau_hoi: str) -> str | None:
     return None
 
 
+_CHON_NGUOI = re.compile(r"(tuoi|menh|con giap|ngay sinh|nam sinh|sinh nam|la so|tu vi|bat tu|than so|tuong|\bhop\b|khac\b|\bai\b|nguoi nao|chon (ai|nguoi)|ung vien|ho so|nghi viec|sa thai|duoi|"
+                         r"\b(age|zodiac|birth|chart|which (one|person|candidate)|who\b|fire|dismiss))")
+
+
 def _kiem_an_toan(cau_hoi: str) -> dict | None:
     """MỘT bộ chặn chung với hỏi đáp (`chung.dac_biet`). Câu viết tiếng Anh trên trang Việt → lời đáp tiếng Anh (có 988)."""
     t = chung.chuan_hoa_cau(cau_hoi or "")
     loai = chung.dac_biet(t, cau_hoi)
     if not loai:
+        return None
+    # MASTER-2b: câu CHỈ hỏi THỜI ĐIỂM tuyển thêm người ("tháng 3 có nên tuyển thêm hai nhân viên") được trả lời bằng
+    # nhịp tháng + khâu chuẩn bị. Câu chọn / loại người theo tuổi, mệnh, ngày sinh, lá số vẫn bị từ chối như cũ.
+    if loai == "tu_choi_nhe" and (v := ch_hieu.viec(t)) and v.ma == "tuyen_nguoi" and not _CHON_NGUOI.search(t):
         return None
     en = ngon_ngu.la_viet() and _at._la_en(cau_hoi)
     with (ngon_ngu.dung("en") if en else contextlib.nullcontext()):
@@ -157,13 +165,16 @@ def _bieu_do_tu_battu(ls_bt: dict, co_gio: bool) -> tuple[dict, list[str]]:
         "co_gio": co_gio,
         "hanh": hanh_ds,
     }
+    # KT-2: hành ít nhất đứng đầu (trước xếp theo thứ tự cố định Kim → Thổ nên hành "ít" được nêu chưa chắc là hành ít nhất).
+    ty = {x["hanh_ma"]: x["ty_le"] for x in hanh_ds}
+    thieu_ds.sort(key=lambda hg: ty[_HANH_SLUG[hg]])
     return bd, thieu_ds[:2]
 
 
 _MUC_TIEU = {"mo_cua_hang": "ra_mat", "mo_quan": "ra_mat", "mo_rong": "ra_mat", "ra_lam_rieng": "ra_mat", "chuyen_viec": "tang_truong",
-             "dau_tu": "giu_tien", "gop_von": "ky_ket", "mua_nha": "ky_ket", "tinh_cam": "tang_truong", "gia_dao": "tang_truong",
+             "dau_tu": "giu_tien", "vay_von": "giu_tien", "dong_cua": "giu_tien", "ky_hop_dong": "ky_ket", "tuyen_nguoi": "tang_truong", "gop_von": "ky_ket", "mua_nha": "ky_ket", "tinh_cam": "tang_truong", "gia_dao": "tang_truong",
              "suc_ben": "tang_truong"}
-_CO_NGAY = frozenset({"mo_cua_hang", "mo_quan", "mo_rong", "ra_lam_rieng", "chuyen_viec", "dau_tu", "gop_von", "mua_nha"})
+_CO_NGAY = frozenset({"mo_cua_hang", "mo_quan", "mo_rong", "ra_lam_rieng", "chuyen_viec", "dau_tu", "vay_von", "gop_von", "mua_nha", "ky_hop_dong", "tuyen_nguoi", "dong_cua"})
 _TIEN_TO_TOM = re.compile(r"^(Tóm lại|In short):\s*", re.I)
 _DOI_MUC_MB = {"can_chu_y": "can_chu_dong"}
 
@@ -346,7 +357,18 @@ def _lap(
             ds_thang = trong_nam
         else:
             khung["mac_dinh"] = True           # năm nay chỉ còn vài tháng → dùng 12 tháng tới và nói thật
-    nam_cn = int(thanso.nam_ca_nhan(ngay_sinh.day, ngay_sinh.month, nam_k, "duong_lich"))
+    # KT-2: khung "N tháng tới" — chỉ đọc N tháng đầu của lịch (kể từ tháng này), nhãn nói đúng số tháng được hỏi.
+    so_thang = khung.get("so_thang")
+    if so_thang:
+        ds_thang = ds_thang[:max(1, int(so_thang))]
+    # KT-2: khung mặc định (12 tháng tới / N tháng tới) mà từ ba phần tư số tháng đã thuộc NĂM SAU (hỏi vào cuối năm) → mức năm
+    # của Tử vi, Bát tự và năm cá nhân đọc theo năm ấy; trước đó ngày 24/12 vẫn đọc "năm nay" dù chỉ còn một tuần.
+    nam_doc = nam_k
+    if khung["mac_dinh"]:
+        so_sau = sum(1 for t in ds_thang if t["nam"] == nam_k + 1)
+        if so_sau * 4 >= len(ds_thang) * 3:
+            nam_doc = nam_k + 1
+    nam_cn = int(thanso.nam_ca_nhan(ngay_sinh.day, ngay_sinh.month, nam_doc, "duong_lich"))
 
     th_mo = [(t["nam"], t["thang"]) for t in ds_thang if t["nhip_thang"] == "day_manh"]
     th_cham = [(t["nam"], t["thang"]) for t in ds_thang if t["nhip_thang"] == "phong_thu"]
@@ -384,28 +406,28 @@ def _lap(
     muc_mon: dict[str, str | None] = {"tuvi": None, "battu": None}
     chuoi = None
     y_nam = _y_nam(nam_cn)
-    f_thien = dict(nam=nam_k, n=nam_cn, y=y_nam)
+    f_thien = dict(nam=nam_doc, n=nam_cn, y=y_nam)
     if co_gio:
         ti = az.time_index(hh, mm)
         tv_sinh = {"ngay": ngay_sinh, "ti": ti, "gioi_tinh": gioi_tinh, "tz_lich": tz_lich}
         from app.hoidap import tuvi as htv  # noqa: PLC0415
         ls_tv = htv.tom_tat(az.an_sao_tho(ngay_sinh, ti, gioi_tinh, "vi-VN", tz_lich=tz_lich))
-        bc_tv = tvd.lap(tv_sinh, hom_nay, ls=ls_tv) if nam_k == hom_nay.year else None
-        muc_mon = _muc_nam(nam_k, hom_nay, tv_sinh, sinh_bt, ls_tv, ls_bt, bc_tv, bc_bt)
+        bc_tv = tvd.lap(tv_sinh, hom_nay, ls=ls_tv) if nam_doc == hom_nay.year else None
+        muc_mon = _muc_nam(nam_doc, hom_nay, tv_sinh, sinh_bt, ls_tv, ls_bt, bc_tv, bc_bt)
         a, b = muc_mon["tuvi"], muc_mon["battu"]
         if a and b and a == b:
-            cau_muc = k["thien"]["cung_muc"].format(nam=nam_k, muc=kh.nhan_muc(a).lower())
+            cau_muc = k["thien"]["cung_muc"].format(nam=nam_doc, muc=kh.nhan_muc(a).lower())
         elif a and b:
-            cau_muc = k["thien"]["khac_muc"].format(nam=nam_k, a=kh.nhan_muc(a).lower(), b=kh.nhan_muc(b).lower())
+            cau_muc = k["thien"]["khac_muc"].format(nam=nam_doc, a=kh.nhan_muc(a).lower(), b=kh.nhan_muc(b).lower())
         else:
             mon, m = (("Tử vi" if vi else "Zi Wei"), a) if a else (("Bát tự" if vi else "BaZi"), b)
-            cau_muc = k["thien"]["mot_mon"].format(nam=nam_k, mon=mon, muc=kh.nhan_muc(m).lower()) if m else ""
+            cau_muc = k["thien"]["mot_mon"].format(nam=nam_doc, mon=mon, muc=kh.nhan_muc(m).lower()) if m else ""
         nx_thien = " ".join(x for x in (cau_muc, k["thien"]["nam_ca_nhan"].format(**f_thien)) if x)
-        nguon_thien = nguon["nam_hai_la_so"].format(nam=nam_k) + " · " + nguon["lich_12"].format(them=nguon["lich_12_them"])
+        nguon_thien = nguon["nam_hai_la_so"].format(nam=nam_doc) + " · " + nguon["lich_12"].format(them=nguon["lich_12_them"])
         cung_can = _CUNG_MACH.get(mach) or set()
         if cung_can:
             nam_am = lunar.solar_to_lunar(ngay_sinh.day, ngay_sinh.month, ngay_sinh.year, tz_lich)[2]
-            ph_kq = ph_luan.lap(ls_tv, lunar.can_chi_nam(nam_am)[0], nam_xem=nam_k)
+            ph_kq = ph_luan.lap(ls_tv, lunar.can_chi_nam(nam_am)[0], nam_xem=nam_doc)
             chuoi = next((c for c in ph_kq.get("chuoi_chuyen_ky") or []
                           if c.get("ma_den_cung", c.get("den_cung")) in cung_can or c.get("qua_cung") in cung_can), None)
             if chuoi:
@@ -446,6 +468,8 @@ def _lap(
         hop = m["phuong_huong"] in (m.get("huong_tot") or [])
         f_dia = dict(phuong=m["phuong_huong"], do=m["do_huong"], nhom=m["nhom_menh"], huong_tot=", ".join(m.get("huong_tot") or []))
         nx_dia = k["dia"]["mat_bang_hop" if hop else "mat_bang_kem"].format(**f_dia) + " " + cua["thuan_loi"]
+        if cua.get("nen_chu_y"):   # KT-2: điều nên để ý ở chính cửa (cửa rơi vào phía kém, sao năm 5 / 2 ghé cửa) trước đây bị bỏ
+            nx_dia += " " + cua["nen_chu_y"]
         hd_dia = k["dia"]["mat_bang_hd"].format(
             thu_ngan=kv["thu_ngan"]["phuong_goi_y"], chu=kv["giam_doc"]["phuong_goi_y"],
             tinh=(kv.get("khu_tinh") or {}).get("phuong_goi_y") or kv["cua_chinh"]["phuong_goi_y"], nam=m.get("nam_xem") or nam_k)
@@ -500,12 +524,15 @@ def _lap(
     # ---- CÂU TRẢ LỜI ĐỨNG ĐẦU -----------------------------------------------------------------------------------------
     co_muc = [m for m in (muc_nhan, muc_mon["tuvi"], muc_mon["battu"], muc_dia) if m]
     ngh = _nghieng(co_muc)
+    if not co_muc:
+        ngh = "chua_du"            # KT-2: không cách nào chấm mức (chưa có giờ sinh, chưa có hướng) → nói thật, không nghiêng
     # Thần số: năm cá nhân 4 / 7 nghiêng về chuẩn bị hơn là ra mắt lớn → việc khởi sự không được báo "thuận" trơn (TS_CHAM của lịch).
     nam_cham = _MUC_TIEU[v.ma] == "ra_mat" and nam_cn in dcl.TS_CHAM
     if nam_cham and ngh == "thuan":
         ngh = "can_nhac"
     tl = k["tra_loi"]
     ten_khung = (tl["khung_trong"]["thang"].format(thang=_ten_thang(khung["thang"], nam_k, vi)) if khung["thang"] is not None and not khung["mac_dinh"]
+                 else tl["khung_trong"]["n_thang"].format(n=so_thang) if so_thang
                  else tl["khung_trong"]["mac_dinh"] if khung["mac_dinh"] else tl["khung_trong"]["nam"].format(nam=nam_k))
     if th_mo:
         thoi_diem = tl["thoi_diem"]["co_thuan"].format(thang=_gop_nhan(th_mo))
@@ -548,7 +575,8 @@ def _lap(
         if nam_k == config.hom_nay_vn().year and nam_k + 1 <= config.hom_nay_vn().year + 1:
             tiep_theo.append({"loai": "nam", "nhan": tt["nhan_nam"].format(nam=nam_k + 1), "cau": tt["nam"].format(cau_goi=vk["cau_goi"], nam=nam_k + 1)})
     kieu_ten = k["hieu_cau"]["kieu"][hc["kieu"]]
-    ten_khung_hc = (k["hieu_cau"]["khung"]["mac_dinh"] if khung["mac_dinh"] else
+    ten_khung_hc = (k["hieu_cau"]["khung"]["n_thang"].format(n=so_thang) if so_thang else
+                    k["hieu_cau"]["khung"]["mac_dinh"] if khung["mac_dinh"] else
                     k["hieu_cau"]["khung"]["thang"].format(thang=_ten_thang(khung["thang"], nam_k, vi)) if khung["thang"] is not None
                     else k["hieu_cau"]["khung"]["nam"].format(nam=nam_k))
     hieu_cau_ra = {
@@ -617,7 +645,7 @@ def _lap(
         "goi_y_nang_bac": goi_y_nang,
         "ba_tru_tam_tai": ba_tru,
         "bieu_do_ngu_hanh": bd_nh,
-        "thoi_gian": {"nam": nam_k, "luoi": [{"thang": t["nhan_thang"], "nhip": t["nhip_thang"]} for t in ds_thang],
+        "thoi_gian": {"nam": nam_k, **({"so_thang": int(so_thang)} if so_thang else {}), "luoi": [{"thang": t["nhan_thang"], "nhip": t["nhip_thang"]} for t in ds_thang],
                       "doan": doan, "cach_lam": cach_lam, "ngay_dep": ngay_dep},
         **({"can_bo_sung": can_bo_sung} if can_bo_sung else {}),
         **({"doi_tac": doi_tac_ra} if doi_tac_ra else {}),

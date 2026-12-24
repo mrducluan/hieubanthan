@@ -28,7 +28,7 @@ export default async function Page(p: P) {
   const en = ngonNgu === "en";
   return (
     <TrangCongCu duong={ND_CHAN_DUNG.duong} kw={en ? undefined : kw}
-      gia={en ? undefined : { moDun: "chan_dung", mienPhi: "ma trận ba cách nhìn và chương đầu" }}>
+      gia={en ? undefined : { moDun: "chan_dung", mienPhi: "ma trận ba cách nhìn và ba chương đầu" }}>
       <div className="mx-auto max-w-5xl">
         {en ? <TieuDeTrang nho={CHU_CHAN_DUNG["dau.nhan_tren"]!.en!} lon="Your combined portrait"
           mo_ta="Your Zi Wei Dou Shu chart, your BaZi chart and what you see in your own face, side by side for each area of life: where all three agree, where they see different sides, and why. No scores, no ranking." />

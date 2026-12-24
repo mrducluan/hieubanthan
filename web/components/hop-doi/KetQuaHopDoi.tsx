@@ -4,6 +4,7 @@ import { Ban, Handshake, HeartHandshake, MessagesSquare, Moon, Sparkles, Target,
 import { EASE } from "@/lib/chuyen-dong";
 import { cn } from "@/lib/utils";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
+import Link from "@/components/khung/Lien";
 
 export interface VaiT {
   so: number; vai_cua_ban: string;
@@ -24,6 +25,14 @@ export interface KetQuaHopDoiT {
     nam: number; cach_doc: string;
     a: { so: number; chu_de: string | null; y_nghia: string | null };
     b: { so: number; chu_de: string | null; y_nghia: string | null };
+    cung_nhip?: boolean;
+    /** KT-2: hai tháng cuối năm engine trả thêm nhịp của năm sắp tới. */
+    nam_toi?: { nam: number; a: { so: number; chu_de: string | null }; b: { so: number; chu_de: string | null } };
+  } | null;
+  /** KT-2 — "Hai người theo tuổi": ba lớp năm sinh engine ghép từ phép so của Xem lá số 2 người (không điểm). Chỉ bản Việt. */
+  theo_tuoi?: {
+    lop: { ma: string; ten: string; muc: "thuan" | "binh" | "de_y"; y: string; nen: string; can_cu: string }[];
+    dem: { thuan: number; de_y: number; tong: number }; tuoi: string[]; nguon: string;
   } | null;
   cach_doc: string;
   nguon: { nguon?: string | null; trang_thai?: string | null };
@@ -99,6 +108,51 @@ function NhipNam({ nn, tenA, tenB, en }: { nn: NonNullable<KetQuaHopDoiT["nhip_n
       <h3 id="nhip-nam" className="mt-1 text-xl">{en ? "Which Personal Year each of you is in" : "Hai người đang ở năm cá nhân nào"}</h3>
       <div className="mt-4 flex items-start gap-4">{o(tenA, nn.a)}<div className="mt-8 h-px w-10 shrink-0 bg-moon/40" aria-hidden />{o(tenB, nn.b)}</div>
       <p className="mt-4 text-center text-xs text-fg-faint">{nn.cach_doc}</p>
+      {nn.nam_toi && (
+        <p className="mt-3 rounded-xl border border-line/60 bg-surface/40 px-3 py-2 text-center text-sm text-fg-muted" data-testid="nhip-nam-toi">
+          {en ? `Coming up in ${nn.nam_toi.nam}: ` : `Sang năm ${nn.nam_toi.nam}: `}
+          <b className="text-fg">{tenA}</b> {en ? "moves to year" : "vào năm"} {nn.nam_toi.a.so}{nn.nam_toi.a.chu_de ? ` (${nn.nam_toi.a.chu_de.toLowerCase()})` : ""}
+          {" · "}<b className="text-fg">{tenB}</b> {en ? "moves to year" : "vào năm"} {nn.nam_toi.b.so}{nn.nam_toi.b.chu_de ? ` (${nn.nam_toi.b.chu_de.toLowerCase()})` : ""}.
+        </p>
+      )}
+    </section>
+  );
+}
+
+const NHAN_LOP: Record<string, string> = { thuan: "Thuận", binh: "Bình thường", de_y: "Nên để ý" };
+const LOP_MAU: Record<string, string> = {
+  thuan: "the-tot text-[rgb(var(--tot-chu))]", binh: "border-line/70 text-fg-muted", de_y: "the-chuy text-[rgb(var(--chuy-chu))]",
+};
+
+/** KT-2 — ba lớp theo tuổi (con giáp · bản mệnh · can năm). Web chỉ vẽ: mức, lời, căn cứ đều do engine trả; không có điểm số. */
+function TheoTuoi({ tt, tenA, tenB }: { tt: NonNullable<KetQuaHopDoiT["theo_tuoi"]>; tenA: string; tenB: string }) {
+  return (
+    <section className="glass rounded-2xl p-5" aria-labelledby="theo-tuoi" data-testid="theo-tuoi">
+      <p className="eyebrow">Thêm một cách nhìn · theo tuổi</p>
+      <h3 id="theo-tuoi" className="mt-1 text-xl">{tenA} tuổi {tt.tuoi[0]}, {tenB} tuổi {tt.tuoi[1]}</h3>
+      <p className="mt-1 text-sm text-fg-muted">
+        Ba lớp theo năm sinh âm lịch, đọc riêng từng lớp: {tt.dem.thuan} lớp thuận, {tt.dem.de_y} lớp nên để ý, {tt.dem.tong - tt.dem.thuan - tt.dem.de_y} lớp bình thường.
+        Không cộng thành điểm.
+      </p>
+      <ul className="mt-4 grid gap-3 md:grid-cols-3">
+        {tt.lop.map((l) => (
+          <li key={l.ma} className="rounded-xl border border-line/60 bg-surface/40 p-3.5" data-testid={`lop-tuoi-${l.ma}`} data-muc={l.muc}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-serif text-base text-fg">{l.ten}</span>
+              <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${LOP_MAU[l.muc] ?? LOP_MAU.binh}`}>{NHAN_LOP[l.muc] ?? l.muc}</span>
+            </div>
+            <p className="mt-2 text-sm text-fg">{l.y}</p>
+            <p className="mt-1.5 text-sm text-fg-muted"><b className="font-semibold text-fg">Nên: </b>{l.nen}</p>
+            <details className="mt-2 text-xs text-fg-faint">
+              <summary className="vung-cham cursor-pointer select-none">Vì sao nói vậy</summary>
+              <p className="mt-1">{l.can_cu}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-fg-faint">{tt.nguon}. Muốn xem kỹ hơn theo lá số của bạn (có điểm tham khảo, kèm lý do):{" "}
+        <Link href="/tu-vi#hop-tham" className="text-gold underline underline-offset-4" data-testid="theo-tuoi-sang-tu-vi">Xem lá số 2 người</Link>.
+      </p>
     </section>
   );
 }
@@ -144,6 +198,7 @@ export function KetQuaHopDoi({ kq, tenA, tenB }: { kq: KetQuaHopDoiT; tenA: stri
       )}
 
       {kq.nhip_nam && <NhipNam nn={kq.nhip_nam} tenA={tenA} tenB={tenB} en={en} />}
+      {kq.theo_tuoi && !en && <TheoTuoi tt={kq.theo_tuoi} tenA={tenA} tenB={tenB} />}
 
       <div className="grid gap-4 md:grid-cols-2">
         {kq.cac_cap.map((c) => (
