@@ -16,8 +16,8 @@
 - [ ] Mở `/chi-tay`, chụp hai bàn tay: khối so sánh có bảng ba dòng số đo, hai cột Trái / Phải.
 - [ ] Mở `/nhan-tuong`, đo ảnh rồi xem bài đọc: dưới dáng mặt có "Số đo trên ảnh bạn vừa dùng" (ba vạch trán / mày–mũi / mũi–cằm).
 - [ ] Lời mới của khối vận (`phongthuy_huyen_khong.json → van_doi`, vi + en) do em viết và tự duyệt theo lời anh giao; anh muốn đọc thì ở đó.
-- [ ] Em đề xuất (chưa làm): câu `chi_tay.so_sanh.can_xung` vẫn nói "bản tính và cách hành động khá nhất quán" khi hai tay đo giống nhau —
-      mà hai tay của hầu hết mọi người đều đo giống nhau, nên câu này gần như ai cũng nhận. Anh muốn bỏ vế ấy thì báo em.
+- [x] Câu `chi_tay.so_sanh.can_xung` (vi + en): anh duyệt 2026-12-24, đã bỏ vế "bản tính và cách hành động khá nhất quán" —
+      hai tay của hầu hết mọi người đều đo giống nhau nên vế ấy gần như ai cũng nhận. Nay chỉ nói hai tay cân xứng, cùng nhóm.
 
 ## D3 — bước ngoặt đổi giai đoạn, chạm vào sao, hai lá số giống và khác (2026-12-24)
 
