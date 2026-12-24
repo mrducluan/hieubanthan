@@ -350,3 +350,18 @@ test("UI-D2: khối Năm của bạn — mảng thuộc chương khoá không l�
   assert.equal(mo2.nam_cua_ban.mang[1].khoa, true);
   assert.equal(catXemTruoc(bc, 3).nam_cua_ban.mang[1].viec, "VIỆC_TIỀN");
 });
+
+test("MP-3c: mùa Tết khối Năm của bạn mở trọn mức + lời + việc, không lộ gì khác của chương khoá", () => {
+  const bc = {
+    mo_dun: "tuvi",
+    chuong: [{ ma: "tong_quan", tieu_de: "Mở", doan: [] }, { ma: "tien_bac", tieu_de: "Tiền", doan: ["ĐOẠN_KHOÁ"], hop: [{ noi_dung: "HỘP_KHOÁ" }] }],
+    nam_cua_ban: { nam: 2027, sap_toi: true, con_ngay: 44, muc: "can_bang", nhan_muc: "Cân bằng",
+      mang: [{ chuong: "tien_bac", ten: "Tiền", muc: "can_chu_dong", nhan_muc: "Cần lưu ý", y: "LỜI_TIỀN", viec: "VIỆC_TIỀN", truong_la: "LỘ" }] },
+  };
+  const tet = catXemTruoc(bc, 1, { moNamCuaBan: true });
+  assert.deepEqual(tet.nam_cua_ban.mang, [{ chuong: "tien_bac", ten: "Tiền", muc: "can_chu_dong", nhan_muc: "Cần lưu ý", y: "LỜI_TIỀN", viec: "VIỆC_TIỀN", chuong_khoa: true }]);
+  assert.equal(tet.nam_cua_ban.mua_tet, true);
+  assert.equal(/ĐOẠN_KHOÁ|HỘP_KHOÁ|LỘ/.test(JSON.stringify(tet)), false);
+  assert.equal(catXemTruoc(bc, 1).nam_cua_ban.mang[0].khoa, true);       // ngoài mùa: vẫn khoá
+});
+

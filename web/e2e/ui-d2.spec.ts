@@ -59,6 +59,11 @@ test("UI-D2: hỏi hoàn cảnh trước bài luận — chọn rồi lưu thì 
   await page.getByTestId("hoi-hoan-canh-luu").click();
   await expect(hoi).toHaveCount(0);
   await expect(page.getByTestId("khai-hoan-canh").first()).toContainText("Đã kết hôn", { timeout: 60_000 });
+  // MP-3b: chương 1 có thêm MỘT câu trả lời thẳng chọn theo điều vừa khai (đã kết hôn → câu về hôn nhân), chép từ chương gốc.
+  const mau = page.getByTestId("lh-cau-mau-khai");
+  await expect(mau).toBeVisible();
+  await expect(mau).toContainText("Theo hoàn cảnh bạn khai");
+  await expect(mau).toContainText(/[Hh]ôn nhân/);
   const luu = await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.hoso.v1")!));
   expect(luu).toMatchObject({ tinh_trang: "ket_hon", cong_viec: "lam_cong" });
   expect(luu.con_cai).toBeUndefined();

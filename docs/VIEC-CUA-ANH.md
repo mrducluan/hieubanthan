@@ -16,6 +16,8 @@
   mặc định mới trong mã). Chưa từng lưu thì không cần làm gì.
 - [ ] Mở `/tu-vi` và `/bat-tu` trên điện thoại thật, xem: ô "Bạn đang ở chặng nào?", khối "Năm … của bạn", chương 1 đứng trước
   "Tóm tắt cả bài", hai nút Đúng / Chưa đúng nhỏ, nút gập cuối trang.
+- [ ] MP-3b + MP-3c: sau khi deploy, thử khai "Đã kết hôn" ở ô "Bạn đang ở chặng nào?" → chương 1 có thêm câu "Theo hoàn cảnh
+  bạn khai"; trong mùa Tết (tới mùng 10) khối "Năm … của bạn" phải hiện đủ ba mảng cho khách chưa mở khoá.
 - [ ] Theo dõi 2 tuần sau khi bật ba chương miễn phí: tỉ lệ `paywall_viewed → unlock_clicked` và số lượt AI diễn đạt (ba chương
   thay vì một). Bài 4 chương (Bản đồ con số, Thời gian tới) em để 2 chương miễn phí — anh muốn 3 thì báo em.
 

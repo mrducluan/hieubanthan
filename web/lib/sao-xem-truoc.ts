@@ -48,7 +48,11 @@ export function catThuatNguBai(bai: unknown, chuongMo: Record<string, unknown>[]
   return Object.fromEntries(Object.entries(bai as Record<string, unknown>).filter(([ma]) => can.has(ma)));
 }
 
-export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T, "chuong"> & { chuong: (ChuongDay | ChuongKhoa)[]; so_khoa: number } {
+/** MP-3c: mùa Tết (1/12 năm trước → mùng 10 Tết, cùng cửa sổ "Kệ theo mùa") khối "Năm … của bạn" mở trọn cho mọi người —
+ *  nơi gọi truyền `moNamCuaBan` (hàm thuần, không tự đọc đồng hồ). */
+export interface TuyChonXemTruoc { moNamCuaBan?: boolean }
+
+export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number, tuyChon: TuyChonXemTruoc = {}): Omit<T, "chuong"> & { chuong: (ChuongDay | ChuongKhoa)[]; so_khoa: number } {
   const n = Math.max(0, Math.min(mienPhi, bc.chuong.length));
   const khoa = bc.chuong.slice(n).map((c): ChuongKhoa => ({
     ma: c.ma, tieu_de: c.tieu_de, khoa: true,
@@ -93,7 +97,12 @@ export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T
     o.nam_cua_ban = {
       nam: nb.nam, sap_toi: nb.sap_toi, con_ngay: nb.con_ngay, muc: nb.muc, nhan_muc: nb.nhan_muc,
       mang: (Array.isArray(nb.mang) ? (nb.mang as Record<string, unknown>[]) : []).map((r) =>
-        typeof r.chuong === "string" && mo.has(r.chuong) ? r : { chuong: r.chuong, ten: r.ten, khoa: true }),
+        tuyChon.moNamCuaBan
+          // mùa Tết: giữ mức + lời + việc của mảng; chương của mảng vẫn khoá → gắn cờ để nút "đọc chương" dẫn tới phần mở khoá
+          ? (typeof r.chuong === "string" && mo.has(r.chuong) ? r
+            : { chuong: r.chuong, ten: r.ten, muc: r.muc, nhan_muc: r.nhan_muc, y: r.y, viec: r.viec, chuong_khoa: true })
+          : typeof r.chuong === "string" && mo.has(r.chuong) ? r : { chuong: r.chuong, ten: r.ten, khoa: true }),
+      ...(tuyChon.moNamCuaBan ? { mua_tet: true } : {}),
     };
   }
   // Chặng 1: khung "Ứng dụng Ngũ hành cổ điển": chỉ mở trọn khi chương nguồn của ĐÚNG mã khung đã mở. Mã chưa có trong

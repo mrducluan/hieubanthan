@@ -411,7 +411,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
       )}
       <div id={idThan} className={cn(!mo && "hidden print:block")}>
         {c.doan_truoc && khoiDoan}
-        {khai && (moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.hoan_canh_mau) && <KhaiHoanCanh />}
+        {khai && (moDun === "tuvi" || moDun === "battu") && (c.cau_mau || c.cau_mau_khai || c.hoan_canh_mau) && <KhaiHoanCanh />}
         {c.khung_khai && (
           <p className="mt-3 rounded-xl border-l-2 border-gold/60 bg-gold/5 px-3 py-2 text-sm leading-relaxed text-fg-muted" data-testid="khung-khai">
             {c.khung_khai}
@@ -426,6 +426,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
           </div>
         )}
         {c.cau_mau && <CauMau mau={c.cau_mau} thuatNgu={c.thuat_ngu} onMo={conKhoa ? undefined : moDich} />}
+        {c.cau_mau_khai && <CauMau theoKhai mau={c.cau_mau_khai} thuatNgu={c.thuat_ngu} onMo={conKhoa ? undefined : moDich} />}
         {c.luan_hoi && <LuanHoiDau lh={c.luan_hoi} moDun={moDun} chuong={c.ma} thuatNgu={c.thuat_ngu} />}
         {c.than_do && <ThanhThan than={c.than_do} />}
         {c.bieu_do && <BieuDoNguHanh bd={c.bieu_do} haiCach={c.hai_cach} />}
@@ -621,6 +622,7 @@ function KhoiNamCuaBan({ d, onMo, denKhoa }: { d: NamCuaBan; onMo: (ma: string) 
         )}
       </div>
       <p className="mt-1 text-sm text-fg-muted">{d.sap_toi && d.con_ngay ? chu("ncb.sap_toi", { so: String(d.con_ngay) }) : chu("ncb.nam_nay")}</p>
+      {d.mua_tet && <p className="mt-1 text-xs font-medium text-[rgb(var(--tot-chu))]" data-testid="ncb-mua-tet">{chu("ncb.mua_tet")}</p>}
       <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
         {d.mang.map((m) => (
           <li key={m.chuong} className="rounded-xl border border-line/70 bg-surface/60 p-3" data-testid="ncb-mang" data-chuong={m.chuong} data-khoa={m.khoa ? "1" : undefined}>
@@ -636,7 +638,9 @@ function KhoiNamCuaBan({ d, onMo, denKhoa }: { d: NamCuaBan; onMo: (ma: string) 
               <>
                 {m.y && <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{m.y}.</p>}
                 {m.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">{chu("ncb.viec")}</b> {m.viec}.</p>}
-                <button type="button" onClick={() => onMo(m.chuong)} className="vung-cham mt-1.5 text-sm text-gold underline print:hidden">{chu("ncb.doc")}</button>
+                <button type="button" onClick={() => (m.chuong_khoa ? denKhoa() : onMo(m.chuong))} className="vung-cham mt-1.5 inline-flex items-center gap-1 text-sm text-gold underline print:hidden">
+                  {m.chuong_khoa && <LockKeyhole className="size-3.5 shrink-0" aria-hidden />}{chu(m.chuong_khoa ? "ncb.doc_khoa" : "ncb.doc")}
+                </button>
               </>
             )}
           </li>

@@ -170,6 +170,8 @@ export interface ChuongDoiSongMo {
   luan_hoi?: LuanHoi;
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
+  /** MP-3b: chương 1 (miễn phí) chép thêm MỘT câu trả lời thẳng hợp điều người đọc tự khai. */
+  cau_mau_khai?: CauMau;
   /** HC-2b: một câu hướng dẫn đọc chương theo hoàn cảnh người dùng tự khai (vd độc thân: "người ấy" là bạn đời sau này). */
   khung_khai?: string;
   /** HC-2 mục 5: chương 1 (miễn phí) chép MỘT dòng "Với bạn lúc này" theo điều người dùng tự khai. */
@@ -293,7 +295,9 @@ export interface BaoCaoDoiSong {
 
 export interface NamCuaBan {
   nam: number; sap_toi?: boolean; con_ngay?: number; muc?: Muc; nhan_muc?: string;
-  mang: { chuong: string; ten: string; muc?: Muc; nhan_muc?: string; y?: string; viec?: string; khoa?: boolean }[];
+  /** MP-3c: mùa Tết máy chủ mở trọn ba mảng cho mọi người. */ mua_tet?: boolean;
+  mang: { chuong: string; ten: string; muc?: Muc; nhan_muc?: string; y?: string; viec?: string; khoa?: boolean;
+    /** MP-3c: lời của mảng đã mở (mùa Tết) nhưng chương của mảng còn khoá → nút dẫn tới phần mở khoá. */ chuong_khoa?: boolean }[];
 }
 
 export interface LuuYMang {
@@ -311,6 +315,7 @@ export function maMauBaoCao(bc: Pick<BaoCaoDoiSong, "cot_loi" | "chuong">): stri
       ...(c.cach_doc?.the ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.luan_hoi?.tra_loi ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : []),
+      ...(c.cau_mau_khai ? [{ ma_mau: c.cau_mau_khai.ma_mau } as Hop] : []),
       ...(c.sao_luu?.ket_hop ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop)]))];
   return [...new Set(ds.filter((h) => !h.dang_xem_lai && h.ma_mau).map((h) => h.ma_mau!))].sort();
 }

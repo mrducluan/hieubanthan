@@ -13,6 +13,7 @@ import { dauNguoiGoi, goiEngineDaKiem as goiEngine, laBanAnh, loiChung, mienPhiB
 import { layCauHinh } from "@/lib/cau-hinh";
 import { biMat, chaoMungConNhan, coTaiKhoan, phienNguoiDung } from "@/lib/cua-sao";
 import { chuongMienPhiCho } from "@/lib/chuong-mien-phi";
+import { keMacDinh, ngayVN } from "@/lib/ke-mua";
 import { boTinhTrangKhoa, catXemTruoc, khoaLaBiCat, khoaNguoiMacDinh, ngayVnLui, taoKhoaGiaoDichLuanGiai, taoKhoaVinhVien, THU_TU_CHUONG_HOI, xetQuyenDocHoi, type BaoCaoDay, type QuyenDocHoi } from "@/lib/sao-xem-truoc";
 import { baoLoi } from "@/lib/giam-sat";
 import { mangLuanGiai } from "@/lib/luan-giai-mang";
@@ -210,7 +211,8 @@ export async function luanGiaiCoSao(req: Request, schema: ZodTypeAny, path: stri
     const day = kq.body as BaoCaoDay;
     // MP-3: số chương miễn phí theo cài đặt, bài ngắn không quá nửa số chương (lib/chuong-mien-phi.ts).
     const soMienPhi = chuongMienPhiCho(mienPhi, day.chuong.length);
-    const ban = catXemTruoc(day, soMienPhi + tang);
+    // MP-3c: trong mùa Tết khối "Năm … của bạn" mở trọn ba mảng cho mọi người (cửa sổ = Kệ theo mùa mặc định).
+    const ban = catXemTruoc(day, soMienPhi + tang, { moNamCuaBan: Boolean(keMacDinh(ngayVN())) });
     // SAO-2 Default-Deny: khoá cấp gốc chưa phân loại bị cắt im lặng → báo (chỉ tên khoá, không nội dung) để phân loại.
     if (ban.so_khoa > 0) {
       const la = khoaLaBiCat(day);

@@ -1723,6 +1723,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         return bc
     bc = loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv", khai)
     from app.luangiai import nam_cua_ban  # noqa: PLC0415
+    hc.dat_cau_mau_khai(bc["chuong"], khai)                  # MP-3b: sau mọi bước đổi lời / bỏ chương (bài từ 60 tuổi)
     ncb = nam_cua_ban.lap(bc["chuong"], dong, ngay_xem)      # UI-D2: khối đầu bài, chỉ ghép dòng năm đã tính
     return {**bc, "nam_cua_ban": ncb} if ncb else bc
 
