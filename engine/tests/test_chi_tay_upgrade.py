@@ -102,7 +102,9 @@ def test_so_sanh_hai_tay_can_xung_va_chuyen_dich_nguyen_to():
     assert ss["chuyen_dich_hanh"] is False
     assert ss["muc_tuong_dong"] >= 0.95
     assert ss["do_tin"] == "bien_tap_tu_dat"
-    assert "Tiên Thiên" in ss["nhan_xet"]
+    # TON-1b: lời cân xứng chỉ nói hai tay cân xứng, cùng nhóm — không rút lời về con người
+    assert "cân xứng" in ss["nhan_xet"]
+    assert "nhất quán" not in ss["nhan_xet"]
 
     # Tay trái lòng dài + ngón dài (Thủy), tay phải lòng rộng vuông + ngón ngắn (Thổ) → chuyển dịch hành
     trai_thuy = ctd.do_tay_mo_rong(_mau._anh(_mau._tay(ngon=1.15, ngang=0.85), "trai"), 0.75, "trai")
