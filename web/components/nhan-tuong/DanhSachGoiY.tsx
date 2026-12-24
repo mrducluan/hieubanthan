@@ -17,6 +17,7 @@ export interface GoiYNet {
   cau: string;
   lua_chon: string;
   do_tin?: number | "thap" | "trung_binh" | "cao";
+  ly_do_tin?: string;
   do?: string;
   vua?: boolean;
   anh?: string;
@@ -77,7 +78,7 @@ export function DanhSachGoiY({ ks, goiY, luuY, daTraLoi, onGoiY, onXem, onDungVa
             {!daChinh && typeof x.do_tin === "number" && <span className="text-xs text-fg-faint"> ({Math.round(x.do_tin * 100)}%)</span>}
             {!daChinh && x.do_tin === "thap" && (
               <span className="ml-1.5 inline-block rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 align-middle text-[10px] font-semibold text-[rgb(var(--chuy-chu))]">
-                {t("gy.badge_roi")}
+                {t(x.ly_do_tin === "chan_toc" ? "gy.badge_chan_toc" : "gy.badge_roi")}
               </span>
             )}
             {!daChinh && x.anh === "3d" && x.do_tin === "trung_binh" && (

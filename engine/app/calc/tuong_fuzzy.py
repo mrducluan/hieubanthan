@@ -193,15 +193,23 @@ def cau_noi_chi_tay(so_do: dict) -> dict:
     ng_giua = float((so_do.get("ngon") or {}).get("giua", 0.82))
     r24 = float(so_do.get("tro_ap_ut", 0.98))
 
+    # ANH-THAT (2026-12-24): MỘT thước cho cả nhãn phương Đông (`chi_tay_do`) lẫn nhóm bốn dáng tay — ngưỡng KB
+    # `chi_tay_kb.do_tay.nguong`. Trước đây nhóm dùng mốc riêng (0,85 · 0,82) nên cùng một bàn tay vừa mang nhãn
+    # "ngón ngắn" vừa bị xếp nhóm "ngón dài". Tâm = giữa dải "vừa"; độ lệch chuẩn đặt sao cho |z| = 0,85 rơi đúng mép dải.
+    from app.kb import chi_tay_kb  # noqa: PLC0415
+    ng = chi_tay_kb.do_tay_cfg()["nguong"]
+    tam_l, nua_l = (ng["long_dai"] + ng["long_rong"]) / 2, (ng["long_rong"] - ng["long_dai"]) / 2
+    tam_n, nua_n = (ng["ngon_ngan"] + ng["ngon_dai"]) / 2, (ng["ngon_dai"] - ng["ngon_ngan"]) / 2
+    tam_r, nua_r = (ng["ap_ut_dai"] + ng["tro_dai"]) / 2, (ng["tro_dai"] - ng["ap_ut_dai"]) / 2
     chi_so = {
-        "rong_long": fuzzy_zscore(rl, 0.85, 0.06, "long_ban_tay_dai", "long_ban_tay_vua", "long_ban_tay_vuong_rong"),
-        "ngon_giua": fuzzy_zscore(ng_giua, 0.82, 0.06, "ngon_tay_ngan", "ngon_tay_vua", "ngon_tay_dai"),
-        "ty_le_2d_4d": fuzzy_zscore(r24, 0.98, 0.04, "ngon_ap_ut_dai_hon", "tro_ap_ut_can_doi", "ngon_tro_dai_hon"),
+        "rong_long": fuzzy_zscore(rl, tam_l, nua_l / 0.85, "long_ban_tay_dai", "long_ban_tay_vua", "long_ban_tay_vuong_rong"),
+        "ngon_giua": fuzzy_zscore(ng_giua, tam_n, nua_n / 0.85, "ngon_tay_ngan", "ngon_tay_vua", "ngon_tay_dai"),
+        "ty_le_2d_4d": fuzzy_zscore(r24, tam_r, nua_r / 0.85, "ngon_ap_ut_dai_hon", "tro_ap_ut_can_doi", "ngon_tro_dai_hon"),
     }
-    long_vuong = rl >= 0.85
-    ngon_dai = ng_giua >= 0.82
+    long_vuong = rl >= tam_l
+    ngon_dai = ng_giua >= tam_n
     ma = ("khi" if ngon_dai else "tho") if long_vuong else ("thuy" if ngon_dai else "hoa")
-    kc = min(abs(rl - 0.85) / 0.06, abs(ng_giua - 0.82) / 0.06)
+    kc = min(abs(rl - tam_l) / (nua_l / 0.85), abs(ng_giua - tam_n) / (nua_n / 0.85))
     conf = round(0.58 + 0.37 * (1.0 / (1.0 + math.exp(-2.0 * kc))), 2)
     m = _DANG_TAY[ma]
     return {

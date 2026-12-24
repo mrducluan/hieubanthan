@@ -34,11 +34,13 @@ def test_cau_noi_nhan_tuong_bridges_va_en_sach():
 
 
 def test_cau_noi_chi_tay_4_dang_va_en_sach():
+    # ANH-THAT (2026-12-24): nhóm dùng CÙNG thước với nhãn phương Đông (KB `chi_tay_kb.do_tay.nguong`: lòng 0,63–0,77 ·
+    # ngón 0,91–1,07) thay cho mốc riêng 0,85 · 0,82 — số trong ca thử đổi theo, bốn nhóm giữ nguyên nghĩa.
     cases = [
         ({"rong_long": 0.92, "ngon": {"giua": 0.74}, "tro_ap_ut": 0.98}, "tho"),
-        ({"rong_long": 0.92, "ngon": {"giua": 0.90}, "tro_ap_ut": 1.04}, "khi"),
-        ({"rong_long": 0.78, "ngon": {"giua": 0.74}, "tro_ap_ut": 0.93}, "hoa"),
-        ({"rong_long": 0.78, "ngon": {"giua": 0.90}, "tro_ap_ut": 0.99}, "thuy"),
+        ({"rong_long": 0.92, "ngon": {"giua": 1.10}, "tro_ap_ut": 1.04}, "khi"),
+        ({"rong_long": 0.60, "ngon": {"giua": 0.74}, "tro_ap_ut": 0.93}, "hoa"),
+        ({"rong_long": 0.60, "ngon": {"giua": 1.10}, "tro_ap_ut": 0.99}, "thuy"),
     ]
     for sd, ky_vong in cases:
         kq = tf.cau_noi_chi_tay(sd)

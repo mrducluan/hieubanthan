@@ -2,6 +2,7 @@
 // Ảnh không rời máy; chỉ ra toạ độ 0..1 các điểm mốc như khi người dùng tự chấm → web gửi engine (sau thoả thuận dm2) như cũ.
 // Chỉ nạp khi người dùng đã chọn ảnh (import động — trang khác không tải gì thêm). Mọi phép đo tướng vẫn ở engine.
 import cfg from "./bo-do-mat.json";
+import { CA_KHUNG, coKhung, nenPhong, veGoc, vungQuanh, vungThu, type Vung } from "./tu-zoom";
 import { trichXuatDacTrung3D, type BlendshapeItem, type Diem3D } from "./dac-trung-mat-3d";
 import { timChanToc, tuLuoi, uocLuongChanToc, type Anh, type Diem } from "./diem-moc";
 
@@ -41,30 +42,48 @@ function boDo(): Promise<BoDo> {
   return napBo;
 }
 
-/** Ảnh đang hiện (đã xoay đúng chiều theo EXIF như trên màn hình) → khung vẽ ≤ 1280 px để đo và dò màu chân tóc. */
-function veLai(img: HTMLImageElement): HTMLCanvasElement | null {
+const TOI_DA = 1280;
+
+/** Một vùng của ảnh đang hiện (đã xoay đúng chiều theo EXIF) → khung vẽ ≤ 1280 px, cắt TỪ ẢNH GỐC, để đo và dò màu chân tóc. */
+function veVung(img: HTMLImageElement, v: Vung): HTMLCanvasElement | null {
   const w = img.naturalWidth, h = img.naturalHeight;
   if (!w || !h) return null;
-  const k = Math.min(1, 1280 / Math.max(w, h));
+  const k = coKhung(v, w, h, TOI_DA);
   const c = document.createElement("canvas");
-  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.width = k.w; c.height = k.h;
   const g = c.getContext("2d", { willReadFrequently: true });
   if (!g) return null;
-  g.drawImage(img, 0, 0, c.width, c.height);
+  g.imageSmoothingQuality = "high";
+  g.drawImage(img, k.sx, k.sy, k.sw, k.sh, 0, 0, k.w, k.h);
   return c;
 }
 
 /** Tìm 19 điểm từ lưới + chân tóc (dò màu, có ước lượng dự phòng) + đặc trưng 3D/blendshapes/ROI pixel. */
 export async function timDiemMoc(img: HTMLImageElement): Promise<KetQuaTim> {
   try {
-    const c = veLai(img);
-    if (!c) return { trang_thai: "loi" };
+    const c0 = veVung(img, CA_KHUNG);
+    if (!c0) return { trang_thai: "loi" };
     const bo = await boDo();
-    const res = bo.detect(c);
-    const mat = res.faceLandmarks;
-    if (mat.length === 0) return { trang_thai: "khong_thay" };
-    if (mat.length > 1) return { trang_thai: "nhieu_mat" };
-    const luoi = mat[0]!;
+    let c = c0, v: Vung = CA_KHUNG, res = bo.detect(c0);
+    // ANH-ZOOM: cả khung không thấy mặt (chụp xa) → thử vài vùng cắt cố định.
+    if (res.faceLandmarks.length === 0) {
+      for (const vt of vungThu()) {
+        const ct = veVung(img, vt);
+        if (!ct) continue;
+        const r = bo.detect(ct);
+        if (r.faceLandmarks.length === 1) { c = ct; v = vt; res = r; break; }
+      }
+    }
+    if (res.faceLandmarks.length === 0) return { trang_thai: "khong_thay" };
+    if (res.faceLandmarks.length > 1) return { trang_thai: "nhieu_mat" };
+    // ANH-ZOOM: cắt sát mặt từ ảnh gốc (chừa nhiều phía trên cho tóc) rồi tìm lại — điểm mốc + màu chân tóc dùng điểm ảnh thật.
+    const vq = vungQuanh(res.faceLandmarks[0]!.map((p) => veGoc(p, v)), { tren: 0.55, duoi: 0.12, ngang: 0.22 });
+    if (vq && nenPhong(vq, img.naturalWidth, img.naturalHeight, TOI_DA)) {
+      const ct = veVung(img, vq);
+      const r = ct ? bo.detect(ct) : null;
+      if (ct && r && r.faceLandmarks.length === 1) { c = ct; v = vq; res = r; }
+    }
+    const luoi = res.faceLandmarks[0]!;
     const diem = tuLuoi(luoi, c.width, c.height);
     if (!diem) return { trang_thai: "khong_thay" };
     const g = c.getContext("2d", { willReadFrequently: true })!;
@@ -85,6 +104,7 @@ export async function timDiemMoc(img: HTMLImageElement): Promise<KetQuaTim> {
     }
     const blendshapes = res.faceBlendshapes?.[0]?.categories;
     const dac_trung_3d = trichXuatDacTrung3D(luoi, blendshapes, imgData, { chanTocUocLuong });
+    if (v !== CA_KHUNG) for (const m of Object.keys(diem)) diem[m] = veGoc(diem[m]!, v);   // về toạ độ ảnh gốc
     return { trang_thai: "xong", diem, thieu, dac_trung_3d };
   } catch {
     return { trang_thai: "loi" };

@@ -49,7 +49,7 @@ export interface PhuongTayBridges {
 export interface BaoCaoNhanTuong extends BaoCaoDoiSong {
   ten: string; thieu: string[];
   chuong: ChuongNhanTuong[];
-  da_tinh: { so_cau: number; so_dac_diem: number; dac_diem: string[]; ngu_hinh: { hinh: string; ten: string | null; diem: Record<string, number>; troi: string[] };
+  da_tinh: { so_cau: number; so_dac_diem: number; dac_diem: string[]; ngu_hinh: { hinh: string; ten: string | null; diem: Record<string, number>; troi: string[]; ve_cot?: boolean };
     ban_do: Record<string, MucVung>; ngay_xem: string; phuong_tay_bridges?: PhuongTayBridges | null };
 }
 

@@ -160,7 +160,8 @@
      "mat_tieu_cuc": "Watch for being overly strict with yourself or others, hesitating to ask for help, or seeming distant."
     }
    }
-  }
+  },
+  "canh_bao_chan_toc": "Điểm chân tóc do máy dò theo màu tóc và bạn chưa chỉnh. Tóc mái rủ hoặc ảnh chụp từ dưới lên dễ làm phần trán đo ra ngắn hơn thật, nên hai nét về trán dưới đây cần bạn kiểm lại: kéo điểm 1 lên đúng chân tóc rồi đo lại."
  },
  "chi_tay": {
   "go_cung": {
@@ -268,9 +269,9 @@
    "ghi_chu_khong_cv": "đường chỉ, độ đầy gò và sắc da cần bạn tự quan sát thêm trên tay thật."
   },
   "so_sanh": {
-   "chuyen_dich": "Tay trái (Tiên Thiên) thiên về {ten_t}, trong khi tay phải (Hậu Thiên) nghiêng sang {ten_p}. Sự dịch chuyển này gợi ý bạn đã chủ động rèn luyện hoặc điều chỉnh cách ứng xử theo môi trường hiện tại.",
+   "chuyen_dich": "Trên ảnh, tay trái (Tiên Thiên) đo ra {ten_t}, còn tay phải (Hậu Thiên) đo ra {ten_p}. Xương hai bàn tay của một người gần như bằng nhau, nên chênh này nhiều khả năng do góc chụp hoặc độ xoè ngón, chưa đủ để nói hai tay khác nhau. Bạn chụp lại hai tay cùng tư thế rồi so; chỗ hai tay khác nhau thật thường nằm ở đường chỉ.",
    "can_xung": "Hai bàn tay có tỉ lệ rất cân xứng và cùng thuộc nhóm {ten}. Bản tính tự nhiên (Tiên Thiên) và cách bạn hành động hiện tại (Hậu Thiên) khá nhất quán.",
-   "lech_nhe": "Cả hai tay cùng thuộc nhóm {ten}, có sai khác nhẹ ở tỉ lệ lòng và ngón tay — phản ánh sự thích nghi tự nhiên giữa nền tảng sẵn có và thói quen thực hành hàng ngày.",
+   "lech_nhe": "Cả hai tay cùng thuộc nhóm {ten}; số đo lệch nhau một chút, mức này thường do góc chụp. Chỗ hai tay khác nhau thật thường nằm ở đường chỉ, bạn so thêm ở phần đường chỉ.",
    "nhom_mac_dinh": "cân đối",
    "luu_y": "Chênh lệch giữa hai tay đo trên ảnh còn phụ thuộc góc chụp và độ xoè ngón; nên chụp hai tay cùng tư thế, cùng ánh sáng. Nếu thấy chưa đúng, bạn chụp lại hoặc tự soi."
   }

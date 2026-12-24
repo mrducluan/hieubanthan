@@ -118,27 +118,50 @@ export function timChanToc(luoi: { x: number; y: number }[], a: Anh): Diem | nul
     return dc < 14 && dy > -Math.max(30, Y0 * 0.3) && dy < Math.max(55, Y0 * 0.45);
   };
 
-  const buoc = Math.max(1, cao / 400), xa = cao * 0.5, nuaDai = ngang * 0.12, k = Math.max(3, Math.round((cao * 0.02) / buoc));
-  let dau = -1, lien = 0;
-  for (let t = 0; t <= xa; t += buoc) {
-    let da = 0, dem = 0;
-    for (let j = -7; j <= 7; j++) {
-      const x = dinh[0] + u[0] * t + v[0] * (nuaDai * j / 7), y = dinh[1] + u[1] * t + v[1] * (nuaDai * j / 7);
-      const m = mau(a, x, y);
-      if (!m) continue;
-      dem++; if (giongDa(m)) da++;
-    }
-    if (dem < 8) return null;                       // ra ngoài ảnh trước khi thấy tóc
-    if (da / dem < 0.4) {
-      if (lien === 0) dau = t;
-      if (++lien >= k) {
-        if (dau < cao * 0.01) return null;            // ngay đỉnh lưới đã không giống da → tóc mái / che trán: không đoán
-        const x = dinh[0] + u[0] * dau, y = dinh[1] + u[1] * dau;
-        return { x: x / a.width, y: y / a.height };
+  // Da nằm trong bóng tóc mái: sắc độ vẫn là da, chỉ tối hơn — tóc đen thì sắc độ gần trung tính nên không lẫn.
+  const giongDaBong = (m: [number, number, number]) => Math.hypot(m[1] - B0, m[2] - R0) < 14 && m[0] > Y0 * 0.42 && m[0] - Y0 < Math.max(55, Y0 * 0.45);
+
+  // ANH-THAT (2026-12-24): dò RIÊNG từng cột dọc trên trán rồi lấy trung vị. Bản trước gộp một dải ngang ±12 % quanh
+  // giữa trán: một lọn tóc mái rủ xuống giữa trán đủ làm cả dải "hết giống da" → chân tóc bị đặt thấp, phần trán đo ra
+  // ngắn hơn thật. Lọn tóc chỉ che vài cột; trung vị các cột bỏ qua nó.
+  const buoc = Math.max(1, cao / 400), xa = cao * 0.5, nuaDai = ngang * 0.22, k = Math.max(3, Math.round((cao * 0.02) / buoc));
+  // Mỗi cột có hai mốc: `thua` = chỗ da bắt đầu bị tóc che quá nửa; `day` = chỗ gần như không còn thấy da (mảng tóc
+  // dày). Giữa hai mốc mà vẫn thấy da qua kẽ tóc (tóc mái thưa rủ xuống trán) thì chân tóc thật nằm ở mốc `day`.
+  const SO_COT = 15, nuaCot = Math.max(1, ngang * 0.02), MAU = 7;
+  const cot: number[] = [];
+  let raNgoai = 0, tuDinh = 0;
+  for (let j = 0; j < SO_COT; j++) {
+    const lech = nuaDai * ((j / (SO_COT - 1)) * 2 - 1);
+    let thua = -1, day = -1, dauT = -1, lienT = 0, dauD = -1, lienD = 0, tongDa = 0, soBuoc = 0, het = false;
+    for (let t = 0; t <= xa; t += buoc) {
+      let da = 0, bong = 0, dem = 0;
+      for (let q = 0; q < MAU; q++) {
+        const d = nuaCot * ((q / (MAU - 1)) * 2 - 1);
+        const m = mau(a, dinh[0] + u[0] * t + v[0] * (lech + d), dinh[1] + u[1] * t + v[1] * (lech + d));
+        if (!m) continue;
+        dem++; if (giongDa(m)) da++; if (giongDaBong(m)) bong++;
       }
-    } else lien = 0;
+      if (dem < 4) { het = true; break; }              // cột này ra ngoài ảnh
+      const ti = da / dem, tiBong = bong / dem;
+      if (thua < 0) {
+        if (ti < 0.5) { if (lienT === 0) dauT = t; if (++lienT >= k) thua = dauT; } else lienT = 0;
+      }
+      if (thua >= 0) {
+        if (t > thua) { tongDa += tiBong; soBuoc++; }
+        if (tiBong < 0.15) { if (lienD === 0) dauD = t; if (++lienD >= k) { day = dauD; break; } } else lienD = 0;
+      }
+    }
+    if (thua < 0) { if (het) raNgoai++; continue; }
+    if (thua < cao * 0.01) { tuDinh++; continue; }
+    // vùng giữa hai mốc phải còn thấy da rõ (≥ 20 %) và không dài quá 15 % chiều cao mặt — không thì giữ mốc `thua`
+    const giua = day >= 0 && soBuoc > 0 ? tongDa / soBuoc : 0;
+    cot.push(day > thua && giua >= 0.2 && day - thua <= cao * 0.15 ? day : thua);
   }
-  return null;
+  if (raNgoai * 3 > SO_COT) return null;                // ảnh cắt sát trán → không đoán
+  if (tuDinh * 2 > SO_COT) return null;                 // phần lớn cột đã là tóc ngay đỉnh lưới → tóc mái / che trán: không đoán
+  if (cot.length * 2 < SO_COT) return null;             // không đủ cột thấy chân tóc rõ
+  const dau = trungVi(cot);
+  return { x: (dinh[0] + u[0] * dau) / a.width, y: (dinh[1] + u[1] * dau) / a.height };
 }
 
 /**

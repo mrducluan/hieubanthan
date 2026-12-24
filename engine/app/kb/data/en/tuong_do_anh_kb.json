@@ -56,7 +56,8 @@
    "dong_thuan": "Both readings agree: the Classical Five Shapes ({ten_dong}) and Lillian Bridges' measurement-based grouping ({ten}) point to the {hanh} element.",
    "bo_tro_pha": "The two readings complement each other: the Classical Five Shapes show a blended form, while Lillian Bridges' measurement-based grouping highlights {ten}.",
    "bo_tro": "The two readings complement each other: the Classical Five Shapes lean toward {ten_dong}, while Lillian Bridges' measurement-based grouping highlights {ten} — each adds nuance."
-  }
+  },
+  "canh_bao_chan_toc": "The hairline point was placed by colour detection and you have not adjusted it. A fringe or a photo taken from below makes the forehead measure shorter than it is, so please check the two forehead features below: drag point 1 up to the true hairline and measure again."
  },
  "chi_tay": {
   "go_cung": {
@@ -155,9 +156,9 @@
    "ghi_chu_khong_cv": "the lines, the fullness of the mounts and skin color need you to look at your real hand as well."
   },
   "so_sanh": {
-   "chuyen_dich": "Your left hand (Innate, Prior Heaven) leans toward {ten_t}, while your right hand (Acquired, Later Heaven) leans toward {ten_p}. This shift suggests you have actively trained or adjusted how you act to fit your present surroundings.",
+   "chuyen_dich": "In the photos, your left hand (Innate, Prior Heaven) measures as {ten_t} and your right hand (Acquired, Later Heaven) as {ten_p}. The bones of a person's two hands are almost the same length, so this gap most likely comes from camera angle or finger spread and is not enough to say the hands differ. Retake both hands in the same pose and compare again; real differences between two hands usually show in the lines.",
    "can_xung": "Your two hands have very matched proportions and both belong to the {ten} group. Your natural temperament (Innate, Prior Heaven) and the way you act now (Acquired, Later Heaven) are fairly consistent.",
-   "lech_nhe": "Both hands belong to the {ten} group, with slight differences in palm and finger proportions — a natural adjustment between the base you were born with and your daily habits.",
+   "lech_nhe": "Both hands belong to the {ten} group; the measurements differ slightly, which at this size usually comes from camera angle. Real differences between two hands usually show in the lines, so compare those in the lines section.",
    "nhom_mac_dinh": "balanced",
    "luu_y": "Differences between the two hands measured in photos also depend on camera angle and how far the fingers are spread; photograph both hands in the same pose and the same light. If it looks wrong, retake the photos or check by yourself."
   }

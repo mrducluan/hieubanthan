@@ -59,7 +59,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
               ? "Không nghiêng hẳn về một hành — đa số người là vậy; sách xưa dặn xem theo nét trội nhất."
               : `Dáng mặt mang hành ${TEN_HINH[nh.hinh]}${nh.troi[1] ? `, pha chút ${TEN_HINH[nh.troi[1]]}` : ""}. Chương “Tướng và lá số” đặt hành này cạnh hành lá số Bát tự cần bù.`}
           </p>
-          {Object.values(nh.diem ?? {}).some((d) => d > 0) && (() => {
+          {nh.ve_cot !== false && Object.values(nh.diem ?? {}).some((d) => d > 0) && (() => {
             // MASTER-1c: số nét nghiêng về từng hình — engine đã đếm theo bảng ngũ hình công khai (`ngu_hinh.diem`), web chỉ vẽ cột.
             const cot = (["kim", "moc", "thuy", "hoa", "tho"] as const).map((k) => ({ k, d: nh.diem[k] ?? 0 }));
             const lon = Math.max(...cot.map((x) => x.d), 1);

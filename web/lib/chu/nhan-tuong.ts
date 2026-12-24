@@ -213,6 +213,7 @@ export const CHU_NHAN_TUONG_UI = {
   "gy.xem_ngay": m(G, "Xem bài đọc ngay", "See the reading now"),
   "gy.tra_loi_net": m(G, "Trả lời thêm các nét ảnh không đo được", "Answer the features a photo cannot measure"),
   "gy.badge_roi": m(G, "Ước lượng sắc ảnh · nên kiểm", "Photo estimate · verify"),
+  "gy.badge_chan_toc": m(G, "Theo chân tóc máy dò · nên kiểm", "From auto hairline · verify"),
   "gy.badge_3d": m(G, "Ước lượng 3D · tương đối", "3D estimate · relative"),
   // Tương tác hai chiều: người dùng báo "chưa đúng" và chọn lại từng nét máy đo.
   "gy.chua_dung": m(G, "Chưa đúng — chọn lại", "Not right — change"),
