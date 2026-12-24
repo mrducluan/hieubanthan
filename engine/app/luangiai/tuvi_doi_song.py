@@ -1719,7 +1719,13 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
                   **({"nguoi_quanh": nguoi_quanh} if nguoi_quanh else {}),
                   "tuoi_mu": vh["tuoi_mu"], "ngay_xem": ngay_xem.isoformat(),
                   **dsc.vai_doc(hc.tuoi_tron(sinh["ngay"], ngay_xem)), **kb.meta()}), khai, hc.tuoi_tron(sinh["ngay"], ngay_xem))
-    return loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv", khai) if gon_tre else bc
+    if not gon_tre:
+        return bc
+    bc = loi_cao_tuoi.ap(bc, hc.tuoi_tron(sinh["ngay"], ngay_xem), "tv", khai)
+    from app.luangiai import nam_cua_ban  # noqa: PLC0415
+    hc.dat_cau_mau_khai(bc["chuong"], khai)                  # MP-3b: sau mọi bước đổi lời / bỏ chương (bài từ 60 tuổi)
+    ncb = nam_cua_ban.lap(bc["chuong"], dong, ngay_xem)      # UI-D2: khối đầu bài, chỉ ghép dòng năm đã tính
+    return {**bc, "nam_cua_ban": ncb} if ncb else bc
 
 
 def lap(sinh: dict, ngay_xem: dt.date | None = None, *a, **k) -> dict:

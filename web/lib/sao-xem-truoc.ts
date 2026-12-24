@@ -23,6 +23,7 @@ export const KHOA_CONG_KHAI_SAO2 = new Set<string>([
 /** Các khoá cấp gốc có chứa dữ liệu chương sau — bắt buộc đi qua bộ lọc cắt theo tập chương mở `mo`, không bao giờ chép nguyên. */
 export const KHOA_CAT_RIENG_SAO2 = new Set<string>([
   "chuong", "cot_loi", "thoi_gian_bieu", "luu_y_mang", "nguoi_quanh", "ung_dung_co_dien",
+  "nam_cua_ban",     // UI-D2: khối "Năm … của bạn" — mảng thuộc chương khoá chỉ còn tên (mức + lời + việc bỏ hẳn)
   "thuat_ngu_bai",   // RS-5 PR 3: từ điển thuật ngữ của bài — chỉ giữ mục chương MỞ dùng tới (lib/thuat-ngu-bai.ts)
 ]);
 
@@ -47,7 +48,11 @@ export function catThuatNguBai(bai: unknown, chuongMo: Record<string, unknown>[]
   return Object.fromEntries(Object.entries(bai as Record<string, unknown>).filter(([ma]) => can.has(ma)));
 }
 
-export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T, "chuong"> & { chuong: (ChuongDay | ChuongKhoa)[]; so_khoa: number } {
+/** MP-3c: mùa Tết (1/12 năm trước → mùng 10 Tết, cùng cửa sổ "Kệ theo mùa") khối "Năm … của bạn" mở trọn cho mọi người —
+ *  nơi gọi truyền `moNamCuaBan` (hàm thuần, không tự đọc đồng hồ). */
+export interface TuyChonXemTruoc { moNamCuaBan?: boolean }
+
+export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number, tuyChon: TuyChonXemTruoc = {}): Omit<T, "chuong"> & { chuong: (ChuongDay | ChuongKhoa)[]; so_khoa: number } {
   const n = Math.max(0, Math.min(mienPhi, bc.chuong.length));
   const khoa = bc.chuong.slice(n).map((c): ChuongKhoa => ({
     ma: c.ma, tieu_de: c.tieu_de, khoa: true,
@@ -84,6 +89,21 @@ export function catXemTruoc<T extends BaoCaoDay>(bc: T, mienPhi: number): Omit<T
     o.nguoi_quanh = (bc.nguoi_quanh as Record<string, unknown>[]).map((r) =>
       typeof r.tu_chuong === "string" && mo.has(r.tu_chuong) ? r
         : { ma: r.ma, ten: r.ten, muc: r.muc, nhan_muc: r.nhan_muc, tu_chuong: r.tu_chuong, khoa: true });
+  }
+  // UI-D2: khối "Năm … của bạn" — mức của NĂM là điều đã miễn phí (bản đồ lá số, BD-1b); mức + lời từng mảng thuộc chương
+  // của mảng ấy (dòng mười năm LH-1) → chương còn khoá thì chỉ giữ tên mảng.
+  if (bc.nam_cua_ban && typeof bc.nam_cua_ban === "object") {
+    const nb = bc.nam_cua_ban as Record<string, unknown>;
+    o.nam_cua_ban = {
+      nam: nb.nam, sap_toi: nb.sap_toi, con_ngay: nb.con_ngay, muc: nb.muc, nhan_muc: nb.nhan_muc,
+      mang: (Array.isArray(nb.mang) ? (nb.mang as Record<string, unknown>[]) : []).map((r) =>
+        tuyChon.moNamCuaBan
+          // mùa Tết: giữ mức + lời + việc của mảng; chương của mảng vẫn khoá → gắn cờ để nút "đọc chương" dẫn tới phần mở khoá
+          ? (typeof r.chuong === "string" && mo.has(r.chuong) ? r
+            : { chuong: r.chuong, ten: r.ten, muc: r.muc, nhan_muc: r.nhan_muc, y: r.y, viec: r.viec, chuong_khoa: true })
+          : typeof r.chuong === "string" && mo.has(r.chuong) ? r : { chuong: r.chuong, ten: r.ten, khoa: true }),
+      ...(tuyChon.moNamCuaBan ? { mua_tet: true } : {}),
+    };
   }
   // Chặng 1: khung "Ứng dụng Ngũ hành cổ điển": chỉ mở trọn khi chương nguồn của ĐÚNG mã khung đã mở. Mã chưa có trong
   // `CHUONG_NGUON_UNG_DUNG` (kể cả mã mới thêm sau này) MẶC ĐỊNH KHOÁ — chỉ giữ tiêu đề + nguyên tắc ưu tiên.

@@ -1,5 +1,6 @@
 // /pricing.md & /goi-xem.md — Bảng giá & chính sách Sao dạng Markdown động cho AI / LLM Agent.
 // Đọc đúng nguồn dữ liệu thật của máy chủ (GOI_XEM, dsGoiSao, dangThuSao, giaLuanGiaiSao, layCauHinh) để không bao giờ lệch giá.
+import { CHUONG_MIEN_PHI_MAC_DINH, chuongMienPhiCho } from "@/lib/chuong-mien-phi";
 import { layCauHinh } from "@/lib/cau-hinh";
 import { GOI_XEM, baCachTra } from "@/lib/goi-xem";
 import { dangThuSao, giaLuanGiaiSao } from "@/lib/luan-giai-sao";
@@ -14,7 +15,7 @@ export async function taoPricingMd(): Promise<string> {
   const [goi, giaChung, mienPhi, giaCau, hvBat, hvGia, hvSao, hvCau, ...theoGoi] = await Promise.all([
     dsGoiSao(),
     giaLuanGiaiSao().catch(() => 99),
-    so<number>("luan_giai.chuong_mien_phi", 1),
+    so<number>("luan_giai.chuong_mien_phi", CHUONG_MIEN_PHI_MAC_DINH),
     so<number>("sao.hoi.gia", 5),
     so<boolean>("sao.hoi_vien.bat", false),
     so<number>("sao.hoi_vien.gia_vnd", 399000),
@@ -39,7 +40,7 @@ export async function taoPricingMd(): Promise<string> {
     "",
     "## Nguyên tắc miễn phí",
     "",
-    `- Toàn bộ công cụ lập lá số, tra cứu thần số học, gieo quẻ Kinh Dịch, đo hướng nhà, xem chỉ tay, lịch âm dương, thư viện kiến thức và ${mienPhi > 0 ? `${mienPhi} chương đầu của mọi luận giải` : "phần tổng quan"} đều **miễn phí**, không cần tài khoản.`,
+    `- Toàn bộ công cụ lập lá số, tra cứu thần số học, gieo quẻ Kinh Dịch, đo hướng nhà, xem chỉ tay, lịch âm dương, thư viện kiến thức và ${mienPhi > 0 ? `${mienPhi} chương đầu của mỗi bài luận giải (bài ngắn 4 chương: ${chuongMienPhiCho(mienPhi, 4)} chương)` : "phần tổng quan"} đều **miễn phí**, không cần tài khoản.`,
     dangThu
       ? `- Các chương chuyên sâu của Luận giải toàn bộ mở bằng **Sao** (mức chuẩn: ${uuDaiChung ? `${uuDaiChung.gia} Sao trong đợt ưu đãi, giá thường ${giaChung} Sao` : `${giaChung} Sao`}).`
       : "- **Hiện tại mọi bài luận giải toàn bộ đang mở miễn phí** trong giai đoạn hiện hành — người dùng chưa cần nạp Sao.",

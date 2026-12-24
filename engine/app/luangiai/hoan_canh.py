@@ -246,6 +246,55 @@ def dat_hoan_canh_mau(chuong_ds: list[dict], k: dict) -> None:
             return
 
 
+# MP-3b: câu trả lời thẳng MIỄN PHÍ theo điều người đọc tự khai — (chương, mã câu) thử lần lượt; câu đã ẩn theo hoàn cảnh
+# (`sap_cau`) hoặc chương không còn trong bài thì lấy lựa chọn kế tiếp. Chỉ là bảng chọn, không có lời.
+_CAU_THEO_KHAI = {
+    "tinh_trang": {
+        "doc_than": (("tinh_cam", "som_muon"), ("tinh_cam", "nguoi_ay")),
+        "hen_ho": (("tinh_cam", "nguoi_ay"), ("tinh_cam", "som_muon")),
+        "ket_hon": (("tinh_cam", "hanh_phuc"), ("tinh_cam", "nguoi_ay")),
+        "co_doi": (("tinh_cam", "hanh_phuc"), ("tinh_cam", "nguoi_ay")),
+        "ly_hon": (("tinh_cam", "som_muon"), ("tinh_cam", "hanh_phuc")),
+        "tung_ket_hon": (("tinh_cam", "som_muon"), ("tinh_cam", "hanh_phuc")),
+        "goa": (("quan_he", "quy_nhan"), ("gia_dinh", "con_cai")),
+    },
+    "cong_viec": {
+        "di_hoc": (("su_nghiep", "hoc_hanh"),),
+        "lam_cong": (("su_nghiep", "chu_hay_cong"), ("tien_bac", "kinh_doanh")),
+        "kinh_doanh": (("tien_bac", "kinh_doanh"), ("quan_he", "lam_an_chung")),
+        "tim_viec": (("su_nghiep", "trai_nghe"), ("su_nghiep", "di_xa")),
+        "nghi_huu": (("tien_bac", "giu_tien"), ("gia_dinh", "con_cai")),
+    },
+    "con_cai": {
+        "chua_co": (("gia_dinh", "con_cai"),),
+        "con_nho": (("gia_dinh", "con_cai"),),
+        "con_lon": (("gia_dinh", "con_cai"),),
+    },
+}
+_THU_TU_CAU_KHAI = ("tinh_trang", "cong_viec", "con_cai")
+
+
+def dat_cau_mau_khai(chuong_ds: list[dict], k: dict) -> None:
+    """MP-3b — chương 1 (miễn phí) chép thêm MỘT câu trả lời thẳng hợp điều người đọc tự khai (đã kết hôn → câu về hôn nhân,
+    tự kinh doanh → câu kinh doanh hay làm lương…). Chỉ chép câu ĐÃ dựng (cùng lời, cùng `ma_mau` — mã không mang điều khai),
+    không dựng lời mới; khác câu mẫu D1; đầu ra không mang giá trị đã khai. Không khai gì → không có."""
+    if not chuong_ds:
+        return
+    chuong_ds[0].pop("cau_mau_khai", None)
+    if not k:
+        return
+    da = chuong_ds[0].get("cau_mau") or {}
+    for khoa in _THU_TU_CAU_KHAI:
+        for ch, ma in (_CAU_THEO_KHAI[khoa].get(k.get(khoa) or "") or ()):
+            goc = next((c for c in chuong_ds if c.get("ma") == ch and c.get("luan_hoi")), None)
+            if not goc or goc is chuong_ds[0] or (da.get("tu_chuong") == ch and da.get("ma") == ma):
+                continue
+            t = next((x for x in goc["luan_hoi"].get("tra_loi") or () if x.get("ma") == ma and not x.get("it_lien_quan")), None)
+            if t:
+                chuong_ds[0]["cau_mau_khai"] = {**t, "tu_chuong": ch, "ten_chuong": goc.get("tieu_de", "")}
+                return
+
+
 # ------------------------------------------------------------------ HC-2b: cả bài đọc theo điều tự khai
 _KHOA_KHAI = ("tinh_trang", "con_cai", "cong_viec")
 

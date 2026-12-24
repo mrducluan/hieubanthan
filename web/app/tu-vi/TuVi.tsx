@@ -6,6 +6,7 @@
 //  Tầng 4: Thiên Bàn 12 cung 4×4 + Chi tiết cung & Bản đồ Trợ lực
 //  Tầng 5: Lưu nguyệt 12 tháng + Sub-tab 4 công cụ chuyên sâu + Cách cục & Sách xưa
 //  Tầng 6: Hỏi đáp chuyên sâu chiếm trọn chiều ngang ở cuối trang.
+import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { caoDinhTren } from "@/lib/thanh-mang";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
@@ -314,6 +315,10 @@ export function TuVi() {
                   onChonThang={xemThangLuuNguyet}
                 />
               </div>
+
+              {/* UI-D2: hỏi hoàn cảnh ngay sau khối tổng quan, trước mọi chương (bài tự đọc lại khi lưu) — không hỏi khi đang
+                  xem lá số người thân. Đặt sau Gương soi để lối tắt mảng vẫn nằm trong màn đầu điện thoại. */}
+              {laSo && !nt && <HoiHoanCanhNhanh moDun="tuvi" />}
 
               {/* TẦNG 2: Luận giải đời thường trọn bộ 13 chương + Cổng Mở Khoá 69 Sao & Hội Viên Năm */}
               {laSo && !nt && (

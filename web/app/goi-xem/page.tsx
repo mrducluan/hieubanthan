@@ -2,6 +2,7 @@
 // Phương án B: gói nằm ngay trong trang công cụ của từng mảng (cổng Sao tại chỗ), trang này là MỘT nơi đặt lẻ ↔ gói ↔ hội
 // viên cạnh nhau. Mọi con số đọc từ đúng nguồn máy chủ dùng khi trừ Sao / tạo đơn (cau_hinh, goi_sao). Báo cáo nào chưa thu
 // Sao thì ghi "Đang miễn phí", không bày giá (UX-NM). Gạch giá + đếm ngược CHỈ khi có đợt ưu đãi thật đang chạy (UD-1, lib/uu-dai.ts); không so với đơn vị khác (Luật QC).
+import { CHUONG_MIEN_PHI_MAC_DINH, chuongMienPhiCho } from "@/lib/chuong-mien-phi";
 import type { Metadata } from "next";
 import Link from "@/components/khung/Lien";
 import { ArrowRight, Check, Gift, Sparkles } from "lucide-react";
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const so = <T,>(k: string, md: T) => layCauHinh<T>(k).catch(() => md);
   const [nd, goi, giaChung, mienPhi, chaoMung, moiBan, duocMoi, giaCau, hvBat, hvGia, hvSao, hvCau, ...theoGoi] = await Promise.all([
-    layNoiDungTrang(DUONG), dsGoiSao(), giaLuanGiaiSao().catch(() => 99), so<number>("luan_giai.chuong_mien_phi", 1),
+    layNoiDungTrang(DUONG), dsGoiSao(), giaLuanGiaiSao().catch(() => 99), so<number>("luan_giai.chuong_mien_phi", CHUONG_MIEN_PHI_MAC_DINH),
     so<number>("sao.thuong.chao_mung", 10), so<number>("sao.thuong.moi_ban", 20), so<number>("sao.thuong.duoc_moi", 20),
     so<number>("sao.hoi.gia", 5), so<boolean>("sao.hoi_vien.bat", false), so<number>("sao.hoi_vien.gia_vnd", 399000),
     so<number>("sao.hoi_vien.sao_thang", 15), so<number>("sao.hoi_vien.cau_hoi_nam", 1),
@@ -51,7 +52,7 @@ export default async function Page() {
   const banMoi = soBanCanMoi(giaChung - chaoMung, moiBan);
   const h1 = nd.dau.h1 ?? "Gói xem luận giải: chọn theo điều bạn đang cần biết";
   const hoiDap = [
-    { hoi: "Xem ở Hiểu Bản Thân có mất tiền không?", dap: `Lá số, quẻ, hướng nhà, lịch, kiến thức và chương đầu của mọi luận giải luôn miễn phí, không cần tài khoản. ${dangThu ? "Các chương sau của Luận giải toàn bộ mở bằng Sao." : "Hiện các chương sau cũng đang miễn phí."}` },
+    { hoi: "Xem ở Hiểu Bản Thân có mất tiền không?", dap: `Lá số, quẻ, hướng nhà, lịch, kiến thức và ${mienPhi > 1 ? `${mienPhi} chương đầu` : "chương đầu"} của mỗi bài luận giải luôn miễn phí, không cần tài khoản. ${dangThu ? "Các chương sau của Luận giải toàn bộ mở bằng Sao." : "Hiện các chương sau cũng đang miễn phí."}` },
     { hoi: "Sao là gì, mua rồi có hết hạn không?", dap: "Sao là điểm dùng trong Hiểu Bản Thân để mở Luận giải toàn bộ và hỏi thêm câu khi hết lượt miễn phí. Sao bạn mua không hết hạn. Sao không đổi ra tiền và không chuyển cho người khác." },
     { hoi: "Mở một luận giải rồi có xem lại được không?", dap: "Được, mãi mãi. Đã mở bằng Sao thì báo cáo của đúng người đó (cùng ngày, giờ sinh, giới tính) mở luôn cho tài khoản của bạn: quay lại hôm nào cũng đọc, đổi trường phái hay cách xem cũng không trừ thêm. Riêng báo cáo Thời gian tới tính theo từng năm." },
     { hoi: "Tôi nên mua lẻ, mua gói hay hội viên?", dap: "Chỉ muốn đọc một báo cáo của mình: gói một lần xem là đủ. Muốn đọc hai, ba mảng hoặc xem cho người thân: gói nhiều lần xem rẻ hơn mỗi lần. Đọc nhiều báo cáo trong năm cho cả nhà: hội viên năm mở mọi luận giải trong 365 ngày." },
@@ -67,7 +68,7 @@ export default async function Page() {
       <p className="eyebrow">Gói xem · bảng giá</p>
       <h1 className="mt-2 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">{h1}</h1>
       <p className="mt-3 max-w-2xl text-fg-muted">
-        {nd.dau.loiDan ?? "Mỗi gói là một bài luận giải viết riêng từ ngày giờ sinh của bạn. Lá số và chương đầu luôn miễn phí: đọc thử, thấy đúng với mình rồi mới mở phần còn lại."}
+        {nd.dau.loiDan ?? `Mỗi gói là một bài luận giải viết riêng từ ngày giờ sinh của bạn. Lá số và ${mienPhi > 1 ? `${mienPhi} chương đầu` : "chương đầu"} luôn miễn phí: đọc thử, thấy đúng với mình rồi mới mở phần còn lại.`}
       </p>
       {!dangThu && (
         <p className="the-tot mt-4 flex items-start gap-2 rounded-2xl border px-4 py-3 text-fg" data-testid="goi-xem-mien-phi">
@@ -96,7 +97,7 @@ export default async function Page() {
                 <p className="mt-3 flex flex-wrap items-baseline gap-x-2" data-testid="gia-goi-xem">
                   {p.thu ? <>
                     {ud ? <GiaUuDai u={ud} /> : <span className="inline-flex items-center gap-1 font-serif text-2xl font-semibold"><Sparkles className="size-4 text-amber-500" aria-hidden /><span className="chu-sao">{p.gia} Sao</span></span>}
-                    <span className="text-xs text-fg-muted">{g.chuong ? `${g.chuong} chương · ${mienPhi > 0 ? `${mienPhi} chương đầu miễn phí` : "xem trước tiêu đề"}` : ""}</span>
+                    <span className="text-xs text-fg-muted">{g.chuong ? `${g.chuong} chương · ${chuongMienPhiCho(mienPhi, g.chuong) > 0 ? `${chuongMienPhiCho(mienPhi, g.chuong)} chương đầu miễn phí` : "xem trước tiêu đề"}` : ""}</span>
                   </> : <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2.5 py-0.5 text-sm font-semibold text-[rgb(var(--tot-chu))]">{g.maGia ? "Đang miễn phí" : "Miễn phí"}</span>}
                 </p>
                 <Link href={g.duong} className="mt-3 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-gold/60 px-4 text-sm font-medium text-gold hover:bg-gold/10">

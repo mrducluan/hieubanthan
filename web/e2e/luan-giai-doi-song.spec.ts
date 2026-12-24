@@ -247,12 +247,13 @@ test("điện thoại 360px: không cuộn ngang, dòng thời gian dọc", asyn
   await expect(page.getByText("Bạn đang ở đây")).toHaveCount(1);
   const rong = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(rong[0]).toBeLessThanOrEqual(rong[1]!);
-  // Kiểm chứng: hai nút một hàng chia đôi, cao ≥ 44px (Trục 1, báo cáo UX mục 5).
+  // Kiểm chứng (UI-D2): hai nút nhỏ một hàng canh phải — hình 32px, vùng chạm ≥ 44px (lớp `vung-cham`), không tràn màn hình.
   const nut = page.getByTestId("lg-cot-loi").getByTestId("kiem-chung").first().getByRole("button");
   const [n0, n1] = [await nut.nth(0).boundingBox(), await nut.nth(1).boundingBox()];
   expect(Math.abs(n0!.y - n1!.y)).toBeLessThan(2);
-  expect(n0!.height).toBeGreaterThanOrEqual(44);
-  expect(Math.abs(n0!.width - n1!.width)).toBeLessThan(2);
+  expect(n0!.height).toBeGreaterThanOrEqual(32);
+  expect(await nut.nth(0).evaluate((e) => parseFloat(getComputedStyle(e, "::after").height))).toBeGreaterThanOrEqual(44);
+  expect(n1!.x + n1!.width).toBeLessThanOrEqual(360);
   for (const id of ["lg-cot-loi", "lg-muc-luc", "dong-thoi-gian"]) {
     const b = await page.getByTestId(id).boundingBox();
     expect(b!.x + b!.width).toBeLessThanOrEqual(360);
@@ -416,6 +417,9 @@ test("Trục 1 điện thoại: thanh 'Chương x/13' dính dưới thanh đầu
   await moBaoCao(page);
   const thanh = page.getByTestId("lg-thanh-chuong");
   // UX v3 M2: chấm màu mức có chú thích; mục lục đầu báo cáo đang trên màn hình → thanh dính CHƯA hiện (một mục lục).
+  // UI-D2: chương 1 đứng trước mục lục → thanh dính hiện từ khi cuộn qua đầu chương 1; ở đầu báo cáo thì chưa hiện.
+  await page.getByTestId("luan-giai-toan-bo").getByRole("heading", { level: 2 }).scrollIntoViewIfNeeded();
+  await expect(thanh).toBeHidden();
   const ml = page.getByTestId("lg-muc-luc");
   await ml.scrollIntoViewIfNeeded();
   await expect(ml.getByTestId("lg-chu-thich-muc")).toBeVisible();
@@ -424,9 +428,8 @@ test("Trục 1 điện thoại: thanh 'Chương x/13' dính dưới thanh đầu
   await expect(ml.getByRole("link")).toHaveCount(0);
   await ml.getByTestId("lg-muc-luc-nut").click();
   await expect(ml.getByRole("link").locator(".cham-muc").first()).toHaveAttribute("title", /Thuận lợi|Cân bằng|Cần lưu ý/);
-  await expect(thanh).toBeHidden();
   await page.getByTestId(`lg-chuong-${BC.chuong[0]!.ma}`).getByTestId("tom-tat").scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 400);
+  await page.mouse.wheel(0, 900);     // qua hẳn mốc đầu chương 1 (mốc sát mép thì thanh mục lục nhanh lùi đi làm trang xê dịch)
   await expect(thanh).toBeVisible();
   await expect(thanh.getByTestId("lg-chuong-x")).toContainText("/13");
   await expect.poll(async () => (await thanh.boundingBox())!.y).toBeGreaterThanOrEqual(60);
@@ -441,8 +444,8 @@ test("Trục 1 điện thoại: thanh 'Chương x/13' dính dưới thanh đầu
   await expect(thanh.getByTestId("lg-chuong-x")).toContainText("6/13");
   const rong = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(rong[0]).toBeLessThanOrEqual(rong[1]!);
-  // Cuộn ngược lên mục lục đầu báo cáo → thanh dính ẩn lại.
-  await ml.evaluate((e) => e.scrollIntoView({ block: "start" }));
+  // Cuộn ngược lên đầu báo cáo (trên chương 1) → thanh dính ẩn lại.
+  await page.getByTestId("luan-giai-toan-bo").evaluate((e) => e.scrollIntoView({ block: "start" }));
   await expect(thanh).toBeHidden();
 });
 

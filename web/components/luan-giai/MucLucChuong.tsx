@@ -117,7 +117,9 @@ function useDaCuonQua(ref: RefObject<HTMLElement | null>): boolean {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") { setQua(true); return; }
-    const io = new IntersectionObserver(([e]) => {
+    // Cuộn nhanh: một lượt báo có thể mang NHIỀU mục (vào rồi ra) — trạng thái hiện tại là mục CUỐI (đọc mục đầu thì thanh ẩn nhầm).
+    const io = new IntersectionObserver((ds) => {
+      const e = ds.at(-1);
       if (e) setQua(!e.isIntersecting && e.boundingClientRect.top < (e.rootBounds?.top ?? 64));
     }, { rootMargin: "-64px 0px 0px 0px" });
     io.observe(el);
