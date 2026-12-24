@@ -15,7 +15,7 @@ export default function LoiTrang({ error, reset }: { error: Error & { digest?: s
       <p className="mt-3 text-fg-muted">Lỗi đã được ghi lại để sửa. Hồ sơ của bạn vẫn còn nguyên trên máy.</p>
       <div className="mt-6 flex justify-center gap-2">
         <Button onClick={reset}><RotateCw aria-hidden /> Thử lại</Button>
-        <Button asChild variant="secondary"><Link href="/ban-than">Về hồ sơ</Link></Button>
+        <Button asChild variant="secondary"><Link href="/hom-nay#ve-toi">Về hồ sơ</Link></Button>
       </div>
     </div>
   );

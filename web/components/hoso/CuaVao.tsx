@@ -75,7 +75,7 @@ function ChaoLai({ hoSo }: { hoSo: HoSo }) {
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         <Button asChild size="lg"><Link href={dg("/hom-nay")}>{c("cua_vao.nut_hom_nay")} <ArrowRight aria-hidden /></Link></Button>
         <Button asChild size="lg" variant="outline">
-          <Link href={en ? "/en/numerology" : "/ban-than"}>{en ? "My numerology" : c("cua_vao.nut_ho_so")}</Link>
+          <Link href={en ? "/en/numerology" : "/hom-nay#ve-toi"}>{en ? "My numerology" : c("cua_vao.nut_ho_so")}</Link>
         </Button>
       </div>
 
