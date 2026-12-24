@@ -164,7 +164,7 @@ def test_viec_72_gio_lay_dung_linh_vuc_va_chieu_la():
     c = _ch(_bc(), "viec_nen_lam")
     noi = [h["noi_dung"] for h in c["hop"]]
     mong = {v["id"]: kb.la()[v["id"]]["viec_lv"]["n" if v["nguoc"] else "x"]["cong_viec"] for v in LA_ANH}
-    chung = {kb.la()[v["id"]]["viec"] for v in LA_ANH}
+    chung = {tr._viec_la(kb.la()[v["id"]], v["nguoc"]) for v in LA_ANH}      # MASTER-1: lá Ẩn Phụ ngược dùng việc của chiều ngược
     assert noi and any(x in mong.values() for x in noi)
     # DUYET-9: câu việc theo lĩnh vực đã nói ở chương Câu chuyện / Câu trả lời thì không lặp — trải bài ít lá bù bằng câu
     # việc chung của lá (mã không mang lĩnh vực)
@@ -175,7 +175,8 @@ def test_viec_72_gio_lay_dung_linh_vuc_va_chieu_la():
 
 def test_viec_72_gio_khong_cau_hoi_giu_viec_chung():
     c = _ch(_bc(cau=None), "viec_nen_lam")
-    assert all(h["noi_dung"] == kb.la()[h["la"]["id"]]["viec"] for h in c["hop"])
+    nguoc = {v["id"]: v["nguoc"] for v in LA_ANH}
+    assert all(h["noi_dung"] == tr._viec_la(kb.la()[h["la"]["id"]], nguoc[h["la"]["id"]]) for h in c["hop"])
 
 
 # ------------------------------------------------------------------ nghiêng theo Waite

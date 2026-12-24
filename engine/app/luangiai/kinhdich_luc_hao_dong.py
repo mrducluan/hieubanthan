@@ -9,6 +9,8 @@ Chuẩn hóa theo khuôn chung `can_cu_sach.py`:
   không chèn dòng `can_cu` (lặp lại khung)."""
 from __future__ import annotations
 
+import re
+
 from app.calc import luc_hao as lh
 from app.kb import kinhdich_kb
 from app.kb.loi import L
@@ -100,6 +102,17 @@ def _loc_ve(lt: dict, ten_lt: str, chu_de: str | None) -> dict:
     return ra
 
 
+_VE_CO_DIEU_KIEN = re.compile(r"vượng|strong|prosperous", re.I)
+
+
+def _dung_than_manh(d: dict) -> bool:
+    """Hào dụng thần đang mạnh: nguyệt lệnh vượng / tướng, hoặc gộp tháng + ngày ra "vượng". Chỉ trả False khi BIẾT hào yếu."""
+    vt = d.get("vi_tri") or []
+    if not vt:          # không có dữ kiện hào (dụng thần ẩn / nơi gọi không truyền) → không kết luận là yếu
+        return True
+    return any(h.get("nguyet_lenh") in ("vượng", "tướng") or h.get("tong") == "vượng" for h in vt)
+
+
 def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None, chu_de: str | None = None) -> None:
     """Gắn khung có cấu trúc `thuc_chien_luu_y` (cả bản Việt lẫn bản Anh — lời qua bản phủ `en/`). Không thêm dòng
     `can_cu`: web đã vẽ khung này (dấu hiệu · nghĩa · hai mặt · ứng kỳ · nguồn), dòng chữ chỉ lặp lại nó.
@@ -110,7 +123,13 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None, chu_de: str 
     tc: dict = {}
     lt = (tc_kb.get("luc_than_thuc_chien") or {}).get(d.get("ten") or "")
     if lt:
-        tc["dung_than"] = _loc_ve(lt, d.get("ten") or "", chu_de)
+        ve = _loc_ve(lt, d.get("ten") or "", chu_de)
+        # MASTER-1: vế thuận của lục thân là câu CÓ ĐIỀU KIỆN ("Thê Tài vượng tướng … là tượng có nguồn thu"). Chỉ đưa ra khi
+        # hào dụng thần của CHÍNH quẻ này đang vượng / tướng theo tháng hoặc mạnh sau khi gộp ngày — trước đó quẻ có Thê Tài
+        # "tử" theo tháng vẫn hiện câu "Thê Tài vượng tướng" dưới nhãn "Mặt thuận lợi".
+        if "mat_tich_cuc" in ve and _VE_CO_DIEU_KIEN.search(ve["mat_tich_cuc"]) and not _dung_than_manh(d):
+            ve = {k: v for k, v in ve.items() if k != "mat_tich_cuc"}
+        tc["dung_than"] = ve
     nt = (tc_kb.get("nguyen_tac") or {}).get(ma_nt) if ma_nt else None
     if nt and nt.get("theo_loai") and que:
         # Một mã cho hai loại quẻ (Lục Xung / Lục Hợp) nhưng lời phải đúng loại của CHÍNH quẻ này — không giảng Lục Xung

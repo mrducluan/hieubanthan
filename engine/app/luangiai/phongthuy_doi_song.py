@@ -117,17 +117,22 @@ def _trach_ban(nha: dict, do: float | None, huong: str | None, nam_xem: int | No
     nam_xay, uoc = _nam_xay(nha)
     if not nam_xay:
         return None
+    the_quai = False
     if nha.get("toa"):
         toa = nha["toa"]
     elif do is not None:
-        toa = hk.son_tu_do((do + 180) % 360)["son"]
+        # MASTER-1: một bộ tính với bàn Huyền Không cùng trang (`/v1/phongthuy/huyen-khong`), Mặt bằng (MB-1), "Đứng giữa nhà"
+        # (VT-1): lưng nhà lệch tâm sơn quá 3° thì lập THẾ QUÁI. Trước đó bài "Nhà của bạn" luôn lập hạ quái nên cùng một
+        # ngôi nhà, cùng một trang mà hai khối đọc hai cặp sao khác nhau ở phía cửa.
+        s_toa = hk.son_tu_do((do + 180) % 360)
+        toa, the_quai = s_toa["son"], s_toa["canh_bao"] == "kiem_huong"
     elif huong:
         q = _CUNG_QUAI[pt.DOI[huong]]
         toa = hk.QUAI[q][2][1][0]                   # sơn giữa (thiên nguyên) của quái toạ
     else:
         return None
     try:
-        b = hk.trach_ban(int(nam_xay), toa)
+        b = hk.trach_ban(int(nam_xay), toa, the_quai=the_quai)
     except ValueError:
         return None
     cung = {c["cung"]: c for c in b["cung"]}

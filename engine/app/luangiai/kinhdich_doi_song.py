@@ -538,7 +538,23 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
             # TK-2: bài từ «Tiêu Thị Dịch Lâm» của quẻ bản → quẻ biến (nguyên văn, lớp học thuật; bài có chữ nặng không trả)
             "dich_lam": _dich_lam(que),
             "y_dinh_chung": _y_dinh_chung(ma), "goi_mo": _goi_mo(ma),
+            # MASTER-1: lối sang trang kiến thức của CHÍNH quẻ bản ("gieo được quẻ này khi hỏi một việc: đọc thế nào", ví dụ
+            # đời thường, bảng sáu hào) — trước đó bài đọc không có đường nào dẫn tới 64 trang quẻ.
+            "trang_que": _trang_que(que),
             "mot_que_mot_viec": kb.mau("mot_que_mot_viec"), **kb.meta()}
+
+
+def _trang_que(que: dict) -> dict | None:
+    from app.kb import trang  # noqa: PLC0415
+    from app.luangiai import hom_nay  # noqa: PLC0415
+    so = (que.get("quai_ban") or {}).get("so_king_wen")
+    ten = (hom_nay._kb_que().get(str(so)) or {}).get("ten") if so else None
+    if not ten:
+        return None
+    if ngon_ngu.la_viet():
+        return {"so": so, "duong": f"/kinh-dich/que/que-{so}-{trang._slug(ten)}"}
+    from app.kb import slug_en  # noqa: PLC0415
+    return {"so": so, "duong": f"/kinh-dich/que/{slug_en.tinh('que', so)}"}
 
 
 def _dich_lam(que: dict) -> dict | None:

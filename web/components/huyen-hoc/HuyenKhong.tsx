@@ -26,6 +26,8 @@ const SON_24: [string, string][] = [
 
 interface YCap {
   ma: string; ten: string; y: string; muc: string; hop_cho: string; luu_y: string;
+  trang_thai_son?: string; trang_thai_huong?: string;
+  hop_dat_nuoc?: boolean; khong_dat_nuoc?: boolean;
   hop_thap?: boolean;
   linh_vuc?: Record<string, string>;
   an_toan?: string[];
@@ -152,7 +154,14 @@ export function HuyenKhong() {
     ],
   } : null;
 
-  const tt = (n: number) => ban?.trang_thai_sao.find((x) => x.sao === n)?.trang_thai ?? "tử";
+  // MASTER-1: màu sao theo vận ĐANG ĐI. `trang_thai_sao` của engine tính theo vận XÂY (nhà vận 8: sao 8 vẫn tô "vượng" dù
+  // dòng trên nói đọc theo vận 9); trạng thái theo vận đang đi engine đã trả ở từng cung (`y_cap.trang_thai_son/huong`).
+  const ttNay = new Map<number, string>();
+  for (const c of ban?.cung ?? []) {
+    if (c.y_cap?.trang_thai_son) ttNay.set(c.son, c.y_cap.trang_thai_son);
+    if (c.y_cap?.trang_thai_huong) ttNay.set(c.huong, c.y_cap.trang_thai_huong);
+  }
+  const tt = (n: number) => ttNay.get(n) ?? ban?.trang_thai_sao.find((x) => x.sao === n)?.trang_thai ?? "tử";
   return (
     <section aria-labelledby="tieu-de-hk" className="glass space-y-5 rounded-2xl p-5 sm:p-6">
       <div className="flex items-start gap-3">
@@ -271,8 +280,8 @@ export function HuyenKhong() {
             {ban.cung.filter((c) => c.luoi[0] === hang).sort((a, b) => a.luoi[1] - b.luoi[1]).map((c) => {
               const laToa = c.cung === ban.toa.quai, laHuong = c.cung === ban.huong.quai;
               const laThanhMon = Boolean(
-                (ban.thanh_mon?.chinh.dung_duoc && ban.thanh_mon.chinh.cung === c.cung) ||
-                (ban.thanh_mon?.phu.dung_duoc && ban.thanh_mon.phu.cung === c.cung),
+                (tmNay?.chinh.dung_duoc && tmNay.chinh.cung === c.cung) ||
+                (tmNay?.phu.dung_duoc && tmNay.phu.cung === c.cung),   // MASTER-1: nhãn theo vận đang đi, khớp khối chữ bên dưới
               );
               const dangChon = chonCung === c.cung;
               // Nhãn đọc màn hình chỉ nêu lớp đang hiện (lớp đang ẩn không đọc ra).
@@ -342,6 +351,46 @@ export function HuyenKhong() {
                     <span className="text-fg-muted">{yc.luu_y}</span>
                   </div>
                 </div>
+                {yc.linh_vuc && Object.keys(yc.linh_vuc).length > 0 && (
+                  <div data-testid="hk-linh-vuc">
+                    <p className="eyebrow">{t("hk.lv_td")}</p>
+                    <dl className="mt-1.5 space-y-1.5 text-xs">
+                      {(["tien_bac", "cong_viec", "gia_dao", "suc_khoe", "tam_ly"] as const).filter((k) => yc.linh_vuc?.[k]).map((k) => (
+                        <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-2">
+                          <dt className="font-medium text-fg">{t(`hk.lv.${k}`)}</dt>
+                          <dd className="leading-relaxed text-fg-muted">{yc.linh_vuc![k]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+                {yc.nam_chu_y && (yc.nam_chu_y.chu_dong.length > 0 || yc.nam_chu_y.thuan.length > 0) && (
+                  <div data-testid="hk-nam-chu-y">
+                    <p className="eyebrow">{t("hk.nam_td")}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {[...yc.nam_chu_y.chu_dong.map((n) => [n, "c"] as const), ...yc.nam_chu_y.thuan.map((n) => [n, "t"] as const)]
+                        .sort((a, b) => a[0] - b[0]).map(([n, k]) => (
+                          <span key={n} title={t(k === "c" ? "hk.nam_chu_dong" : "hk.nam_thuan")}
+                            className={cn("rounded-full border px-2 py-0.5 text-xs tabular-nums",
+                              k === "c" ? "border-[rgb(var(--chuy)/0.4)] bg-[rgb(var(--chuy)/0.1)] text-[rgb(var(--chuy-chu))]" : "border-jade/40 bg-jade/10 text-jade")}>
+                            {n}
+                          </span>
+                        ))}
+                    </div>
+                    <p className="mt-1.5 text-xs text-fg-muted">
+                      <span className="text-[rgb(var(--chuy-chu))]">●</span> {t("hk.nam_chu_dong")} · <span className="text-jade">●</span> {t("hk.nam_thuan")}. {t("hk.nam_ghi")}
+                    </p>
+                  </div>
+                )}
+                {(yc.hop_dat_nuoc || yc.khong_dat_nuoc) && (
+                  <p className="text-xs text-fg-muted" data-testid="hk-nuoc">{t(yc.hop_dat_nuoc ? "hk.nuoc_hop" : "hk.nuoc_khong", { van: String(ban.van_nay ?? ban.van) })}</p>
+                )}
+                {yc.an_toan && yc.an_toan.length > 0 && (
+                  <div className="rounded-lg border border-line/60 bg-surface/40 p-2.5 text-xs" data-testid="hk-an-toan">
+                    <span className="font-medium text-fg">{t("hk.an_toan")}: </span>
+                    <span className="text-fg-muted">{yc.an_toan.join(" ")}</span>
+                  </div>
+                )}
                 {yc.sach_ghi && (
                   <div className="rounded-lg border border-line/70 bg-bg/60 p-3 text-xs space-y-1">
                     <p className="font-medium text-gold">{en ? "Classical text:" : "Sách xưa ghi:"}</p>
@@ -359,6 +408,9 @@ export function HuyenKhong() {
               <p className="eyebrow">{t("hk.cuc_td", { x: tn("cuc_hk", ban.cuc_ten) })}</p>
               <p className="mt-2">{ban.cuc_y.y}</p>
               <p className="mt-2 text-fg-muted">{t("hk.goi_y", { x: ban.cuc_y.goi_y })}</p>
+              {doiVan && ban.cuc !== "ngoai_bon_cuc" && (
+                <p className="mt-2 text-xs text-fg-faint" data-testid="hk-cuc-luc-xay">{t("hk.cuc_luc_xay", { van: String(ban.van), van_nay: String(ban.van_nay) })}</p>
+              )}
             </div>
             <div className="rounded-xl border border-line/70 bg-bg/40 p-4 text-sm">
               <p className="eyebrow">{t("hk.to_hop")}</p>

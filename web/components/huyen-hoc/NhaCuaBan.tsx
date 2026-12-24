@@ -212,6 +212,7 @@ function BaoCaoNha({ bc, soSanh, onDaXuLy, onHoanTac, dang }: {
   const maus = [...bc.cot_loi, ...bc.chuong.flatMap((c) => c.hop)].map((h) => h.ma_mau).filter((x): x is string => Boolean(x));
   const tyLe = useTyLe(maus);
   const { c: t, en } = useChuPT();
+  const daNeu = new Set(bc.cot_loi.map(khoaHop));
   return (
     <KiemChungBai.Provider value={{ tyLe, phai: PHAI_DOI_SONG.phongthuy! }}>
     <article className="space-y-8 border-t border-line/70 pt-5" data-testid="bao-cao-nha">
@@ -278,7 +279,7 @@ function BaoCaoNha({ bc, soSanh, onDaXuLy, onHoanTac, dang }: {
           </a>
         ))}
       </nav>
-      {bc.chuong.map((c, i) => <ChuongNha key={c.ma} c={c} so={i + 1} huongNha={bc.da_tinh.huong_nha} />)}
+      {bc.chuong.map((c, i) => <ChuongNha daNeu={daNeu} key={c.ma} c={c} so={i + 1} huongNha={bc.da_tinh.huong_nha} />)}
       <SachXuaNoi ds={bc.sach_xua} moDun="phongthuy" tieuDe={en ? "What the classics say about your home" : "Sách xưa nói gì về nhà của bạn"}
         moTa={en ? "Passages from the Yangzhai Shishu that match your trigram and the people you live with. The English lines are our editors' summaries; open any card to see the original." : "Câu chép trong Dương Trạch Thập Thư ứng với đúng mệnh của bạn và người cùng nhà. Lời Việt là phần tóm ý của ban biên tập; bấm vào từng câu để xem nguyên văn."} />
       {bc.goi_mo && !en && <GoiMoCheo goiMo={bc.goi_mo} moDun="phongthuy" />}
@@ -313,7 +314,9 @@ function TheoYDinhKhoi({ t }: { t: TheoYDinh }) {
   );
 }
 
-function ChuongNha({ c, so, huongNha }: { c: Chuong; so: number; huongNha?: string | null }) {
+const khoaHop = (h: Hop) => h.ma_mau ?? `${h.tieu_de}|${h.noi_dung ?? ""}`;
+
+function ChuongNha({ c, so, huongNha, daNeu }: { c: Chuong; so: number; huongNha?: string | null; daNeu: Set<string> }) {
   const [nhom, setNhom] = useState(0);
   const [theoChiPhi, setTheoChiPhi] = useState(false);
   const hanhDong = theoChiPhi && c.hanh_dong_chi_phi ? c.hanh_dong_chi_phi : c.hanh_dong;
@@ -330,7 +333,12 @@ function ChuongNha({ c, so, huongNha }: { c: Chuong; so: number; huongNha?: stri
       {c.cau_hoi && <p className="mt-0.5 text-xs text-fg-faint">{c.cau_hoi}</p>}
       {c.tom_tat && <p className={cn("mt-2 leading-relaxed", c.thieu ? "rounded-xl border border-dashed border-line px-4 py-2.5 text-sm text-fg-muted" : "text-lg text-fg")} data-testid="nha-tom-tat">{c.tom_tat}</p>}
       {c.hop.length > 0 && (
-        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">{c.hop.map((h, k) => <HopNoiBat key={`${h.loai}-${k}`} hop={h} />)}</div>
+        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+          {/* MASTER-1: hộp đã hiện ở "Điều quan trọng nhất" không in lại nguyên văn trong chương (trước: ba hộp lặp hai lần). */}
+          {c.hop.map((h, k) => daNeu.has(khoaHop(h))
+            ? <p key={`${h.loai}-${k}`} className="rounded-xl border border-dashed border-line/60 px-3 py-2 text-sm text-fg-muted md:col-span-2" data-testid="nha-hop-da-neu">{t("nc.da_neu", { x: h.tieu_de })}</p>
+            : <HopNoiBat key={`${h.loai}-${k}`} hop={h} />)}
+        </div>
       )}
       {c.phong && c.phong.length > 0 && (
         <div className="mt-3 flex flex-wrap items-start gap-4">

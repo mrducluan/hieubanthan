@@ -2,6 +2,7 @@
 // NT-1 — hiển thị bài đọc "Gương mặt của bạn": bản đồ mặt tô theo mức engine đã chấm (+ vùng lưu niên năm nay sáng) bên
 // cạnh báo cáo khuôn doi_song_1 (dùng chung BaoCaoDoiSongView: hộp nổi bật, "Đúng với mình", "Vì sao nói vậy", mục lục).
 // Component thuần: nhận `bc`, không gọi engine. Bấm một vùng → cuộn tới chương nói về vùng đó.
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useMemo, useState } from "react";
 import { ghi } from "@/lib/do-luong";
 import { Printer } from "lucide-react";
@@ -22,7 +23,12 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
   const [chon, setChon] = useState<VungMat | null>(null);
   const [moCa, setMoCa] = useState(false);
   const nhanVung = useMemo(() => Object.fromEntries(Object.values(boVi).map((b) => [b.vung, b.ten])), [boVi]);
-  const namNay = bc.chuong.find((c) => c.ma === "nam_nay")?.luu_nien?.nam_nay ?? null;
+  const luuNien = bc.chuong.find((c) => c.ma === "nam_nay")?.luu_nien ?? null;
+  const namNay = luuNien?.nam_nay ?? null;
+  // MASTER-1: dải bốn năm (năm nay + ba năm tới) — engine đã tính `toi`, trước đó web chỉ dùng `nam_nay`.
+  const daiNam = namNay ? [namNay, ...(luuNien?.toi ?? [])].filter((x) => x && typeof x.nam === "number") : [];
+  const [namXem, setNamXem] = useState<number | null>(null);
+  const viXem = daiNam.find((x) => x.nam === namXem) ?? null;
   const nh = bc.da_tinh.ngu_hinh;
   // Chương đầu tiên có hộp thuộc vùng được bấm → cuộn tới (hộp mang `vung` do engine gắn).
   const chuongCuaVung = (v: string) => bc.chuong.find((c) => !c.khoa && (c.hop ?? []).some((h) => (h as { vung?: string }).vung === v))?.ma ?? null;
@@ -39,7 +45,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
   return (
     <div data-testid="bao-cao-nhan-tuong">
       <div className="glass mb-8 grid gap-5 rounded-2xl p-4 sm:p-6 lg:grid-cols-[18rem_1fr] lg:items-center">
-        <BanDoMat en={en} muc={bc.da_tinh.ban_do} sang={namNay?.vung ? [namNay.vung] : []} chon={chon} onChon={bam} nhan={nhanVung}
+        <BanDoMat en={en} muc={bc.da_tinh.ban_do} sang={[(viXem ?? namNay)?.vung].filter((x): x is string => Boolean(x)) as VungMat[]} chon={chon} onChon={bam} nhan={nhanVung}
           ghiChu={namNay ? (en ? <span>{t("bc.nam_nay")} <b className="text-fg">{namNay.ten_bo_vi}</b>{namNay.nhan_ben} {t("bc.tuoi_mu", { tuoi: String(namNay.tuoi) })}</span>
             : <span>Năm nay nhìn vào <b className="text-fg">{namNay.ten_bo_vi}</b>{namNay.nhan_ben} (tuổi mụ {namNay.tuoi})</span>) : undefined} />
         <div>
@@ -70,6 +76,32 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
               <p className="mt-1 leading-relaxed">{namNay.bai_ca.y}</p>
               <p lang="zh-Hant" className="mt-1 font-serif text-fg-muted">«{namNay.bai_ca.han}»</p>
               <p className="mt-1 text-xs text-fg-faint">{t("bc.bai_ca_ghi")}</p>
+            </div>
+          )}
+          {daiNam.length > 1 && (
+            <div className="mt-3" data-testid="dai-luu-nien">
+              <p className="text-xs text-fg-muted">{t("bc.dai_nam_td")}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label={t("bc.dai_nam_td")}>
+                {daiNam.map((x, i) => (
+                  <button key={x.nam} type="button" aria-pressed={viXem?.nam === x.nam} data-testid="nut-nam-luu-nien"
+                    onClick={() => { setNamXem(viXem?.nam === x.nam ? null : x.nam!); ghi("chart_interacted", { mo_dun: "nhantuong", kind: "luu_nien_nam", muc: String(i) }); }}
+                    className={`min-h-[44px] rounded-full border px-3 text-sm tabular-nums transition motion-reduce:transition-none ${viXem?.nam === x.nam ? "border-gold bg-gold/15 text-fg" : "border-line/70 text-fg-muted hover:border-gold/60"}`}>
+                    {t("bc.dai_nam_nut", { nam: String(x.nam), tuoi: String(x.tuoi) })}{i === 0 ? ` (${t("bc.dai_nam_nay")})` : ""}
+                  </button>
+                ))}
+              </div>
+              {viXem && (
+                <div className="mt-2 rounded-lg border border-line/60 bg-bg/40 px-3 py-2 text-sm" data-testid="nam-luu-nien-chi-tiet" aria-live="polite">
+                  <p className="leading-relaxed text-fg">{t("bc.dai_nam_o", { nam: String(viXem.nam), tuoi: String(viXem.tuoi), ten: viXem.ten, bo_vi: viXem.ten_bo_vi ?? "", ben: viXem.nhan_ben ?? "" })}</p>
+                  {viXem.bai_ca && (
+                    <>
+                      <p className="mt-1 leading-relaxed text-fg-muted">{viXem.bai_ca.y}</p>
+                      <p className="mt-1 text-fg-muted"><ChuHan>{`«${viXem.bai_ca.han}»`}</ChuHan></p>
+                      <p className="mt-1 text-xs text-fg-faint">{viXem.bai_ca.sach} — {viXem.bai_ca.ten_bai}. {t("bc.bai_ca_ghi")}</p>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           )}
           {bc.da_tinh.phuong_tay_bridges && (
