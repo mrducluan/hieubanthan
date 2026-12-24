@@ -27,6 +27,8 @@ THU_TU_HUONG = (1, 8, 3, 4, 9, 2, 7, 6)          # Bắc → Đông Bắc → �
 GIO_CHAM = ("ngu_bat_ngo", "phuc_ngam", "phan_ngam")
 # Cửa đứng yên / lật ngược: cả giờ đều có, sách chỉ gọi tên (không bảo tránh) → nhắc ở "lưu ý giờ", KHÔNG hạ mức giờ.
 GIO_NHAC = ("cua_phuc_ngam", "cua_phan_ngam")
+# KM-KV: việc sách có câu riêng về Không Vong (cầu tiền «空亡終不得», mời người «所請方不落空亡») — hướng trống xếp sau.
+VIEC_TRONG = ("ky_ket", "thu_no", "gap_go", "hoa_giai")
 HIEM = ("thien_don", "dia_don", "nhan_don")
 _XEP = {"thuan": 0, "binh": 1, "cham": 2}
 
@@ -107,6 +109,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     ten_gio, khung = km.CHI[chi_gio], khung_gio(chi_gio)
     cua_so, sao_so, than_kb, muc_kb = kb.cua_theo_so(), kb.sao_theo_so(), kb.phan("than"), kb.phan("muc")
 
+    trong = kc.cung_khong(ban["tuan_khong"])
     huong = []
     for k in THU_TU_HUONG:
         o = ban["cung"][k]
@@ -144,6 +147,8 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
             "tom": kb.mau("huong_thuan").format(phuong=_h(o["phuong"]), cua=cua["ten"], tom=cua["tom"].lower()),
             "can_cu": can_cu,
         }
+        if k in trong:                                    # KM-KV: chỉ đánh dấu — mức của hướng không đổi
+            muc_huong["khong_vong"] = True
         from app.ngon_ngu import la_viet  # noqa: PLC0415
         if la_viet():
             from app.kb import tuong_hoc_dot4_kb  # noqa: PLC0415
@@ -179,7 +184,18 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         "cach_dung": kb.mau("cach_dung"), "ranh_gioi": kb.mau("ranh_gioi"),
     }
     kq["gio"]["muc_nhan"] = kb.phan("muc_gio")[kq["gio"]["muc"]]
-    kq["cau_ket"] = _cau_ket_ban(huong, cach_gio)
+    # KM-KV: việc sách ghi hợp giờ «Bàn đứng yên / lật ngược» (mức giờ vẫn «nên chậm») + hướng trống của giờ.
+    pc = kb.phan("cach")
+    hop_sach = [{"ma": c["ma"], "ten": pc[c["ma"]]["ten"], "loi": pc[c["ma"]]["hop"]["loi"], "viec": pc[c["ma"]]["hop"]["viec"]}
+                for c in cach_gio if pc[c["ma"]].get("hop")]
+    if hop_sach:
+        kq["gio"]["hop_sach"] = hop_sach
+    kv, ds = kb.phan("khong_vong"), _ds_h(km.QUE[k][1] for k in trong)
+    kq["khong_vong"] = {
+        "ten": kv["ten"], "chi": list(ban["tuan_khong"]), "phuong": [km.QUE[k][1] for k in trong],
+        "loi": kv["loi"].format(gio=_g(ten_gio), ds=ds), "nen": kv["nen"], "sach": kb.loi_sach(kv["sach"]),
+        "can_cu": kv["can_cu"].format(tuan=tn.ten("giap_tu", ban["tuan_thu"]), chi=", ".join(_g(c) for c in ban["tuan_khong"]), ds=ds)}
+    kq["cau_ket"] = kb.cau_ket([kv["sach"]]) if not _cau_ket_ban(huong, cach_gio) else _cau_ket_ban(huong, cach_gio)
     if huong_hop is not None:
         for h in huong:
             h["hop_menh"] = h["phuong"] in hop
@@ -211,7 +227,26 @@ def _chon_huong(doc: dict, viec: str) -> dict | None:
     ung = [h for h in doc["huong"] if h["cua"]["ma"] in uu_tien and h["muc"] != "cham"]
     if not ung:
         return None
-    return min(ung, key=lambda h: (_XEP[h["muc"]], not h["noi_bat"], uu_tien.index(h["cua"]["ma"])))
+    ne = viec in VIEC_TRONG                               # KM-KV: cùng mức thì hướng không trống trước
+    return min(ung, key=lambda h: (_XEP[h["muc"]], ne and bool(h.get("khong_vong")), not h["noi_bat"],
+                                   uu_tien.index(h["cua"]["ma"])))
+
+
+def _viec_trong(viec: str, phuong: str) -> dict | None:
+    """Lời nhắc + câu sách khi hướng gợi cho một việc cầu tiền / hẹn người là hướng trống của giờ."""
+    for nhom in kb.phan("khong_vong")["viec"].values():
+        if viec in nhom["ap"]:
+            return {"loi": nhom["loi"].format(phuong=_h(phuong)), "sach": kb.sach_cau(nhom["sach"])}
+    return None
+
+
+def _gio_sach(doc: dict, viec: str) -> str | None:
+    """Giờ «Bàn đứng yên» mà sách ghi đúng việc này («惟宜斂財貨» ↔ Thu hồi): lời riêng, không tính là giờ thuận."""
+    g = doc["gio"]
+    for hs in g.get("hop_sach") or []:
+        if viec in hs["viec"]:
+            return kb.mau("viec_gio_sach").format(gio=_g(g["chi"]), khung=g["khung"], cach=hs["ten"], loi=hs["loi"])
+    return None
 
 
 def _huong_vua(doc: dict, viec: str) -> dict | None:
@@ -237,8 +272,13 @@ def _doc_viec(doc: dict, viec: str) -> dict:
     g = doc["gio"]
     ra = {"ma": viec, "ten": v["ten"], "mo_ta": v["mo_ta"], "ranh_gioi": v.get("ranh_gioi"),
           **({"sach": kb.sach_cau(v.get("sach"))} if v.get("sach") else {}), **_chuyen_nghia(v)}
+    if (gs := _gio_sach(doc, viec)):                      # lời riêng của giờ; hướng (nếu có) vẫn trả để web tô la bàn
+        ra |= {"gio_sach": gs}
+        return {**ra, "co": False, "loi": gs, **({"phuong": h["phuong"], "cung": h["cung"], "muc": h["muc"]} if h else {})}
     if h is None:
         return {**ra, "co": False, "loi": kb.mau("viec_khong").format(gio=_g(g["chi"]), khung=g["khung"])}
+    if h.get("khong_vong") and viec in VIEC_TRONG:
+        ra["khong_vong"] = _viec_trong(viec, h["phuong"])
     kem = kb.mau("kem_ky").format(ky=_ds_can(h["ky"])) if h["ky"] and h["noi_bat"] else ""
     if h["muc"] == "thuan":
         loi = kb.mau("viec_co").format(dong_tu=v["dong_tu"], gio=_g(g["chi"]), khung=g["khung"], phuong=_h(h["phuong"]),
@@ -262,7 +302,7 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
              huong_hop: list[str] | None = None) -> dict:
     """Mười ba khung giờ của một ngày: mức của giờ, hướng thuận, thế hiếm; có `viec` thì thêm các giờ hợp việc ấy."""
     hop = _kiem_huong_hop(huong_hop)
-    gio, tot, vua = [], [], []
+    gio, tot, vua, sach = [], [], [], []
     for t, khung in moc_gio(ngay):
         ban = km.lap_ban(t, utc=utc, phep=phep, gio_ty=gio_ty)
         d = doc_gio(ban)
@@ -270,15 +310,19 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
                "can_chi": d["gio"]["can_chi"], "muc": d["gio"]["muc"], "muc_nhan": d["gio"]["muc_nhan"],
                "huong_thuan": d["huong_thuan"], "noi_bat": [h["phuong"] for h in d["huong"] if h["noi_bat"]],
                "hiem": d["hiem"], "luu_y": [c["ten"] for c in d["cach_gio"] if c["ma"] in GIO_CHAM],
-               "cuc": {"am_duong": ban["am_duong"], "cuc": ban["cuc"]},
+               "cuc": {"am_duong": ban["am_duong"], "cuc": ban["cuc"]}, "khong_vong": d["khong_vong"]["phuong"],
                # KM-LUOI: mức + cửa của cả tám hướng trong giờ (thứ tự Bắc → Tây Bắc) — web vẽ bảng "hướng này, giờ nào"
                # mà không phải gọi 13 lượt `/ban`. Cùng mức với bài đọc từng giờ (một bộ tính).
                "huong_muc": [{"phuong": h["phuong"], "muc": h["muc"], "cua": h["cua"]["ten"], "noi_bat": h["noi_bat"]}
                              for h in d["huong"]]}
         if viec:
             h = _chon_huong(d, viec)
-            if h is not None and h["muc"] == "thuan":
-                muc["viec"] = {"phuong": h["phuong"], "cua": h["cua"]["ten"], "noi_bat": h["noi_bat"], "ky": h["ky"]}
+            if (gs := _gio_sach(d, viec)):
+                if "05" <= muc["luc"][:2] < "23":
+                    sach.append({"chi": muc["chi"], "khung": khung, "luc": muc["luc"], "loi": gs})
+            elif h is not None and h["muc"] == "thuan":
+                muc["viec"] = {"phuong": h["phuong"], "cua": h["cua"]["ten"], "noi_bat": h["noi_bat"], "ky": h["ky"],
+                               **({"khong_vong": True} if h.get("khong_vong") and viec in VIEC_TRONG else {})}
                 tot.append(muc)
             elif "05" <= muc["luc"][:2] < "23" and (hv := _huong_vua(d, viec)):
                 vua.append({"chi": muc["chi"], "khung": khung, "luc": muc["luc"], "phuong": hv["phuong"], "cua": hv["cua"]["ten"],
@@ -307,6 +351,10 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
                                   for m in tot[:4]]}
         # Danh sách RIÊNG (không trộn vào `gio_tot`): Cẩm nang khai trương, Cố vấn, thông báo chỉ lấy giờ thật thuận.
         kq["viec"]["gio_vua"] = vua[:2]
+        # KM-KV: giờ «Bàn đứng yên» sách ghi đúng việc này — danh sách riêng thứ hai, cũng không trộn vào `gio_tot`.
+        kq["viec"]["gio_sach"] = sach[:2]
+        if sach:
+            kq["viec"]["loi_sach_gio"] = kb.mau("viec_gio_sach_dau")
         if vua:
             kq["viec"]["loi_vua"] = kb.mau("viec_gio_vua").format(cua=vua[0]["cua"])
         if not tot:

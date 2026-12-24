@@ -196,3 +196,19 @@ mọi mảng + hỏi đáp tra kho**, thứ tự Kỳ Môn → Kinh Dịch → B
   khuyên đầu tư hay pháp lý (test chặn "đánh bại, tiêu diệt, chắc chắn thắng, trả thù…").
 - **Tiếp theo**: Kinh Dịch (Tăng San Bốc Dịch có nhiều chương chinh chiến; quẻ Sư, Đồng Nhân…), rồi Bát tự (Thất Sát, Dương
   Nhận), Tử vi (Thất Sát, Phá Quân) — mỗi mảng thêm khái niệm của sách mình vào cùng kho; hỏi đáp tra kho theo cụm từ đời nay.
+
+## 11. KM-KV — hướng trống (Không Vong) và việc hợp giờ «Bàn đứng yên» (2026-12-24)
+
+- **Hướng trống**: `calc/ky_mon_cach.cung_khong` đổi hai chi Không Vong của tuần giờ (`ban.tuan_khong`) sang cung hậu thiên
+  (Tý Khảm · Sửu Dần Cấn · Mão Chấn · Thìn Tỵ Tốn · Ngọ Ly · Mùi Thân Khôn · Dậu Đoài · Tuất Hợi Càn) → mỗi giờ 1–2 hướng.
+  Câu sách (kho `ky_mon_co_kim_do_thu`): «空亡為孤對衝為虛如甲子旬孤戌亥虛巳辰» (thiên 諸格); cầu tiền «空亡終不得» (占得財);
+  mời người «所請方不落空亡得日干格者來» (請人來否). Dùng tuần của GIỜ («惟有時孤最驗» — Phù Ứng Kinh).
+- **Luật**: chỉ đánh dấu, **mức hướng và mức giờ không đổi**. Riêng bốn việc có câu sách (Buôn bán – ký kết, Thu hồi, Gặp gỡ,
+  Họp mặt – hoà giải): cùng mức thì hướng không trống được chọn trước; chỉ còn hướng trống thì vẫn gợi, kèm lời nhắc + câu sách.
+  Phía «hư» (đối xung) và phép «背孤擊虛» là phép bày trận — không ra lời. Câu mất đồ, bắt người, giấc mơ có chữ Không Vong
+  không dùng (chiêm đoán sự việc).
+- **Giờ «Bàn đứng yên»** («此時不宜用兵惟宜斂財貨»): việc Thu hồi có lời riêng + danh sách RIÊNG `viec.gio_sach` (≤ 2 giờ thức);
+  giờ ấy vẫn «nên chậm», không vào `gio_tot` (Cẩm nang, Cố vấn, thông báo không đổi). **Giờ «Bàn lật ngược»**
+  («惟利恤民散倉廩之事»): có lời "hợp đem cho, quyên góp, thanh lý", chưa gắn việc nào trong 11 việc.
+- Đo 60 ngày (780 giờ): 34 % giờ có lời sách của bàn đứng yên / lật ngược; 9 % lượt chọn hướng của bốn việc đổi hướng.
+

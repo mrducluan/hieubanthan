@@ -58,6 +58,21 @@ CACH = {
 }
 
 
+# Mười hai chi trên tám cung ngoài (hậu thiên): Tý Khảm · Sửu Dần Cấn · Mão Chấn · Thìn Tỵ Tốn · Ngọ Ly · Mùi Thân Khôn ·
+# Dậu Đoài · Tuất Hợi Càn.
+CUNG_CHI = {"Tý": 1, "Sửu": 8, "Dần": 8, "Mão": 3, "Thìn": 4, "Tỵ": 4, "Ngọ": 9, "Mùi": 2, "Thân": 2, "Dậu": 7, "Tuất": 6, "Hợi": 6}
+
+
+def cung_khong(chi_khong: list[str]) -> list[int]:
+    """Cung «trống» của giờ: cung chứa hai chi Không Vong của tuần giờ («空亡為孤», vd «甲子旬孤戌亥» → Càn).
+    Giữ thứ tự hai chi, bỏ trùng (hai chi cùng một cung → một cung)."""
+    ra: list[int] = []
+    for c in chi_khong:
+        if CUNG_CHI[c] not in ra:
+            ra.append(CUNG_CHI[c])
+    return ra
+
+
 def _mot(ma: str, cung: int | None = None, **them) -> dict:
     return {"ma": ma, "loai": CACH[ma]["loai"], "pham_vi": CACH[ma]["pham_vi"], **({"cung": cung} if cung else {}), **them}
 

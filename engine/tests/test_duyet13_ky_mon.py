@@ -83,7 +83,7 @@ def test_cau_viec_neu_dung_nguyen_nhan():
     for d in _bai():
         for viec in kb.phan("viec"):
             v = doc._doc_viec(d, viec)
-            if v.get("muc") != "binh":
+            if v.get("muc") != "binh" or v.get("gio_sach"):      # KM-KV: giờ đứng yên × việc sách ghi → lời riêng
                 continue
             h = next(x for x in d["huong"] if x["phuong"] == v["phuong"])
             loi = v["loi"]

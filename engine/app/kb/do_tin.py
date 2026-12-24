@@ -75,7 +75,8 @@ SO: dict[str, dict] = {
         "than": {"muc": "tom_y_co_thu",
                  "ghi_chu": "Đợt 3A (5/8 thần có câu sách): 4 thần câu Cổ Kim Đồ Thư + Trực Phù câu Cảnh Hựu Độn Giáp Phù Ứng Kinh (kho ky_mon_phu_ung_tong_tong, chưa so bản in); Đằng Xà, Câu Trần, Chu Tước chưa có câu định nghĩa riêng nên giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"},
         "viec": {"muc": "tom_y_co_thu",
-                 "ghi_chu": "Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"}}},
+                 "ghi_chu": "Đợt 3A (2/11 việc có câu sách: ky_ket, tinh_tam, câu Kỳ Môn Độn Giáp Thống Tông, kho ky_mon_phu_ung_tong_tong, chưa so bản in); di_xa, giay_to, gap_go, hoa_giai, thu_no không mang câu riêng vì câu sách của chúng gần trùng câu cửa / câu khái niệm hiện cùng khối; 4 việc quản trị hiện đại giữ lời biên tập (tests/test_ky_mon_phu_ung_nguon.py)"},
+        "khong_vong": {"muc": "bien_tap", "ghi_chu": "KM-KV 2026-12-24: ba câu sách khớp kho ky_mon_co_kim_do_thu (tests/test_ky_mon_trong_dung_yen.py); lời đời thường + `cach.phuc_ngam.hop`, `cach.phan_ngam.hop` máy viết theo uỷ quyền, chủ dự án chưa đọc"}}},
     "ky_mon_bi_kip_cuu_don.json": {"mang": "kymon", "muc": "tom_y_co_thu",
                                    "ghi_chu": "Cửu Độn: lời đời thường tóm ý theo Kỳ Môn Độn Giáp Bí Kíp Đại Toàn q.21 (kho chưa có sách này để kiểm; riêng Thần Độn theo Diễn Nghĩa q.2); câu sách đi kèm "
                                               "(`sach_ghi`) là nguyên văn Độn Giáp Diễn Nghĩa quyển 2, khớp kho nguồn don_giap_dien_nghia.json "

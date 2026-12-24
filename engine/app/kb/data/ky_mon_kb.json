@@ -772,6 +772,12 @@
     "ham_y": "Nên chú ý: giờ này hợp thu về hơn là mở ra.",
     "viec": "Chốt một khoản cần thu hoặc dọn một việc tồn; chưa khởi việc mới.",
     "sat": true
+   },
+   "hop": {
+    "loi": "Sách ghi giờ này chỉ hợp thu gom tiền của, hàng hoá: nhắc khoản cần thu, chốt sổ, gom đồ về. Cả bàn đứng yên nên không cần chọn hướng.",
+    "viec": [
+     "thu_no"
+    ]
    }
   },
   "phan_ngam": {
@@ -790,6 +796,10 @@
     "ham_y": "Nên chú ý: việc khởi trong giờ này dễ đổi chiều.",
     "viec": "Lịch hẹn quan trọng thì xác nhận lại một lần; hợp đem cho, quyên góp, thanh lý.",
     "sat": true
+   },
+   "hop": {
+    "loi": "Sách ghi giờ này chỉ lợi việc giúp người, mở kho phát ra: đem cho, quyên góp, thanh lý đồ cũ. Việc cần giữ nguyên như đã hẹn thì chờ giờ sau.",
+    "viec": []
    }
   },
   "cua_phuc_ngam": {
@@ -1188,6 +1198,63 @@
    "linh_vuc": "kinh_doanh"
   }
  },
+ "khong_vong": {
+  "ten": "Hướng trống",
+  "han": "空亡",
+  "dieu_kien": "Mười giờ tính từ một giờ Giáp chỉ dùng mười trong mười hai chi; hai chi còn thiếu ứng với phía trống của giờ.",
+  "loi": "Giờ {gio}, phía {ds} đang «trống»: việc cần người khác đáp lại ở phía này dễ hụt, hẹn dễ không thành.",
+  "nen": "Thu tiền, bàn giá, hẹn người thì chọn hướng khác hoặc giờ khác; việc tự mình làm thì không cần kiêng.",
+  "can_cu": "Giờ thuộc tuần {tuan}, thiếu hai chi {chi} — ứng với phía {ds}.",
+  "sach": {
+   "han": "空亡為孤對衝為虛",
+   "am": "Không vong vi cô đối xung vi hư",
+   "y": "Phía không vong gọi là «cô», phía đối xung với nó gọi là «hư».",
+   "nhom": "B",
+   "chu_de": "tong_quan",
+   "nguon": "ky_mon_co_kim_do_thu",
+   "ham_y": "Nên chú ý: phía trống của giờ không hợp việc cần người khác đáp lại.",
+   "viec": "Việc cần người đáp lại thì chọn một hướng khác hoặc một giờ khác.",
+   "sat": true
+  },
+  "viec": {
+   "tien": {
+    "ap": [
+     "ky_ket",
+     "thu_no"
+    ],
+    "loi": "Hướng {phuong} giờ này là phía trống — sách dặn cầu tiền ở phía trống thì khó được. Dời được thì chọn giờ khác.",
+    "sach": {
+     "han": "空亡終不得",
+     "am": "Không vong chung bất đắc",
+     "y": "gặp không vong thì rốt cuộc không được khoản đang cầu.",
+     "nhom": "B",
+     "chu_de": "tien_bac",
+     "nguon": "ky_mon_co_kim_do_thu",
+     "ham_y": "Nên chú ý: cầu tiền về phía trống dễ hụt.",
+     "viec": "Khoản cần thu hoặc buổi bàn giá thì hẹn về một hướng khác, hoặc dời sang giờ khác.",
+     "sat": true
+    }
+   },
+   "nguoi": {
+    "ap": [
+     "gap_go",
+     "hoa_giai"
+    ],
+    "loi": "Hướng {phuong} giờ này là phía trống — sách xem việc mời người thì cần phía mời không trống. Nên xác nhận lại lịch hẹn trước khi đi.",
+    "sach": {
+     "han": "所請方不落空亡得日干格者來",
+     "am": "Sở thỉnh phương bất lạc không vong đắc nhật can cách giả lai",
+     "y": "phía mình mời mà không rơi vào không vong, lại được cách của can ngày, thì người ấy đến.",
+     "nhom": "B",
+     "chu_de": "ban_be",
+     "nguon": "ky_mon_co_kim_do_thu",
+     "ham_y": "Nên chú ý: hẹn người về phía trống thì dễ lỡ hẹn.",
+     "viec": "Nhắn xác nhận giờ và chỗ hẹn một lần trước khi đi.",
+     "sat": true
+    }
+   }
+  }
+ },
  "mau": {
   "cach_dung": "Hướng tính từ chỗ bạn đang đứng (nhà, chỗ làm). «Về phía» nghĩa là đi về hướng ấy, hẹn ở chỗ nằm về hướng ấy, hoặc ngồi quay mặt về hướng ấy khi làm việc.",
   "ranh_gioi": "Đây là nhịp gợi ý theo sách Kỳ Môn xưa — một cách chọn giờ và hướng, không phải dự báo việc sẽ xảy ra. Quyết định vẫn là của bạn.",
@@ -1216,6 +1283,8 @@
   "hop_co": "Giờ {gio}, hướng {ds} vừa là hướng hợp mệnh của bạn vừa đang thuận — nên ưu tiên phía này.",
   "hop_khong": "Giờ {gio} chưa có hướng nào vừa hợp mệnh của bạn vừa thuận. Việc cần chọn hướng thì xem khung giờ khác trong ngày.",
   "hop_ngay_co": "Các khung giờ dưới đây có hướng vừa hợp mệnh của bạn vừa thuận theo bàn của giờ.",
-  "hop_ngay_khong": "Hôm nay không có khung giờ nào có hướng vừa hợp mệnh của bạn vừa thuận; việc thường ngày vẫn làm bình thường."
+  "hop_ngay_khong": "Hôm nay không có khung giờ nào có hướng vừa hợp mệnh của bạn vừa thuận; việc thường ngày vẫn làm bình thường.",
+  "viec_gio_sach": "Giờ {gio} ({khung}) ở thế «{cach}». {loi}",
+  "viec_gio_sach_dau": "Sách ghi riêng cho việc này ở giờ «Bàn đứng yên» — không tính là giờ thuận, không cần chọn hướng:"
  }
 }
