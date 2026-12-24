@@ -16,7 +16,9 @@
 - [ ] Mở `/phong-thuy` với nhà của anh: bàn Huyền Không màu sao theo vận 9; bấm một ô thấy lĩnh vực, mười năm tới, đặt nước, chăm nhà.
 - [ ] Mở `/kinh-dich`, gieo một quẻ: khung Lục Hào có "Hào đại diện cho việc bạn hỏi"; cuối bài có link sang trang quẻ.
 - [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; 5,9 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
-- [ ] Chọn việc tiếp trong bảy đề xuất ở cuối `docs/soat/2026-12-master-1.md`.
+- [x] Các đề xuất còn tồn — em đã làm ở MASTER-1c (sao tháng từng phía, hộp Lập xuân năm tới, dải ba cách đọc quẻ, lá của ngày theo lĩnh vực, năm cột ngũ hình, Lục Hào thêm tuyệt / hoá mộ / hoá tuyệt / hoá phá).
+- [ ] Mở `/phong-thuy`, bấm một ô trên bàn Huyền Không: có "Ba tháng tới ở phía này". Mở `/tarot`, lật lá của ngày: có từ khoá + các nút lĩnh vực.
+- [ ] Còn lại chưa làm: hai tay cạnh nhau (chỉ tay) và số đo ảnh trong bài Nhân tướng — cần ảnh thật để thử; khối "cục lúc xây ↔ vận đang đi" cho nhà ở — cần lời KB mới.
 - [ ] Phần đo chỉ tay trên ảnh em chưa thử được (máy phiên không có ảnh bàn tay thật) — nhờ anh thử trên điện thoại.
 ## HN-HOI — ô "định làm gì, đang thắc mắc gì" dẫn tới nơi có lời giải (2026-12-24)
 

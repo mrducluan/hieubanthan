@@ -202,6 +202,8 @@ export const CHU_KINH_DICH_UI = {
   "dq.dich_lam_chan": m(DQ, "Thơ cổ, chưa có bản dịch của ban biên tập — để tham khảo và tự ngẫm, không phải lời đoán và không đổi lời đọc quẻ ở trên.",
     "An old verse, not yet translated by our editors — for reference and reflection; it is not a prediction and does not change the reading above."),
   "dq.ba_cach": m(DQ, "Ba cách đọc cùng một quẻ ({n})", "Three ways to read the same hexagram ({n})"),
+  "dq.dai_td": m(DQ, "Cùng quẻ này, mỗi cách đọc thấy:", "The same hexagram, read each way:"),
+  "dq.dai_khac": m(DQ, "Các cách đọc chưa cùng chiều. Hệ thống không chọn thay bạn — mở \"Ba cách đọc\" bên dưới để xem vì sao.", "The readings do not point the same way. We do not pick for you — open \"Three ways to read\" below to see why."),
   "dq.dang_dung": m(DQ, "đang dùng", "in use"),
   "dq.cot_hao": m(DQ, "Hào", "Line"),
   "dq.cot_luc_than": m(DQ, "Lục thân", "Relation"),

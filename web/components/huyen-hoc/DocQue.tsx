@@ -127,6 +127,17 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
         )}
       </div>
       {!anKetLuan && <p className="text-lg leading-relaxed text-fg" data-testid="ket-luan">{dq.ket_luan}</p>}
+      {cac.length >= 2 && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-fg-muted" data-testid="ba-cach-dai">
+          <span>{c("dq.dai_td")}</span>
+          {cac.map((k) => (
+            <span key={k} className="inline-flex items-center gap-1.5" data-phai-dai={k}>
+              <span className={cn(k === gn.chinh && "font-semibold text-fg")}>{tenPhai(k)}</span><ChipMuc muc={gn[k]!.muc} nhan={gn[k]!.nhan} />
+            </span>
+          ))}
+          {dq.tra_loi?.khac_chieu && dq.tra_loi.khac_chieu.length > 0 && <span className="basis-full text-[rgb(var(--chuy-chu))]" data-testid="ba-cach-khac">{c("dq.dai_khac")}</span>}
+        </div>
+      )}
       {dq.hop.length > 0 && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {dq.hop.map((h, i) => <HopNoiBat key={`${h.loai}-${i}`} hop={h} thuatNgu={thuatNgu} />)}

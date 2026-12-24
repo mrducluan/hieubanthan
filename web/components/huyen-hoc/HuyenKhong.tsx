@@ -52,6 +52,8 @@ interface Ban {
   trang_thai_sao: { sao: number; ten: string; trang_thai: string }[];
   sao_y: Record<string, { hanh: string; y_vuong: string; y_suy: string }>;
   luu_nien: { nam: number; tam: number; sao_tam: string; cung: Record<string, number> };
+  /** MASTER-1c: sao tháng của ba tháng tiết tới ở từng cung (engine tính + chấm mức; web chỉ vẽ). */
+  luu_nguyet?: { nam: number; thang: number; chi_thang: string; tu_ngay: string; cung: Record<string, { sao: number; muc: string; nhan_muc: string; y: string }> }[];
   luu_y: string; canh_bao: { loai: string; chi_tiet: string }[];
   phep: "ha_quai" | "the_quai";
   the_tinh?: Record<"son" | "huong", { goc: number; the: number; thuan: boolean }>;
@@ -380,6 +382,24 @@ export function HuyenKhong() {
                     <p className="mt-1.5 text-xs text-fg-muted">
                       <span className="text-[rgb(var(--chuy-chu))]">●</span> {t("hk.nam_chu_dong")} · <span className="text-jade">●</span> {t("hk.nam_thuan")}. {t("hk.nam_ghi")}
                     </p>
+                  </div>
+                )}
+                {ban.luu_nguyet && ban.luu_nguyet.length > 0 && (
+                  <div data-testid="hk-ba-thang">
+                    <p className="eyebrow">{t("hk.thang_td")}</p>
+                    <ul className="mt-1.5 space-y-1.5">
+                      {ban.luu_nguyet.map((th) => {
+                        const o = th.cung[cungChon.cung];
+                        if (!o) return null;
+                        return (
+                          <li key={`${th.nam}-${th.thang}`} data-muc={o.muc} className="chip-muc rounded-lg px-2.5 py-1.5 text-xs">
+                            <span className="font-semibold">{t("hk.thang_dong", { thang: tn("chi", th.chi_thang), ngay: `${Number(th.tu_ngay.slice(8, 10))}/${Number(th.tu_ngay.slice(5, 7))}`, muc: o.nhan_muc })}</span>
+                            <span className="opacity-80"> · {o.y}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="mt-1.5 text-xs text-fg-muted">{t("hk.thang_ghi")}</p>
                   </div>
                 )}
                 {(yc.hop_dat_nuoc || yc.khong_dat_nuoc) && (

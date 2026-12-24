@@ -1180,8 +1180,13 @@ def la_ngay(ngay: dt.date | None = None, ngay_sinh: dt.date | None = None) -> di
     ngay = ngay or config.hom_nay_vn()
     x = calc.la_ngay(ngay, ngay_sinh, muoi=config.LA_NGAY_MUOI)
     l = _la(x["id"])
+    # TUOI-16: lá riêng của người chưa đủ 16 tuổi tròn không mang lời tình cảm, tiền bạc
+    tre = bool(ngay_sinh) and (ngay.year - ngay_sinh.year - ((ngay.month, ngay.day) < (ngay_sinh.month, ngay_sinh.day))) < config.TUOI_NGUOI_LON
     ra = {"ngay": ngay.isoformat(), "rieng": x["rieng"],
-          "la": {**_tom_la(l, False), "tu_khoa": _tu_khoa(l, False)[:3], "y_xuoi": l["y_xuoi"], "viec": l["viec"], "cau_tu_soi": l["cau_tu_soi"], "hinh_anh": l["hinh_anh"]},
+          "la": {**_tom_la(l, False), "tu_khoa": _tu_khoa(l, False)[:3], "y_xuoi": l["y_xuoi"], "viec": l["viec"], "cau_tu_soi": l["cau_tu_soi"], "hinh_anh": l["hinh_anh"],
+                 # MASTER-1c: lá của ngày nói gì về từng mảng (KB `linh_vuc` chiều xuôi, có sẵn) — trước chỉ có nghĩa chung
+                 "linh_vuc": [{"ma": k, "ten": _ten_lv(k), "loi": v} for k in _TEN_LV_VI
+                              if (v := _lv(l, False, k)) and not (tre and k in ("tinh_cam", "tien_bac"))]},
           "cach_tinh": L("tarot.la_ngay.cach_tinh", "Lá của ngày chọn tất định từ ngày (và ngày sinh khi là lá riêng) — cùng ngày thì cùng lá; luôn đọc xuôi.")}
     return ra
 

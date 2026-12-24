@@ -149,3 +149,89 @@ def test_muc_luc_hao_dung_than_vo_can_khong_nhan_tiep_suc():
     dung = {"vi_tri": 1, "dia_chi": "Tỵ", "ngu_hanh": "Hỏa", "nguyet_lenh": "tử", "tong": "suy", "nhat_than": "nhật khắc"}
     ng = {"vi_tri": 2, "nguyet_lenh": "tướng", "tong": "bình", "dong": True}
     assert kd.muc_luc_hao(_pt_lh(dung, [dung, ng], [2], []))[0] == "can_chu_dong"
+
+
+# ----------------------------------------------------------------------------- MASTER-1c: sinh · vượng · mộ · tuyệt, hoá tuyệt / mộ / phá
+def test_bang_sinh_vuong_mo_tuyet_khop_sach():
+    import json
+    import pathlib
+    from app.calc import luc_hao as lh
+    d = json.loads((pathlib.Path(__file__).parent.parent / "fixtures" / "nguon" / "tang_san_boc_dich.json").read_text(encoding="utf-8"))
+    van = next(t["van"] for t in d["thien"] if t["ten"].startswith("生旺墓絕章"))
+    han = {"Tý": "子", "Sửu": "丑", "Dần": "寅", "Mão": "卯", "Thìn": "辰", "Tỵ": "巳", "Ngọ": "午", "Mùi": "未", "Thân": "申",
+           "Dậu": "酉", "Tuất": "戌", "Hợi": "亥"}
+    for hanh, dau in (("Kim", "金"), ("Mộc", "木"), ("Thủy", "土水"), ("Thổ", "土水")):
+        cau = f"{dau}長生在{han[lh._SINH[hanh]]}旺在{han[lh._VUONG[hanh]]}墓在{han[lh._MO[hanh]]}絕在{han[lh._TUYET[hanh]]}"
+        assert cau in van, cau
+    assert "旺相者沖之不散有气者沖之不散" in van or any("旺相者沖之不散有气者沖之不散" in t["van"] for t in d["thien"])   # vì sao không làm «沖散»
+    assert lh.ngoi("Mộc", "Hợi") == "truong_sinh" and lh.ngoi("Mộc", "Thân") == "tuyet" and lh.ngoi("Mộc", "Dần") is None
+
+
+def test_vo_luc_tuyet_hoa_tuyet_hoa_pha_va_duoc_ngay_cuu():
+    from app.calc import luc_hao as lh
+    yeu = {"nguyet_lenh": "tù", "tong": "bình"}
+    assert lh.vo_luc({**yeu, "ngoi_nhat": "tuyet"}) == "tuyet"
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "hoá tiết", "ngoi": "tuyet"}}) == "hoa_tuyet"
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "hoá tiết", "ngoi": "mo"}}) == "hoa_mo"
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "hoá tiết", "hoa_pha": True}}) == "hoa_pha"
+    # yếu theo tháng nhưng ngày cho trường sinh / đế vượng, hoặc hoá hồi đầu sinh / hoá tiến → có lực, kể cả đang trống
+    assert lh.vo_luc({**yeu, "ngoi_nhat": "de_vuong", "tuan_khong": True}) is None
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "hồi đầu sinh"}, "nhat_than": "nhật khắc"}) is None
+    assert lh.vo_luc({**yeu, "hoa": {"loai": "tiến thần", "hoa_pha": True}}) is None
+
+
+def test_phan_tich_gan_ngoi_ngay_va_hoa():
+    import datetime as dt
+    from app.calc import kinhdich, luc_hao as lh, vuong_suy as vs
+    t = dt.datetime(2026, 12, 24, 13, 23)                       # ngày Nhâm Thân, tháng Tý
+    pt = lh.phan_tich(kinhdich.khoi_que([7, 9, 8, 6, 7, 8]), vs.thoi_gian(t), "Thê Tài", t)
+    h = {x["vi_tri"]: x for x in pt["hao"]}
+    assert h[2]["dia_chi"] == "Mão" and h[2]["ngoi_nhat"] == "tuyet"          # Mộc tuyệt tại Thân
+    assert h[6]["dia_chi"] == "Tý" and h[6]["ngoi_nhat"] == "truong_sinh"     # Thuỷ trường sinh tại Thân
+    assert lh.vo_luc(h[2]) is None                                            # Mão đang "tướng" theo tháng → vẫn có lực
+
+
+# ----------------------------------------------------------------------------- MASTER-1c
+def test_sao_thang_chin_cung_cung_luat_voi_ba_thang_phia_cua():
+    """Sao tháng từng cung của route Huyền Không = đúng `hk.luu_nguyet` + luật mức của chương "Năm nay" (một bộ tính)."""
+    import datetime as dt
+    from app.calc import huyen_khong as hk
+    from app.luangiai import phongthuy_doi_song as pds
+    ngay = dt.date(2026, 12, 24)
+    ra = pds.sao_thang_cac_cung(ngay)
+    assert len(ra) == 3 and ra[0]["chi_thang"] == hk.luu_nguyet_tai(ngay)["chi_thang"]
+    for th in ra:
+        lm = hk.luu_nguyet(th["nam"], th["thang"])
+        assert set(th["cung"]) == set(lm["cung"]) and len(th["cung"]) == 9
+        for q, o in th["cung"].items():
+            assert o["sao"] == lm["cung"][q] and o["muc"] == pds._muc_thang(o["sao"]) and o["y"]
+    # tháng Sửu (12) rồi sang tháng Dần của NĂM SAU (năm theo Lập xuân)
+    assert [(x["nam"], x["thang"]) for x in ra] == [(2026, 11), (2026, 12), (2027, 1)]
+    bc = pds.luan_giai({"nam": 1990, "gioi_tinh": "nam"}, {"huong": "Nam", "nam_xay": 2008}, None, ngay)
+    c4 = next(c for c in bc["chuong"] if c["ma"] == "nam_nay")
+    q_cua = pds._CUNG_QUAI["Nam"]
+    assert [x["muc"] for x in c4["ba_thang"]] == [th["cung"][q_cua]["muc"] for th in ra]
+
+
+def test_gan_lap_xuan_neu_phia_giu_yen_cua_nam_toi():
+    import datetime as dt
+    from app.luangiai import phongthuy_doi_song as pds
+    from app.luangiai import tuoi_dan_gian as tdg
+    nha = {"huong": "Nam", "nam_xay": 2008}
+    gan = next(c for c in pds.luan_giai({"nam": 1990, "gioi_tinh": "nam"}, nha, None, dt.date(2026, 12, 24))["chuong"] if c["ma"] == "nam_nay")
+    assert gan["nam_toi"]["nam"] == 2027 and gan["nam_toi"]["tu_ngay"].startswith("2027-02-0")
+    assert {x["phuong"] for x in gan["nam_toi"]["han_nam"]} == {x["phuong"] for x in tdg.han_nam_luan(2027)["huong_tranh"]}
+    assert any("Lập xuân" in h["tieu_de"] for h in gan["hop"])
+    xa = next(c for c in pds.luan_giai({"nam": 1990, "gioi_tinh": "nam"}, nha, None, dt.date(2026, 6, 1))["chuong"] if c["ma"] == "nam_nay")
+    assert "nam_toi" not in xa and not any("Lập xuân" in h["tieu_de"] for h in xa["hop"])
+
+
+def test_la_cua_ngay_co_linh_vuc_va_tre_khong_nhan_tien_tinh_cam():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    lon = c.post("/v1/tarot/la-ngay", json={"ngay_sinh": "1990-05-12", "ngay": "2026-12-24"}).json()
+    ma = [x["ma"] for x in lon["la"]["linh_vuc"]]
+    assert len(ma) >= 3 and all(x["loi"] for x in lon["la"]["linh_vuc"])
+    nho = c.post("/v1/tarot/la-ngay", json={"ngay_sinh": "2015-05-12", "ngay": "2026-12-24"}).json()
+    assert not {"tinh_cam", "tien_bac"} & {x["ma"] for x in nho["la"]["linh_vuc"]}

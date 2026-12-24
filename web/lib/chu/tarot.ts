@@ -140,6 +140,8 @@ export const CHU_TAROT_UI = {
   "la_ngay.tieu_de": m(N, "Một lá cho hôm nay", "One card for today"),
   "la_ngay.dan": m(N, "Chạm lá để lật. Lá chọn tất định theo ngày — cùng ngày thì cùng lá — và luôn đọc xuôi; không phải điềm, là một câu để mang theo trong ngày.",
     "Tap the card to flip it. It is chosen by the date — same day, same card — and always read upright; it is not an omen, just a line to carry through the day."),
+  "la_ngay.hinh": m(N, "Trên lá:", "On the card:"),
+  "la_ngay.lv_td": m(N, "Hôm nay lá này nói gì về…", "What this card says today about…"),
   "la_ngay.viec": m(N, "Việc 0 đồng:", "Try today, free:"),
   "la_ngay.doc_ky": m(N, "Đọc kỹ lá {ten}", "Read more about {ten}"),
 

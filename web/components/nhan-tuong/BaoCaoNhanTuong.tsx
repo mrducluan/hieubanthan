@@ -5,6 +5,7 @@
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useMemo, useState } from "react";
 import { ghi } from "@/lib/do-luong";
+import { cn } from "@/lib/utils";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
@@ -58,6 +59,25 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
               ? "Không nghiêng hẳn về một hành — đa số người là vậy; sách xưa dặn xem theo nét trội nhất."
               : `Dáng mặt mang hành ${TEN_HINH[nh.hinh]}${nh.troi[1] ? `, pha chút ${TEN_HINH[nh.troi[1]]}` : ""}. Chương “Tướng và lá số” đặt hành này cạnh hành lá số Bát tự cần bù.`}
           </p>
+          {Object.values(nh.diem ?? {}).some((d) => d > 0) && (() => {
+            // MASTER-1c: số nét nghiêng về từng hình — engine đã đếm theo bảng ngũ hình công khai (`ngu_hinh.diem`), web chỉ vẽ cột.
+            const cot = (["kim", "moc", "thuy", "hoa", "tho"] as const).map((k) => ({ k, d: nh.diem[k] ?? 0 }));
+            const lon = Math.max(...cot.map((x) => x.d), 1);
+            return (
+              <div className="mt-3" data-testid="ngu-hinh-cot" role="img" aria-label={cot.map((x) => `${hinh(x.k) ?? x.k} ${x.d}`).join(", ")}>
+                <div className="flex items-end gap-2" aria-hidden>
+                  {cot.map((x) => (
+                    <div key={x.k} className="flex w-10 flex-col items-center gap-1 text-xs">
+                      <span className="tabular-nums text-fg-muted">{x.d}</span>
+                      <span className={cn("w-full rounded-t", x.k === nh.hinh ? "bg-gold" : nh.troi.includes(x.k) ? "bg-gold/50" : "bg-line")} style={{ height: `${4 + (x.d / lon) * 44}px` }} />
+                      <span className={cn(x.k === nh.hinh ? "font-semibold text-fg" : "text-fg-muted")}>{hinh(x.k) ?? x.k}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-fg-muted">{t("bc.ngu_hinh_ghi")}</p>
+              </div>
+            );
+          })()}
           <p className="mt-3 text-xs text-fg-faint">{t("bc.bam_vung")}</p>
           {chon && (
             <p className="mt-2 rounded-lg border border-line/60 bg-bg/40 px-3 py-2 text-sm" data-testid="vung-dang-chon">

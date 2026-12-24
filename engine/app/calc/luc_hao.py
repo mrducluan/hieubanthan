@@ -37,6 +37,21 @@ _KHAC_LT = {"Phụ Mẫu": "Tử Tôn", "Tử Tôn": "Quan Quỷ", "Quan Quỷ":
 _TIEN = {("Dần", "Mão"), ("Tỵ", "Ngọ"), ("Thân", "Dậu"), ("Hợi", "Tý"), ("Sửu", "Thìn"), ("Thìn", "Mùi"),
          ("Mùi", "Tuất"), ("Tuất", "Sửu")}
 _MO = {"Mộc": "Mùi", "Hỏa": "Tuất", "Kim": "Sửu", "Thủy": "Thìn", "Thổ": "Thìn"}
+# MASTER-1c — bảng trường sinh · đế vượng · tuyệt của Tăng San Bốc Dịch «生旺墓絕章»: «金長生在巳旺在酉墓在丑絕在寅 /
+# 木長生在亥旺在卯墓在未絕在申 / 土水長生在申旺在子墓在辰絕在巳» (test so từng ô với kho nguồn). Sách dặn chỉ dùng bốn ngôi
+# sinh · vượng · mộ · tuyệt («只驗生旺墓絕其餘不驗»). Dòng hành Hoả bản gõ trong kho nguồn không chép; lấy theo lệ chung
+# (sinh Dần, vượng Ngọ, mộ Tuất, tuyệt Hợi) — khớp ô mộ `_MO` đã dùng từ trước.
+_SINH = {"Kim": "Tỵ", "Mộc": "Hợi", "Thủy": "Thân", "Thổ": "Thân", "Hỏa": "Dần"}
+_VUONG = {"Kim": "Dậu", "Mộc": "Mão", "Thủy": "Tý", "Thổ": "Tý", "Hỏa": "Ngọ"}
+_TUYET = {"Kim": "Dần", "Mộc": "Thân", "Thủy": "Tỵ", "Thổ": "Tỵ", "Hỏa": "Hợi"}
+
+
+def ngoi(hanh: str, chi: str) -> str | None:
+    """Ngôi của `hanh` tại địa chi `chi`: "truong_sinh" · "de_vuong" · "mo" · "tuyet" hoặc None."""
+    for ten, bang in (("truong_sinh", _SINH), ("de_vuong", _VUONG), ("mo", _MO), ("tuyet", _TUYET)):
+        if bang.get(hanh) == chi:
+            return ten
+    return None
 
 
 # ------------------------------------------------------------------ bảng cơ bản
@@ -163,6 +178,7 @@ def trang_thai_hao(chi_hao: str, hanh_hao: str, dong: bool, tg: dict) -> dict:
         "nhat_pha": (not dong) and bi_nhat_xung and not manh,
         "nhap_mo": _MO[hanh_hao] in (tg["chi_ngay"], tg["chi_thang"]),
         "nhat_hop": hop(chi_hao, tg["chi_ngay"]),
+        "ngoi_nhat": ngoi(hanh_hao, tg["chi_ngay"]),      # MASTER-1c: trường sinh / đế vượng / mộ / tuyệt tại NGÀY gieo
     }
 
 
@@ -175,18 +191,34 @@ def vo_luc(h: dict) -> str | None:
     Theo Tăng San Bốc Dịch «元神忌神衰旺章»: «元神休囚動化退神», «元神休囚又逢自空月破», «動而休囚又被傷克»,
     «休囚動而化絕化克化破化散», «入三墓» (và các câu song song cho kỵ thần). Chỉ xét phần engine đã tính: hào phải ĐANG YẾU
     (tháng hưu / tù / tử và gộp tháng + ngày không ra "vượng") rồi mới xét trống, phá, mộ, hoá lùi, hoá khắc, bị ngày khắc —
-    hào vượng tướng mà hoá lùi vẫn là hào có lực («元神旺相…者一也»)."""
+    hào vượng tướng mà hoá lùi vẫn là hào có lực («元神旺相…者一也»).
+    MASTER-1c: thêm «衰而又絕» (tuyệt tại ngày), «化絕», «化墓», «化破». KHÔNG làm «化散 / 沖散»: chính tác giả bác thuyết này ở
+    «動散章» — «旺相者沖之不散有气者沖之不散休囚者間有沖散亦千百中之一二也» (nghìn lần mới có một hai)."""
     if h.get("nguyet_lenh") not in _HUU_TU or h.get("tong") == "vượng":
+        return None
+    hoa_ = h.get("hoa") or {}
+    # «元神長生帝旺於日辰三也» · «動化回頭生及化進神者二也»: hào yếu theo tháng nhưng được NGÀY cho trường sinh / đế vượng, hoặc
+    # hoá hồi đầu sinh / hoá tiến / hoá trường sinh, là hào có lực.
+    if h.get("ngoi_nhat") in ("truong_sinh", "de_vuong") or hoa_.get("loai") in ("hồi đầu sinh", "tiến thần") \
+            or hoa_.get("ngoi") == "truong_sinh":
         return None
     if h.get("tuan_khong") or h.get("nguyet_pha"):
         return "khong_pha"
     if h.get("nhap_mo"):
         return "nhap_mo"
-    loai = (h.get("hoa") or {}).get("loai")
+    if h.get("ngoi_nhat") == "tuyet":           # «元神衰而又絕»
+        return "tuyet"
+    loai = hoa_.get("loai")
     if loai == "thoái thần":
         return "hoa_thoai"
     if loai == "hồi đầu khắc":
         return "hoa_khac"
+    if hoa_.get("ngoi") == "tuyet":             # «休囚動而化絕»
+        return "hoa_tuyet"
+    if hoa_.get("ngoi") == "mo":                # «動而化墓» — một trong ba mộ của sách
+        return "hoa_mo"
+    if hoa_.get("hoa_pha"):                     # «化破»
+        return "hoa_pha"
     if h.get("nhat_than") == "nhật khắc":
         return "bi_khac"
     return None
@@ -243,6 +275,14 @@ def phan_tich(que: dict, tg: dict, dung_than: str | None, thoi_diem: dt.datetime
         x["hoa"] = hoa(h["dia_chi"], bien["hao"][i - 1]["dia_chi"]) if (dong and bien) else None
         if x["hoa"] and x["hoa"]["dia_chi"] in tg["tuan_khong"]:
             x["hoa"]["hoa_khong"] = True
+        if x["hoa"]:
+            # MASTER-1c: hào động hoá ra chỗ tuyệt / mộ / trường sinh của chính nó («動而變出亥水者謂之化長生»), hoặc hoá ra
+            # chi đang bị tháng xung (hoá phá). Chỉ thêm khoá khi có — đầu ra của quẻ không dính các trường hợp này giữ nguyên.
+            ng = ngoi(h["ngu_hanh"], x["hoa"]["dia_chi"])
+            if ng:
+                x["hoa"]["ngoi"] = ng
+            if nguyet_pha(x["hoa"]["dia_chi"], tg["chi_thang"]):
+                x["hoa"]["hoa_pha"] = True
         hao.append(x)
     phuc = phuc_than(ban)
     for p in phuc:
