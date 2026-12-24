@@ -85,7 +85,7 @@ export function DangNhap({ googleQuaSite = false }: { googleQuaSite?: boolean })
         <Lock className="mx-auto size-6 text-gold" aria-hidden />
         <h1 className="mt-3 text-2xl">{c("dn.chua_bat_td")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{c("dn.chua_bat_mo")}</p>
-        <Button asChild variant="secondary" className="mt-5"><Link href={d("/ban-than")}>{c("dn.ve_ho_so")}</Link></Button>
+        <Button asChild variant="secondary" className="mt-5"><Link href={d(en ? "/hom-nay" : "/hom-nay#ve-toi")}>{c("dn.ve_ho_so")}</Link></Button>
       </Card>
     );
   }

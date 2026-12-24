@@ -124,10 +124,15 @@ test("menu Huyền học: 3 cụm kiến thức lớn thay 3 công cụ đã có
   // (đường /phong-thuy/dau-hieu thuộc menu con /phong-thuy). Cố vấn quyết định ở Bản thân, Cố vấn kinh doanh ở Hợp đôi.
   expect(hh[hh.indexOf("/ky-mon") + 1]).toBe("/chiem-tinh");
   expect(dangOMuc("/phong-thuy/dau-hieu/cot-dien", MENU_DAU_TRANG.find((m) => m.href === "/huyen-hoc")!)).toBe(true);
-  expect(MENU_DAU_TRANG.find((m) => m.href === "/ban-than")!.con.map((c) => c.href)).toContain("/co-van");
+  expect(MENU_DAU_TRANG.find((m) => m.href === "/hom-nay")!.con.map((c) => c.href)).toContain("/co-van");
   expect(MENU_DAU_TRANG.find((m) => m.href === "/hop-doi")!.con.map((c) => c.href)).toContain("/co-van-kinh-doanh");
   expect(hh).not.toContain("/xem-tuoi-lam-nha");
-  const banThan = MENU_DAU_TRANG.find((m) => m.href === "/ban-than")!;
+  // MENU-HN (2026-12-24): mục cha "Bản thân" trỏ thẳng /hom-nay; ba menu con đầu là ba nhịp của trang; /ban-than (bài đã lưu) vẫn sáng mục cha.
+  const banThan = MENU_DAU_TRANG.find((m) => m.ten === "Bản thân")!;
+  expect(banThan.href).toBe("/hom-nay");
+  expect(banThan.con.slice(0, 3).map((c) => c.href)).toEqual(["/hom-nay", "/hom-nay#tuan-thang", "/hom-nay#ve-toi"]);
+  for (const d of ["/hom-nay", "/ban-than/bai-da-luu", "/gia-dinh", "/co-van"]) expect(dangOMuc(d, banThan), d).toBe(true);
+  expect(MENU_DAU_TRANG.flatMap((m) => [m.href, ...m.con.map((c) => c.href)])).not.toContain("/ban-than");
   expect(banThan.con.map((c) => c.href)).not.toContain("/than-so");
   for (const d of ["/than-so", "/than-so/y-nghia-so/so-7", "/xem-tuoi-lam-nha"]) expect(dangOMuc(d, huyenHoc), d).toBe(true);
   expect(dangOMuc("/than-so", banThan)).toBe(false);

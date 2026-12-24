@@ -316,3 +316,31 @@ test("HN-HOI: gõ một câu hỏi → khối lối giải; lối 'Hỏi một q
   await expect(page).toHaveURL(/\/co-van$/);
   await expect(page.getByTestId("co-van-o-cau-hoi")).toHaveValue(cau);
 });
+
+// MENU-HN (2026-12-24): mục cha "Bản thân" trỏ thẳng /hom-nay; ba menu con đầu mở đúng ba nhịp của trang — kể cả khi
+// đang đứng ở chính trang này (link của Next không phát hashchange) và khi đi từ trang khác.
+test("MENU-HN: menu Bản thân trỏ thẳng /hom-nay; 'Tuần & tháng này', 'Về tôi' mở đúng nhịp tại chỗ và từ trang khác", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await napHoSo(page);
+  await page.goto("/hom-nay");
+  await expect(page.getByTestId("the-hom-nay")).toBeVisible({ timeout: 30_000 });
+  const menu = page.getByTestId("menu-dau-trang");
+  const cha = menu.getByRole("link", { name: "Bản thân", exact: true });
+  await expect(cha).toHaveAttribute("href", "/hom-nay");
+  await expect(cha).toHaveAttribute("aria-current", "page");
+  const mo = async (ten: RegExp) => { await cha.hover(); await menu.getByRole("link", { name: ten }).click(); };
+  await mo(/Về tôi/);
+  await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 20_000 });
+  await mo(/Tuần & tháng này/);
+  await expect(page).toHaveURL(/\/hom-nay#tuan-thang$/);
+  await expect(page.locator("#tuan-nay")).toBeVisible({ timeout: 20_000 });
+  await mo(/Hôm nay của bạn/);
+  await expect(page.getByTestId("the-hom-nay")).toBeVisible();
+  await page.goto("/gia-dinh");
+  await expect(cha).toHaveAttribute("aria-current", "page");   // Nhà Tôi vẫn thuộc "Bản thân"
+  await mo(/Về tôi/);
+  await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);
+  await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 20_000 });
+  expect(await page.locator('a[href="/ban-than"]').count()).toBe(0);
+});

@@ -5,9 +5,12 @@ export type MenuCon = { href: string; ten: string; mo_ta?: string };
 export type MucMenu = { href: string; ten: string; ten_di_dong?: string; bieu_tuong: BieuTuong; di_dong: boolean; con: MenuCon[] };
 
 export const MENU_DAU_TRANG: MucMenu[] = [
-  { href: "/ban-than", ten: "Bản thân", bieu_tuong: "lap_lanh", di_dong: true, con: [
-    // MENU-TS (chủ dự án 2026-11-22): "Thần số học" chuyển sang Huyền học (URL /than-so giữ nguyên).
-    { href: "/hom-nay", ten: "Hôm nay của bạn", mo_ta: "Ngày cá nhân, âm lịch và một câu tự soi mỗi ngày" },
+  // MENU-HN (chủ dự án giao 2026-12-24): /ban-than đã gộp vào /hom-nay (HN-GOP) → mục cha trỏ THẲNG /hom-nay (hết một lượt
+  // 308 mỗi lần bấm tab đầu). Ba menu con đầu = ba nhịp của trang (Hôm nay · Tuần & tháng · Về tôi), link có "#" mở đúng nhịp.
+  { href: "/hom-nay", ten: "Bản thân", bieu_tuong: "lap_lanh", di_dong: true, con: [
+    { href: "/hom-nay", ten: "Hôm nay của bạn", mo_ta: "Thẻ ngày, ba lá, việc nên làm và nên cân nhắc" },
+    { href: "/hom-nay#tuan-thang", ten: "Tuần & tháng này", mo_ta: "Bảy ngày tới, tháng và năm cá nhân của bạn" },
+    { href: "/hom-nay#ve-toi", ten: "Về tôi", mo_ta: "Bốn con số, các cách nhìn về bạn, huy hiệu, bài đã lưu" },
     { href: "/xem-ngay-tot", ten: "Xem ngày tốt", mo_ta: "Hoàng đạo, giờ tốt, việc nên làm, tìm ngày đẹp" },
     // CV-3 (2026-11-27): Cố vấn quyết định có lối vào menu — hỏi bằng lời thường ("có nên mở shop năm sau?"), không cần biết môn nào.
     { href: "/co-van", ten: "Hỏi một quyết định", mo_ta: "Mở shop, mua nhà, nghỉ việc: tháng nào hợp, cần chuẩn bị gì" },
@@ -71,7 +74,7 @@ export const MENU_DAU_TRANG: MucMenu[] = [
 
 /** TM-1: trang thuộc một mục cha nhưng không có dòng menu con riêng (vd /xem-sao-han, /tuoi-xong-dat — menu con của chúng
  *  nằm ở "Năm" dưới dạng /…/{nam}, nhưng trang gốc là công cụ của hub Huyền học). Chỉ dùng để làm sáng mục cha. */
-const THUOC_THEM: Record<string, string[]> = { "/tai-khoan": ["/dang-nhap"], "/huyen-hoc": ["/xem-sao-han", "/tuoi-xong-dat", "/xem-tuoi-lam-nha", "/kien-thuc", "/kinh-dich/que", "/sinh-o-nuoc-ngoai"] };   // TR-1 menu: thư viện + 64 quẻ rời menu nhưng vẫn thuộc Huyền học
+const THUOC_THEM: Record<string, string[]> = { "/hom-nay": ["/ban-than"], "/tai-khoan": ["/dang-nhap"], "/huyen-hoc": ["/xem-sao-han", "/tuoi-xong-dat", "/xem-tuoi-lam-nha", "/kien-thuc", "/kinh-dich/que", "/sinh-o-nuoc-ngoai"] };   // TR-1 menu: thư viện + 64 quẻ rời menu nhưng vẫn thuộc Huyền học
 const duongCua = (m: Pick<MucMenu, "href" | "con">) => [m.href, ...m.con.map((c) => c.href), ...(THUOC_THEM[m.href] ?? [])];
 
 /** Đang ở mục này: trùng đường dẫn mục cha hoặc một menu con (vd /tu-vi/... → "Huyền học"); /tai-khoan gồm cả /dang-nhap. */
