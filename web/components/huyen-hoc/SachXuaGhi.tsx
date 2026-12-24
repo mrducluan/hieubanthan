@@ -21,7 +21,7 @@ const NHAN: Record<MucSachGhi["nhom"], { chu: string; lop: string }> = {
 };
 
 /** Danh sách câu của một nhóm — dùng chung cho chế độ bấm mở (client) và chế độ `tinh` (<details> thuần HTML). */
-function DsMuc({ id, muc }: { id: string; muc: MucSachGhi[] }) {
+export function DsMuc({ id, muc }: { id: string; muc: MucSachGhi[] }) {
   return (
     <ol id={id} className="grid gap-3 border-t border-white/10 p-4 md:grid-cols-2">
       {muc.map((m, i) => (

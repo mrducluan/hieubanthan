@@ -4,7 +4,8 @@
 // TV-HOA-HAN: chạm một sao → thẻ nhỏ ngay dưới: độ sáng, hoá năm sinh, hoá theo đại hạn / năm xem (engine `tu_hoa_sao`),
 // "Đọc kỹ" sang trang "sao ở cung" (slug engine dựng) và "Hỏi về sao này" (chỉ ĐIỀN SẴN câu vào khung hỏi đáp, không gửi).
 import { Fragment, useState } from "react";
-import { BookOpen, MessageCircleQuestion } from "lucide-react";
+import { BookOpen, ChevronDown, MessageCircleQuestion, ScrollText } from "lucide-react";
+import { DsMuc } from "@/components/huyen-hoc/SachXuaGhi";
 import type { ChartInputVao, LaSoOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
 import { TroLucCung } from "@/components/huyen-hoc/TroLucCung";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
@@ -31,12 +32,14 @@ const NHOM_THU_TU: NhomSao[] = ["cat", "sat", "dao_hoa", "trung"];   // tên nh�
 const MAU_NHOM: Record<NhomSao, string> = { cat: "text-gold", sat: "text-cinnabar", dao_hoa: "text-cinnabar", trung: "text-fg-muted" };
 
 /** Một sao trong thẻ chi tiết: tên hiển thị + dữ liệu engine để mở thẻ sao. */
-interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang?: string; tuHoa: string | null; trang?: string | null; nghia?: string | null }
+type VaiTro = { vai_tro?: string; the_manh?: string; can_luu_y?: string; goi_y?: string };
+interface MucSao { ten: string; hien: string; doSang: string | null; nguonDoSang?: string; tuHoa: string | null; trang?: string | null; nghia?: string | null; vaiTro?: VaiTro | null }
 
 const nguon = (s: { do_sang_nam_phai?: string | null; do_sang: string | null }) =>
   s.do_sang_nam_phai ? "nam" : s.do_sang ? "trung" : undefined;   // mã nguồn độ sáng → chữ: ct.nam_phai / ct.phai_trung
 
-export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, onChonCung, chiDangDi, phai = "nam", moDun = "tuvi", laSo, namXem }: {
+export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, onChonCung, chiDangDi, phai = "nam", moDun = "tuvi", laSo, namXem, hienSach = false }: {
+  /** D3: hiện câu sách xưa của ĐÚNG cung này (lấy từ `ls.sach_ghi` engine đã chọn) — chỉ khi xem lá số của chính mình. */ hienSach?: boolean;
   /** Chi của cung có giai đoạn 10 năm ĐANG ĐI hôm nay (engine: bản đồ 12 cung `o[].dai_han.dang_di`). */ chiDangDi?: string | null;
   ls: LaSoOutputT; chi: string; vanHan?: VanHanOutputT | null; onHoi: (cau: string) => void; phai?: PhaiDoSang;
   /** Lớp hạn đang bật trên lá số — dòng vòng sao theo hạn chỉ hiện cho lớp đang bật. */ lop?: { dai_han: boolean; luu_nien: boolean };
@@ -63,7 +66,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
     const ds = s.do_sang_nam_phai ?? s.do_sang;      // ưu tiên lối Việt (TV-NP2)
     const tS = tn("sao", s.ten);
     nhom[nhomSao(s.ten, s.loai)].push({ ten: s.ten, hien: ds ? `${tS} (${dsDay(ds)})` : tS, doSang: ds,
-      tuHoa: s.tu_hoa, nguonDoSang: nguon(s), nghia: c.nghia_sao_nho?.[s.ten]?.y_nghia ?? null });
+      tuHoa: s.tu_hoa, nguonDoSang: nguon(s), nghia: c.nghia_sao_nho?.[s.ten]?.y_nghia ?? null, vaiTro: c.vai_tro_sao?.[s.ten] ?? null });
   }
   const daCo = new Set(c.phu_tinh.map((s) => s.ten));
   for (const t of [c.bac_si, c.tue_tien, c.tuong_tien, ...c.tap_dieu.filter((t) => !AN_TAP_DIEU.has(t))]) {
@@ -83,6 +86,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
     if (mo) ghi("chart_interacted", { mo_dun: moDun, kind: "chon_sao" });
   };
   const han = hanSao ?? vanHan;
+  const sachCung = hienSach ? ls.sach_ghi?.nhom.find((n) => n.ma === c.ten && n.muc.length) ?? null : null;
   // UX-TD: giai đoạn 10 năm của cung này đã qua / đang đi / sắp tới — theo cung ĐANG ĐI engine báo (`chiDangDi`, bản đồ 12
   // cung, đổi năm ở Tết), so thứ tự tuổi engine trả; web không tự so năm dương lịch của máy. Chưa có → không hiện nhãn.
   const cungDangChay = chiDangDi ? ls.cung.find((x) => x.chi === chiDangDi) : undefined;
@@ -150,7 +154,7 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
                   <span className="text-xs text-fg-faint">{t("ct.hanh_truoc")}{tn("hanh", HANH_SAO[s.ten])}</span>
                   {chonTen === s.ten && theSao({
                     ten: s.ten, hien: s.ten, doSang: s.do_sang_nam_phai ?? s.do_sang, tuHoa: s.tu_hoa, trang: s.trang_sao_cung,
-                    nguonDoSang: nguon(s),
+                    nguonDoSang: nguon(s), vaiTro: c.vai_tro_sao?.[s.ten] ?? null,
                   })}
                   {s.giai_nghia && (
                     <div className="w-full text-sm leading-relaxed text-fg-muted" data-testid="giai-nghia-sao">
@@ -209,6 +213,17 @@ export function ChiTietCung({ ls, chi, vanHan, hanSao, lop, onHoi, onDienCau, on
           })}
         </div>
       </div>
+      {sachCung && (
+        <details className="group mt-4 rounded-xl border border-line/60" data-testid="ct-sach-cung"
+          onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) ghi("chart_interacted", { mo_dun: moDun, kind: "sach_ghi_mo", muc: "chi_tiet_cung" }); }}>
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 font-medium"><ScrollText className="size-4 text-gold" aria-hidden />{t("ct.sach_cung", { cung: tenCung })}</span>
+            <span className="flex items-center gap-2 text-xs text-fg-muted">{t("ct.sach_so", { so: String(sachCung.muc.length) })}<ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></span>
+          </summary>
+          <DsMuc id={`ct-sach-${chi}`} muc={sachCung.muc} />
+          {ls.sach_ghi?.cau_ket && <p className="px-4 pb-3 text-xs text-fg-faint">{ls.sach_ghi.cau_ket}</p>}
+        </details>
+      )}
       {laSo && (
         <TroLucCung laSo={laSo} cung={c.ten} namXem={namXem ?? han?.nam_xem} onHoi={onDienCau ?? onHoi} moDun={moDun} />
       )}
@@ -266,6 +281,14 @@ function TheSao({ m, cung, han, onHoi }: { m: MucSao; cung: string; han?: VanHan
       role="group" aria-label={t("ct.the_aria", { sao: tenSao, cung: tenCung })}>
       <p className="font-semibold text-fg">{tenSao} <span className="font-normal text-fg-faint">{t("ct.the_o", { cung: tenCung })}</span></p>
       {m.nghia && <p className="mt-1.5 leading-relaxed" data-testid="nghia-sao-nho">{m.nghia}</p>}
+      {m.vaiTro && (
+        <dl className="mt-2 space-y-1.5 leading-relaxed" data-testid="vai-tro-sao">
+          {m.vaiTro.vai_tro && <div><dt className="sr-only">{t("ct.vt_vai_tro")}</dt><dd className="text-fg">{m.vaiTro.vai_tro}</dd></div>}
+          {m.vaiTro.the_manh && <div><dt className="inline font-semibold text-jade">{t("ct.vt_the_manh")}</dt>{" "}<dd className="inline">{m.vaiTro.the_manh}</dd></div>}
+          {m.vaiTro.can_luu_y && <div><dt className="inline font-semibold text-gold">{t("ct.vt_can_luu_y")}</dt>{" "}<dd className="inline">{m.vaiTro.can_luu_y}</dd></div>}
+          {m.vaiTro.goi_y && <div><dt className="inline font-semibold text-fg">{t("ct.vt_goi_y")}</dt>{" "}<dd className="inline">{m.vaiTro.goi_y}</dd></div>}
+        </dl>
+      )}
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
         <dt className="text-fg-faint">{t("ct.do_sang")}</dt>
         <dd>{m.doSang

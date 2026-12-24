@@ -402,6 +402,23 @@ def _nghia_sao_nho(p: dict) -> dict[str, dict]:
     return ra
 
 
+_VAI_TRO_CAP = {t: cap for cap in ("Địa Không - Địa Kiếp", "Kình Dương - Đà La", "Văn Xương - Văn Khúc", "Lộc Tồn - Thiên Mã")
+                for t in cap.split(" - ")}
+
+
+def _vai_tro_sao(p: dict) -> dict[str, dict]:
+    """D3 "chạm vào sao": vai trò · thế mạnh · cần lưu ý · gợi ý của sao đang đứng trong cung (KB `tuvi_phi_hoa_kb.vai_tro_sao`
+    — 14 chính tinh + bốn cặp phụ tinh; lời có sẵn, trước chưa đoạn mã nào đọc). Khoá = MÃ tên sao; sao không có mục thì
+    không có khoá. Chỉ hiển thị ở thẻ sao, không đổi mức nào."""
+    from app.kb import tuvi_phi_hoa_kb as pk  # noqa: PLC0415
+    ra = {}
+    for x in p["majorStars"] + p["minorStars"]:
+        m = pk.vai_tro_sao(_VAI_TRO_CAP.get(x["name"], x["name"]))
+        if m:
+            ra[x["name"]] = {k: m[k] for k in ("vai_tro", "the_manh", "can_luu_y", "goi_y") if m.get(k)}
+    return ra
+
+
 def _do_sang_phu(p: dict) -> dict[str, str]:
     """TV-NP2: độ sáng lối Việt của phụ tinh, tạp diệu, Đại/Tiểu Hao (vòng Bác sĩ) và Hoá Kỵ trong cung
     — chỉ những sao sách có luận đắc/hãm ở cung đó."""
@@ -491,6 +508,7 @@ def api_an_sao(inp: TuanTrietInput) -> dict:
                          for x in p["minorStars"]],
             "tap_dieu": [x["name"] for x in p["adjectiveStars"]],
             "nghia_sao_nho": _nghia_sao_nho(p),
+            "vai_tro_sao": _vai_tro_sao(p),
             "truong_sinh": p["changsheng12"], "bac_si": p["boshi12"],
             "tuong_tien": p["jiangqian12"], "tue_tien": p["suiqian12"],
             "thai_tue_nam_phai": tuvi_thai_tue_vn.ten_nam_phai(p["suiqian12"]),

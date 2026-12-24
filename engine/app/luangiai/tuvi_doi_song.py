@@ -838,8 +838,51 @@ def thoi_gian_bieu(ls: dict, cc: dict, tuoi_mu: int | None, nam_am_sinh: int) ->
                                 mot=mot, ld=ld1, nen=_thuong(nen)) if ld1 else
                    L("tvds.tgb.mot_cau_0", f"{mot}: {_thuong(nen)}.", mot=mot, nen=_thuong(nen)),
                    "de_vap": k.get("de_vap"), "hien_tai": tuoi_mu is not None and tu <= tuoi_mu <= den,
-                   "_ly_do": ly_do_cau(x).replace(" ở đây", ve).replace(" here", ve_en), "_nen": k.get("nen_lam")})
+                   "_ly_do": ly_do_cau(x).replace(" ở đây", ve).replace(" here", ve_en), "_nen": k.get("nen_lam"),
+                   "_chinh": x["chinh"], "_muon_tu": x["muon_tu"]})
     return ra
+
+
+SO_NAM_BUOC_NGOAT = 3      # D3: còn ≤ 3 năm là sang giai đoạn mười năm mới → hộp "Bước ngoặt" đọc SAO của cung sắp tới
+
+
+def _hop_buoc_ngoat(g0: dict, g: dict, tuoi_mu: int, cau, cu) -> dict | None:
+    """D3 — sắp đổi giai đoạn mười năm: thay hộp "Giai đoạn kế tiếp" bằng hộp "Bước ngoặt" nói rời mảng nào sang mảng nào và
+    ĐỌC SAO của cung sắp tới (câu đời thường của chính sao × cung × sáng / hãm trong KB — một nguồn với hộp của chương mảng
+    ấy; tên sao chỉ ở "Vì sao nói vậy"). Không lời mới ngoài câu nối, không đổi mức. Chỉ cho người lớn chưa tới tuổi nghỉ
+    (giai đoạn tuổi đi học / từ 60 tuổi đã có lời riêng), và khi hai giai đoạn khác chủ đề."""
+    con = g["tu_tuoi"] - tuoi_mu
+    if not (0 < con <= SO_NAM_BUOC_NGOAT) or tuoi_mu <= config.TUOI_NGUOI_LON or g["tu_tuoi"] >= config.TUOI_CAO \
+            or g["chu_de"] == g0["chu_de"]:
+        return None
+    nd = L("tvds.cd.bn", f"Từ {g['tu_tuoi']} tuổi (năm {g['nam_tu']}), bạn rời mười năm xoay quanh {g0['chu_de']} để sang mười năm "
+           f"xoay quanh {g['chu_de']}.", tuoi=g["tu_tuoi"], nam=g["nam_tu"], cu=g0["chu_de"], moi=g["chu_de"])
+    can_cu, huong = list(cu(g)), None
+    chinh = g.get("_chinh") or []
+    if chinh:
+        s = chinh[0]
+        ds = s["do_sang"] or "Bình"
+        ham = ds == "Hãm"
+        van = _sao_van(s["ten"], g["cung"], "ham" if ham else "sang")
+        # mức giai đoạn cần lưu ý hoặc sao hãm → nói điều dễ vấp trước; còn lại nói chỗ mạnh
+        ve = "de_vap" if ham or g["muc"] == "can_chu_dong" else "manh"
+        # cung nói về người chưa chắc đã có (con, bạn đời): câu dẫn nói rõ "khi có", không khẳng định hoàn cảnh
+        dan = {"Tử Nữ": ("tvds.cd.bn_sao_con", "Với con cái (khi bạn có con) hay người nhỏ hơn mà bạn dìu dắt, lá số của bạn nghiêng về nét này"),
+               "Phu Thê": ("tvds.cd.bn_sao_doi", "Với người bạn đời, hiện tại hay sau này, lá số của bạn nghiêng về nét này"),
+               }.get(g["cung"], ("tvds.cd.bn_sao", "Mảng ấy trong lá số của bạn"))
+        nd += " " + L(dan[0], f"{dan[1]}: {_thuong(van[ve])}.", cau=_thuong(van[ve]))
+        huong = van["loi_khuyen"]
+        vi = (f"{s['ten']} ({ds}) mượn từ cung {g['_muon_tu']}, chiếu sang {g['cung']} (vô chính diệu)" if s["muon"]
+              else f"{s['ten']} ({ds}) ở cung {g['cung']}")
+        can_cu.append(L("tvds.cu.sao_muon", vi, sao=_ts(s["ten"]), ds=_tds(ds), tu=_tc(g["_muon_tu"]), cung=_tc(g["cung"]))
+                      if s["muon"] else L("tvds.cu.sao_cung", vi, sao=_ts(s["ten"]), ds=_tds(ds), cung=_tc(g["cung"])))
+    elif g.get("_ly_do"):
+        nd += " " + L("tvds.cd.vi_sao", f"Mười năm này, {g['_ly_do']}.", ld=g["_ly_do"])
+    if g["muc"] == "can_chu_dong" and g.get("de_vap") and not chinh:
+        nd += " " + g["de_vap"]
+    return _hop("thoi_diem", L("tvds.cd.td_bn", f"Bước ngoặt tuổi {g['tu_tuoi']}: sang mười năm mới", tuoi=g["tu_tuoi"]),
+                nd, can_cu, _ma("ds", "cuoc_doi", "dh_" + slug(g["cung"]), g["muc"], "buoc_ngoat"), 2.8,
+                loi_khuyen=huong, tu_tuoi=g["tu_tuoi"], den_tuoi=g["den_tuoi"], muc=g["muc"])
 
 
 def _chuong_cuoc_doi(tgb: list[dict], tuoi_mu: int, hoc: tuple) -> dict:
@@ -864,7 +907,10 @@ def _chuong_cuoc_doi(tgb: list[dict], tuoi_mu: int, hoc: tuple) -> dict:
                          nd(g, g["de_vap"] if g["muc"] == "can_chu_dong" else None), cu(g),
                          _ma("ds", "cuoc_doi", "dh_" + slug(g["cung"]), g["muc"], "hien_tai"), 3.0,
                          tu_tuoi=g["tu_tuoi"], den_tuoi=g["den_tuoi"]))
-        if i_ht + 1 < len(tgb):
+        bn = _hop_buoc_ngoat(tgb[i_ht], tgb[i_ht + 1], tuoi_mu, cau, cu) if i_ht + 1 < len(tgb) else None
+        if bn:
+            cand.append(bn)
+        elif i_ht + 1 < len(tgb):
             g = tgb[i_ht + 1]
             cand.append(_hop("thoi_diem", L("tvds.cd.td_tiep", "Giai đoạn kế tiếp"),
                              nd(g, g["de_vap"] if g["muc"] == "can_chu_dong" else None), cu(g),
