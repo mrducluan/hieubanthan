@@ -462,6 +462,18 @@ def doc_ban_do_chiem_tinh(
 
     sr_gd = transit["saturn_return"]["giai_doan"]
     sr_kb = kb_vh["saturn_return"][sr_gd]
+    # CT-MOC: ngoài hai quãng hồi quy, thẻ Thổ tinh nói ĐÚNG mốc đã qua của chính người xem (trước: ai cũng nhận câu
+    # "Chưa tới mốc…", kể cả người 34 tuổi đã qua lần 1 — ngược với dòng thời gian mốc đời ngay bên dưới).
+    if sr_gd == "ngoai_chu_ky":
+        qua = [m for m in moc_doi if m["hanh_tinh"] == "tho_tinh" and m["trang_thai"] == "da_qua"]
+        mau = kb_vh["saturn_return"].get("da_qua")
+        if qua and mau:
+            m = qua[-1]
+            sr_kb = {**sr_kb, "ten": mau["ten"].format(ten=m["ten"]),
+                     "y_nghia": mau["y_nghia"].format(ten=m["ten"], nam=m["nam"], tuoi=m["tuoi"])}
+    da_qua = [m for m in moc_doi if m["trang_thai"] == "da_qua"]
+    con_lai = [m for m in moc_doi if m["trang_thai"] != "da_qua"]
+    moc_gan = {"vua_qua": da_qua[-1] if da_qua else None, "sap_toi": con_lai[0] if con_lai else None}
     jr_dang = transit["jupiter_return"]["dang_trong_chu_ky"]
     van_han = {
         "ngay_xem": transit["ngay_xem"],
@@ -498,6 +510,7 @@ def doc_ban_do_chiem_tinh(
         ],
         "hanh_tinh_transit": ds_ht_transit,
         "qua_nha": _qua_nha(natal, transit),
+        "moc_gan": moc_gan,
         "moc_chu_ky_doi": moc_doi,
     }
 

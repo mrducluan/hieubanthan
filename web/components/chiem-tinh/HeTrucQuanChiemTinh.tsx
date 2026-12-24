@@ -48,7 +48,7 @@ export interface HanhTinhPhamGia {
 /** "2037-08-29" → "08/2037". */
 const thangNam = (iso: string) => `${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
-function khoangMoc(m: MocChuKyDoi): string {
+export function khoangMoc(m: MocChuKyDoi): string {
   if (!m.tu_ngay) return String(m.nam);
   const tu = thangNam(m.tu_ngay);
   const den = m.den_ngay ? thangNam(m.den_ngay) : tu;

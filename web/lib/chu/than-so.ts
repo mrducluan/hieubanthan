@@ -82,6 +82,11 @@ export const CHU_THAN_SO_UI = {
   "tab.dong_doi": m(D, "Bước ngoặt", "Turning points"),
   "tab.nam": m(D, "Năm cá nhân", "Personal years"),
   "tab.bieu_do": m(D, "Biểu đồ ngày sinh", "Birth chart grid"),
+  // TS-PH-SAU: phái Phillips cũng có phần chiều sâu (biểu đồ ngày sinh, năm cá nhân, số theo tên) — trước chỉ phái Pitago thấy.
+  "ph_sau.nho": m(D, "Đọc sâu hơn", "Going deeper"),
+  "ph_sau.lon": m(D, "Biểu đồ ngày sinh, năm cá nhân và các số trong tên bạn", "Your birth chart grid, personal years and name numbers"),
+  "ph_sau.mo_ta": m(D, "Bốn đỉnh ở trên là phần riêng của phái Phillips. Các phần dưới đây tính từ ngày sinh và họ tên của bạn theo cách phổ biến của thần số học hiện đại.",
+    "The four peaks above are specific to the Phillips school. The parts below are worked out from your birth date and full name the way modern numerology commonly does."),
   "tab.phu": m(D, "Chỉ số phụ", "More numbers"),
   "dinh.tag": m(D, "số {so} · {tuoi} tuổi", "number {so} · ages {tuoi}"),
   "dinh.bong_toi": m(D, "Bóng tối:", "Shadow:"),

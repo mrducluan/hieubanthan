@@ -33,6 +33,10 @@
       ],
       "source_id": "bien_tap_chiem_tinh_2026",
       "school_id": "chiem_tinh_tay"
+    },
+    "da_qua": {
+      "ten": "Đã qua mốc {ten}",
+      "y_nghia": "Thổ tinh đã quay về đúng chỗ lúc bạn sinh vào khoảng năm {nam}, khi bạn {tuoi} tuổi. Điều bạn chọn gánh và điều bạn chọn bỏ ở quãng ấy là nền của giai đoạn đang đi."
     }
   },
   "jupiter_return": {

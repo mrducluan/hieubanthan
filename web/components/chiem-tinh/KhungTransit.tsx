@@ -39,7 +39,8 @@ export function HaiVe({ sang, y, en, nho = false }: { sang?: string | null; y?: 
       {sang && (
         <p className="text-fg">
           <b className="font-semibold text-[rgb(var(--tot-chu))]">{en ? "Upside: " : "Điểm sáng: "}</b>
-          {sang.replace(/^(Điểm tốt|The upside)\s*:\s*/i, "")}
+          {/* bỏ tiền tố trùng nhãn rồi viết hoa lại chữ đầu ("Điểm sáng: lòng…" → "Điểm sáng: Lòng…") */
+          sang.replace(/^(Điểm tốt|The upside)\s*:\s*/i, "").replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase("vi"))}
         </p>
       )}
       {y && (
