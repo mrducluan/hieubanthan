@@ -51,9 +51,11 @@ import { NhanCot as NhanCot_dd6e8d76a5866e3a11a40f1bc002464e } from '../../../co
 import { LoiTatChanTrang as LoiTatChanTrang_92832861261b25700f080b0881ee4404 } from '../../../components/LoiTatChanTrang'
 import { Icon as Icon_09f42d80f248b1c52a84a2027d923643 } from '../../../components/ThuongHieu'
 import { Logo as Logo_09f42d80f248b1c52a84a2027d923643 } from '../../../components/ThuongHieu'
+import { MucMenu as MucMenu_184d01ebcbb31c6a05ca57c9a00d5882 } from '../../../components/MucMenu'
 import { TongQuan as TongQuan_2d78efa7272e16bbe9cb22b5f5f48f93 } from '../../../components/TongQuan'
 import { TruocDangNhap as TruocDangNhap_8a38a1d447eaedba8186f6856c8f0af2 } from '../../../components/TruocDangNhap'
 import { XacThuc as XacThuc_851a47178693042675b6e696777d9c04 } from '../../../components/XacThuc'
+import { BanDoTuKhoa as BanDoTuKhoa_abd1999ecff6b51137c07dbf96201a0c } from '../../../components/BanDoTuKhoa'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -112,9 +114,11 @@ export const importMap = {
   "/components/LoiTatChanTrang#LoiTatChanTrang": LoiTatChanTrang_92832861261b25700f080b0881ee4404,
   "/components/ThuongHieu#Icon": Icon_09f42d80f248b1c52a84a2027d923643,
   "/components/ThuongHieu#Logo": Logo_09f42d80f248b1c52a84a2027d923643,
+  "/components/MucMenu#MucMenu": MucMenu_184d01ebcbb31c6a05ca57c9a00d5882,
   "/components/TongQuan#TongQuan": TongQuan_2d78efa7272e16bbe9cb22b5f5f48f93,
   "/components/TruocDangNhap#TruocDangNhap": TruocDangNhap_8a38a1d447eaedba8186f6856c8f0af2,
   "/components/XacThuc#XacThuc": XacThuc_851a47178693042675b6e696777d9c04,
+  "/components/BanDoTuKhoa#BanDoTuKhoa": BanDoTuKhoa_abd1999ecff6b51137c07dbf96201a0c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

@@ -37,20 +37,14 @@ html[data-theme="light"] .btn--style-primary {
 /* Tổng quan */
 .hbt-tq { margin-bottom: 32px; }
 .hbt-tq-tieu-de { margin: 0 0 6px; } .hbt-tq-phu { opacity: .8; max-width: 760px; }
-.hbt-tq-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; }
-.hbt-tq-o { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; text-decoration: none;
-  border: 1px solid var(--theme-elevation-150); background: var(--theme-elevation-50); color: inherit; }
-.hbt-tq-o:hover { border-color: #c9a45c; }
-.hbt-tq-so { font-size: 28px; font-weight: 700; }
-.hbt-tq-moi { border-style: dashed; color: #c9a45c; }
 .hbt-tq-can-sua { margin-top: 16px; } .hbt-tq-can-sua ul { margin: 6px 0 0; padding-left: 18px; }
 
 /* Biểu tượng về trang chính: Payload đóng khung 18×18px, dấu mắt rộng hơn cao → nới bề ngang (trước bị cắt mép phải). */
 .step-nav__home { width: 30px; flex-shrink: 0; }
 
-/* Ngăn "Lịch xuất bản": nói rõ giờ chạy thật (cms/vercel.json chạy hàng việc một lần mỗi ngày, 01:00 UTC). */
+/* Ngăn "Lịch xuất bản": nói rõ giờ chạy thật (lib/lich-tu-chay.ts chạy theo lượt web đọc CMS, cron ngày là lưới an toàn). */
 .schedule-publish__scheduler::before {
-  content: "Hệ thống chạy lịch một lần mỗi ngày, khoảng 8:00 – 9:00 sáng giờ Việt Nam. Hẹn 14:00 hôm nay thì bài lên sáng mai. Cần lên ngay thì bấm Xuất bản.";
+  content: "Bài lên web trong khoảng 5 đến 15 phút sau giờ hẹn. Lúc web vắng người xem thì chậm nhất là 8:00 – 9:00 sáng hôm sau. Cần lên ngay thì bấm Xuất bản.";
   display: block; margin-bottom: 20px; padding: 12px 14px; border-radius: 8px; border: 1px solid #c9a45c; line-height: 1.5;
 }
 
@@ -104,3 +98,17 @@ html[data-theme="light"] .btn--style-primary {
     .collection-edit__main--is-live-previewing { width: 100%; }
   }
 }
+
+/* CMS-11: bàn làm việc + bản đồ từ khoá */
+.hbt-tq-nut { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; } a.hbt-nut { display: inline-flex; align-items: center; text-decoration: none; }
+.hbt-viec { columns: 420px 2; column-gap: 40px; } .hbt-viec > section { break-inside: avoid; padding: 0 0 26px; }
+.hbt-viec h3 { margin: 0; font-size: 17px; display: flex; gap: 10px; align-items: baseline; } .hbt-viec-so { color: #a87a24; font-size: 22px; font-variant-numeric: tabular-nums; }
+.hbt-viec p { margin: 2px 0 6px; opacity: .75; } .hbt-viec ul { list-style: none; margin: 0; padding: 0; }
+.hbt-viec li { padding: 6px 0; border-top: 1px solid var(--theme-elevation-100); overflow-wrap: anywhere; } .hbt-viec li small { display: block; opacity: .7; }
+.hbt-viec-them { display: inline-block; margin-top: 6px; font-weight: 600; }
+.hbt-tk { max-width: 980px; padding-bottom: 60px; } .hbt-tk-loc { margin: 16px 0 24px; }
+.hbt-tk-dong { padding: 16px 0; border-top: 1px solid var(--theme-elevation-150); scroll-margin-top: 90px; } .hbt-tk-dong h2 { margin: 0; font-size: 18px; } .hbt-tk-dong p { margin: 4px 0; }
+.hbt-tk-dong:target { background: var(--theme-elevation-50); } .hbt-tk-dong ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.hbt-tk-dong li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 6px 0; } .hbt-tk-dong li > a { flex: 1 1 320px; }
+.hbt-tk-doi { display: inline-flex; flex-wrap: wrap; gap: 6px; } .hbt-tk-doi input { min-height: 32px; width: 260px; max-width: 100%; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--theme-elevation-250); background: var(--theme-elevation-0); color: inherit; font: inherit; }
+.modular-dashboard__empty { display: none; }

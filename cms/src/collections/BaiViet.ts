@@ -133,7 +133,9 @@ const quyTrinhDuyet: CollectionBeforeChangeHook = ({ data, originalDoc, operatio
     }
     data.ghi_chu_duyet = originalDoc?.ghi_chu_duyet ?? null;
   }
-  if (data._status === "published" && laChuBien(req)) data.trang_thai_duyet = "da_duyet";
+  // CMS-11: đổi riêng từ khoá ở Bản đồ từ khoá không phải là đã đọc và duyệt bài → giữ trạng thái cũ.
+  if (req.context?.chiDoiTuKhoa) data.trang_thai_duyet = originalDoc?.trang_thai_duyet ?? data.trang_thai_duyet;
+  else if (data._status === "published" && laChuBien(req)) data.trang_thai_duyet = "da_duyet";
   return data;
 };
 
@@ -329,6 +331,22 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         const v = kiemDauVao(body);
         if (typeof v === "string") return Response.json({ loi: v }, { status: 422 });
         return Response.json(await soanNhap(v));
+      },
+    },
+    {
+      // CMS-11: Bản đồ từ khoá đổi từ khoá chính của bài đang chạy. Bài có bản sửa đang chờ thì từ chối (lưu là bản sửa dở lên web theo).
+      path: "/:id/tu-khoa", method: "post",
+      handler: async (req) => {
+        if (!laChuBien(req)) return Response.json({ loi: "Chỉ Quản trị hoặc Chủ biên." }, { status: 403 });
+        const id = String(req.routeParams?.id ?? "");
+        const tu = String(((await req.json?.().catch(() => null)) as { tu_khoa?: unknown } | null)?.tu_khoa ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+        if (!tu) return Response.json({ loi: "Chưa có từ khoá." }, { status: 400 });
+        const moi = await req.payload.findByID({ collection: "bai-viet", id, depth: 0, draft: true, overrideAccess: true, req, disableErrors: true, select: { _status: true } });
+        if (moi?._status !== "published") return Response.json({ loi: "Bài có bản sửa đang chờ hoặc chưa đăng, mở bài để đổi." }, { status: 409 });
+        try {
+          await req.payload.update({ collection: "bai-viet", id, overrideAccess: false, user: req.user, req, context: { chiDoiTuKhoa: true }, data: { tu_khoa_chinh: tu, _status: "published" } });
+          return Response.json({ ok: true });
+        } catch (e) { return Response.json({ loi: (e as Error).message }, { status: 400 }); }
       },
     },
     {

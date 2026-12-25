@@ -135,7 +135,7 @@ mất thứ hạng).
 - 3 **khối riêng**: Hộp ghi chú (lưu ý / mẹo / tự soi / tóm tắt), Mời dùng công cụ (danh sách công cụ cố định),
   Trích dẫn có nguồn;
 - thanh công cụ cố định + nổi, tiếng Việt toàn admin;
-- lịch sử 50 phiên bản (cả 7 cấu hình chung — CMS-9), Thùng rác, so sánh phiên bản, lịch xuất bản (chạy một lần mỗi sáng).
+- lịch sử 50 phiên bản (cả 7 cấu hình chung — CMS-9), Thùng rác, so sánh phiên bản, lịch xuất bản (lên web khoảng 5–15 phút sau giờ hẹn — CMS-11).
 
 **Trường riêng cho GEO:** Trả lời nhanh (40–80 chữ), Hỏi đáp (xuất FAQPage), Nguồn tham khảo (xuất `citation`), từ
 khoá chính/phụ, noindex, canonical, "đưa vào llms.txt". **Plugin SEO** có xem trước kết quả Google, tự gợi ý tiêu đề,

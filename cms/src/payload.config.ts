@@ -65,8 +65,13 @@ export default buildConfig({
       beforeDashboard: ["/components/TongQuan#TongQuan"],
       beforeLogin: ["/components/TruocDangNhap#TruocDangNhap"],
       // CMS-2: tài khoản cần MFA mà chưa xác thực bị Payload chuyển sang "unauthorized" → trỏ route đó về màn 2 bước.
-      views: { xacThuc: { Component: "/components/XacThuc#XacThuc", path: "/xac-thuc-2-buoc", exact: true } },
+      views: { xacThuc: { Component: "/components/XacThuc#XacThuc", path: "/xac-thuc-2-buoc", exact: true },
+        // CMS-11: từ khoá nào thuộc trang nào, bài nào tranh nhau.
+        banDoTuKhoa: { Component: "/components/BanDoTuKhoa#BanDoTuKhoa", path: "/ban-do-tu-khoa", exact: true, meta: { title: "Bản đồ từ khoá" } } },
+      afterNavLinks: ["/components/MucMenu#MucMenu"],
     },
+    // Bàn làm việc (beforeDashboard) thay lưới thẻ lặp lại đúng menu bên trái.
+    dashboard: { defaultLayout: [], widgets: [] },
     routes: { unauthorized: "/xac-thuc-2-buoc" },
   },
   i18n: { supportedLanguages: { vi, en }, fallbackLanguage: "vi" },

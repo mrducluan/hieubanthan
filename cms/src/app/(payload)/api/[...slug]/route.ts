@@ -1,7 +1,7 @@
-/* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
-/* DO NOT MODIFY IT BECAUSE IT COULD BE REWRITTEN AT ANY TIME. */
+/* Sinh bởi Payload, có sửa tay ở GET (CMS-11: mỗi lượt đọc xem lịch xuất bản tới giờ chưa). Sinh lại tệp thì giữ phần này. */
 import config from '@payload-config'
 import '@payloadcms/next/css'
+import { henChayLich } from '../../../../lib/lich-tu-chay'
 import {
   REST_DELETE,
   REST_GET,
@@ -11,7 +11,11 @@ import {
   REST_PUT,
 } from '@payloadcms/next/routes'
 
-export const GET = REST_GET(config)
+const doc = REST_GET(config)
+export const GET: typeof doc = (req, ctx) => {
+  henChayLich(config)
+  return doc(req, ctx)
+}
 export const POST = REST_POST(config)
 export const DELETE = REST_DELETE(config)
 export const PATCH = REST_PATCH(config)

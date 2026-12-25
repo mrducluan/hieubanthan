@@ -1,47 +1,22 @@
-// Đầu bảng điều khiển: số bài theo trạng thái, bài chờ duyệt, điểm kiểm định trung bình, bài cần sửa — để biết hôm nay
-// làm gì trước. Mọi truy vấn chạy BẰNG QUYỀN người đang xem (cộng tác viên chỉ thấy số và tên bài của chính mình).
+// CMS-11 — "Bàn làm việc" đầu bảng điều khiển: hôm nay cần làm gì (bài chờ duyệt, bản sửa chưa lên web, bài sắp cũ theo năm, từ khoá tranh
+// nhau, thiếu nguồn…). Luật chọn việc ở lib/ban-lam-viec.ts. Không điểm trung bình, không số tổng — số nào cũng mở ra đúng danh sách cần sửa.
 import type { Payload, TypedUser } from "payload";
 import { TIEU_DE_TAM } from "../kiem-dinh/kiem-dinh";
+import { viecCanLam } from "../lib/ban-lam-viec.ts";
+import { napBai, napTrang } from "../lib/ban-lam-viec-may-chu";
 import { webUrl } from "../lib/web";
+import { TimToanSite } from "./TinhTrangTrang";
 
-type Bai = { id: number | string; tieu_de?: string; diem_kiem_dinh?: number | null; _status?: string; slug?: string; ghi_chu_duyet?: string | null };
-/** Lý do máy chưa tự xuất bản (dòng "BLOG-10: chưa tự xuất bản: …" ở Ghi chú của Chủ biên), cắt gọn. */
-const lyDoChua = (b: Bai) => /BLOG-10: chưa tự xuất bản: ([^\n]*)/.exec(String(b.ghi_chu_duyet ?? ""))?.[1]?.replace(/ — sửa rồi bấm Xuất bản tay\.?$/, "").slice(0, 160);
+type Bai = { id: number | string; tieu_de?: string; _status?: string; trang_thai_duyet?: string; ghi_chu_duyet?: string | null };
 
 export async function TongQuan({ payload, user }: { payload: Payload; user?: TypedUser }) {
   if (!user) return null;
   const q = { user, overrideAccess: false } as const;
-  const ctv = (user as { vai_tro?: string }).vai_tro === "cong_tac_vien";
-  const [xb, nhap, choDuyet, thap] = await Promise.all([
-    payload.count({ collection: "bai-viet", where: { _status: { equals: "published" } }, ...q }),
-    payload.count({ collection: "bai-viet", where: { _status: { equals: "draft" } }, ...q }),
-    payload.count({ collection: "bai-viet", where: { trang_thai_duyet: { equals: "cho_duyet" } }, ...q }),
-    payload.find({
-      collection: "bai-viet", ...q, limit: 6, depth: 0, sort: "diem_kiem_dinh",
-      where: { and: [{ diem_kiem_dinh: { less_than: 70 } }, { tieu_de: { not_equals: TIEU_DE_TAM } }] },
-      select: { tieu_de: true, diem_kiem_dinh: true, _status: true, slug: true },
-    }),
-  ]);
-  const tb = await payload.find({
-    collection: "bai-viet", ...q, limit: 200, depth: 0, pagination: false,
-    select: { diem_kiem_dinh: true },
-  });
-  // BLOG-9e: bài NotFair cron tự nhập (BLOG-9d) — nháp chưa đạt ngưỡng tự xuất bản, hoặc đã được máy tự xuất bản (BLOG-10,
-  // vẫn "Gửi duyệt") — nêu ở đây cho Chủ biên đọc. Bài đã gộp vào bài khác (BLOG-9, "da_duyet" + nháp) và bài Chủ biên đã
-  // bấm Xuất bản ("da_duyet") không tính.
-  const nf = ctv ? null : await payload.find({
-    collection: "bai-viet", ...q, draft: true, limit: 8, depth: 0, sort: "-createdAt",
-    where: { and: [{ nguon_goc: { in: ["notfair", "rankyak"] } }, { trang_thai_duyet: { not_equals: "da_duyet" } }] },
-    select: { tieu_de: true, diem_kiem_dinh: true, _status: true, slug: true, ghi_chu_duyet: true },
-  });
-  const diem = tb.docs.map((d) => (d as Bai).diem_kiem_dinh).filter((d): d is number => typeof d === "number");
-  const trungBinh = diem.length ? Math.round(diem.reduce((a, b) => a + b, 0) / diem.length) : null;
-
-  const o = (nhan: string, so: string | number, href?: string) => (
-    <a className="hbt-tq-o" href={href ?? "#"} data-testid={`tq-${nhan}`}>
-      <span className="hbt-tq-so">{so}</span><span>{nhan}</span>
-    </a>
-  );
+  const ctv = !["quan_tri", "chu_bien", "bien_tap"].includes(String((user as { vai_tro?: string }).vai_tro));
+  // Cộng tác viên chỉ thấy bài của mình (quyền ở DB); ban biên tập thấy danh sách việc của cả phòng.
+  const viec = ctv ? [] : viecCanLam(await napBai(payload), await napTrang(payload));
+  const cuaToi = ctv ? await payload.find({ collection: "bai-viet", ...q, draft: true, limit: 10, depth: 0, sort: "-updatedAt",
+    where: { tieu_de: { not_equals: TIEU_DE_TAM } }, select: { tieu_de: true, _status: true, trang_thai_duyet: true, ghi_chu_duyet: true } }) : null;
   return (
     <section className="hbt-tq" aria-label="Tổng quan phòng biên tập">
       <h2 className="hbt-tq-tieu-de">Phòng biên tập</h2>
@@ -58,48 +33,31 @@ export async function TongQuan({ payload, user }: { payload: Payload; user?: Typ
       )}
       {!(user as { mfa_bat?: boolean | null }).mfa_bat && (user as { vai_tro?: string }).vai_tro !== "may_doc" && (
         <p className="hbt-tq-phu" data-testid="tq-bat-mfa" role="note">
-          🔒 Tài khoản chưa bật <b>xác thực 2 bước</b> — lộ mật khẩu là người khác vào được phòng biên tập.{" "}
+          Tài khoản chưa bật <b>xác thực 2 bước</b> — lộ mật khẩu là người khác vào được phòng biên tập.{" "}
           <a href="/admin/xac-thuc-2-buoc"><b>Bật ngay (1 phút)</b></a>
         </p>
       )}
-      <div className="hbt-tq-luoi">
-        {o("đã xuất bản", xb.totalDocs, "/admin/collections/bai-viet?where[_status][equals]=published")}
-        {o("bản nháp", nhap.totalDocs, "/admin/collections/bai-viet?where[_status][equals]=draft")}
-        {o("chờ duyệt", choDuyet.totalDocs, "/admin/collections/bai-viet?where[trang_thai_duyet][equals]=cho_duyet")}
-        {o("điểm trung bình", trungBinh ?? "—")}
-        <a className="hbt-tq-o hbt-tq-moi" href="/admin/collections/bai-viet/create" data-testid="tq-viet-moi">
-          <span className="hbt-tq-so">+</span><span>Viết bài mới</span>
-        </a>
+      <div className="hbt-tq-nut">
+        <a className="hbt-nut" href="/admin/collections/bai-viet/create" data-testid="tq-viet-moi">Viết bài mới</a>
+        {!ctv && <><a className="hbt-nut" href="/admin/collections/noi-dung-trang">Sửa trang website</a>
+          <a className="hbt-nut" href="/admin/ban-do-tu-khoa">Bản đồ từ khoá</a>
+          <a className="hbt-nut" href={`${webUrl()}/quan-tri`} target="_blank" rel="noreferrer">Quản trị web</a></>}
       </div>
-      {nf && nf.docs.length > 0 && (
-        <div className="hbt-tq-can-sua" data-testid="tq-notfair-moi">
-          <p><b>Bài NotFair / RankYak mới chờ anh/chị đọc</b> ({nf.totalDocs}) — máy đã nhập, chuẩn hoá SEO, thay ảnh. Bài đạt điểm
-            kiểm định thì máy đã tự xuất bản (đang hiện trên web); bài còn là nháp thì chưa hiện — đọc, sửa rồi bấm <b>Xuất bản</b>.</p>
-          <ul>
-            {(nf.docs as Bai[]).map((b) => (
-              <li key={b.id}>
-                <a href={`/admin/collections/bai-viet/${b.id}`}>{b.tieu_de || "(chưa có tiêu đề)"}</a>
-                <span> — {typeof b.diem_kiem_dinh === "number" ? `${b.diem_kiem_dinh}/100` : "chưa chấm"}
-                  {" · "}{b._status === "published" ? "máy đã tự xuất bản" : "nháp, chưa lên web"}
-                  {b._status !== "published" && lyDoChua(b) ? ` — ${lyDoChua(b)}` : ""}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {thap.docs.length > 0 && (
-        <div className="hbt-tq-can-sua">
-          <p><b>Nên sửa trước</b> (điểm kiểm định dưới 70):</p>
-          <ul>
-            {(thap.docs as Bai[]).map((b) => (
-              <li key={b.id}>
-                <a href={`/admin/collections/bai-viet/${b.id}`}>{b.tieu_de || "(chưa có tiêu đề)"}</a>
-                <span> — {b.diem_kiem_dinh}/100 · {b._status === "published" ? "đang xuất bản" : "nháp"}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {!ctv && <TimToanSite />}
+      {!ctv && (viec.length ? (
+        <div className="hbt-viec" data-testid="tq-viec">{viec.map((v) => (
+          <section key={v.ma} data-testid={`viec-${v.ma}`}>
+            <h3><span className="hbt-viec-so">{v.so}</span> {v.ten}</h3>
+            <p>{v.vi_sao}</p>
+            <ul>{v.muc.map((m, n) => <li key={n}><a href={m.mo}>{m.ten || "(chưa có tiêu đề)"}</a>{m.phu && <small>{m.phu}</small>}</li>)}</ul>
+            {v.so > v.muc.length && (v.tat_ca ? <a className="hbt-viec-them" href={v.tat_ca}>Xem cả {v.so}</a> : <small>Còn {v.so - v.muc.length} mục nữa, làm xong mục nào thì mục sau hiện lên.</small>)}
+          </section>))}</div>
+      ) : <p data-testid="tq-viec">Không có việc nào đang chờ. </p>)}
+      {cuaToi && cuaToi.docs.length > 0 && (
+        <div className="hbt-tq-can-sua"><p><b>Bài của bạn</b></p>
+          <ul>{(cuaToi.docs as Bai[]).map((b) => (
+            <li key={b.id}><a href={`/admin/collections/bai-viet/${b.id}`}>{b.tieu_de}</a><span> — {b._status === "published" ? "đang trên web" : b.trang_thai_duyet === "cho_duyet" ? "chờ Chủ biên đọc" : "đang viết"}</span>
+              {b.ghi_chu_duyet && <p className="hbt-doc-mo">Chủ biên ghi: {b.ghi_chu_duyet.slice(0, 200)}</p>}</li>))}</ul></div>)}
     </section>
   );
 }

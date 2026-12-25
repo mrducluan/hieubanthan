@@ -944,6 +944,28 @@ await ca("CMS-10: tình trạng thật từng trang, chép chữ gốc để ngu
   assert.match(String((await moTheoLink(req, `${nd}/khong-co`, false)).loi), /chưa quản lý/);
 });
 
+await ca("CMS-11: lịch tới giờ thì bài lên (không chờ cron ngày); bàn làm việc đọc đúng bài; đổi riêng từ khoá không thành 'đã duyệt'", async () => {
+  const { chayLichDenHan, toiLuot, CACH_MS } = await import("../src/lib/lich-tu-chay");
+  const { napBai } = await import("../src/lib/ban-lam-viec-may-chu");
+  const bai = async (x: object) => { const d = await payload.create({ collection: "bai-viet", overrideAccess: true, draft: true, context: { boQuaKiemDinh: true }, data: { tieu_de: `Bài lịch ${dau} ${Math.random()}`, noi_dung: goc(doan(chu("Nội dung thử lịch đủ dài để không bị coi là trang mỏng. ".repeat(60)))), mang: "chung", _status: "draft", ...x } as never }); tao.push({ collection: "bai-viet", id: d.id }); return d.id; };
+  const [toi, chua] = [await bai({}), await bai({})];
+  const hen = (id: unknown, luc: number) => payload.jobs.queue({ task: "schedulePublish", waitUntil: new Date(luc), input: { type: "publish", doc: { relationTo: "bai-viet", value: id } } } as never);
+  await hen(toi, Date.now() - 60_000); const jChua = await hen(chua, Date.now() + 3_600_000) as { id: number };
+  const tt = async (id: unknown) => (await payload.findByID({ collection: "bai-viet", id: id as number, overrideAccess: true, depth: 0 }))._status;
+  assert.equal(await chayLichDenHan(payload), 1);
+  const loi = (await payload.find({ collection: "payload-jobs" as never, overrideAccess: true, limit: 5, sort: "-updatedAt" })).docs.map((x) => JSON.stringify((x as { error?: unknown; log?: unknown }).log ?? "").slice(0, 400)).join("\n");
+  assert.deepEqual([await tt(toi), await tt(chua)], ["published", "draft"], loi);
+  assert.equal(await chayLichDenHan(payload), 0, "không chạy lại việc đã xong, không đụng việc chưa tới giờ");
+  await payload.delete({ collection: "payload-jobs" as never, id: jChua.id, overrideAccess: true });
+  const t0 = Date.now() + 10 * CACH_MS; assert.deepEqual([toiLuot(t0), toiLuot(t0 + 1000), toiLuot(t0 + CACH_MS)], [true, false, true]);
+
+  await payload.update({ collection: "bai-viet", id: toi, overrideAccess: true, context: { boQuaKiemDinh: true, chiDoiTuKhoa: true }, user: chuBien, data: { tu_khoa_chinh: "từ khoá thử lịch", _status: "published" } as never });
+  const b1 = (await napBai(payload)).find((b) => b.id === toi)!;
+  assert.deepEqual([b1.dang_chay, b1.nhap_cho, b1.tu_khoa_chinh, b1.trang_thai_duyet], [true, false, "từ khoá thử lịch", "dang_viet"]);
+  await payload.update({ collection: "bai-viet", id: toi, overrideAccess: true, draft: true, context: { boQuaKiemDinh: true }, data: { mo_ta_ngan: "Đang sửa dở" } as never });
+  assert.equal((await napBai(payload)).find((b) => b.id === toi)!.nhap_cho, true);
+});
+
 // dọn
 for (const t of tao.reverse()) {
   await payload.delete({ collection: t.collection, id: t.id, overrideAccess: true }).catch(() => {});

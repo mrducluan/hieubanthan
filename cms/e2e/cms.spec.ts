@@ -1070,6 +1070,32 @@ test("CMS-10: sửa trang cạnh web thật — bấm câu trên web mở đúng
   expect((await request.patch(`${CMS}/api/noi-dung-trang/${tv.id}`, { headers: H, data: { h1: null, _status: "draft" } })).ok()).toBeTruthy();
 });
 
+test("CMS-11: bàn làm việc nêu việc cần làm; bản đồ từ khoá thấy hai bài tranh nhau, đổi từ khoá tại chỗ", async ({ page, request }) => {
+  const H = { Authorization: `JWT ${await tokenQt(request)}` };
+  const mau = (await (await request.get(`${CMS}/api/bai-viet?limit=1&depth=0&where[_status][equals]=published&where[ngon_ngu][equals]=vi&where[noindex][not_equals]=true&where[loai_bai][not_equals]=tin_tuc`, { headers: H })).json()).docs[0];
+  expect(mau, "có một bài đang chạy").toBeTruthy();
+  // Chép bài: bỏ mã của bài lẫn mã từng dòng danh sách (hỏi đáp, nguồn…) — hai bài không dùng chung mã dòng được.
+  const boMa = (x: unknown): unknown => (Array.isArray(x) ? x.map(boMa) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).filter(([k, v]) => !(k === "id" && typeof v === "string")).map(([k, v]) => [k, boMa(v)])) : x);
+  const { id: _i, slug: _s, publishedAt: _p, slug_cu: _c, ...chep } = boMa(mau) as Record<string, unknown>;
+  const r = await request.post(`${CMS}/api/bai-viet`, { headers: H, data: { ...chep, tieu_de: "Hai bài cùng từ khoá thử: nên tách", slug: "cms-11-trung-tu-khoa", tu_khoa_chinh: mau.tu_khoa_chinh || "từ khoá thử cms 11", _status: "published" } });
+  expect(r.ok(), await r.text()).toBeTruthy();
+  const id2 = (await r.json()).doc.id;
+  if (!mau.tu_khoa_chinh) expect((await request.post(`${CMS}/api/bai-viet/${mau.id}/tu-khoa`, { headers: H, data: { tu_khoa: "từ khoá thử cms 11" } })).ok()).toBeTruthy();
+
+  await dangNhap(page);
+  await expect(page.getByTestId("viec-tranh_tu_khoa")).toBeVisible();
+  await expect(page.locator(".collections__card-list")).toHaveCount(0);   // lưới thẻ lặp menu đã bỏ
+  await page.goto(`${CMS}/admin/ban-do-tu-khoa`);
+  const dong = page.getByTestId("tk-dong").filter({ hasText: "Hai bài cùng từ khoá thử" });
+  await expect(dong).toContainText("bài tranh nhau");
+  const hang = dong.locator("li", { hasText: "Hai bài cùng từ khoá thử" });
+  await expect(hang.getByRole("textbox")).toHaveValue("hai bài cùng từ khoá thử");
+  await hang.getByRole("button", { name: "Đổi" }).click();
+  await expect(hang).toContainText("Đã đổi thành");
+  expect((await (await request.get(`${CMS}/api/bai-viet/${id2}?depth=0`, { headers: H })).json()).tu_khoa_chinh).toBe("hai bài cùng từ khoá thử");
+  expect((await request.delete(`${CMS}/api/bai-viet/${id2}`, { headers: H })).ok()).toBeTruthy();
+});
+
 test("CMS không cho index, có header bảo mật; trang gốc vào thẳng admin", async ({ request }) => {
   const r = await request.get(`${CMS}/admin/login`);
   expect(r.headers()["x-robots-tag"]).toContain("noindex");
