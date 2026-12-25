@@ -5,6 +5,9 @@ import { LoiSoanNam, soanBanNam } from "../lib/cap-nhat-nam-may-chu";
 import { kiemDauVao, soanNhap } from "../lib/soan-nhap";
 import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
+import { khoaTu } from "../lib/ban-lam-viec.ts";
+import { soCuaBai } from "../lib/google-bai.ts";
+import { docGoogle } from "../lib/google-may-chu";
 import {
   BlocksFeature, EXPERIMENTAL_TableFeature, FixedToolbarFeature, HeadingFeature, HorizontalRuleFeature,
   InlineToolbarFeature, LinkFeature, lexicalEditor, lexicalHTMLField,
@@ -351,6 +354,26 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       },
     },
     {
+      // CMS-15: số Search Console 28 ngày của đúng bài này (đọc qua web, khoá Google ở web). `bai_khac` = câu tìm đã là từ khoá chính của bài khác.
+      path: "/:id/google", method: "get",
+      handler: async (req) => {
+        if (!daDangNhap(req) || req.user?.vai_tro === "may_doc") return Response.json({ loi: "Cần đăng nhập" }, { status: 403 });
+        const b = await req.payload.findByID({ collection: "bai-viet", id: String(req.routeParams?.id ?? ""), depth: 0, overrideAccess: false, user: req.user, req, disableErrors: true,
+          select: { slug: true, slug_cu: true, ngon_ngu: true, publishedAt: true, _status: true } });
+        if (!b) return Response.json({ loi: "Không có bài này." }, { status: 404 });
+        if (b._status !== "published") return Response.json({ chua_dang: true });
+        const g = await docGoogle({ lamMoi: new URL(req.url ?? "", "http://x").searchParams.has("lai") });
+        if (!g.ok) return Response.json({ loi: g.loi, chua_noi: g.chuaKetNoi });
+        const nn = b.ngon_ngu === "en" ? "en" as const : "vi" as const;
+        const so = soCuaBai(g.du, { slug: String(b.slug), slug_cu: b.slug_cu as string[] | null, ngon_ngu: nn });
+        const can = new Set((so?.cau ?? []).map((c) => khoaTu(c.tu)));
+        const ds = can.size ? await req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } }, { id: { not_equals: b.id } }] },
+          limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tieu_de: true, tu_khoa_chinh: true, ngon_ngu: true } }) : null;
+        const bai_khac = Object.fromEntries((ds?.docs ?? []).filter((d) => (d.ngon_ngu === "en") === (nn === "en") && can.has(khoaTu(d.tu_khoa_chinh ?? ""))).map((d) => [khoaTu(d.tu_khoa_chinh ?? ""), d.tieu_de]));
+        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac });
+      },
+    },
+    {
       // CMS-14: soạn bản nháp cho năm mới từ bài đang chạy (đổi năm, can chi, ngày âm; đánh dấu đoạn cần đọc). Không xuất bản.
       path: "/:id/soan-ban-nam", method: "post",
       handler: async (req) => {
@@ -482,6 +505,10 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     {
       name: "kiem_dinh", type: "ui",
       admin: { position: "sidebar", components: { Field: "/components/KiemDinh#KiemDinh" } },
+    },
+    {
+      type: "ui", name: "google_bai",   // CMS-15: lượt hiện, lượt bấm, vị trí, câu tìm thật của bài
+      admin: { position: "sidebar", components: { Field: "/components/GoogleBai#GoogleBai" } },
     },
     {
       type: "ui", name: "so_lieu_hop_bai",   // CMS-13: số liệu engine hợp với bài

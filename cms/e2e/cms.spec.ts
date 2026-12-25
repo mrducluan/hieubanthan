@@ -4,10 +4,11 @@
 // + xem trước có ký → đổi slug giữ link cũ (308) → biên tập viên không có nút Xuất bản → tắt "blog" ở Tính năng.
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import sharp from "sharp";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import pg from "pg";
-import { BI_MAT, DB_E2E } from "../playwright.config";
+import { BI_MAT, CONG_GOOGLE, DB_E2E } from "../playwright.config";
 import { buocHienTai, maTotp, tuBase32 } from "../src/lib/totp";
 
 /** Ngày hiệu lực mặc định của trang pháp lý trong code web — đọc từ nguồn (đổi ngày ở web không làm vỡ test). */
@@ -1190,6 +1191,63 @@ test("CMS-14: bài sắp cũ — bấm Soạn bản năm mới, máy đổi năm
   expect(x.ok(), await x.text()).toBeTruthy();
   await choWeb(request, "/blog/cms-14-lich-thang-am", (s, h) => s === 200 && h.includes(`Lịch tháng âm năm ${den} thử`));
   expect((await request.get(`${WEB}/blog/${slug}`, { maxRedirects: 0 })).status()).toBe(308);
+  expect((await request.delete(`${CMS}/api/bai-viet/${id}`, { headers: H })).ok()).toBeTruthy();
+});
+
+test("CMS-15: số Google của đúng bài — chưa có Google thì báo, có thì nêu điều cần sửa, đổi từ khoá theo câu người ta gõ, bài lên đầu bàn làm việc", async ({ page, request }) => {
+  const H = { Authorization: `JWT ${await tokenQt(request)}` };
+  expect((await request.get(`${WEB}/api/cms/google`)).status()).toBe(401);
+  const doan = (text: string) => ({ type: "paragraph", version: 1, format: "", indent: 0, direction: "ltr", children: [{ type: "text", text, version: 1, format: 0, detail: 0, mode: "normal", style: "" }] });
+  const r = await request.post(`${CMS}/api/bai-viet`, { headers: H, data: { tieu_de: "Thử số Google của một bài", slug: "cms-15-so-google", loai_bai: "tin_tuc", mang: "phong_thuy", tu_khoa_chinh: "thử số google",
+    mo_ta_ngan: "Bài để thử khung số Google.", tra_loi_nhanh: "Khung số Google nằm ở cột phải.", _status: "published", publishedAt: "2026-01-05T00:00:00.000Z",
+    noi_dung: { root: { type: "root", version: 1, format: "", indent: 0, direction: "ltr", children: [doan("Chọn màu sơn cửa theo sở thích.")] } } } });
+  expect(r.ok(), await r.text()).toBeTruthy();
+  const id = (await r.json()).doc.id;
+
+  await dangNhap(page);
+  await expect(page.getByTestId("tq-google-chua")).toBeVisible();
+  await page.goto(`${CMS}/admin/collections/bai-viet/${id}`);
+  const khung = page.getByTestId("google-bai");
+  await expect(khung.getByRole("button", { name: "Đọc lại" })).toBeVisible();
+
+  const U = "https://hieuban.com/blog/cms-15-so-google";
+  const gg = createServer((q, a) => {
+    let than = ""; q.on("data", (x) => { than += x; }).on("end", () => {
+      a.setHeader("content-type", "application/json");
+      if (q.url === "/token") return a.end(JSON.stringify({ access_token: "ve-gia", expires_in: 3600 }));
+      const b = JSON.parse(than) as { dimensions: string[]; startDate: string };
+      const cu = Date.now() - Date.parse(b.startDate) > 50 * 86_400_000;
+      const d = (keys: string[], impressions: number, clicks: number, position: number) => ({ keys, impressions, clicks, ctr: 0, position });
+      a.end(JSON.stringify({ rows: b.dimensions.length === 1 ? [d([U], cu ? 310 : 400, cu ? 4 : 1, 6)]
+        : [d(["màu sơn cửa hợp tuổi", U], 90, 0, 6), d(["mau son cua hop tuoi", U], 30, 0, 6), d(["sơn cửa", U], 12, 1, 5), d(["thử số google", U], 5, 0, 8)] }));
+    });
+  });
+  await new Promise<void>((x) => gg.listen(CONG_GOOGLE, "127.0.0.1", x));
+  try {
+    await khung.getByRole("button", { name: "Đọc lại" }).click();
+    await expect(khung.locator(".hbt-gg-so")).toContainText("400lượt hiệntrước đó 310");
+    await expect(khung.locator('[data-ma="it_bam"]')).toContainText("Hiện 400 lần, có 1 người bấm");
+    const cau = khung.locator("li", { hasText: "màu sơn cửa hợp tuổi" });
+    await expect(cau).toContainText("120 lần hiện"); await expect(cau).toHaveAttribute("data-cho", "chua");
+    await expect(khung.locator("li", { hasText: /^sơn cửa/ })).toHaveAttribute("data-cho", "trong_bai");
+    if (process.env.ANH) await khung.screenshot({ path: `${process.env.ANH}/cms15.png` });
+    await khung.getByRole("button", { name: "Mở ô tiêu đề SEO" }).click();
+    await expect(page.locator("#field-meta__title")).toBeFocused();
+    await page.locator(".tabs-field__tab-button", { hasText: "Nội dung" }).click();
+    await khung.locator('[data-ma="khac_tu"]').getByRole("button").click();
+    await expect(page.locator("#field-tu_khoa_chinh")).toHaveValue("màu sơn cửa hợp tuổi");
+    await expect(page.locator("#field-tu_khoa_chinh")).toBeFocused();
+    await expect(khung.locator('[data-ma="khac_tu"]')).toHaveCount(0);
+
+    // Bài khác đang chạy, không có bản sửa chờ → nằm ở việc đầu tiên của bàn làm việc
+    expect((await request.patch(`${CMS}/api/bai-viet/${id}`, { headers: H, data: { tu_khoa_chinh: "màu sơn cửa hợp tuổi", _status: "published" } })).ok()).toBeTruthy();
+    await page.goto(`${CMS}/admin`);
+    await expect(page.getByTestId("tq-google-chua")).toHaveCount(0);
+    await expect(page.getByTestId("tq-viec").locator("section").first()).toHaveAttribute("data-testid", "viec-gg_it_bam");
+    await expect(page.getByTestId("viec-gg_it_bam")).toContainText("Thử số Google của một bài");
+    if (process.env.ANH) await page.screenshot({ path: `${process.env.ANH}/cms15-ban.png` });
+    expect(await (await request.get(`${CMS}/api/bai-viet/${id}/google`)).status()).toBe(403);
+  } finally { gg.close(); gg.closeAllConnections(); }
   expect((await request.delete(`${CMS}/api/bai-viet/${id}`, { headers: H })).ok()).toBeTruthy();
 });
 

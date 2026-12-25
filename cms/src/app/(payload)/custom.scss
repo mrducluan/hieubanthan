@@ -137,3 +137,16 @@ html[data-theme="light"] .btn--style-primary {
   button { padding: 0; margin-right: 14px; background: none; border: 0; color: var(--theme-success-500); cursor: pointer; font: inherit; }
 }
 .hbt-soan-nam { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.hbt-gg {
+  button { padding: 0; background: none; border: 0; color: var(--theme-success-500); cursor: pointer; font: inherit; text-align: left; min-height: 24px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 6px 0; border-top: 1px solid var(--theme-elevation-100);
+    small { grid-column: 1; } em { grid-column: 2; grid-row: 1; font-style: normal; font-size: 12px; opacity: 0.7; white-space: nowrap; } }
+  li[data-cho="chua"] em { color: var(--theme-warning-500); opacity: 1; }
+}
+.hbt-gg-so { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
+  strong { display: block; font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums; } span, small { display: block; font-size: 12px; } }
+.hbt-gg-nx { padding: 8px 10px; margin: 8px 0; border-radius: 4px; background: var(--theme-elevation-50);
+  p { margin: 0 0 4px; } &[data-muc="sua"] { background: var(--theme-warning-50); } }
+.hbt-gg p.hbt-gg-dau { font-weight: 600; margin-top: 14px; }
+.hbt-gg p.hbt-gg-chan { font-size: 12px; opacity: 0.7; margin-top: 10px; }

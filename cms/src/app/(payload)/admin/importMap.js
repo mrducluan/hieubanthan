@@ -30,6 +30,7 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { KiemDinh as KiemDinh_8d3763f0a1d973a34443ca19f1ef8f35 } from '../../../components/KiemDinh'
+import { GoogleBai as GoogleBai_ebc41b3bf8a05358eef4b6ff0fdeefcb } from '../../../components/GoogleBai'
 import { SoLieuHopBai as SoLieuHopBai_5b25f346a4b2cb35833b730fd1bab32c } from '../../../components/SoLieuHopBai'
 import { GoiYLienKet as GoiYLienKet_f9c18e7e3ccf0c1b2769d570d2a54d2d } from '../../../components/GoiYLienKet'
 import { TroLyAI as TroLyAI_50e4553feb35a4b92324293ffe2fb1e9 } from '../../../components/TroLyAI'
@@ -95,6 +96,7 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "/components/KiemDinh#KiemDinh": KiemDinh_8d3763f0a1d973a34443ca19f1ef8f35,
+  "/components/GoogleBai#GoogleBai": GoogleBai_ebc41b3bf8a05358eef4b6ff0fdeefcb,
   "/components/SoLieuHopBai#SoLieuHopBai": SoLieuHopBai_5b25f346a4b2cb35833b730fd1bab32c,
   "/components/GoiYLienKet#GoiYLienKet": GoiYLienKet_f9c18e7e3ccf0c1b2769d570d2a54d2d,
   "/components/TroLyAI#TroLyAI": TroLyAI_50e4553feb35a4b92324293ffe2fb1e9,

@@ -9,6 +9,11 @@
 ---
 
 
+## CMS-15 (25/12/2026) — số Google trong từng bài viết
+
+- [ ] **Nối Search Console, khoảng 10 phút** (chưa nối thì khung chỉ báo "Chưa nối"): làm mục **Q7** trong tệp này, bỏ qua bước 4 (GA4) cũng được. Khoá chỉ dán vào **Vercel của web**, không cần đặt ở CMS.
+- [ ] Nối xong, mở CMS: việc từ số Google đứng đầu bàn làm việc. Sửa trước các bài ở "Google hiện nhiều mà ít người bấm".
+
 ## CMS-14 (25/12/2026) — bài sắp cũ và ngày tháng âm
 
 - [ ] Vào CMS, bàn làm việc → "Bài có năm sắp cũ" → bài **Sinh con năm 2026** → bấm **Soạn bản 2027**. Đọc các đoạn có dấu `[Cần đọc lại…]`, sửa, xoá dấu rồi xuất bản.

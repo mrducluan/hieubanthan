@@ -8,6 +8,7 @@
 // Kết quả cache 1 giờ (số liệu Google trễ 1–2 ngày, gọi dày không có ích, lại tốn hạn mức API).
 import { createSign } from "node:crypto";
 import { unstable_cache } from "next/cache";
+import { gomBlog, type BaoCaoBlog } from "@/lib/gsc-blog";
 import type { DongKiemChung } from "@/lib/kiem-chung";
 import type { SoPheuThe } from "@/lib/pheu-the";
 
@@ -77,10 +78,12 @@ export interface BaoCaoGsc {
 }
 
 const gscSite = () => process.env.GSC_SITE_URL || "sc-domain:hieuban.com";
+/** GSC_API_URL chỉ để e2e trỏ về máy chủ giả. */
+const gscUrl = () => `${process.env.GSC_API_URL || "https://www.googleapis.com"}/webmasters/v3/sites/${encodeURIComponent(gscSite())}/searchAnalytics/query`;
 
 async function gsc(dimensions: string[], rowLimit: number): Promise<DongGsc[]> {
   const j = await goiGoogle<{ rows?: DongGsc[] }>(
-    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSite())}/searchAnalytics/query`,
+    gscUrl(),
     { startDate: doiNgay(30), endDate: doiNgay(2), dimensions, rowLimit, dataState: "final" });
   return j.rows ?? [];
 }
@@ -96,11 +99,20 @@ export async function gscTheoNgay(loc: { dimension: "page"; operator: string; ex
   const den = doiNgay(2);
   if (tu > den) return [];
   const j = await goiGoogle<{ rows?: DongGsc[] }>(
-    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSite())}/searchAnalytics/query`,
+    gscUrl(),
     { startDate: tu, endDate: den, dimensions: ["date"], dimensionFilterGroups: [{ filters: [loc] }], rowLimit: 200, dataState: "final" });
   return j.rows ?? [];
 }
 export const ngayChotGsc = () => doiNgay(2);
+
+/** CMS-15: số của từng bài blog, 28 ngày gần nhất so 28 ngày trước đó. Câu tìm lấy trên cả site để biết trang nào đang hiện cùng bài. */
+async function gscBlogTho(): Promise<BaoCaoBlog> {
+  const hoi = async (dimensions: string[], tu: number, den: number, blog: boolean) => (await goiGoogle<{ rows?: DongGsc[] }>(gscUrl(), {
+    startDate: doiNgay(tu), endDate: doiNgay(den), dimensions, rowLimit: 25_000, dataState: "final",
+    ...(blog ? { dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/blog/" }] }] } : {}) })).rows ?? [];
+  const [nay, truoc, cap] = await Promise.all([hoi(["page"], 29, 2, true), hoi(["page"], 57, 30, true), hoi(["query", "page"], 29, 2, false)]);
+  return gomBlog(nay, truoc, cap, { tu: doiNgay(29), den: doiNgay(2) });
+}
 
 async function baoCaoGscTho(): Promise<BaoCaoGsc> {
   const [ngay, truyVan, trang, cap, tong] = await Promise.all([
@@ -392,3 +404,4 @@ export function anToan<T>(f: () => Promise<T>, khoa: string) {
 export const baoCaoGsc = anToan(baoCaoGscTho, "qt-gsc");
 export const baoCaoGa4 = anToan(baoCaoGa4Tho, "qt-ga4");
 export const baoCaoPosthog = anToan(baoCaoPosthogTho, "qt-posthog");
+export const gscBlog = anToan(gscBlogTho, "cms-gsc-blog");

@@ -4,6 +4,8 @@ import type { Payload, TypedUser } from "payload";
 import { TIEU_DE_TAM } from "../kiem-dinh/kiem-dinh";
 import { viecCanLam } from "../lib/ban-lam-viec.ts";
 import { napBai, napTrang } from "../lib/ban-lam-viec-may-chu";
+import { viecGoogle } from "../lib/google-bai.ts";
+import { docGoogle } from "../lib/google-may-chu";
 import { webUrl } from "../lib/web";
 import { TimToanSite } from "./TinhTrangTrang";
 import { SoanBanNam } from "./SoanBanNam";
@@ -15,7 +17,9 @@ export async function TongQuan({ payload, user }: { payload: Payload; user?: Typ
   const q = { user, overrideAccess: false } as const;
   const ctv = !["quan_tri", "chu_bien", "bien_tap"].includes(String((user as { vai_tro?: string }).vai_tro));
   // Cộng tác viên chỉ thấy bài của mình (quyền ở DB); ban biên tập thấy danh sách việc của cả phòng.
-  const viec = ctv ? [] : viecCanLam(await napBai(payload), await napTrang(payload));
+  const [bai, trang, gg] = ctv ? [[], [], null] : await Promise.all([napBai(payload), napTrang(payload), docGoogle({ hanMs: 6_000 })]);
+  // CMS-15: việc rút từ số Google đứng đầu (đang mất người đọc thật), rồi tới việc biên tập.
+  const viec = ctv ? [] : [...(gg?.ok ? viecGoogle(bai, gg.du) : []), ...viecCanLam(bai, trang)];
   const cuaToi = ctv ? await payload.find({ collection: "bai-viet", ...q, draft: true, limit: 10, depth: 0, sort: "-updatedAt",
     where: { tieu_de: { not_equals: TIEU_DE_TAM } }, select: { tieu_de: true, _status: true, trang_thai_duyet: true, ghi_chu_duyet: true } }) : null;
   return (
@@ -45,6 +49,9 @@ export async function TongQuan({ payload, user }: { payload: Payload; user?: Typ
           <a className="hbt-nut" href={`${webUrl()}/quan-tri`} target="_blank" rel="noreferrer">Quản trị web</a></>}
       </div>
       {!ctv && <TimToanSite />}
+      {gg && !gg.ok && <p className="hbt-tq-phu" data-testid="tq-google-chua">{gg.chuaKetNoi
+        ? <>Chưa nối Google Search Console nên chưa có việc rút từ số liệu tìm kiếm. Cách nối: mục Q7 trong docs/VIEC-CUA-ANH.md.</>
+        : <>Chưa đọc được số Google: {gg.loi}</>}</p>}
       {!ctv && (viec.length ? (
         <div className="hbt-viec" data-testid="tq-viec">{viec.map((v) => (
           <section key={v.ma} data-testid={`viec-${v.ma}`}>

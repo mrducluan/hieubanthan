@@ -11,17 +11,18 @@ export type BaiTom = {
   trang_thai_duyet?: string | null; nguon_goc?: string | null; tu_khoa_chinh?: string | null; tieu_de_seo?: string | null;
   so_nguon: number; canonical?: string | null; noindex?: boolean | null; diem?: number | null;
   /** Vì sao máy chưa tự đăng bài này (dòng BLOG-10 trong ghi chú). */ ly_do?: string | null;
+  slug_cu?: string[] | null; ngay_dang?: string | null;
   mang?: string | null; /** Mã khối số liệu engine đang có trong bài (CMS-13). */ so_lieu?: string[];
   /** Chữ thân bài, chỉ nạp khi bài có khoảng ngày (soát tháng âm). */ than?: string | null; /** Sapo + Trả lời nhanh: bài đã nêu con số thì không gợi chèn lại. */ mo_dau?: string;
 };
 
 /** Tên môn trần thuộc trang trụ — bài blog không lấy làm từ khoá chính (SEO-1). */
-const TRU: Record<string, string> = {
+export const TRU: Record<string, string> = {
   "tu vi": "/tu-vi", "bat tu": "/bat-tu", "tu tru": "/bat-tu", "kinh dich": "/kinh-dich", "phong thuy": "/phong-thuy", "than so hoc": "/than-so",
   "nhan tuong": "/nhan-tuong", "nhan tuong hoc": "/nhan-tuong", "xem tuong": "/nhan-tuong", "tarot": "/tarot", "chi tay": "/chi-tay", "xem chi tay": "/chi-tay",
   "ky mon don giap": "/ky-mon", "chiem tinh": "/chiem-tinh", "cung hoang dao": "/chiem-tinh/cung-hoang-dao", "hop doi": "/hop-doi", "ngay tot": "/xem-ngay-tot",
 };
-const TRU_EN: Record<string, string> = {
+export const TRU_EN: Record<string, string> = {
   "zi wei dou shu": "/en/zi-wei-dou-shu", "bazi": "/en/bazi", "feng shui": "/en/feng-shui", "i ching": "/en/i-ching", "numerology": "/en/numerology",
   "tarot": "/en/tarot", "palmistry": "/en/palmistry", "face reading": "/en/face-reading", "astrology": "/en/astrology", "qi men dun jia": "/en/qi-men",
 };
