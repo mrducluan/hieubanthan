@@ -36,7 +36,7 @@ export default async function Page() {
   if (!d) throw new Error("engine lịch không phản hồi");   // → error.tsx, mã 5xx (không index trang lỗi)
   if (en) {
     return (
-      <TrangCongCu duong={ND_XEM_NGAY.duong}>
+      <TrangCongCu duong={ND_XEM_NGAY.duong} mang="xem_ngay">
         <div className="mx-auto max-w-3xl">
           <TieuDeTrang nho={CHU_XEM_NGAY["dau.nhan_tren"]!.en} lon={c("xnt.lon")} mo_ta={c("xnt.mo_ta")} />
           <XemNgayTot banDau={d} thang={t} lichAm={lichAm} />
@@ -51,7 +51,7 @@ export default async function Page() {
     );
   }
   return (
-    <TrangCongCu duong={ND_XEM_NGAY.duong}>
+    <TrangCongCu duong={ND_XEM_NGAY.duong} mang="xem_ngay">
       <div className="mx-auto max-w-3xl">
         <TieuDeTrang nho={CHU_XEM_NGAY["dau.nhan_tren"]!.mac_dinh} lon="Xem ngày tốt hôm nay"
           mo_ta="Ngày hoàng đạo hay hắc đạo, giờ tốt, việc sách lịch ghi nên làm và nên kiêng — và ngày này có xung tuổi bạn không." />

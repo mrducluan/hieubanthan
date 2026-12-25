@@ -18,6 +18,7 @@ import { dsBaiEn, dsChuyenMucEn, mangBaiEn } from "@/lib/blog-en";
 import { duongBaiEn, duongChuDeEn, duongTrangEn } from "@/lib/blog-en-chu-de";
 import { cacChuyenMuc } from "@/lib/cms";
 import { soTrang } from "@/lib/phan-trang";
+import { enGonTheoChiMuc } from "@/lib/so-lieu-ngoai";
 
 export const revalidate = 21600;
 
@@ -43,8 +44,10 @@ const xmlThoat = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 export async function GET() {
   const ml = CUM_MO.length ? await engineEn<{ trang: MucLuc[] }>("/v1/kb/trang") : null;
   const muc: { en: string; vi?: string; lastmod?: string }[] = TINH.map((en) => ({ en, vi: VI_CUA_EN[en] }));
+  // IDX-1: trang "luôn giữ" = trang công cụ, trang cụm (hub), blog. Mọi trang còn lại là trang dựng theo mẫu (kiến thức con, ngày, tháng, tuổi…).
+  const luon = new Set(muc.map((m) => m.en));
   for (const cd of CUM_MO) {
-    muc.push({ en: cd.en, vi: cd.duong });
+    muc.push({ en: cd.en, vi: cd.duong }); luon.add(cd.en);
     if (ml?.ok) for (const t of ml.data.trang) {
       if (t.loai === cd.loai && t.index && t.slug_en) muc.push({ en: `${cd.en}/${t.slug_en}`, vi: `${cd.duong}/${t.slug}`, lastmod: t.cap_nhat });
     }
@@ -53,14 +56,14 @@ export async function GET() {
   const lsm = banAnhRewrite("/tu-vi/la-so-mau");
   if (lsm) {
     const ds = await engineEn<{ ds: { slug: string }[] }>("/v1/tuvi/la-so-mau");
-    muc.push({ en: lsm, vi: "/tu-vi/la-so-mau" });
+    muc.push({ en: lsm, vi: "/tu-vi/la-so-mau" }); luon.add(lsm);
     if (ds.ok) for (const x of ds.data.ds) muc.push({ en: `${lsm}/${x.slug}`, vi: `/tu-vi/la-so-mau/${x.slug}` });
   }
   // EN-ALL GĐ 8: lịch âm (trang "tinh", không phải công cụ) + năm ±10; Xem ngày tốt theo cùng cửa sổ index bản Việt:
   // ngày −7…+NGAY_SAU, tháng −THANG_TRUOC…+THANG_SAU, việc trong tháng tháng này…+VIEC_THANG_SAU (tháng 0 ngày tốt bỏ).
   if (CAP_DUONG.some((c) => c.vi === "/lich-am" && c.mo)) {
     const namNay = Number(homNayVN().slice(0, 4));
-    muc.push({ en: "/en/lunar-calendar", vi: "/lich-am" });
+    muc.push({ en: "/en/lunar-calendar", vi: "/lich-am" }); luon.add("/en/lunar-calendar");
     for (let n = namNay - 10; n <= namNay + 10; n++) muc.push({ en: duongLichAm(n, true), vi: duongLichAm(n) });
   }
   if (CAP_DUONG.some((c) => c.vi === "/xem-ngay-tot" && c.mo)) {
@@ -87,6 +90,7 @@ export async function GET() {
   }
   // BLOG-EN: bài tiếng Anh (CMS, ngon_ngu = en, không noindex) + trang blog / chủ đề / chuyên mục có bài + phân trang.
   // hreflang vi khi bài Anh trỏ `ban_goc` về bài Việt đã xuất bản (chiều ngược lại do chính trang bài khai). CMS lỗi → bỏ khối.
+  const soMau = muc.length;   // từ đây trở đi là blog — luôn giữ
   const baiEn = (await dsBaiEn({ emLoi: true })).filter((b) => !b.noindex);
   if (baiEn.length && CAP_DUONG.some((c) => c.en === "/en/blog" && c.mo)) {
     const capNhat = (ds: typeof baiEn) => ds.reduce<string | undefined>((a, b) => (b.updatedAt && (!a || b.updatedAt > a) ? b.updatedAt : a), undefined);
@@ -105,11 +109,15 @@ export async function GET() {
       muc.push({ en: duongBaiEn(b.slug), ...(vi ? { vi } : {}), ...(b.updatedAt ? { lastmod: b.updatedAt } : {}) });
     }
   }
-  const dong = muc.map((m) => {
+  // IDX-1: khi blog tiếng Việt còn dưới 60 % bài vào chỉ mục, tạm KHÔNG khai trang tiếng Anh dựng theo mẫu chưa có lượt hiện nào trên Google
+  // (trang vẫn mở, vẫn index, vẫn có link nội bộ) để Google dồn suất tải về bản Việt. Không đọc được số → khai đủ như cũ.
+  const coHien = await enGonTheoChiMuc();
+  const khai = coHien ? muc.filter((m, i) => i >= soMau || luon.has(m.en) || coHien.has(m.en)) : muc;
+  const dong = khai.map((m) => {
     const alt = [`<xhtml:link rel="alternate" hreflang="en" href="${xmlThoat(urlDayDu(m.en))}"/>`];
     if (m.vi) alt.push(`<xhtml:link rel="alternate" hreflang="vi" href="${xmlThoat(urlDayDu(m.vi))}"/>`, `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlThoat(urlDayDu(m.vi))}"/>`);
     return `<url><loc>${xmlThoat(urlDayDu(m.en))}</loc>${m.lastmod ? `<lastmod>${m.lastmod}</lastmod>` : ""}${alt.join("")}</url>`;
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${dong.join("\n")}\n</urlset>\n`;
-  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600, s-maxage=21600" } });
+  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600, s-maxage=21600", "x-hbt-sitemap-en": coHien ? `gon ${khai.length}/${muc.length}` : "du" } });
 }

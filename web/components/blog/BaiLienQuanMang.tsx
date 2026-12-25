@@ -51,7 +51,7 @@ export async function BaiLienQuanMang({ mang, tieuDe = "Bài viết liên quan",
   mang: string | null; tieuDe?: string; className?: string; tru?: string; boQua?: string[];
   /** URL trang đang đặt khối — để lấy thẻ ưu tiên của URL đó (Trang website → Lối đi tiếp) */ duong?: string;
 }) {
-  const [ds, lt] = await Promise.all([baiTheoMang(mang), boLapTrang(duong)]);
+  const [ds, lt] = await Promise.all([baiTheoMang(mang, undefined, duong), boLapTrang(duong)]);
   if (!ds.length) return null;
   const lap = theLap(soCanLap(ds.length), { ...lt, tru, boQua });
   return <KhoiBai ds={ds} lap={lap} tieuDe={tieuDe} id="bai-lien-quan-mang" className={className} testId="bai-lien-quan-mang"

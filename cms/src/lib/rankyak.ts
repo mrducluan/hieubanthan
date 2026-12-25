@@ -16,6 +16,7 @@ import { slugChuan } from "./chuan-hoa-bai";
 import { htmlSangKhoi, thayAnh, type ChoAnh } from "./html-lexical";
 import { taoAnh, type PhienAnh } from "./notfair";
 import { DA_THU, tuXuatBanNeuDat } from "./tu-dong-notfair";
+import { duoiLyDo } from "./nhip-dang.ts";
 import { webUrl } from "./web";
 import { boH1Dau, daToiNgay, type BaiRankYak } from "./rankyak-thuan";
 
@@ -157,7 +158,7 @@ export async function xuLyBaiRankYak(payload: Payload, req: PayloadRequest | und
     const cu = String(b.ghi_chu_duyet ?? "");
     if (!cu.includes(`${DA_THU}: ${xb.ly_do}`)) {
       await payload.update({ collection: "bai-viet", id: n.id, draft: true, overrideAccess: true, req, context: { giuSlugGoc: true, boQuaLamMoi: true },
-        data: { ghi_chu_duyet: [`${DA_THU}: ${xb.ly_do} — sửa rồi bấm Xuất bản tay.`, cu].filter(Boolean).join("\n").slice(0, 2000) } as never }).catch(() => {});
+        data: { ghi_chu_duyet: [`${DA_THU}: ${xb.ly_do}${duoiLyDo(xb.ly_do)}`, cu].filter(Boolean).join("\n").slice(0, 2000) } as never }).catch(() => {});
     }
   }
   const bao = xb.xuat_ban ? await baoDiaChi(idRy, `${webUrl()}/blog/${slug}`) : false;

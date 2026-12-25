@@ -7,14 +7,16 @@ import { getPayload } from "payload";
 import sharp from "sharp";
 import config from "../src/payload.config";
 import { nhapBaiRankYak, thuLaiBaiRankYakBiChan, tuDongRankYak, xuLyBaiRankYak } from "../src/lib/rankyak";
+import { dangLaiTheoNhip } from "../src/lib/tu-dong-notfair";
 
 const BI = "ry-test-0123456789abcdef0123456789";
 process.env.RANKYAK_WEBHOOK_SECRET = BI;
 process.env.RANKYAK_API_KEY = "ry-khoa-test";
+process.env.NHIP_DANG_BAI_TUAN = "0";   // IDX-1: các ca cũ không xét giới hạn số bài mỗi tuần (ca riêng ở cuối tệp)
 
 const payload = await getPayload({ config });
 const dau = Date.now() % 1_000_000;
-const ID1 = 9_000_000 + dau, ID2 = ID1 + 1, ID3 = ID1 + 2, ID4 = ID1 + 3, ID5 = ID1 + 4;
+const ID1 = 9_000_000 + dau, ID2 = ID1 + 1, ID3 = ID1 + 2, ID4 = ID1 + 3, ID5 = ID1 + 4, ID6 = ID1 + 5;
 const anh = await sharp({ create: { width: 320, height: 180, channels: 3, background: "#e8dcc0" } }).png().toBuffer();
 
 const baoVe: { id: string; url: string }[] = [];
@@ -60,7 +62,7 @@ const goi = (headers: Record<string, string>, body: unknown) =>
 const timBai = async (idRy: number) => (await payload.find({ collection: "bai-viet", where: { rankyak_id: { equals: idRy } } as never,
   draft: true, depth: 0, overrideAccess: true, limit: 5 })).docs as unknown as Record<string, any>[];
 const xoa = async () => {
-  for (const id of [ID1, ID2, ID3, ID4, ID5]) for (const d of await timBai(id)) {
+  for (const id of [ID1, ID2, ID3, ID4, ID5, ID6]) for (const d of await timBai(id)) {
     const full = await payload.findByID({ collection: "bai-viet", id: d.id, draft: true, depth: 0, overrideAccess: true }) as any;
     await payload.delete({ collection: "bai-viet", id: d.id, overrideAccess: true }).catch(() => {});
     for (const m of [full.anh_bia, full.meta?.image]) if (m) await payload.delete({ collection: "media", id: m, overrideAccess: true }).catch(() => {});
@@ -156,6 +158,21 @@ try {
   assert.deepEqual((await tuDongRankYak(payload, { payload } as never)).moi, []);
   assert.ok((await payload.findByID({ collection: "bai-viet", id: n5.id, trash: true, depth: 0, overrideAccess: true }) as any).deletedAt, "vẫn trong thùng rác");
   await payload.delete({ collection: "bai-viet", id: n5.id, trash: true, overrideAccess: true, context: { boQuaLamMoi: true } });
+  // IDX-1 — cửa nhịp đăng: tuần này đã có bài mới (bài 1 ở trên) → bài ĐẠT vẫn giữ nháp, ghi lý do "nhịp đăng"; mở cửa thì máy tự đăng lại.
+  process.env.NHIP_DANG_BAI_TUAN = "1";
+  const b6 = { ...bai(ID6, "Số ngày sinh khác số chủ đạo ở điểm nào"), html: b5.html.replaceAll("trùng số", "khác nhau").replaceAll("u", "o") };
+  const n6b = await nhapBaiRankYak(payload, { payload } as never, b6);
+  const k6 = await xuLyBaiRankYak(payload, undefined, n6b, ID6);
+  if (k6.ly_do?.startsWith("nhịp đăng:")) {
+    assert.equal(k6.xuat_ban, false);
+    const g6 = (await timBai(ID6))[0]!;
+    assert.equal(g6._status, "draft"); assert.match(String(g6.ghi_chu_duyet), /nhịp đăng: 7 ngày qua đã đăng .* máy tự đăng khi đủ điều kiện/);
+    assert.deepEqual(await dangLaiTheoNhip(payload, undefined), [], "cửa còn đóng → không đăng");
+    process.env.NHIP_DANG_BAI_TUAN = "0";
+    assert.deepEqual((await dangLaiTheoNhip(payload, undefined)).map((d) => d.rankyak_id), [ID6]);
+    assert.equal((await timBai(ID6))[0]!._status, "published");
+  } else assert.fail(`bài 6 phải bị cửa nhịp đăng giữ, nhưng: ${JSON.stringify(k6)}`);
+  process.env.NHIP_DANG_BAI_TUAN = "0";
   console.log("RY-1 tích hợp: OK", JSON.stringify({ bai1: d1._status, cron: kq.moi.map((m) => ({ xuat_ban: m.xuat_ban, ly_do: m.ly_do })) }));
 } finally {
   await xoa();

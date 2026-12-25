@@ -5,6 +5,7 @@
 // Cache: thẻ "cms", 5 phút; CMS báo đổi → /api/cms/lam-moi xoá ngay. CMS chậm/lỗi → coi như không có bài (không vỡ trang).
 import { chonBaiDuPhong, LoiCms, xuLyLoiCms, type BanChupBlog } from "@/lib/cms-loi";
 import { baiCungChuDe } from "@/lib/lien-quan";
+import { chonBaiTheoTrang } from "@/lib/bai-xoay";
 import type { BieuTuong, MucMenu } from "@/lib/menu-dau-trang";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -23,6 +24,8 @@ export type BaiCmsTomTat = {
   noindex?: boolean | null; dua_vao_llms?: boolean | null; tra_loi_nhanh?: string | null;
   /** URL chuẩn khác do biên tập đặt (bài trùng ý định với trang kiến thức → canonical về trang đó). */
   canonical?: string | null;
+  /** IDX-1: ngày THÂN BÀI đổi lần cuối (CMS cũ chưa có → dùng updatedAt). */
+  noi_dung_sua_luc?: string | null;
   meta?: { title?: string | null; description?: string | null; image?: AnhCms | null } | null;
   loai_bai?: LoaiBai | null;
   chuyen_muc?: ChuyenMucCms[] | null;
@@ -98,7 +101,7 @@ const tv = (o: Record<string, unknown>) => chuoiTruyVan(o).join("&");
 const CHON_TOM_TAT = {
   tieu_de: true, slug: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true, updatedAt: true, mang: true,
   the: true, noindex: true, dua_vao_llms: true, tra_loi_nhanh: true, meta: true, loai_bai: true, chuyen_muc: true, vecto: true,
-  slug_cu: true, canonical: true,
+  slug_cu: true, canonical: true, noi_dung_sua_luc: true,
 };
 
 /** Chuyên mục chỉ hợp lệ khi đã populate (object có ten + slug). */
@@ -398,21 +401,24 @@ export async function trangChuCms(): Promise<TrangChuCms | null> {
 }
 
 /** Bài mới nhất đã xuất bản, lọc ngay ở CMS (không tải cả danh sách 500 bài — giữ phản hồi nhỏ để cache được). */
-export async function baiMoiCms(mang: string | null, n: number): Promise<BaiCmsTomTat[]> {
+const CHON_THE = { tieu_de: true, slug: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true, mang: true };   // đủ để vẽ thẻ, phản hồi nhỏ
+export async function baiMoiCms(mang: string | null, n: number, chon: Record<string, boolean> = CHON_TOM_TAT): Promise<BaiCmsTomTat[]> {
   const where: Record<string, unknown> = { _status: { equals: "published" }, noindex: { not_equals: true } };
   if (mang) where.mang = { equals: mang };
   const [tn, r] = await Promise.all([
     tinhNangCms(),
-    goiCms<{ docs: BaiCmsTomTat[] }>(`/api/bai-viet?${tv({ where, sort: "-publishedAt", limit: n, depth: 1, select: CHON_TOM_TAT })}`, { hanMs: HAN_KHUNG }),
+    goiCms<{ docs: BaiCmsTomTat[] }>(`/api/bai-viet?${tv({ where, sort: "-publishedAt", limit: n, depth: 1, select: chon })}`, { hanMs: HAN_KHUNG }),
   ]);
   return tn.blog_bat ? (r?.docs ?? []).filter((b) => b.slug && b.tieu_de) : [];
 }
 
 /** Bài CMS cùng mảng (trang công cụ / Huyền học / Kiến thức). mang = null → mới nhất mọi mảng. Tắt ở CMS → []. */
-export async function baiTheoMang(mang: string | null, soBai?: number): Promise<BaiCmsTomTat[]> {
+export async function baiTheoMang(mang: string | null, soBai?: number, duong?: string): Promise<BaiCmsTomTat[]> {
   const tc = await trangChuCms();
   if (tc?.bai_theo_mang?.bat === false) return [];
-  return baiMoiCms(mang, Math.max(1, Math.min(6, soBai ?? tc?.bai_theo_mang?.so_bai ?? 3)));
+  const n = Math.max(1, Math.min(6, soBai ?? tc?.bai_theo_mang?.so_bai ?? 3));
+  // IDX-1: có mảng + biết trang đang đặt khối → rải link đều cho mọi bài của mảng (lib/bai-xoay.ts), không chỉ 3 bài mới nhất.
+  return mang && duong ? chonBaiTheoTrang(await baiMoiCms(mang, 60, CHON_THE), n, duong) : baiMoiCms(mang, n);
 }
 
 /** Khối "Bài viết mới" trang chủ: bài ghim (đúng thứ tự, bỏ bài đã gỡ) rồi bù bài mới nhất cho đủ so_bai. Tắt → null. */
@@ -460,3 +466,4 @@ export async function dsTrangDichCms(): Promise<Pick<TrangDichCms, "slug" | "upd
   })}`);
   return (r?.docs ?? []).filter((t) => t.slug);
 }
+

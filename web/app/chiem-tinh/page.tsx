@@ -53,7 +53,7 @@ export default async function ChiemTinhPage() {
     // Việt (có nút chia sẻ trang). Chữ từ lib/so-trang-en.ts — một nguồn với metadata.
     const t = trangCongCuEn(DUONG)!;
     return (
-      <TrangCongCu duong={DUONG}>
+      <TrangCongCu duong={DUONG} mang="chiem_tinh">
         <div>
           <TieuDeMuc
             cap={1}
