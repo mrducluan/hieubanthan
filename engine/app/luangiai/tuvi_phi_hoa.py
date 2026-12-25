@@ -407,9 +407,13 @@ def _luan_chuoi_chuyen_ky(cung: list[dict]) -> list[dict]:
             "hoa_ky": th("Kỵ"),
             "hoa_loc": th("Lộc"),
         }
-        td = kb.dien(mau.get("tieu_de"), **bien) if vi else L(f"tv2.chuoi.{loai}.tieu_de", mau.get("tieu_de") or "", **bien)
-        ng = kb.dien(mau.get("nghia"), **bien) if vi else L(f"tv2.chuoi.{loai}.nghia", mau.get("nghia") or "", **bien)
-        viec = kb.dien(mau.get("viec_nen_lam"), **bien) if vi else L(f"tv2.chuoi.{loai}.viec_nen_lam", mau.get("viec_nen_lam") or "", **bien)
+        # KT-2: chuỗi QUAY VỀ điểm xuất phát (A → B → A) có lời riêng — khuôn ba trạm đọc thành "bắt đầu ở A… lắng xuống ở A",
+        # "khoan lấy A ra bù cho A". Thiếu lời riêng thì dùng khuôn chung như cũ.
+        duoi = "_quay_ve" if ch["den_cung"] == ch["tu_cung"] and mau.get("nghia_quay_ve") else ""
+        k_td, k_ng, k_vl = "tieu_de" + duoi, "nghia" + duoi, "viec_nen_lam" + duoi
+        td = kb.dien(mau.get(k_td), **bien) if vi else L(f"tv2.chuoi.{loai}.{k_td}", mau.get(k_td) or "", **bien)
+        ng = kb.dien(mau.get(k_ng), **bien) if vi else L(f"tv2.chuoi.{loai}.{k_ng}", mau.get(k_ng) or "", **bien)
+        viec = kb.dien(mau.get(k_vl), **bien) if vi else L(f"tv2.chuoi.{loai}.{k_vl}", mau.get(k_vl) or "", **bien)
         cu = kb.dien(mau.get("can_cu"), **bien) if vi else L(f"tv2.chuoi.{loai}.can_cu", mau.get("can_cu") or "", **bien)
         ra.append({
             "loai": loai,

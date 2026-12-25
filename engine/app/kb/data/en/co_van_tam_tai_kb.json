@@ -292,6 +292,24 @@
       },
       "cau_goi": "invest"
     },
+    "vay_von": {
+      "ten": "taking a loan",
+      "can": "cash flow that covers the repayment every month, slow months included",
+      "viec_nang": "signing the loan and drawing the funds",
+      "giu": "Keep the monthly repayment under a third of your steady income; this is not financial advice, so consult a qualified professional and read the contract closely before signing.",
+      "dieu_kien": [
+        "You know the monthly repayment and can still pay it if revenue drops by thirty percent.",
+        "The money has a specific use that pays back sooner than the loan term.",
+        "You have read the rate after the promotional period, the early-repayment fee and what is pledged as collateral."
+      ],
+      "truoc_het": "Write one page: how much you borrow, what it is for, what you repay each month and from which source.",
+      "nen_lam": {
+        "day_manh": "Favorable month: file the application, negotiate the rate and sign once the terms are clear.",
+        "can_bang": "Even-paced month: compare a few lenders and get the books in order; no need to sign in a hurry.",
+        "phong_thu": "A month to slow down: no new loan; review the repayments you already have."
+      },
+      "cau_goi": "take a loan"
+    },
     "gop_von": {
       "ten": "pooling capital or working together",
       "can": "being clear about roles and money from the start, even with relatives",
@@ -381,6 +399,60 @@
         "phong_thu": "A month to slow down: cut workload, prioritize rest, see a doctor if tiredness lasts."
       },
       "cau_goi": "recover from burnout"
+    },
+    "ky_hop_dong": {
+      "ten": "signing a contract",
+      "can": "clear terms on money, duration and the way out if one side cannot deliver",
+      "viec_nang": "signing and wiring the deposit",
+      "giu": "Do not sign what you do not understand; this is not legal advice, and a large contract deserves a lawyer's read first.",
+      "dieu_kien": [
+        "You have read the final version, annexes included, and understand every penalty clause.",
+        "There is a clause on how to end it and who pays what if it stops midway.",
+        "The money you put up front is an amount you can absorb if the deal falls through."
+      ],
+      "truoc_het": "Write down three things you must have and three you can give up before you sit at the table.",
+      "nen_lam": {
+        "day_manh": "Favorable month: settle the open clauses and sign once the final version has been read.",
+        "can_bang": "Even-paced month: keep negotiating, ask for the draft and have someone review it; no need to rush.",
+        "phong_thu": "A month to slow down: no long-term contract yet; if you must sign, add a review clause after three months."
+      },
+      "cau_goi": "sign a contract"
+    },
+    "tuyen_nguoi": {
+      "ten": "hiring",
+      "can": "enough steady work to support a new role and someone to coach them in the first month",
+      "viec_nang": "posting the job, onboarding, signing the employment contract",
+      "giu": "This looks only at timing and preparation; who to hire is a matter of skills, trial work and interviews, never of age or birth date.",
+      "dieu_kien": [
+        "The role fits on one page and can be measured after a month.",
+        "Payroll covers at least six months even if revenue does not grow yet.",
+        "One person is responsible for coaching during the first four weeks."
+      ],
+      "truoc_het": "Write the job description and three results the new hire should reach in thirty days.",
+      "nen_lam": {
+        "day_manh": "Favorable month: post the job, interview and onboard; plan the first week of coaching ahead.",
+        "can_bang": "Even-paced month: prepare the job description and the trial process; you can start collecting applications.",
+        "phong_thu": "A month to slow down: rearrange work within the current team, outsource what is urgent, hold off on a permanent role."
+      },
+      "cau_goi": "hire more people"
+    },
+    "dong_cua": {
+      "ten": "closing or selling the business",
+      "can": "the real numbers of the last six months and a stop line written down in advance",
+      "viec_nang": "giving notice on the lease, signing the transfer, clearing stock",
+      "giu": "Closing one outlet is a business decision, not a verdict on you; talk to an accountant and a lawyer about debts and the lease before signing.",
+      "dieu_kien": [
+        "You have worked out profit and loss month by month, with rent, wages and stock separated.",
+        "You know how long the lease runs, the deposit and the notice period.",
+        "You have tried at least one way to cut costs or change how you sell, with an end date."
+      ],
+      "truoc_het": "Set a line: by which date, below which revenue, you stop; write it down and tell someone you trust.",
+      "nen_lam": {
+        "day_manh": "Favorable month: look for a buyer, negotiate the deposit back, clear stock while it still holds value.",
+        "can_bang": "Even-paced month: review the books, ask around for transfer prices, give the landlord notice if the lease requires it.",
+        "phong_thu": "A month to slow down: do not rush the transfer papers; cut costs first and keep to the line you set."
+      },
+      "cau_goi": "close or sell the shop"
     }
   },
   "hieu_cau": {
@@ -395,7 +467,8 @@
     "khung": {
       "nam": "{nam}",
       "thang": "{thang}",
-      "mac_dinh": "the next 12 months"
+      "mac_dinh": "the next 12 months",
+      "n_thang": "the next {n} months"
     },
     "ngoai_pham_vi": "You asked about {nam}; only up to {toi_da} can be read for now, so below are the next 12 months."
   },
@@ -404,12 +477,14 @@
     "nghieng": {
       "thuan": "the readings lean favorable, and you can go ahead once the practical conditions are ready",
       "can_nhac": "it is workable, but pick the timing and prepare the weaker part carefully",
-      "chuan_bi": "prepare more before deciding, and do not rush"
+      "chuan_bi": "prepare more before deciding, and do not rush",
+      "chua_du": "there is not enough data to lean either way yet; add your birth time to get the Zi Wei and BaZi levels first"
     },
     "khung_trong": {
       "nam": "in {nam}",
       "thang": "in {thang}",
-      "mac_dinh": "over the next 12 months"
+      "mac_dinh": "over the next 12 months",
+      "n_thang": "over the next {n} months"
     },
     "thoi_diem": {
       "co_thuan": "Months where several readings agree for starting the main step: {thang}.",

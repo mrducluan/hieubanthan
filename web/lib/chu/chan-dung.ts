@@ -18,11 +18,25 @@ export const CHU_CHAN_DUNG_UI = {
 
   "mt.eyebrow": m(T, "Ba cách nhìn, một con người", "Three views, one person"),
   "mt.tieu_de": m(T, "Mảng nào các cách xem cùng thấy?", "Which areas do the views agree on?"),
-  "mt.mo_ta": m(T, "Mức của từng cách lấy từ chính bài đọc của cách đó — không cộng điểm, không chấm bạn. Bấm một dòng để tới chương tương ứng.", "Each level comes from that system's own reading — nothing is added up and you are not scored. Tap a row to jump to its chapter."),
+  "mt.mo_ta": m(T, "Mức của từng cách lấy từ chính bài đọc của cách đó — không cộng điểm, không chấm bạn. Bấm một dòng để mở chương tương ứng.", "Each level comes from that system's own reading — nothing is added up and you are not scored. Tap a row to jump to its chapter."),
   "mt.mang": m(T, "Mảng", "Area"),
   "mt.ket": m(T, "Kết", "Result"),
   "mt.cung_thay": m(T, "{so} cách cùng thấy", "{so} views agree"),
   "mt.khac": m(T, "nhìn khác nhau", "different sides"),
+  // KT-2: "khác nhau" tách hai loại theo `do_lech` engine trả — lệch một bậc / ngược hẳn (phép so mức, không gộp mức)
+  "mt.gan": m(T, "lệch một bậc", "one step apart"),
+  "mt.nguoc": m(T, "ngược nhau — đọc kỹ", "opposite — read closely"),
+  "mt.dem": m(T, "{cung} mảng cùng mức · {gan} mảng lệch một bậc · {nguoc} mảng ngược nhau", "{cung} areas agree · {gan} one step apart · {nguoc} opposite"),
+  "mt.tuong_it": m(T, "Bạn mới chọn {so} nét ở khảo sát gương mặt nên cột Nhân tướng còn trống nhiều ô — chọn từ {min} nét trở lên để cột này đủ mức.", "You have picked only {so} features in the face survey, so the face column is mostly empty — pick {min} or more to fill it."),
+  "mt.tuong_it_link": m(T, "Chọn thêm nét", "Add more features"),
+  // MASTER-2b — "Một câu hỏi, hai lá số trả lời" trong chương mảng
+  "htl.tieu_de": m(T, "Một câu hỏi, hai lá số trả lời", "One question, two charts answer"),
+  "htl.dan": m(T, "Cùng một câu hỏi, đặt cạnh nhau câu trả lời của lá số Tử vi và lá số Bát tự. Hệ thống không gộp và không chọn bên nào đúng hơn.", "The same question, answered side by side by your Zi Wei chart and your BaZi chart. Nothing is merged and neither side is picked as the right one."),
+  "htl.tuvi": m(T, "Tử vi", "Zi Wei"),
+  "htl.battu": m(T, "Bát tự", "BaZi"),
+  "htl.cung": m(T, "hai lá số nói cùng chiều", "both charts point the same way"),
+  "htl.gan": m(T, "lệch một bậc", "one step apart"),
+  "htl.nguoc": m(T, "hai lá số nói khác nhau — đọc kỹ", "the two charts differ — read closely"),
   "mt.thieu": m(T, "chưa đủ cách xem", "not enough views yet"),
   // D3 — khối "Hai lá số giống và khác ở đâu" trên /tu-vi, /bat-tu
   "hl.eyebrow": m(T, "Tử vi và Bát tự của bạn", "Your Zi Wei and BaZi charts"),

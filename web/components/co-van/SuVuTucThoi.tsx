@@ -43,6 +43,8 @@ interface KetQuaSuVu {
     nhan: string;
     ngay: string;
     gio_thuan: { chi: string; khung: string; phuong: string; cua: string; noi_bat?: boolean; loi: string }[];
+    /** KT-2: "ngay giờ này thì sao" — engine đã trả từ trước, nay mới hiện. */
+    gio_dang_xem?: { khung: string; muc: string; muc_nhan: string; huong_thuan: string[]; muc_viec: string; loi_viec: string } | null;
     ghi_chu_gio?: string | null;
     trich_co_thu: TrichCoThu;
   };
@@ -273,6 +275,19 @@ export function SuVuTucThoi() {
                 </div>
                 <Clock className="size-4 shrink-0 text-gold" aria-hidden />
               </div>
+
+              {kq.goc_ky_mon.gio_dang_xem && (
+                <div className="rounded-xl border border-gold/40 bg-gold/5 p-3 text-sm" data-testid="su-vu-gio-dang-xem" data-muc={kq.goc_ky_mon.gio_dang_xem.muc}>
+                  <p className="text-xs font-semibold text-gold">
+                    {en ? "Right now" : "Ngay giờ này"}{kq.goc_ky_mon.gio_dang_xem.khung ? ` · ${kq.goc_ky_mon.gio_dang_xem.khung}` : ""}
+                    {kq.goc_ky_mon.gio_dang_xem.muc_nhan ? ` · ${kq.goc_ky_mon.gio_dang_xem.muc_nhan}` : ""}
+                  </p>
+                  {kq.goc_ky_mon.gio_dang_xem.loi_viec && <p className="mt-1 leading-relaxed text-fg">{kq.goc_ky_mon.gio_dang_xem.loi_viec}</p>}
+                  {kq.goc_ky_mon.gio_dang_xem.huong_thuan.length > 0 && (
+                    <p className="mt-1 text-xs text-fg-muted">{en ? "Favorable directions this hour: " : "Hướng thuận trong giờ này: "}{kq.goc_ky_mon.gio_dang_xem.huong_thuan.join(", ")}</p>
+                  )}
+                </div>
+              )}
 
               {kq.goc_ky_mon.gio_thuan.length > 0 ? (
                 <ul className="space-y-2.5">

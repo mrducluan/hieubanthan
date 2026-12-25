@@ -294,6 +294,24 @@
       },
       "cau_goi": "đầu tư"
     },
+    "vay_von": {
+      "ten": "vay vốn",
+      "can": "dòng tiền trả nợ đều mỗi tháng, kể cả tháng bán chậm",
+      "viec_nang": "ký hợp đồng vay, nhận giải ngân",
+      "giu": "Khoản trả mỗi tháng không vượt quá một phần ba dòng tiền thu về đều; đây không phải lời khuyên tài chính, hỏi người có chuyên môn và đọc kỹ hợp đồng trước khi ký.",
+      "dieu_kien": [
+        "Tính được khoản trả mỗi tháng và vẫn trả nổi khi doanh thu giảm ba mươi phần trăm.",
+        "Tiền vay có chỗ dùng cụ thể và thời gian thu hồi ngắn hơn kỳ hạn vay.",
+        "Đọc kỹ lãi suất sau ưu đãi, phí trả trước hạn và tài sản đem thế chấp."
+      ],
+      "truoc_het": "Viết ra một trang: vay bao nhiêu, dùng vào việc gì, mỗi tháng trả bao nhiêu, lấy từ nguồn nào.",
+      "nen_lam": {
+        "day_manh": "Tháng thuận: nộp hồ sơ, thương lượng lãi suất và ký khi các điều khoản đã rõ.",
+        "can_bang": "Tháng đều nhịp: so sánh vài nơi cho vay, chuẩn bị sổ sách; chưa cần ký gấp.",
+        "phong_thu": "Tháng nên đi chậm: chưa ký khoản vay mới, rà lại các khoản đang trả."
+      },
+      "cau_goi": "vay vốn"
+    },
     "gop_von": {
       "ten": "góp vốn, làm chung",
       "can": "nói rõ phần việc và tiền ngay từ đầu, kể cả với người thân",
@@ -383,6 +401,60 @@
         "phong_thu": "Tháng nên đi chậm: giảm việc, ưu tiên nghỉ ngơi, đi khám nếu mệt kéo dài."
       },
       "cau_goi": "lấy lại sức sau khi kiệt sức"
+    },
+    "ky_hop_dong": {
+      "ten": "ký hợp đồng",
+      "can": "điều khoản rõ về tiền, thời hạn và lối ra khi một bên không làm được",
+      "viec_nang": "đặt bút ký, chuyển khoản đặt cọc",
+      "giu": "Điều gì chưa hiểu thì chưa ký; đây không phải lời khuyên pháp lý, hợp đồng lớn nên nhờ luật sư đọc trước.",
+      "dieu_kien": [
+        "Bạn đọc hết bản cuối, kể cả phụ lục, và hiểu từng khoản phạt.",
+        "Có điều khoản nói rõ cách chấm dứt và ai trả gì khi dừng giữa chừng.",
+        "Số tiền phải ứng trước nằm trong mức bạn chịu được nếu việc không thành."
+      ],
+      "truoc_het": "Viết ra ba điều bạn nhất định phải có và ba điều bạn chịu nhường, rồi mới ngồi vào bàn.",
+      "nen_lam": {
+        "day_manh": "Tháng thuận: chốt các điều khoản còn treo và ký khi bản cuối đã đọc xong.",
+        "can_bang": "Tháng đều nhịp: thương lượng tiếp, xin bản nháp và nhờ người đọc lại; chưa cần ký gấp.",
+        "phong_thu": "Tháng nên đi chậm: chưa ký hợp đồng dài hạn; nếu buộc phải ký thì thêm điều khoản xem lại sau ba tháng."
+      },
+      "cau_goi": "ký hợp đồng"
+    },
+    "tuyen_nguoi": {
+      "ten": "tuyển thêm người",
+      "can": "việc đủ đều để nuôi một vị trí mới và người kèm trong tháng đầu",
+      "viec_nang": "đăng tuyển, nhận người, ký hợp đồng lao động",
+      "giu": "Ở đây chỉ xem thời điểm và khâu chuẩn bị; chọn ai là việc của năng lực, thử việc và phỏng vấn, không xét theo tuổi hay ngày sinh.",
+      "dieu_kien": [
+        "Việc của vị trí mới viết được thành một trang và đo được sau một tháng.",
+        "Quỹ lương đủ trả ít nhất sáu tháng kể cả khi doanh thu chưa tăng.",
+        "Có một người chịu trách nhiệm kèm việc trong bốn tuần đầu."
+      ],
+      "truoc_het": "Viết bản mô tả việc và ba kết quả người mới cần đạt sau ba mươi ngày.",
+      "nen_lam": {
+        "day_manh": "Tháng thuận: đăng tuyển, phỏng vấn và nhận người; xếp sẵn lịch kèm việc tuần đầu.",
+        "can_bang": "Tháng đều nhịp: chuẩn bị mô tả việc, quy trình thử việc; có thể nhận hồ sơ trước.",
+        "phong_thu": "Tháng nên đi chậm: sắp lại việc trong nhóm hiện có, thuê ngoài phần gấp, chưa mở vị trí cố định."
+      },
+      "cau_goi": "tuyển thêm người"
+    },
+    "dong_cua": {
+      "ten": "đóng cửa hoặc sang nhượng",
+      "can": "con số thật của sáu tháng gần nhất và một mốc dừng viết ra từ trước",
+      "viec_nang": "báo trả mặt bằng, ký sang nhượng, thanh lý hàng",
+      "giu": "Dừng một điểm bán là một quyết định kinh doanh, không phải thất bại của con người bạn; khoản nợ và hợp đồng thuê nên hỏi kế toán, luật sư trước khi ký.",
+      "dieu_kien": [
+        "Bạn đã tính lãi lỗ từng tháng, tách tiền thuê, lương và tiền hàng.",
+        "Biết rõ hợp đồng thuê còn bao lâu, cọc bao nhiêu và báo trước mấy tháng.",
+        "Đã thử ít nhất một cách cắt chi hoặc đổi cách bán trong thời hạn có ngày kết thúc."
+      ],
+      "truoc_het": "Đặt một mốc: tới ngày nào, doanh thu dưới mức nào thì dừng; viết ra và nói với một người bạn tin.",
+      "nen_lam": {
+        "day_manh": "Tháng thuận: tìm người sang nhượng, thương lượng lấy lại cọc, thanh lý hàng tồn khi còn giá.",
+        "can_bang": "Tháng đều nhịp: rà sổ sách, hỏi giá sang nhượng, báo trước cho chủ nhà nếu hợp đồng yêu cầu.",
+        "phong_thu": "Tháng nên đi chậm: chưa ký giấy tờ sang nhượng vội; cắt chi phí trước và giữ đúng mốc đã đặt."
+      },
+      "cau_goi": "đóng cửa hàng hay sang nhượng"
     }
   },
   "hieu_cau": {
@@ -396,8 +468,9 @@
     },
     "khung": {
       "nam": "năm {nam}",
-      "thang": "tháng {thang}",
-      "mac_dinh": "12 tháng tới"
+      "thang": "{thang}",
+      "mac_dinh": "12 tháng tới",
+      "n_thang": "{n} tháng tới"
     },
     "ngoai_pham_vi": "Bạn hỏi năm {nam}; hiện chỉ xem được tới năm {toi_da}, nên dưới đây là 12 tháng tới."
   },
@@ -406,12 +479,14 @@
     "nghieng": {
       "thuan": "các cách xem nghiêng về thuận, có thể tiến hành khi điều kiện thực tế đã sẵn sàng",
       "can_nhac": "làm được, nhưng nên chọn thời điểm và chuẩn bị kỹ phần còn yếu",
-      "chuan_bi": "nên chuẩn bị thêm trước khi quyết, chưa nên vội"
+      "chuan_bi": "nên chuẩn bị thêm trước khi quyết, chưa nên vội",
+      "chua_du": "chưa đủ dữ kiện để nghiêng về bên nào; thêm giờ sinh để có mức của Tử vi và Bát tự rồi hãy cân"
     },
     "khung_trong": {
       "nam": "trong năm {nam}",
       "thang": "vào {thang}",
-      "mac_dinh": "trong 12 tháng tới"
+      "mac_dinh": "trong 12 tháng tới",
+      "n_thang": "trong {n} tháng tới"
     },
     "thoi_diem": {
       "co_thuan": "Tháng nhiều cách cùng thuận để bắt tay vào việc chính: {thang}.",

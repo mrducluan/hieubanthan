@@ -35,6 +35,7 @@ import { useChuBaoCao } from "./chu-bao-cao";
 import { KhaiHoanCanh } from "./KhaiHoanCanh";
 import { TuongPhan } from "./TuongPhan";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
+import { HaiTraLoi } from "@/components/chan-dung/HaiTraLoi";
 import { useTen } from "@/components/khung/TenHien";
 import { maMauBaoCao, type BaoCaoDoiSong, type ChuongDoiSongMo, type Hop, type LuuYMang, type MocDaiHan, type Muc, type NamCuaBan } from "./kieu";
 import { moRongBaoCao } from "@/lib/thuat-ngu-bai";
@@ -450,6 +451,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
             {hopGap.map((h, k) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${k}`} hop={h} thuatNgu={c.thuat_ngu} className={k === tronHopGap ? "md:col-span-2" : undefined} />)}
           </div>
         </ItLienQuan>
+        {c.hai_tra_loi && c.hai_tra_loi.length > 0 && <HaiTraLoi ds={c.hai_tra_loi} tyLe={kc.tyLe} kiemChung={!kc.tat} />}
         {c.luan_hoi && <LuanHoiCuoi lh={c.luan_hoi} />}
         {c.cach_doc && ((c.cach_doc.the?.length ?? 0) > 0 || (c.cach_doc.tai && (c.cach_doc.so_the ?? 0) > 0))
           ? <CachDoc cd={c.cach_doc} gnk={c.goc_nhin_khac} chuong={c.ma} moDun={moDun} thuatNgu={c.thuat_ngu} />

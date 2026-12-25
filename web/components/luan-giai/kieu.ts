@@ -144,6 +144,9 @@ export interface HaiCach {
 /** BT-ĐS chương "Con người bạn": sức tự thân (tỉ lệ trợ lực + hai ngưỡng của thang điểm công bố). */
 export interface ThanDo { ti_le: number; vuong_tu: number; nhuoc_duoi: number; muc: "manh" | "yeu" | "can_bang"; nhan: string }
 
+export interface HaiTraLoiBen { tra_loi: string; sac?: string | null; ma_mau?: string | null; phai: string }
+export interface HaiTraLoiMuc { ma: string; cau: string; tu_chuong: string; lech?: "cung" | "gan" | "nguoc" | null; tuvi: HaiTraLoiBen; battu: HaiTraLoiBen }
+
 export interface ChuongDoiSongMo {
   ma: string; tieu_de: string; khoa?: false;
   cau_hoi?: string; muc?: Muc; nhan_muc?: string; tom_tat?: string;
@@ -168,6 +171,8 @@ export interface ChuongDoiSongMo {
   sao_luu?: SaoLuuNam;
   /** LH-1: lớp "Luận theo câu hỏi" (Tử vi, bản Việt) — nằm TRONG chương → khoá SAO-2 là mất. */
   luan_hoi?: LuanHoi;
+  /** MASTER-2b (Chân dung tổng hợp): cùng một câu hỏi, câu trả lời thẳng của Tử vi và Bát tự đặt cạnh nhau — nằm TRONG chương. */
+  hai_tra_loi?: HaiTraLoiMuc[];
   /** D1: một câu trả lời mẫu chép từ chương Công việc, đặt ở chương 1 (miễn phí). */
   cau_mau?: CauMau;
   /** MP-3b: chương 1 (miễn phí) chép thêm MỘT câu trả lời thẳng hợp điều người đọc tự khai. */
@@ -314,6 +319,7 @@ export function maMauBaoCao(bc: Pick<BaoCaoDoiSong, "cot_loi" | "chuong">): stri
     : [...(c.hop ?? []), ...(c.loi_hoan_canh ? [c.loi_hoan_canh] : []), ...(c.goc_nhin_khac?.y ?? []),
       ...(c.cach_doc?.the ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
       ...(c.luan_hoi?.tra_loi ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop),
+      ...(c.hai_tra_loi ?? []).flatMap((r) => [r.tuvi, r.battu]).filter((b) => b.ma_mau).map((b) => ({ ma_mau: b.ma_mau }) as Hop),
       ...(c.cau_mau ? [{ ma_mau: c.cau_mau.ma_mau } as Hop] : []),
       ...(c.cau_mau_khai ? [{ ma_mau: c.cau_mau_khai.ma_mau } as Hop] : []),
       ...(c.sao_luu?.ket_hop ?? []).map((t) => ({ ma_mau: t.ma_mau }) as Hop)]))];

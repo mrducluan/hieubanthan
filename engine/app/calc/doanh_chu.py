@@ -64,7 +64,7 @@ _DD_PROFILE = {
         "High ownership and initiative; thrives on clear autonomous goals rather than micromanagement.",
         "May act too unilaterally; align on decision rights and regular sync milestones."),
     2: ("Khéo hòa giải, lắng nghe tinh tế và giữ nhịp phối hợp êm thấm giữa các phòng ban.",
-        "Đôi khi ngại nói thẳng khi có bất đồng; ông chủ cần chủ động hỏi ý kiến riêng để không bỏ sót góp ý quan trọng.",
+        "Đôi khi ngại nói thẳng khi có bất đồng; người quản lý nên chủ động hỏi ý kiến riêng để không bỏ sót góp ý quan trọng.",
         "Skilled mediator and attentive listener who keeps cross-team collaboration smooth.",
         "May hold back candid disagreement; invite private feedback proactively."),
     3: ("Sáng tạo, giao tiếp cuốn hút, rất mạnh ở khâu ý tưởng, bán hàng và làm sống động văn hóa công ty.",
@@ -187,6 +187,14 @@ def _ho_so_co_ban(ngay: int, thang: int, nam: int, gioi_tinh: str, nam_xem: int,
     }
 
 
+def _so_ncn(v) -> int:
+    """Số năm cá nhân dùng để tra lời: phần "từ sinh nhật" của cặp, rút về 1–9 (11 → 2, 22 → 4, 33 → 6)."""
+    n = int(v[1]) if isinstance(v, (list, tuple)) else int(v)
+    while n > 9:
+        n = sum(int(c) for c in str(n))
+    return n
+
+
 def phan_tich_nhan_su(ong_chu: dict, nhan_su: dict, nam_xem: int) -> dict:
     """Phân tích 2 chiều phong cách hợp tác & giao tiếp giữa 1 Ông Chủ và 1 Thành Viên tự nguyện đồng ý."""
     vi = ngon_ngu.la_viet()
@@ -210,29 +218,36 @@ def phan_tich_nhan_su(ong_chu: dict, nhan_su: dict, nam_xem: int) -> dict:
 
     vt_ten, vt_hieu_qua = _VAI_TRO_HANH[ns["hanh_manh"]]["vi" if vi else "en"]
     dd_pos_vi, dd_warn_vi, dd_pos_en, dd_warn_en = _DD_PROFILE.get(ns["duong_doi"], _DD_PROFILE[4])
-    nhip_vi, nhip_en = _NHIP_NAM.get(ns["nam_ca_nhan"], _NHIP_NAM[4])
+    # KT-2: `nam_ca_nhan` (mốc sinh nhật) là CẶP (trước, từ sinh nhật) — tra bảng bằng cả cặp thì luôn rơi về số 4,
+    # ai cũng nhận "Pha xây nền". Lấy số từ sinh nhật (= số của năm dương lịch, như Hôm nay và Cố vấn).
+    so_ncn = _so_ncn(ns["nam_ca_nhan"])
+    nhip_vi, nhip_en = _NHIP_NAM.get(so_ncn, _NHIP_NAM[4])
 
     if vi:
         bu_khuyet_giai_thich = (
-            f"Ông chủ đang cần thêm hành {ns['hanh_manh']}, đúng hành mạnh của người này: hai người dễ bù cho nhau trong việc hằng ngày."
+            (f"Lá số người quản lý đang cần thêm hành {ns['hanh_manh']}, đúng hành mạnh của người này: hai người dễ bù cho nhau trong việc hằng ngày."
+             if ns["hanh_manh"] in ceo["hanh_can_bu"]
+             else f"Hành {ns['hanh_manh']} là hành ít nhất trong lá số người quản lý, lại là hành mạnh của người này: hai người dễ bù cho nhau trong việc hằng ngày.")
             if bu_hanh
-            else f"Nhân sự nổi trội hành {ns['hanh_manh']} (trong khi ông chủ cần bù hành {ceo['hanh_yeu']}); thiên về bổ trợ chuyên môn theo vai trò riêng hơn là bù trực tiếp điểm thiếu."
+            else f"Nhân sự nổi trội hành {ns['hanh_manh']} (người quản lý cần thêm hành {', '.join(ceo['hanh_can_bu'])}"
+                 + (f", hành ít nhất là {ceo['hanh_yeu']}" if ceo["hanh_yeu"] not in ceo["hanh_can_bu"] else "")
+                 + "); thiên về bổ trợ chuyên môn theo vai trò riêng hơn là bù trực tiếp điểm thiếu."
         )
         ong_chu_chu_y = [
             dd_warn_vi,
             (
                 "Hai bên có nhịp phản ứng dễ đối chọi thẳng (địa chi xung/hình hoặc cùng cá tính quyết liệt): nên trao đổi dựa trên KPI văn bản, tránh tranh luận cảm tính trước tập thể."
                 if (qh_chi in ("luc_xung", "tuong_hinh") or cai_toi_manh)
-                else "Duy trì nhịp phản hồi định kỳ hàng tuần để nhân sự hiểu rõ ưu tiên của ông chủ và không làm lệch trọng tâm."
+                else "Duy trì nhịp phản hồi định kỳ hàng tuần để nhân sự hiểu rõ ưu tiên của người quản lý và không làm lệch trọng tâm."
             ),
-            f"Trong năm {nam_hien} (Năm cá nhân số {ns['nam_ca_nhan'][1] if isinstance(ns['nam_ca_nhan'], (list, tuple)) else ns['nam_ca_nhan']}): {nhip_vi}",
+            f"Trong năm {nam_hien} (Năm cá nhân số {so_ncn}): {nhip_vi}",
         ]
         nhan_su_luu_y = [
             f"Chủ động phát huy sở trường cốt lõi ({vt_ten.lower()}) và báo cáo kết quả ngắn gọn theo đúng mối quan tâm của người đứng đầu.",
             "Nhận diện sớm điểm yếu tiềm ẩn khi áp lực tăng cao; chủ động đề xuất giải pháp thay vì chỉ báo khó khăn.",
         ]
         sau_yeu_to = [
-            {"yeu_to": "Hiệu quả mang lại cho ông chủ", "chi_tiet": vt_hieu_qua},
+            {"yeu_to": "Giá trị mang lại cho nhóm", "chi_tiet": vt_hieu_qua},
             {"yeu_to": "Sở trường giải quyết vấn đề", "chi_tiet": dd_pos_vi},
             {"yeu_to": "Khả năng bù khuyết với lãnh đạo", "chi_tiet": bu_khuyet_giai_thich},
             {"yeu_to": "Nhịp làm việc năm nay", "chi_tiet": nhip_vi},
@@ -252,7 +267,7 @@ def phan_tich_nhan_su(ong_chu: dict, nhan_su: dict, nam_xem: int) -> dict:
                 if (qh_chi in ("luc_xung", "tuong_hinh") or cai_toi_manh)
                 else "Keep a steady weekly alignment cadence so priorities stay synchronized."
             ),
-            f"Year {nam_hien} (Personal Year {ns['nam_ca_nhan'][1] if isinstance(ns['nam_ca_nhan'], (list, tuple)) else ns['nam_ca_nhan']}): {nhip_en}",
+            f"Year {nam_hien} (Personal Year {so_ncn}): {nhip_en}",
         ]
         nhan_su_luu_y = [
             f"Lean into core value creation ({vt_ten}) and communicate outcomes concisely.",
@@ -499,7 +514,7 @@ def ban_do_doi_ngu(ong_chu: dict, doi_ngu: list[dict], nam_xem: int, cap_quan_ly
         "nam_xem": nam_hien,
         "cap_quan_ly": goi_y_cap,
         "ong_chu": {
-            "ten": ong_chu.get("ten") or ("Ông chủ" if vi else "Owner"),
+            "ten": ong_chu.get("ten") or ("Người quản lý" if vi else "Owner"),
             "so_tru": ceo["so_tru"],
             "hanh_manh": ceo["hanh_manh"],
             "hanh_can_bu": ceo["hanh_yeu"],

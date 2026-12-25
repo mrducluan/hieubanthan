@@ -271,7 +271,8 @@ def lap_cam_nang(
     mui_info = k["mui_nhon_kinh_doanh"][ma_mui]
     pv_info = k["phuong_vi_thi_truong"][hanh_chinh]
     td_key = {"thuan": "danh_xa_thuan", "can_chu_dong": "giu_cu_diem", "can_bang": "can_bang"}.get(muc_thien_di or "", "chua_co_gio")
-    ten_mui, _, goc_mui = mui_info["ten"].partition(" (")          # thuật ngữ trong ngoặc → "Vì sao nói vậy"
+    # thuật ngữ trong ngoặc CUỐI → "Vì sao nói vậy" (KT-2: tên có hai ngoặc như "… (B2B) & … (Quan Ấn tương sinh)" từng bị cắt ở ngoặc đầu)
+    ten_mui, _, goc_mui = mui_info["ten"].rpartition(" (") if mui_info["ten"].endswith(")") else (mui_info["ten"], "", "")
     mo_rong_thi_truong = {
         "ma_mui_nhon": ma_mui,
         "ten_mui_nhon": ten_mui,

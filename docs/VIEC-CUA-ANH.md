@@ -3,12 +3,32 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
 
+## MASTER-2 — chạy thử năm mảng kinh doanh (2026-12-24)
+
+- [ ] **Deploy engine trước, rồi web.** Không migration, không env mới, không tăng `ENGINE_VERSION`.
+- [ ] Đọc lời mới em viết (chưa ai duyệt): việc "vay vốn" ở `engine/app/kb/data/co_van_tam_tai_kb.json` → `viec.vay_von` (11 câu) và
+      câu `tra_loi.nghieng.chua_du`; sáu câu chuỗi quay về ở `tuvi_phi_hoa_kb.json` → `chuoi_chuyen_ky.*.*_quay_ve`; câu "cùng một
+      nhịp" của Hợp đôi và hai câu độ lệch của Chân dung (trong mã `luangiai/hop_doi.py`, `chan_dung_tong_hop.py`).
+- [ ] Mở `/hop-doi`, nhập một người: dưới "Nhịp năm" có khối "Thêm một cách nhìn · theo tuổi" (ba lớp, không điểm).
+- [ ] Mở `/quan-ly-nhan-su` → "Xem thử đội ngũ mẫu": bấm từng người, ô "Nhịp làm việc năm nay" phải khác nhau theo người.
+- [ ] Mở `/co-van`, hỏi "Tôi có nên nhận lời mời làm giám đốc kinh doanh ở công ty khác trong 6 tháng tới không?": phải ra
+      "chuyển việc · 6 tháng tới".
+- [ ] **Sáu việc anh giao em tự chốt — đã làm** (lý do từng việc ở `docs/soat/2026-12-master-2.md` mục cuối). Anh xem và đổi lại
+      nếu muốn:
+      - Lời mới chưa ai đọc: ba việc `viec.ky_hop_dong`, `viec.tuyen_nguoi`, `viec.dong_cua` (mỗi việc 11 câu, vi + en) ở
+        `co_van_tam_tai_kb.json`; câu `khau_gan_nhat` ở `doanh_chu_gop_von_kb.json`.
+      - **Tuyển người**: `/co-van` nay trả lời câu CHỈ hỏi thời điểm ("tháng 3 có nên tuyển thêm hai nhân viên"); câu chọn ai
+        theo tuổi / mệnh / ngày sinh và câu cho người nghỉ việc vẫn từ chối. Đây là nới hẹp cổng tuyển dụng — anh không muốn
+        thì gỡ ba dòng `MASTER-2b` trong `luangiai/co_van_tam_tai.py` (`_kiem_an_toan`).
+      - **Chân dung "Một câu hỏi, hai lá số trả lời"**: chương đọc miễn phí "Công việc & tiền" có hai câu, chương trả Sao bốn
+        câu. Muốn chương miễn phí không có câu nào: đặt `HAI_LA_TOI_DA["cong_viec_tien"] = 0` trong `chan_dung_tong_hop.py`.
+      - Sổ nháp, form đội ngũ, form người được mời không còn ngày sinh mẫu; link hợp đôi quan hệ sếp có nút "Ai là sếp?".
 ## TON-1 — ba việc tồn + đọc duyệt các câu KB mới (2026-12-24)
 
 - [ ] Deploy **engine trước web** (web cũ bỏ qua trường mới; engine cũ thì ba khối mới tự ẩn).

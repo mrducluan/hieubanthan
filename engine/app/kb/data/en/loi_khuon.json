@@ -285,9 +285,15 @@
  "tv2.chuoi.ky_chuyen_ky.tieu_de": "Ripple of pressure from {ngan_a} through {ngan_b} into {ngan_c}",
  "tv2.chuoi.ky_chuyen_ky.nghia": "Concerns starting in {ma_a} tend to pass through {ma_b} and settle as practical pressure in {ma_c}.",
  "tv2.chuoi.ky_chuyen_ky.viec_nen_lam": "When {ngan_a} feels strained, avoid over-drawing on {ngan_c}; resolve the bottleneck early at the {ngan_b} step.",
+ "tv2.chuoi.ky_chuyen_ky.tieu_de_quay_ve": "A loop of concern from {ngan_a} to {ngan_b} and back to {ngan_a}",
+ "tv2.chuoi.ky_chuyen_ky.nghia_quay_ve": "Worry starting in {ma_a} tends to spill into {ma_b}, then circle back to {ma_a}: the two areas easily feed each other in a loop.",
+ "tv2.chuoi.ky_chuyen_ky.viec_nen_lam_quay_ve": "When you notice yourself circling between {ngan_a} and {ngan_b}, fix one concrete thing in {ngan_b} first; that is where the loop breaks.",
  "tv2.chuoi.ky_chuyen_ky.can_cu": "Hua Ji transfer chain (Liang Flying-Star lineage — editorial summary): {tu_cung} ({can_dau}) sends {hoa_ky} ({sao_dau}) to {qua_cung} ({can_chuyen}), transferring {hoa_ky} ({sao_chuyen}) into {den_cung} (opposing {xung_cung})",
  "tv2.chuoi.loc_chuyen_ky.tieu_de": "Gain from {ngan_a} to {ngan_b} needs boundaries around {ngan_c}",
  "tv2.chuoi.loc_chuyen_ky.nghia": "Support flowing from {ma_a} brings momentum to {ma_b}, yet can quietly pull extra effort or outlay into {ma_c}.",
  "tv2.chuoi.loc_chuyen_ky.viec_nen_lam": "Welcome the opening in {ngan_b} while setting clear time and budget limits around {ngan_c}.",
+ "tv2.chuoi.loc_chuyen_ky.tieu_de_quay_ve": "Momentum from {ngan_a} to {ngan_b} that lands back on {ngan_a}",
+ "tv2.chuoi.loc_chuyen_ky.nghia_quay_ve": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results come back to {ma_a}: the more you gain, the more {ma_a} has to carry.",
+ "tv2.chuoi.loc_chuyen_ky.viec_nen_lam_quay_ve": "Welcome the upside in {ngan_b}, but set time and energy limits for {ngan_a} in advance so the extra work does not take everything.",
  "tv2.chuoi.loc_chuyen_ky.can_cu": "Hua Lu-to-Hua Ji chain (Liang Flying-Star lineage — editorial summary): {tu_cung} ({can_dau}) sends {hoa_loc} ({sao_dau}) to {qua_cung} ({can_chuyen}), transferring {hoa_ky} ({sao_chuyen}) into {den_cung}"
 }

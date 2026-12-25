@@ -159,7 +159,11 @@
           "mo_rong",
           "mo_quan",
           "mo_cua_hang",
-          "dau_tu"
+          "dau_tu",
+          "vay_von",
+          "ky_hop_dong",
+          "tuyen_nguoi",
+          "dong_cua"
         ],
         "ke_hoach": [
           "khoi_su",

@@ -1880,6 +1880,9 @@
    "tieu_de": "Mạch bận tâm từ {ngan_a} qua {ngan_b} rồi dồn về {ngan_c}",
    "nghia": "Nỗi lo bắt đầu ở {ma_a} thường kéo sang {ma_b}, sau đó hệ quả thực tế lại lắng xuống ở {ma_c}.",
    "viec_nen_lam": "Khi {ngan_a} nảy sinh khúc mắc, khoan lấy {ngan_c} ra bù đắp vội; hãy gỡ thẳng nút thắt ngay từ bước {ngan_b}.",
+   "tieu_de_quay_ve": "Mạch bận tâm từ {ngan_a} sang {ngan_b} rồi quay về {ngan_a}",
+   "nghia_quay_ve": "Nỗi lo bắt đầu ở {ma_a} thường kéo sang {ma_b}, rồi quay ngược về chính {ma_a}: hai mảng này dễ kéo nhau thành một vòng lặp.",
+   "viec_nen_lam_quay_ve": "Khi thấy mình lo vòng quanh giữa {ngan_a} và {ngan_b}, chọn gỡ một việc cụ thể ở {ngan_b} trước; vòng lặp ngắt ở đó.",
    "can_cu": "Kỵ chuyển Kỵ (phái Phi tinh Lương Nhược Du — ban biên tập tóm ý): Cung {tu_cung} ({can_dau}) hoá Kỵ ({sao_dau}) sang {qua_cung} ({can_chuyen}), chuyển Kỵ ({sao_chuyen}) về {den_cung} (xung {xung_cung})",
    "source_id": "phi_tinh_trung_chau",
    "school_id": "phi_tinh"
@@ -1888,6 +1891,9 @@
    "tieu_de": "Thuận lợi từ {ngan_a} sang {ngan_b} cần giữ kỹ khâu {ngan_c}",
    "nghia": "Nguồn mở ra từ {ma_a} đem cơ hội tới {ma_b}, rồi kết quả dồn về {ma_c}: đó là chỗ bạn thu về và cũng là chỗ phải lo giữ.",
    "viec_nen_lam": "Đón nhận thuận lợi ở {ngan_b} nhưng đặt sẵn hạn mức thời gian và chi phí cho {ngan_c} để giữ trọn thành quả.",
+   "tieu_de_quay_ve": "Thuận lợi từ {ngan_a} sang {ngan_b} rồi dồn về lại {ngan_a}",
+   "nghia_quay_ve": "Nguồn mở ra từ {ma_a} đem cơ hội tới {ma_b}, rồi kết quả quay về chính {ma_a}: được nhiều thì phần phải gánh ở {ma_a} cũng nhiều lên.",
+   "viec_nen_lam_quay_ve": "Đón thuận lợi ở {ngan_b} nhưng đặt sẵn giới hạn thời gian và sức cho {ngan_a}, để việc thêm không lấn hết phần của mình.",
    "can_cu": "Lộc chuyển Kỵ (phái Phi tinh Lương Nhược Du — ban biên tập tóm ý): Cung {tu_cung} ({can_dau}) hoá Lộc ({sao_dau}) sang {qua_cung} ({can_chuyen}), chuyển Kỵ ({sao_chuyen}) về {den_cung}",
    "source_id": "phi_tinh_trung_chau",
    "school_id": "phi_tinh"

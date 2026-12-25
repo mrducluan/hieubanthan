@@ -158,10 +158,37 @@ def _chuong(bc: dict | None, ma: str) -> dict | None:
     return next((c for c in bc["chuong"] if c["ma"] == ma), None) if bc else None
 
 
+# KT-2: mức "Năm nay" của Tử vi / Bát tự = mức của HỘP NĂM (lưu niên) — một nguồn với Thời gian tới và Cố vấn. Mức của cả
+# chương "Năm nay" trộn giai đoạn mười năm với năm, nên cùng một người hai trang từng nói hai mức khác nhau.
+HOP_NAM = {"tuvi": "ds.nam_nay.luu_nien.", "battu": "ds.bt.nam_nay.nam."}
+TUONG_TOI_THIEU = 6          # dưới số nét này, cột Nhân tướng thường còn trống nhiều ô — web nhắc chọn thêm (không bỏ cách nhìn)
+
+
+def _hop_nam(c: dict | None, mon: str) -> dict | None:
+    dau = HOP_NAM.get(mon)
+    if not (c and dau):
+        return None
+    return next((h for h in c.get("hop", []) if h.get("ma_mau", "").startswith(dau) and h.get("muc") in kh.NHAN_MUC), None)
+
+
+def do_lech(muc: dict[str, str | None]) -> str | None:
+    """So mức giữa các cách (phép so sánh, không gộp mức): "cung" · "gan" (lệch một bậc) · "nguoc" (có cách thấy thuận, có cách
+    nhắc cần lưu ý). Dưới hai cách có mức → None."""
+    co = [_BAC[v] for v in muc.values() if v in _BAC]
+    if len(co) < 2:
+        return None
+    return "cung" if max(co) == min(co) else "gan" if max(co) - min(co) == 1 else "nguoc"
+
+
+_BAC = {"can_chu_dong": 0, "can_bang": 1, "thuan": 2}
+
+
 def _muc_mon(bc: dict | None, mon: str, mang: str) -> str | None:
     c = _chuong(bc, CHUONG_MON[mang][mon])
     if not c:
         return None
+    if mang == "nam_nay" and (h := _hop_nam(c, mon)):
+        return h["muc"]
     if c.get("muc") in kh.NHAN_MUC:
         return c["muc"]
     if mang == "nam_nay":           # chương Năm nay của Nhân tướng không mang mức chương — đọc hộp thời điểm của vùng lưu niên
@@ -184,6 +211,38 @@ def _muon(bc: dict | None, ma_chuong: str, mon: str, uu_tien: str | None, da_dun
         da_dung.add(h["ma_mau"])
         ra.append(_gan(h, mon, nhan=str(kb()["mau"]["muon_hop"]).format(mon=_ten(mon))))
     return ra
+
+
+# MASTER-2b — "Một câu hỏi, hai lá số trả lời": đặt CẠNH NHAU câu trả lời thẳng (LH-1 / LH-2) của Tử vi và Bát tự cho cùng
+# một câu hỏi. Chỉ CHÉP câu đã dựng của hai bài gốc (cùng lời, cùng `ma_mau`, phiếu về đúng môn) — không lời mới, không gộp
+# mức, không chọn bên (CD-1). Câu mang nhãn nặng (LH-1: bền / người thứ ba) KHÔNG đưa vào đây: nhãn ấy phải đi cùng điều
+# kiện + việc nên làm của chương gốc. Bài của trẻ dưới 16 và người từ 60 tuổi không có lớp này (bài gốc không có chương).
+_CAU_HAI_LA = {"cong_viec_tien": (("tien_bac", ("kinh_doanh",)), ("su_nghiep", ("chu_hay_cong", "trai_nghe")), ("tien_bac", ("giu_tien", "kiem_bang_gi"))),
+               "tinh_cam_gia_dinh": (("tinh_cam", ("hanh_phuc", "som_muon")), ("gia_dinh", ("cha_me", "con_cai", "anh_em")))}
+# Chương "Công việc & tiền" nằm trong ba chương đọc miễn phí (MP-3) mà câu trả lời gốc thuộc chương trả Sao của bài Tử vi /
+# Bát tự → chỉ hai câu; chương sau (trả Sao) bốn câu.
+HAI_LA_TOI_DA = {"cong_viec_tien": 2, "tinh_cam_gia_dinh": 4}
+
+
+def _hai_tra_loi(tv: dict | None, bt: dict | None, ma: str) -> list[dict]:
+    kq: list[dict] = []
+    for ma_goc, ds_cau in _CAU_HAI_LA.get(ma, ()):
+        ct, cb = _chuong(tv, ma_goc), _chuong(bt, ma_goc)
+        if not ct or not cb:
+            continue
+        lt = {x.get("ma"): x for x in ((ct.get("luan_hoi") or {}).get("tra_loi") or ()) if not x.get("it_lien_quan")}
+        lb = {x.get("ma"): x for x in ((cb.get("luan_hoi") or {}).get("tra_loi") or ()) if not x.get("it_lien_quan")}
+        for mc in ds_cau:
+            a, b = lt.get(mc), lb.get(mc)
+            if not a or not b or not a.get("tra_loi") or not b.get("tra_loi"):
+                continue
+            kq.append({"ma": mc, "cau": a.get("cau") or b.get("cau"), "tu_chuong": ma_goc,
+                       "lech": do_lech({"tuvi": a.get("sac"), "battu": b.get("sac")}),      # phép so sắc thái hai câu, không gộp
+                       **{mon: {"tra_loi": x["tra_loi"], "sac": x.get("sac"), "ma_mau": x.get("ma_mau"), "phai": (bc or {}).get("phai") or PHAI[mon]}
+                          for mon, x, bc in (("tuvi", a, tv), ("battu", b, bt))}})
+    # câu hai lá số nhìn KHÁC nhau đứng trước (đáng đọc hơn), giữ thứ tự gốc trong từng nhóm
+    kq.sort(key=lambda r: {"nguoc": 0, "gan": 1}.get(r["lech"] or "", 2))
+    return kq[:HAI_LA_TOI_DA.get(ma, 2)]
 
 
 def _dong_muc(mang: str, muc: dict[str, str | None]) -> str:
@@ -277,7 +336,8 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     bt = bds.lap(bt_sinh, ngay_xem, ls=ls_bt, gon_tre=tre or cao)
     tl = calc_nt.tra_loi_sach(tra_loi)
     n = None
-    if tl:
+    so_net = len(tl or {})
+    if tl:      # khảo sát dù ít nét vẫn là một cách nhìn (DUYET-13); ít hơn TUONG_TOI_THIEU nét thì ma trận báo `tuong_it` để web nhắc
         n = nt.bao_cao(tl, nam_sinh=bt_sinh["lich"].date(), gioi_tinh=bt_sinh.get("gioi_tinh"), ngay_xem=ngay_xem,
                        battu={"cach_1": {"hanh": pt["cach_1"]["hanh"]}, "cach_2": {"hanh": pt["cach_2"]["hanh"]}})
     bao = {"tuvi": tv, "battu": bt, "nhantuong": n}
@@ -300,7 +360,7 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         co = [v for v in muc.values() if v]
         tt = "thieu" if h is None else "cung" if h.get("muc") else "khac"
         dong.append({"ma": mang, "ten": k["mang"][mang]["ten"], "muc": muc, "dong_thuan": tt,
-                     "muc_chung": h.get("muc") if h else None, "so_mon": len(co)})
+                     "muc_chung": h.get("muc") if h else None, "so_mon": len(co), "do_lech": do_lech(muc)})
         if mang == "nam_nay" and h:
             # Năm có lời riêng của lớp nhất quán (EN-2): dùng thẳng hộp ấy, không nói "mảng năm nay" rồi chương Năm nay in lại.
             hai = {"tuvi": muc["tuvi"], "battu": muc["battu"]}
@@ -317,9 +377,20 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
 
     # 1. Tổng quan (miễn phí): ma trận + các mảng cùng thấy; không có mảng cùng → mảng khác nhau đầu tiên
     mo = (k["tong_quan"]["mo_dau"] if n else k["tong_quan"]["mo_dau_hai_mon"]).format(so_cung=so_cung, so_khac=so_khac)
+    # KT-2: "khác nhau" có hai loại — lệch một bậc (gần nhau) và ngược hẳn (cách thấy thuận, cách nhắc cần lưu ý). Chỉ là phép
+    # so mức đã chấm, không gộp mức, không chọn bên; mảng ngược hẳn là mảng đáng đọc kỹ nhất.
+    so_gan = sum(1 for d in dong if d.get("do_lech") == "gan")
+    ds_nguoc = [d["ten"].lower() for d in dong if d.get("do_lech") == "nguoc"]
+    if so_khac and ds_nguoc:
+        mo += " " + L("cd.lech.nguoc", "Trong {so_khac} mảng khác nhau, {so_gan} mảng chỉ lệch một bậc; mảng các cách nhìn ngược hẳn nhau là {ds} — nên đọc kỹ chương ấy trước.",
+                      so_khac=so_khac, so_gan=so_gan, ds=", ".join(ds_nguoc))
+    elif so_khac:
+        mo += " " + L("cd.lech.gan", "Cả {so_khac} mảng khác nhau đều chỉ lệch một bậc, không mảng nào các cách nhìn ngược hẳn nhau.", so_khac=so_khac)
     hop1 = [hop_mang[d["ma"]] for d in dong if d["dong_thuan"] == "cung"]
     if not hop1:
-        hop1 = [hop_mang[d["ma"]] for d in dong if d["dong_thuan"] == "khac"][:1]
+        # KT-2: không mảng nào cùng mức → nêu mảng các cách NGƯỢC hẳn nhau trước (đáng đọc nhất), rồi mới tới mảng lệch một bậc
+        khac = sorted((d for d in dong if d["dong_thuan"] == "khac"), key=lambda d: 0 if d.get("do_lech") == "nguoc" else 1)
+        hop1 = [hop_mang[d["ma"]] for d in khac][:1]
     for h in hop1:
         da_dung.add(h["ma_mau"])
     chuong.append(kh.chuong("tong_quan", ck["tong_quan"]["tieu_de"], [mo, k["tong_quan"]["cach_doc"]], hop=hop1,
@@ -351,7 +422,11 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         co_mang = [x for x in MANG_CUA_CHUONG[ma] if x in hop_mang]
         muc_chung = [hop_mang[x]["muc"] for x in co_mang if hop_mang[x] and hop_mang[x].get("muc")]
         muc = muc_chung[0] if len(set(muc_chung)) == 1 and len(muc_chung) == len(co_mang) else None
-        return kh.chuong(ma, ck[ma]["tieu_de"], doan, hop=hop, muc=muc, cau_hoi=ck[ma]["cau_hoi"], cau_tu_soi=cts[ma], **them)
+        c = kh.chuong(ma, ck[ma]["tieu_de"], doan, hop=hop, muc=muc, cau_hoi=ck[ma]["cau_hoi"], cau_tu_soi=cts[ma], **them)
+        # RIÊNG-1: người từ 60 tuổi không nhận câu công việc / kinh doanh
+        if (htl := [] if cao and ma == "cong_viec_tien" else _hai_tra_loi(tv, bt, ma)):
+            c["hai_tra_loi"] = htl
+        return c
 
     if not tre:
         chuong.append(_chuong_mang("cong_viec_tien", str(k["mau"]["mang_mo"])))
@@ -380,8 +455,11 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     h_nam = hop_mang["nam_nay"]
     if h_nam and h_nam["ma_mau"] not in da_dung:           # đã ở chương 1 thì không in lại
         da_dung.add(h_nam["ma_mau"]); hop7.append(h_nam)
-    hop7 += _muon(tv, "nam_nay", "tuvi", "thoi_diem", da_dung, 1, loc=lambda h: h.get("muc") and ".thang" not in h.get("ma_mau", ""))
-    hop7 += _muon(bt, "nam_nay", "battu", "thoi_diem", da_dung, 1, loc=lambda h: h.get("muc"))
+    # KT-2: mượn đúng hộp NĂM (lưu niên) của từng lá số; không có thì mới lấy hộp thời điểm đầu tiên như cũ
+    hop7 += (_muon(tv, "nam_nay", "tuvi", "thoi_diem", da_dung, 1, loc=lambda h: h.get("ma_mau", "").startswith(HOP_NAM["tuvi"]))
+             or _muon(tv, "nam_nay", "tuvi", "thoi_diem", da_dung, 1, loc=lambda h: h.get("muc") and ".thang" not in h.get("ma_mau", "")))
+    hop7 += (_muon(bt, "nam_nay", "battu", "thoi_diem", da_dung, 1, loc=lambda h: h.get("ma_mau", "").startswith(HOP_NAM["battu"]))
+             or _muon(bt, "nam_nay", "battu", "thoi_diem", da_dung, 1, loc=lambda h: h.get("muc")))
     hop7 += _muon(n, "nam_nay", "nhantuong", "thoi_diem", da_dung, 1)
     chuong.append(kh.chuong("nam_nay", ck["nam_nay"]["tieu_de"], [str(k["mau"]["nam_nay_mo"]), _dong_muc("nam_nay", d_nam["muc"])],
                             hop=hop7, cau_hoi=ck["nam_nay"]["cau_hoi"], cau_tu_soi=cts["nam_nay"]))
@@ -423,7 +501,9 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
     cot_loi = [{**h, "tu_chuong": "tong_quan", "loai_goc": h["loai"], "loai": "cot_loi"}
                for h in chuong[0]["hop"] if not h.get("it_lien_quan")][:TOI_DA_COT_LOI]
     bc = {"phien_ban": kh.PHIEN_BAN, "mo_dun": MO_DUN, "phai": PHAI_BA_MON, "ngay_xem": ngay_xem.isoformat(),
-          "ma_tran": {"mon": list(MON), "ten_mon": {m: _ten(m) for m in MON}, "dong": dong},
+          "ma_tran": {"mon": list(MON), "ten_mon": {m: _ten(m) for m in MON}, "dong": dong,
+                      "dem": {x: sum(1 for d in dong if d.get("do_lech") == x) for x in ("cung", "gan", "nguoc")},
+                      **({"tuong_it": {"so_net": so_net, "toi_thieu": TUONG_TOI_THIEU}} if 0 < so_net < TUONG_TOI_THIEU else {})},
           **dsc.vai_doc(tuoi), "so_mang_cung": so_cung, "so_mang_khac": so_khac, "thieu": thieu, "cot_loi": cot_loi, "chuong": chuong,
           "ket": str(k["tong_quan"]["ket"]), "trang_thai": k["_meta"]["trang_thai"], "dien_dat": "mau",
           "nguon": L("cd.nguon", "Tử vi Nam phái · Bát tự Tử Bình · Nhân tướng (Ma Y, Thần Tướng Toàn Biên) — ghép, không thêm dữ kiện")}

@@ -20,5 +20,6 @@
  "hoan_canh.dong_hoi": "For you right now — {td}: {nd}",
  "hoan_canh.bac_si": "This is a reminder to look after yourself, not medical advice — see a doctor for any health concern.",
  "hoan_canh.can_cu": "Chosen from the chapter's level and your age group — it does not change the level and makes no guesses.",
- "chu_y.nam_dang_di": " (this year)"
+ "chu_y.nam_dang_di": " (this year)",
+ "gv.thanh_vien": "member {n}"
 }

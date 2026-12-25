@@ -10,9 +10,10 @@ import { ghi } from "@/lib/do-luong";
 export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: string }) {
   const [bietDanh, setBietDanh] = useState<string>("");
   const [vaiTro, setVaiTro] = useState<string>("");
-  const [ngay, setNgay] = useState<string>("10");
-  const [thang, setThang] = useState<string>("3");
-  const [nam, setNam] = useState<string>("1992");
+  // MASTER-2: không điền sẵn ngày sinh mẫu — người được mời từng có thể bấm xác nhận một ngày sinh không phải của mình.
+  const [ngay, setNgay] = useState<string>("");
+  const [thang, setThang] = useState<string>("");
+  const [nam, setNam] = useState<string>("");
   const [gio, setGio] = useState<string>("");
   const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
   const [dongY, setDongY] = useState<boolean>(false);
@@ -28,6 +29,10 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
     setLoi("");
     if (!dongY) {
       setLoi("Bạn cần tự nguyện tích đồng ý trước khi tạo mã bảo mật.");
+      return;
+    }
+    if (!ngay || !thang || !nam) {
+      setLoi("Bạn chưa nhập đủ ngày, tháng, năm sinh của mình.");
       return;
     }
     setDangGui(true);

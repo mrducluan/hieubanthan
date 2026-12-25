@@ -8,7 +8,7 @@ export const ND_CHAN_DUNG: NoiDungCongCu = {
   doan: [
     "Mỗi môn huyền học nhìn bạn từ một phía: Tử vi nhìn hoàn cảnh quanh bạn (việc, tiền, nhà, người), Bát tự nhìn sức của chính bạn (hành đang nhiều, hành đang thiếu), nhân tướng nhìn điều bạn đang thấy ở mình bây giờ. Trang này không trộn ba thứ thành một con số; nó đặt ba cách nhìn cạnh nhau theo từng mảng đời và nói rõ chỗ nào các cách cùng thấy, chỗ nào khác nhau và vì sao.",
     "Cần lá số (giờ sinh, giới tính, nơi sinh). Có thêm khảo sát gương mặt ở trang Nhân tướng học thì có cách nhìn thứ ba; chưa có thì vẫn đọc được với hai lá số. Mỗi hộp trong bài vẫn là hộp gốc của từng môn — bấm “Đúng với mình” thì phiếu đi về đúng môn đã nói câu ấy.",
-    "Chương đầu (ma trận và các mảng cùng thấy) luôn miễn phí. Các chương sau mở bằng Sao khi tính năng thu Sao được bật; giai đoạn ra mắt đang miễn phí. Không lưu ngày giờ sinh trên máy chủ.",
+    "Ma trận và ba chương đầu luôn miễn phí. Các chương sau mở bằng Sao khi tính năng thu Sao được bật; giai đoạn ra mắt đang miễn phí. Không lưu ngày giờ sinh trên máy chủ.",
   ],
   hoiDap: [
     { hoi: "Trang có cộng điểm ba môn lại không?", dap: "Không. Mỗi mảng chỉ ghi mức của từng cách xem (Thuận lợi, Cân bằng, Cần lưu ý) đúng như bài đọc của môn đó, rồi nói các cách cùng thấy hay nhìn khác nhau. Không có điểm tổng, không xếp hạng." },
