@@ -6,6 +6,8 @@
 //                   (lỗi PR #449: lật trái/phải theo nửa màn hình vẫn tràn).
 //   4. thanh_dau  — 360 → 1280px, cả bản Việt và bản Anh: logo, từng mục menu, cụm nút bên phải không đè nhau, nhãn một dòng;
 //                   đủ menu máy tính HOẶC nút Menu + tab dưới (lỗi 25/12/2026: menu máy tính hiện từ 768px đè lên tên site).
+//   5. hinh_dau   — 1024–1440px, thanh bên trái mở và thu gọn, bản Việt và /en: hình cột phải của đầu trang công cụ
+//                   (DauMang) không đè lên dòng chữ nào (lỗi 25/12/2026: thanh bên lấy ~244px, hình tràn sang cột chữ).
 // Nợ cũ ghi theo trang trong e2e/no-bo-cuc.json, luật "bánh cóc": vượt sổ → đỏ; ít hơn sổ → cũng đỏ, đòi hạ sổ (sổ không
 // bao giờ rộng hơn thực tế). Nợ nào sửa ở PR nào thì ghi trong `_ghi_chu`.
 import { test, expect, type Page } from "@playwright/test";
@@ -186,5 +188,61 @@ for (const rong of [360, 390]) {
       await page.keyboard.press("Escape");
     }
     expect(tran, `Hộp giải nghĩa tràn màn hình ${rong}px ở ${tran.length} thuật ngữ:\n  ${tran.slice(0, 12).join("\n  ")}`).toEqual([]);
+  });
+}
+
+// Mọi trang dùng DauMang có hình; thêm công cụ mới có hình = thêm vào đây (cả hai ngôn ngữ).
+const DAU_MANG: Record<string, string[]> = {
+  "bản Việt": ["/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/than-so"],
+  "/en": ["/en/zi-wei-dou-shu", "/en/bazi", "/en/i-ching", "/en/feng-shui", "/en/face-reading", "/en/tarot", "/en/numerology"],
+};
+const RONG_DAU = [1024, 1060, 1100, 1140, 1180, 1220, 1279, 1280, 1330, 1440];
+
+/** Khung chữ (từng dòng) và khung hộp ở cột chữ của đầu trang so với khung hình; `hien` = hình đang hiện. */
+const doHinhDau = (page: Page) => page.evaluate(() => {
+  const hinh = document.querySelector<SVGElement>("[data-testid=hinh-dau-mang]");
+  const dau = hinh?.closest("header");
+  if (!hinh || !dau) return null;
+  const h = hinh.getBoundingClientRect();
+  if (!h.width) return { hien: false, de: [] as string[] };
+  const LE = 16; // hình phải cách chữ ít nhất 16px, không chỉ "vừa chạm"
+  const cham = (r: DOMRect) => r.width > 0 && r.height > 0 && r.left < h.right && r.right + LE > h.left && r.top < h.bottom && r.bottom > h.top;
+  const de: string[] = [];
+  const di = document.createTreeWalker(dau, NodeFilter.SHOW_TEXT);
+  for (let n = di.nextNode(); n; n = di.nextNode()) {
+    if (!n.textContent?.trim() || hinh.contains(n)) continue;
+    const v = document.createRange();
+    v.selectNodeContents(n);
+    if (Array.from(v.getClientRects()).some(cham)) de.push(`hình đè chữ "${n.textContent.trim().slice(0, 40)}"`);
+  }
+  const tl = dau.querySelector("[data-testid=tra-loi-nhanh-dau]");
+  // Chừa chỗ cho hình không được bóp cột chữ quá hẹp (H1 cỡ 48px cần ≥ 34rem).
+  const cot = dau.firstElementChild!.getBoundingClientRect().width;
+  if (cot < 543) de.push(`cột chữ chỉ còn ${Math.round(cot)}px`);
+  if (tl && cham(tl.getBoundingClientRect())) de.push("hình đè khung Trả lời nhanh");
+  return { hien: true, de };
+});
+
+for (const [ten, ds] of Object.entries(DAU_MANG)) {
+  test(`cửa hình đầu trang ${ten}: hình không đè chữ ở 1024–1440px, thanh bên mở và thu gọn`, async ({ page }) => {
+    test.setTimeout(180_000);
+    const loi: string[] = [];
+    for (const duong of ds) {
+      await page.setViewportSize({ width: 1440, height: 800 });
+      await page.goto(duong, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("[data-thanh-ben]"), `${duong}: thanh bên trái phải hiện để đo đúng cột nội dung`).toBeVisible();
+      await expect(page.getByTestId("hinh-dau-mang"), `${duong}: 1440px đủ chỗ thì hình phải hiện`).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      for (const sb of ["mo", "gon"]) {
+        await page.evaluate((v) => { document.documentElement.dataset.sb = v; }, sb);
+        for (const rong of RONG_DAU) {
+          await page.setViewportSize({ width: rong, height: 800 });
+          const d = await doHinhDau(page);
+          if (!d) loi.push(`${duong} ${rong}px: không thấy hình trong đầu trang`);
+          else if (d.de.length) loi.push(`${duong} ${rong}px, thanh bên ${sb}: ${d.de.join(", ")}`);
+        }
+      }
+    }
+    bao(loi);
   });
 }
