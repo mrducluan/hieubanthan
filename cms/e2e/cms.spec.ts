@@ -429,6 +429,8 @@ test("BLOG-7: khung Chuẩn hoá SEO bài NotFair luôn hiện (không cần kho
   const khung = page.getByTestId("chuan-hoa-notfair-khung");
   await expect(khung).toBeVisible();
   await expect(khung.getByText("Chuẩn hoá SEO / GEO bài NotFair")).toBeVisible();
+  await expect(khung.getByTestId("chuan-hoa-dong").first()).toBeHidden();   // CMS-16: gập sẵn, không đẩy danh sách bài xuống
+  await khung.locator("summary").first().click();
   const dong = khung.getByTestId("chuan-hoa-dong").filter({ hasText: "Xem thần số học (Numerology)" });
   await expect(dong).toHaveCount(1);
 
@@ -693,6 +695,13 @@ test("ND-7 đợt 2: xem trước bản nháp trang chủ (dải báo + thoát),
   await page.goto(`${WEB}/api/cms/xem-truoc?duong=%2F&het=${het}&ma=${ma}`);
   await expect(page).toHaveURL(`${WEB}/?xem-nhap=1`);   // CMS-10: có query → không bao giờ nhận bản cache công khai ở CDN
   await expect(page.getByTestId("dai-xem-nhap")).toBeVisible();
+  await expect(page.getByTestId("hero-diem")).toContainText("Chip nháp chưa xuất bản");
+  // CMS-16: mở xem nháp một trang khác ở tab thứ hai không làm tab đầu rơi về bản đã xuất bản.
+  const tab2 = await page.context().newPage(), ma2 = createHmac("sha256", BI_MAT.preview).update(`xem-truoc:trang:/bat-tu:${het}`).digest("base64url");
+  await tab2.goto(`${WEB}/api/cms/xem-truoc?duong=%2Fbat-tu&het=${het}&ma=${ma2}`);
+  await expect(tab2.getByTestId("dai-xem-nhap")).toBeVisible();
+  await tab2.goto(`${WEB}/kinh-dich?x=1`); await expect(tab2.getByTestId("dai-xem-nhap")).toHaveCount(0);   // trang ngoài phạm vi: không nói nhầm là bản nháp
+  await tab2.close(); await page.reload();
   await expect(page.getByTestId("hero-diem")).toContainText("Chip nháp chưa xuất bản");
   await page.getByTestId("dai-xem-nhap").getByRole("link", { name: "Thoát xem trước" }).click();
   await expect(page.getByTestId("dai-xem-nhap")).toHaveCount(0);
@@ -1081,10 +1090,15 @@ test("CMS-11: bàn làm việc nêu việc cần làm; bản đồ từ khoá th
   const r = await request.post(`${CMS}/api/bai-viet`, { headers: H, data: { ...chep, tieu_de: "Hai bài cùng từ khoá thử: nên tách", slug: "cms-11-trung-tu-khoa", tu_khoa_chinh: mau.tu_khoa_chinh || "từ khoá thử cms 11", _status: "published" } });
   expect(r.ok(), await r.text()).toBeTruthy();
   const id2 = (await r.json()).doc.id;
-  if (!mau.tu_khoa_chinh) expect((await request.post(`${CMS}/api/bai-viet/${mau.id}/tu-khoa`, { headers: H, data: { tu_khoa: "từ khoá thử cms 11" } })).ok()).toBeTruthy();
+  // CMS-16: đường đổi từ khoá từ chối từ khoá trang trụ / bài khác đang giữ → dựng cảnh "tranh nhau" bằng sửa bài thẳng.
+  const doi = async (tu_khoa: string) => { const x = await request.post(`${CMS}/api/bai-viet/${id2}/tu-khoa`, { headers: H, data: { tu_khoa } }); return [x.status(), (await x.json()).loi ?? ""]; };
+  if (!mau.tu_khoa_chinh) expect((await request.patch(`${CMS}/api/bai-viet/${mau.id}`, { headers: H, data: { tu_khoa_chinh: "từ khoá thử cms 11", _status: "published" } })).ok()).toBeTruthy();
+  expect(await doi("xem tử vi online miễn phí")).toEqual([409, expect.stringContaining("/tu-vi")]);
+  expect(await doi(mau.tu_khoa_chinh || "từ khoá thử cms 11")).toEqual([409, expect.stringContaining("đang là từ khoá của")]);
 
   await dangNhap(page);
   await expect(page.getByTestId("viec-tranh_tu_khoa")).toBeVisible();
+  if (process.env.ANH) { await page.setViewportSize({ width: 390, height: 844 }); await page.goto(`${CMS}/admin/collections/bai-viet`); await page.waitForTimeout(1500); await page.screenshot({ path: `${process.env.ANH}/cms16-dt.png` }); await page.setViewportSize({ width: 1440, height: 1000 }); await page.goto(`${CMS}/admin`); }
   await expect(page.locator(".collections__card-list")).toHaveCount(0);   // lưới thẻ lặp menu đã bỏ
   await page.goto(`${CMS}/admin/ban-do-tu-khoa`);
   const dong = page.getByTestId("tk-dong").filter({ hasText: "Hai bài cùng từ khoá thử" });
@@ -1179,14 +1193,14 @@ test("CMS-14: bài sắp cũ — bấm Soạn bản năm mới, máy đổi năm
   expect(cu.tieu_de).toContain(String(tu));
   const nhap = await (await request.get(`${CMS}/api/bai-viet/${id}?depth=0&draft=true`, { headers: H })).json();
   expect(nhap.slug).toBe("cms-14-lich-thang-am"); expect(nhap.slug_cu).toContain(slug); expect(nhap.tra_loi_nhanh).toBe(`Năm ${den} là năm ${b.can} ${b.chi}.`);
-  expect(nhap.ghi_chu_duyet).toContain("Cần đọc lại 1 chỗ");
+  expect(nhap.ghi_chu_duyet).toContain("Cần đọc lại 2 chỗ"); expect(nhap.ghi_chu_duyet).toContain(`- ${tu} → ${den}`);
   const dang = (noi_dung: unknown) => request.patch(`${CMS}/api/bai-viet/${id}`, { headers: H, data: { ...nhap, noi_dung, id: undefined, _status: "published" } });
   const chan = await dang(nhap.noi_dung);
   expect(chan.status()).toBe(400); expect(await chan.text()).toContain("Cần đọc lại cho");
   // Bấm lần hai khi đang có bản nháp: từ chối, không đè chữ người viết
   expect((await request.post(`${CMS}/api/bai-viet/${id}/soan-ban-nam`, { headers: H })).status()).toBe(409);
   // Xử lý xong (xoá dòng đánh dấu + đoạn cũ) → lên web, link cũ chuyển hướng
-  nhap.noi_dung.root.children = nhap.noi_dung.root.children.slice(0, 1);
+  nhap.noi_dung.root.children = nhap.noi_dung.root.children.filter((n: unknown) => !/Cần đọc lại cho|1990/.test(JSON.stringify(n)));
   const x = await dang(nhap.noi_dung);
   expect(x.ok(), await x.text()).toBeTruthy();
   await choWeb(request, "/blog/cms-14-lich-thang-am", (s, h) => s === 200 && h.includes(`Lịch tháng âm năm ${den} thử`));

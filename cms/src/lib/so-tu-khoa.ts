@@ -10,7 +10,7 @@ import { boDau } from "../kiem-dinh/kiem-dinh.ts";
 export const SO_TU_KHOA: Record<string, string> = {
   // trang công cụ (web/lib/so-trang.ts)
   "xem tu vi": "/tu-vi", "la so tu vi": "/tu-vi", "lap la so tu vi": "/tu-vi", "la so tu vi mien phi": "/tu-vi",
-  "xem tu vi online": "/tu-vi", "lap la so tu vi mien phi": "/tu-vi",
+  "la so tu vi tron doi": "/tu-vi", "tu vi tron doi": "/tu-vi", "xem tu vi tron doi": "/tu-vi", "xem tu vi online": "/tu-vi", "lap la so tu vi mien phi": "/tu-vi",
   "xem bat tu": "/bat-tu", "lap la so bat tu": "/bat-tu", "la so bat tu": "/bat-tu", "lap tu tru": "/bat-tu", "la so tu tru": "/bat-tu",
   "xem than so hoc": "/than-so", "tra cuu than so hoc": "/than-so", "than so hoc online": "/than-so",
   "gieo que kinh dich": "/kinh-dich", "gieo que kinh dich online": "/kinh-dich", "xem que kinh dich": "/kinh-dich",

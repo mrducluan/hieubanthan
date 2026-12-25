@@ -44,7 +44,7 @@ test("số của bài cộng cả đường dẫn cũ; đường cũ không bị
 test("câu tìm nằm ở đâu trong bài", () => {
   const b = { dau_de: ["Số chủ đạo 7 là gì", "Công việc hợp"], van: "Người số 7 thích yên tĩnh.\nHợp nghề nghiên cứu." };
   assert.deepEqual(["so chu dao 7", "thích yên tĩnh", "số 7 tình yêu"].map((t) => viTriTrongBai(t, b)), ["dau_de", "trong_bai", "chua"]);
-  assert.equal(chuTuKhoa("bát tự", "vi", "/blog/x"), "/bat-tu");
+  assert.equal(chuTuKhoa("bát tự", "vi", ["/blog/x"]), "/bat-tu");
 });
 test("bàn làm việc: mỗi bài một việc, nặng trước; bài có bản sửa chờ, noindex không vào", () => {
   const b = (id: number, x = {}) => ({ id, slug: `b${id}`, tieu_de: `Bài ${id}`, ngon_ngu: "vi" as const, dang_chay: true, nhap_cho: false, so_nguon: 1, tu_khoa_chinh: `từ khoá ${id}`, ngay_dang: "2026-09-01", ...x });

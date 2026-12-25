@@ -37,7 +37,7 @@ async function nem(f: () => Promise<unknown>, khop: RegExp) {
 }
 
 const payload: Payload = await getPayload({ config });
-const tao: { collection: "bai-viet" | "bien-tap-vien" | "tac-gia" | "noi-dung-trang" | "mau-cum" | "media"; id: number | string }[] = [];
+const tao: { collection: "bai-viet" | "bien-tap-vien" | "trang-dich" | "tac-gia" | "noi-dung-trang" | "mau-cum" | "media"; id: number | string }[] = [];
 const dau = `tt${Date.now().toString(36)}`;
 
 const nguoi = async (vai_tro: string) => {
@@ -964,6 +964,56 @@ await ca("CMS-11: lịch tới giờ thì bài lên (không chờ cron ngày); b
   assert.deepEqual([b1.dang_chay, b1.nhap_cho, b1.tu_khoa_chinh, b1.trang_thai_duyet], [true, false, "từ khoá thử lịch", "dang_viet"]);
   await payload.update({ collection: "bai-viet", id: toi, overrideAccess: true, draft: true, context: { boQuaKiemDinh: true }, data: { mo_ta_ngan: "Đang sửa dở" } as never });
   assert.equal((await napBai(payload)).find((b) => b.id === toi)!.nhap_cho, true);
+});
+
+// ─── CMS-16: sửa sau lượt soát ba PR ────────────────────────────────────────────────────────────────────────────────
+
+await ca("CMS-16: phiên bản Trang đích chỉ ban biên tập đọc; bài lẫn vào thùng rác kèm nội dung cấm thì khôi phục về nháp, không lên web", async () => {
+  const luc = () => new Date().toISOString();
+  const tr = await payload.create({ collection: "trang-dich", overrideAccess: true, draft: true, data: { tieu_de: `Trang mật ${dau}`, slug: `${dau}-mat`, _status: "draft", khoi: [{ blockType: "van_ban", noi_dung: "Nháp chưa công bố." }] } as never });
+  tao.push({ collection: "trang-dich", id: tr.id });
+  for (const u of [ctv, mayDoc, null]) await nem(() => payload.findVersions({ collection: "trang-dich", overrideAccess: false, ...(u ? { user: u as never } : {}) }), /./);
+  assert.ok((await payload.findVersions({ collection: "trang-dich", overrideAccess: false, user: bienTap, where: { parent: { equals: tr.id } } })).totalDocs > 0);
+
+  const slug = `${dau}-vong-rac`, b = await payload.create({ collection: "bai-viet", user: chuBien, overrideAccess: false, data: { ...baiSach(slug), _status: "published" } as never });
+  tao.push({ collection: "bai-viet", id: b.id });
+  await payload.update({ collection: "bai-viet", id: b.id, user: chuBien, overrideAccess: false, data: { deletedAt: luc(), _status: "published", mo_ta_ngan: "Cúng sao giải hạn là chắc chắn hết hạn, trúng số độc đắc." } as never });
+  await payload.update({ collection: "bai-viet", id: b.id, trash: true, user: chuBien, overrideAccess: false, data: { deletedAt: null } as never });
+  const sau = await payload.findByID({ collection: "bai-viet", id: b.id, overrideAccess: true, depth: 0 });
+  assert.equal(sau._status, "draft", "còn lỗi chặn → về nháp"); assert.match(String(sau.mo_ta_ngan), /Cúng sao/, "chữ không mất");
+});
+
+await ca("CMS-16: hai bản hàm cùng chạy lịch thì chỉ một bản làm; lịch hỏng hiện ở bàn làm việc, sửa xong thì hết", async () => {
+  const { giuKhoaLich, lichHong, chayLichDenHan, viecLich } = await import("../src/lib/lich-tu-chay");
+  let lan = 0;
+  const cham = async () => { lan++; await new Promise((r) => setTimeout(r, 400)); return true; };
+  assert.deepEqual((await Promise.all([giuKhoaLich(payload, cham), giuKhoaLich(payload, cham)])).filter(Boolean).length, 1); assert.equal(lan, 1);
+  assert.equal(await giuKhoaLich(payload, async () => true), true, "khoá tự nhả");
+
+  const d = await payload.create({ collection: "bai-viet", overrideAccess: true, draft: true, context: { boQuaKiemDinh: true }, data: { tieu_de: `Bài hẹn hỏng ${dau}`, noi_dung: goc(doan(chu("Quá ngắn."))), mang: "chung", _status: "draft" } as never });
+  tao.push({ collection: "bai-viet", id: d.id });
+  const j = await payload.jobs.queue({ task: "schedulePublish", waitUntil: new Date(Date.now() - 60_000), input: { type: "publish", doc: { relationTo: "bai-viet", value: d.id } } } as never) as { id: number };
+  await chayLichDenHan(payload);
+  const cua = async () => (await lichHong(payload)).filter((x) => x.mo.endsWith(`/${d.id}`));
+  const [h] = await cua();
+  assert.ok(h, "lịch hỏng phải hiện"); assert.match(h.ten, /Bài hẹn hỏng/); assert.ok(h.ly_do.length > 10, h.ly_do);
+  assert.match(viecLich([h])[0]!.muc[0]!.phu!, /^Hẹn /);
+  await payload.update({ collection: "bai-viet", id: d.id, overrideAccess: true, context: { boQuaKiemDinh: true }, data: { _status: "published" } as never });
+  assert.deepEqual(await cua(), [], "đăng tay xong thì việc tự hết");
+  await payload.delete({ collection: "payload-jobs" as never, id: j.id, overrideAccess: true });
+});
+
+await ca("CMS-16: biên tập viên soạn bản năm mới vẫn có ghi chú chỗ cần đọc", async () => {
+  const { soanBanNam } = await import("../src/lib/cap-nhat-nam-may-chu");
+  const { namDich } = await import("../src/lib/ban-lam-viec");
+  const den = namDich(new Date()), tu = den - 1;
+  const b = await payload.create({ collection: "bai-viet", overrideAccess: true, context: { boQuaKiemDinh: true }, data: { ...baiSach(`${dau}-nam`), tieu_de: `Lịch thử năm ${tu}`, noi_dung: goc(doan(chu(`Hết năm ${tu}, sang năm ${den} thì khác.`))), _status: "published" } as never });
+  tao.push({ collection: "bai-viet", id: b.id });
+  await soanBanNam(payload, { payload, user: bienTap, context: {}, headers: new Headers() } as never, String(b.id));
+  const n = await payload.findByID({ collection: "bai-viet", id: b.id, draft: true, overrideAccess: true, depth: 0 });
+  assert.match(String(n.ghi_chu_duyet), /Cần đọc lại \d+ chỗ[\s\S]*nhắc cả/); assert.match(String(n.ghi_chu_duyet), /trước → sau/);
+  assert.match(JSON.stringify(n.noi_dung), new RegExp(`Hết năm ${tu}, sang năm ${den} thì khác`), "câu nhắc hai năm giữ nguyên văn");
+  assert.equal((await payload.findByID({ collection: "bai-viet", id: b.id, overrideAccess: true, depth: 0 }))._status, "published");
 });
 
 // dọn

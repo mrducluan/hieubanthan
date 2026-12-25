@@ -419,7 +419,7 @@ def _hop_doi() -> list[dict]:
 def _lich() -> list[dict]:
     from app.luangiai import hoang_lich as H, tuoi_dan_gian as L
     ra = []
-    nam = range(2027, 2037)
+    nam = range(NAM_LICH[0], NAM_LICH[0] + 10)
     dong = []
     for y in nam:
         c, ch = lunar.can_chi_nam(y)
@@ -439,8 +439,8 @@ def _lich() -> list[dict]:
     ra.append(muc("tet-viet-tet-trung", "xem_ngay",
         hoi=("Tết Việt Nam và Tết Trung Quốc có khi nào khác ngày?", "Do Vietnamese Tet and Chinese New Year ever fall on different days?"),
         cau=(f"Có, nhưng hiếm: từ 1968 đến 2100 chỉ {t['so_nam_lech']} năm Tết Việt Nam khác ngày Tết Trung Quốc. Lần tới là năm "
-             f"{next(r['nam'] for r in t['nam_lech'] if r['nam'] > 2026)}.",
-             f"Yes, but rarely: only {t['so_nam_lech']} times between 1968 and 2100. The next one is {next(r['nam'] for r in t['nam_lech'] if r['nam'] > 2026)}."),
+             f"{next(r['nam'] for r in t['nam_lech'] if r['nam'] >= NAM_LICH[0])}.",
+             f"Yes, but rarely: only {t['so_nam_lech']} times between 1968 and 2100. The next one is {next(r['nam'] for r in t['nam_lech'] if r['nam'] >= NAM_LICH[0])}."),
         lon=((f"{t['so_nam_lech']} năm", f"{t['so_nam_lech']} years"), ("Tết hai nước khác ngày (1968–2100)", "with different dates (1968–2100)")),
         dau=[("Năm", "Year"), ("Tết Việt Nam", "Vietnam"), ("Tết Trung Quốc", "China"), ("Lệch", "Gap")],
         dong=[[str(r["nam"]), _d(r["tet_viet_nam"]), _d(r["tet_trung_quoc"]), (f"{r['lech_ngay']} ngày", f"{r['lech_ngay']} day" + ("s" if r["lech_ngay"] > 1 else ""))]

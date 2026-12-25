@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { CaiDat as KieuCaiDat } from "@/lib/cau-hinh";
 import { goiQT } from "@/lib/goi-quan-tri";
-import { giaTriForm, khacNhau, khopTim, neoNhom, type GiaTriForm } from "@/lib/cai-dat-qt";
+import { giaTriForm, giaTriGui, khacNhau, khopTim, neoNhom, type GiaTriForm } from "@/lib/cai-dat-qt";
 
 /** thieu = migration chưa chạy mà khoá này cần (lib/migration-qt) — còn thiếu thì không cho bật. */
 export interface DongCaiDat { c: KieuCaiDat; daLuu: boolean; hieuLuc: unknown; luc: string | null; thieu: string[] }
@@ -45,7 +45,7 @@ function Muc({ d, v, dat, veMacDinh, bao, dang, duocSua }: {
             maxLength={c.loai === "chu" ? c.toiDa : 200} placeholder={c.loai === "duong_dan" ? "/tai-khoan" : undefined} />
         )}
         {duocSua && d.daLuu && <Button size="sm" variant="ghost" onClick={veMacDinh} disabled={dang}>Về mặc định</Button>}
-        {c.loai === "so" && <span className="text-xs text-fg-faint">Từ {c.min} tới {c.max}, mặc định {c.macDinh}</span>}
+        {c.loai === "so" && <span className="text-xs text-fg-faint">{String(v).trim() === "" ? `Để trống: bấm Lưu sẽ về mặc định ${c.macDinh}` : `Từ ${c.min} tới ${c.max}, mặc định ${c.macDinh}`}</span>}
       </div>
       <p className="text-xs text-fg-faint"><span className="font-mono">{c.khoa}</span>{d.luc && <> · sửa lần cuối {ngayGio(d.luc)}</>}</p>
       {bao?.loi && <p role="alert" className="text-sm text-cinnabar">{bao.loi}</p>}
@@ -70,17 +70,26 @@ export function CaiDat({ dong, duocSua }: { dong: DongCaiDat[]; duocSua: boolean
     if (n) { setMo((m) => ({ ...m, [n]: true })); setTimeout(() => document.getElementById(h)?.scrollIntoView(), 60); }
   }, [dong]);
   const gia = (d: DongCaiDat) => sua[d.c.khoa] ?? giaTriForm(d.c, d.hieuLuc);
-  const hien = dong.filter((d) => khopTim(d.c, q) && (!chiDoi || d.daLuu || d.c.khoa in sua));
+  const hien = dong.filter((d) => khopTim(d.c, q) && (!chiDoi || d.daLuu || d.c.khoa in sua) || khacNhau(d.c, gia(d), d.hieuLuc));   // ô đang sửa dở luôn hiện, kể cả khi ô tìm không khớp
+  const chuaLuu = dong.filter((d) => khacNhau(d.c, gia(d), d.hieuLuc)).length;
+  useEffect(() => {
+    if (!chuaLuu) return;
+    const hoi = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", hoi);
+    return () => window.removeEventListener("beforeunload", hoi);
+  }, [chuaLuu]);
 
   async function luu(ds: DongCaiDat[], xoa = false) {
     setDang(ds[0]?.c.nhom ?? "");
     for (const d of ds) {
-      const k = d.c.khoa, v = gia(d);
+      const k = d.c.khoa, g = xoa ? { xoa: true as const } : giaTriGui(d.c, gia(d));
+      if ("loi" in g) { setBao((b) => ({ ...b, [k]: { loi: g.loi } })); continue; }
+      const ve = "xoa" in g;
       try {
-        await goiQT("/api/quan-tri/cai-dat", xoa ? { khoa: k, xoa: true } : { khoa: k, gia_tri: d.c.loai === "so" ? Number(v) : v });
-        setBao((b) => ({ ...b, [k]: { ok: xoa ? "Đã trả về mặc định." : "Đã lưu." } }));
+        if (!ve || d.daLuu) await goiQT("/api/quan-tri/cai-dat", { khoa: k, ...g });   // chưa từng chỉnh thì đang là mặc định sẵn
+        setBao((b) => ({ ...b, [k]: { ok: ve ? "Đã trả về mặc định." : "Đã lưu." } }));
         // Giữ giá trị vừa lưu cho tới khi trang đọc lại; về mặc định thì bỏ để hiện giá trị máy chủ trả.
-        setSua((s) => { const m = { ...s }; if (xoa) delete m[k]; return m; });
+        setSua((s) => { const m = { ...s }; if (ve) delete m[k]; return m; });
       } catch (e) { setBao((b) => ({ ...b, [k]: { loi: (e as Error).message } })); }
     }
     setDang(null);

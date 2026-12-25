@@ -180,7 +180,8 @@ export const caiDat = (khoa: string) => CAI_DAT.find((c) => c.khoa === khoa);
 export function chuanHoa(c: CaiDat, v: unknown): { ok: true; giaTri: unknown } | { ok: false; loi: string } {
   switch (c.loai) {
     case "so": {
-      const n = typeof v === "number" ? v : Number(v);
+      // Number("") và Number(null) là 0: ô trống không được lặng lẽ thành giá 0.
+      const n = typeof v === "number" ? v : typeof v === "string" && /^\s*-?\d+\s*$/.test(v) ? Number(v) : NaN;
       if (!Number.isInteger(n) || n < c.min || n > c.max) return { ok: false, loi: `Cần số nguyên từ ${c.min} đến ${c.max}.` };
       return { ok: true, giaTri: n };
     }

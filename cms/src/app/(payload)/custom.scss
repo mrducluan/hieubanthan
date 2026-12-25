@@ -150,3 +150,11 @@ html[data-theme="light"] .btn--style-primary {
   p { margin: 0 0 4px; } &[data-muc="sua"] { background: var(--theme-warning-50); } }
 .hbt-gg p.hbt-gg-dau { font-weight: 600; margin-top: 14px; }
 .hbt-gg p.hbt-gg-chan { font-size: 12px; opacity: 0.7; margin-top: 10px; }
+
+/* Khung việc lâu lâu mới làm ở đầu danh sách bài: gập sẵn một dòng */
+.hbt-gap { margin: 0 0 8px; border: 1px solid var(--theme-elevation-150); border-radius: 6px; font-size: 13px; overflow-x: auto;
+  > summary { padding: 10px 14px; min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 14px; span { font-weight: 400; opacity: .7; }
+    &::before { content: "▸"; font-size: 12px; } }
+  &[open] > summary::before { content: "▾"; }
+  > :not(summary) { margin-inline: 14px; } &[open] { padding-bottom: 12px; } }
+.hbt-st-khung { border-top: 1px solid var(--theme-elevation-150); padding-top: 8px; margin: 0; }

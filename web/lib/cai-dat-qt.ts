@@ -11,6 +11,15 @@ export function khacNhau(c: Khoa, v: GiaTriForm, dangChay: unknown): boolean {
   if (c.loai === "so") return String(v).trim() === "" ? goc !== "" : Number(v) !== Number(goc);
   return String(v).trim() !== String(goc).trim();
 }
+/** Giá trị gửi đi khi bấm Lưu. Ô số để trống = trả về mặc định (không bao giờ thành 0); sai kiểu hoặc ngoài khoảng → báo ngay, chưa gửi. */
+export function giaTriGui(c: Khoa & { min?: number; max?: number }, v: GiaTriForm): { xoa: true } | { gia_tri: unknown } | { loi: string } {
+  if (c.loai !== "so") return { gia_tri: v };
+  const s = String(v).trim();
+  if (!s) return { xoa: true };
+  const n = Number(s);
+  if (!/^-?\d+$/.test(s) || n < (c.min ?? -Infinity) || n > (c.max ?? Infinity)) return { loi: `Cần số nguyên từ ${c.min} đến ${c.max}.` };
+  return { gia_tri: n };
+}
 export const boDau = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 export const neoNhom = (n: string) => `nhom-${boDau(n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 /** Mọi từ gõ vào đều có trong tên, mô tả, nhóm hoặc mã khoá (không cần dấu). */

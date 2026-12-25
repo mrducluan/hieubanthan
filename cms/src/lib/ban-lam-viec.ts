@@ -2,8 +2,8 @@
 // Kèm bản đồ từ khoá: mỗi từ khoá chính thuộc trang nào, bài nào đang tranh nhau (SEO-1). Hàm thuần, tất định, không AI.
 import { boDau } from "../kiem-dinh/kiem-dinh.ts";
 import { NAM, soatNgayAm } from "../so-lieu/cap-nhat-nam.ts";
-import { timSoLieu, xepSoLieu } from "../so-lieu/index.ts";
-import { SO_TU_KHOA, SO_TU_KHOA_EN } from "./so-tu-khoa.ts";
+import { KHO, timSoLieu, xepSoLieu } from "../so-lieu/index.ts";
+import { SO_TU_KHOA, SO_TU_KHOA_EN, tuNoiDung } from "./so-tu-khoa.ts";
 
 export type BaiTom = {
   id: number | string; slug: string; tieu_de: string; ngon_ngu: "vi" | "en"; dang_chay: boolean;
@@ -28,6 +28,28 @@ export const TRU_EN: Record<string, string> = {
 };
 
 export const khoaTu = (s: string) => boDau(s).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const SO_DU = { vi: { ...SO_TU_KHOA, ...TRU }, en: { ...SO_TU_KHOA_EN, ...TRU_EN } };
+const boY = (s: string, en: boolean) => [...new Set(tuNoiDung(s, en))].sort().join(" ");
+const THEO_Y = Object.fromEntries((["vi", "en"] as const).map((n) => [n, new Map(Object.entries(SO_DU[n]).map(([k, d]) => [boY(k, n === "en"), d]))])) as Record<"vi" | "en", Map<string, string>>;
+/** Trang đang đứng tên từ khoá (SEO-1): MỘT luật cho bản đồ từ khoá, khung Google và máy chủ. Khớp cả biến thể chỉ khác từ đệm hoặc thứ tự
+ *  ("xem tử vi online miễn phí" = "xem tử vi" → /tu-vi), không khớp câu có thêm ý ("tử vi là gì", "tử vi tuổi Tý"). */
+export function chuCuaTuKhoa(tu: string, nn: "vi" | "en"): string | null {
+  return SO_DU[nn][khoaTu(tu)] ?? THEO_Y[nn].get(boY(tu, nn === "en")) ?? null;
+}
+type BaiTk = { id: number | string; slug?: string | null; slug_cu?: string[] | null; tieu_de?: string | null; tu_khoa_chinh?: string | null; ngon_ngu?: string | null };
+/** Từ khoá này đặt cho bài `id` được không? Không → ai đang giữ. `ds` = bài đang chạy (gồm cả chính nó). */
+export function tuKhoaBan(tu: string, id: number | string, ds: BaiTk[]): { loi: string; chu: string } | null {
+  const minh = ds.find((b) => String(b.id) === String(id)), nn = minh?.ngon_ngu === "en" ? "en" as const : "vi" as const;
+  const chu = chuCuaTuKhoa(tu, nn);
+  if (chu && !duongMoiBai({ slug: String(minh?.slug ?? ""), slug_cu: minh?.slug_cu, ngon_ngu: nn }).includes(chu)) return { chu, loi: `“${tu}” đang là từ khoá của trang ${chu}. Chọn cụm dài hơn, rồi đặt link từ bài này về đó.` };
+  const k = khoaTu(tu), kia = ds.find((b) => String(b.id) !== String(id) && (b.ngon_ngu === "en") === (nn === "en") && khoaTu(b.tu_khoa_chinh ?? "") === k);
+  return kia ? { chu: duongBai({ slug: String(kia.slug ?? ""), ngon_ngu: nn }), loi: `“${tu}” đang là từ khoá của bài “${kia.tieu_de}”. Chọn cụm khác, hoặc gộp hai bài.` } : null;
+}
+/** Canonical trống hoặc trỏ về chính bài (không kể http/https, www, dấu "/" cuối). */
+export const tuDungTen = (b: Pick<BaiTom, "slug" | "ngon_ngu" | "canonical">) => !b.canonical?.trim()
+  || (b.canonical.trim().replace(/^https?:\/\/(www\.)?hieuban\.com/, "").replace(/[?#].*$/, "").replace(/\/+$/, "") || "/") === duongBai(b);
+/** Đường dẫn hiện tại và mọi đường dẫn cũ: sổ từ khoá có thể còn ghi đường cũ của bài đã đổi link. */
+export const duongMoiBai = (b: Pick<BaiTom, "slug" | "ngon_ngu"> & { slug_cu?: string[] | null }) => [b.slug, ...(b.slug_cu ?? [])].map((slug) => duongBai({ slug, ngon_ngu: b.ngon_ngu }));
 export const duongBai = (b: Pick<BaiTom, "slug" | "ngon_ngu">) => `${b.ngon_ngu === "en" ? "/en" : ""}/blog/${b.slug}`;
 
 /** Gợi ý từ khoá chính từ chính tiêu đề (phần trước ":" "?" "—"), 3–9 chữ; không có thì null. */
@@ -44,7 +66,7 @@ export type DongTuKhoa = { khoa: string; tu: string; ngon_ngu: "vi" | "en"; /** 
 
 /** Bản đồ từ khoá của bài ĐANG CHẠY (bỏ noindex / canonical trỏ nơi khác — chúng không tranh hạng). Dòng tranh nhau lên đầu. */
 export function banDoTuKhoa(ds: BaiTom[]): DongTuKhoa[] {
-  const song = ds.filter((b) => b.dang_chay && !b.noindex && (!b.canonical || b.canonical.replace(/^https:\/\/(www\.)?hieuban\.com/, "") === duongBai(b)));
+  const song = ds.filter((b) => b.dang_chay && !b.noindex && tuDungTen(b));
   const m = new Map<string, { tu: string; nn: "vi" | "en"; bai: BaiTom[] }>();
   for (const b of song) {
     const k = khoaTu(b.tu_khoa_chinh ?? "");
@@ -54,14 +76,14 @@ export function banDoTuKhoa(ds: BaiTom[]): DongTuKhoa[] {
   }
   const da = new Set(m.keys());
   const ra = [...m].map(([kk, d]): DongTuKhoa => {
-    const k = kk.slice(3), en = d.nn === "en";
-    const chu = (en ? { ...SO_TU_KHOA_EN, ...TRU_EN } : { ...SO_TU_KHOA, ...TRU })[k] ?? null;
-    const laBai = chu && d.bai.some((b) => duongBai(b) === chu);
+    const k = kk.slice(3);
+    const chu = chuCuaTuKhoa(d.tu, d.nn);
+    const laBai = chu && d.bai.some((b) => duongMoiBai(b).includes(chu));
     return { khoa: k, tu: d.tu, ngon_ngu: d.nn, chu: laBai ? null : chu, tranh: d.bai.length > 1 || Boolean(chu && !laBai),
       bai: d.bai.map((b) => {
         const g = goiYTuKhoa(b.tieu_de), gk = g ? khoaTu(g) : "";
-        const chuG = (en ? { ...SO_TU_KHOA_EN, ...TRU_EN } : { ...SO_TU_KHOA, ...TRU })[gk];
-        const trong = Boolean(g) && gk !== k && !da.has(`${d.nn}|${gk}`) && (!chuG || chuG === duongBai(b));
+        const chuG = g ? chuCuaTuKhoa(g, d.nn) : null;
+        const trong = Boolean(g) && gk !== k && !da.has(`${d.nn}|${gk}`) && (!chuG || duongMoiBai(b).includes(chuG));
         return { id: b.id, tieu_de: b.tieu_de, duong: duongBai(b), nhap_cho: b.nhap_cho, goi_y: trong ? g : null };
       }) };
   });
@@ -71,9 +93,10 @@ export function banDoTuKhoa(ds: BaiTom[]): DongTuKhoa[] {
 /** Năm trong tiêu đề khiến bài sắp cũ. Năm là đề tài (năm sinh, khoảng năm của một vận, sự kiện xa) thì không tính. */
 export function namCu(tieuDe: string, now: Date): number | null {
   const nay = now.getUTCFullYear(), sapHet = now.getUTCMonth() >= 10;   // từ tháng 11 người đọc đã tìm năm sau
-  for (const x of tieuDe.matchAll(/(?<![\d–-])(20\d{2})(?![\d–-])/g)) {
-    const n = Number(x[1]), truoc = khoaTu(tieuDe.slice(Math.max(0, x.index - 14), x.index));
-    if (/(sinh|sinh nam|tuoi|born|born in|tu|den)$/.test(truoc)) continue;
+  for (const x of tieuDe.normalize("NFC").matchAll(/(?<![\d–-])(20\d{2})(?![\d–-])/g)) {
+    const n = Number(x[1]), chu = tieuDe.normalize("NFC").slice(0, x.index), truoc = khoaTu(chu.slice(-14));
+    // "từ 2024", "đến năm 2043" là khoảng năm; so CÓ dấu, kẻo "đầu tư 2026", "tháng Tư 2026" bị hiểu là "từ".
+    if (/(^| )(sinh|sinh nam|tuoi|born|born in)$/.test(truoc) || /(?<!\p{L})(?:từ|đến|tới|from|until|to)\s+(?:năm\s+)?$/iu.test(chu)) continue;
     if (n >= nay - 2 && (n < nay || (n === nay && sapHet))) return n;
   }
   return null;
@@ -107,6 +130,8 @@ export function viecCanLam(ds: BaiTom[], trang: { ten: string; mo: string; nhap:
   }).sort((x, y) => y.t.diem - x.t.diem);
   const trongTk = chay.filter((b) => !b.noindex && !khoaTu(b.tu_khoa_chinh ?? ""));
   const thieuNguon = chay.filter((b) => !b.noindex && !b.so_nguon);
+  const matKhoi = chay.flatMap((b) => { const m = (b.so_lieu ?? []).filter((x) => !timSoLieu(x)); return m.length ? [{ b, m }] : []; });
+  const namKho = Math.max(0, ...KHO.map((m) => m.nam ?? 0));
   const tr = trang.filter((t) => t.nhap > 0);
   const v = (ma: string, ten: string, vi_sao: string, muc: Viec["muc"], tat_ca?: string): Viec => ({ ma, ten, vi_sao, so: muc.length, muc: muc.slice(0, 5), tat_ca });
   return [
@@ -114,15 +139,18 @@ export function viecCanLam(ds: BaiTom[], trang: { ten: string; mo: string; nhap:
       "/admin/collections/bai-viet?where[and][0][trang_thai_duyet][equals]=cho_duyet&where[and][1][_status][equals]=draft"),
     v("ngay_am", "Bài đang chạy ghi lệch ngày tháng âm", "Người đọc tra ngày theo bảng này. Mở bài, sửa theo mốc đúng (lịch Việt Nam).",
       amSai.map(({ b, x }) => ({ ten: b.tieu_de, mo: moBai(b), phu: `${x.length} mốc, ví dụ “${x[0]!.viet}” đúng là ${x[0]!.dung}` }))),
+    v("mat_khoi", "Bài có khối số liệu không còn trong kho", "Người đọc không thấy khối này. Mở bài, chọn số liệu khác hoặc gỡ khối.", matKhoi.map(({ b, m }) => ({ ten: b.tieu_de, mo: moBai(b), phu: `Mã ${m.join(", ")}` }))),
     v("ban_sua_cho", "Bài đang chạy có bản sửa chưa xuất bản", "Người đọc vẫn thấy bản cũ.", cho.map((b) => ({ ten: b.tieu_de, mo: moBai(b) }))),
     v("trang_cho", "Trang website có thay đổi chưa lên web", "Mở ra xem lại rồi xuất bản, hoặc trả về chữ gốc.", tr.map((t) => ({ ten: t.ten, mo: t.mo, phu: `${t.nhap} thay đổi` })), "/admin/collections/noi-dung-trang"),
     v("nam_cu", "Bài có năm sắp cũ trong tiêu đề", "Bấm để máy soạn bản nháp cho năm mới: đổi năm, can chi, ngày âm; đoạn nào cần người viết đọc thì đánh dấu sẵn.", cu.map(({ b, n }) => ({ ten: b.tieu_de, mo: moBai(b), phu: `Năm ${n}`, ...(NAM.has(n) && NAM.has(den) ? { soan_nam: { id: b.id, den } } : {}) }))),
     v("tranh_tu_khoa", "Từ khoá có nhiều trang tranh nhau", "Google chỉ chọn một trang cho mỗi từ khoá, các trang còn lại kéo nhau xuống.",
-      tranh.map((d) => ({ ten: `“${d.tu}”`, mo: `/admin/ban-do-tu-khoa#${encodeURIComponent(d.khoa)}`, phu: `${d.bai.length} bài${d.chu ? `, trang chính là ${d.chu}` : ""}` })), "/admin/ban-do-tu-khoa"),
+      tranh.map((d) => ({ ten: `“${d.tu}”`, mo: `/admin/ban-do-tu-khoa#${d.ngon_ngu === "en" ? "en-" : ""}${encodeURIComponent(d.khoa)}`, phu: `${d.bai.length} bài${d.chu ? `, trang chính là ${d.chu}` : ""}` })), "/admin/ban-do-tu-khoa"),
     v("trong_tu_khoa", "Bài chưa có từ khoá chính", "Không có từ khoá thì không biết bài đang giành người đọc nào.", trongTk.map((b) => ({ ten: b.tieu_de, mo: moBai(b), phu: goiYTuKhoa(b.tieu_de) ? `Gợi ý: ${goiYTuKhoa(b.tieu_de)}` : undefined })), "/admin/ban-do-tu-khoa#trong"),
     v("thieu_nguon", "Bài chưa ghi nguồn tham khảo", "Thêm một hai nguồn uy tín để Google và người đọc tin hơn.", thieuNguon.map((b) => ({ ten: b.tieu_de, mo: moBai(b) }))),
     v("may_dang", "Bài máy đã tự đăng, chưa ai đọc lại", "Bài đang hiện trên web. Đọc xong bấm Xuất bản để đánh dấu đã duyệt.", may.map((b) => ({ ten: b.tieu_de, mo: moBai(b) }))),
     v("nen_chen", "Bài có số liệu engine hợp mà chưa chèn", "Con số thật giúp bài khác hẳn bài viết chung chung và dễ được trích. Mở bài, bấm Chèn ở cột phải.",
       chen.map(({ b, t }) => ({ ten: b.tieu_de, mo: moBai(b), phu: `${t.m[b.ngon_ngu].so} ${t.m[b.ngon_ngu].nhan}` }))),
+    v("kho_nam_cu", "Kho số liệu engine chưa có năm sau", "Bài về ngày tốt, tuổi làm nhà cần số của năm người đọc đang tìm.",
+      namKho && namKho < den ? [{ ten: `Kho mới có tới năm ${namKho}, cần năm ${den}`, mo: "/admin/collections/bai-viet", phu: "Nhờ người viết mã thêm năm vào engine/scripts/so_lieu_blog.py rồi chạy lại." }] : []),
   ].filter((x) => x.so > 0);
 }

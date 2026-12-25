@@ -9,6 +9,11 @@
 ---
 
 
+## CMS-16 (25/12/2026) — sửa sau lượt soát ba PR
+
+- [ ] Bấm "Soạn bản 2027" cho bài "Sinh con năm 2026" (nay an toàn): đọc 5 chỗ có dấu "[Cần đọc lại cho 2027: …]" (dấu đầu bài liệt kê các câu máy chỉ đổi số năm), sửa rồi xoá dấu; bảng "trước → sau" nằm ở ô Ghi chú của Chủ biên.
+- [ ] Nếu bàn làm việc CMS có việc "Lịch hẹn không chạy được" thì mở bài, sửa lỗi ghi ở đó rồi xuất bản hoặc hẹn lại.
+
 ## IDX-1 (25/12/2026) — blog chưa được Google lập chỉ mục
 
 Báo cáo + lộ trình: `docs/AUDIT-INDEX-BLOG-2026-12.md`.

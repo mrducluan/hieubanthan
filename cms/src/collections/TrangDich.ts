@@ -83,9 +83,12 @@ const xuatBan = (data: unknown) => (data as { _status?: string } | undefined)?._
 
 /** Trang sự kiện cùng luật ranh giới với bài viết và Trang website: chỉ chặn khi Xuất bản, nháp vẫn lưu được. */
 const kiemRanhGioiTrang: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
-  if (!xuatBan(data) || data.deletedAt) return data;
+  if (data.deletedAt) return data;   // vào thùng rác: không ai đọc được, xét khi khôi phục
   const d = { ...(originalDoc ?? {}), ...data } as Record<string, unknown>;
-  chanKhoi("Chưa xuất bản được", { ngoai: [d.tieu_de, d.mo_ta_seo], khoi: d.khoi });
+  const khoiPhuc = Boolean((originalDoc as { deletedAt?: unknown } | undefined)?.deletedAt);
+  if (!xuatBan(data) && !(khoiPhuc && xuatBan(d))) return data;
+  try { chanKhoi("Chưa xuất bản được", { ngoai: [d.tieu_de, d.mo_ta_seo], khoi: d.khoi }); }
+  catch (e) { if (!khoiPhuc) throw e; data._status = "draft"; }   // khôi phục mà còn lỗi chặn → về nháp, không lên web
   return data;
 };
 
@@ -106,6 +109,8 @@ export const TrangDich: CollectionConfig = {
     create: ({ req, data }) => laChuBien(req) || (laNguoiViet(req) && !xuatBan(data)),
     update: ({ req, data }) => laChuBien(req) || (laNguoiViet(req) && !xuatBan(data) && vai(req) !== "cong_tac_vien"),
     delete: chiChuBien,
+    // Phiên bản chứa cả nháp và trang trong thùng rác: không khai thì Payload cho MỌI tài khoản đăng nhập đọc (cộng tác viên, khoá Máy đọc).
+    readVersions: ({ req }) => laNguoiViet(req),
   },
   hooks: { beforeValidate: [({ data }) => (data ? chuanHoaDuLieu(data) : data), slugTuTruong("tieu_de")], beforeChange: [kiemRanhGioiTrang], afterChange: [lamMoiKhiDoi] },
   fields: [

@@ -10,12 +10,12 @@ import { useEffect, useState } from "react";
 
 const NgheCms = dynamic(() => import("@/components/cms/NgheCms"), { ssr: false });
 
-export default function DaiXemNhapThan({ gocCms }: { gocCms: string | null }) {
+export default function DaiXemNhapThan({ gocCms, nhap }: { gocCms: string | null; nhap: string[] }) {
   const duong = usePathname() || "/";
   const [trongKhung, setTrongKhung] = useState(false);
   useEffect(() => setTrongKhung(window.parent !== window), []);
-  if (trongKhung && gocCms) return <NgheCms goc={gocCms} />;
-  if (duong.startsWith("/blog/")) return null;
+  if (trongKhung && gocCms) return <NgheCms goc={gocCms} nhap={nhap.includes(duong)} />;
+  if (duong.startsWith("/blog/") || !nhap.includes(duong)) return null;   // trang này không có trong phạm vi: đang hiện bản đã xuất bản
   return (
     <div role="status" data-testid="dai-xem-nhap"
       className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-gold/50 bg-gold/15 px-4 py-2 text-center text-sm backdrop-blur">

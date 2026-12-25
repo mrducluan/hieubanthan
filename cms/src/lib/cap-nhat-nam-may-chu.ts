@@ -1,6 +1,6 @@
 // CMS-14 — nút "Soạn bản 2027": từ bài ĐANG CHẠY tạo một bản NHÁP cho năm mới (web vẫn hiện bản cũ tới khi có người bấm Xuất bản).
 import type { Payload, PayloadRequest } from "payload";
-import { doiNam, slugBoNam, type BaiNam, type Nut } from "../so-lieu/cap-nhat-nam.ts";
+import { doiNam, ghiChuNam, slugBoNam, type BaiNam, type Nut } from "../so-lieu/cap-nhat-nam.ts";
 import { maTrongBai } from "../so-lieu/index.ts";
 import { namCuCuaBai, namDich } from "./ban-lam-viec.ts";
 import { NGUON_ANH, veLaiAnh } from "./kw6t-bai-cu";
@@ -27,7 +27,7 @@ export async function soanBanNam(payload: Payload, req: PayloadRequest, id: stri
   const data = kq.data as Record<string, unknown> & { tieu_de: string };
 
   // Bỏ năm khỏi đường dẫn; trùng bài khác thì giữ đường dẫn cũ. Link cũ tự chuyển hướng (slug_cu) khi xuất bản.
-  const slug = slugBoNam(bai.slug, tu);
+  const slug = slugBoNam(bai.slug, tu, den);
   if (slug !== bai.slug) {
     const co = await payload.count({ collection: "bai-viet", overrideAccess: true, req, trash: true, where: { and: [{ id: { not_equals: bai.id } }, { or: [{ slug: { equals: slug } }, { slug_cu: { in: [slug] } }] }] } });
     if (!co.totalDocs) data.slug = slug;
@@ -47,10 +47,9 @@ export async function soanBanNam(payload: Payload, req: PayloadRequest, id: stri
   const trung = trungYDinh({ tieu_de: data.tieu_de, slug: String(data.slug ?? bai.slug), tu_khoa_chinh: data.tu_khoa_chinh as string, ngon_ngu: en ? "en" : "vi" }, ds);
   if (trung) kq.can_doc.push({ cho: "Từ khoá", ly_do: `trùng ý với ${trung.chu}, cân nhắc gộp hai bài` });
 
-  const ghi = [`CMS-14: máy soạn bản ${den} từ bài ${tu}, đổi ${kq.da_doi} chỗ (năm, can chi, ngày âm).`,
-    ...(kq.lech_lich ? [`Bài cũ ghi lệch ${kq.lech_lich} mốc tháng âm, bản này đã dùng ngày đúng theo lịch Việt Nam.`] : []),
-    ...(kq.can_doc.length ? [`Cần đọc lại ${kq.can_doc.length} chỗ:`, ...kq.can_doc.map((x) => `- ${x.cho}: ${x.ly_do}`)] : ["Không có đoạn nào máy ngờ, vẫn nên đọc lướt trước khi xuất bản."])].join("\n");
-  await payload.update({ collection: "bai-viet", id: bai.id, draft: true, overrideAccess: false, user: req.user, req,
-    data: { ...data, _status: "draft", trang_thai_duyet: "dang_viet", ghi_chu_duyet: ghi } as never });
+  // Endpoint đã kiểm quyền (ban biên tập) và chỉ ghi NHÁP → bỏ qua quyền từng ô: ô ghi chú chỉ Chủ biên sửa được, để theo quyền người bấm thì
+  // biên tập viên soạn xong sẽ mất trắng danh sách chỗ cần đọc.
+  await payload.update({ collection: "bai-viet", id: bai.id, draft: true, overrideAccess: true, user: req.user, req,
+    data: { ...data, _status: "draft", trang_thai_duyet: "dang_viet", ghi_chu_duyet: ghiChuNam(kq, tu, den) } as never });
   return { id: bai.id, tu, den, da_doi: kq.da_doi, lech_lich: kq.lech_lich, can_doc: kq.can_doc };
 }

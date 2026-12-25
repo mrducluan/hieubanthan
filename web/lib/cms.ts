@@ -222,14 +222,26 @@ const kyPhamVi = (muc: string, het: number, bi: string) =>
 export function taoPhamVi(muc: string, het: number, bi = process.env.CMS_PREVIEW_SECRET): string | null {
   return bi ? `${het}.${kyPhamVi(muc, het, bi)}.${Buffer.from(muc).toString("base64url")}` : null;
 }
-/** Phạm vi đang được xem nháp ("bai:<slug>" | "trang:<đường dẫn>") hoặc null (sai chữ ký / hết hạn / không có). */
-export function docPhamVi(v: string | undefined | null, bi = process.env.CMS_PREVIEW_SECRET, ms = Date.now()): string | null {
-  if (!v || !bi) return null;
-  const [h, sig, m] = v.split(".");
-  const het = Number(h);
-  if (!sig || !m || !Number.isFinite(het) || het < ms / 1000) return null;
-  const muc = Buffer.from(m, "base64url").toString();
-  return soKhop(sig, kyPhamVi(muc, het, bi)) ? muc : null;
+/** Sửa nhiều trang ở nhiều tab cùng lúc: cookie giữ tối đa 6 phạm vi, MỖI phạm vi ký + có hạn riêng, cách nhau bằng "~". */
+const TOI_DA_PHAM_VI = 6;
+type PhamVi = { muc: string; het: number; tho: string };
+function cacPhamVi(v: string | undefined | null, bi: string | undefined, ms: number): PhamVi[] {
+  if (!v || !bi) return [];
+  return v.split("~").slice(-TOI_DA_PHAM_VI).flatMap((tho) => {
+    const [h, sig, m] = tho.split("."), het = Number(h);
+    if (!sig || !m || !Number.isFinite(het) || het < ms / 1000) return [];
+    const muc = Buffer.from(m, "base64url").toString();
+    return soKhop(sig, kyPhamVi(muc, het, bi)) ? [{ muc, het, tho }] : [];
+  });
+}
+/** Các phạm vi đang được xem nháp ("bai:<slug>" | "trang:<đường dẫn>"); phần sai chữ ký / hết hạn bị bỏ. */
+export const docPhamVi = (v: string | undefined | null, bi = process.env.CMS_PREVIEW_SECRET, ms = Date.now()): string[] => cacPhamVi(v, bi, ms).map((x) => x.muc);
+/** Cookie cũ + một phạm vi mới (mở lại cùng trang thì thay hạn). `song`: giây cookie còn cần giữ. */
+export function themPhamVi(cu: string | undefined | null, muc: string, het: number, bi = process.env.CMS_PREVIEW_SECRET, ms = Date.now()): { v: string; song: number } | null {
+  const moi = taoPhamVi(muc, het, bi);
+  if (!moi) return null;
+  const ds = [...cacPhamVi(cu, bi, ms).filter((x) => x.muc !== muc), { muc, het, tho: moi }].slice(-TOI_DA_PHAM_VI);
+  return { v: ds.map((x) => x.tho).join("~"), song: Math.max(60, Math.max(...ds.map((x) => x.het)) - Math.floor(ms / 1000)) };
 }
 
 export function soKhop(a: string | null | undefined, b: string | null | undefined): boolean {

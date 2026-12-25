@@ -25,7 +25,7 @@ export async function donNhapRong(payload: Payload, { truocMs = 86_400_000 } = {
   const moc = new Date(Date.now() - truocMs).toISOString();
   const kq = { bai: 0, trang: 0 };
   for (const [collection, rong, khoa] of [["bai-viet", baiRong, "bai"], ["trang-dich", trangDichRong, "trang"]] as const) {
-    const ds = await payload.find({ collection, draft: true, overrideAccess: true, depth: 0, limit: 50, sort: "updatedAt",
+    const ds = await payload.find({ collection, draft: true, overrideAccess: true, depth: 0, limit: 200, sort: "-updatedAt",
       where: { and: [{ _status: { equals: "draft" } }, { updatedAt: { less_than: moc } },
         { or: [{ tieu_de: { equals: TIEU_DE_TAM } }, { tieu_de: { exists: false } }, { tieu_de: { equals: "" } }] }] } });
     for (const d of ds.docs as unknown as (Record<string, unknown> & { id: number })[]) {

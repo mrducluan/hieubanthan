@@ -25,6 +25,8 @@ export function ThanhSuaTrang() {
   const [q, setQ] = useState("");
   const [xa, setXa] = useState<{ cau: string; vung?: string; ds: NoiSua[] | null; loi?: boolean } | null>(null);
   const [sua, setSua] = useState(true);
+  /** Khung web: "ok" đang hiện bản nháp · "cu" đang hiện bản đã xuất bản · "im" mở lâu mà không trả lời (khung trắng). */
+  const [khungTt, setKhungTt] = useState<"" | "ok" | "cu" | "im">("");
   const khung = useRef<HTMLDivElement>(null);
 
   const data = useMemo(() => reduceFieldsToValues(cham, true) as Dong, [cham]);
@@ -82,7 +84,8 @@ export function ThanhSuaTrang() {
     const nhan = (e: MessageEvent) => {
       if (e.origin !== goc || e.source !== iframeRef.current?.contentWindow) return;
       const d = e.data as { type?: string; cau?: unknown; vung?: string; anh?: boolean } | null;
-      if (d?.type === "hbt-san-sang") gui({ type: "hbt-che-do", sua: cheDo.current });
+      if (d?.type === "hbt-san-sang") { gui({ type: "hbt-che-do", sua: cheDo.current }); setKhungTt((x) => (x === "cu" ? x : "ok")); }
+      if (d?.type === "hbt-ban-nhap") { setKhungTt((d as { dung?: unknown }).dung === false ? "cu" : "ok"); return; }
       if (d?.type === "hbt-dang-hien") {
         // Chỉ nhận khi ô đang trống (đang hiện = chữ gốc); ô đã có chữ CMS thì cái đang hiện là chữ CMS.
         const t = d as unknown as Dong, dl = nay.current.data;
@@ -100,6 +103,13 @@ export function ThanhSuaTrang() {
     window.addEventListener("message", nhan);
     return () => window.removeEventListener("message", nhan);
   }, [goc, gui, iframeRef, mo, timXa]);
+  useEffect(() => {
+    if (!isLivePreviewing || !url || previewWindowType !== "iframe") return;
+    setKhungTt("");
+    const t = setTimeout(() => setKhungTt((x) => x || "im"), 20_000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ đếm lại khi bật khung hoặc đổi trang, không phải mỗi lần link ký lại
+  }, [isLivePreviewing, previewWindowType, id, locale, Boolean(url)]);
   useEffect(() => {
     if (!isLivePreviewing) return;
     const vao = (e: FocusEvent) => {
@@ -128,6 +138,12 @@ export function ThanhSuaTrang() {
           <button type="button" className="hbt-nut hbt-st-xem" data-testid="st-xem" onClick={() => setIsLivePreviewing(!isLivePreviewing)}>
             {isLivePreviewing ? "Ẩn trang web" : "Xem web cạnh form"}</button>)}
       </div>
+
+      {isLivePreviewing && previewWindowType === "iframe" && (khungTt === "cu" || khungTt === "im") && (
+        <p className="hbt-st-khung" role="status" data-testid="st-khung">{khungTt === "cu"
+          ? "Khung bên cạnh đang hiện bản đã xuất bản: bạn đã mở trang khác trong khung, hoặc link xem nháp hết hạn. "
+          : `Khung web chưa trả lời. Kiểm tra ${goc ?? "địa chỉ web"} có mở được không; nếu mở được mà khung vẫn trắng thì CMS_URL, WEB_URL hoặc CMS_PREVIEW_SECRET ở hai dự án đang lệch nhau. `}
+          <button type="button" className="hbt-nut" onClick={() => window.location.reload()}>Tải lại</button></p>)}
 
       <input type="search" className="hbt-st-tim" value={q} onChange={(e) => { setQ(e.target.value); setXa(null); }} data-testid="st-tim"
         placeholder="Dán câu bạn thấy trên web, hoặc gõ tên ô cần sửa" aria-label="Tìm ô bằng câu thấy trên web"
