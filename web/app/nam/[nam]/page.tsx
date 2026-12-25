@@ -84,7 +84,7 @@ export default async function Page(p: P) {
     { href: L(duongXongDatNam(n)), ten: t("nam.tra_xong_dat", nb), mo_ta: t("nam.tra_xong_dat_mo") },
     { href: L(duongHanNam(n)), ten: t("nam.tra_han", nb), mo_ta: t("nam.tra_han_mo") },
     { href: L(duongLichAm(n)), ten: t("nam.tra_lich_am", nb), mo_ta: t("nam.tra_lich_am_mo") },
-    { href: L(duongThang(tetY, tetM)), ten: t("nam.tra_thang", { thang: tetM, y: tetY }), mo_ta: t("nam.tra_thang_mo") },
+    { href: duongThang(tetY, tetM, en), ten: t("nam.tra_thang", { thang: tetM, y: tetY }), mo_ta: t("nam.tra_thang_mo") },
     ...(n <= MENH_TOI ? [{ href: en ? (slugMenhEn ? lienNN(en, duongTrang("menh_nam", `sinh-nam-${n}-menh-gi`).replace(/\/[^/]+$/, `/${slugMenhEn}`)) : null) : duongTrang("menh_nam", `sinh-nam-${n}-menh-gi`), ten: t("nam.tra_menh", nb), mo_ta: t("nam.tra_menh_mo") }] : []),
   ] as { href: string | null; ten: string; mo_ta: string }[]).filter((x): x is { href: string; ten: string; mo_ta: string } => Boolean(x.href));
   const laTet2027 = n === 2027 && !en;
