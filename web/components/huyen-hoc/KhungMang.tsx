@@ -16,13 +16,15 @@ import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 
 // Khung chung cho các mảng Huyền học: tiêu đề + hỏi thêm dữ liệu đúng lúc (BirthSheet).
 // ND-2: H1, lời dẫn, khối "phía trên" có thể do CMS phủ (DauCms bọc ở page.tsx); trống → chữ truyền vào.
-// Bố cục: cột chữ rộng tối đa 42rem (dòng nhỏ, H1, lời dẫn, "Trả lời nhanh" thẳng một mép phải); từ lg thêm cột phải
-// là hình trang trí của mảng (`hinh`) — ẩn bằng CSS ở màn hẹp nên không thêm chiều cao trên điện thoại.
-export function DauMang({ Icon, ten, mo_ta, hinh, gon = false, children }: { Icon: LucideIcon; ten: string; mo_ta: string; /** Đã có kết quả của người xem: điện thoại thu đầu trang (H1 nhỏ, ẩn lời dẫn + Trả lời nhanh) để kết quả lên ngay màn đầu. */ gon?: boolean; /** Hình trang trí cột phải (≥ lg). */ hinh?: KieuMang; children?: ReactNode }) {
+// Bố cục: cột chữ rộng tối đa 42rem (dòng nhỏ, H1, lời dẫn, "Trả lời nhanh" thẳng một mép phải); thêm cột phải
+// là hình trang trí của mảng (`hinh`) khi KHUNG CHỨA đủ chỗ cho cả chữ lẫn hình (`.dau-mang` ở globals.css đo bề rộng khung,
+// không đo màn hình: thanh bên trái mở ra làm cột nội dung hẹp lại ~170px). Không đủ chỗ thì ẩn bằng CSS.
+export function DauMang({ Icon, ten, mo_ta, hinh, gon = false, children }: { Icon: LucideIcon; ten: string; mo_ta: string; /** Đã có kết quả của người xem: điện thoại thu đầu trang (H1 nhỏ, ẩn lời dẫn + Trả lời nhanh) để kết quả lên ngay màn đầu. */ gon?: boolean; /** Hình trang trí cột phải (khi khung chứa đủ rộng). */ hinh?: KieuMang; children?: ReactNode }) {
   const d = useDauCms(), c = useChu(), { ngonNgu: nn } = useNgonNgu();
   return (
     <>
-    <header data-gon={gon ? "1" : undefined} className={cn(gon ? "mb-4 sm:mb-8" : "mb-8", "lg:mb-10 lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:items-center lg:gap-x-12")}>
+    <div className="dau-mang">
+    <header data-gon={gon ? "1" : undefined} className={cn(gon ? "mb-4 sm:mb-8" : "mb-8", "lg:mb-10")}>
       <div className="max-w-2xl">
         <div className="flex items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold shadow-[0_0_24px_-8px_rgb(var(--gold)/0.6)]"><Icon className="size-5" aria-hidden /></span>
@@ -33,8 +35,9 @@ export function DauMang({ Icon, ten, mo_ta, hinh, gon = false, children }: { Ico
         <TraLoiNhanhDau className={cn("mt-5", gon && "max-sm:hidden")} />
         {children}
       </div>
-      {hinh && <div className="hidden lg:block lg:justify-self-end"><HinhDauMang kieu={hinh} alt={ALT_HINH_MANG[hinh][nn === "en" ? "en" : "vi"]} className="w-[17rem] xl:w-[22rem]" /></div>}
+      {hinh && <div className="dau-mang-hinh"><HinhDauMang kieu={hinh} alt={ALT_HINH_MANG[hinh][nn === "en" ? "en" : "vi"]} /></div>}
     </header>
+    </div>
     {d.khoiTren && <div className="mb-8">{d.khoiTren}</div>}
     </>
   );

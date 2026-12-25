@@ -641,6 +641,15 @@ details[open] > .khung-ky-noi-dung { animation: ky-xo 0.18s ease-out; }
 }
 @keyframes cg-tho { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.05) translateY(-0.4px) } }
 
+/* Đầu trang công cụ: hình chỉ hiện khi khung chứa đủ chỗ = cột chữ 42rem + khe 3rem + hình 17rem (rộng hơn: 22rem). */
+.dau-mang { container-type: inline-size; }
+.dau-mang-hinh { display: none; }
+@container (min-width: 62rem) {
+  .dau-mang > header { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); align-items: center; column-gap: 3rem; }
+  .dau-mang-hinh { display: block; justify-self: end; width: 17rem; }
+}
+@container (min-width: 67rem) { .dau-mang-hinh { width: 22rem; } }
+
 /* BLOG-14: chỗ giữ sẵn cho ô tra giữa bài (vẽ sau khi hydrate) — tránh xô chữ phía dưới. */
 .o-tra-moc { min-height: 12rem; }
 @media (min-width: 1024px) {

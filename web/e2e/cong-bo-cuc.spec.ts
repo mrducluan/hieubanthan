@@ -6,6 +6,8 @@
 //                   (lỗi PR #449: lật trái/phải theo nửa màn hình vẫn tràn).
 //   4. thanh_dau  — 360 → 1280px, cả bản Việt và bản Anh: logo, từng mục menu, cụm nút bên phải không đè nhau, nhãn một dòng;
 //                   đủ menu máy tính HOẶC nút Menu + tab dưới (lỗi 25/12/2026: menu máy tính hiện từ 768px đè lên tên site).
+//   5. hinh_dau   — 1024 → 1440px, thanh bên mở / thu gọn, hai ngôn ngữ: hình đầu trang công cụ không đè chữ (25/12/2026: cột nội
+//                   dung hẹp lại vì thanh bên trái mà hình vẫn hiện theo bề rộng MÀN HÌNH).
 // Nợ cũ ghi theo trang trong e2e/no-bo-cuc.json, luật "bánh cóc": vượt sổ → đỏ; ít hơn sổ → cũng đỏ, đòi hạ sổ (sổ không
 // bao giờ rộng hơn thực tế). Nợ nào sửa ở PR nào thì ghi trong `_ghi_chu`.
 import { test, expect, type Page } from "@playwright/test";
@@ -138,6 +140,42 @@ for (const duong of ["/tu-vi", "/en/zi-wei-dou-shu"]) {
     for (const rong of RONG_THANH_DAU) {
       await page.setViewportSize({ width: rong, height: 800 });
       loi.push(...(await loiThanhDau(page)).map((l) => `${rong}px: ${l}`));
+    }
+    bao(loi);
+  });
+}
+
+const RONG_HINH_DAU = [1024, 1100, 1180, 1280, 1350, 1440];
+for (const nn of ["vi", "en"]) {
+  test(`cửa hình đầu trang (${nn}): không đè chữ ở 1024 → 1440px, thanh bên mở và thu gọn`, async ({ page }) => {
+    test.setTimeout(120_000);
+    const loi: string[] = [];
+    const DUONG = nn === "vi" ? ["/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/than-so"]
+      : ["/en/zi-wei-dou-shu", "/en/bazi", "/en/i-ching", "/en/feng-shui", "/en/face-reading", "/en/tarot", "/en/numerology"];
+    for (const duong of DUONG) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await moTrang(page, duong);
+      const hinh = page.getByTestId("hinh-dau-mang").first();
+      await expect(hinh, `${duong}: ở 1440px phải thấy hình`).toBeVisible();
+      for (const rong of RONG_HINH_DAU) {
+        await page.setViewportSize({ width: rong, height: 900 });
+        for (const sb of ["mo", "gon"]) {
+          const de = await hinh.evaluate(async (svg, sb) => {
+            document.documentElement.dataset.sb = sb;
+            await Promise.all(document.querySelector("[data-thanh-ben]")?.getAnimations().map((a) => a.finished.catch(() => {})) ?? []);
+            const h = svg.getBoundingClientRect();
+            if (!h.width) return [];
+            const cot = svg.closest("header")!.firstElementChild!;
+            const ds = cot.getBoundingClientRect().right > h.left ? ["cột chữ chạm hình"] : [];
+            const r = document.createRange();
+            r.selectNodeContents(cot);
+            if (Array.from(r.getClientRects()).some((c) => c.width && c.right > h.left && c.left < h.right && c.bottom > h.top && c.top < h.bottom)) ds.push("chữ bị hình đè");
+            if (document.documentElement.scrollWidth > document.documentElement.clientWidth) ds.push("trang cuộn ngang");
+            return ds;
+          }, sb);
+          loi.push(...de.map((d) => `${duong} ${rong}px, thanh bên ${sb}: ${d}`));
+        }
+      }
     }
     bao(loi);
   });
