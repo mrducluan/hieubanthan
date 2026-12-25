@@ -80,7 +80,7 @@ export function CapNhatApp() {
   if (!banMoi || an) return null;
   return (
     <div role="status" data-testid="co-ban-moi"
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-[70] mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-gold/50 bg-bg/95 px-4 py-2.5 text-sm shadow-lg backdrop-blur md:bottom-6">
+      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-[70] mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-gold/50 bg-bg/95 px-4 py-2.5 text-sm shadow-lg backdrop-blur lg:bottom-6">
       <span className="flex-1">Đã có bản mới của Hiểu Bản Thân.</span>
       <button type="button" onClick={() => { ghi("chart_interacted", { kind: "app_cap_nhat", cach: "bam" }); window.location.reload(); }}
         className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-gold px-3 font-medium text-bg">
