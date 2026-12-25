@@ -9,9 +9,9 @@ import { mucSoTrang } from "@/lib/so-trang";
 
 /** Lời dẫn dưới H1: chữ CMS (theo kiểu chữ đã chọn) hoặc nội dung mặc định truyền vào. `*…*` = đoạn nhấn (ND-7). */
 export function LoiDanCms({ nd, className, children, lopNhan }: { nd: NoiDungTrang; className?: string; children?: ReactNode; lopNhan?: string }) {
-  if (!nd.dau.loiDan) return children ? <p className={className}>{children}</p> : null;
+  if (!nd.dau.loiDan) return children ? <p data-cms="loi_dan" className={className}>{children}</p> : null;
   const kc = lopKieuChu(nd.dau.kieuChu), chu = <ChuNhan chu={nd.dau.loiDan} lopNhan={lopNhan} />;
-  return <p className={className}>{kc ? <span className={kc}>{chu}</span> : chu}</p>;
+  return <p data-cms="loi_dan" className={className}>{kc ? <span className={kc}>{chu}</span> : chu}</p>;
 }
 
 /** Mục văn bản: CMS sửa tiêu đề / thân mục theo neo (id giữ nguyên — link #neo không gãy); mục CMS có neo MỚI (không

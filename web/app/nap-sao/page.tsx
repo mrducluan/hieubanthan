@@ -40,7 +40,7 @@ export default async function Page() {
           <span>Hiện mọi luận giải đang miễn phí — bạn chưa cần nạp.</span>
         </p>
       )}
-      <p className="mt-3 max-w-2xl text-fg-muted">
+      <p data-cms="loi_dan" className="mt-3 max-w-2xl text-fg-muted">
         {nd.dau.loiDan ? <span className={lopKieuChu(nd.dau.kieuChu) || undefined}>{nd.dau.loiDan}</span> : <>
         Phần lớn công cụ vẫn miễn phí. Sao dùng cho những phần tốn chi phí thật như Luận giải toàn bộ. Giá ghi bằng đồng,
         thanh toán một lần, không tự gia hạn.

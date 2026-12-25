@@ -3,11 +3,50 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-25 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## CMS-15 (25/12/2026) — số Google trong từng bài viết
+
+- [x] Nối Google: khoá đã đặt, GA4 đã ra số (25/12/2026).
+- [ ] Bản này lên web xong, mở `/quan-tri/tang-truong` xem phần Search Console đã ra số chưa. Không cần đổi biến `GSC_SITE_URL`: web tự chọn mục Search Console mà tài khoản xem được.
+- [ ] Vào CMS: việc từ số Google đứng đầu bàn làm việc. Sửa trước các bài ở "Google hiện nhiều mà ít người bấm".
+
+## CMS-14 (25/12/2026) — bài sắp cũ và ngày tháng âm
+
+- [ ] Vào CMS, bàn làm việc → "Bài có năm sắp cũ" → bài **Sinh con năm 2026** → bấm **Soạn bản 2027**. Đọc các đoạn có dấu `[Cần đọc lại…]`, sửa, xoá dấu rồi xuất bản.
+- [ ] Bài đó đang ghi lệch 1 ngày ở 7 trong 12 tháng âm (ví dụ tháng Tư 2026 bắt đầu 17/5, bài ghi 16/5). Bản 2027 đã dùng ngày đúng.
+
+## CMS-13 (25/12/2026) — số liệu engine trong bài viết
+
+- [ ] Mở một bài trong CMS: cột phải có **Số liệu cho bài này**. Bấm **Chèn vào bài** hoặc **Chép câu**. Muốn xem cả kho 26 số liệu thì gõ `/so` trong thân bài.
+- [ ] Nên chèn trước vào bài đang có người đọc: vô chính diệu, thiếu hành, tuổi làm nhà, hướng nhà.
+- [ ] Đọc giúp em lời của 26 số liệu (máy viết, anh chưa đọc). Câu nào chưa ưng thì nhắn em, sửa một chỗ là mọi bài đổi theo.
+
+## CMS-11 + CMS-12 (25/12/2026) — bàn làm việc, bản đồ từ khoá, khu quản trị
+
+- [ ] Vào CMS: đầu bảng điều khiển là danh sách việc cần làm. Làm từ trên xuống.
+- [ ] Mở **Bản đồ từ khoá** (menu trái): 11 bài đang cùng nhắm "tử vi", 7 bài "bát tự". Xem gợi ý, sửa nếu cần rồi bấm **Đổi**.
+- [ ] Bài "Sinh Con Năm 2026 Tháng Nào Đẹp?" sắp cũ: quyết cập nhật sang 2027 hay gộp.
+- [ ] Hẹn giờ thử một bài: bài lên trong khoảng 5 đến 15 phút sau giờ hẹn.
+- [ ] `/quan-tri/cai-dat`: sửa vài số rồi bấm một nút **Lưu** ở cuối nhóm.
+
+## CMS-10 (25/12/2026) — màn hình sửa trang mới
+
+- [ ] Không cần đặt gì thêm: web dùng lại `CMS_URL`, `CMS_PREVIEW_SECRET`, `CMS_API_KEY` đang có. Nút "Xem trước" hiện chạy được thì khung xem trực tiếp cũng chạy.
+- [ ] Deploy xong, vào CMS → **Trang website** → mở **Tử vi**: bên phải phải thấy trang web thật. Bấm vào tiêu đề trên web, ô "Tiêu đề trang (H1)" bên trái phải mở ra.
+- [ ] Thử ô **"Muốn sửa gì trên web?"** ở đầu danh sách: dán một câu, hoặc dán link một trang.
+- [ ] Khung bên phải trống: bấm "Ẩn trang web" rồi "Xem web cạnh form"; vẫn trống thì nhắn em (thường là `CMS_URL` trên dự án web khác `https://cms.hieuban.com`).
+
+## CMS-9 (25/12/2026) — sửa 9 lỗi CMS + quản trị
+
+- [ ] Merge xong, Vercel tự deploy CMS và web (thứ tự nào cũng được; không env mới, không migration Supabase). CMS tự chạy 2 migration lúc build.
+- [ ] Vào CMS → **Menu đầu trang** → tab **Phiên bản**: phải thấy một bản (trạng thái đang chạy). Lưu nhầm thì mở bản cũ, bấm khôi phục.
+- [ ] Xoá thử một bài nháp: bài vào **Thùng rác** (nút ở đầu danh sách Bài viết). Đừng tích ô xoá vĩnh viễn nếu còn muốn lấy lại.
+- [ ] Mở `/quan-tri/hoc`: khung "Lệch theo ngôn ngữ" không còn báo thiếu migration 0034.
 
 ## MASTER-2 — chạy thử năm mảng kinh doanh (2026-12-24)
 
@@ -1606,8 +1645,8 @@ lần trước) → chọn vai trò → **Cấp / đổi vai trò**.
   4. GA4 → **Quản trị → Quản lý quyền truy cập thuộc tính → +** → cùng email → vai trò **Người xem**. Ghi lại
      **Mã thuộc tính** (Quản trị → Chi tiết thuộc tính, là một dãy số).
   5. Vercel → Environment Variables → Production: `GOOGLE_SERVICE_ACCOUNT_JSON` = **toàn bộ nội dung file JSON**,
-     `GA4_PROPERTY_ID` = dãy số ở bước 4 (nếu thuộc tính Search Console không phải dạng tên miền thì thêm
-     `GSC_SITE_URL`, vd `https://hieuban.com/`) → Save → **Redeploy**.
+     `GA4_PROPERTY_ID` = dãy số ở bước 4 (không cần `GSC_SITE_URL`, web
+     tự chọn mục Search Console) → Save → **Redeploy**.
   ⚠️ File JSON là khoá bí mật (chỉ đọc số liệu) — chỉ dán vào Vercel, xoá file trên máy sau khi dán.
 - [x] **Q8. Phễu PostHog (anh báo xong 2026-10-13) trong `/quan-tri/tang-truong`** (tuỳ chọn): PostHog → avatar → **Personal API keys → Create**
   → scope **Query: Read** (chỉ chọn project hieuban) → copy. Vercel: `POSTHOG_PERSONAL_API_KEY` = khoá,

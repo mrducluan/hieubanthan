@@ -20,7 +20,7 @@ export default async function Page() {
     <div className="mx-auto max-w-2xl">
       <p className="eyebrow">Ủng hộ</p>
       <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">{nd.dau.h1 ?? "Ủng hộ đội ngũ phát triển"}</h1>
-      <p className="mt-4 text-fg-muted">
+      <p data-cms="loi_dan" className="mt-4 text-fg-muted">
         {nd.dau.loiDan ? <span className={lopKieuChu(nd.dau.kieuChu) || undefined}>{nd.dau.loiDan}</span> : <>
         Hiểu Bản Thân giữ phần lớn công cụ miễn phí, không quảng cáo nhắm mục tiêu, không bán dữ liệu. Chi phí máy chủ,
         biên soạn và kiểm định nội dung do một nhóm nhỏ tự gánh. Nếu trang giúp được bạn, một khoản ủng hộ dù nhỏ cũng là

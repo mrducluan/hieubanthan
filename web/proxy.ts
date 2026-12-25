@@ -76,7 +76,7 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   }) : false;
   const headerCache = ghiCache ? headerCacheEdge() : null;
   const nonce = nonceCoDinh ?? taoNonce();
-  const csp = taoCsp(nonce);
+  const csp = taoCsp(nonce, undefined, req.cookies.has("hbt-xem-truoc"));   // CMS-10: người đang xem nháp → CMS được nhúng khung
   const dau = new Headers(req.headers);   // chép SAU khi làm mới phiên → cookie mới đi kèm request
   dau.set("x-nonce", nonce);
   dau.set("content-security-policy", csp);

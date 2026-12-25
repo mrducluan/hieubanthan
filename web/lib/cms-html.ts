@@ -9,7 +9,10 @@ import { ganIdMucLuc, giaiMaHtml, type MucLuc } from "@/lib/muc-luc";
 export type MucLucCms = MucLuc;
 
 const LOP = ["hbt-ghi-chu", "hbt-ghi-chu-luu_y", "hbt-ghi-chu-meo", "hbt-ghi-chu-tu_soi", "hbt-ghi-chu-tom_tat",
-  "hbt-ghi-chu-tieu-de", "hbt-keu-goi", "hbt-trich-dan", "hbt-dich-nghia", "hbt-bang", "hbt-video", "hbt-video-doc"];
+  "hbt-ghi-chu-tieu-de", "hbt-keu-goi", "hbt-trich-dan", "hbt-dich-nghia", "hbt-bang", "hbt-video", "hbt-video-doc",
+  "hbt-so-lieu", "hbt-so-hoi", "hbt-so-lon"];
+// CMS-13: cột vẽ trong bảng số liệu — chỉ các lớp bề dài có sẵn (5…100 %), không style nội dòng.
+const LOP_COT = ["hbt-cot", ...Array.from({ length: 20 }, (_, i) => `hbt-w-${(i + 1) * 5}`)];
 
 // Video: CHỈ iframe youtube-nocookie với mã 11 ký tự (+ ?start=giây). Mọi iframe khác bị bỏ.
 const VIDEO = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}(\?start=\d{1,6})?$/;
@@ -31,9 +34,9 @@ export function locHtmlCms(html: string | null | undefined): { html: string; muc
     allowedAttributes: {
       a: ["href", "target", "rel"], img: ["src", "srcset", "sizes", "alt", "width", "height", "loading", "decoding"],
       source: ["srcset", "media", "type"], th: ["colspan", "rowspan"], td: ["colspan", "rowspan"],
-      ol: ["start"], aside: ["class"], iframe: ["src", "title", "loading", "allowfullscreen", "allow", "referrerpolicy"], p: ["class"], div: ["class"], figure: ["class"], table: ["class"],
+      ol: ["start"], aside: ["class"], iframe: ["src", "title", "loading", "allowfullscreen", "allow", "referrerpolicy"], p: ["class"], div: ["class"], figure: ["class"], table: ["class"], span: ["class"],
     },
-    allowedClasses: { aside: LOP, p: LOP, div: LOP, figure: LOP, table: LOP },
+    allowedClasses: { aside: LOP, p: LOP, div: LOP, figure: LOP, table: LOP, span: LOP_COT },
     allowedSchemes: ["https", "mailto"],
     allowedSchemesByTag: { img: ["https", "http"], a: ["https", "http", "mailto"], iframe: ["https"] },
     allowedIframeHostnames: ["www.youtube-nocookie.com"],
@@ -76,6 +79,7 @@ export function htmlSangMd(html: string): string {
       "[Video: $2](https://www.youtube.com/watch?v=$1)\n")
     .replace(/<img [^>]*alt="([^"]*)"[^>]*>/g, "")
     .replace(/<br\s*\/?>/g, "\n")
+    .replace(/<\/t[hd]>\s*(?=<t[hd])/g, " | ")
     .replace(/<\/(p|aside|figure|figcaption|ul|ol|table|tr)>/g, "\n")
     .replace(/<[^>]+>/g, ""))
     .replace(/\n{3,}/g, "\n\n").trim();

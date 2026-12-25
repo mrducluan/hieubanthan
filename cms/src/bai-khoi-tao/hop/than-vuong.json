@@ -95,5 +95,61 @@
       "so": 336,
       "ti_le_pt": 0.1
     }
-  ]
+  ],
+  "khuyet_hanh": {
+    "so_hanh_vang": [
+      {
+        "vang": 0,
+        "so": 95992,
+        "ti_le_pt": 30.8
+      },
+      {
+        "vang": 1,
+        "so": 162993,
+        "ti_le_pt": 52.4
+      },
+      {
+        "vang": 2,
+        "so": 49669,
+        "ti_le_pt": 16.0
+      },
+      {
+        "vang": 3,
+        "so": 2529,
+        "ti_le_pt": 0.8
+      },
+      {
+        "vang": 4,
+        "so": 13,
+        "ti_le_pt": 0.0
+      }
+    ],
+    "tung_hanh": [
+      {
+        "hanh": "Kim",
+        "so": 61688,
+        "ti_le_pt": 19.8
+      },
+      {
+        "hanh": "Mộc",
+        "so": 64440,
+        "ti_le_pt": 20.7
+      },
+      {
+        "hanh": "Thủy",
+        "so": 61313,
+        "ti_le_pt": 19.7
+      },
+      {
+        "hanh": "Hỏa",
+        "so": 58541,
+        "ti_le_pt": 18.8
+      },
+      {
+        "hanh": "Thổ",
+        "so": 23988,
+        "ti_le_pt": 7.7
+      }
+    ]
+  }
 }

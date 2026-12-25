@@ -2,12 +2,13 @@
 // CHỈ ĐỌC) cho /quan-tri/tang-truong. Chỉ chạy ở MÁY CHỦ, không thêm thư viện: ký JWT RS256 bằng node:crypto.
 // Env (đều tuỳ chọn — thiếu thì mục đó báo "chưa kết nối"):
 //   GOOGLE_SERVICE_ACCOUNT_JSON  nội dung file JSON khoá tài khoản dịch vụ (dán nguyên, hoặc base64)
-//   GSC_SITE_URL                 mặc định "sc-domain:hieuban.com"
+//   GSC_SITE_URL                 không bắt buộc: web tự chọn mục mà tài khoản xem được
 //   GA4_PROPERTY_ID              số property GA4 (vd 412345678)
 //   POSTHOG_PERSONAL_API_KEY + POSTHOG_PROJECT_ID (+ POSTHOG_API_HOST, mặc định https://us.posthog.com)
 // Kết quả cache 1 giờ (số liệu Google trễ 1–2 ngày, gọi dày không có ích, lại tốn hạn mức API).
 import { createSign } from "node:crypto";
 import { unstable_cache } from "next/cache";
+import { chonMuc, gomBlog, type BaoCaoBlog, type MucGsc } from "@/lib/gsc-blog";
 import type { DongKiemChung } from "@/lib/kiem-chung";
 import type { SoPheuThe } from "@/lib/pheu-the";
 
@@ -65,7 +66,8 @@ async function goiGoogle<T>(url: string, body: unknown): Promise<T> {
     headers: { authorization: `Bearer ${await tokenGoogle()}`, "content-type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (r.status === 403) throw new Error("Tài khoản dịch vụ chưa được thêm vào Search Console / GA4 (quyền Xem).");
+  if (r.status === 403) throw new Error(/SERVICE_DISABLED|has not been used/.test(await r.text().catch(() => ""))
+    ? "Google Cloud chưa bật API này cho project của tài khoản dịch vụ." : "Tài khoản dịch vụ chưa được thêm vào Search Console / GA4 (quyền Xem).");
   if (!r.ok) throw new Error(`Google API lỗi ${r.status}.`);
   return (await r.json()) as T;
 }
@@ -76,11 +78,24 @@ export interface BaoCaoGsc {
   theoNgay: DongGsc[]; truyVan: DongGsc[]; trang: DongGsc[]; coHoi: DongGsc[];
 }
 
-const gscSite = () => process.env.GSC_SITE_URL || "sc-domain:hieuban.com";
+/** GSC_API_URL chỉ để e2e trỏ về máy chủ giả. */
+const GSC = () => `${process.env.GSC_API_URL || "https://www.googleapis.com"}/webmasters/v3/sites`;
+let mucNho: { muc: string; het: number } | null = null;
+/** Địa chỉ hỏi số, ở đúng mục mà tài khoản xem được (chonMuc). Không đọc được danh sách mục → dùng mục đã đặt như trước. */
+async function gscUrl(): Promise<string> {
+  const dat = process.env.GSC_SITE_URL?.trim() || "sc-domain:hieuban.com", url = (m: string) => `${GSC()}/${encodeURIComponent(m)}/searchAnalytics/query`;
+  if (mucNho && mucNho.het > Date.now()) return url(mucNho.muc);
+  const r = await fetch(GSC(), { cache: "no-store", signal: AbortSignal.timeout(15_000), headers: { authorization: `Bearer ${await tokenGoogle()}` } }).catch(() => null);
+  if (!r?.ok) return url(dat);
+  const muc = chonMuc(((await r.json()) as { siteEntry?: MucGsc[] }).siteEntry ?? [], dat);
+  if (!muc) throw new Error("Tài khoản dịch vụ chưa xem được hieuban.com trong Search Console. Thêm email ở dòng client_email của tệp khoá vào Cài đặt → Người dùng và quyền.");
+  mucNho = { muc, het: Date.now() + 3_600_000 };
+  return url(muc);
+}
 
 async function gsc(dimensions: string[], rowLimit: number): Promise<DongGsc[]> {
   const j = await goiGoogle<{ rows?: DongGsc[] }>(
-    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSite())}/searchAnalytics/query`,
+    await gscUrl(),
     { startDate: doiNgay(30), endDate: doiNgay(2), dimensions, rowLimit, dataState: "final" });
   return j.rows ?? [];
 }
@@ -96,11 +111,20 @@ export async function gscTheoNgay(loc: { dimension: "page"; operator: string; ex
   const den = doiNgay(2);
   if (tu > den) return [];
   const j = await goiGoogle<{ rows?: DongGsc[] }>(
-    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSite())}/searchAnalytics/query`,
+    await gscUrl(),
     { startDate: tu, endDate: den, dimensions: ["date"], dimensionFilterGroups: [{ filters: [loc] }], rowLimit: 200, dataState: "final" });
   return j.rows ?? [];
 }
 export const ngayChotGsc = () => doiNgay(2);
+
+/** CMS-15: số của từng bài blog, 28 ngày gần nhất so 28 ngày trước đó. Câu tìm lấy trên cả site để biết trang nào đang hiện cùng bài. */
+async function gscBlogTho(): Promise<BaoCaoBlog> {
+  const hoi = async (dimensions: string[], tu: number, den: number, blog: boolean) => (await goiGoogle<{ rows?: DongGsc[] }>(await gscUrl(), {
+    startDate: doiNgay(tu), endDate: doiNgay(den), dimensions, rowLimit: 25_000, dataState: "final",
+    ...(blog ? { dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/blog/" }] }] } : {}) })).rows ?? [];
+  const [nay, truoc, cap] = await Promise.all([hoi(["page"], 29, 2, true), hoi(["page"], 57, 30, true), hoi(["query", "page"], 29, 2, false)]);
+  return gomBlog(nay, truoc, cap, { tu: doiNgay(29), den: doiNgay(2) });
+}
 
 async function baoCaoGscTho(): Promise<BaoCaoGsc> {
   const [ngay, truyVan, trang, cap, tong] = await Promise.all([
@@ -392,3 +416,4 @@ export function anToan<T>(f: () => Promise<T>, khoa: string) {
 export const baoCaoGsc = anToan(baoCaoGscTho, "qt-gsc");
 export const baoCaoGa4 = anToan(baoCaoGa4Tho, "qt-ga4");
 export const baoCaoPosthog = anToan(baoCaoPosthogTho, "qt-posthog");
+export const gscBlog = anToan(gscBlogTho, "cms-gsc-blog");

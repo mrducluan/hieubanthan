@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { BaoCong } from "@/components/quan-tri/BaoCong";
 import { congQuanTri, TEN_VAI_TRO } from "@/lib/quan-tri";
 import { mucLuc } from "@/lib/kien-thuc";
+import { gocCms } from "@/lib/csp";
 import { layCauHinh } from "@/lib/cau-hinh";
 import { MIGRATION, tinhTrangMigration } from "@/lib/migration-qt";
 import { TangTruongTuan, type TuanTT } from "@/components/quan-tri/TangTruongTuan";
@@ -28,6 +29,16 @@ async function sucKhoeEngine(): Promise<SucKhoe> {
   } catch {
     return { ok: false, ms: Date.now() - bd };
   }
+}
+
+/** CMS còn trả lời không: đọc một cấu hình công khai (không cần khoá). */
+async function sucKhoeCms(): Promise<{ co: boolean; ok: boolean; ms: number }> {
+  const goc = gocCms(), bd = Date.now();
+  if (!goc) return { co: false, ok: false, ms: 0 };
+  try {
+    const r = await fetch(`${goc}/api/globals/tinh-nang?depth=0`, { cache: "no-store", signal: AbortSignal.timeout(5_000) });
+    return { co: true, ok: r.ok, ms: Date.now() - bd };
+  } catch { return { co: true, ok: false, ms: Date.now() - bd }; }
 }
 
 // Tên biến env — chỉ kiểm đã đặt chưa. Công tắc (không bí mật) thì hiện giá trị.
@@ -82,8 +93,9 @@ export default async function Page() {
   const p = await congQuanTri();
   if (p.trang !== "ok") return <BaoCong trang={p.trang} email={"email" in p ? p.email : null} />;
 
-  const [sk, ds, tk, nk, tt, thuSao, mig] = await Promise.all([
+  const [sk, cms, ds, tk, nk, tt, thuSao, mig] = await Promise.all([
     sucKhoeEngine(),
+    sucKhoeCms(),
     mucLuc(),
     p.sb.rpc("thong_ke_quan_tri"),
     p.vaiTro === "chu_so_huu"
@@ -129,11 +141,12 @@ export default async function Page() {
           </p>
         </Muc>
 
-        <Muc icon={Activity} tieuDe="Engine tính toán">
+        <Muc icon={Activity} tieuDe="Engine và CMS">
           <Dong ten="Trạng thái"><Badge tone={sk.ok ? "jade" : "cinnabar"}>{sk.ok ? "Đang chạy" : "Không trả lời"}</Badge></Dong>
           <Dong ten="Phiên bản">{sk.engine_version ?? "—"}</Dong>
           <Dong ten="Khoá engine">{sk.ok ? <CoKhong co={Boolean(sk.khoa_engine)} /> : "—"}</Dong>
           <Dong ten="Thời gian phản hồi">{sk.ms} ms</Dong>
+          <Dong ten="CMS (bài viết, trang)"><Badge tone={cms.ok ? "jade" : cms.co ? "cinnabar" : "muted"}>{cms.ok ? `Đang chạy · ${cms.ms} ms` : cms.co ? "Không trả lời" : "Chưa nối"}</Badge></Dong>
         </Muc>
 
         <Muc icon={Users} tieuDe="Tài khoản & Sao">

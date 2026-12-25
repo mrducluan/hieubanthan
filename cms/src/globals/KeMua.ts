@@ -3,7 +3,7 @@
 // 15/2/2027). "Tự đặt" = dùng các ô dưới; "Tắt" = không hiện kệ, không hiện dải. Kệ không tạo URL mới và không giữ từ
 // khoá của trang nào (SEO-1): chỉ gom bài có sẵn + link về công cụ. Link chỉ trong site; chữ qua luật ranh giới chung.
 import { APIError, type GlobalBeforeChangeHook, type GlobalConfig } from "payload";
-import { ai, chiChuBien } from "../access";
+import { ai, chiChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
 import { kiemRanhGioi } from "../kiem-dinh/kiem-dinh";
 import { DUONG_TRONG_SITE } from "./DieuHuong";
@@ -23,7 +23,8 @@ export const KeMua: GlobalConfig = {
     group: "Giao diện website",
     description: "Kệ bài theo mùa ở đầu /blog và dải \"Chuẩn bị …\" cuối bài cùng mùa. Mặc định web tự chạy Mùa Tết 2027 (1/12 – 15/2).",
   },
-  access: { read: ai, update: chiChuBien },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
   hooks: { beforeChange: [kiemChu], afterChange: [lamMoiGlobal] },
   fields: [
     {

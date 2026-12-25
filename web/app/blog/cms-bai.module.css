@@ -39,3 +39,37 @@
 .noiDung :global(.hbt-video-doc) { max-width: 22rem; margin-inline: auto; }
 .noiDung :global(.hbt-video-doc) iframe { aspect-ratio: 9 / 16; }
 .noiDung :global(.hbt-video) figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: rgb(var(--fg-faint)); }
+/* CMS-13 — số liệu engine: con số lớn, bảng có cột vẽ. */
+.noiDung :global(.hbt-so-lieu) { border: 1px solid rgb(var(--gold) / 0.35); border-radius: 1rem; padding: 1.1rem 1.25rem; background: rgb(var(--gold) / 0.05); }
+.noiDung :global(.hbt-so-lieu) > * + * { margin-top: 0.6rem; }
+.noiDung :global(.hbt-so-hoi) { font-weight: 600; color: rgb(var(--fg)); }
+.noiDung :global(.hbt-so-lon) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; line-height: 1.3; }
+.noiDung :global(.hbt-so-lon) strong { font-size: clamp(2rem, 7vw, 2.75rem); line-height: 1.1; color: rgb(var(--gold-chu)); font-variant-numeric: tabular-nums; }
+.noiDung :global(.hbt-so-lieu) :global(.hbt-bang) { display: table; font-variant-numeric: tabular-nums; }
+.noiDung :global(.hbt-so-lieu) :global(.hbt-bang) th, .noiDung :global(.hbt-so-lieu) :global(.hbt-bang) td { min-width: 0; overflow-wrap: normal; word-break: normal; border-width: 0 0 1px; padding: 0.45rem 0.5rem 0.45rem 0; background: none; line-height: 1.35; vertical-align: top; }
+.noiDung :global(.hbt-so-lieu) :global(.hbt-bang) th { font-size: 0.82rem; font-weight: 600; }
+.noiDung :global(.hbt-so-lieu) :global(.hbt-bang) td:has(:global(.hbt-cot)) { width: 42%; }
+@media (max-width: 479px) { .noiDung :global(.hbt-so-lieu) { padding: 1rem 0.9rem; } .noiDung :global(.hbt-so-lieu) :global(.hbt-bang) { font-size: 0.88rem; } }
+.noiDung :global(.hbt-cot) { display: block; height: 0.4rem; margin-top: 0.3rem; border-radius: 0.2rem; background: rgb(var(--jade)); }
+.noiDung :global(.hbt-w-5) { width: 5%; }
+.noiDung :global(.hbt-w-10) { width: 10%; }
+.noiDung :global(.hbt-w-15) { width: 15%; }
+.noiDung :global(.hbt-w-20) { width: 20%; }
+.noiDung :global(.hbt-w-25) { width: 25%; }
+.noiDung :global(.hbt-w-30) { width: 30%; }
+.noiDung :global(.hbt-w-35) { width: 35%; }
+.noiDung :global(.hbt-w-40) { width: 40%; }
+.noiDung :global(.hbt-w-45) { width: 42%; }
+.noiDung :global(.hbt-w-50) { width: 50%; }
+.noiDung :global(.hbt-w-55) { width: 55%; }
+.noiDung :global(.hbt-w-60) { width: 60%; }
+.noiDung :global(.hbt-w-65) { width: 65%; }
+.noiDung :global(.hbt-w-70) { width: 70%; }
+.noiDung :global(.hbt-w-75) { width: 75%; }
+.noiDung :global(.hbt-w-80) { width: 80%; }
+.noiDung :global(.hbt-w-85) { width: 85%; }
+.noiDung :global(.hbt-w-90) { width: 90%; }
+.noiDung :global(.hbt-w-95) { width: 95%; }
+.noiDung :global(.hbt-w-100) { width: 100%; }
+.noiDung :global(.hbt-so-lieu) > figcaption { text-align: left; }
+.noiDung :global(.hbt-so-lieu) > figcaption a { color: rgb(var(--gold-chu)); }

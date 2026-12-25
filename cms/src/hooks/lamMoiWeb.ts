@@ -10,7 +10,8 @@ export const lamMoiKhiDoiBai: CollectionAfterChangeHook = async ({ doc, previous
   if (moi._status === "published" || cu._status === "published") await baoWebLamMoi("bai", moi.slug ?? cu.slug, null, moi.ngon_ngu ?? cu.ngon_ngu);
   return doc;
 };
-export const lamMoiKhiXoaBai: CollectionAfterDeleteHook = async ({ doc }) => {
+export const lamMoiKhiXoaBai: CollectionAfterDeleteHook = async ({ doc, req }) => {
+  if (req.context?.boQuaLamMoi) return doc;
   await baoWebLamMoi("xoa", (doc as CoSlug).slug, null, (doc as CoSlug).ngon_ngu);
   return doc;
 };

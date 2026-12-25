@@ -100,6 +100,11 @@ test("lần đầu vào quản trị: đăng nhập → cấp chủ sở hữu �
     await expect(page.getByText("Application error"), t).toHaveCount(0);
   }
 
+  // Khung "Lệch theo ngôn ngữ" đọc được số (hàm 0034 chỉ mở cho service role — gọi bằng phiên người xem là luôn báo nhầm thiếu migration).
+  await page.goto("/quan-tri/hoc");
+  await expect(page.getByTestId("qt-lech-ngon-ngu")).toBeVisible();
+  if (!thieu.includes("0034")) await expect(page.getByTestId("qt-lech-ngon-ngu").getByRole("alert")).toHaveCount(0);
+
   // 5. Đăng xuất rồi vào lại: đã có TOTP → chỉ ô mã 6 số, không tạo QR mới.
   await page.context().clearCookies();
   await page.goto("/quan-tri");
@@ -116,6 +121,7 @@ test("lần đầu vào quản trị: đăng nhập → cấp chủ sở hữu �
   // 6. Cài đặt: bật Hội viên năm → lưu → DB có dòng, /hoi-vien bày nút mua (cài đặt có hiệu lực ≤ 1 phút).
   //    Supabase chưa chạy 0028 → công tắc khoá + nhãn "Cần migration 0028", API cũng từ chối bật.
   await page.goto("/quan-tri/cai-dat");
+  await page.getByTestId("cai-dat-tim").fill("sao.hoi_vien.bat");   // CMS-12: nhóm gập sẵn, tìm thì tự mở
   const o = page.locator("#cd-sao\\.hoi_vien\\.bat");
   await expect(o).not.toBeChecked();
   if (thieu.includes("0028")) {
@@ -133,7 +139,7 @@ test("lần đầu vào quản trị: đăng nhập → cấp chủ sở hữu �
     await expect(page.getByTestId("can-migration")).toHaveCount(0);
     await o.check();
     const muc = page.locator("div.border-b", { has: o });
-    await muc.getByRole("button", { name: "Lưu" }).click();
+    await page.getByTestId("cai-dat-luu").getByRole("button", { name: "Lưu 1 thay đổi" }).click();
     await expect(muc.getByRole("status")).toHaveText("Đã lưu.");
     const dong = (await (await fetch(`${SB}/rest/v1/cau_hinh?khoa=eq.sao.hoi_vien.bat&select=gia_tri`, { headers: H })).json()) as { gia_tri: unknown }[];
     expect(dong[0]?.gia_tri).toBe(true);
@@ -143,6 +149,7 @@ test("lần đầu vào quản trị: đăng nhập → cấp chủ sở hữu �
     }, { timeout: 90_000, intervals: [3_000] }).toBe(true);
     // Trả về mặc định bằng nút (xoá luôn bộ nhớ đệm cài đặt 60 giây) — spec sau (sao-hoi-vien) bắt đầu với công tắc tắt.
     await page.goto("/quan-tri/cai-dat");
+    await page.getByTestId("cai-dat-tim").fill("sao.hoi_vien.bat");
     await muc.getByRole("button", { name: "Về mặc định" }).click();
     await expect(muc.getByRole("status")).toHaveText("Đã trả về mặc định.");
   }

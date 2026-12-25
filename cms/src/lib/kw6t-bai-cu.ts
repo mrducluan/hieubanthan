@@ -10,7 +10,7 @@ import { htmlSangKhoi } from "./html-lexical.ts";
 import { veAnhBia, veAnhCauHoi, veAnhLoTrinh, veAnhTomTat, type MangAnh } from "./anh-minh-hoa.ts";
 
 export const DAU_KW6T = "KW-6T";
-const NGUON_ANH = "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-7, nền sáng)";
+export const NGUON_ANH = "Ban biên tập Hiểu Bản Thân vẽ minh hoạ (BLOG-7, nền sáng)";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Nut = { type: string; children?: Nut[]; [k: string]: any };
@@ -409,7 +409,7 @@ async function taiAnh(payload: Payload, ten: string, data: Buffer, alt: string):
 }
 
 /** Vẽ lại ảnh bìa + ảnh "Tóm tắt nhanh / Lộ trình / Câu hỏi thường gặp" theo tiêu đề mới (ảnh cũ giữ trong Thư viện). */
-async function veLaiAnh(payload: Payload, bai: Record<string, any>, nd: { root: Nut }): Promise<{ bia: number | string }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+export async function veLaiAnh(payload: Payload, bai: Record<string, any>, nd: { root: Nut }): Promise<{ bia: number | string }> { // eslint-disable-line @typescript-eslint/no-explicit-any
   const tieuDe = String(bai.tieu_de), slug = String(bai.slug), duong = `/blog/${slug}`;
   const mang = MANG_ANH[String(bai.mang)] ?? "chung";
   const muc = (nd.root.children ?? []).filter((n) => n.type === "heading" && n.tag === "h2").map(chuCua).filter(Boolean);

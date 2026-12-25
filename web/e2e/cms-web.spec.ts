@@ -53,6 +53,14 @@ test("lọc HTML: link ngoài có rel=noopener + target, link nội bộ giữ n
   expect(html).toContain('class="hbt-bang"');
 });
 
+test("CMS-13: khối số liệu giữ cột vẽ theo lớp có sẵn, lớp lạ bị bỏ; bản Markdown tách ô bảng", () => {
+  const { html } = locHtmlCms(`<figure class="hbt-so-lieu la"><p class="hbt-so-lon"><strong>16,4%</strong> lá số</p><table><tr><td>Một<span class="hbt-cot hbt-w-65 hbt-w-7 fixed" style="width:9999px"></span></td><td>50,4%</td></tr></table></figure>`);
+  expect(html).toContain('<figure class="hbt-so-lieu">');
+  expect(html).toContain('<span class="hbt-cot hbt-w-65"></span>');
+  expect(html).not.toContain("style=");
+  expect(htmlSangMd(html)).toContain("Một | 50,4%");
+});
+
 test("mục lục: id không dấu, không trùng, H2/H3", () => {
   const { html, mucLuc } = locHtmlCms("<h2>Số chủ đạo là gì?</h2><h3>Đường đời</h3><h2>Số chủ đạo là gì?</h2><h4>bỏ</h4>");
   expect(mucLuc).toEqual([

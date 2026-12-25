@@ -677,3 +677,6 @@ svg.text-jade { color: rgb(var(--jade)); }
    layout); nét vàng mờ (stroke-gold/xx) đổi sang màu viền (nền Sáng: vàng đồng đậm) để lưới, khung icon không biến mất trên nền trắng. */
 .hoa-tiet .fill-gold { fill: url(#hbt-kim); }
 .hoa-tiet [class*="stroke-gold/"] { stroke: rgb(var(--gold-vien) / 0.75); }
+
+/* CMS-12: khu quản trị có khung riêng, bỏ menu / chân trang / tab dưới dành cho khách (chuyển trang trong ứng dụng cũng đúng). */
+body:has([data-khu-qt]) :is([data-thanh-dau],[data-testid=chan-trang],[data-thanh-duoi]){display:none}

@@ -4,9 +4,10 @@
 // web/lib/menu-dau-trang.ts (e2e so-lieu-ngoai.spec.ts kiểm hai bản khớp nhau).
 // Mục cha đang sáng theo trang người dùng đang xem: trùng đường dẫn mục cha HOẶC bất kỳ menu con nào (vd đang ở /tu-vi
 // → "Huyền học" sáng vì /tu-vi là menu con của Huyền học).
-import type { GlobalConfig } from "payload";
-import { ai, chiChuBien } from "../access";
+import type { GlobalBeforeChangeHook, GlobalConfig } from "payload";
+import { ai, chiChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
+import { chanKhoi } from "../lib/ranh-gioi-khoi";
 import { truongLienKet } from "./DieuHuong";
 
 export const BIEU_TUONG = [
@@ -82,6 +83,13 @@ export const MENU_DAU_MAC_DINH: (Lk & { bieu_tuong: string; di_dong: boolean; co
   ] },
 ];
 
+const kiemChu: GlobalBeforeChangeHook = ({ data, req }) => {
+  type Muc = { nhan?: unknown; mo_ta?: unknown; con?: Muc[] | null };
+  const ds = (Array.isArray(data.muc) ? data.muc : []) as Muc[];
+  chanKhoi("Chưa lưu được", { ngoai: ds.flatMap((m) => [m.nhan, ...(m.con ?? []).flatMap((c) => [c.nhan, c.mo_ta])]), locale: req?.locale });
+  return data;
+};
+
 export const MenuDauTrang: GlobalConfig = {
   slug: "menu-dau-trang",
   label: "Menu đầu trang",
@@ -89,8 +97,9 @@ export const MenuDauTrang: GlobalConfig = {
     group: "Giao diện website",
     description: "Thanh menu trên cùng (máy tính) + tab dưới (điện thoại). Mục cha có thể có menu con thả xuống. Để trống = dùng menu mặc định. Đổi xong có hiệu lực sau vài giây.",
   },
-  access: { read: ai, update: chiChuBien },
-  hooks: { afterChange: [lamMoiGlobal] },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
+  hooks: { beforeChange: [kiemChu], afterChange: [lamMoiGlobal] },
   fields: [
     {
       name: "muc", label: "Mục menu", type: "array", maxRows: 7,   // thanh trên máy tính vừa 7 mục

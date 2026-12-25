@@ -1,5 +1,6 @@
 // E2E xuyên hai app: CMS (Payload, cổng 3001) + web (Next, cổng 3000) trên Postgres thật (DB cms_e2e, tự làm sạch).
 // Máy cá nhân: dev server (nhanh). CI (hoặc E2E_PROD=1): bản build — CMS chạy migration trước như trên Vercel.
+import { generateKeyPairSync } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
 const BAN_BUILD = Boolean(process.env.CI) || process.env.E2E_PROD === "1";
@@ -18,6 +19,10 @@ const CMS = {
   CMS_PREVIEW_SECRET: BI_MAT.preview,
   S3_BUCKET: "",
 };
+/** CMS-15: Google giả (đổi token + Search Console) do ca kiểm thử tự dựng ở cổng này; khoá tài khoản dịch vụ sinh mới mỗi lần chạy. */
+export const CONG_GOOGLE = 3995;
+const KHOA_GOOGLE = JSON.stringify({ client_email: "thu@vidu.vn", token_uri: `http://127.0.0.1:${CONG_GOOGLE}/token`,
+  private_key: generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({ type: "pkcs8", format: "pem" }) });
 // Web: chỉ cần CMS — tắt Supabase/PostHog/GTM/NotFair để không gọi ra ngoài.
 const WEB = {
   CMS_URL: "http://localhost:3001",
@@ -27,6 +32,8 @@ const WEB = {
   NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
   ENGINE_URL: "http://127.0.0.1:8000",
   NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "", NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_GTM_ID: "",
+  GOOGLE_SERVICE_ACCOUNT_JSON: KHOA_GOOGLE, GSC_API_URL: `http://127.0.0.1:${CONG_GOOGLE}`,
+  GSC_SITE_URL: "https://hieuban.com/",   // cố ý trỏ nhầm mục: web phải tự chọn mục tên miền
   NOTFAIR_SEO_API_KEY: "", LOI_MOI_SECRET: "e2e-chi-dung-cho-thu-nghiem-0000",
 };
 

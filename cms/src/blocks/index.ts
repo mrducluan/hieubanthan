@@ -1,5 +1,6 @@
 // Khối chèn trong trình soạn Lexical. Mỗi khối có bộ chuyển HTML tương ứng (lib/html.ts) — web chỉ nhận HTML đã lọc.
 import type { Block } from "payload";
+import { KHO } from "../so-lieu/index.ts";
 import { maYoutube } from "../lib/video";
 
 export const CONG_CU = [
@@ -70,4 +71,17 @@ export const Video: Block = {
   ],
 };
 
-export const KHOI = [GhiChu, KeuGoiCongCu, TrichDan, Video];
+/** CMS-13 — số liệu do engine tính. Bài chỉ lưu mã; chữ, số, bảng dựng lại lúc đọc (src/so-lieu). */
+export const SoLieuEngine: Block = {
+  slug: "so_lieu",
+  interfaceName: "KhoiSoLieu",
+  labels: { singular: "Số liệu Hiểu Bản Thân", plural: "Số liệu Hiểu Bản Thân" },
+  fields: [
+    { name: "ma", label: "Số liệu", type: "select", required: true, options: KHO.map((m) => ({ label: m.vi.hoi, value: m.ma })),
+      admin: { components: { Field: "/components/ChonSoLieu#ChonSoLieu" } } },
+    { name: "kieu", label: "Hiện", type: "select", required: true, defaultValue: "day_du", options: [
+      { label: "Con số lớn và bảng", value: "day_du" }, { label: "Chỉ con số lớn", value: "so" }, { label: "Chỉ bảng", value: "bang" }] },
+  ],
+};
+
+export const KHOI = [SoLieuEngine, GhiChu, KeuGoiCongCu, TrichDan, Video];

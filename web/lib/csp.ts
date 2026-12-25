@@ -17,7 +17,12 @@ function goc(url: string | undefined): string | null {
   try { return new URL(url).origin; } catch { return null; }
 }
 
-export function taoCsp(nonce: string, dev = process.env.NODE_ENV !== "production"): string {
+/** CMS-10: origin CMS được nhúng web vào khung "xem trực tiếp" (env CMS_URL — cùng biến web đang đọc nội dung). */
+export const gocCms = (): string | null => goc(process.env.CMS_URL);
+
+/** `choCmsNhung`: chỉ bật cho lượt mang cookie xem nháp (trình duyệt của người sửa); mọi lượt khác vẫn chỉ 'self'. Trình duyệt có
+ *  frame-ancestors thì bỏ qua X-Frame-Options (CSP3 mục 6.4.2.1), nên không phải gỡ header kia. */
+export function taoCsp(nonce: string, dev = process.env.NODE_ENV !== "production", choCmsNhung = false): string {
   const supabase = goc(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const posthog = goc(process.env.NEXT_PUBLIC_POSTHOG_HOST) ?? "https://us.i.posthog.com";
   // GTM chạy trên mọi trang (chủ dự án chốt 2026-10-09): mở đủ tên miền của hệ Google mà thẻ GTM hay gọi —
@@ -48,7 +53,7 @@ export function taoCsp(nonce: string, dev = process.env.NODE_ENV !== "production
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "media-src 'self' blob:",   // blob: = video Story lì xì quay tại máy (xem trước, không tải lên đâu)
-    "frame-ancestors 'self'",
+    `frame-ancestors 'self'${choCmsNhung && gocCms() ? ` ${gocCms()}` : ""}`,
     "base-uri 'self'",
     "object-src 'none'",
     "form-action 'self'",

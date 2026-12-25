@@ -5,7 +5,7 @@
 // (loi-di-tiep-mac-dinh.json — trùng web/lib/loi-di-tiep-mac-dinh.json).
 // Chữ thẻ là chữ thuần, link chỉ trong site (DUONG_TRONG_SITE), qua luật ranh giới chung (vùng cấm, liên hệ, tên nội bộ).
 import { APIError, type Field, type GlobalBeforeChangeHook, type GlobalConfig } from "payload";
-import { ai, chiChuBien } from "../access";
+import { ai, chiChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
 import { kiemRanhGioi } from "../kiem-dinh/kiem-dinh";
 import { DUONG_TRONG_SITE } from "./DieuHuong";
@@ -73,7 +73,8 @@ export const LoiDiTiep: GlobalConfig = {
     group: "Giao diện website",
     description: "Thẻ bù cho khối cuối trang (Kiến thức {mảng}, Bài viết liên quan, Đọc tiếp…) khi khối thiếu ô — để hàng nào cũng kín, người đọc luôn có lối đi tiếp. Thứ tự lấy: thẻ ưu tiên của URL (Trang website → Lối đi tiếp) → cụm kiến thức cùng mảng → nhóm của mảng → nhóm Chung. Số lượt thấy / bấm từng thẻ: /quan-tri/tang-truong.",
   },
-  access: { read: ai, update: chiChuBien },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
   hooks: { beforeChange: [kiem], afterChange: [lamMoiGlobal] },
   fields: [
     {

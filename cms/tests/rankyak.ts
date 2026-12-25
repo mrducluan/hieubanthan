@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { getPayload } from "payload";
 import sharp from "sharp";
 import config from "../src/payload.config";
-import { nhapBaiRankYak, thuLaiBaiRankYakBiChan, tuDongRankYak } from "../src/lib/rankyak";
+import { nhapBaiRankYak, thuLaiBaiRankYakBiChan, tuDongRankYak, xuLyBaiRankYak } from "../src/lib/rankyak";
 
 const BI = "ry-test-0123456789abcdef0123456789";
 process.env.RANKYAK_WEBHOOK_SECRET = BI;
@@ -148,6 +148,14 @@ try {
   assert.equal(x5._status, "published", "đạt điểm → tự xuất bản");
   assert.equal(x5.slug, g5.slug, "cùng một bài, không đổi đường dẫn");
   void sua;
+  // Bài Chủ biên đã bỏ vào Thùng rác: RankYak gửi bản cập nhật → không lỗi, không hồi sinh, cron không nhập lại.
+  await payload.update({ collection: "bai-viet", id: n5.id, overrideAccess: true, context: { boQuaLamMoi: true }, data: { deletedAt: new Date().toISOString() } as never });
+  const n6 = await nhapBaiRankYak(payload, { payload } as never, b5, { boAnh: true });
+  assert.equal(n6.thung_rac, true); assert.equal((await xuLyBaiRankYak(payload, undefined, n6, ID5)).xuat_ban, false);
+  danhSach = [b5];
+  assert.deepEqual((await tuDongRankYak(payload, { payload } as never)).moi, []);
+  assert.ok((await payload.findByID({ collection: "bai-viet", id: n5.id, trash: true, depth: 0, overrideAccess: true }) as any).deletedAt, "vẫn trong thùng rác");
+  await payload.delete({ collection: "bai-viet", id: n5.id, trash: true, overrideAccess: true, context: { boQuaLamMoi: true } });
   console.log("RY-1 tích hợp: OK", JSON.stringify({ bai1: d1._status, cron: kq.moi.map((m) => ({ xuat_ban: m.xuat_ban, ly_do: m.ly_do })) }));
 } finally {
   await xoa();

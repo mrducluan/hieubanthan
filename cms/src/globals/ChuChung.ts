@@ -2,7 +2,7 @@
 // đáp, nút Thử lại). Bảng chữ gốc (mac_dinh.chu) do job đồng bộ sổ trang ghi từ web (web/lib/chu/chung.ts) — biên tập viên
 // chỉ gõ chữ thay ở tab "Chữ trên trang" (cùng giao diện với Trang website). Để trống = chữ gốc.
 import { APIError, type GlobalBeforeChangeHook, type GlobalConfig } from "payload";
-import { ai, chiChuBien } from "../access";
+import { ai, chiChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
 import { bangCua, locChuCms } from "../lib/chu-trang";
 import { kiemTrang } from "../lib/noi-dung-trang";
@@ -22,7 +22,8 @@ export const ChuChung: GlobalConfig = {
   label: "Chữ dùng chung",
   admin: { group: "Giao diện website",
     description: "Chữ nhỏ lặp lại trên nhiều trang: form hồ sơ, ô vào trang chủ, khung hỏi đáp, nút Thử lại. Sửa một lần, đổi ở mọi trang (sau vài giây). Để trống = chữ gốc." },
-  access: { read: ai, update: chiChuBien },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
   hooks: { beforeChange: [locVaKiem], afterChange: [lamMoiGlobal] },
   fields: [
     { name: "mac_dinh", label: "Chữ gốc trong code", type: "json", access: { update: () => false }, admin: { hidden: true } },

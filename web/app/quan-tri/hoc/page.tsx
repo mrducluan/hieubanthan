@@ -14,6 +14,7 @@ import { TrongTai } from "./TrongTai";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
 import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, tinhTheoPhaiCachDoc, type DongKiemChung } from "@/lib/kiem-chung";
+import { khachDichVu } from "@/lib/thanh-toan/cong";
 import { goiEngineDaKiem } from "@/lib/proxy";
 import { tinhTrangMigration } from "@/lib/migration-qt";
 import { gomRadarToMo, MIGRATION_TRUC_HOC, tongKetMigrationHoc, type CauHoiNhatKy } from "@/lib/radar-to-mo";
@@ -71,11 +72,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     p.sb.rpc("qt_cum_bat_thuong", { p_trang_thai: tt }),
     p.sb.rpc("thong_ke_hoc_tuvi", { p_trang_thai: ttVec }),
     p.sb.rpc("thong_ke_de_xuat_luat", { p_trang_thai: ttDx }),
-    p.sb.rpc("ty_le_kiem_chung_ngon_ngu", { p_toi_thieu: 30 }),      // HTT-1 (migration 0034)
+    docTheoNgonNgu(),
     tinhTrangMigration(),
     p.sb.rpc("nhat_ky_hoi_gan_day", { p_mo_dun: null, p_chi_khong_phu: true, p_gioi_han: 40 }),
   ]);
-  const lech = await lechNgonNgu(nn.error ? null : (nn.data as DongNgonNgu[]));
+  const lech = await lechNgonNgu(nn);
   const dongThuan = await docDongThuan();
   const sucKhoeMig = tongKetMigrationHoc(ttMig);
   const radar = !nhatKyChuaPhu.error && Array.isArray(nhatKyChuaPhu.data) ? gomRadarToMo(nhatKyChuaPhu.data as CauHoiNhatKy[]).slice(0, 4) : [];
@@ -149,6 +150,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
 interface DongNgonNgu { mau: string; ngon_ngu: string; dung: number; chua_dung: number }
 interface MaLech { mau: string; ngon_ngu: string; so_voi?: string; n_goc: number; ti_le_goc: number; n: number; ti_le: number; delta: number; z: number; p: number; de_xuat: string }
 interface KetQuaLech { lech: MaLech[]; so_ma_so: number; so_cap_du: number; nguong: { toi_thieu: number; delta: number; z: number } }
+
+/** HTT-1 (migration 0034): hàm chỉ cấp quyền cho service role (bảng phiếu không mở cho người dùng) → gọi bằng khoá máy chủ, SAU cổng
+ *  quản trị + MFA của trang. Gọi bằng phiên người xem (`p.sb`) luôn bị từ chối và trang báo nhầm "chưa chạy migration". */
+async function docTheoNgonNgu(): Promise<DongNgonNgu[] | null> {
+  const r = await khachDichVu()?.rpc("ty_le_kiem_chung_ngon_ngu", { p_toi_thieu: 30 });
+  return r && !r.error ? (r.data as DongNgonNgu[]) : null;
+}
 
 async function lechNgonNgu(dong: DongNgonNgu[] | null): Promise<KetQuaLech | null | "chua_bat"> {
   if (!dong) return "chua_bat";

@@ -8,6 +8,7 @@ import { NextResponse } from "next/server";
 import { COOKIE_PHAM_VI, maXemTruoc, soKhop, taoPhamVi } from "@/lib/cms";
 import { duongTheo } from "@/lib/duong-en";
 import { duongHopLe } from "@/lib/noi-dung-trang";
+import { THAM_SO_NHAP } from "@/lib/xem-truc-tiep";
 import { khopMauCum, MAU_CUM, mucSoTrang, viDuMau } from "@/lib/so-trang";
 
 const sai = () => NextResponse.json({ loi: "Link xem trước không hợp lệ, đã hết hạn (1 giờ) hoặc đã đổi khoá — bấm lại nút Xem trước trong CMS." }, { status: 401 });
@@ -37,10 +38,10 @@ export async function GET(req: Request) {
     if (!den || !soKhop(ma, maXemTruoc(`trang:${duong}`, het))) return sai();
     if (!mau && !mucSoTrang(den) && !khopMauCum(den)) return sai();
     if (!(await bat(`trang:${den}`, het))) return sai();
-    redirect(nn === "en" ? duongTheo("en", den) : den);
+    redirect(`${nn === "en" ? duongTheo("en", den) : den}?${THAM_SO_NHAP}=1`);
   }
   const slug = u.searchParams.get("slug") ?? "";
   if (!/^[a-z0-9-]{1,120}$/.test(slug) || !soKhop(ma, maXemTruoc(slug, het))) return sai();
   if (!(await bat(`bai:${slug}`, het))) return sai();
-  redirect(nn === "en" ? `/en/blog/${slug}` : `/blog/${slug}`);
+  redirect(`${nn === "en" ? `/en/blog/${slug}` : `/blog/${slug}`}?${THAM_SO_NHAP}=1`);
 }

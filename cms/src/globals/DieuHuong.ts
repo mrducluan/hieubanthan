@@ -6,7 +6,7 @@
 // dùng chữ trong code (web/lib/menu-chan-trang.ts — e2e kiểm hai bản khớp). Đường dây khẩn cấp 115/113/111, dòng ©,
 // thông tin đơn vị vận hành (env) giữ trong code — không sửa ở đây.
 import { APIError, type Field, type GlobalBeforeChangeHook, type GlobalConfig } from "payload";
-import { ai, chiChuBien, truongChuBien } from "../access";
+import { ai, chiChuBien, truongChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
 import { chuanHoaDuLieu, kiemRanhGioi } from "../kiem-dinh/kiem-dinh";
 import { thieuTru } from "../lib/tru-chan-trang";
@@ -115,7 +115,8 @@ export const DieuHuong: GlobalConfig = {
     group: "Giao diện website",
     description: "Các cột liên kết cuối mọi trang hieuban.com. Để trống = dùng menu mặc định. Đổi xong có hiệu lực sau vài giây.",
   },
-  access: { read: ai, update: chiChuBien },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
   hooks: { beforeValidate: [({ data }) => (data ? chuanHoaDuLieu(data) : data)], beforeChange: [kiemChanTrang], afterChange: [lamMoiGlobal] },
   fields: [
     {
@@ -153,7 +154,7 @@ export const DieuHuong: GlobalConfig = {
     {
       name: "mien_tru", label: "Lời miễn trừ (cuối mọi trang)", type: "textarea", required: true, maxLength: 600, localized: true,
       defaultValue: CHAN_TRANG_MAC_DINH.mien_tru, access: { update: truongChuBien },
-      admin: { description: "Bắt buộc, chỉ Chủ biên sửa. Đường dây khẩn cấp 115 · 113 · 111 luôn hiện ngay dưới (giữ trong code)." },
+      admin: { description: "Bắt buộc, chỉ Chủ biên sửa." },
     },
     { name: "nhan_ung_ho", label: "Nhãn nút ủng hộ", type: "text", maxLength: 40, localized: true, defaultValue: CHAN_TRANG_MAC_DINH.nhan_ung_ho },
     { type: "ui", name: "loi_tat", label: "Sửa nội dung các trang trong chân trang",

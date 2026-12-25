@@ -3,9 +3,10 @@
 //     con số kinh tế — mức thưởng Sao, giá — vẫn ở /quan-tri).
 //   • Banner trên trang chủ (ảnh + chữ + nút), có lịch bật/tắt.
 //   • Khối "Bài viết mới" trên trang chủ: tự lấy bài mới nhất, hoặc ghim tay.
-import type { Field, GlobalConfig } from "payload";
-import { ai, chiChuBien } from "../access";
+import type { Field, GlobalBeforeChangeHook, GlobalConfig } from "payload";
+import { ai, chiChuBien, LICH_SU_CHUNG, nguoiViet } from "../access";
 import { lamMoiGlobal } from "../hooks/lamMoiWeb";
+import { chanKhoi } from "../lib/ranh-gioi-khoi";
 import { DUONG_TRONG_SITE } from "./DieuHuong";
 
 const lich: Field[] = [
@@ -22,12 +23,19 @@ const duongTuyChon = (ten: string, nhan: string): Field => ({
   validate: (v: unknown) => !v || (typeof v === "string" && DUONG_TRONG_SITE.test(v)) || "Đường dẫn trong site, bắt đầu bằng /",
 });
 
+const kiemChu: GlobalBeforeChangeHook = ({ data, req }) => {
+  // Cấu hình này lên web ngay khi Lưu → kiểm cả khi công tắc đang tắt (bật sau là hiện).
+  chanKhoi("Chưa lưu được", { ngoai: [data.bai_viet?.tieu_de], khoi: [data.thong_bao, data.banner], loiMoi: true, locale: req?.locale });
+  return data;
+};
+
 export const TrangChu: GlobalConfig = {
   slug: "trang-chu",
   label: "Trang chủ & banner",
   admin: { group: "Giao diện website", description: "Dải thông báo, banner và khối bài viết trên hieuban.com. Có hiệu lực sau vài giây." },
-  access: { read: ai, update: chiChuBien },
-  hooks: { afterChange: [lamMoiGlobal] },
+  access: { read: ai, update: chiChuBien, readVersions: nguoiViet },
+  versions: LICH_SU_CHUNG,
+  hooks: { beforeChange: [kiemChu], afterChange: [lamMoiGlobal] },
   fields: [
     {
       name: "thong_bao", label: "Dải thông báo đầu trang (mọi trang)", type: "group",

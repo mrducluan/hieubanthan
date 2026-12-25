@@ -1,9 +1,13 @@
 // Bài viết — nguồn nội dung cho /blog/{slug} trên web.
 // Nháp tự lưu, lịch xuất bản, lịch sử phiên bản; kiểm định SEO/GEO/E-E-A-T chạy ngay khi gõ (khung bên phải)
 // và chạy lại ở máy chủ trước khi lưu: có LỖI CHẶN thì không xuất bản được.
+import { LoiSoanNam, soanBanNam } from "../lib/cap-nhat-nam-may-chu";
 import { kiemDauVao, soanNhap } from "../lib/soan-nhap";
 import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
+import { khoaTu } from "../lib/ban-lam-viec.ts";
+import { soCuaBai } from "../lib/google-bai.ts";
+import { docGoogle } from "../lib/google-may-chu";
 import {
   BlocksFeature, EXPERIMENTAL_TableFeature, FixedToolbarFeature, HeadingFeature, HorizontalRuleFeature,
   InlineToolbarFeature, LinkFeature, lexicalEditor, lexicalHTMLField,
@@ -64,6 +68,7 @@ export const TRANG_THAI_DUYET = [
 ];
 
 const kiemDinhTruocKhiLuu: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
+  if (data.deletedAt) return data;   // đưa vào thùng rác: không chấm, không chặn vì lỗi nội dung
   const bai = { ...(originalDoc ?? {}), ...data } as BaiKiem & { _status?: string };
   const kq = kiemDinhBai(bai);
   const xuatBan = data._status === "published";
@@ -132,7 +137,9 @@ const quyTrinhDuyet: CollectionBeforeChangeHook = ({ data, originalDoc, operatio
     }
     data.ghi_chu_duyet = originalDoc?.ghi_chu_duyet ?? null;
   }
-  if (data._status === "published" && laChuBien(req)) data.trang_thai_duyet = "da_duyet";
+  // CMS-11: đổi riêng từ khoá ở Bản đồ từ khoá không phải là đã đọc và duyệt bài → giữ trạng thái cũ.
+  if (req.context?.chiDoiTuKhoa) data.trang_thai_duyet = originalDoc?.trang_thai_duyet ?? data.trang_thai_duyet;
+  else if (data._status === "published" && laChuBien(req)) data.trang_thai_duyet = "da_duyet";
   return data;
 };
 
@@ -153,9 +160,11 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     preview: (doc) => linkXemTruoc((doc as { slug?: string; ngon_ngu?: string }).slug, (doc as { ngon_ngu?: string }).ngon_ngu),
     pagination: { defaultLimit: 25 },
     // BLOG-3: bảng bài NotFair + nút "Nhập vào CMS để sửa" ở đầu danh sách bài.
-    components: { beforeListTable: ["/components/ChuanHoaNotFair#ChuanHoaNotFair", "/components/NhapNotFair#NhapNotFair"] },
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" }, beforeListTable: ["/components/ChuanHoaNotFair#ChuanHoaNotFair", "/components/NhapNotFair#NhapNotFair"] },
   },
   indexes: [{ fields: ["ngon_ngu", "slug"], unique: true }],
+  // Xoá = đưa vào Thùng rác (khôi phục được); xoá vĩnh viễn phải chọn riêng. Bài trong thùng rác vẫn giữ đường dẫn của nó.
+  trash: true,
   defaultPopulate: { tieu_de: true, slug: true, ngon_ngu: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true },
   access: { read: daXuatBanHoacNoiBo, create: taoBai, update: suaBai, delete: chiChuBien, readVersions: docPhienBan },
   versions: {
@@ -329,6 +338,55 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       },
     },
     {
+      // CMS-11: Bản đồ từ khoá đổi từ khoá chính của bài đang chạy. Bài có bản sửa đang chờ thì từ chối (lưu là bản sửa dở lên web theo).
+      path: "/:id/tu-khoa", method: "post",
+      handler: async (req) => {
+        if (!laChuBien(req)) return Response.json({ loi: "Chỉ Quản trị hoặc Chủ biên." }, { status: 403 });
+        const id = String(req.routeParams?.id ?? "");
+        const tu = String(((await req.json?.().catch(() => null)) as { tu_khoa?: unknown } | null)?.tu_khoa ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+        if (!tu) return Response.json({ loi: "Chưa có từ khoá." }, { status: 400 });
+        const moi = await req.payload.findByID({ collection: "bai-viet", id, depth: 0, draft: true, overrideAccess: true, req, disableErrors: true, select: { _status: true } });
+        if (moi?._status !== "published") return Response.json({ loi: "Bài có bản sửa đang chờ hoặc chưa đăng, mở bài để đổi." }, { status: 409 });
+        try {
+          await req.payload.update({ collection: "bai-viet", id, overrideAccess: false, user: req.user, req, context: { chiDoiTuKhoa: true }, data: { tu_khoa_chinh: tu, _status: "published" } });
+          return Response.json({ ok: true });
+        } catch (e) { return Response.json({ loi: (e as Error).message }, { status: 400 }); }
+      },
+    },
+    {
+      // CMS-15: số Search Console 28 ngày của đúng bài này (đọc qua web, khoá Google ở web). `bai_khac` = câu tìm đã là từ khoá chính của bài khác.
+      path: "/:id/google", method: "get",
+      handler: async (req) => {
+        if (!daDangNhap(req) || req.user?.vai_tro === "may_doc") return Response.json({ loi: "Cần đăng nhập" }, { status: 403 });
+        const b = await req.payload.findByID({ collection: "bai-viet", id: String(req.routeParams?.id ?? ""), depth: 0, overrideAccess: false, user: req.user, req, disableErrors: true,
+          select: { slug: true, slug_cu: true, ngon_ngu: true, publishedAt: true, _status: true } });
+        if (!b) return Response.json({ loi: "Không có bài này." }, { status: 404 });
+        if (b._status !== "published") return Response.json({ chua_dang: true });
+        const g = await docGoogle({ lamMoi: new URL(req.url ?? "", "http://x").searchParams.has("lai") });
+        if (!g.ok) return Response.json({ loi: g.loi, chua_noi: g.chuaKetNoi });
+        const nn = b.ngon_ngu === "en" ? "en" as const : "vi" as const;
+        const so = soCuaBai(g.du, { slug: String(b.slug), slug_cu: b.slug_cu as string[] | null, ngon_ngu: nn });
+        const can = new Set((so?.cau ?? []).map((c) => khoaTu(c.tu)));
+        const ds = can.size ? await req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } }, { id: { not_equals: b.id } }] },
+          limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tieu_de: true, tu_khoa_chinh: true, ngon_ngu: true } }) : null;
+        const bai_khac = Object.fromEntries((ds?.docs ?? []).filter((d) => (d.ngon_ngu === "en") === (nn === "en") && can.has(khoaTu(d.tu_khoa_chinh ?? ""))).map((d) => [khoaTu(d.tu_khoa_chinh ?? ""), d.tieu_de]));
+        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac });
+      },
+    },
+    {
+      // CMS-14: soạn bản nháp cho năm mới từ bài đang chạy (đổi năm, can chi, ngày âm; đánh dấu đoạn cần đọc). Không xuất bản.
+      path: "/:id/soan-ban-nam", method: "post",
+      handler: async (req) => {
+        if (!laNguoiViet(req)) return Response.json({ loi: "Chỉ ban biên tập." }, { status: 403 });
+        try {
+          return Response.json({ ok: true, ...(await soanBanNam(req.payload, req, String(req.routeParams?.id ?? ""))) });
+        } catch (e) {
+          if (!(e instanceof LoiSoanNam)) console.error("[cms] soạn bản năm", e);
+          return Response.json({ loi: e instanceof LoiSoanNam ? e.message : "Chưa soạn được, thử lại sau." }, { status: e instanceof LoiSoanNam ? 409 : 500 });
+        }
+      },
+    },
+    {
       // Nút "Kiểm trùng" trong khung Kiểm định: POST /api/bai-viet/kiem-trung {id?, tra_loi_nhanh, noi_dung, hoi_dap}.
       // Chỉ tài khoản phòng biên tập (không máy đọc). Bài nháp người khác không lộ tiêu đề (danhGiaTrung).
       path: "/kiem-trung", method: "post",
@@ -447,6 +505,14 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     {
       name: "kiem_dinh", type: "ui",
       admin: { position: "sidebar", components: { Field: "/components/KiemDinh#KiemDinh" } },
+    },
+    {
+      type: "ui", name: "google_bai",   // CMS-15: lượt hiện, lượt bấm, vị trí, câu tìm thật của bài
+      admin: { position: "sidebar", components: { Field: "/components/GoogleBai#GoogleBai" } },
+    },
+    {
+      type: "ui", name: "so_lieu_hop_bai",   // CMS-13: số liệu engine hợp với bài
+      admin: { position: "sidebar", components: { Field: "/components/SoLieuHopBai#SoLieuHopBai" } },
     },
     {
       name: "goi_y_lien_ket", type: "ui",

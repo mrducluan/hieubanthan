@@ -67,7 +67,7 @@ export default async function Page() {
       )} />
       <p className="eyebrow">Gói xem · bảng giá</p>
       <h1 className="mt-2 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">{h1}</h1>
-      <p className="mt-3 max-w-2xl text-fg-muted">
+      <p data-cms="loi_dan" className="mt-3 max-w-2xl text-fg-muted">
         {nd.dau.loiDan ?? `Mỗi gói là một bài luận giải viết riêng từ ngày giờ sinh của bạn. Lá số và ${mienPhi > 1 ? `${mienPhi} chương đầu` : "chương đầu"} luôn miễn phí: đọc thử, thấy đúng với mình rồi mới mở phần còn lại.`}
       </p>
       {!dangThu && (

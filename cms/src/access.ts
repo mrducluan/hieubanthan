@@ -75,12 +75,17 @@ const kem = (kq: boolean | Where, them: Where | null): boolean | Where =>
 
 export const daXuatBanHoacNoiBo: Access = ({ req }): boolean | Where => {
   const nn = locNgonNguWeb(req);
-  if (laNoiBo(req)) return kem(true, nn);
-  if (laCongTacVien(req)) return { or: [{ _status: { equals: "published" } }, cuaToi(req)] };
-  return kem({ _status: { equals: "published" } }, nn);
+  // Thùng rác: REST nhận ?trash=true từ bất kỳ ai → ngoài ban biên tập không bao giờ thấy bài đã bỏ (kể cả khoá Máy đọc).
+  if (laNguoiViet(req)) return true;
+  if (laNoiBo(req)) return kem({ deletedAt: { exists: false } }, nn);
+  if (laCongTacVien(req)) return { and: [{ deletedAt: { exists: false } }, { or: [{ _status: { equals: "published" } }, cuaToi(req)] }] };
+  return kem({ and: [{ _status: { equals: "published" } }, { deletedAt: { exists: false } }] }, nn);
 };
 /** Chuyên mục: ai cũng đọc được, web không nêu ngôn ngữ thì chỉ thấy chuyên mục tiếng Việt. */
 export const docChuyenMuc: Access = ({ req }) => kem(true, locNgonNguWeb(req));
+
+/** Cấu hình chung (menu, chân trang, banner…) vẫn có hiệu lực ngay khi Lưu, nhưng giữ 50 bản cũ để khôi phục ở tab "Phiên bản". */
+export const LICH_SU_CHUNG = { max: 50, drafts: false } as const;
 
 /** Tạo bài: ban biên tập + cộng tác viên, chỉ Chủ biên được tạo thẳng ở trạng thái xuất bản. */
 export const taoBai: Access = ({ req, data }) => {

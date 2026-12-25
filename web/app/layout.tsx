@@ -35,6 +35,7 @@ import { goiLd, ldToChuc, ldUngDung, ldWebsite, MO_TA_SITE, siteUrl, TEN_SITE } 
 import { ThongBaoSite } from "@/components/khung/ThongBaoSite";
 import "./globals.css";
 import { DaiXemNhap } from "@/components/cms/DaiXemNhap";
+import { gocCms } from "@/lib/csp";
 import { ChuChung } from "@/components/cms/ChuChung";
 import { chuChungCms } from "@/lib/cms";
 import { banTiengAnh, dangXemNhap } from "@/lib/noi-dung-trang";
@@ -118,7 +119,7 @@ export const viewport: Viewport = {
 
 /** ND-6: dải "đang xem bản nháp" khi bật chế độ nháp từ CMS. */
 async function XemNhap() {
-  return (await dangXemNhap()) ? <DaiXemNhap /> : null;
+  return (await dangXemNhap()) ? <DaiXemNhap gocCms={gocCms()} /> : null;
 }
 
 /** Menu bản Anh có năm (NAM-1) — một lượt đọc năm cho cả thanh trên và tab dưới trong cùng yêu cầu. */
@@ -137,6 +138,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // CSP-2: nonce của lượt tải (proxy.ts) — đọc header cũng khiến mọi trang render động, bắt buộc để nonce khớp từng lượt.
   const hd = await headers();
   const nonce = hd.get("x-nonce") ?? undefined;
+  const nhap = await dangXemNhap();   // CMS-10: đang xem nháp → không nạp thẻ đo lường
   // EN-ALL GĐ 1: /en → CÙNG khung với bản Việt (menu + menu con, thanh mảng, chân trang, hộp cookie, tab dưới) với chữ
   // tiếng Anh (lib/khung-en.ts) và chỉ các mục đã có bản Anh. Chưa có ở bản Anh: chữ CMS (dải thông báo, menu CMS — chờ
   // localization ở GĐ 10), Sao / ví / hộp nạp (mục 6.1: chưa có cổng thanh toán quốc tế), mời cài app (manifest bản Việt).
@@ -149,12 +151,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const hienThi = hd.get("x-duong-hien-thi") ?? "/en";
     const [banVietEn, chuChungEn] = await Promise.all([banVietTrangEn(hienThi), chuChungCms("en")]);
     return (
-      <html lang={langHtml(maNn)} suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
+      <html lang={langHtml(maNn)} suppressHydrationWarning data-xem-nhap={nhap || undefined} className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
         <DauXacMinh nonce={nonce} />
         <body><DuongKhungProvider>
-          <GtmNoScript />
+          {!nhap && <GtmNoScript />}
           <JsonLd data={goiLd(ldToChuc("en"), ldWebsite("en"))} />
           <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+          <Suspense fallback={null}><XemNhap /></Suspense>
           <NgonNguProvider ngonNgu="en" ma={maNn}>
             <ChuChung chu={chuChungEn}>
               <Suspense fallback={<ThanhTren muc={menuCho} banViet={{ cho: hienThi, ve: banVietEn }} />}>
@@ -174,10 +177,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </NgonNguProvider>
           <GhiGioiThieu />
           <GiamSat />
-          <GhiVaoTrang />
-          <DoLuongGoogle nonce={nonce} />
-          <MetaPixel nonce={nonce} />
-          <MetaPixelNoScript />
+          {!nhap && <GhiVaoTrang />}
+          {!nhap && <DoLuongGoogle nonce={nonce} />}
+          {!nhap && <MetaPixel nonce={nonce} />}
+          {!nhap && <MetaPixelNoScript />}
         </DuongKhungProvider></body>
       </html>
     );
@@ -193,10 +196,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const hrefEn = banTiengAnh(duongDangMo);
   const goiYEn = Boolean(hrefEn) && uuTien.startsWith("en") && !coTiengViet && !(await cookies()).get("hbt-goi-y-en");
   return (
-    <html lang="vi" suppressHydrationWarning className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
+    <html lang="vi" suppressHydrationWarning data-xem-nhap={nhap || undefined} className={`${display.variable} ${displayNghieng.variable} ${body.variable}`}>
       <DauXacMinh nonce={nonce} />
       <body><DuongKhungProvider>
-        <GtmNoScript />
+        {!nhap && <GtmNoScript />}
         {goiYEn && hrefEn && <GoiYTiengAnh href={hrefEn} />}
         {/* LANG-1: người đã bấm cờ EN từ lần trước — thẻ nổi chạy ở trình duyệt (HTML này được CDN cache chung). */}
         {hrefEn && <GoiYNgonNguDaChon href={hrefEn} />}
@@ -235,10 +238,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <DangKyApp />
         <CapNhatApp />
         <ThongBaoTrongApp />
-        <GhiVaoTrang />
-        <DoLuongGoogle nonce={nonce} />
-        <MetaPixel nonce={nonce} />
-        <MetaPixelNoScript />
+        {!nhap && <GhiVaoTrang />}
+        {!nhap && <DoLuongGoogle nonce={nonce} />}
+        {!nhap && <MetaPixel nonce={nonce} />}
+        {!nhap && <MetaPixelNoScript />}
       </DuongKhungProvider></body>
     </html>
   );

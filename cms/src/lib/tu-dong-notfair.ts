@@ -100,7 +100,7 @@ export async function tuDongNotFair(payload: Payload, req: PayloadRequest | unde
   const bat = bayGio();
   const ds = coNguon ? await dsNotFair() : [];
   // Bài đã có trong CMS (slug hoặc slug gốc nằm trong slug_cu) → bỏ, không gọi NotFair lại.
-  const da = !ds.length ? { docs: [] as unknown[] } : await payload.find({ collection: "bai-viet", draft: true, overrideAccess: true, depth: 0, pagination: false,
+  const da = !ds.length ? { docs: [] as unknown[] } : await payload.find({ collection: "bai-viet", draft: true, trash: true, overrideAccess: true, depth: 0, pagination: false,
     where: { or: [{ slug: { in: ds.map((p) => p.slug) } }, { slug_cu: { in: ds.map((p) => p.slug) } }] },
     select: { slug: true, slug_cu: true } as never });
   const co = new Set(da.docs.flatMap((d) => [String((d as { slug?: string }).slug ?? ""), ...(((d as { slug_cu?: string[] }).slug_cu) ?? [])]));
