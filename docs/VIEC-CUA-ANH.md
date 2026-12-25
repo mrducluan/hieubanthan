@@ -9,6 +9,14 @@
 ---
 
 
+## CMS-11 + CMS-12 (25/12/2026) — bàn làm việc, bản đồ từ khoá, khu quản trị
+
+- [ ] Vào CMS: đầu bảng điều khiển là danh sách việc cần làm. Làm từ trên xuống.
+- [ ] Mở **Bản đồ từ khoá** (menu trái): 11 bài đang cùng nhắm "tử vi", 7 bài "bát tự". Xem gợi ý, sửa nếu cần rồi bấm **Đổi**.
+- [ ] Bài "Sinh Con Năm 2026 Tháng Nào Đẹp?" sắp cũ: quyết cập nhật sang 2027 hay gộp.
+- [ ] Hẹn giờ thử một bài: bài lên trong khoảng 5 đến 15 phút sau giờ hẹn.
+- [ ] `/quan-tri/cai-dat`: sửa vài số rồi bấm một nút **Lưu** ở cuối nhóm.
+
 ## CMS-10 (25/12/2026) — màn hình sửa trang mới
 
 - [ ] Không cần đặt gì thêm: web dùng lại `CMS_URL`, `CMS_PREVIEW_SECRET`, `CMS_API_KEY` đang có. Nút "Xem trước" hiện chạy được thì khung xem trực tiếp cũng chạy.
@@ -22,7 +30,6 @@
 - [ ] Vào CMS → **Menu đầu trang** → tab **Phiên bản**: phải thấy một bản (trạng thái đang chạy). Lưu nhầm thì mở bản cũ, bấm khôi phục.
 - [ ] Xoá thử một bài nháp: bài vào **Thùng rác** (nút ở đầu danh sách Bài viết). Đừng tích ô xoá vĩnh viễn nếu còn muốn lấy lại.
 - [ ] Mở `/quan-tri/hoc`: khung "Lệch theo ngôn ngữ" không còn báo thiếu migration 0034.
-- [ ] Lịch xuất bản vẫn chạy một lần mỗi sáng (gói Vercel hiện tại). Muốn đúng giờ hơn thì bảo em nối GitHub Actions chạy mỗi giờ.
 
 ## MASTER-2 — chạy thử năm mảng kinh doanh (2026-12-24)
 
