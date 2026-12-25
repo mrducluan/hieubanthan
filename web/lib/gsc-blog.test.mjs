@@ -34,3 +34,19 @@ test("chọn mục Search Console: đặt nhầm địa chỉ thì lấy mục t
   assert.equal(chonMuc(co("sc-domain:vidu.vn"), D), null);
   assert.equal(chonMuc([{ siteUrl: D, permissionLevel: "siteUnverifiedUser" }], D), null);
 });
+
+test("IDX-1: phân loại trạng thái lập chỉ mục Google trả", async () => {
+  const { phanLoaiChiMuc, demChiMuc } = await import("./gsc-blog.ts");
+  const k = (coverageState, them = {}) => phanLoaiChiMuc({ inspectionResult: { indexStatusResult: { coverageState, ...them } } });
+  assert.equal(k("Submitted and indexed", { verdict: "PASS", lastCrawlTime: "2026-12-20T01:00:00Z" }).loai, "da_lap");
+  assert.equal(k("Crawled - currently not indexed", { verdict: "NEUTRAL" }).loai, "tai_chua_lap");
+  assert.equal(k("Discovered - currently not indexed").loai, "chua_tai");
+  assert.equal(k("URL is unknown to Google").loai, "chua_tai");
+  assert.equal(k("Page with redirect").loai, "chuyen_huong");
+  assert.equal(k("Duplicate, Google chose different canonical than user").loai, "trung");
+  assert.equal(k("Excluded by ‘noindex’ tag").loai, "chan");
+  assert.equal(k("Not found (404)").loai, "loi");
+  assert.equal(phanLoaiChiMuc({}).loai, "khac");
+  const d = demChiMuc({ "/blog/a": k("Submitted and indexed", { verdict: "PASS" }), "/blog/b": k("Discovered - currently not indexed") });
+  assert.deepEqual([d.tong, d.da_lap, d.chua_tai], [2, 1, 1]);
+});

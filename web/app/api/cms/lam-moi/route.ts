@@ -24,6 +24,7 @@ export async function POST(req: Request) {
   if (duong) revalidateTag(theTrang(duong), { expire: 0 });
   revalidatePath("/blog");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/sitemap-blog.xml");
   revalidatePath("/llms.txt");
   // BLOG-EN: blog tiếng Anh + sitemap riêng luôn đọc lại (danh sách bài Anh đổi theo mọi bài, kể cả bài Việt nối `ban_goc`).
   revalidatePath("/en/blog", "layout");

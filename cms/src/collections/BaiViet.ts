@@ -7,7 +7,7 @@ import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
 import { khoaTu } from "../lib/ban-lam-viec.ts";
 import { soCuaBai } from "../lib/google-bai.ts";
-import { docGoogle } from "../lib/google-may-chu";
+import { docChiMuc, docGoogle } from "../lib/google-may-chu";
 import {
   BlocksFeature, EXPERIMENTAL_TableFeature, FixedToolbarFeature, HeadingFeature, HorizontalRuleFeature,
   InlineToolbarFeature, LinkFeature, lexicalEditor, lexicalHTMLField,
@@ -25,8 +25,9 @@ import { kiemTrungSlugNgonNgu, NGON_NGU, slugTheoNgonNgu } from "../lib/slug";
 import { linkXemTruoc, webUrl } from "../lib/web";
 import { coKhoaNotFair, dsNotFair, nguonNotFair, nhapBaiNotFair } from "../lib/notfair";
 import { chuanHoaMotBai, chuanHoaTatCaNotFair, dsBaiNotFairCms } from "../lib/chuan-hoa-notfair";
-import { tuDongNotFair } from "../lib/tu-dong-notfair";
-import { docSuKien, dungBiMatRankYak, nhapBaiRankYak, tenHeader, tuDongRankYak, xuLyBaiRankYak } from "../lib/rankyak";
+import { dangLaiTheoNhip, tuDongNotFair } from "../lib/tu-dong-notfair";
+import { ngayNoiDungSua } from "../lib/noi-dung-sua.ts";
+import { baoDiaChi, docSuKien, dungBiMatRankYak, nhapBaiRankYak, tenHeader, tuDongRankYak, xuLyBaiRankYak } from "../lib/rankyak";
 import { after } from "next/server";
 import { dungBiMatChung } from "../lib/bi-mat-chung";
 
@@ -219,7 +220,11 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       handler: async (req) => {
         if (!dungBiMatChung(req.headers.get("x-cms-bi-mat"))) return Response.json({ loi: "Không có quyền" }, { status: 401 });
         try {
-          return Response.json({ ok: true, ...(await tuDongNotFair(req.payload, req)) });
+          const kq = await tuDongNotFair(req.payload, req);
+          // IDX-1: bài đã đạt nhưng bị cửa nhịp đăng giữ (NotFair + RankYak) → thử đăng lại, cũ nhất trước; bài RankYak thì báo địa chỉ về RankYak.
+          const dang_lai = await dangLaiTheoNhip(req.payload, req).catch(() => []);
+          for (const d of dang_lai) if (d.nguon === "rankyak" && d.rankyak_id != null) await baoDiaChi(d.rankyak_id, `${webUrl()}/blog/${d.slug}`).catch(() => false);
+          return Response.json({ ok: true, ...kq, dang_lai: dang_lai.map((d) => d.slug) });
         } catch (e) {
           return Response.json({ loi: (e as Error).message }, { status: 502 });
         }
@@ -370,7 +375,8 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         const ds = can.size ? await req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } }, { id: { not_equals: b.id } }] },
           limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tieu_de: true, tu_khoa_chinh: true, ngon_ngu: true } }) : null;
         const bai_khac = Object.fromEntries((ds?.docs ?? []).filter((d) => (d.ngon_ngu === "en") === (nn === "en") && can.has(khoaTu(d.tu_khoa_chinh ?? ""))).map((d) => [khoaTu(d.tu_khoa_chinh ?? ""), d.tieu_de]));
-        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac });
+        const chi_muc = (await docChiMuc({ hanMs: 3_000 }))?.[`${nn === "en" ? "/en" : ""}/blog/${b.slug}`] ?? null;   // IDX-1
+        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac, chi_muc });
       },
     },
     {
@@ -403,7 +409,9 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     beforeValidate: [chuanHoaTiengViet, tieuDeTam, slugTuTieuDe],
     beforeChange: [quyTrinhDuyet, ngayXuatBan, giuSlugCu, kiemTrungSlugNgonNgu("bai-viet"), goiYNguon, kiemDinhTruocKhiLuu,
       // CMS-4: vectơ từ khoá cho "bài liên quan theo nghĩa" (web xếp hạng bằng cosine + idf). Luôn tính lại khi lưu.
-      ({ data, originalDoc }) => ({ ...data, vecto: vectoBai({ ...(originalDoc ?? {}), ...data }) })],
+      ({ data, originalDoc }) => ({ ...data, vecto: vectoBai({ ...(originalDoc ?? {}), ...data }) }),
+      // IDX-1: ngày thân bài đổi lần cuối (lastmod / dateModified trên web) — lưu trường phụ thì giữ nguyên.
+      ({ data, originalDoc }) => ({ ...data, noi_dung_sua_luc: ngayNoiDungSua(data as Record<string, unknown>, originalDoc as Record<string, unknown> | undefined) })],
     afterChange: [lamMoiKhiDoiBai],
     afterDelete: [lamMoiKhiXoaBai],
   },
@@ -519,6 +527,7 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       admin: { position: "sidebar", components: { Field: "/components/GoiYLienKet#GoiYLienKet" } },
     },
     { name: "vecto", type: "json", admin: { hidden: true, readOnly: true } },
+    { name: "noi_dung_sua_luc", type: "date", admin: { hidden: true, readOnly: true } },
     {
       name: "tro_ly_ai", type: "ui",
       admin: { position: "sidebar", components: { Field: "/components/TroLyAI#TroLyAI" } },

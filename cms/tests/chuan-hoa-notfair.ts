@@ -1,6 +1,7 @@
 // BLOG-7 — tích hợp trên Postgres THẬT: chuẩn hoá SEO bài nguồn NotFair (đường dẫn không dấu + slug_cu, trường SEO,
 // ảnh nền sáng thay bìa tối, ảnh tóm tắt, bản NHÁP — bản xuất bản giữ nguyên tới khi bấm Xuất bản; chạy lại không đổi thêm).
 // Chạy: DATABASE_URI=postgres://…/cms_test npm run test:chuan-hoa   (script tự dọn dữ liệu nó tạo)
+process.env.NHIP_DANG_BAI_TUAN = "0";   // IDX-1: test này kiểm luật BLOG-10, không kiểm giới hạn số bài mỗi tuần (tests/rankyak.ts)
 import assert from "node:assert/strict";
 import { getPayload } from "payload";
 import sharp from "sharp";

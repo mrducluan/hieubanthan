@@ -14,7 +14,7 @@ export type BaiBlog = {
 
 export const tuCms = (b: BaiCmsTomTat): BaiBlog => ({
   slug: b.slug, tieuDe: b.tieu_de, moTa: b.mo_ta_ngan || b.meta?.description || null,
-  ngay: b.publishedAt ?? null, capNhat: b.updatedAt ?? null, anh: anhCms(b.anh_bia, "vua"), phut: null, nguon: "cms",
+  ngay: b.publishedAt ?? null, capNhat: b.noi_dung_sua_luc ?? b.updatedAt ?? null, anh: anhCms(b.anh_bia, "vua"), phut: null, nguon: "cms",
   // Canonical về trang khác (ý 6 BLOG-EN: bài trùng từ khoá trang kiến thức) → coi như noindex cho sitemap / RSS / llms.
   noindex: Boolean(b.noindex) || canonicalKhac(b), slugCu: b.slug_cu ?? [], loai: b.loai_bai ?? "bai_viet", mang: b.mang ?? null, chuyenMuc: cacChuyenMuc(b),
 });

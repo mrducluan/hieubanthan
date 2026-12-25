@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 // Chủ đề kiến thức → mảng bài CMS, suy từ trang công cụ của chủ đề (CHU_DE[x].mang) — thêm chủ đề không phải sửa ở đây.
 export const MANG_CONG_CU: Record<string, string> = {
   "/than-so": "than_so", "/hop-doi": "than_so", "/tu-vi": "tu_vi", "/bat-tu": "bat_tu", "/kinh-dich": "kinh_dich", "/phong-thuy": "phong_thuy",
+  "/nhan-tuong": "nhan_tuong", "/tarot": "tarot", "/chiem-tinh": "chiem_tinh",   // IDX-1: mảng đã có bài blog (BLOG-13)
 };
 
 // SEO-O: "Trả lời nhanh" cho trang cụm (GEO — câu AI trích đầu tiên). `{so}` = số trang của cụm (đếm từ engine).

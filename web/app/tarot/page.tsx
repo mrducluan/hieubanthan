@@ -15,5 +15,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <TrangCongCu duong={DUONG}><Tarot /></TrangCongCu>;
+  return <TrangCongCu duong={DUONG} mang="tarot"><Tarot /></TrangCongCu>;
 }

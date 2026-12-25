@@ -3,11 +3,24 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-25 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-25 (việc mới nhất ở ngay dưới — IDX-1; MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## IDX-1 (25/12/2026) — blog chưa được Google lập chỉ mục
+
+Báo cáo + lộ trình: `docs/AUDIT-INDEX-BLOG-2026-12.md`.
+
+- [ ] Deploy **CMS trước, rồi web** (CMS tự chạy 1 migration lúc build; thứ tự ngược lại cũng không vỡ). Không env bắt buộc.
+- [ ] Search Console → Sitemap → gửi `https://hieuban.com/sitemap-blog.xml`.
+- [ ] Ảnh anh gửi là địa chỉ CŨ có chữ "đ" (đã chuyển hướng). Bài thật: `/blog/cach-xem-tu-vi-lap-la-so-va-doc-12-cung-tung-buoc`.
+- [ ] Máy nay tự giữ nháp khi dưới 60 % bài vào chỉ mục hoặc tuần đã đủ 3 bài mới, và tự đăng lại khi đủ điều kiện. Nếu anh đã đặt `NOTFAIR_TU_XUAT_BAN=0` thì gỡ ra sau khi deploy.
+- [ ] Mở CMS (chờ khoảng 5 phút sau deploy): đầu bàn làm việc có dòng "Google đang giữ x / y bài blog". Nhắn em con số đó.
+- [ ] Làm theo bốn nhóm việc mới ở bàn làm việc; gộp cụm tuổi làm nhà / Kim lâu / Hoang ốc / Tam tai / xông đất trước 15/01/2027.
+- [ ] Chạy kế hoạch backlink 90 ngày trên Drive (đang 0 / 45). Đây là việc ảnh hưởng lớn nhất và em không làm thay được.
+- [ ] Ba việc ở mục 8 của báo cáo đã làm theo lời anh duyệt. Không muốn gọn sitemap tiếng Anh: đặt `SITEMAP_EN_GON=0` ở dự án web.
 
 ## CMS-15 (25/12/2026) — số Google trong từng bài viết
 

@@ -67,7 +67,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
   const coMoc = loaiO ? chenMocOTra(htmlGoc) : null;
   const html = coMoc ?? htmlGoc;
   const muaBai = keMua && keMua.daiTrongBai && baiThuocMua({ slug: bai.slug, tieuDe: bai.tieu_de, moTa: bai.mo_ta_ngan, the: bai.the }, keMua) ? keMua : null;
-  const xb = ngayIso(bai.publishedAt), sua = ngayIso(bai.updatedAt);
+  const xb = ngayIso(bai.publishedAt), suaLuc = bai.noi_dung_sua_luc ?? bai.updatedAt, sua = ngayIso(suaLuc);
   const coChuyenGiaNoiBo = ky && ky.n.slug && CHUYEN_GIA[ky.n.slug];
   const cm = cacChuyenMuc(bai)[0];
   const loai = bai.loai_bai ?? "bai_viet";
@@ -88,7 +88,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
           ...(anhOg ? { image: anhOg.src } : {}),
           inLanguage: "vi-VN",
           ...(bai.publishedAt ? { datePublished: bai.publishedAt } : {}),
-          dateModified: bai.updatedAt,
+          dateModified: suaLuc,
           mainEntityOfPage: urlDayDu(duong),
           author: ky ? ldNguoiCms(ky.n) : { "@id": `${siteUrl()}/#to-chuc` },
           ...(ky?.vai === "tham_dinh" ? { reviewedBy: ldNguoiCms(ky.n) } : {}),
@@ -131,7 +131,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-fg-faint">
         {xb && <span className="inline-flex items-center gap-1"><CalendarDays className="size-3.5" aria-hidden />
           Đăng <time dateTime={bai.publishedAt!}>{loai === "tin_tuc" ? `${gioVN(bai.publishedAt!)} · ` : ""}{ngayVN(xb)}</time></span>}
-        {sua && sua !== xb && <span>· Cập nhật <time dateTime={bai.updatedAt}>{ngayVN(sua)}</time></span>}
+        {sua && sua !== xb && <span>· Cập nhật <time dateTime={suaLuc}>{ngayVN(sua)}</time></span>}
         <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{phutDoc(bai.noi_dung_html)} phút đọc</span>
       </div>
       <NutChiaSeTrang tieuDe={bai.tieu_de} traLoi={bai.mo_ta_ngan} className="mt-4" />
