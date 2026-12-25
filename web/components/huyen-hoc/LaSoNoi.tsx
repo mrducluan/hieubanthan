@@ -79,7 +79,7 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
         <button ref={nut} type="button" data-testid={`la-so-noi-nut-${moDun}`} aria-label={chu.tieuDe} aria-haspopup="dialog"
           onClick={() => { setTt("gon"); ghi("chart_interacted", { mo_dun: moDun, kind: "la_so_noi_mo" }); }}
           className={cn("la-so-noi-nut fixed right-3 z-30 grid size-[3.75rem] place-items-center rounded-full border-2 border-gold/70 bg-[radial-gradient(circle_at_30%_25%,rgb(var(--gold)/0.35),rgb(var(--bg))_70%)] text-gold shadow-[0_10px_28px_-8px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none print:hidden sm:right-5",
-            "bottom-[calc(9.25rem+env(safe-area-inset-bottom))] md:bottom-6",
+            "bottom-[calc(9.25rem+env(safe-area-inset-bottom))] lg:bottom-6",
             an && "pointer-events-none scale-90 opacity-0")}
           tabIndex={an ? -1 : 0} aria-hidden={an || undefined}>
           {/* UX-GS3 — chuyển động (chỉ khi máy không bật giảm chuyển động, xem globals.css): vòng nét đứt quay chậm như
@@ -100,7 +100,7 @@ export function LaSoNoi({ moDun, Icon, chu, anTheoId, children, chan }: {
             className={cn("fixed z-[65] flex flex-col overflow-hidden border border-gold/40 bg-[rgb(var(--bg))] shadow-[0_24px_64px_-16px_rgb(0_0_0/0.85)] outline-none origin-bottom-right animate-[lsn-mo_240ms_cubic-bezier(0.2,0.9,0.3,1.1)] motion-reduce:animate-none print:hidden",
               to
                 ? "inset-0 sm:inset-4 sm:mx-auto sm:max-w-5xl sm:rounded-3xl"
-                : "inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] max-h-[min(72vh,36rem)] rounded-3xl sm:inset-x-auto sm:right-5 sm:w-[27rem] md:bottom-5")}>
+                : "inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] max-h-[min(72vh,36rem)] rounded-3xl sm:inset-x-auto sm:right-5 sm:w-[27rem] lg:bottom-5")}>
             <div className="flex items-center gap-2 border-b border-line/60 px-3 py-2.5 sm:px-4">
               <Icon className="size-4 shrink-0 text-gold" aria-hidden />
               <p id={idTieuDe} className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">{chu.tieuDe}</p>

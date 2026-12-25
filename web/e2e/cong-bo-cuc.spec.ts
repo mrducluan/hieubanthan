@@ -4,6 +4,8 @@
 //   3. tooltip    — bấm từng thuật ngữ trên lá số mẫu ở 360 / 390px: hộp giải nghĩa phải nằm trọn trong màn hình và
 //                   không bị khung cha cắt / nội dung khác che
 //                   (lỗi PR #449: lật trái/phải theo nửa màn hình vẫn tràn).
+//   4. thanh_dau  — 360 → 1280px, cả bản Việt và bản Anh: logo, từng mục menu, cụm nút bên phải không đè nhau, nhãn một dòng;
+//                   đủ menu máy tính HOẶC nút Menu + tab dưới (lỗi 25/12/2026: menu máy tính hiện từ 768px đè lên tên site).
 // Nợ cũ ghi theo trang trong e2e/no-bo-cuc.json, luật "bánh cóc": vượt sổ → đỏ; ít hơn sổ → cũng đỏ, đòi hạ sổ (sổ không
 // bao giờ rộng hơn thực tế). Nợ nào sửa ở PR nào thì ghi trong `_ghi_chu`.
 import { test, expect, type Page } from "@playwright/test";
@@ -81,6 +83,61 @@ for (const rong of RONG) {
     for (const duong of TRANG) {
       await moTrang(page, duong);
       loi.push(...soNo("ra_ngoai", `${rong} ${duong}`, await raNgoai(page), NO.ra_ngoai[`${rong} ${duong}`] ?? 0));
+    }
+    bao(loi);
+  });
+}
+
+const RONG_THANH_DAU = [360, 390, 768, 800, 900, 1000, 1009, 1023, 1024, 1100, 1279, 1280];
+
+/** Lỗi của thanh đầu trang: hai phần đè nhau, chữ tràn khỏi ô của nó, nhãn gãy dòng, trang cuộn ngang. */
+const loiThanhDau = (page: Page) => page.evaluate(() => {
+  const ds: string[] = [];
+  const dau = document.querySelector<HTMLElement>("[data-thanh-dau]");
+  if (!dau) return ["không thấy thanh đầu trang"];
+  const vw = document.documentElement.clientWidth;
+  if (document.documentElement.scrollWidth > vw) ds.push(`trang cuộn ngang ${document.documentElement.scrollWidth - vw}px`);
+  const hien = (el: Element) => el.getClientRects().length > 0;
+  const menu = dau.querySelector("[data-testid=menu-dau-trang]")!;
+  const nutMenu = dau.querySelector("[data-testid=nut-menu]")!;
+  const tab = document.querySelector("[data-thanh-duoi]")!;
+  const muc = Array.from(menu.children).filter(hien);
+  if (hien(menu) === hien(nutMenu) || hien(nutMenu) !== hien(tab)) ds.push("phải có đúng một trong hai: menu máy tính, hoặc nút Menu + tab dưới");
+  // Mép thật của CHỮ (không phải của ô): ô co lại thì chữ tràn ra ngoài mà khung ô vẫn không đè ai. Bỏ bảng menu con đang đóng.
+  const mep = (el: Element) => {
+    const o = el.getBoundingClientRect();
+    let trai = o.left, phai = o.right;
+    for (const c of Array.from(el.querySelectorAll("*"))) {
+      if (!hien(c) || c.closest("svg") !== null && c.tagName.toLowerCase() !== "svg") continue;
+      const r = c.getBoundingClientRect();
+      if (r.width < 2) continue;
+      trai = Math.min(trai, r.left); phai = Math.max(phai, r.right);
+    }
+    return { trai, phai, ten: (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 20) };
+  };
+  const hang = dau.firstElementChild!;
+  const phan = [hang.firstElementChild!, ...muc, hang.lastElementChild!].map(mep);
+  phan.forEach((p, i) => {
+    const truoc = phan[i - 1];
+    if (p.trai < 0 || p.phai > vw) ds.push(`"${p.ten}" ra ngoài màn hình [${Math.round(p.trai)}..${Math.round(p.phai)}]`);
+    if (truoc && p.trai < truoc.phai) ds.push(`"${truoc.ten}" đè "${p.ten}" ${Math.round(truoc.phai - p.trai)}px`);
+  });
+  for (const el of [hang.firstElementChild!.querySelector("span")!, ...muc.map((m) => (m.matches("a") ? m : m.querySelector("a")!))]) {
+    const chu = document.createRange();
+    chu.selectNodeContents(el);
+    if (new Set(Array.from(chu.getClientRects()).map((r) => Math.round(r.top))).size > 1) ds.push(`nhãn "${el.textContent}" gãy dòng`);
+  }
+  return ds;
+});
+
+for (const duong of ["/tu-vi", "/en/zi-wei-dou-shu"]) {
+  test(`cửa thanh đầu trang ${duong}: không đè nhau, nhãn một dòng ở mọi bề rộng`, async ({ page }) => {
+    await moTrang(page, duong);
+    await page.evaluate(() => document.fonts.ready);
+    const loi: string[] = [];
+    for (const rong of RONG_THANH_DAU) {
+      await page.setViewportSize({ width: rong, height: 800 });
+      loi.push(...(await loiThanhDau(page)).map((l) => `${rong}px: ${l}`));
     }
     bao(loi);
   });
