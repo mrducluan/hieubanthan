@@ -24,7 +24,7 @@ export function HoiDongYCookie() {
   if (!hien) return null;
   return (
     <div role="dialog" aria-live="polite" aria-label={k.cookie_hoi} data-testid="hoi-dong-y-cookie"
-      className="glass fixed inset-x-3 bottom-24 z-50 mx-auto max-w-xl rounded-2xl p-4 shadow-xl md:bottom-6">
+      className="glass fixed inset-x-3 bottom-24 z-50 mx-auto max-w-xl rounded-2xl p-4 shadow-xl lg:bottom-6">
       <div className="flex gap-3">
         <Cookie className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
         <p className="text-sm leading-relaxed text-fg-muted">
