@@ -1,6 +1,6 @@
 // CMS-15 — CMS hỏi số Search Console QUA web (GET {WEB_URL}/api/cms/google, bí mật chung CMS_WEBHOOK_SECRET): khoá Google chỉ nằm ở web.
 // Nhớ 1 giờ; lỗi chỉ nhớ 1 phút để vừa nối xong là thấy ngay.
-import type { BaoCaoGoogle } from "./google-bai.ts";
+import type { BaoCaoGoogle, ChiMuc } from "./google-bai.ts";
 import { webUrl } from "./web";
 
 export type KetQuaGoogle = { ok: true; du: BaoCaoGoogle } | { ok: false; chuaKetNoi: boolean; loi: string };
@@ -18,4 +18,23 @@ export async function docGoogle({ lamMoi = false, hanMs = 20_000 } = {}): Promis
   if (!kq.ok && nho?.kq.ok) kq = nho.kq;   // lỗi tạm thời: giữ số lần đọc trước (kỳ số ghi rõ trên màn hình)
   nho = { het: Date.now() + (kq.ok ? 3_600_000 : 60_000), kq };
   return kq;
+}
+
+// IDX-1 — trạng thái lập chỉ mục từng bài (web hỏi URL Inspection API, nhớ 12 giờ). Lượt đầu web có thể mất gần một phút nên bảng điều khiển
+// chỉ chờ ngắn: chưa có thì trả null (bàn làm việc dùng nhóm việc cũ), lượt mở sau có số.
+export type BangChiMuc = Record<string, ChiMuc>;
+let nhoCm: { het: number; du: BangChiMuc | null } | null = null;
+export async function docChiMuc({ hanMs = 6_000 } = {}): Promise<BangChiMuc | null> {
+  if (nhoCm && nhoCm.het > Date.now()) return nhoCm.du;
+  const bi = process.env.CMS_WEBHOOK_SECRET;
+  if (!bi || !process.env.WEB_URL) return null;
+  let du: BangChiMuc | null = null;
+  try {
+    const r = await fetch(`${webUrl()}/api/cms/google?chi_muc=1`, { cache: "no-store", headers: { "x-cms-bi-mat": bi }, signal: AbortSignal.timeout(hanMs) });
+    const j = r.ok ? ((await r.json()) as { ok: boolean; du?: BangChiMuc }) : null;
+    if (j?.ok && j.du && Object.keys(j.du).length) du = j.du;
+  } catch { /* web đang hỏi Google — lượt sau có */ }
+  if (!du && nhoCm?.du) du = nhoCm.du;
+  nhoCm = { het: Date.now() + (du ? 3_600_000 : 60_000), du };
+  return du;
 }

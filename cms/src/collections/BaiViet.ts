@@ -7,7 +7,7 @@ import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
 import { khoaTu } from "../lib/ban-lam-viec.ts";
 import { soCuaBai } from "../lib/google-bai.ts";
-import { docGoogle } from "../lib/google-may-chu";
+import { docChiMuc, docGoogle } from "../lib/google-may-chu";
 import {
   BlocksFeature, EXPERIMENTAL_TableFeature, FixedToolbarFeature, HeadingFeature, HorizontalRuleFeature,
   InlineToolbarFeature, LinkFeature, lexicalEditor, lexicalHTMLField,
@@ -370,7 +370,8 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         const ds = can.size ? await req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } }, { id: { not_equals: b.id } }] },
           limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tieu_de: true, tu_khoa_chinh: true, ngon_ngu: true } }) : null;
         const bai_khac = Object.fromEntries((ds?.docs ?? []).filter((d) => (d.ngon_ngu === "en") === (nn === "en") && can.has(khoaTu(d.tu_khoa_chinh ?? ""))).map((d) => [khoaTu(d.tu_khoa_chinh ?? ""), d.tieu_de]));
-        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac });
+        const chi_muc = (await docChiMuc({ hanMs: 3_000 }))?.[`${nn === "en" ? "/en" : ""}/blog/${b.slug}`] ?? null;   // IDX-1
+        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac, chi_muc });
       },
     },
     {

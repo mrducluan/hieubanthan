@@ -8,7 +8,7 @@
 // Kết quả cache 1 giờ (số liệu Google trễ 1–2 ngày, gọi dày không có ích, lại tốn hạn mức API).
 import { createSign } from "node:crypto";
 import { unstable_cache } from "next/cache";
-import { chonMuc, gomBlog, type BaoCaoBlog, type MucGsc } from "@/lib/gsc-blog";
+import { chonMuc, gomBlog, phanLoaiChiMuc, type BaoCaoBlog, type ChiMuc, type KetQuaKiemUrl, type MucGsc } from "@/lib/gsc-blog";
 import type { DongKiemChung } from "@/lib/kiem-chung";
 import type { SoPheuThe } from "@/lib/pheu-the";
 
@@ -82,16 +82,17 @@ export interface BaoCaoGsc {
 const GSC = () => `${process.env.GSC_API_URL || "https://www.googleapis.com"}/webmasters/v3/sites`;
 let mucNho: { muc: string; het: number } | null = null;
 /** Địa chỉ hỏi số, ở đúng mục mà tài khoản xem được (chonMuc). Không đọc được danh sách mục → dùng mục đã đặt như trước. */
-async function gscUrl(): Promise<string> {
-  const dat = process.env.GSC_SITE_URL?.trim() || "sc-domain:hieuban.com", url = (m: string) => `${GSC()}/${encodeURIComponent(m)}/searchAnalytics/query`;
-  if (mucNho && mucNho.het > Date.now()) return url(mucNho.muc);
+async function gscMuc(): Promise<string> {
+  const dat = process.env.GSC_SITE_URL?.trim() || "sc-domain:hieuban.com";
+  if (mucNho && mucNho.het > Date.now()) return mucNho.muc;
   const r = await fetch(GSC(), { cache: "no-store", signal: AbortSignal.timeout(15_000), headers: { authorization: `Bearer ${await tokenGoogle()}` } }).catch(() => null);
-  if (!r?.ok) return url(dat);
+  if (!r?.ok) return dat;
   const muc = chonMuc(((await r.json()) as { siteEntry?: MucGsc[] }).siteEntry ?? [], dat);
   if (!muc) throw new Error("Tài khoản dịch vụ chưa xem được hieuban.com trong Search Console. Thêm email ở dòng client_email của tệp khoá vào Cài đặt → Người dùng và quyền.");
   mucNho = { muc, het: Date.now() + 3_600_000 };
-  return url(muc);
+  return muc;
 }
+const gscUrl = async () => `${GSC()}/${encodeURIComponent(await gscMuc())}/searchAnalytics/query`;
 
 async function gsc(dimensions: string[], rowLimit: number): Promise<DongGsc[]> {
   const j = await goiGoogle<{ rows?: DongGsc[] }>(
@@ -124,6 +125,25 @@ async function gscBlogTho(): Promise<BaoCaoBlog> {
     ...(blog ? { dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/blog/" }] }] } : {}) })).rows ?? [];
   const [nay, truoc, cap] = await Promise.all([hoi(["page"], 29, 2, true), hoi(["page"], 57, 30, true), hoi(["query", "page"], 29, 2, false)]);
   return gomBlog(nay, truoc, cap, { tu: doiNgay(29), den: doiNgay(2) });
+}
+
+/** IDX-1: hỏi Google trạng thái lập chỉ mục của TỪNG bài blog đang cho index (URL Inspection API, hạn mức 2.000 lượt / ngày / mục →
+ *  nhớ 12 giờ, tối đa 300 bài mỗi lượt, 6 lượt hỏi cùng lúc). Bài hỏi lỗi thì bỏ qua bài đó, không làm hỏng cả bảng. */
+async function chiMucBlogTho(): Promise<Record<string, ChiMuc>> {
+  const [muc, { dsBaiCms }] = await Promise.all([gscMuc(), import("@/lib/cms")]);
+  const goc = "https://hieuban.com", ds = (await dsBaiCms()).filter((b) => !b.noindex && (!b.canonical || b.canonical.replace(/^https:\/\/(www\.)?hieuban\.com/, "") === `/blog/${b.slug}`)).slice(0, 300);
+  const api = `${process.env.GSC_KIEM_URL || "https://searchconsole.googleapis.com"}/v1/urlInspection/index:inspect`;
+  const ra: Record<string, ChiMuc> = {};
+  let i = 0, loiDau: unknown = null;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (i < ds.length) {
+      const duong = `/blog/${ds[i++]!.slug}`;
+      try { ra[duong] = phanLoaiChiMuc(await goiGoogle<KetQuaKiemUrl>(api, { inspectionUrl: goc + duong, siteUrl: muc, languageCode: "en-US" })); }
+      catch (e) { loiDau ??= e; }
+    }
+  }));
+  if (!Object.keys(ra).length && loiDau) throw loiDau;
+  return ra;
 }
 
 async function baoCaoGscTho(): Promise<BaoCaoGsc> {
@@ -403,8 +423,8 @@ async function baoCaoPosthogTho(): Promise<BaoCaoPosthog> {
 // ------------------------------------------------------------------ cache + kết quả an toàn
 export type KetQua<T> = { ok: true; du: T } | { ok: false; chuaKetNoi: boolean; loi: string };
 
-export function anToan<T>(f: () => Promise<T>, khoa: string) {
-  const c = unstable_cache(f, [khoa], { revalidate: 3600 });
+export function anToan<T>(f: () => Promise<T>, khoa: string, giay = 3600) {
+  const c = unstable_cache(f, [khoa], { revalidate: giay });
   return async (): Promise<KetQua<T>> => {
     try { return { ok: true, du: await c() }; } catch (e) {
       return { ok: false, chuaKetNoi: e instanceof ChuaKetNoi, loi: e instanceof Error ? e.message : "Lỗi không rõ." };
@@ -417,3 +437,4 @@ export const baoCaoGsc = anToan(baoCaoGscTho, "qt-gsc");
 export const baoCaoGa4 = anToan(baoCaoGa4Tho, "qt-ga4");
 export const baoCaoPosthog = anToan(baoCaoPosthogTho, "qt-posthog");
 export const gscBlog = anToan(gscBlogTho, "cms-gsc-blog");
+export const chiMucBlog = anToan(chiMucBlogTho, "cms-gsc-chi-muc", 43_200);

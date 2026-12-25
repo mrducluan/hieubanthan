@@ -28,7 +28,7 @@ export default async function Page() {
   const { ngonNgu } = await ngonNguMayChu(), { c: t, p: tp, en } = chuNamTuoi(ngonNgu);
   const c = taoChu(CHU_SAO_HAN, en ? null : nd.chu, ngonNgu);
   return (
-    <TrangCongCu duong={ND_SAO_HAN.duong}>
+    <TrangCongCu duong={ND_SAO_HAN.duong} mang="xem_ngay">
       <div className="mx-auto max-w-3xl">
         <TieuDeTrang nho={en ? c("dau.nhan_tren") : CHU_SAO_HAN["dau.nhan_tren"]!.mac_dinh} lon={t("sh.h1")}
           mo_ta={t("sh.loi_dan")} />

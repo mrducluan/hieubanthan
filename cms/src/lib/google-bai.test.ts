@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chuTuKhoa, gomCau, nhanXet, soCuaBai, viecGoogle, viTriTrongBai, type BaoCaoGoogle, type CauTim, type TrangGoogle } from "./google-bai.ts";
+import { chuTuKhoa, gomCau, nhanXet, soCuaBai, tomChiMuc, viecGoogle, viTriTrongBai, type BaoCaoGoogle, type ChiMuc, type CauTim, type TrangGoogle } from "./google-bai.ts";
 
 const DEN = "2026-12-23";
 const s = (hien: number, bam: number, vi_tri: number, cau: CauTim[] = [], truoc: TrangGoogle["truoc"] = null): TrangGoogle => ({ hien, bam, vi_tri, truoc, cau });
 const c = (tu: string, hien: number, vi_tri = 5, x: Partial<CauTim> = {}): CauTim => ({ tu, hien, bam: 0, vi_tri, ...x });
 const bai = (x = {}) => ({ slug: "so-7", ngon_ngu: "vi" as const, tu_khoa_chinh: "số chủ đạo 7", ngay_dang: "2026-09-01", ...x });
-const ma = (b: ReturnType<typeof bai>, so: TrangGoogle | null) => nhanXet(b, so, DEN).map((x) => x.ma);
+const ma = (b: ReturnType<typeof bai>, so: TrangGoogle | null, cm?: ChiMuc) => nhanXet(b, so, DEN, cm).map((x) => x.ma);
 
 test("ít bấm: chỉ nói khi đủ số; số nhỏ thì nhận là còn ít", () => {
   assert.deepEqual(ma(bai(), s(400, 1, 6)), ["it_bam"]);
@@ -52,4 +52,18 @@ test("bàn làm việc: mỗi bài một việc, nặng trước; bài có bản
   const v = viecGoogle([b(1), b(2), b(3, { nhap_cho: true }), b(4, { noindex: true }), b(5)], bc);
   assert.deepEqual(v.map((x) => [x.ma, x.muc.map((m) => m.ten)]), [["gg_it_bam", ["Bài 2", "Bài 1"]], ["gg_chua_hien", ["Bài 5"]]]);
   assert.match(v[0]!.vi_sao, /tới 23\/12/);
+});
+test("IDX-1: bài không hiện lần nào → nói theo trạng thái lập chỉ mục Google trả", () => {
+  const cm = (loai: "da_lap" | "tai_chua_lap" | "chua_tai" | "chuyen_huong", lan_tai: string | null = "2026-12-01T03:00:00Z") => ({ loai, chu: "Page with redirect", lan_tai, canonical_google: null });
+  assert.deepEqual(ma(bai(), null, cm("tai_chua_lap")), ["tai_chua_lap"]);
+  assert.deepEqual(ma(bai(), null, cm("chua_tai", null)), ["chua_tai"]);
+  assert.deepEqual(ma(bai({ ngay_dang: "2026-12-15" }), null, cm("chua_tai", null)), ["it_so"]);   // bài mới: chưa tải là bình thường
+  assert.deepEqual(ma(bai(), null, cm("da_lap")), ["lap_khong_hien"]);
+  assert.deepEqual(ma(bai(), null, cm("chuyen_huong")), ["chi_muc_loi"]);
+  assert.deepEqual(ma(bai(), s(900, 0, 6), cm("da_lap")), ["it_bam"]);   // bài đang có số: trạng thái chỉ mục không chen vào
+  const b = (id: number) => ({ id, slug: `b${id}`, tieu_de: `Bài ${id}`, ngon_ngu: "vi" as const, dang_chay: true, nhap_cho: false, so_nguon: 1, tu_khoa_chinh: `k${id}`, ngay_dang: "2026-09-01" });
+  const v = viecGoogle([b(1), b(2), b(3)], { tu: "", den: DEN, trang: {} }, { "/blog/b1": cm("tai_chua_lap"), "/blog/b2": cm("chua_tai", null) });
+  assert.deepEqual(v.map((x) => [x.ma, x.so]), [["gg_tai_chua_lap", 1], ["gg_chua_tai", 1], ["gg_chua_hien", 1]]);
+  assert.deepEqual(tomChiMuc({ a: cm("da_lap"), b: cm("chua_tai"), c: cm("chuyen_huong") }), { tong: 3, da_lap: 1, tai_chua_lap: 0, chua_tai: 1, khac: 1 });
+  assert.equal(tomChiMuc({}), null);
 });
