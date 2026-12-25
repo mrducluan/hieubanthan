@@ -4,6 +4,7 @@ import type { CauSachXua } from "@/components/huyen-hoc/SachXuaNoi";
 
 import { duongTheoLuot, ganNgonNgu } from "@/lib/engine-ngon-ngu";
 import type { TenHien } from "@/lib/ten-hien";
+import { duoiLichViet } from "@/lib/duoi-lich";
 import { banAnhRewrite, banViet, banVietCuaTrang, tachDuong } from "@/lib/duong-en";
 import { unstable_noStore as noStore } from "next/cache";
 import type { MinhHoaDuLieu } from "@/components/minh-hoa/MinhHoa";
@@ -231,6 +232,8 @@ export async function slugViCua(loai: LoaiTrang, slugEn: string): Promise<string
  *  riêng trang con của cụm kiến thức mở bản Anh qua rewrite thì đổi slug Anh → slug Việt (mục lục bản Anh của engine) để link
  *  không đi qua 308. Trang khác: không gọi engine. */
 export async function banVietTrangEn(duongEn: string): Promise<string> {
+  const lich = /^\/en\/auspicious-dates\/([^/?#]+)$/.exec(duongEn);
+  if (lich) { const d = duoiLichViet(lich[1]!); return d ? `/xem-ngay-tot/${d}` : "/xem-ngay-tot"; }
   const vi = banVietCuaTrang(duongEn);
   const rawVi = banViet(duongEn) ?? vi;
   const [p] = tachDuong(rawVi);

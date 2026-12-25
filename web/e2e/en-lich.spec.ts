@@ -8,7 +8,7 @@ import { CHU_HOM_NAY_UI } from "../lib/chu/hom-nay";
 import { CHU_HOM_NAY, CHU_XEM_NGAY, CHU_DOI_LICH } from "../lib/chu/cong-cu";
 import { khoaThieuEn } from "../lib/chu-trang";
 import { SO_TRANG_EN } from "../lib/so-trang-en";
-import { CAP_DUONG } from "../lib/duong-en";
+import { CAP_DUONG, banVietCuaTrang } from "../lib/duong-en";
 import { docDuongEn, duoiEn, docDuong, homNayVN, congNgay } from "../lib/hoang-lich";
 import { HO_SO_MAU, napHoSo } from "./_hoso";
 
@@ -96,6 +96,26 @@ test.describe("catalog lịch + Hôm nay bản Anh", () => {
     expect(docDuongEn("2026-13")).toBeNull();
     expect(docDuong("2026-11")).toBeNull();
     for (const s of ["2026-11-16", "2026-11", "weddings-2026-12", "buying-a-car-2027-01"]) expect(duoiEn(docDuongEn(s)!)).toBe(s);
+    // Nút đổi ngôn ngữ phía trình duyệt: ngày giữ nguyên, tháng / việc về trang chính (nối thẳng đuôi Anh từng ra 404).
+    expect(banVietCuaTrang("/en/auspicious-dates/2026-11-16")).toBe("/xem-ngay-tot/2026-11-16");
+    for (const s of ["2026-11", "weddings-2026-12"]) expect(banVietCuaTrang(`/en/auspicious-dates/${s}`)).toBe("/xem-ngay-tot");
+  });
+  test("link sang bản Việt trong HTML máy chủ của trang tháng / việc và link tháng ở trang năm: 200, không chuyển hướng", async ({ request }) => {
+    test.setTimeout(120_000);
+    const y = Number(homNayVN().slice(0, 4)) + 1;
+    for (const [trang, mau] of [
+      [`/en/auspicious-dates/${y}-02`, /href="(\/xem-ngay-tot\/[^"#?]+)"/g],
+      [`/en/auspicious-dates/weddings-${y}-03`, /href="(\/xem-ngay-tot\/[^"#?]+)"/g],
+      [`/en/year/${y}`, /href="(\/en\/auspicious-dates\/[^"#?]+)"/g],
+      [`/en/year/${y}/cuoi-hoi`, /href="(\/en\/auspicious-dates\/[^"#?]+)"/g],
+    ] as const) {
+      const r = await request.get(trang, { headers: { accept: "text/html" } });
+      expect(r.status(), trang).toBe(200);
+      const link = [...new Set([...(await r.text()).matchAll(mau)].map((m) => m[1]!))];
+      expect(link.length, trang).toBeGreaterThan(0);
+      if (trang.startsWith("/en/auspicious")) expect(link, trang).toContain(`/xem-ngay-tot/${trang.includes("weddings") ? `cuoi-hoi-thang-3-${y}` : `thang-2-${y}`}`);
+      for (const l of link.slice(0, 3)) expect((await request.get(l, { maxRedirects: 0 })).status(), `${trang} → ${l}`).toBe(200);
+    }
     expect(duoiEn(docDuong("cuoi-hoi-thang-12-2026")!)).toBe("weddings-2026-12");
   });
 });

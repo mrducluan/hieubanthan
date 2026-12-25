@@ -6,7 +6,7 @@
 // + các phái ĐANG DÙNG (chip) + một dòng nhắc chỉ khi đổi phái làm khác kết quả của chính người xem. Bấm cả hàng để mở.
 // Phần mở nằm sẵn trong HTML (thuộc tính `hidden`, không gỡ khỏi DOM) — bot đọc được, mở/đóng không giật trang.
 // Giải thích từng dòng gập sau "Khác nhau thế nào?" trừ dòng `noiBat` (dòng đó luôn hiện, màu trăng).
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { ChevronDown, Info, Layers } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -73,6 +73,11 @@ export function KhungPhai({ moTa, children, testId, tomTat, nhac, tieuDe: tieuDe
   const datMo = (v: boolean) => { setMoTrong(v); doiMo?.(v); };
   const id = useId();
   const vungId = `${testId}-chon`;
+  // Tới bằng link "#truong-phai…" (form hồ sơ, trang Sinh ở nước ngoài) → mở sẵn khung.
+  useEffect(() => {
+    if (location.hash === `#${testId}`) datMo(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ xét một lần lúc khung hiện ra
+  }, [testId]);
 
   if (!tomTat) {
     return (

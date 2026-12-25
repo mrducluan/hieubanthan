@@ -4,6 +4,7 @@ import { fetchSao } from "@/lib/sao-client";
 import { ghiLuot, type LuotHoi } from "@/lib/hoi-mang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
+import { CuonToiNeo } from "@/components/khung/CuonToiNeo";
 import { useRouter } from "next/navigation";
 import { Hash, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -346,6 +347,7 @@ export function ThanSo() {
     : t("phai.goi_y_pitago");
   return (
     <div className="space-y-14">
+      <CuonToiNeo giu />
       <HeroSoChuDao
         t={t} en={en} nhanTren={c("ket_qua.nhan_tren")} tenChinh={kq.ten_chinh}
         ngaySinhHien={ngaySinhHien} tenLech={kq.tom_tat_do_tin}
