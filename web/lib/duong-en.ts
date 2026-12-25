@@ -6,6 +6,7 @@
 // của từng trang kiến thức do engine sinh (`slug_en`) → trang truyền qua `duoi` khi dựng link; chiều ngược lại trang Việt
 // nhận slug Anh từ URL và hỏi engine (giai đoạn 2).
 import bang from "./duong-en.json";
+import { duoiLichViet } from "./duoi-lich";
 
 export type NgonNgu = "vi" | "en";
 export interface CapDuong { vi: string; en: string; mo: boolean; rieng?: boolean; la?: boolean }
@@ -124,6 +125,9 @@ export function banVietCuaTrang(duongEn: string): string {
   // BLOG-EN: bài / chủ đề / chuyên mục tiếng Anh có slug RIÊNG (không dịch được sang slug Việt) → về /blog; bài có bản Việt
   // tự khai hreflang nên nút đổi ngôn ngữ đi đúng bài trước khi tới đây.
   if (p === "/en/blog" || p.startsWith("/en/blog/")) return "/blog";
+  // Trang ngày / tháng / việc của Xem ngày tốt: đuôi URL hai ngôn ngữ khác nhau (nối thẳng đuôi Anh → 404 ở bản Việt).
+  const lich = /^\/en\/auspicious-dates\/([^/]+)$/.exec(p);
+  if (lich) { const d = duoiLichViet(lich[1]!); return d ? `/xem-ngay-tot/${d}${sau}` : "/xem-ngay-tot"; }
   return banViet(p + sau) ?? "/";
 }
 
