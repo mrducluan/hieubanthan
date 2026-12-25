@@ -1,6 +1,7 @@
 // HL-1 — kiểu dữ liệu + đọc phía máy chủ cho "Xem ngày tốt". Engine tính mọi thứ (trực, hoàng đạo, nghi/kỵ, giờ…),
 // web chỉ hiển thị. Bản công khai (không ngày sinh) đọc bằng GET để cache; bản cá nhân đi qua /api/lich/*.
 import { duongTheoLuot } from "@/lib/engine-ngon-ngu";
+import { SLUG_VIEC_EN } from "@/lib/duoi-lich";
 import { unstable_noStore as noStore } from "next/cache";
 import type { DiemKhac } from "@/lib/truong-phai";
 
@@ -187,10 +188,6 @@ export const duongThang = (nam: number, thang: number, en = false) =>
 // "2026-11", việc trong tháng "weddings-2026-11". Proxy đưa nguyên đuôi sang trang Việt; trang đọc bằng `docDuongEn` khi lượt
 // tải là bản Anh (đuôi Việt "thang-11-2026" ở bản Anh → 308 về đuôi Anh; đuôi Anh ở bản Việt → 404).
 export const GOC_EN = "/en/auspicious-dates";
-export const SLUG_VIEC_EN: Readonly<Record<ViecSeo["ma"], string>> = {
-  cuoi_hoi: "weddings", khai_truong: "business-opening", nhap_trach: "moving-in", dong_tho: "breaking-ground",
-  xuat_hanh: "travel", mua_xe: "buying-a-car",
-};
 const RE_THANG_EN = /^(\d{4})-(\d{2})$/;
 const RE_VIEC_EN = /^([a-z-]+)-(\d{4})-(\d{2})$/;
 /** Đuôi URL bản Anh → cùng kiểu kết quả `docDuong`. Sai dạng → null. */

@@ -45,7 +45,7 @@ export default async function Page(p: P) {
   const tieuDe = c("dau.tieu_de", bien);
   // Năm âm {n} trải từ tháng Tết (năm n) tới tháng 1 năm n + 1 — lối sang ngày tốt cưới hỏi 12 tháng dương lịch từ tháng Tết.
   const t0 = Number(d.tet.slice(5, 7));
-  const thang = Array.from({ length: 12 }, (_, i) => { const k = t0 - 1 + i; const y = n + Math.floor(k / 12), m = (k % 12) + 1; return { y, m, href: L(duongViecThang("cuoi-hoi", y, m)) }; })
+  const thang = Array.from({ length: 12 }, (_, i) => { const k = t0 - 1 + i; const y = n + Math.floor(k / 12), m = (k % 12) + 1; return { y, m, href: duongViecThang("cuoi-hoi", y, m, en) }; })
     .filter((x): x is { y: number; m: number; href: string } => Boolean(x.href));
   return (
     <div className="mx-auto max-w-3xl">

@@ -9,6 +9,7 @@ import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CuonToiNeo } from "@/components/khung/CuonToiNeo";
 import {
   ArrowDown, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, Compass,
   Download, Layers, MessageCircleQuestion, Moon, ScrollText, Sparkles, TableProperties,
@@ -94,7 +95,7 @@ export function BatTu() {
   const [loiAnh, setLoiAnh] = useState<string | null>(null);
   const [moChiTiet, setMoChiTiet] = useState(false);
   useEffect(() => {
-    try { if (localStorage.getItem(KHOA_CHI_TIET) === "1" || location.hash === "#la-so-chi-tiet") setMoChiTiet(true); } catch { /* bỏ qua */ }
+    try { if (localStorage.getItem(KHOA_CHI_TIET) === "1" || ["#la-so-chi-tiet", "#truong-phai-bat-tu"].includes(location.hash)) setMoChiTiet(true); } catch { /* bỏ qua */ }
   }, []);
   const doiChiTiet = () => setMoChiTiet((v) => {
     try { localStorage.setItem(KHOA_CHI_TIET, v ? "0" : "1"); } catch { /* chế độ riêng tư */ }
@@ -136,6 +137,7 @@ export function BatTu() {
   return (
     <TenHienProvider ten={[ls?.ten_hien, lnDung?.ten_hien]}>
     <div>
+      <CuonToiNeo giu />
       {dau}
 
       <section aria-label={cb("aria.tu_tru")} className="space-y-4">

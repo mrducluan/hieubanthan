@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { giuNeo } from "@/lib/cuon-neo";
 
 export interface MucCongCuTuVi {
   id: string;
@@ -40,20 +41,29 @@ export function HopCongCuTuVi({
     }
     setDangMo((hien) => (hien === m.id && !cuon ? null : m.id));
     if (cuon) {
-      requestAnimationFrame(() => khungRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      // NEO-1: tới đúng dòng công cụ và giữ ở đó khi bài luận phía trên còn đang tải.
+      requestAnimationFrame(() => { const el = document.getElementById(m.id) ?? khungRef.current; if (el) giuNeo(el); });
     }
   };
 
   // Hỗ trợ mở thẳng từ URL hash (#hop-tham, #dinh-gio, #phi-hoa, #nhip-3-thang).
   useEffect(() => {
-    const checkHash = () => {
-      const h = window.location.hash.replace(/^#/, "");
+    const moTheo = (h: string) => {
       const m = muc.find((x) => x.id === h);
       if (m) kichHoat(m, true);
     };
+    const checkHash = () => moTheo(window.location.hash.replace(/^#/, ""));
+    // Link menu "/tu-vi#hop-tham" bấm khi ĐANG ở /tu-vi: Next đổi URL bằng pushState, không phát hashchange → đọc neo từ link.
+    const bam = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || !a.hash || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      moTheo(a.hash.slice(1));
+    };
+    document.addEventListener("click", bam);
     checkHash();
     window.addEventListener("hashchange", checkHash);
-    return () => window.removeEventListener("hashchange", checkHash);
+    return () => { window.removeEventListener("hashchange", checkHash); document.removeEventListener("click", bam); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ theo danh sách id công cụ
   }, [khoaIds]);
 
