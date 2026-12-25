@@ -27,7 +27,7 @@ export function GoiYNgonNguDaChon({ href }: { href: string }) {
   const dong = () => { try { sessionStorage.setItem(KHOA_AN, "1"); } catch { /* bỏ qua */ } setHien(false); };
   return (
     <div role="region" aria-label="English edition" lang="en" data-testid="goi-y-ngon-ngu-nho"
-      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full border border-gold/40 bg-surface/95 py-1.5 pl-3 pr-1.5 text-sm text-fg shadow-lg backdrop-blur md:bottom-6">
+      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full border border-gold/40 bg-surface/95 py-1.5 pl-3 pr-1.5 text-sm text-fg shadow-lg backdrop-blur lg:bottom-6">
       <CoAnh />
       <a href={href} hrefLang="en" className="font-medium text-gold underline-offset-4 hover:underline"
         onClick={() => { try { localStorage.setItem(KHOA_NGON_NGU, "en"); } catch { /* bỏ qua */ } ghi("chart_interacted", { kind: "goi_y_ngon_ngu_nho_bam" }); }}>Continue in English →</a>

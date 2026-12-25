@@ -135,7 +135,7 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
           );
         })}
       </ul>
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 md:bottom-3 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur">
+      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 lg:bottom-3 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur">
         <p className="text-sm text-fg-muted" data-testid="chon-tom-tat">{chon.length || soCung || soDuong
           ? t.da_chon(chon.length, soCung, soDuong)
           : t.cham_van}</p>

@@ -187,7 +187,7 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
         </fieldset>
       </div>
 
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur md:bottom-3">
+      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-bg/95 p-3 backdrop-blur lg:bottom-3">
         <p className="text-sm text-fg-muted" data-testid="ct-tay-tom-tat">{so ? t.da_chon_tay(so) : t.chon_tay}</p>
         {so > 0 && (
           <button type="button" onClick={() => doi(RONG)} className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-line px-3 text-sm">

@@ -1,7 +1,7 @@
 "use client";
 // Menu đầu trang — mục cha + menu con quản lý ở CMS "Menu đầu trang" (lib/cms.ts menuDauTrangCms); CMS chưa nối / lỗi
-// → MENU_DAU_TRANG trong code. Máy tính: thanh trên, mục có menu con mở bảng thả xuống (rê chuột, bấm mũi tên, hoặc
-// Tab + Enter; Esc / bấm ra ngoài để đóng). Điện thoại: tab dưới (mục chọn "Hiện ở tab dưới", tối đa 5) + nút "Menu"
+// → MENU_DAU_TRANG trong code. Máy tính (từ lg = 1024px; hẹp hơn thì sáu mục tiếng Việt không đủ chỗ cạnh logo): thanh trên, mục có menu con mở bảng thả xuống (rê chuột, bấm mũi tên, hoặc
+// Tab + Enter; Esc / bấm ra ngoài để đóng). Điện thoại + máy tính bảng: tab dưới (mục chọn "Hiện ở tab dưới", tối đa 5) + nút "Menu"
 // ở góc phải mở toàn bộ menu (kể cả menu con và mục không có ở tab dưới, vd Blog).
 // Bốn trung tâm Bản thân · Hợp đôi · Huyền học · Tài khoản là "nhà" dễ nhận ra (docs/THIET-KE-UI.md §5) — mặc định giữ.
 import { useEffect, useRef, useState } from "react";
@@ -62,12 +62,12 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
     <div ref={goc} className="relative" onMouseEnter={() => setRe(true)} onMouseLeave={() => setRe(false)}
       onBlur={(e) => { if (!goc.current?.contains(e.relatedTarget as Node | null)) setMo(false); }}>
       <div className={cn(
-        "flex items-center rounded-full text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg",
+        "flex items-center whitespace-nowrap rounded-full text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg",
         on && "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)] hover:text-jade",
       )}>
-        <Link href={m.href} aria-current={on ? "page" : undefined} className="py-2.5 pl-4 pr-1">{m.ten}</Link>
+        <Link href={m.href} aria-current={on ? "page" : undefined} className="py-2.5 pl-2.5 xl:pl-4 xl:pr-1">{m.ten}</Link>
         <button ref={nut} type="button" aria-expanded={mo} aria-controls={id} aria-label={k.mo_menu_con(m.ten)}
-          onClick={() => (bam ? setMo(false) : setBam(true))} className="grid min-h-10 place-items-center rounded-full pl-0.5 pr-3">
+          onClick={() => (bam ? setMo(false) : setBam(true))} className="grid min-h-10 place-items-center rounded-full pl-0.5 pr-2 xl:pr-3">
           <ChevronDown className={cn("size-3.5 transition-transform", mo && "rotate-180")} aria-hidden />
         </button>
       </div>
@@ -99,7 +99,7 @@ function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string 
   return (
     <>
       <button type="button" onClick={() => setMo(true)} aria-label={k.mo_menu} aria-haspopup="dialog" aria-expanded={mo} data-testid="nut-menu"
-        className="grid size-11 place-items-center rounded-full text-fg-muted hover:bg-surface-2/60 hover:text-fg md:hidden">
+        className="grid size-11 place-items-center rounded-full text-fg-muted hover:bg-surface-2/60 hover:text-fg lg:hidden">
         <Menu className="size-5" aria-hidden />
       </button>
       <Sheet open={mo} onOpenChange={setMo}>
@@ -160,11 +160,11 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
   return (
     <header data-thanh-dau className="glass-chrome vach-sang sticky top-0 z-40 border-b">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6">
-        <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5" aria-label={k.ve_trang_chu}>
+        <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5 lg:shrink-0" aria-label={k.ve_trang_chu}>
           <Logo className="h-7 w-auto transition-transform duration-500 group-hover:scale-105" />
           <span className="whitespace-nowrap font-serif text-xl tracking-tight">{k.ten_site}</span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex" aria-label={k.dieu_huong} data-testid="menu-dau-trang">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label={k.dieu_huong} data-testid="menu-dau-trang">
           {muc.map((m, i) => {
             const on = i === sang;
             return m.con.length ? <MucCoCon key={i} m={m} on={on} i={i} /> : (
@@ -173,7 +173,7 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
                 href={m.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg",
+                  "whitespace-nowrap rounded-full px-2.5 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg xl:px-4",
                   on && "bg-jade/15 text-jade shadow-[inset_0_0_0_1px_rgb(var(--jade)/0.32)] hover:text-jade",
                 )}
               >
@@ -185,8 +185,8 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {/* LANG-1: cờ VI | EN ở cả hai bản; đích = trang tương đương. Điện thoại: chỉ cờ của ngôn ngữ sẽ chuyển tới. */}
           <DoiNgonNgu gon ngonNgu={ngonNgu} href={hrefNgonNgu} />
-          {/* Sáng/tối: từ md ở thanh trên; điện thoại nằm trong bảng menu. */}
-          <NutDoiChuDe en={ngonNgu === "en"} className="max-md:hidden" />
+          {/* Sáng/tối: từ lg ở thanh trên; hẹp hơn thì nằm trong bảng menu. */}
+          <NutDoiChuDe en={ngonNgu === "en"} className="max-lg:hidden" />
           <MenuDiDong muc={muc} hrefNgonNgu={hrefNgonNgu} />
         </div>
       </div>
@@ -203,7 +203,7 @@ export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
   return (
     <nav
       data-thanh-duoi
-      className="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1 lg:hidden"
       aria-label={k.dieu_huong}
     >
       <ul
