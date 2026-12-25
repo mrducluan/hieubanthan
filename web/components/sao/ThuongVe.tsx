@@ -58,7 +58,7 @@ export function ThuongVe() {
   if (!cau) return null;
   return (
     <div role="status" data-testid="thuong-ve"
-      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-2xl border border-gold/50 bg-surface/95 p-4 shadow-card backdrop-blur-md md:bottom-6">
+      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-2xl border border-gold/50 bg-surface/95 p-4 shadow-card backdrop-blur-md lg:bottom-6">
       <div className="flex items-start gap-3">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold"><Sparkles className="size-5" aria-hidden /></span>
         <p className="flex-1 text-sm text-fg">{cau}</p>
