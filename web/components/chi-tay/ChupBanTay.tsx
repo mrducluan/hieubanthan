@@ -93,6 +93,8 @@ interface SoSanhHaiTayApi {
   /** MASTER-1: lời nhắc của engine "số đo trên ảnh còn phụ thuộc góc chụp" — trước đó web hiện "Tương đồng ~n %" mà bỏ lời này. */
   luu_y?: string;
   do_tin?: string;
+  /** TON-1: số đo của TỪNG tay đặt cạnh nhau (engine trả, web chỉ vẽ bảng). */
+  bang?: { ma: string; ten: string; trai: number; phai: number }[];
 }
 interface LuanGiaiHaiTayApi {
   tay_trai?: TomTatMotTayApi | null;
@@ -934,6 +936,27 @@ export function ChupBanTay() {
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{soSanh.nhan_xet}</p>
                 {soSanh.luu_y && <p className="mt-1.5 text-xs leading-relaxed text-fg-faint" data-testid="ct-so-sanh-luu-y">{soSanh.luu_y}</p>}
+                {soSanh.bang && soSanh.bang.length > 0 && (
+                  <table className="mt-3 w-full text-left text-xs" data-testid="ct-bang-hai-tay">
+                    <caption className="sr-only">{chu.so_sanh}</caption>
+                    <thead>
+                      <tr className="text-fg-faint">
+                        <th scope="col" className="py-1.5 pr-2 font-normal">{chu.bang_so_do}</th>
+                        <th scope="col" className="w-16 py-1.5 text-right font-normal">{chu.nut_tay.trai}</th>
+                        <th scope="col" className="w-16 py-1.5 text-right font-normal">{chu.nut_tay.phai}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {soSanh.bang.map((d) => (
+                        <tr key={d.ma} className="border-t border-line/50">
+                          <th scope="row" className="py-1.5 pr-2 font-normal text-fg-muted">{d.ten}</th>
+                          <td className="py-1.5 text-right tabular-nums text-fg">{d.trai.toFixed(2)}</td>
+                          <td className="py-1.5 text-right tabular-nums text-fg">{d.phai.toFixed(2)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
                 <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
                     <span className="text-fg-faint">{chu.nut_tay.trai}</span>

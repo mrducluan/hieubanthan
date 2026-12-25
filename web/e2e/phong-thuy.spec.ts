@@ -95,6 +95,10 @@ test("Huyền Không: năm 2008, toạ Tý → Song tinh đáo hướng, Thất 
   // DUYET-10b: bàn lập theo vận xây (8), sao + Thành Môn đọc theo vận đang đi (9). Nhà 2008 toạ Tý: lúc xây có Chính
   // Thành Môn ở Tốn, sang vận 9 không còn cung dùng được — web nói cả hai, không để người đọc tưởng cổng Tốn còn dùng.
   await expect(ban.getByTestId("hk-van-nay")).toContainText("Nay đang là vận 9");
+  // TON-1: nhà xây vận 8, nay vận 9 → engine nói hai sao 9 đang ở phía nào (web chỉ vẽ).
+  await expect(ban.getByTestId("hk-van-doi")).toContainText("Từ năm 2024 đã sang vận 9");
+  await expect(ban.getByTestId("hk-van-doi-huong")).toContainText("Sao 9 chủ về tiền bạc, công việc đang ở phía Đông Bắc");
+  await expect(ban.getByTestId("hk-van-doi-son")).toContainText("phía Bắc");
   await expect(ban.getByTestId("hk-thanh-mon")).not.toContainText("dùng được trong vận 8");
   await expect(ban.getByTestId("hk-thanh-mon-luc-xay")).toContainText("Lúc xây (vận 8): Chính Thành Môn tại Tốn");
 });

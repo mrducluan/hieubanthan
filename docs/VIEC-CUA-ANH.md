@@ -3,7 +3,7 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-2; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
@@ -29,6 +29,15 @@
       - **Chân dung "Một câu hỏi, hai lá số trả lời"**: chương đọc miễn phí "Công việc & tiền" có hai câu, chương trả Sao bốn
         câu. Muốn chương miễn phí không có câu nào: đặt `HAI_LA_TOI_DA["cong_viec_tien"] = 0` trong `chan_dung_tong_hop.py`.
       - Sổ nháp, form đội ngũ, form người được mời không còn ngày sinh mẫu; link hợp đôi quan hệ sếp có nút "Ai là sếp?".
+## TON-1 — ba việc tồn + đọc duyệt các câu KB mới (2026-12-24)
+
+- [ ] Deploy **engine trước web** (web cũ bỏ qua trường mới; engine cũ thì ba khối mới tự ẩn).
+- [ ] Mở `/phong-thuy`, lập bàn Huyền Không cho nhà xây trước 2024: dưới dòng "Nay đang là vận 9" có khối nói hai sao 9 đang ở phía nào.
+- [ ] Mở `/chi-tay`, chụp hai bàn tay: khối so sánh có bảng ba dòng số đo, hai cột Trái / Phải.
+- [ ] Mở `/nhan-tuong`, đo ảnh rồi xem bài đọc: dưới dáng mặt có "Số đo trên ảnh bạn vừa dùng" (ba vạch trán / mày–mũi / mũi–cằm).
+- [ ] Lời mới của khối vận (`phongthuy_huyen_khong.json → van_doi`, vi + en) do em viết và tự duyệt theo lời anh giao; anh muốn đọc thì ở đó.
+- [x] Câu `chi_tay.so_sanh.can_xung` (vi + en): anh duyệt 2026-12-24, đã bỏ vế "bản tính và cách hành động khá nhất quán" —
+      hai tay của hầu hết mọi người đều đo giống nhau nên vế ấy gần như ai cũng nhận. Nay chỉ nói hai tay cân xứng, cùng nhóm.
 
 ## D3 — bước ngoặt đổi giai đoạn, chạm vào sao, hai lá số giống và khác (2026-12-24)
 
@@ -41,8 +50,8 @@
 ## ANH-THAT — ảnh mặt + ảnh bàn tay thật, tự phóng vùng đo (2026-12-24)
 
 - [ ] Deploy **engine trước web** (web mới gửi thêm `chan_toc_may`; engine cũ bỏ qua nên không vỡ).
-- [ ] Đọc ba câu mới trong `engine/app/kb/data/tuong_do_anh_kb.json` (+ `en/`): `chi_tay.so_sanh.chuyen_dich`,
-      `chi_tay.so_sanh.lech_nhe`, `nhan_tuong.canh_bao_chan_toc`. Em viết, chưa ai đọc duyệt.
+- [x] Đọc ba câu mới trong `engine/app/kb/data/tuong_do_anh_kb.json` (+ `en/`): `chi_tay.so_sanh.chuyen_dich`,
+      `chi_tay.so_sanh.lech_nhe`, `nhan_tuong.canh_bao_chan_toc` — anh giao em đọc và duyệt 2026-12-24 (TON-1): giữ nguyên cả ba.
 - [ ] Quyết: câu so hai bàn tay nay KHÔNG còn nói "bạn đã chủ động rèn luyện" khi tỉ lệ hai tay lệch nhau (lý do: xương
       hai tay một người gần bằng nhau, chênh là do góc chụp). Khung Tiên Thiên / Hậu Thiên vẫn giữ. Anh muốn giữ lời cũ thì báo em.
 - [ ] Muốn chỉnh ngưỡng "ngón ngắn", "cằm nhọn", "đầu mũi nhọn" cho sát người thật: cần ảnh của khoảng 20–30 người
@@ -63,13 +72,13 @@
 ## MASTER-1 — chạy thử năm mảng, sửa sáu lỗi, nối dữ kiện ra giao diện (2026-12-24)
 
 - [ ] **Deploy engine trước, rồi web.** Không migration, không env mới. `ENGINE_VERSION` lên 0.1.12.
-- [ ] Đọc hai câu KB mới của cục "ngoài bốn cục (bàn thế quái)" ở `engine/app/kb/data/phongthuy_huyen_khong.json` → `cuc.ngoai_bon_cuc` (em viết, chưa ai duyệt).
+- [x] Đọc hai câu KB mới của cục "ngoài bốn cục (bàn thế quái)" — anh giao em đọc và duyệt 2026-12-24 (TON-1): sửa một chỗ tối nghĩa ở bản Việt ("không cùng về" → "không sao nào về"), bản Anh giữ.
 - [ ] Mở `/phong-thuy` với nhà của anh: bàn Huyền Không màu sao theo vận 9; bấm một ô thấy lĩnh vực, mười năm tới, đặt nước, chăm nhà.
 - [ ] Mở `/kinh-dich`, gieo một quẻ: khung Lục Hào có "Hào đại diện cho việc bạn hỏi"; cuối bài có link sang trang quẻ.
 - [x] Siết luật chấm mức Lục Hào — anh duyệt 2026-12-24, em đã làm theo Tăng San Bốc Dịch (MASTER-1b; sau MASTER-1c: 5,5 % quẻ đổi mức, chi tiết ở `docs/soat/2026-12-master-1.md`).
 - [x] Các đề xuất còn tồn — em đã làm ở MASTER-1c (sao tháng từng phía, hộp Lập xuân năm tới, dải ba cách đọc quẻ, lá của ngày theo lĩnh vực, năm cột ngũ hình, Lục Hào thêm tuyệt / hoá mộ / hoá tuyệt / hoá phá).
 - [ ] Mở `/phong-thuy`, bấm một ô trên bàn Huyền Không: có "Ba tháng tới ở phía này". Mở `/tarot`, lật lá của ngày: có từ khoá + các nút lĩnh vực.
-- [ ] Còn lại chưa làm: hai tay cạnh nhau (chỉ tay) và số đo ảnh trong bài Nhân tướng — cần ảnh thật để thử; khối "cục lúc xây ↔ vận đang đi" cho nhà ở — cần lời KB mới.
+- [x] Hai tay cạnh nhau, số đo ảnh trong bài Nhân tướng, khối "cục lúc xây ↔ vận đang đi" cho nhà ở — đã làm ở TON-1.
 - [ ] Phần đo chỉ tay trên ảnh em chưa thử được (máy phiên không có ảnh bàn tay thật) — nhờ anh thử trên điện thoại.
 ## RIÊNG-2 — bài Tử vi không tự nói ngược (đợt 1, 2026-12-24)
 

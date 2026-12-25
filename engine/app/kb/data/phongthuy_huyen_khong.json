@@ -23,7 +23,7 @@
       "goi_y": "Phía sau nên có khoảng thoáng, sân sau hoặc cửa phụ; phía trước giữ gọn."
     },
     "ngoai_bon_cuc": {
-      "y": "Bàn thế quái này không rơi vào bốn cục thường gặp: hai sao mạnh nhất của vận lúc xây không cùng về phía cửa hay phía lưng nhà. Không vì thế mà nhà kém; đọc từng phía theo cặp sao của chính phía đó.",
+      "y": "Bàn thế quái này không rơi vào bốn cục thường gặp: trong hai sao mạnh nhất của vận lúc xây, không sao nào về phía cửa hay phía lưng nhà. Không vì thế mà nhà kém; đọc từng phía theo cặp sao của chính phía đó.",
       "goi_y": "Xem ô nào đang có sao mạnh của vận hiện tại rồi dùng phía đó cho lối đi, phòng hay ngồi; phía có cặp sao cần chủ động thì giữ gọn và yên."
     }
   },
@@ -3185,5 +3185,15 @@
       "nguon": "Tăng Quảng Thẩm Thị Huyền Không Học (1933, Quyển 3)",
       "y_doi_thuong": "Xem phong thủy phải linh hoạt, kết hợp cả hình thế không gian lẫn lý khí — không máy móc rập khuôn, và gốc rễ bền lâu nhất vẫn là giữ nếp sống thiện lành."
     }
+  },
+  "van_doi": {
+    "mau": "Bàn sao của nhà lập theo vận {van_xay}, lúc nhà được xây. Từ năm {nam_dau} đã sang vận {van}, nên hai sao mạnh nhất lúc này là hai sao số {van}. Cục ghi ở trên là thế của nhà lúc xây; còn hằng ngày nên dùng phía nào thì xem ngay dưới đây.",
+    "huong_phia": "Sao {van} chủ về tiền bạc, công việc đang ở phía {phuong}. Phía này hợp làm lối đi lại chính, phòng khách, chỗ cả nhà hay qua lại; giữ sáng và thoáng.",
+    "huong_giua": "Sao {van} chủ về tiền bạc, công việc đang ở giữa nhà. Giữ khoảng giữa nhà thoáng, sáng, ít đồ đạc.",
+    "son_phia": "Sao {van} chủ về người ở, sức khoẻ đang ở phía {phuong}. Phía này hợp làm phòng ngủ, chỗ ngồi lâu; giữ yên, ít xáo trộn.",
+    "son_giua": "Sao {van} chủ về người ở, sức khoẻ đang ở giữa nhà. Giữ khoảng giữa nhà gọn, yên, không để lối đi cắt ngang chỗ nghỉ.",
+    "luu_y": "Đây là cách dùng nhà đang có cho hợp vận, không cần đập sửa hay đổi cửa. Phía nào năm nay có sao nên giữ yên thì vẫn giữ yên trước.",
+    "chung_phia": "Cả hai sao {van} cùng ở phía {phuong}. Phía này vừa cần sáng, thoáng cho việc và tiền, vừa cần yên cho người ở: hợp làm phòng khách hay phòng sinh hoạt chung, tránh để thành kho hoặc lối xe ra vào ồn.",
+    "chung_giua": "Cả hai sao {van} cùng ở giữa nhà. Giữ khoảng giữa nhà sáng, gọn và yên."
   }
 }
