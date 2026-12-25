@@ -4,8 +4,8 @@
 // trang kiến thức có slug riêng cũng tới đúng). Cờ vẽ SVG nội dòng (không ảnh ngoài, hợp CSP, sắc nét mọi cỡ) — emoji cờ
 // không hiện trên Windows. Cờ Anh = Union Jack (ký hiệu quen của "English"), chữ "EN" đi kèm để không ai hiểu là "chỉ nước Anh".
 // Điện thoại (thanh trên, `gon`): chỉ hiện ô của ngôn ngữ SẼ chuyển tới — đỡ chật thanh đầu trang 360px.
-import { usePathname } from "next/navigation";
 import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { useDuongKhung } from "./DuongKhung";
 import { capCuaVi, type NgonNgu } from "@/lib/duong-en";
 import { cn } from "@/lib/utils";
 
@@ -80,6 +80,6 @@ export function DoiNgonNgu({ ngonNgu, href, gon = false, className }: {
 
 /** Chân trang (server component không biết đường dẫn): bản Việt tự suy trang Anh từ URL đang mở; bản Anh nhận `banViet`. */
 export function DoiNgonNguChan({ ngonNgu, banViet }: { ngonNgu: NgonNgu; banViet?: string }) {
-  const hien = usePathname() ?? "/";
+  const hien = useDuongKhung();
   return <DoiNgonNgu ngonNgu={ngonNgu} href={ngonNgu === "en" ? banViet ?? "/" : banAnhAnToan(hien)} />;
 }

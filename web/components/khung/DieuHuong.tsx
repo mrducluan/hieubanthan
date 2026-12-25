@@ -17,14 +17,15 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
+import { useDuongKhung } from "./DuongKhung";
 import { DoiNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
 import { CHU_KHUNG } from "@/lib/khung-en";
 import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
-/** Đường dẫn đang mở để so khớp mục menu: bản Việt nguyên `usePathname()`; bản Anh đổi về URL Anh (mục menu bản Anh đã là
+/** Đường dẫn đang mở để so khớp mục menu: bản Việt nguyên đường dẫn (`useDuongKhung()`); bản Anh đổi về URL Anh (mục menu bản Anh đã là
  *  URL Anh; trang Việt được rewrite cũng về đúng URL Anh của nó). */
 export function useDuongSo(): string {
-  const path = usePathname() ?? "/";
+  const path = useDuongKhung();
   const { ngonNgu } = useNgonNgu();
   return ngonNgu === "en" ? duongEnDeSo(path) : path;
 }
@@ -152,7 +153,7 @@ function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string 
  *  chỉ dùng khi đúng trang đang mở — chuyển trang phía trình duyệt thì quay về suy theo bảng (nút còn đọc hreflang của trang). */
 export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[]; banViet?: { cho: string; ve: string } }) {
   const so = useDuongSo();
-  const hien = usePathname() ?? "/";
+  const hien = useDuongKhung();
   const { ngonNgu } = useNgonNgu();
   const k = CHU_KHUNG[ngonNgu];
   const sang = mucDangO(so, muc);
