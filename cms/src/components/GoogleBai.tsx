@@ -4,10 +4,10 @@
 import { useAllFormFields, useDocumentInfo, useForm } from "@payloadcms/ui";
 import { useEffect, useMemo, useState } from "react";
 import { docLexical } from "../kiem-dinh/kiem-dinh";
-import { khoaTu } from "../lib/ban-lam-viec.ts";
+import { duongMoiBai, khoaTu } from "../lib/ban-lam-viec.ts";
 import { chuTuKhoa, nhanXet, viTriTrongBai, type TrangGoogle } from "../lib/google-bai.ts";
 
-type Tra = { so?: TrangGoogle | null; tu?: string; den?: string; slug?: string; ngay_dang?: string; bai_khac?: Record<string, string>; chua_dang?: boolean; chua_noi?: boolean; loi?: string };
+type Tra = { doc_luc?: string; so?: TrangGoogle | null; tu?: string; den?: string; slug?: string; slug_cu?: string[] | null; ngay_dang?: string; bai_khac?: Record<string, string>; chua_dang?: boolean; chua_noi?: boolean; loi?: string };
 const CHO = { dau_de: "ở tiêu đề", trong_bai: "có trong bài", chua: "chưa có" } as const;
 const vt = (n: number) => n.toLocaleString("vi", { maximumFractionDigits: 1 });
 const ngay = (s = "") => s.split("-").reverse().slice(0, 2).join("/");
@@ -46,9 +46,9 @@ export function GoogleBai() {
   const than_ = () => {
     if (!d) return <p>Đang hỏi Google…</p>;
     if (d.loi) return <p>{d.chua_noi ? "Chưa nối Google Search Console. " : ""}{d.loi} <button type="button" onClick={() => { setD(null); setLan(lan + 1); }}>Đọc lại</button></p>;
-    const b = { slug: d.slug ?? "", ngon_ngu: nn, tu_khoa_chinh: khoa, ngay_dang: d.ngay_dang }, duong = `${nn === "en" ? "/en" : ""}/blog/${d.slug}`;
+    const b = { slug: d.slug ?? "", ngon_ngu: nn, tu_khoa_chinh: khoa, ngay_dang: d.ngay_dang, slug_cu: d.slug_cu };
     const s = d.so, nx = nhanXet(b, s ?? null, d.den ?? "");
-    const giu = (tu: string) => { const x = d.bai_khac?.[khoaTu(tu)]; return x ? `bài “${x}”` : chuTuKhoa(tu, nn, duong); };
+    const giu = (tu: string) => { const x = d.bai_khac?.[khoaTu(tu)]; return x ? `bài “${x}”` : chuTuKhoa(tu, nn, duongMoiBai(b)); };
     const dat = (tu: string) => { dispatch({ type: "UPDATE", path: "tu_khoa_chinh", value: tu, initialValue: tu }); setModified(true); setDoi(tu); moO("field-tu_khoa_chinh"); };
     const so = (ten: string, nay: string, truoc?: string) => <div><strong>{nay}</strong><span>{ten}</span>{truoc !== undefined && <small>trước đó {truoc}</small>}</div>;
     return (
@@ -74,7 +74,8 @@ export function GoogleBai() {
           })}</ul>
           {s.cau.length > 6 && <button type="button" onClick={() => setHet(!het)}>{het ? "Thu gọn" : `Xem thêm ${s.cau.length - 6} câu`}</button>}
         </>}
-        <p className="hbt-gg-chan">Search Console {ngay(d.tu)} tới {ngay(d.den)}. Google giấu những câu ít người gõ nên danh sách có thể thiếu.</p>
+        <p className="hbt-gg-chan">Search Console {ngay(d.tu)} tới {ngay(d.den)}. Google giấu những câu ít người gõ nên danh sách có thể thiếu.
+          {d.doc_luc && ` Đọc lúc ${new Date(d.doc_luc).toLocaleString("vi", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "numeric" })}.`}</p>
       </>
     );
   };

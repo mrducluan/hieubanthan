@@ -9,6 +9,11 @@
 ---
 
 
+## CMS-16 (25/12/2026) — sửa sau lượt soát ba PR
+
+- [ ] Bấm "Soạn bản 2027" cho bài "Sinh con năm 2026" (nay an toàn): đọc 5 chỗ có dấu "[Cần đọc lại cho 2027: …]" (dấu đầu bài liệt kê các câu máy chỉ đổi số năm), sửa rồi xoá dấu; bảng "trước → sau" nằm ở ô Ghi chú của Chủ biên.
+- [ ] Nếu bàn làm việc CMS có việc "Lịch hẹn không chạy được" thì mở bài, sửa lỗi ghi ở đó rồi xuất bản hoặc hẹn lại.
+
 ## CMS-15 (25/12/2026) — số Google trong từng bài viết
 
 - [x] Nối Google: khoá đã đặt, GA4 đã ra số (25/12/2026).

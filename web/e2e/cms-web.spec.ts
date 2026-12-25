@@ -2,7 +2,7 @@
 // và các route nhận tín hiệu từ CMS từ chối khi sai bí mật. Không cần CMS chạy (luồng đầy đủ: cms/e2e).
 import { test, expect } from "@playwright/test";
 import { duongBlog, gopBaiBlog, slugChuan, slugTuUrl, type BaiBlog } from "../lib/blog-gop";
-import { chuoiTruyVan, docPhamVi, maXemTruoc, soKhop, taoPhamVi } from "../lib/cms";
+import { chuoiTruyVan, docPhamVi, maXemTruoc, soKhop, taoPhamVi, themPhamVi } from "../lib/cms";
 import { htmlSangMd, locHtmlCms } from "../lib/cms-html";
 
 test.beforeAll(() => {
@@ -126,11 +126,20 @@ test("truy vấn REST kiểu Payload + mã xem trước so thời gian hằng", 
   expect(maXemTruoc("so-7", 2_000_000_000, "")).toBeNull();
   // SEC-2: cookie phạm vi — đúng mục, sai chữ ký / hết hạn → null
   const v = taoPhamVi("bai:so-7", 2_000_000_000, "bi-mat")!;
-  expect(docPhamVi(v, "bi-mat", 1_900_000_000_000)).toBe("bai:so-7");
-  expect(docPhamVi(v, "bi-mat", 2_000_000_001_000)).toBeNull();
+  expect(docPhamVi(v, "bi-mat", 1_900_000_000_000)).toEqual(["bai:so-7"]);
+  expect(docPhamVi(v, "bi-mat", 2_000_000_001_000)).toEqual([]);
   const gia = v.split(".").slice(0, 2).join(".") + "." + Buffer.from("bai:so-8").toString("base64url");
-  expect(docPhamVi(gia, "bi-mat", 1_900_000_000_000)).toBeNull();
-  expect(docPhamVi(v, "khoa-khac", 1_900_000_000_000)).toBeNull();
+  expect(docPhamVi(gia, "bi-mat", 1_900_000_000_000)).toEqual([]);
+  expect(docPhamVi(v, "khoa-khac", 1_900_000_000_000)).toEqual([]);
+  // Hai tab: mở trang thứ hai không làm mất trang thứ nhất; phần giả mạo ghép vào thì chỉ phần đó bị bỏ; giữ tối đa 6 trang.
+  const luc = 1_900_000_000_000, het = 1_900_003_600, hai = themPhamVi(v, "trang:/tu-vi", het, "bi-mat", luc)!;
+  expect(docPhamVi(hai.v, "bi-mat", luc)).toEqual(["bai:so-7", "trang:/tu-vi"]);
+  expect(docPhamVi(`${gia}~${hai.v}`, "bi-mat", luc)).toEqual(["bai:so-7", "trang:/tu-vi"]);
+  expect(docPhamVi(hai.v, "bi-mat", 1_900_003_601_000)).toEqual(["bai:so-7"]);   // mỗi phần hết hạn riêng
+  expect(docPhamVi(themPhamVi(hai.v, "bai:so-7", het, "bi-mat", luc)!.v, "bi-mat", luc)).toEqual(["trang:/tu-vi", "bai:so-7"]);
+  let c: string | null = null;
+  for (let i = 0; i < 9; i++) c = themPhamVi(c, `trang:/t${i}`, het, "bi-mat", luc)!.v;
+  expect(docPhamVi(c, "bi-mat", luc)).toEqual([3, 4, 5, 6, 7, 8].map((i) => `trang:/t${i}`));
 });
 
 test("route từ CMS: sai bí mật bị từ chối; /blog vẫn chạy khi chưa có CMS", async ({ request, page }) => {

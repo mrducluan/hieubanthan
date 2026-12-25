@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { banDoTuKhoa, goiYTuKhoa, namCu, viecCanLam, type BaiTom } from "./ban-lam-viec.ts";
+import { banDoTuKhoa, chuCuaTuKhoa, goiYTuKhoa, namCu, tuDungTen, tuKhoaBan, viecCanLam, type BaiTom } from "./ban-lam-viec.ts";
 
 const b = (id: number, x: Partial<BaiTom> = {}): BaiTom => ({ id, slug: `bai-${id}`, tieu_de: `Bài số ${id}`, ngon_ngu: "vi", dang_chay: true, nhap_cho: false,
   so_nguon: 1, tu_khoa_chinh: `từ khoá ${id}`, trang_thai_duyet: "da_duyet", ...x });
@@ -53,4 +53,30 @@ test("CMS-14: bài ghi lệch ngày tháng âm; bài nên chèn số liệu (đ�
   const vcd = { tieu_de: "Mệnh vô chính diệu là gì", mang: "tu_vi" };
   assert.match(v([b(1, vcd)], "nen_chen")[0]!.phu!, /16,4%/);
   assert.equal(v([b(1, { ...vcd, so_lieu: ["vo-chinh-dieu"] }), b(2, { ...vcd, mo_dau: "Khoảng 16,4% lá số" })], "nen_chen").length, 0);
+});
+
+test("CMS-16: trang trụ giữ cả biến thể chỉ khác từ đệm / thứ tự; câu có thêm ý thì không", () => {
+  for (const t of ["tử vi", "Xem Tử vi online miễn phí", "lá số tử vi trọn đời", "tử vi lá số"]) assert.equal(chuCuaTuKhoa(t, "vi"), "/tu-vi", t);
+  for (const t of ["tử vi tuổi tý", "tử vi có đúng không", "sao cự môn ở mệnh"]) assert.equal(chuCuaTuKhoa(t, "vi"), null, t);
+  assert.equal(chuCuaTuKhoa("free bazi calculator online", "en"), "/en/bazi"); assert.equal(chuCuaTuKhoa("bazi calculator", "vi"), null);
+});
+test("CMS-16: đổi từ khoá — từ chối khi trang trụ hoặc bài khác đang giữ, nói rõ ai; từ khoá của chính bài thì được", () => {
+  const ds = [b(1, { tu_khoa_chinh: "cách gieo quẻ tại nhà" }), b(2), b(3, { ngon_ngu: "en", tu_khoa_chinh: "tu khoa 9" })];
+  assert.match(tuKhoaBan("Xem tử vi online", 2, ds)!.loi, /\/tu-vi/);
+  assert.match(tuKhoaBan("Cách Gieo Quẻ tại nhà", 2, ds)!.loi, /Bài số 1/);
+  assert.equal(tuKhoaBan("cách gieo quẻ tại nhà", 1, ds), null); assert.equal(tuKhoaBan("từ khoá 9", 2, ds), null, "khác ngôn ngữ không tranh");
+  assert.equal(tuKhoaBan("thần số học là gì", 5, [b(5, { slug: "than-so-hoc-la-gi" })]), null, "bài trụ giữ từ khoá của mình");
+});
+test("CMS-16: năm sắp cũ không bỏ sót “đầu tư 2026”, “tháng Tư 2026”; khoảng năm vẫn bỏ qua", () => {
+  const n = new Date("2026-12-25T00:00:00Z");
+  for (const t of ["Nên đầu tư 2026 thế nào", "Lịch âm tháng Tư 2026"]) assert.equal(namCu(t, n), 2026, t);
+  for (const t of ["Vận 9 từ 2026 tới 2043", "Kéo dài đến năm 2026", "Người sinh năm 2026"]) assert.equal(namCu(t, n), null, t);
+});
+test("CMS-16: canonical về chính bài dù http, www hay dấu / cuối; bài có khối số liệu mất mã thành một việc", () => {
+  for (const c of [null, "", "https://hieuban.com/blog/bai-1/", "http://www.hieuban.com/blog/bai-1", "/blog/bai-1"]) assert.ok(tuDungTen(b(1, { canonical: c })), String(c));
+  assert.ok(!tuDungTen(b(1, { canonical: "/than-so" })));
+  const v = viecCanLam([b(1, { so_lieu: ["khong-con-nua"] })], [], new Date("2026-12-25T00:00:00Z"));
+  assert.match(v.find((x) => x.ma === "mat_khoi")!.muc[0]!.phu!, /khong-con-nua/);
+  assert.ok(!v.some((x) => x.ma === "kho_nam_cu"));
+  assert.ok(viecCanLam([], [], new Date("2030-12-25T00:00:00Z")).some((x) => x.ma === "kho_nam_cu"));
 });

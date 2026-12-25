@@ -38,7 +38,7 @@ import { DaiXemNhap } from "@/components/cms/DaiXemNhap";
 import { gocCms } from "@/lib/csp";
 import { ChuChung } from "@/components/cms/ChuChung";
 import { chuChungCms } from "@/lib/cms";
-import { banTiengAnh, dangXemNhap } from "@/lib/noi-dung-trang";
+import { banTiengAnh, dangXemNhap, duongXemNhap } from "@/lib/noi-dung-trang";
 import { LA_MA_EN, langHtml } from "@/lib/ngon-ngu";
 import { NgonNguProvider } from "@/components/khung/NgonNgu";
 import { DuongKhungProvider } from "@/components/khung/DuongKhung";
@@ -119,7 +119,8 @@ export const viewport: Viewport = {
 
 /** ND-6: dải "đang xem bản nháp" khi bật chế độ nháp từ CMS. */
 async function XemNhap() {
-  return (await dangXemNhap()) ? <DaiXemNhap gocCms={gocCms()} /> : null;
+  const ds = await duongXemNhap();
+  return ds.length ? <DaiXemNhap gocCms={gocCms()} nhap={ds} /> : null;
 }
 
 /** Menu bản Anh có năm (NAM-1) — một lượt đọc năm cho cả thanh trên và tab dưới trong cùng yêu cầu. */

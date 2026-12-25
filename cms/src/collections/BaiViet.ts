@@ -5,7 +5,7 @@ import { LoiSoanNam, soanBanNam } from "../lib/cap-nhat-nam-may-chu";
 import { kiemDauVao, soanNhap } from "../lib/soan-nhap";
 import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
-import { khoaTu } from "../lib/ban-lam-viec.ts";
+import { khoaTu, tuKhoaBan } from "../lib/ban-lam-viec.ts";
 import { soCuaBai } from "../lib/google-bai.ts";
 import { docGoogle } from "../lib/google-may-chu";
 import {
@@ -68,10 +68,12 @@ export const TRANG_THAI_DUYET = [
 ];
 
 const kiemDinhTruocKhiLuu: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
-  if (data.deletedAt) return data;   // đưa vào thùng rác: không chấm, không chặn vì lỗi nội dung
+  if (data.deletedAt) return data;   // đưa vào thùng rác: không chấm, không chặn vì lỗi nội dung (không ai đọc được) — xét lại lúc khôi phục
   const bai = { ...(originalDoc ?? {}), ...data } as BaiKiem & { _status?: string };
   const kq = kiemDinhBai(bai);
-  const xuatBan = data._status === "published";
+  // Khôi phục từ thùng rác một bài đang ở trạng thái "đã xuất bản" = cho bài lên web lại → kiểm như lúc xuất bản.
+  const khoiPhuc = Boolean((originalDoc as { deletedAt?: unknown } | undefined)?.deletedAt);
+  const xuatBan = data._status === "published" || (khoiPhuc && bai._status === "published");
   const guiDuyet = data.trang_thai_duyet === "cho_duyet" && originalDoc?.trang_thai_duyet !== "cho_duyet";
   // CG-6: so trùng lặp chỉ khi xuất bản / gửi duyệt (không chạy mỗi lần tự lưu nháp).
   const trung = (xuatBan || guiDuyet) && !req.context?.boQuaKiemDinh
@@ -79,7 +81,8 @@ const kiemDinhTruocKhiLuu: CollectionBeforeChangeHook = async ({ data, originalD
     : [];
   const chan = [...kq.loi_chan, ...trung.filter((m) => m.chan)];
   const loi = chan.map((m) => m.thong_diep).join(" · ");
-  if (xuatBan && chan.length && !req.context?.boQuaKiemDinh) {
+  if (khoiPhuc && xuatBan && chan.length && !req.context?.boQuaKiemDinh) data._status = "draft";   // còn lỗi chặn → về nháp để sửa
+  else if (xuatBan && chan.length && !req.context?.boQuaKiemDinh) {
     throw new APIError("Chưa xuất bản được — sửa các lỗi sau rồi bấm Xuất bản lại: " + loi, 400, null, true);
   }
   // Gửi duyệt cũng phải sạch lỗi chặn (Chủ biên không phải đọc bài chắc chắn bị chặn).
@@ -347,6 +350,10 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         if (!tu) return Response.json({ loi: "Chưa có từ khoá." }, { status: 400 });
         const moi = await req.payload.findByID({ collection: "bai-viet", id, depth: 0, draft: true, overrideAccess: true, req, disableErrors: true, select: { _status: true } });
         if (moi?._status !== "published") return Response.json({ loi: "Bài có bản sửa đang chờ hoặc chưa đăng, mở bài để đổi." }, { status: 409 });
+        const ds = await req.payload.find({ collection: "bai-viet", where: { _status: { equals: "published" } }, limit: 0, pagination: false, depth: 0, overrideAccess: true, req,
+          select: { tieu_de: true, slug: true, slug_cu: true, tu_khoa_chinh: true, ngon_ngu: true } });
+        const ban = tuKhoaBan(tu, id, ds.docs as never[]);
+        if (ban) return Response.json({ loi: ban.loi, chu: ban.chu }, { status: 409 });
         try {
           await req.payload.update({ collection: "bai-viet", id, overrideAccess: false, user: req.user, req, context: { chiDoiTuKhoa: true }, data: { tu_khoa_chinh: tu, _status: "published" } });
           return Response.json({ ok: true });
@@ -370,7 +377,7 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
         const ds = can.size ? await req.payload.find({ collection: "bai-viet", where: { and: [{ _status: { equals: "published" } }, { id: { not_equals: b.id } }] },
           limit: 0, pagination: false, depth: 0, overrideAccess: true, select: { tieu_de: true, tu_khoa_chinh: true, ngon_ngu: true } }) : null;
         const bai_khac = Object.fromEntries((ds?.docs ?? []).filter((d) => (d.ngon_ngu === "en") === (nn === "en") && can.has(khoaTu(d.tu_khoa_chinh ?? ""))).map((d) => [khoaTu(d.tu_khoa_chinh ?? ""), d.tieu_de]));
-        return Response.json({ so, tu: g.du.tu, den: g.du.den, slug: b.slug, ngay_dang: b.publishedAt, bai_khac });
+        return Response.json({ so, tu: g.du.tu, den: g.du.den, doc_luc: g.du.doc_luc, slug: b.slug, slug_cu: b.slug_cu, ngay_dang: b.publishedAt, bai_khac });
       },
     },
     {

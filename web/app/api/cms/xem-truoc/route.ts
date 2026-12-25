@@ -5,7 +5,7 @@
 import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
-import { COOKIE_PHAM_VI, maXemTruoc, soKhop, taoPhamVi } from "@/lib/cms";
+import { COOKIE_PHAM_VI, maXemTruoc, soKhop, themPhamVi } from "@/lib/cms";
 import { duongTheo } from "@/lib/duong-en";
 import { duongHopLe } from "@/lib/noi-dung-trang";
 import { THAM_SO_NHAP } from "@/lib/xem-truc-tiep";
@@ -15,11 +15,11 @@ const sai = () => NextResponse.json({ loi: "Link xem trước không hợp lệ,
 const HAN_TOI_DA = 2 * 60 * 60;   // CMS ký +1 giờ; chừa lệch đồng hồ
 
 async function bat(muc: string, het: number): Promise<boolean> {
-  const v = taoPhamVi(muc, het);
+  const kho = await cookies(), v = themPhamVi(kho.get(COOKIE_PHAM_VI)?.value, muc, het);   // giữ trang đang xem nháp ở tab khác
   if (!v) return false;
   (await draftMode()).enable();
-  (await cookies()).set(COOKIE_PHAM_VI, v, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
-    path: "/", maxAge: Math.max(60, het - Math.floor(Date.now() / 1000)) });
+  kho.set(COOKIE_PHAM_VI, v.v, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
+    path: "/", maxAge: v.song });
   return true;
 }
 

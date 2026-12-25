@@ -13,7 +13,7 @@ html[data-cms-sua] body *{cursor:pointer}
 .cms-sang{outline:3px solid #12B59B!important;outline-offset:4px;border-radius:4px}`;
 const THE_CHU = "h1,h2,h3,h4,p,li,a,button,span,dt,dd,summary,label,td,th,strong,em,figcaption,small,b,div";
 
-export default function NgheCms({ goc }: { goc: string }) {
+export default function NgheCms({ goc, nhap }: { goc: string; /** trang đang hiện là bản nháp */ nhap: boolean }) {
   const router = useRouter();
   const duong = usePathname() || "/";
   useEffect(() => {
@@ -85,5 +85,9 @@ export default function NgheCms({ goc }: { goc: string }) {
       document.removeEventListener("mouseover", ren, true);
     };
   }, [goc, router, duong]);
+  // Hết hạn xem nháp, hoặc đi sang trang khác trong khung → web lặng lẽ hiện bản đã xuất bản. Báo CMS để người sửa biết mình đang nhìn bản nào
+  // (hết hạn thì layout gỡ cả bộ này đi → báo lúc gỡ).
+  useEffect(() => { window.parent.postMessage({ type: "hbt-ban-nhap", dung: nhap }, goc); }, [goc, nhap, duong]);
+  useEffect(() => () => window.parent.postMessage({ type: "hbt-ban-nhap", dung: false }, goc), [goc]);
   return <style>{CHU_CSS}</style>;
 }

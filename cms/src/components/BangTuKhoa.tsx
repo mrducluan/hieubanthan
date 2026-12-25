@@ -41,7 +41,7 @@ export function BangTuKhoa({ ds, trong, web, suaDuoc }: { ds: DongTuKhoa[]; tron
         <label className="hbt-st-che-do"><input type="checkbox" checked={chi} onChange={(e) => setChi(e.target.checked)} /> Chỉ từ khoá đang tranh nhau ({tranh} trong {ds.length})</label>
       </div>
       {loc.length ? loc.map((d) => (
-        <section key={d.ngon_ngu + d.khoa} id={d.khoa} className="hbt-tk-dong" data-testid="tk-dong">
+        <section key={d.ngon_ngu + d.khoa} id={d.ngon_ngu === "en" ? `en-${d.khoa}` : d.khoa} className="hbt-tk-dong" data-testid="tk-dong">
           <h2>{d.tu} {d.ngon_ngu === "en" && <span className="hbt-chip">English</span>} {d.tranh && <span className="hbt-chip hbt-chip--nhap">{d.bai.length > 1 ? `${d.bai.length} bài tranh nhau` : "Trùng trang chính"}</span>}</h2>
           {d.chu && <p>Trang chính: <a href={`${web}${d.chu}`} target="_blank" rel="noreferrer">{d.chu}</a></p>}
           <ul>{d.bai.map((b) => (

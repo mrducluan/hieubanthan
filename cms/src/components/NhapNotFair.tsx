@@ -69,13 +69,10 @@ export function NhapNotFair() {
     : d.trang_thai_cms === "published" ? "Đã sửa trong CMS (đang hiện bản CMS)" : "Đã nhập, đang sửa nháp (web vẫn hiện bản NotFair)";
 
   return (
-    <div style={{ margin: "0 0 16px", border: "1px solid var(--theme-elevation-150)", borderRadius: 6, padding: "10px 14px" }}
-      data-testid="nhap-notfair">
-      <button type="button" className="btn btn--style-secondary btn--size-small" style={{ margin: 0 }} onClick={() => setMo(!mo)} aria-expanded={mo}>
-        {mo ? "Ẩn bài NotFair" : "Bài trao đổi NotFair — nhập vào CMS để sửa"}
-      </button>
+    <details className="hbt-gap" data-testid="nhap-notfair" onToggle={(e) => setMo(e.currentTarget.open)}>
+      <summary>Bài trao đổi NotFair: nhập vào CMS để sửa</summary>
       {mo && (
-        <div style={{ marginTop: 12, fontSize: 13 }}>
+        <div>
           <p style={{ margin: "0 0 8px", opacity: 0.8 }}>
             Bài NotFair tự đăng ở /blog. Muốn sửa chữ, ảnh: bấm <b>Nhập vào CMS</b> → bài thành nháp cùng đường dẫn → sửa → <b>Xuất bản</b>.
             Giữ nguyên các link của đối tác và dòng ghi nguồn cuối bài (NotFair kiểm tra các link này).
@@ -122,6 +119,6 @@ export function NhapNotFair() {
           {tb && <p role="alert" style={{ marginTop: 8 }}>{tb}</p>}
         </div>
       )}
-    </div>
+    </details>
   );
 }

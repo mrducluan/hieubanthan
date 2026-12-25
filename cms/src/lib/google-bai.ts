@@ -1,12 +1,12 @@
 // CMS-15 — "Google nói gì về bài này": đọc số Search Console 28 ngày của một bài, rút ra tối đa vài điều đáng sửa. Hàm thuần, tất định, không AI.
 // Nguyên tắc: số ít thì nói là chưa đủ, không kết luận. Số do web đọc từ Google (web/lib/gsc-blog.ts), CMS không giữ khoá.
-import { SO_TU_KHOA, SO_TU_KHOA_EN, tuNoiDung } from "./so-tu-khoa.ts";
-import { duongBai, khoaTu, TRU, TRU_EN, type BaiTom, type Viec } from "./ban-lam-viec.ts";
+import { tuNoiDung } from "./so-tu-khoa.ts";
+import { chuCuaTuKhoa, duongBai, duongMoiBai, khoaTu, tuDungTen, type BaiTom, type Viec } from "./ban-lam-viec.ts";
 
 export type So = { hien: number; bam: number; vi_tri: number };
 export type CauTim = So & { tu: string; khac?: { duong: string; hien: number; vi_tri: number } };
 export type TrangGoogle = So & { truoc: So | null; cau: CauTim[] };
-export type BaoCaoGoogle = { tu: string; den: string; trang: Record<string, TrangGoogle> };
+export type BaoCaoGoogle = { tu: string; den: string; /** Lúc CMS đọc được số này (ISO). */ doc_luc?: string; trang: Record<string, TrangGoogle> };
 type Ten = Pick<BaiTom, "slug" | "ngon_ngu"> & { slug_cu?: string[] | null };
 
 /** Tỉ lệ bấm thường gặp theo vị trí (mức thấp, đã trừ hao vì Google hay trả lời sẵn). Chỉ dùng để biết bài có thấp bất thường không. */
@@ -49,9 +49,9 @@ export function viTriTrongBai(tu: string, bai: { dau_de: string[]; van: string }
 }
 
 /** Trang khác đang đứng tên từ khoá này (sổ từ khoá + trang trụ), nếu có. */
-export function chuTuKhoa(tu: string, nn: "vi" | "en", duong: string): string | null {
-  const chu = (nn === "en" ? { ...SO_TU_KHOA_EN, ...TRU_EN } : { ...SO_TU_KHOA, ...TRU })[khoaTu(tu)];
-  return chu && chu !== duong ? chu : null;
+export function chuTuKhoa(tu: string, nn: "vi" | "en", duong: string[]): string | null {
+  const chu = chuCuaTuKhoa(tu, nn);
+  return chu && !duong.includes(chu) ? chu : null;
 }
 const THUONG_HIEU = /hieuban|hieu ban than/;
 const khop = (tu: string, khoa: string, en: boolean) => {
@@ -66,7 +66,7 @@ const vt = (n: number) => n.toLocaleString("vi", { maximumFractionDigits: 1 });
 const ngayTuoi = (iso: string | null | undefined, den: string) => (iso ? Math.floor((Date.parse(den) - Date.parse(iso)) / 86_400_000) : null);
 
 export function nhanXet(b: BaiGoogle, s: TrangGoogle | null, den: string): NhanXet[] {
-  const nn = b.ngon_ngu, en = nn === "en", duong = duongBai(b), ra: NhanXet[] = [];
+  const nn = b.ngon_ngu, en = nn === "en", ra: NhanXet[] = [];
   const tuoi = ngayTuoi(b.ngay_dang, den);
   if (s?.truoc && s.truoc.hien >= 60 && s.hien <= s.truoc.hien * 0.5)
     ra.push({ ma: "tut", muc: "sua", nang: s.truoc.hien - s.hien, chu: `Lượt hiện giảm từ ${s.truoc.hien} xuống ${s.hien} so với 28 ngày trước.`, lam: "Xem lại bài vừa đổi gì, bài có còn đúng năm không, và câu tìm nào bên dưới đã mất." });
@@ -86,7 +86,7 @@ export function nhanXet(b: BaiGoogle, s: TrangGoogle | null, den: string): NhanX
   if (dau && khoa && dau.hien >= 10 && !khop(dau.tu, khoa, en)) {
     const dung = cau.filter((c) => khop(c.tu, khoa, en)).reduce((n, c) => n + c.hien, 0);
     if (dau.hien >= dung * 2) {
-      const chu = chuTuKhoa(dau.tu, nn, duong);
+      const chu = chuTuKhoa(dau.tu, nn, duongMoiBai(b));
       ra.push({ ma: "khac_tu", muc: "sua", nang: dau.hien, chu: `Người ta gặp bài khi gõ “${dau.tu}” (${dau.hien} lần), không phải “${khoa}”${dung ? ` (${dung} lần)` : ""}.`,
         ...(chu ? { duong: chu, lam: `Câu đó là của ${chu}. Đặt link từ bài này về đó, đừng đổi từ khoá.` }
           : { lam: "Đổi từ khoá chính theo câu người ta gõ, rồi đưa câu đó vào tiêu đề hoặc mở bài.", ...(en || coDau(dau.tu) ? { tu: dau.tu } : {}) }) });
@@ -114,7 +114,7 @@ export function viecGoogle(ds: BaiTom[], bc: BaoCaoGoogle): Viec[] {
     ["trang_khac", "Hai trang của site cùng hiện cho một câu tìm", "Chọn một trang giữ câu đó, trang kia đặt link về."],
     ["chua_hien", "Bài không hiện trên Google lần nào trong 28 ngày", "Kiểm tra đã lập chỉ mục chưa, rồi đặt link tới bài."],
   ];
-  const cua = ds.filter((b) => b.dang_chay && !b.noindex && !b.nhap_cho && (!b.canonical || b.canonical.replace(/^https:\/\/(www\.)?hieuban\.com/, "") === duongBai(b))).flatMap((b) => {
+  const cua = ds.filter((b) => b.dang_chay && !b.noindex && !b.nhap_cho && tuDungTen(b)).flatMap((b) => {
     const nx = nhanXet(b, soCuaBai(bc, b), bc.den), thu = NHOM.map(([m]) => nx.find((x) => x.ma === m)).find(Boolean);
     return thu ? [{ b, x: thu }] : [];
   });

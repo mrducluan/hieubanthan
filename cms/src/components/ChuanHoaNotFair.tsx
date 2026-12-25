@@ -65,9 +65,9 @@ export function ChuanHoaNotFair() {
   if (!quyen) return null;
   const nut = "btn btn--size-small";
   return (
-    <div data-testid="chuan-hoa-notfair-khung"
-      style={{ margin: "0 0 16px", border: "1px solid var(--theme-elevation-150)", borderRadius: 6, padding: "12px 14px", fontSize: 13 }}>
-      <strong style={{ fontSize: 14 }}>Chuẩn hoá SEO / GEO bài NotFair</strong>
+    // Việc lâu lâu mới làm → gập sẵn thành một dòng: trước đây khung này đẩy danh sách bài xuống cuối màn hình điện thoại.
+    <details data-testid="chuan-hoa-notfair-khung" className="hbt-gap">
+      <summary>Chuẩn hoá SEO / GEO bài NotFair{ds?.length ? <span> ({ds.length} bài)</span> : null}</summary>
       <p style={{ margin: "6px 0 10px", opacity: 0.8, lineHeight: 1.5 }}>
         Máy tự chấm bài nguồn NotFair theo bộ kiểm định (SEO · AI SEO/GEO · E-E-A-T) rồi <b>điền chỗ còn thiếu</b>: đường dẫn
         không dấu (đường dẫn cũ tự chuyển 308), tiêu đề + mô tả SEO, sapo, "Trả lời nhanh" (đoạn AI hay trích), từ khoá,
@@ -84,7 +84,7 @@ export function ChuanHoaNotFair() {
             <button type="button" className={`${nut} btn--style-primary`} style={{ margin: 0 }} disabled={dang !== null}
               onClick={() => void chay(true)} data-testid="chuan-hoa-notfair">Chuẩn hoá SEO tất cả {ds.length} bài</button>
           </p>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse" }}>
             <thead><tr style={{ textAlign: "left" }}><th>Bài</th><th>Điểm</th><th>Kết quả</th><th /></tr></thead>
             <tbody>
               {ds.map((b) => {
@@ -126,6 +126,6 @@ export function ChuanHoaNotFair() {
         </>
       )}
       {tb && <p role="status" data-testid="chuan-hoa-thong-bao" style={{ marginTop: 8 }}>{tb}</p>}
-    </div>
+    </details>
   );
 }

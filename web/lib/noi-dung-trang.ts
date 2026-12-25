@@ -7,7 +7,7 @@
 import { locDsThe, type TheTho } from "@/lib/loi-di-tiep";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { capCuaVi, capHreflang } from "@/lib/duong-en";
+import { capCuaVi, capHreflang, duongTheo } from "@/lib/duong-en";
 import { anhCms, COOKIE_PHAM_VI, dangHien, docPhamVi, duongLienKet, goiCms, chuoiTruyVan, type AnhCms, type LienKetCms } from "@/lib/cms";
 import { catMoTa, metaTrang, tieuDeSeo } from "@/lib/seo";
 import { khopMauCum, mucSoTrang, type MacDinhTrang, type NhomTrang } from "@/lib/so-trang";
@@ -150,19 +150,26 @@ const HAN = 1_500;   // chạy trên mọi trang → ngắn hơn hạn đọc b�
 /** ND-6: trình duyệt đang ở chế độ xem nháp (bật qua /api/cms/xem-truoc)? Ngoài một lượt yêu cầu (vd test gọi hàm thuần)
  *  → false. Chế độ nháp: đọc bản NHÁP mới nhất bằng khoá Máy đọc, không cache. */
 export async function dangXemNhap(): Promise<boolean> {
-  return (await phamViNhap()) !== null;
+  return (await phamViNhap()).length > 0;
 }
-/** SEC-2: phạm vi được xem nháp ("bai:<slug>" | "trang:<đường dẫn>"), null nếu không ở chế độ nháp hợp lệ. */
-export async function phamViNhap(): Promise<string | null> {
+/** SEC-2: các phạm vi được xem nháp ("bai:<slug>" | "trang:<đường dẫn>"), rỗng nếu không ở chế độ nháp hợp lệ. */
+export async function phamViNhap(): Promise<string[]> {
   try {
-    // CMS-10: chỉ tin cookie phạm vi (đã ký HMAC, có hạn, đúng một trang) — cookie draft mode của Next không ký theo trang và bị một app Next
+    // CMS-10: chỉ tin cookie phạm vi (mỗi trang một phần, ký HMAC, có hạn riêng) — cookie draft mode của Next không ký theo trang và bị một app Next
     // khác cùng tên máy xoá mất (CMS + web cùng chạy ở localhost).
     return docPhamVi((await cookies()).get(COOKIE_PHAM_VI)?.value);
-  } catch { return null; }
+  } catch { return []; }
 }
 /** Đọc nháp cho đúng mục này? (bài: "bai:<slug>", trang: "trang:<đường dẫn>"). */
 export async function duocXemNhap(muc: string): Promise<boolean> {
-  return (await phamViNhap()) === muc;
+  return (await phamViNhap()).includes(muc);
+}
+/** Đường dẫn (cả hai ngôn ngữ) đang được xem nháp — khung xem trực tiếp dùng để biết trang đang hiện có phải bản nháp không. */
+export async function duongXemNhap(): Promise<string[]> {
+  return (await phamViNhap()).flatMap((m) => {
+    const d = m.startsWith("bai:") ? `/blog/${m.slice(4)}` : m.replace(/^trang:/, "");
+    return [d, m.startsWith("bai:") ? `/en${d}` : duongTheo("en", d)];
+  });
 }
 /** Điều kiện + tham số truy vấn theo chế độ: người đọc → chỉ bản đã xuất bản; xem nháp → bản mới nhất (draft=true). */
 const theoCheDo = (nhap: boolean, where: Record<string, unknown>) =>
