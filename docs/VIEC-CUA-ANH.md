@@ -11,8 +11,9 @@
 
 ## CMS-15 (25/12/2026) — số Google trong từng bài viết
 
-- [ ] **Nối Search Console, khoảng 10 phút** (chưa nối thì khung chỉ báo "Chưa nối"): làm mục **Q7** trong tệp này, bỏ qua bước 4 (GA4) cũng được. Khoá chỉ dán vào **Vercel của web**, không cần đặt ở CMS.
-- [ ] Nối xong, mở CMS: việc từ số Google đứng đầu bàn làm việc. Sửa trước các bài ở "Google hiện nhiều mà ít người bấm".
+- [x] Nối Google: khoá đã đặt, GA4 đã ra số (25/12/2026).
+- [ ] Bản này lên web xong, mở `/quan-tri/tang-truong` xem phần Search Console đã ra số chưa. Không cần đổi biến `GSC_SITE_URL`: web tự chọn mục Search Console mà tài khoản xem được.
+- [ ] Vào CMS: việc từ số Google đứng đầu bàn làm việc. Sửa trước các bài ở "Google hiện nhiều mà ít người bấm".
 
 ## CMS-14 (25/12/2026) — bài sắp cũ và ngày tháng âm
 
@@ -1644,8 +1645,8 @@ lần trước) → chọn vai trò → **Cấp / đổi vai trò**.
   4. GA4 → **Quản trị → Quản lý quyền truy cập thuộc tính → +** → cùng email → vai trò **Người xem**. Ghi lại
      **Mã thuộc tính** (Quản trị → Chi tiết thuộc tính, là một dãy số).
   5. Vercel → Environment Variables → Production: `GOOGLE_SERVICE_ACCOUNT_JSON` = **toàn bộ nội dung file JSON**,
-     `GA4_PROPERTY_ID` = dãy số ở bước 4 (nếu thuộc tính Search Console không phải dạng tên miền thì thêm
-     `GSC_SITE_URL`, vd `https://hieuban.com/`) → Save → **Redeploy**.
+     `GA4_PROPERTY_ID` = dãy số ở bước 4 (không cần `GSC_SITE_URL`, web
+     tự chọn mục Search Console) → Save → **Redeploy**.
   ⚠️ File JSON là khoá bí mật (chỉ đọc số liệu) — chỉ dán vào Vercel, xoá file trên máy sau khi dán.
 - [x] **Q8. Phễu PostHog (anh báo xong 2026-10-13) trong `/quan-tri/tang-truong`** (tuỳ chọn): PostHog → avatar → **Personal API keys → Create**
   → scope **Query: Read** (chỉ chọn project hieuban) → copy. Vercel: `POSTHOG_PERSONAL_API_KEY` = khoá,

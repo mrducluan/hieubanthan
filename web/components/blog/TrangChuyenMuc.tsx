@@ -1,18 +1,20 @@
 // Khung /blog/chuyen-muc/{slug}[/trang/{n}] — bài theo chuyên mục (chuyên mục tạo trong CMS). Trang thật có URL riêng: Google lập chỉ mục
-// được cụm chủ đề (CollectionPage + ItemList), người đọc chia sẻ được. Chuyên mục không có bài → noindex.
+// được cụm chủ đề (CollectionPage + ItemList), người đọc chia sẻ được. Chuyên mục không có bài → noindex; chuyên mục đã gỡ
+// khỏi CMS → 308 về trang chuyên đề của đúng môn (duongThayChuyenMuc).
 import type { Metadata } from "next";
 import Link from "@/components/khung/Lien";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ChipChuyenMuc, chuyenMucCoBai, duongChuyenMuc, LuoiBai } from "@/components/blog/LuoiBai";
 import { dsBaiTongHop, duongBlog } from "@/lib/blog";
+import { duongThayChuyenMuc } from "@/lib/blog-mang";
 import { dsChuyenMucCms } from "@/lib/cms";
 import { catMoTa, goiLd, ldDuongDan, metaTrang, urlDayDu } from "@/lib/seo";
 import { PhanTrang } from "@/components/blog/PhanTrang";
 import { catTrang, duongTrangSo, soTrang } from "@/lib/phan-trang";
 
 export async function duLieu(slug: string) {
-  const [dsCm, ds] = await Promise.all([dsChuyenMucCms(), dsBaiTongHop()]);
+  const [dsCm, ds] = await Promise.all([dsChuyenMucCms(true), dsBaiTongHop()]);
   const cm = dsCm.find((c) => c.slug === slug);
   if (!cm) return null;
   return { cm, bai: ds.filter((b) => b.chuyenMuc?.some((c) => c.slug === slug)), tatCa: ds };
@@ -31,7 +33,11 @@ export async function metaChuyenMuc(slug: string, n: number): Promise<Metadata> 
 /** SEO-K: khung chung cho /blog/chuyen-muc/{slug} và /blog/chuyen-muc/{slug}/trang/{n}. */
 export async function TrangChuyenMuc({ slug, n }: { slug: string; n: number }) {
   const d = await duLieu(slug);
-  if (!d) notFound();
+  if (!d) {
+    const thay = duongThayChuyenMuc(slug);
+    if (thay) permanentRedirect(thay);
+    notFound();
+  }
   const { cm } = d;
   const tong = soTrang(d.bai.length);
   if (n > tong) notFound();

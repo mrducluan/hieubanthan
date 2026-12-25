@@ -33,6 +33,7 @@ const WEB = {
   ENGINE_URL: "http://127.0.0.1:8000",
   NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "", NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_GTM_ID: "",
   GOOGLE_SERVICE_ACCOUNT_JSON: KHOA_GOOGLE, GSC_API_URL: `http://127.0.0.1:${CONG_GOOGLE}`,
+  GSC_SITE_URL: "https://hieuban.com/",   // cố ý trỏ nhầm mục: web phải tự chọn mục tên miền
   NOTFAIR_SEO_API_KEY: "", LOI_MOI_SECRET: "e2e-chi-dung-cho-thu-nghiem-0000",
 };
 

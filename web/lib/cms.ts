@@ -4,7 +4,7 @@
 //   CMS_PREVIEW_SECRET  ký link xem trước (CMS tạo, web kiểm)       CMS_WEBHOOK_SECRET  CMS báo web xoá cache
 // Cache: thẻ "cms", 5 phút; CMS báo đổi → /api/cms/lam-moi xoá ngay. CMS chậm/lỗi → coi như không có bài (không vỡ trang).
 import { chonBaiDuPhong, LoiCms, xuLyLoiCms, type BanChupBlog } from "@/lib/cms-loi";
-import { xepLienQuan } from "@/lib/lien-quan";
+import { baiCungChuDe } from "@/lib/lien-quan";
 import type { BieuTuong, MucMenu } from "@/lib/menu-dau-trang";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -105,10 +105,10 @@ const CHON_TOM_TAT = {
 export const cacChuyenMuc = (b: Pick<BaiCmsTomTat, "chuyen_muc">): ChuyenMucCms[] =>
   (b.chuyen_muc ?? []).filter((c): c is ChuyenMucCms => Boolean(c && typeof c === "object" && c.slug && c.ten));
 
-/** Mọi chuyên mục (cho trang /blog/chuyen-muc/{slug}). */
-export async function dsChuyenMucCms(): Promise<ChuyenMucCms[]> {
+/** Mọi chuyên mục (cho trang /blog/chuyen-muc/{slug}). `nem`: CMS lỗi → ném LoiCms, để lỗi tạm thời không bị hiểu là "chuyên mục đã gỡ". */
+export async function dsChuyenMucCms(nem = false): Promise<ChuyenMucCms[]> {
   if (!coCms()) return [];
-  const r = await goiCms<{ docs: ChuyenMucCms[] }>(`/api/chuyen-muc?${tv({ limit: 100, depth: 0, sort: "ten", select: { ten: true, slug: true, mo_ta: true } })}`);
+  const r = await goiCms<{ docs: ChuyenMucCms[] }>(`/api/chuyen-muc?${tv({ limit: 100, depth: 0, sort: "ten", select: { ten: true, slug: true, mo_ta: true } })}`, { nem });
   return (r?.docs ?? []).filter((c) => c.slug && c.ten);
 }
 
@@ -199,7 +199,7 @@ export async function baiLienQuan(bai: BaiCms, toiDa = 3): Promise<BaiCmsTomTat[
   const chon = (bai.bai_lien_quan ?? []).filter((b) => b && typeof b === "object" && b.slug);
   if (chon.length >= toiDa) return chon.slice(0, toiDa);
   const ds = await dsBaiCms();
-  const them = xepLienQuan(bai, ds.filter((b) => !chon.some((c) => c.slug === b.slug)));
+  const them = baiCungChuDe(bai, ds.filter((b) => !chon.some((c) => c.slug === b.slug)));
   return [...chon, ...them].slice(0, toiDa);
 }
 

@@ -66,7 +66,7 @@ export function KhungCtaBlog({ mang, the = null, ten = null, coHoSo = false, khu
 
       {kienThuc.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="cta-blog-kien-thuc">
-          <span className="text-fg-faint">Kiến thức {tt.ten.toLowerCase()}:</span>
+          <span className="text-fg-faint">Kiến thức {tt.ten}:</span>
           {kienThuc.map((l) => (
             <Link key={l.duong} href={l.duong} onClick={bam ? () => bam("blog_kien_thuc") : undefined}
               className="rounded-full border border-line px-3 py-1 text-fg-muted transition-colors hover:border-gold/60 hover:text-fg">{l.ten}</Link>

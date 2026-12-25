@@ -18,5 +18,6 @@ test("Blog có menu con theo chuyên mục, nhiều bài trước, link đúng t
   await expect(muc.nth(0)).toHaveAttribute("href", "/blog/chuyen-muc/than-so-hoc");
   await muc.nth(1).click();
   await expect(page).toHaveURL(/\/blog\/chuyen-muc\/huong-dan$/);
+  await expect(page.locator("h1")).toHaveText("Hướng dẫn");   // trang thật, không phải 404
   await expect(page.locator("header nav").getByRole("link", { name: "Blog", exact: true })).toHaveAttribute("aria-current", "page");
 });

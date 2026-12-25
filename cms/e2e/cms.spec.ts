@@ -1215,6 +1215,8 @@ test("CMS-15: số Google của đúng bài — chưa có Google thì báo, có 
     let than = ""; q.on("data", (x) => { than += x; }).on("end", () => {
       a.setHeader("content-type", "application/json");
       if (q.url === "/token") return a.end(JSON.stringify({ access_token: "ve-gia", expires_in: 3600 }));
+      if (q.url === "/webmasters/v3/sites") return a.end(JSON.stringify({ siteEntry: [{ siteUrl: "sc-domain:hieuban.com", permissionLevel: "siteRestrictedUser" }] }));
+      if (!q.url?.includes("sc-domain")) { a.statusCode = 403; return a.end("{}"); }
       const b = JSON.parse(than) as { dimensions: string[]; startDate: string };
       const cu = Date.now() - Date.parse(b.startDate) > 50 * 86_400_000;
       const d = (keys: string[], impressions: number, clicks: number, position: number) => ({ keys, impressions, clicks, ctr: 0, position });

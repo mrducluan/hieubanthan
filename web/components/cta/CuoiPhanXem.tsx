@@ -90,12 +90,12 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt, en }: { tu: MangTrang; thu: bool
   const tieuDe = en
     ? coLuanGiai ? (khoa > 0 ? `Open the ${khoa} remaining chapter${khoa > 1 ? "s" : ""}` : "Read the full reading") : "Full Zi Wei Dou Shu reading · 12 chapters"
     : coLuanGiai
-    ? khoa > 0 ? `Mở ${khoa} chương còn lại` : thu ? "Đọc thử chương đầu · luận giải toàn bộ" : "Đọc luận giải toàn bộ"
+    ? khoa > 0 ? `Mở ${khoa} chương còn lại` : thu ? "Đọc thử các chương đầu · luận giải toàn bộ" : "Đọc luận giải toàn bộ"
     : "Luận giải toàn bộ Tử vi · 12 chương";
   const phu = en ? "free in the English edition"
     : coLuanGiai
-    ? khoa > 0 ? `${gia} Sao (≈ ${giaVnd(gia)}) mở trọn${ud} · mở một lần đọc lại mãi` : thu ? `trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}, chương đầu miễn phí` : "đang miễn phí giai đoạn ra mắt"
-    : thu ? `chương đầu miễn phí · trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}` : "đang miễn phí giai đoạn ra mắt";
+    ? khoa > 0 ? `${gia} Sao (≈ ${giaVnd(gia)}) mở trọn${ud} · mở một lần đọc lại mãi` : thu ? `trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}, các chương đầu miễn phí` : "đang miễn phí giai đoạn ra mắt"
+    : thu ? `các chương đầu miễn phí · trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}` : "đang miễn phí giai đoạn ra mắt";
   const bam = () => {
     ghi("sao_cta_clicked", { tu, so_chuong: khoa });
     if (!c) return;

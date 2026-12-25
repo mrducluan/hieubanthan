@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { duongCua, gomBlog } from "./gsc-blog.ts";
+import { chonMuc, duongCua, gomBlog } from "./gsc-blog.ts";
 
 const S = "https://hieuban.com";
 const p = (url, impressions, clicks, position) => ({ keys: [S + url], impressions, clicks, position });
@@ -25,4 +25,12 @@ test("câu tìm: xếp theo lượt hiện, nêu trang khác của site cùng hi
 });
 test("bài kỳ trước có, kỳ này mất hẳn vẫn nằm trong báo cáo", () => {
   assert.equal(gomBlog([], [p("/blog/a", 80, 3, 5)], [], KY).trang["/blog/a"].hien, 0);
+});
+test("chọn mục Search Console: đặt nhầm địa chỉ thì lấy mục tên miền có quyền; không có quyền mục nào thì null", () => {
+  const D = "sc-domain:hieuban.com", U = "https://hieuban.com/", co = (...x) => x.map((siteUrl) => ({ siteUrl, permissionLevel: "siteRestrictedUser" }));
+  assert.equal(chonMuc(co(D), U), D);
+  assert.equal(chonMuc(co(D, U), U), U, "mục đã đặt mà có quyền thì giữ");
+  assert.equal(chonMuc(co(U), D), U);
+  assert.equal(chonMuc(co("sc-domain:vidu.vn"), D), null);
+  assert.equal(chonMuc([{ siteUrl: D, permissionLevel: "siteUnverifiedUser" }], D), null);
 });

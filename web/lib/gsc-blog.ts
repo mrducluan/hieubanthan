@@ -52,3 +52,11 @@ export function gomBlog(trang: Dong[], truoc: Dong[], cap: Dong[], ky: { tu: str
   for (const t of Object.values(ra.trang)) t.cau = t.cau.sort((a, b) => b.hien - a.hien || b.bam - a.bam).slice(0, TOI_DA_CAU);
   return ra;
 }
+
+export type MucGsc = { siteUrl: string; permissionLevel?: string };
+/** Search Console coi "https://hieuban.com/" và "sc-domain:hieuban.com" là HAI mục, quyền riêng. Chọn mục tài khoản thật sự xem được:
+ *  mục đã đặt ở GSC_SITE_URL nếu có quyền → mục tên miền (đủ số cả site) → mục theo địa chỉ. Không mục nào → null. */
+export function chonMuc(ds: MucGsc[], dat: string, mien = "hieuban.com"): string | null {
+  const co = ds.filter((x) => x.permissionLevel !== "siteUnverifiedUser").map((x) => x.siteUrl);
+  return [dat, `sc-domain:${mien}`, `https://${mien}/`, `https://www.${mien}/`].find((x) => co.includes(x)) ?? null;
+}
