@@ -61,7 +61,7 @@ export const THONG_TIN_MANG: Record<MangBlog, ThongTinMang> = {
     tieuDe: "Bài này nói về con số. Còn con số của bạn?",
     loi: "Nhập ngày sinh và họ tên — 30 giây có 4 con số cốt lõi: Đường đời, Sứ mệnh, Linh hồn, Nhân cách, kèm từng bước tính để tự kiểm.",
     nut: "Tra cứu thần số học của tôi", ngan: "4 con số cốt lõi từ ngày sinh và họ tên, có từng bước tính.",
-    diem: ["4 con số cốt lõi + biểu đồ ngày sinh", "3 điểm mạnh · 3 điểm mù để tự tích đúng – sai", "Hai trường phái Pitago · Chaldea"],
+    diem: ["4 con số cốt lõi + biểu đồ ngày sinh", "3 điểm mạnh · 3 điểm mù để tự tích đúng – sai", "Hai cách đọc: Phillips · Pitago"],
     cum: ["than-so", "nghe-nghiep", "nam-ca-nhan", "no-nghiep"], them: [],
   },
   tu_vi: {
@@ -69,7 +69,7 @@ export const THONG_TIN_MANG: Record<MangBlog, ThongTinMang> = {
     tieuDe: "Bài này nói về Tử vi. Lá số của bạn thì sao?",
     loi: "Lập lá số theo âm lịch Việt Nam: 12 cung, 14 chính tinh, đại hạn — xem bản Đêm sao hoặc Giấy cổ, hỏi đáp ngay dưới lá số.",
     nut: "Lập lá số Tử vi của tôi", ngan: "Lá số 12 cung theo âm lịch Việt, đại hạn và 3 tháng tới.",
-    diem: ["12 cung, độ sáng sao lối Việt", "Đại hạn · lưu niên · nhịp 3 tháng tới", "Luận giải đời sống, chương đầu miễn phí"],
+    diem: ["12 cung, độ sáng sao lối Việt", "Đại hạn · lưu niên · nhịp 3 tháng tới", "Luận giải đời sống, các chương đầu miễn phí"],
     cum: ["tu-vi", "cung-tu-vi", "sao-cung", "tu-hoa"], them: [],
   },
   bat_tu: {
@@ -183,6 +183,13 @@ export const THU_TU_MANG_BLOG: MangBlog[] = ["than_so", "tu_vi", "bat_tu", "kinh
   "chiem_tinh", "hop_doi", "xem_ngay", "chung"];
 
 export const duongMangBlog = (m: MangBlog) => `/blog/mang/${SLUG_MANG_BLOG[m]}`;
+/** Chuyên mục CMS đã gỡ (link cũ còn trên Google / chỗ đã chia sẻ, vd /blog/chuyen-muc/than-so-ung-dung): đoán môn từ slug
+ *  bằng cùng luật từ khoá của bài → trang chuyên đề của môn đó. Không nhận ra môn → null (giữ 404, không dẫn bừa). */
+export function duongThayChuyenMuc(slug: string): string | null {
+  const m = mangCuaBai({ tieuDe: slug.replace(/-/g, " "), slug });
+  return m === "chung" ? null : duongMangBlog(m);
+}
+
 export const mangTuSlug = (slug: string): MangBlog | null =>
   (Object.entries(SLUG_MANG_BLOG).find(([, s]) => s === slug)?.[0] as MangBlog | undefined) ?? null;
 

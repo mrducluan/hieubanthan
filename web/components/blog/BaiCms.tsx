@@ -7,12 +7,13 @@ import { duongBlog } from "@/lib/blog-gop";
 import Link from "@/components/khung/Lien";
 import { CalendarDays, Clock, Eye } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { duongChuyenMuc } from "@/components/blog/LuoiBai";
 import { CtaBen } from "@/components/blog/CtaBen";
 import { CtaBlogChanBai } from "@/components/blog/CtaBlogKhung";
 import { KhungBaiDoc, MucLucGon, THAN_BAI_ID } from "@/components/blog/KhungBaiDoc";
 import { KhungKyBai, nguoiKy } from "@/components/blog/KhungKyBai";
 import { MANG_THUC_THE, trangTruCuaBai } from "@/lib/trang-tru-bai";
-import { lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
+import { duongMangBlog, lienKetKienThuc, mangCuaBai, THONG_TIN_MANG } from "@/lib/blog-mang";
 import { altAnhBia } from "@/lib/alt-anh-blog";
 import { MocDocXong } from "@/components/khung/MocDocXong";
 import { TheLap } from "@/components/khung/TheLap";
@@ -29,10 +30,6 @@ import { baiThuocMua, ngayVN as homNayVN, type KeMua } from "@/lib/ke-mua";
 import { goiLd, ldDuongDan, ldHoiDap, ldThucThe, siteUrl, urlDayDu } from "@/lib/seo";
 import nf from "@/app/blog/notfair-article.module.css";
 import st from "@/app/blog/cms-bai.module.css";
-
-const TEN_MANG: Record<string, string> = {
-  than_so: "Thần số học", tu_vi: "Tử vi", bat_tu: "Bát tự", kinh_dich: "Kinh Dịch", phong_thuy: "Phong thuỷ", chung: "Hiểu bản thân",
-};
 
 const ngayIso = (s?: string | null) => (s ? s.slice(0, 10) : null);
 
@@ -74,7 +71,8 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
   const coChuyenGiaNoiBo = ky && ky.n.slug && CHUYEN_GIA[ky.n.slug];
   const cm = cacChuyenMuc(bai)[0];
   const loai = bai.loai_bai ?? "bai_viet";
-  const duongCm = cm ? `/blog/chuyen-muc/${encodeURIComponent(cm.slug)}` : null;
+  // Cấp giữa của đường dẫn: chuyên mục CMS nếu bài có, không thì trang chuyên đề của môn (đủ 12 môn, luôn là trang thật).
+  const cap = cm ? { ten: cm.ten, duong: duongChuyenMuc(cm.slug) } : { ten: THONG_TIN_MANG[mang].ten, duong: duongMangBlog(mang) };
   // Tin tức ghi kèm giờ đăng (giờ Việt Nam) — người đọc và Google News cần biết tin mới tới đâu.
   const gioVN = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
 
@@ -96,7 +94,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
           ...(ky?.vai === "tham_dinh" ? { reviewedBy: ldNguoiCms(ky.n) } : {}),
           publisher: { "@id": `${siteUrl()}/#to-chuc` },
           isPartOf: { "@id": `${siteUrl()}/#website` },
-          articleSection: TEN_MANG[bai.mang ?? "chung"],
+          articleSection: THONG_TIN_MANG[mang].ten,
           ...(thucThe ? { about: thucThe } : {}),
           ...(bai.tu_khoa_chinh || bai.the?.length
             ? { keywords: [bai.tu_khoa_chinh, ...(bai.tu_khoa_phu ?? []), ...(bai.the ?? [])].filter(Boolean).join(", ") } : {}),
@@ -106,7 +104,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
         ...(coChuyenGiaNoiBo ? [ldNguoi(CHUYEN_GIA[ky!.n.slug!]!)] : []),
         ...(hd.length ? [ldHoiDap(hd.map((h) => ({ hoi: h.cau_hoi, dap: h.tra_loi })))] : []),
         ldDuongDan([{ ten: "Trang chủ", duong: "/" }, { ten: "Blog", duong: "/blog" },
-          ...(cm && duongCm ? [{ ten: cm.ten, duong: duongCm }] : []), { ten: bai.tieu_de, duong }]),
+          cap, { ten: bai.tieu_de, duong }]),
       )} />}
 
       {nhap && (
@@ -120,7 +118,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
       <nav aria-label="Đường dẫn" className="text-xs text-fg-faint">
         <ol className="flex flex-wrap gap-1.5">
           <li><Link href="/blog" className="hover:text-fg">Blog</Link> ›</li>
-          {cm && duongCm ? <li><Link href={duongCm} className="hover:text-fg">{cm.ten}</Link></li> : <li>{TEN_MANG[bai.mang ?? "chung"]}</li>}
+          <li><Link href={cap.duong} className="hover:text-fg">{cap.ten}</Link></li>
         </ol>
       </nav>
       {loai !== "bai_viet" && (
@@ -199,7 +197,7 @@ export function BaiCms({ bai, tn, lienQuan, nhap, lapCms, namXem, keMua }: {
 
       {tn.bai_lien_quan && (
         <section aria-labelledby="bai-cung-chu-de" className="mt-12">
-          <h2 id="bai-cung-chu-de" className="text-2xl">Bài viết cùng chủ đề</h2>
+          <h2 id="bai-cung-chu-de" className="text-2xl">{lienQuan.length ? "Bài viết cùng chủ đề" : `Xem thêm về ${THONG_TIN_MANG[mang].ten}`}</h2>
         <DoKhoiCuoi khoi="doc_tiep" />
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {lienQuan.map((b) => (
