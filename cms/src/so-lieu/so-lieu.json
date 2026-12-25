@@ -2288,6 +2288,174 @@
    }
   },
   {
+   "ma": "thang-am-2027",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tháng âm lịch",
+    "12 tháng",
+    "lịch âm",
+    "sinh con năm",
+    "tháng sinh",
+    "đổi lịch",
+    "2027",
+    "lunar months",
+    "lunar calendar"
+   ],
+   "link": "/lich-am",
+   "link_en": "/en/lunar-calendar",
+   "nam": 2027,
+   "vi": {
+    "hoi": "12 tháng âm lịch năm 2027 rơi vào ngày dương nào?",
+    "cau": "Năm âm lịch 2027 (Đinh Mùi) bắt đầu ngày 6/2/2027 và kết thúc ngày 25/1/2028. Sinh trước 6/2/2027 vẫn thuộc năm âm 2026.",
+    "so": "12",
+    "nhan": "tháng âm lịch trong năm 2027",
+    "dau": [
+     "Tháng âm lịch",
+     "Bắt đầu",
+     "Kết thúc"
+    ],
+    "dong": [
+     [
+      "Tháng Giêng",
+      "6/2/2027",
+      "7/3/2027"
+     ],
+     [
+      "Tháng Hai",
+      "8/3/2027",
+      "6/4/2027"
+     ],
+     [
+      "Tháng Ba",
+      "7/4/2027",
+      "5/5/2027"
+     ],
+     [
+      "Tháng Tư",
+      "6/5/2027",
+      "4/6/2027"
+     ],
+     [
+      "Tháng Năm",
+      "5/6/2027",
+      "3/7/2027"
+     ],
+     [
+      "Tháng Sáu",
+      "4/7/2027",
+      "1/8/2027"
+     ],
+     [
+      "Tháng Bảy",
+      "2/8/2027",
+      "31/8/2027"
+     ],
+     [
+      "Tháng Tám",
+      "1/9/2027",
+      "29/9/2027"
+     ],
+     [
+      "Tháng Chín",
+      "30/9/2027",
+      "28/10/2027"
+     ],
+     [
+      "Tháng Mười",
+      "29/10/2027",
+      "27/11/2027"
+     ],
+     [
+      "Tháng Mười Một",
+      "28/11/2027",
+      "27/12/2027"
+     ],
+     [
+      "Tháng Chạp",
+      "28/12/2027",
+      "25/1/2028"
+     ]
+    ],
+    "cach": "Theo âm lịch Việt Nam, múi giờ UTC+7. Lịch Trung Quốc có khi lệch 1 ngày.",
+    "link": "Xem lịch âm từng năm"
+   },
+   "en": {
+    "hoi": "What are the Vietnamese lunar months of 2027 in the Western calendar?",
+    "cau": "Vietnamese lunar year 2027 runs from Feb 6, 2027 to Jan 25, 2028. Births before Feb 6, 2027 belong to lunar year 2026.",
+    "so": "12",
+    "nhan": "lunar months in 2027",
+    "dau": [
+     "Lunar month",
+     "Starts",
+     "Ends"
+    ],
+    "dong": [
+     [
+      "Month 1",
+      "Feb 6, 2027",
+      "Mar 7, 2027"
+     ],
+     [
+      "Month 2",
+      "Mar 8, 2027",
+      "Apr 6, 2027"
+     ],
+     [
+      "Month 3",
+      "Apr 7, 2027",
+      "May 5, 2027"
+     ],
+     [
+      "Month 4",
+      "May 6, 2027",
+      "Jun 4, 2027"
+     ],
+     [
+      "Month 5",
+      "Jun 5, 2027",
+      "Jul 3, 2027"
+     ],
+     [
+      "Month 6",
+      "Jul 4, 2027",
+      "Aug 1, 2027"
+     ],
+     [
+      "Month 7",
+      "Aug 2, 2027",
+      "Aug 31, 2027"
+     ],
+     [
+      "Month 8",
+      "Sep 1, 2027",
+      "Sep 29, 2027"
+     ],
+     [
+      "Month 9",
+      "Sep 30, 2027",
+      "Oct 28, 2027"
+     ],
+     [
+      "Month 10",
+      "Oct 29, 2027",
+      "Nov 27, 2027"
+     ],
+     [
+      "Month 11",
+      "Nov 28, 2027",
+      "Dec 27, 2027"
+     ],
+     [
+      "Month 12",
+      "Dec 28, 2027",
+      "Jan 25, 2028"
+     ]
+    ],
+    "cach": "Vietnamese lunar calendar, UTC+7. The Chinese calendar can differ by a day in some months.",
+    "link": "Open the lunar calendar"
+   }
+  },
+  {
    "ma": "tuoi-lam-nha-2027",
    "mang": "xem_ngay",
    "tu_khoa": [
@@ -2629,6 +2797,184 @@
     ],
     "cach": "Counted from the traditional almanac, before checking anyone's birth year. Your own best days also depend on your birth year.",
     "link": "Pick a date for your birth year"
+   }
+  },
+  {
+   "ma": "thang-am-2028",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tháng âm lịch",
+    "12 tháng",
+    "lịch âm",
+    "sinh con năm",
+    "tháng sinh",
+    "đổi lịch",
+    "2028",
+    "lunar months",
+    "lunar calendar"
+   ],
+   "link": "/lich-am",
+   "link_en": "/en/lunar-calendar",
+   "nam": 2028,
+   "vi": {
+    "hoi": "12 tháng âm lịch năm 2028 rơi vào ngày dương nào?",
+    "cau": "Năm âm lịch 2028 (Mậu Thân) bắt đầu ngày 26/1/2028 và kết thúc ngày 12/2/2029. Sinh trước 26/1/2028 vẫn thuộc năm âm 2027.",
+    "so": "13",
+    "nhan": "tháng âm lịch trong năm 2028",
+    "dau": [
+     "Tháng âm lịch",
+     "Bắt đầu",
+     "Kết thúc"
+    ],
+    "dong": [
+     [
+      "Tháng Giêng",
+      "26/1/2028",
+      "24/2/2028"
+     ],
+     [
+      "Tháng Hai",
+      "25/2/2028",
+      "25/3/2028"
+     ],
+     [
+      "Tháng Ba",
+      "26/3/2028",
+      "24/4/2028"
+     ],
+     [
+      "Tháng Tư",
+      "25/4/2028",
+      "23/5/2028"
+     ],
+     [
+      "Tháng Năm",
+      "24/5/2028",
+      "22/6/2028"
+     ],
+     [
+      "Tháng Năm (nhuận)",
+      "23/6/2028",
+      "21/7/2028"
+     ],
+     [
+      "Tháng Sáu",
+      "22/7/2028",
+      "19/8/2028"
+     ],
+     [
+      "Tháng Bảy",
+      "20/8/2028",
+      "18/9/2028"
+     ],
+     [
+      "Tháng Tám",
+      "19/9/2028",
+      "17/10/2028"
+     ],
+     [
+      "Tháng Chín",
+      "18/10/2028",
+      "15/11/2028"
+     ],
+     [
+      "Tháng Mười",
+      "16/11/2028",
+      "15/12/2028"
+     ],
+     [
+      "Tháng Mười Một",
+      "16/12/2028",
+      "14/1/2029"
+     ],
+     [
+      "Tháng Chạp",
+      "15/1/2029",
+      "12/2/2029"
+     ]
+    ],
+    "cach": "Theo âm lịch Việt Nam, múi giờ UTC+7. Lịch Trung Quốc có khi lệch 1 ngày.",
+    "link": "Xem lịch âm từng năm"
+   },
+   "en": {
+    "hoi": "What are the Vietnamese lunar months of 2028 in the Western calendar?",
+    "cau": "Vietnamese lunar year 2028 runs from Jan 26, 2028 to Feb 12, 2029. Births before Jan 26, 2028 belong to lunar year 2027.",
+    "so": "13",
+    "nhan": "lunar months in 2028",
+    "dau": [
+     "Lunar month",
+     "Starts",
+     "Ends"
+    ],
+    "dong": [
+     [
+      "Month 1",
+      "Jan 26, 2028",
+      "Feb 24, 2028"
+     ],
+     [
+      "Month 2",
+      "Feb 25, 2028",
+      "Mar 25, 2028"
+     ],
+     [
+      "Month 3",
+      "Mar 26, 2028",
+      "Apr 24, 2028"
+     ],
+     [
+      "Month 4",
+      "Apr 25, 2028",
+      "May 23, 2028"
+     ],
+     [
+      "Month 5",
+      "May 24, 2028",
+      "Jun 22, 2028"
+     ],
+     [
+      "Month 5 (leap)",
+      "Jun 23, 2028",
+      "Jul 21, 2028"
+     ],
+     [
+      "Month 6",
+      "Jul 22, 2028",
+      "Aug 19, 2028"
+     ],
+     [
+      "Month 7",
+      "Aug 20, 2028",
+      "Sep 18, 2028"
+     ],
+     [
+      "Month 8",
+      "Sep 19, 2028",
+      "Oct 17, 2028"
+     ],
+     [
+      "Month 9",
+      "Oct 18, 2028",
+      "Nov 15, 2028"
+     ],
+     [
+      "Month 10",
+      "Nov 16, 2028",
+      "Dec 15, 2028"
+     ],
+     [
+      "Month 11",
+      "Dec 16, 2028",
+      "Jan 14, 2029"
+     ],
+     [
+      "Month 12",
+      "Jan 15, 2029",
+      "Feb 12, 2029"
+     ]
+    ],
+    "cach": "Vietnamese lunar calendar, UTC+7. The Chinese calendar can differ by a day in some months.",
+    "link": "Open the lunar calendar"
    }
   },
   {

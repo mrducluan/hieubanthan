@@ -3,7 +3,8 @@
 // và hook máy chủ trước khi lưu (lưu điểm, CHẶN xuất bản khi có lỗi chặn).
 // Lỗi chặn chỉ gồm thứ không được phép lên trang: vùng cấm, thông tin liên hệ, tên nội bộ (BM-1),
 // chữ ký E-E-A-T sai (EEAT-1). Mọi thứ khác chỉ là gợi ý và trừ điểm.
-// File không import gì, để chạy được cả trong trình duyệt lẫn `node --test`.
+// Chỉ import hàm thuần (so-lieu: dữ kiện năm do engine tính), để chạy được cả trong trình duyệt lẫn `node --test`.
+import { DAU_CAN_DOC, soatNgayAm } from "../so-lieu/cap-nhat-nam.ts";
 
 export type BaiKiem = {
   tieu_de?: string | null;
@@ -595,6 +596,13 @@ export function kiemDinhBai(bai: BaiKiem): KetQuaKiem {
   if (lienHe) them("lien_he", "noi_dung", "canh_bao", "Có số điện thoại, email, Zalo hoặc link liên hệ riêng — kiểm tra thông tin đúng và còn dùng được.");
   if (d.van.includes("[Ảnh chưa nhập")) them("anh_chua_nhap", "noi_dung", "loi",
     "Còn đoạn \"[Ảnh chưa nhập …]\" (ảnh bài NotFair chưa vào Thư viện ảnh) — tải ảnh lên rồi chèn thay đoạn đó.", true);
+  // CMS-14: bản cập nhật sang năm mới còn đoạn máy đánh dấu → chưa cho lên web.
+  const canDoc = toanVan.split(DAU_CAN_DOC).length - 1;
+  if (canDoc) them("can_doc_nam", "noi_dung", "loi",
+    `Còn ${canDoc} chỗ có dấu "${DAU_CAN_DOC}…]" — đọc, sửa đoạn đó rồi xoá dòng đánh dấu.`, true);
+  const amSai = soatNgayAm(toanVan);
+  if (amSai.length) them("ngay_am", "noi_dung", "canh_bao",
+    `Ngày của tháng âm bị lệch: ${amSai.slice(0, 4).map((x) => `"${x.viet}" đúng là ${x.dung}`).join("; ")}${amSai.length > 4 ? ` và ${amSai.length - 4} mốc nữa` : ""} (lịch Việt Nam).`);
   const noiBo = (en ? TEN_NOI_BO_EN : TEN_NOI_BO).flatMap((r) => toanVan.match(new RegExp(r.source, r.flags + "g")) ?? []);
   if (noiBo.length) them("ten_noi_bo", "noi_dung", "loi",
     `Có tên nội bộ không được công khai: ${[...new Set(noiBo)].join(", ")} — ghi nguồn kiểu sách/trường phái.`, true);

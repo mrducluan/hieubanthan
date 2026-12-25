@@ -6,6 +6,7 @@ import { viecCanLam } from "../lib/ban-lam-viec.ts";
 import { napBai, napTrang } from "../lib/ban-lam-viec-may-chu";
 import { webUrl } from "../lib/web";
 import { TimToanSite } from "./TinhTrangTrang";
+import { SoanBanNam } from "./SoanBanNam";
 
 type Bai = { id: number | string; tieu_de?: string; _status?: string; trang_thai_duyet?: string; ghi_chu_duyet?: string | null };
 
@@ -49,7 +50,7 @@ export async function TongQuan({ payload, user }: { payload: Payload; user?: Typ
           <section key={v.ma} data-testid={`viec-${v.ma}`}>
             <h3><span className="hbt-viec-so">{v.so}</span> {v.ten}</h3>
             <p>{v.vi_sao}</p>
-            <ul>{v.muc.map((m, n) => <li key={n}><a href={m.mo}>{m.ten || "(chưa có tiêu đề)"}</a>{m.phu && <small>{m.phu}</small>}</li>)}</ul>
+            <ul>{v.muc.map((m, n) => <li key={n}><a href={m.mo}>{m.ten || "(chưa có tiêu đề)"}</a>{m.phu && <small>{m.phu}</small>}{m.soan_nam && <SoanBanNam {...m.soan_nam} />}</li>)}</ul>
             {v.so > v.muc.length && (v.tat_ca ? <a className="hbt-viec-them" href={v.tat_ca}>Xem cả {v.so}</a> : <small>Còn {v.so - v.muc.length} mục nữa, làm xong mục nào thì mục sau hiện lên.</small>)}
           </section>))}</div>
       ) : <p data-testid="tq-viec">Không có việc nào đang chờ. </p>)}

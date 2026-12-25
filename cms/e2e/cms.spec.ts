@@ -1150,6 +1150,49 @@ test("CMS-13: số liệu engine — cột phải gợi ý đúng bài, chèn v�
   expect((await request.delete(`${CMS}/api/bai-viet/${id}`, { headers: H })).ok()).toBeTruthy();
 });
 
+test("CMS-14: bài sắp cũ — bấm Soạn bản năm mới, máy đổi năm và ngày âm, đánh dấu đoạn cần đọc, chưa xử lý thì không xuất bản được", async ({ page, request }) => {
+  const H = { Authorization: `JWT ${await tokenQt(request)}` };
+  const nay = new Date(), den = nay.getUTCFullYear() + (nay.getUTCMonth() >= 10 ? 1 : 0), tu = den - 1;
+  const NAM = (JSON.parse(readFileSync(new URL("../src/so-lieu/nam.json", import.meta.url), "utf8")) as { nam: { nam: number; can: string; chi: string; thang: { tu: string; den: string }[] }[] }).nam;
+  const a = NAM.find((x) => x.nam === tu)!, b = NAM.find((x) => x.nam === den)!;
+  const v = (iso: string) => iso.split("-").reverse().join("/");
+  const doan = (text: string) => ({ type: "paragraph", version: 1, format: "", indent: 0, direction: "ltr", children: [{ type: "text", text, version: 1, format: 0, detail: 0, mode: "normal", style: "" }] });
+  const slug = `cms-14-lich-thang-am-nam-${tu}`;
+  const r = await request.post(`${CMS}/api/bai-viet`, { headers: H, data: { tieu_de: `Lịch tháng âm năm ${tu} thử`, slug, loai_bai: "tin_tuc", mang: "xem_ngay", tu_khoa_chinh: `lịch tháng âm thử ${tu}`,
+    mo_ta_ngan: `Tháng Giêng âm lịch năm ${tu}.`, tra_loi_nhanh: `Năm ${tu} là năm ${a.can} ${a.chi}.`, _status: "published",
+    noi_dung: { root: { type: "root", version: 1, format: "", indent: 0, direction: "ltr", children: [doan(`Tháng Giêng âm lịch: ${v(a.thang[0]!.tu)}–${v(a.thang[0]!.den)}`), doan(`Người sinh 1990 thì năm ${tu} là ${tu - 1989} tuổi mụ.`)] } } } });
+  expect(r.ok(), await r.text()).toBeTruthy();
+  const id = (await r.json()).doc.id;
+
+  await dangNhap(page);
+  const viec = page.getByTestId("viec-nam_cu").locator("li", { hasText: `Lịch tháng âm năm ${tu} thử` });
+  await viec.getByRole("button", { name: `Soạn bản ${den}` }).click();
+  await page.waitForURL(new RegExp(`/bai-viet/${id}`));
+  await expect(page.locator("#field-tieu_de")).toHaveValue(`Lịch tháng âm năm ${den} thử`);
+  await expect(page.locator('[data-lexical-editor="true"]')).toContainText(`${v(b.thang[0]!.tu)}–${v(b.thang[0]!.den)}`);
+  await expect(page.locator('[data-lexical-editor="true"]')).toContainText(`[Cần đọc lại cho ${den}: có năm 1990`);
+  if (process.env.ANH) await page.screenshot({ path: `${process.env.ANH}/cms14.png`, fullPage: true });
+
+  // Người đọc vẫn thấy bản cũ; bản mới còn dấu thì chưa lên web được
+  const cu = await (await request.get(`${CMS}/api/bai-viet/${id}?depth=0`, { headers: H })).json();
+  expect(cu.tieu_de).toContain(String(tu));
+  const nhap = await (await request.get(`${CMS}/api/bai-viet/${id}?depth=0&draft=true`, { headers: H })).json();
+  expect(nhap.slug).toBe("cms-14-lich-thang-am"); expect(nhap.slug_cu).toContain(slug); expect(nhap.tra_loi_nhanh).toBe(`Năm ${den} là năm ${b.can} ${b.chi}.`);
+  expect(nhap.ghi_chu_duyet).toContain("Cần đọc lại 1 chỗ");
+  const dang = (noi_dung: unknown) => request.patch(`${CMS}/api/bai-viet/${id}`, { headers: H, data: { ...nhap, noi_dung, id: undefined, _status: "published" } });
+  const chan = await dang(nhap.noi_dung);
+  expect(chan.status()).toBe(400); expect(await chan.text()).toContain("Cần đọc lại cho");
+  // Bấm lần hai khi đang có bản nháp: từ chối, không đè chữ người viết
+  expect((await request.post(`${CMS}/api/bai-viet/${id}/soan-ban-nam`, { headers: H })).status()).toBe(409);
+  // Xử lý xong (xoá dòng đánh dấu + đoạn cũ) → lên web, link cũ chuyển hướng
+  nhap.noi_dung.root.children = nhap.noi_dung.root.children.slice(0, 1);
+  const x = await dang(nhap.noi_dung);
+  expect(x.ok(), await x.text()).toBeTruthy();
+  await choWeb(request, "/blog/cms-14-lich-thang-am", (s, h) => s === 200 && h.includes(`Lịch tháng âm năm ${den} thử`));
+  expect((await request.get(`${WEB}/blog/${slug}`, { maxRedirects: 0 })).status()).toBe(308);
+  expect((await request.delete(`${CMS}/api/bai-viet/${id}`, { headers: H })).ok()).toBeTruthy();
+});
+
 test("CMS không cho index, có header bảo mật; trang gốc vào thẳng admin", async ({ request }) => {
   const r = await request.get(`${CMS}/admin/login`);
   expect(r.headers()["x-robots-tag"]).toContain("noindex");

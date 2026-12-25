@@ -17,6 +17,7 @@ import sys
 from app.calc import lunar
 from scripts.hop_du_kien_blog import GOC, THU_MUC as HOP_DIR, VN, _tet
 
+TEP_NAM = GOC / "cms" / "src" / "so-lieu" / "nam.json"
 TEP = GOC / "cms" / "src" / "so-lieu" / "so-lieu.json"
 NAM_LICH = (2027, 2028)          # năm có mục riêng (ngày tốt, tuổi làm nhà); hết năm thì thêm năm mới ở đây
 HUONG = ("Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc")
@@ -71,7 +72,7 @@ def _kieu_dau(x):
     """Bài viết của site bỏ dấu kiểu "hoà, thuỷ"; tên hành trong engine ghi "Hỏa, Thủy"."""
     if isinstance(x, str):
         return x.replace("Thủy", "Thuỷ").replace("Hỏa", "Hoả")
-    return {k: _kieu_dau(v) for k, v in x.items()} if isinstance(x, dict) else [_kieu_dau(v) for v in x]
+    return {k: _kieu_dau(v) for k, v in x.items()} if isinstance(x, dict) else [_kieu_dau(v) for v in x] if isinstance(x, list) else x
 
 
 def muc(ma: str, mang: str, *, hoi, cau, lon, dau, dong, cach, link, tu_khoa, ve=None, nam=None) -> dict:
@@ -463,6 +464,19 @@ def _lich() -> list[dict]:
                   "Counted from the traditional almanac, before checking anyone's birth year. Your own best days also depend on your birth year."),
             link=("/xem-ngay-tot", "/en/auspicious-dates"),
             tu_khoa=["ngày tốt", "cưới hỏi", "ngày cưới", "khai trương", "nhập trạch", str(y), "auspicious dates", "wedding dates"]))
+        th = _thang_am(y, VN)
+        am = lambda r: ((f"Tháng {TEN_THANG[r['t'] - 1]}" + (" (nhuận)" if r["nhuan"] else "")), f"Month {r['t']}" + (" (leap)" if r["nhuan"] else ""))  # noqa: E731
+        c, ch = lunar.can_chi_nam(y)
+        ra.append(muc(f"thang-am-{y}", "xem_ngay", nam=y,
+            hoi=(f"12 tháng âm lịch năm {y} rơi vào ngày dương nào?", f"What are the Vietnamese lunar months of {y} in the Western calendar?"),
+            cau=(f"Năm âm lịch {y} ({c} {ch}) bắt đầu ngày {_d(th[0]['tu'])[0]} và kết thúc ngày {_d(th[-1]['den'])[0]}. Sinh trước {_d(th[0]['tu'])[0]} vẫn thuộc năm âm {y - 1}.",
+                 f"Vietnamese lunar year {y} runs from {_d(th[0]['tu'])[1]} to {_d(th[-1]['den'])[1]}. Births before {_d(th[0]['tu'])[1]} belong to lunar year {y - 1}."),
+            lon=(str(len(th)), (f"tháng âm lịch trong năm {y}", f"lunar months in {y}")),
+            dau=[("Tháng âm lịch", "Lunar month"), ("Bắt đầu", "Starts"), ("Kết thúc", "Ends")], dong=[[am(r), _d(r["tu"]), _d(r["den"])] for r in th],
+            cach=("Theo âm lịch Việt Nam, múi giờ UTC+7. Lịch Trung Quốc có khi lệch 1 ngày.",
+                  "Vietnamese lunar calendar, UTC+7. The Chinese calendar can differ by a day in some months."),
+            link=("/lich-am", "/en/lunar-calendar"),
+            tu_khoa=["tháng âm lịch", "12 tháng", "lịch âm", "sinh con năm", "tháng sinh", "đổi lịch", str(y), "lunar months", "lunar calendar"]))
         d = L.lam_nha_nam(y)["ds"]
         thuan = [r for r in d if r["thuan"]]
         ra.append(muc(f"tuoi-lam-nha-{y}", "xem_ngay", nam=y,
@@ -481,6 +495,33 @@ def _lich() -> list[dict]:
     return ra
 
 
+# ------------------------------------------------------------------ dữ kiện từng năm (CMS-14: soạn bản cập nhật của bài có năm)
+KHOANG_NAM = (2024, 2037)
+TEN_THANG = ("Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Mười Một", "Chạp")
+
+
+def _thang_am(nam: int, tz: float) -> list[dict]:
+    """12–13 tháng âm của năm: ngày dương bắt đầu, kết thúc."""
+    import datetime as dt
+    nh = lunar.thang_nhuan(nam, tz)
+    ma = [(t, k) for t in range(1, 13) for k in ((0, 1) if t == nh else (0,))]
+    dau = [dt.date(*reversed(lunar.lunar_to_solar(1, t, nam, k, tz))) for t, k in ma] + [dt.date.fromisoformat(_tet(nam + 1, tz))]
+    return [{"t": t, "nhuan": bool(k), "tu": dau[i].isoformat(), "den": (dau[i + 1] - dt.timedelta(days=1)).isoformat()} for i, (t, k) in enumerate(ma)]
+
+
+def nam_du_kien() -> dict:
+    from app.calc import can_chi as cc, tuoi_dan_gian as t
+    ds = []
+    for y in range(KHOANG_NAM[0], KHOANG_NAM[1] + 1):
+        c, ch = lunar.can_chi_nam(y)
+        i, na = t.CHI.index(ch), cc.nap_am(c, ch)
+        ds.append(_kieu_dau({"nam": y, "can": c, "chi": ch, "con": CON[i], "con_en": CON_EN[i].split(" ")[0], "hanh_can_en": HANH_EN[t.HANH_CAN[c]],
+            "nap_am": na["ten"], "hanh": na["hanh"], "nhuan": lunar.thang_nhuan(y, VN) or 0, "tet": _tet(y, VN), "thang": _thang_am(y, VN),
+            "hop": [x for x in t.CHI if t.quan_he_chi(x, ch) in ("tam_hop", "luc_hop")], "xung": t.CHI[(i + 6) % 12],
+            "tam_tai": [x for x in t.CHI if t.pham_tam_tai(x, ch)]}))
+    return {"_ghi_chu": "CMS-14 — dựng bằng `python -m scripts.so_lieu_blog`. KHÔNG sửa tay.", "nam": ds}
+
+
 def kho() -> dict:
     ds = [*_than_so(), *_la_so(), *_mon_khac(), *_phong_thuy(), *_hop_doi(), *_lich()]
     assert len({m["ma"] for m in ds}) == len(ds)
@@ -492,9 +533,16 @@ def dung() -> str:
     return json.dumps(kho(), ensure_ascii=False, indent=1) + "\n"
 
 
+def dung_nam() -> str:
+    d = nam_du_kien()
+    return "{\n" + f' "_ghi_chu": {json.dumps(d["_ghi_chu"], ensure_ascii=False)},\n "nam": [\n' + ",\n".join(
+        "  " + json.dumps(x, ensure_ascii=False) for x in d["nam"]) + "\n ]\n}\n"
+
+
 def main() -> int:
     TEP.parent.mkdir(parents=True, exist_ok=True)
     TEP.write_text(dung(), encoding="utf-8")
+    TEP_NAM.write_text(dung_nam(), encoding="utf-8")
     print("ghi", TEP.relative_to(GOC), len(kho()["muc"]), "mục")
     return 0
 

@@ -40,3 +40,17 @@ test("việc cần làm: đếm đúng nhóm, nhóm rỗng không hiện, tối 
   assert.deepEqual(Object.keys(v).sort(), ["ban_sua_cho", "gui_duyet", "may_dang", "thieu_nguon", "trang_cho"]);
   assert.deepEqual([v.gui_duyet!.so, v.may_dang!.so, v.thieu_nguon!.so, v.thieu_nguon!.muc.length], [1, 1, 7, 5]);
 });
+test("CMS-14: bài sắp cũ có nút soạn bản năm mới; đang có bản nháp thì thôi; khối số liệu năm cũ cũng tính", () => {
+  const cu = (ds: BaiTom[], ngay: string) => viecCanLam(ds, [], new Date(ngay)).find((v) => v.ma === "nam_cu")?.muc ?? [];
+  const m = cu([b(1, { tieu_de: "Tết năm 2026" }), b(2, { tieu_de: "Lịch năm 2026", nhap_cho: true })], "2026-12-25");
+  assert.deepEqual(m.map((x) => x.soan_nam), [{ id: 1, den: 2027 }]);
+  assert.deepEqual(cu([b(3, { so_lieu: ["tuoi-lam-nha-2027", "vo-chinh-dieu"] })], "2027-11-02").map((x) => x.soan_nam?.den), [2028]);
+  assert.deepEqual(cu([b(3, { so_lieu: ["tuoi-lam-nha-2027"] })], "2027-10-30"), []);
+});
+test("CMS-14: bài ghi lệch ngày tháng âm; bài nên chèn số liệu (đã nêu con số thì không gợi)", () => {
+  const v = (ds: BaiTom[], ma: string) => viecCanLam(ds, [], new Date("2026-12-25")).find((x) => x.ma === ma)?.muc ?? [];
+  assert.match(v([b(1, { than: "Tháng Tư âm lịch: 16/05–13/06/2026" })], "ngay_am")[0]!.phu!, /17\/5\/2026–14\/6\/2026/);
+  const vcd = { tieu_de: "Mệnh vô chính diệu là gì", mang: "tu_vi" };
+  assert.match(v([b(1, vcd)], "nen_chen")[0]!.phu!, /16,4%/);
+  assert.equal(v([b(1, { ...vcd, so_lieu: ["vo-chinh-dieu"] }), b(2, { ...vcd, mo_dau: "Khoảng 16,4% lá số" })], "nen_chen").length, 0);
+});

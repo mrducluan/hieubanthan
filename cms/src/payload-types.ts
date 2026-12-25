@@ -3496,8 +3496,10 @@ export interface KhoiSoLieu {
     | 'tet-10-nam'
     | 'tet-viet-tet-trung'
     | 'ngay-tot-2027'
+    | 'thang-am-2027'
     | 'tuoi-lam-nha-2027'
     | 'ngay-tot-2028'
+    | 'thang-am-2028'
     | 'tuoi-lam-nha-2028';
   kieu: 'day_du' | 'so' | 'bang';
   id?: string | null;

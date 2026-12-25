@@ -9,11 +9,16 @@
 ---
 
 
+## CMS-14 (25/12/2026) — bài sắp cũ và ngày tháng âm
+
+- [ ] Vào CMS, bàn làm việc → "Bài có năm sắp cũ" → bài **Sinh con năm 2026** → bấm **Soạn bản 2027**. Đọc các đoạn có dấu `[Cần đọc lại…]`, sửa, xoá dấu rồi xuất bản.
+- [ ] Bài đó đang ghi lệch 1 ngày ở 7 trong 12 tháng âm (ví dụ tháng Tư 2026 bắt đầu 17/5, bài ghi 16/5). Bản 2027 đã dùng ngày đúng.
+
 ## CMS-13 (25/12/2026) — số liệu engine trong bài viết
 
-- [ ] Mở một bài trong CMS: cột phải có **Số liệu cho bài này**. Bấm **Chèn vào bài** hoặc **Chép câu**. Muốn xem cả kho 24 số liệu thì gõ `/so` trong thân bài.
+- [ ] Mở một bài trong CMS: cột phải có **Số liệu cho bài này**. Bấm **Chèn vào bài** hoặc **Chép câu**. Muốn xem cả kho 26 số liệu thì gõ `/so` trong thân bài.
 - [ ] Nên chèn trước vào bài đang có người đọc: vô chính diệu, thiếu hành, tuổi làm nhà, hướng nhà.
-- [ ] Đọc giúp em lời của 24 số liệu (máy viết, anh chưa đọc). Câu nào chưa ưng thì nhắn em, sửa một chỗ là mọi bài đổi theo.
+- [ ] Đọc giúp em lời của 26 số liệu (máy viết, anh chưa đọc). Câu nào chưa ưng thì nhắn em, sửa một chỗ là mọi bài đổi theo.
 
 ## CMS-11 + CMS-12 (25/12/2026) — bàn làm việc, bản đồ từ khoá, khu quản trị
 

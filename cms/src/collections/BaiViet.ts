@@ -1,6 +1,7 @@
 // Bài viết — nguồn nội dung cho /blog/{slug} trên web.
 // Nháp tự lưu, lịch xuất bản, lịch sử phiên bản; kiểm định SEO/GEO/E-E-A-T chạy ngay khi gõ (khung bên phải)
 // và chạy lại ở máy chủ trước khi lưu: có LỖI CHẶN thì không xuất bản được.
+import { LoiSoanNam, soanBanNam } from "../lib/cap-nhat-nam-may-chu";
 import { kiemDauVao, soanNhap } from "../lib/soan-nhap";
 import { vectoBai, vectoVan, xepHang, type Vecto } from "../kiem-dinh/vecto";
 import { trangNoiBo } from "../lib/lien-ket";
@@ -347,6 +348,19 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
           await req.payload.update({ collection: "bai-viet", id, overrideAccess: false, user: req.user, req, context: { chiDoiTuKhoa: true }, data: { tu_khoa_chinh: tu, _status: "published" } });
           return Response.json({ ok: true });
         } catch (e) { return Response.json({ loi: (e as Error).message }, { status: 400 }); }
+      },
+    },
+    {
+      // CMS-14: soạn bản nháp cho năm mới từ bài đang chạy (đổi năm, can chi, ngày âm; đánh dấu đoạn cần đọc). Không xuất bản.
+      path: "/:id/soan-ban-nam", method: "post",
+      handler: async (req) => {
+        if (!laNguoiViet(req)) return Response.json({ loi: "Chỉ ban biên tập." }, { status: 403 });
+        try {
+          return Response.json({ ok: true, ...(await soanBanNam(req.payload, req, String(req.routeParams?.id ?? ""))) });
+        } catch (e) {
+          if (!(e instanceof LoiSoanNam)) console.error("[cms] soạn bản năm", e);
+          return Response.json({ loi: e instanceof LoiSoanNam ? e.message : "Chưa soạn được, thử lại sau." }, { status: e instanceof LoiSoanNam ? 409 : 500 });
+        }
       },
     },
     {
