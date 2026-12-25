@@ -160,6 +160,7 @@ export function docLexical(nd: unknown): DocLexical {
       }
       case "list": kq.danhSach++; break;
       case "table": kq.bang++; break;
+      case "block": if (n.fields?.blockType === "so_lieu") kq.bang++; return;   // CMS-13: khối số liệu engine in ra một bảng
       case "link": case "autolink": {
         const f = n.fields ?? {};
         const url = typeof f.url === "string" ? f.url.trim() : "";

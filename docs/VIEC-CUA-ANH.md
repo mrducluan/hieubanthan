@@ -9,6 +9,12 @@
 ---
 
 
+## CMS-13 (25/12/2026) — số liệu engine trong bài viết
+
+- [ ] Mở một bài trong CMS: cột phải có **Số liệu cho bài này**. Bấm **Chèn vào bài** hoặc **Chép câu**. Muốn xem cả kho 24 số liệu thì gõ `/so` trong thân bài.
+- [ ] Nên chèn trước vào bài đang có người đọc: vô chính diệu, thiếu hành, tuổi làm nhà, hướng nhà.
+- [ ] Đọc giúp em lời của 24 số liệu (máy viết, anh chưa đọc). Câu nào chưa ưng thì nhắn em, sửa một chỗ là mọi bài đổi theo.
+
 ## CMS-11 + CMS-12 (25/12/2026) — bàn làm việc, bản đồ từ khoá, khu quản trị
 
 - [ ] Vào CMS: đầu bảng điều khiển là danh sách việc cần làm. Làm từ trên xuống.

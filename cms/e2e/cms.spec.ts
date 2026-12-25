@@ -1096,6 +1096,60 @@ test("CMS-11: bàn làm việc nêu việc cần làm; bản đồ từ khoá th
   expect((await request.delete(`${CMS}/api/bai-viet/${id2}`, { headers: H })).ok()).toBeTruthy();
 });
 
+test("CMS-13: số liệu engine — cột phải gợi ý đúng bài, chèn vào đúng mục, chọn bằng /so, web hiện con số và bảng", async ({ page, request }) => {
+  const H = { Authorization: `JWT ${await tokenQt(request)}` };
+  const chu = (text: string) => ({ type: "text", text, version: 1, format: 0, detail: 0, mode: "normal", style: "" });
+  const nut = (type: string, text: string, them = {}) => ({ type, version: 1, format: "", indent: 0, direction: "ltr", children: text ? [chu(text)] : [], ...them });
+  const noi_dung = { root: { type: "root", version: 1, format: "", indent: 0, direction: "ltr", children: [
+    nut("paragraph", "Nhiều người lo khi xem lá số."), nut("heading", "Mệnh vô chính diệu có hiếm không", { tag: "h2" }), nut("paragraph", "Đoạn trong mục thứ nhất."),
+    nut("heading", "Nên làm gì tiếp", { tag: "h2" }), nut("paragraph", "Đoạn cuối bài.")] } };
+  const r = await request.post(`${CMS}/api/bai-viet?draft=true`, { headers: H, data: { tieu_de: "Mệnh vô chính diệu là gì", slug: "cms-13-so-lieu", loai_bai: "tin_tuc", mang: "tu_vi", noi_dung, _status: "draft" } });
+  expect(r.ok(), await r.text()).toBeTruthy();
+  const id = (await r.json()).doc.id;
+  const khoi = async () => ((await (await request.get(`${CMS}/api/bai-viet/${id}?depth=0&draft=true`, { headers: H })).json()).noi_dung.root.children as { type: string; fields?: { ma?: string } }[])
+    .map((n) => (n.type === "block" ? n.fields?.ma : n.type));
+
+  await dangNhap(page);
+  await page.goto(`${CMS}/admin/collections/bai-viet/${id}`);
+  const cot = page.getByTestId("so-lieu-hop-bai");
+  await expect(cot.locator(".hbt-sl-muc").first()).toContainText("16,4%");
+  await cot.getByRole("button", { name: "Chèn vào bài" }).first().click();
+  await expect(cot).toContainText("Đã chèn vào cuối mục “Mệnh vô chính diệu có hiếm không”");
+  await expect(page.getByTestId("so-lieu-da-chon")).toContainText("16,4%");
+  await expect.poll(khoi, { timeout: 30_000 }).toEqual(["paragraph", "heading", "paragraph", "vo-chinh-dieu", "heading", "paragraph"]);
+  await cot.getByRole("button", { name: "Gỡ khỏi bài" }).click();
+  await expect(page.getByTestId("so-lieu-da-chon")).toHaveCount(0);
+  await cot.getByRole("button", { name: "Chèn vào bài" }).first().click();
+
+  // Gõ "/" trong bài → khối số liệu → tìm không dấu → chọn
+  const cuoi = page.locator('[data-lexical-editor="true"]').getByText("Đoạn cuối bài.");
+  await cuoi.click(); await page.keyboard.press("Control+End"); await page.waitForTimeout(300); await page.keyboard.press("Enter");
+  await page.keyboard.type("/so", { delay: 60 });
+  await page.locator(".slash-menu-popup button", { hasText: "Số liệu Hiểu Bản Thân" }).click();
+  await page.getByTestId("so-lieu-tim").fill("lich trung quoc");
+  await page.locator(".hbt-sl-ds button").first().click();
+  await expect(page.getByTestId("so-lieu-da-chon").last()).toContainText("717");
+  await expect.poll(async () => (await khoi()).filter((x) => x && x.includes("-")), { timeout: 30_000 }).toEqual(["vo-chinh-dieu", "lich-viet-lich-trung"]);
+  if (process.env.ANH) await page.screenshot({ path: `${process.env.ANH}/cms13.png`, fullPage: true });
+
+  const x = await request.patch(`${CMS}/api/bai-viet/${id}`, { headers: H, data: { _status: "published", tra_loi_nhanh: "Khoảng 16,4% lá số có cung Mệnh vô chính diệu.", mo_ta_ngan: "Con số thật về mệnh vô chính diệu." } });
+  expect(x.ok(), await x.text()).toBeTruthy();
+  await choWeb(request, "/blog/cms-13-so-lieu", (s, b) => s === 200 && b.includes("hbt-so-lieu"));
+  await page.goto(`${WEB}/blog/cms-13-so-lieu`);
+  const sl = page.locator(".hbt-so-lieu").first();
+  await expect(sl).toContainText("16,4%");
+  await expect(sl.locator("table tr")).toHaveCount(4);
+  const [dai, ngan] = await sl.locator(".hbt-cot").evaluateAll((ds) => [ds[0]!.getBoundingClientRect().width, ds[2]!.getBoundingClientRect().width]);
+  expect(dai!).toBeGreaterThan(ngan! * 2);   // cột vẽ theo tỉ lệ thật (50,4% so với 16,4%)
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (process.env.ANH) for (const [i, r0] of (["light", "dark"] as const).entries()) {
+    await page.emulateMedia({ colorScheme: r0 });
+    for (const w of [390, 1280]) { await page.setViewportSize({ width: w, height: 900 }); await sl.screenshot({ path: `${process.env.ANH}/web13-${w}-${i}.png` }); }
+  }
+  expect((await request.delete(`${CMS}/api/bai-viet/${id}`, { headers: H })).ok()).toBeTruthy();
+});
+
 test("CMS không cho index, có header bảo mật; trang gốc vào thẳng admin", async ({ request }) => {
   const r = await request.get(`${CMS}/admin/login`);
   expect(r.headers()["x-robots-tag"]).toContain("noindex");

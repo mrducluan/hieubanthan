@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { LinkHTMLConverterAsync, type HTMLConvertersFunctionAsync } from "@payloadcms/richtext-lexical/html-async";
 import type { Field } from "payload";
 import { CONG_CU } from "../blocks";
+import { htmlSoLieu } from "../so-lieu/index.ts";
 import { giayBatDau, maYoutube } from "./video";
 
 const thoat = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -68,6 +69,7 @@ export function taoBoChuyenHtml(ngonNgu?: "vi" | "en"): HTMLConvertersFunctionAs
       return `<figure>${img}${doc.chu_thich ? `<figcaption>${thoat(doc.chu_thich)}</figcaption>` : ""}</figure>`;
     },
     blocks: {
+      so_lieu: ({ node }: { node: { fields: unknown } }) => htmlSoLieu(node.fields as { ma?: unknown; kieu?: unknown }, nn()),
       ghi_chu: ({ node }: { node: { fields: unknown } }) => {
         const f = node.fields as { kieu?: string; tieu_de?: string; noi_dung?: string };
         const en = nn() === "en";

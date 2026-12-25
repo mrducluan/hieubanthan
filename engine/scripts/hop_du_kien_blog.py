@@ -298,10 +298,17 @@ def hop_than_vuong() -> dict:
     dem = {"vượng": 0, "trung hoà": 0, "nhược": 0}
     dac = {"vượng": 0, "trung hoà": 0, "nhược": 0}
     bin_ = [0] * 10
+    khuyet = [0] * 5                                   # CMS-13: số hành vắng trên MẶT CHỮ của tám chữ (0…4)
+    vang = dict.fromkeys(("Kim", "Mộc", "Thủy", "Hỏa", "Thổ"), 0)
     d, het = dt.date(1940, 1, 1), dt.date(2010, 12, 31)
     while d <= het:
         for h in range(12):
-            t = battu.la_so(dt.datetime(d.year, d.month, d.day, 2 * h, 30), "nam")["than"]
+            ls = battu.la_so(dt.datetime(d.year, d.month, d.day, 2 * h, 30), "nam")
+            t = ls["than"]
+            co = {battu._nh_can(x["can"]) for x in ls["tru"]} | {battu._nh_can(tc[0]) for tc in ls["tang_can"]}
+            khuyet[5 - len(co)] += 1
+            for hanh in vang:
+                vang[hanh] += hanh not in co
             dem[t["ket_luan"]] += 1
             dac[t["ket_luan"]] += t["dac_lenh"]
             bin_[min(int(t["ti_le"] * 10), 9)] += 1
@@ -315,7 +322,11 @@ def hop_than_vuong() -> dict:
             "ket_luan": [{"ten": k, "ten_en": ten_en[k], "so": v, "ti_le_pt": round(100 * v / tong, 1),
                           "dac_lenh": dac[k], "dac_lenh_pt": round(100 * dac[k] / v, 1)} for k, v in dem.items()],
             "phan_bo_ti_le": [{"tu": i / 10, "den": (i + 1) / 10, "so": n, "ti_le_pt": round(100 * n / tong, 1)}
-                              for i, n in enumerate(bin_)]}
+                              for i, n in enumerate(bin_)],
+            "khuyet_hanh": {"so_hanh_vang": [{"vang": i, "so": n, "ti_le_pt": round(100 * n / tong, 1)}
+                                              for i, n in enumerate(khuyet)],
+                            "tung_hanh": [{"hanh": k, "so": v, "ti_le_pt": round(100 * v / tong, 1)}
+                                          for k, v in vang.items()]}}
 
 
 def hop_ky_mon() -> dict:

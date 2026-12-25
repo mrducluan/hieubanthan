@@ -3471,6 +3471,41 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "KhoiSoLieu".
+ */
+export interface KhoiSoLieu {
+  ma:
+    | 'so-chu-dao-pho-bien'
+    | 'hai-cach-tinh-lech'
+    | 'vo-chinh-dieu'
+    | 'lich-viet-lich-trung'
+    | 'than-vuong-nhuoc'
+    | 'khuyet-hanh'
+    | 'hanh-hay-vang'
+    | 'gio-mua-he-tru-gio'
+    | 'so-hao-dong'
+    | 'la-nguoc-trai-bai'
+    | 'tarot-co-khong'
+    | 'ky-mon-gio-thuan'
+    | 'luu-nien-tren-mat'
+    | 'ngay-vao-cung-hoang-dao'
+    | 'huong-hop-bao-nhieu-nguoi'
+    | 'vo-chong-khac-menh'
+    | 'con-giap-hop-xung'
+    | 'bang-tam-hop'
+    | 'tet-10-nam'
+    | 'tet-viet-tet-trung'
+    | 'ngay-tot-2027'
+    | 'tuoi-lam-nha-2027'
+    | 'ngay-tot-2028'
+    | 'tuoi-lam-nha-2028';
+  kieu: 'day_du' | 'so' | 'bang';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'so_lieu';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

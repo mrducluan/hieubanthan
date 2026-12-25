@@ -1,0 +1,2762 @@
+{
+ "_ghi_chu": "CMS-13 — dựng bằng `python -m scripts.so_lieu_blog` (engine). KHÔNG sửa tay: số do engine tính, test bắt lệch.",
+ "muc": [
+  {
+   "ma": "so-chu-dao-pho-bien",
+   "mang": "than_so",
+   "tu_khoa": [
+    "số chủ đạo",
+    "đường đời",
+    "số hiếm",
+    "thần số học",
+    "số 11",
+    "số 22",
+    "số 33",
+    "life path",
+    "rarest",
+    "numerology"
+   ],
+   "link": "/than-so",
+   "link_en": "/en/numerology",
+   "ve": [
+    100,
+    40,
+    100,
+    75,
+    100,
+    90,
+    100,
+    100,
+    100,
+    60,
+    25,
+    10
+   ],
+   "vi": {
+    "hoi": "Số chủ đạo nào hiếm nhất?",
+    "cau": "Tính trên mọi ngày sinh từ 1940 đến 2010, số chủ đạo 33 hiếm nhất: chỉ 0,88% số ngày sinh khi rút gọn từng phần ngày, tháng, năm.",
+    "so": "0,88%",
+    "nhan": "số ngày sinh ra số 33",
+    "dau": [
+     "Số chủ đạo",
+     "Rút gọn từng phần",
+     "Cộng hết chữ số"
+    ],
+    "dong": [
+     [
+      "1",
+      "11,11%",
+      "11,11%"
+     ],
+     [
+      "2",
+      "4,56%",
+      "1,6%"
+     ],
+     [
+      "3",
+      "11,12%",
+      "11,12%"
+     ],
+     [
+      "4",
+      "8,09%",
+      "8,85%"
+     ],
+     [
+      "5",
+      "11,12%",
+      "11,12%"
+     ],
+     [
+      "6",
+      "10,23%",
+      "5,36%"
+     ],
+     [
+      "7",
+      "11,11%",
+      "11,11%"
+     ],
+     [
+      "8",
+      "11,11%",
+      "11,11%"
+     ],
+     [
+      "9",
+      "11,11%",
+      "11,11%"
+     ],
+     [
+      "11",
+      "6,55%",
+      "9,51%"
+     ],
+     [
+      "22",
+      "3,02%",
+      "2,27%"
+     ],
+     [
+      "33",
+      "0,88%",
+      "5,75%"
+     ]
+    ],
+    "cach": "Đếm trên cả 25.933 ngày từ 1/1/1940 đến 31/12/2010. Đây là mẫu ngày sinh, không phải thống kê dân số.",
+    "link": "Tính số chủ đạo của bạn"
+   },
+   "en": {
+    "hoi": "Which Life Path number is the rarest?",
+    "cau": "Across every birth date from 1940 to 2010, Life Path 33 is the rarest: only 0.88% of dates when the day, month and year are reduced separately.",
+    "so": "0.88%",
+    "nhan": "of birth dates give Life Path 33",
+    "dau": [
+     "Life Path",
+     "Reduced separately",
+     "All digits added"
+    ],
+    "dong": [
+     [
+      "1",
+      "11.11%",
+      "11.11%"
+     ],
+     [
+      "2",
+      "4.56%",
+      "1.6%"
+     ],
+     [
+      "3",
+      "11.12%",
+      "11.12%"
+     ],
+     [
+      "4",
+      "8.09%",
+      "8.85%"
+     ],
+     [
+      "5",
+      "11.12%",
+      "11.12%"
+     ],
+     [
+      "6",
+      "10.23%",
+      "5.36%"
+     ],
+     [
+      "7",
+      "11.11%",
+      "11.11%"
+     ],
+     [
+      "8",
+      "11.11%",
+      "11.11%"
+     ],
+     [
+      "9",
+      "11.11%",
+      "11.11%"
+     ],
+     [
+      "11",
+      "6.55%",
+      "9.51%"
+     ],
+     [
+      "22",
+      "3.02%",
+      "2.27%"
+     ],
+     [
+      "33",
+      "0.88%",
+      "5.75%"
+     ]
+    ],
+    "cach": "Counted over all 25,933 days from Jan 1, 1940 to Dec 31, 2010. A sample of birth dates, not a population survey.",
+    "link": "Find your Life Path number"
+   }
+  },
+  {
+   "ma": "hai-cach-tinh-lech",
+   "mang": "than_so",
+   "tu_khoa": [
+    "cách tính số chủ đạo",
+    "hai cách tính",
+    "ra hai kết quả",
+    "33 hay 6",
+    "how to calculate life path"
+   ],
+   "link": "/than-so",
+   "link_en": "/en/numerology",
+   "ve": [
+    100,
+    15
+   ],
+   "vi": {
+    "hoi": "Hai cách tính số chủ đạo lệch nhau bao nhiêu phần trăm?",
+    "cau": "Có 13,8% ngày sinh ra hai số chủ đạo khác nhau tuỳ cách cộng: cộng hết chữ số hay rút gọn từng phần.",
+    "so": "13,8%",
+    "nhan": "ngày sinh ra hai số khác nhau",
+    "dau": [
+     "Kết quả",
+     "Số ngày sinh",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Hai cách ra cùng số",
+      "22.360",
+      "86,2%"
+     ],
+     [
+      "Hai cách ra khác số",
+      "3.573",
+      "13,8%"
+     ]
+    ],
+    "cach": "Đếm trên cả 25.933 ngày từ 1/1/1940 đến 31/12/2010. Đây là mẫu ngày sinh, không phải thống kê dân số. Ở cách cộng hết chữ số, số 2 chỉ chiếm 1,6%.",
+    "link": "Tính số chủ đạo của bạn"
+   },
+   "en": {
+    "hoi": "How often do the two Life Path methods disagree?",
+    "cau": "13.8% of birth dates give two different Life Path numbers, depending on whether you add every digit or reduce the day, month and year separately.",
+    "so": "13.8%",
+    "nhan": "of birth dates give two different numbers",
+    "dau": [
+     "Result",
+     "Birth dates",
+     "Share"
+    ],
+    "dong": [
+     [
+      "Both methods agree",
+      "22,360",
+      "86.2%"
+     ],
+     [
+      "The methods disagree",
+      "3,573",
+      "13.8%"
+     ]
+    ],
+    "cach": "Counted over all 25,933 days from Jan 1, 1940 to Dec 31, 2010. A sample of birth dates, not a population survey. When all digits are added, Life Path 2 covers only 1.6%.",
+    "link": "Find your Life Path number"
+   }
+  },
+  {
+   "ma": "vo-chinh-dieu",
+   "mang": "tu_vi",
+   "tu_khoa": [
+    "vô chính diệu",
+    "cung mệnh",
+    "chính tinh",
+    "lá số tử vi",
+    "empty life palace",
+    "zi wei dou shu"
+   ],
+   "link": "/tu-vi",
+   "link_en": "/en/zi-wei-dou-shu",
+   "ve": [
+    100,
+    65,
+    35
+   ],
+   "vi": {
+    "hoi": "Bao nhiêu phần trăm người có mệnh Vô Chính Diệu?",
+    "cau": "16,4% lá số có cung Mệnh Vô Chính Diệu, tức khoảng 6 lá số thì có 1. Đây là thế khá thường gặp.",
+    "so": "16,4%",
+    "nhan": "lá số có cung Mệnh không chính tinh",
+    "dau": [
+     "Cung Mệnh",
+     "Số thời điểm sinh",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Một chính tinh",
+      "156.945",
+      "50,4%"
+     ],
+     [
+      "Hai chính tinh",
+      "103.073",
+      "33,1%"
+     ],
+     [
+      "Không chính tinh (Vô Chính Diệu)",
+      "51.178",
+      "16,4%"
+     ]
+    ],
+    "cach": "Đếm trên 311.196 thời điểm sinh: mọi ngày từ 1940 đến 2010, mỗi ngày 12 canh giờ. Đây là mẫu thời điểm, không phải thống kê dân số.",
+    "link": "Lập lá số Tử vi của bạn"
+   },
+   "en": {
+    "hoi": "How common is an empty Life palace in Zi Wei Dou Shu?",
+    "cau": "An empty Life palace (no major star) appears in 16.4% of charts, about one in six. It is fairly common.",
+    "so": "16.4%",
+    "nhan": "of charts have no major star in the Life palace",
+    "dau": [
+     "Life palace",
+     "Birth moments",
+     "Share"
+    ],
+    "dong": [
+     [
+      "One major star",
+      "156,945",
+      "50.4%"
+     ],
+     [
+      "Two major stars",
+      "103,073",
+      "33.1%"
+     ],
+     [
+      "No major star",
+      "51,178",
+      "16.4%"
+     ]
+    ],
+    "cach": "Counted over 311,196 birth moments: every day from 1940 to 2010, 12 two-hour periods a day. A sample of birth moments, not a population survey.",
+    "link": "Get your Zi Wei chart"
+   }
+  },
+  {
+   "ma": "lich-viet-lich-trung",
+   "mang": "tu_vi",
+   "tu_khoa": [
+    "lịch trung quốc",
+    "lịch việt nam",
+    "phần mềm tử vi",
+    "lá số khác nhau",
+    "ngày âm",
+    "lunar calendar",
+    "vietnamese"
+   ],
+   "link": "/tu-vi",
+   "link_en": "/en/zi-wei-dou-shu",
+   "ve": [
+    100,
+    25,
+    5
+   ],
+   "vi": {
+    "hoi": "Lá số lập theo lịch Trung Quốc sai bao nhiêu ngày sinh?",
+    "cau": "Từ 1976 đến 2025 có 717 ngày sinh (3,9%) rơi vào ngày âm khác nhau giữa lịch Việt Nam và lịch Trung Quốc, vì hai nước lệch nhau một múi giờ.",
+    "so": "717",
+    "nhan": "ngày sinh lệch ngày âm (1976–2025)",
+    "dau": [
+     "Mức lệch",
+     "Số ngày sinh"
+    ],
+    "dong": [
+     [
+      "Khác ngày âm",
+      "717"
+     ],
+     [
+      "Khác cả tháng hoặc năm âm",
+      "163"
+     ],
+     [
+      "Khác năm âm (đổi con giáp)",
+      "31"
+     ]
+    ],
+    "cach": "So từng ngày trong 18.263 ngày: lịch âm Việt Nam theo giờ UTC+7, lịch Trung Quốc theo UTC+8.",
+    "link": "Lập lá số Tử vi của bạn"
+   },
+   "en": {
+    "hoi": "How often does a Chinese-calendar app shift a Vietnamese birth date?",
+    "cau": "From 1976 to 2025, 717 birth dates (3.9%) fall on a different lunar day in the Vietnamese and Chinese calendars, because the two countries sit one time zone apart.",
+    "so": "717",
+    "nhan": "birth dates with a different lunar day (1976–2025)",
+    "dau": [
+     "What changes",
+     "Birth dates"
+    ],
+    "dong": [
+     [
+      "Different lunar day",
+      "717"
+     ],
+     [
+      "Different lunar month or year",
+      "163"
+     ],
+     [
+      "Different lunar year (the zodiac animal changes)",
+      "31"
+     ]
+    ],
+    "cach": "Compared day by day over 18,263 days: Vietnamese lunar calendar at UTC+7, Chinese at UTC+8.",
+    "link": "Get your Zi Wei chart"
+   }
+  },
+  {
+   "ma": "than-vuong-nhuoc",
+   "mang": "bat_tu",
+   "tu_khoa": [
+    "thân vượng",
+    "thân nhược",
+    "nhật chủ",
+    "dụng thần",
+    "bát tự",
+    "tứ trụ",
+    "day master",
+    "bazi"
+   ],
+   "link": "/bat-tu",
+   "link_en": "/en/bazi",
+   "ve": [
+    100,
+    60,
+    50
+   ],
+   "vi": {
+    "hoi": "Thân vượng và thân nhược, loại nào nhiều hơn?",
+    "cau": "46,9% lá số có thân nhược, thân vượng 28,6%, còn lại 24,5% là trung hoà.",
+    "so": "46,9%",
+    "nhan": "lá số thân nhược",
+    "dau": [
+     "Sức của nhật chủ",
+     "Số thời điểm sinh",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Thân nhược",
+      "145.952",
+      "46,9%"
+     ],
+     [
+      "Thân vượng",
+      "88.980",
+      "28,6%"
+     ],
+     [
+      "Trung hoà",
+      "76.264",
+      "24,5%"
+     ]
+    ],
+    "cach": "Đếm trên 311.196 thời điểm sinh: mọi ngày từ 1940 đến 2010, mỗi ngày 12 canh giờ. Đây là mẫu thời điểm, không phải thống kê dân số. Vượng khi hành của mình và hành sinh mình chiếm từ 55% điểm, nhược khi dưới hoặc bằng 45%.",
+    "link": "Xem Bát tự của bạn"
+   },
+   "en": {
+    "hoi": "Strong or weak Day Master: which is more common?",
+    "cau": "A weak Day Master appears in 46.9% of charts, a strong one in 28.6%, and 24.5% are balanced.",
+    "so": "46.9%",
+    "nhan": "of charts have a weak Day Master",
+    "dau": [
+     "Day Master",
+     "Birth moments",
+     "Share"
+    ],
+    "dong": [
+     [
+      "Weak",
+      "145,952",
+      "46.9%"
+     ],
+     [
+      "Strong",
+      "88,980",
+      "28.6%"
+     ],
+     [
+      "Balanced",
+      "76,264",
+      "24.5%"
+     ]
+    ],
+    "cach": "Counted over 311,196 birth moments: every day from 1940 to 2010, 12 two-hour periods a day. A sample of birth moments, not a population survey. Strong means your element plus the one that feeds it hold 55% of the points or more; weak means 45% or less.",
+    "link": "Get your BaZi chart"
+   }
+  },
+  {
+   "ma": "khuyet-hanh",
+   "mang": "bat_tu",
+   "tu_khoa": [
+    "thiếu hành",
+    "khuyết hành",
+    "mệnh thiếu",
+    "ngũ hành",
+    "bù hành",
+    "bổ khuyết",
+    "missing element",
+    "five elements"
+   ],
+   "link": "/bat-tu",
+   "link_en": "/en/bazi",
+   "ve": [
+    60,
+    100,
+    30,
+    5,
+    0
+   ],
+   "vi": {
+    "hoi": "Bao nhiêu người thiếu hành trong Bát tự?",
+    "cau": "69,2% lá số thiếu ít nhất một hành trong tám chữ. Thiếu hành là chuyện rất thường, không phải điều đáng lo.",
+    "so": "69,2%",
+    "nhan": "lá số thiếu ít nhất một hành",
+    "dau": [
+     "Số hành vắng mặt",
+     "Số thời điểm sinh",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Đủ năm hành",
+      "95.992",
+      "30,8%"
+     ],
+     [
+      "Thiếu 1 hành",
+      "162.993",
+      "52,4%"
+     ],
+     [
+      "Thiếu 2 hành",
+      "49.669",
+      "16%"
+     ],
+     [
+      "Thiếu 3 hành",
+      "2.529",
+      "0,8%"
+     ],
+     [
+      "Thiếu 4 hành",
+      "13",
+      "dưới 0,1%"
+     ]
+    ],
+    "cach": "Đếm trên 311.196 thời điểm sinh: mọi ngày từ 1940 đến 2010, mỗi ngày 12 canh giờ. Đây là mẫu thời điểm, không phải thống kê dân số. Đếm hành của tám chữ trên lá số, chưa kể hành ẩn bên trong địa chi.",
+    "link": "Xem Bát tự của bạn"
+   },
+   "en": {
+    "hoi": "How many people are missing an element in their BaZi chart?",
+    "cau": "69.2% of charts are missing at least one element among the eight characters. It is very common and nothing to worry about.",
+    "so": "69.2%",
+    "nhan": "of charts miss at least one element",
+    "dau": [
+     "Elements missing",
+     "Birth moments",
+     "Share"
+    ],
+    "dong": [
+     [
+      "None",
+      "95,992",
+      "30.8%"
+     ],
+     [
+      "1",
+      "162,993",
+      "52.4%"
+     ],
+     [
+      "2",
+      "49,669",
+      "16%"
+     ],
+     [
+      "3",
+      "2,529",
+      "0.8%"
+     ],
+     [
+      "4",
+      "13",
+      "under 0.1%"
+     ]
+    ],
+    "cach": "Counted over 311,196 birth moments: every day from 1940 to 2010, 12 two-hour periods a day. A sample of birth moments, not a population survey. Counts the elements of the eight visible characters, not the hidden stems inside the branches.",
+    "link": "Get your BaZi chart"
+   }
+  },
+  {
+   "ma": "hanh-hay-vang",
+   "mang": "bat_tu",
+   "tu_khoa": [
+    "thiếu hành",
+    "khuyết kim",
+    "khuyết mộc",
+    "khuyết thuỷ",
+    "khuyết hoả",
+    "khuyết thổ",
+    "ngũ hành",
+    "missing element"
+   ],
+   "link": "/bat-tu",
+   "link_en": "/en/bazi",
+   "ve": [
+    100,
+    95,
+    95,
+    90,
+    35
+   ],
+   "vi": {
+    "hoi": "Trong Bát tự, hành nào hay bị thiếu nhất?",
+    "cau": "Hành Mộc hay vắng nhất: 20,7% lá số không có chữ nào thuộc Mộc. Hành Thổ ít vắng nhất, 7,7%.",
+    "so": "20,7%",
+    "nhan": "lá số vắng hành Mộc",
+    "dau": [
+     "Hành",
+     "Số lá số vắng hành này",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Mộc",
+      "64.440",
+      "20,7%"
+     ],
+     [
+      "Kim",
+      "61.688",
+      "19,8%"
+     ],
+     [
+      "Thuỷ",
+      "61.313",
+      "19,7%"
+     ],
+     [
+      "Hoả",
+      "58.541",
+      "18,8%"
+     ],
+     [
+      "Thổ",
+      "23.988",
+      "7,7%"
+     ]
+    ],
+    "cach": "Đếm trên 311.196 thời điểm sinh: mọi ngày từ 1940 đến 2010, mỗi ngày 12 canh giờ. Đây là mẫu thời điểm, không phải thống kê dân số. Đếm hành của tám chữ trên lá số, chưa kể hành ẩn bên trong địa chi.",
+    "link": "Xem Bát tự của bạn"
+   },
+   "en": {
+    "hoi": "Which element is most often missing in a BaZi chart?",
+    "cau": "Wood is missing most often: 20.7% of charts have no Wood character. Earth is missing least often, 7.7%.",
+    "so": "20.7%",
+    "nhan": "of charts have no Wood",
+    "dau": [
+     "Element",
+     "Charts without it",
+     "Share"
+    ],
+    "dong": [
+     [
+      "Wood",
+      "64,440",
+      "20.7%"
+     ],
+     [
+      "Metal",
+      "61,688",
+      "19.8%"
+     ],
+     [
+      "Water",
+      "61,313",
+      "19.7%"
+     ],
+     [
+      "Fire",
+      "58,541",
+      "18.8%"
+     ],
+     [
+      "Earth",
+      "23,988",
+      "7.7%"
+     ]
+    ],
+    "cach": "Counted over 311,196 birth moments: every day from 1940 to 2010, 12 two-hour periods a day. A sample of birth moments, not a population survey. Counts the elements of the eight visible characters, not the hidden stems inside the branches.",
+    "link": "Get your BaZi chart"
+   }
+  },
+  {
+   "ma": "gio-mua-he-tru-gio",
+   "mang": "bat_tu",
+   "tu_khoa": [
+    "giờ mùa hè",
+    "sinh ở nước ngoài",
+    "trụ giờ",
+    "daylight saving",
+    "hour pillar",
+    "born abroad"
+   ],
+   "link": "/sinh-o-nuoc-ngoai",
+   "link_en": "/en/born-abroad",
+   "vi": {
+    "hoi": "Quên trừ giờ mùa hè thì trụ giờ sai bao nhiêu?",
+    "cau": "Quên trừ 1 giờ mùa hè thì 50% giờ sinh trong mùa hè bị xếp nhầm sang canh giờ khác, vì mỗi canh dài 2 tiếng.",
+    "so": "50%",
+    "nhan": "giờ sinh mùa hè đổi trụ giờ",
+    "dau": [
+     "Giờ trên đồng hồ",
+     "Giờ chuẩn",
+     "Quên trừ",
+     "Trụ giờ đúng"
+    ],
+    "dong": [
+     [
+      "09:30",
+      "08:30",
+      "Quý Tỵ",
+      "Nhâm Thìn"
+     ],
+     [
+      "10:30",
+      "09:30",
+      "Quý Tỵ",
+      "Quý Tỵ"
+     ],
+     [
+      "11:30",
+      "10:30",
+      "Giáp Ngọ",
+      "Quý Tỵ"
+     ],
+     [
+      "12:30",
+      "11:30",
+      "Giáp Ngọ",
+      "Giáp Ngọ"
+     ]
+    ],
+    "cach": "Ví dụ người sinh ngày 15/7/1990 ở nơi đang dùng giờ mùa hè. Mỗi canh giờ dài 120 phút, giờ mùa hè chạy sớm 60 phút.",
+    "link": "Tra giờ sinh ở nước ngoài"
+   },
+   "en": {
+    "hoi": "What happens to the hour pillar if you forget daylight saving time?",
+    "cau": "Forget to subtract the daylight-saving hour and 50% of summer birth times land in the wrong two-hour period, because each period lasts two hours.",
+    "so": "50%",
+    "nhan": "of summer birth times change hour pillar",
+    "dau": [
+     "Clock time",
+     "Standard time",
+     "Without the correction",
+     "Correct pillar"
+    ],
+    "dong": [
+     [
+      "09:30",
+      "08:30",
+      "Gui Si",
+      "Ren Chen"
+     ],
+     [
+      "10:30",
+      "09:30",
+      "Gui Si",
+      "Gui Si"
+     ],
+     [
+      "11:30",
+      "10:30",
+      "Jia Wu",
+      "Gui Si"
+     ],
+     [
+      "12:30",
+      "11:30",
+      "Jia Wu",
+      "Jia Wu"
+     ]
+    ],
+    "cach": "Example: born July 15, 1990 where daylight saving time was in force. Each period lasts 120 minutes; clocks run 60 minutes ahead.",
+    "link": "Check a birth time abroad"
+   }
+  },
+  {
+   "ma": "so-hao-dong",
+   "mang": "kinh_dich",
+   "tu_khoa": [
+    "hào động",
+    "gieo quẻ",
+    "3 đồng xu",
+    "quẻ biến",
+    "kinh dịch",
+    "changing lines",
+    "i ching",
+    "three coins"
+   ],
+   "link": "/kinh-dich",
+   "link_en": "/en/i-ching",
+   "ve": [
+    50,
+    100,
+    85,
+    35,
+    10,
+    5,
+    5
+   ],
+   "vi": {
+    "hoi": "Gieo quẻ thường ra mấy hào động?",
+    "cau": "Gieo 3 đồng xu, hay gặp nhất là 1 hào động (35,6%). Quẻ không hào động nào chiếm 17,8%, từ 3 hào động trở lên chiếm 16,9%.",
+    "so": "35,6%",
+    "nhan": "lần gieo có đúng 1 hào động",
+    "dau": [
+     "Số hào động",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "0",
+      "17,8%"
+     ],
+     [
+      "1",
+      "35,6%"
+     ],
+     [
+      "2",
+      "29,7%"
+     ],
+     [
+      "3",
+      "13,2%"
+     ],
+     [
+      "4",
+      "3,3%"
+     ],
+     [
+      "5",
+      "0,4%"
+     ],
+     [
+      "6",
+      "dưới 0,1%"
+     ]
+    ],
+    "cach": "Mỗi hào có 1/4 khả năng động khi gieo 3 đồng xu; đếm đủ 4.096 trường hợp của sáu hào.",
+    "link": "Gieo quẻ Kinh Dịch"
+   },
+   "en": {
+    "hoi": "How many changing lines does an I Ching cast usually have?",
+    "cau": "With three coins, 1 changing line is the most likely result (35.6%). 17.8% of casts have none, and 16.9% have three or more.",
+    "so": "35.6%",
+    "nhan": "of casts have exactly 1 changing line",
+    "dau": [
+     "Changing lines",
+     "Share"
+    ],
+    "dong": [
+     [
+      "0",
+      "17.8%"
+     ],
+     [
+      "1",
+      "35.6%"
+     ],
+     [
+      "2",
+      "29.7%"
+     ],
+     [
+      "3",
+      "13.2%"
+     ],
+     [
+      "4",
+      "3.3%"
+     ],
+     [
+      "5",
+      "0.4%"
+     ],
+     [
+      "6",
+      "under 0.1%"
+     ]
+    ],
+    "cach": "Each line has a 1 in 4 chance of changing with three coins; all 4,096 combinations of six lines counted.",
+    "link": "Cast an I Ching hexagram"
+   }
+  },
+  {
+   "ma": "la-nguoc-trai-bai",
+   "mang": "tarot",
+   "tu_khoa": [
+    "lá ngược",
+    "trải bài",
+    "tarot",
+    "ba lá",
+    "reversed",
+    "tarot spread"
+   ],
+   "link": "/tarot",
+   "link_en": "/en/tarot",
+   "ve": [
+    50,
+    90,
+    95,
+    100
+   ],
+   "vi": {
+    "hoi": "Trải bài Tarot có lá ngược là chuyện thường không?",
+    "cau": "Trải ba lá thì 87,5% số lần có ít nhất một lá ngược, khi mỗi lá có một nửa khả năng ngược. Gặp lá ngược là chuyện bình thường.",
+    "so": "87,5%",
+    "nhan": "lần trải ba lá có lá ngược",
+    "dau": [
+     "Trải bài",
+     "Có ít nhất một lá ngược",
+     "Số lá ngược trung bình"
+    ],
+    "dong": [
+     [
+      "Một lá",
+      "50%",
+      "0,5"
+     ],
+     [
+      "Ba lá",
+      "87,5%",
+      "1,5"
+     ],
+     [
+      "Năm lá",
+      "96,9%",
+      "2,5"
+     ],
+     [
+      "Celtic Cross (10 lá)",
+      "99,9%",
+      "5"
+     ]
+    ],
+    "cach": "Xác suất khi bộ bài được xáo để mỗi lá có 50% khả năng ngược.",
+    "link": "Trải bài Tarot"
+   },
+   "en": {
+    "hoi": "How likely are reversed cards in a tarot spread?",
+    "cau": "In a three-card spread, 87.5% of draws include at least one reversed card when each card has an even chance of being reversed. It is normal.",
+    "so": "87.5%",
+    "nhan": "of three-card spreads include a reversal",
+    "dau": [
+     "Spread",
+     "At least one reversed",
+     "Average reversed"
+    ],
+    "dong": [
+     [
+      "One card",
+      "50%",
+      "0.5"
+     ],
+     [
+      "Three cards",
+      "87.5%",
+      "1.5"
+     ],
+     [
+      "Five cards",
+      "96.9%",
+      "2.5"
+     ],
+     [
+      "Celtic Cross (10 cards)",
+      "99.9%",
+      "5"
+     ]
+    ],
+    "cach": "Probability when the deck is shuffled so each card has a 50% chance of being reversed.",
+    "link": "Draw a tarot spread"
+   }
+  },
+  {
+   "ma": "tarot-co-khong",
+   "mang": "tarot",
+   "tu_khoa": [
+    "tarot có hay không",
+    "yes no",
+    "78 lá",
+    "tarot",
+    "yes or no"
+   ],
+   "link": "/tarot",
+   "link_en": "/en/tarot",
+   "ve": [
+    100,
+    25,
+    45
+   ],
+   "vi": {
+    "hoi": "Trong 78 lá Tarot, bao nhiêu lá nghiêng về “có”?",
+    "cau": "Khi xuôi, 47/78 lá nghiêng về “có”, 11 lá có điều kiện và 20 lá nên chờ. Khi ngược chỉ còn 3 lá nghiêng về “có”.",
+    "so": "47/78",
+    "nhan": "lá xuôi nghiêng về “có”",
+    "dau": [
+     "Câu trả lời",
+     "Khi xuôi",
+     "Khi ngược"
+    ],
+    "dong": [
+     [
+      "Nghiêng về có",
+      "47",
+      "3"
+     ],
+     [
+      "Có, kèm điều kiện",
+      "11",
+      "41"
+     ],
+     [
+      "Chưa nên vội",
+      "20",
+      "34"
+     ]
+    ],
+    "cach": "Theo cách đọc có / không của Hiểu Bản Thân, dựa trên nghĩa xuôi và ngược trong sách Waite (1910).",
+    "link": "Trải bài Tarot"
+   },
+   "en": {
+    "hoi": "How many tarot cards lean “yes”?",
+    "cau": "Upright, 47 of 78 cards lean yes, 11 say yes with conditions and 20 say wait. Reversed, only 3 still lean yes.",
+    "so": "47/78",
+    "nhan": "upright cards lean yes",
+    "dau": [
+     "Answer",
+     "Upright",
+     "Reversed"
+    ],
+    "dong": [
+     [
+      "Leans yes",
+      "47",
+      "3"
+     ],
+     [
+      "Yes, with conditions",
+      "11",
+      "41"
+     ],
+     [
+      "Wait",
+      "20",
+      "34"
+     ]
+    ],
+    "cach": "Based on Hieuban's yes-or-no reading of the upright and reversed meanings in Waite (1910).",
+    "link": "Draw a tarot spread"
+   }
+  },
+  {
+   "ma": "ky-mon-gio-thuan",
+   "mang": "ky_mon",
+   "tu_khoa": [
+    "kỳ môn",
+    "độn giáp",
+    "giờ tốt",
+    "hướng xuất hành",
+    "qi men"
+   ],
+   "link": "/ky-mon",
+   "link_en": "/en/qi-men",
+   "nam": 2027,
+   "ve": [
+    100,
+    80
+   ],
+   "vi": {
+    "hoi": "Năm 2027 có bao nhiêu khung giờ thuận theo Kỳ Môn?",
+    "cau": "Năm 2027, 55,4% khung giờ có ít nhất một hướng thuận theo Kỳ Môn Độn Giáp, trung bình 2 hướng mỗi khung.",
+    "so": "55,4%",
+    "nhan": "khung giờ năm 2027 có hướng thuận",
+    "dau": [
+     "Khung giờ",
+     "Số khung",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Có hướng thuận",
+      "2.631",
+      "55,4%"
+     ],
+     [
+      "Nên giữ nhịp",
+      "2.114",
+      "44,6%"
+     ]
+    ],
+    "cach": "Lập bàn cho cả 4.745 khung giờ trong năm, giờ Việt Nam. Đây là phép xem truyền thống, dùng để tham khảo.",
+    "link": "Xem giờ và hướng hôm nay"
+   },
+   "en": {
+    "hoi": "How many favorable hours does Qi Men give in 2027?",
+    "cau": "In 2027, 55.4% of Qi Men time slots have at least one favorable direction, averaging 2 directions each.",
+    "so": "55.4%",
+    "nhan": "of time slots in 2027 have a favorable direction",
+    "dau": [
+     "Time slots",
+     "Count",
+     "Share"
+    ],
+    "dong": [
+     [
+      "With a favorable direction",
+      "2,631",
+      "55.4%"
+     ],
+     [
+      "Better to hold steady",
+      "2,114",
+      "44.6%"
+     ]
+    ],
+    "cach": "A chart was cast for all 4,745 time slots of the year, Vietnam time. A traditional method, for reference.",
+    "link": "See today's hours and directions"
+   }
+  },
+  {
+   "ma": "luu-nien-tren-mat",
+   "mang": "nhan_tuong",
+   "tu_khoa": [
+    "tướng mặt",
+    "nhân tướng",
+    "xem tướng theo tuổi",
+    "lưu niên",
+    "face reading",
+    "age"
+   ],
+   "link": "/nhan-tuong",
+   "link_en": "/en/face-reading",
+   "ve": [
+    55,
+    65,
+    15,
+    25,
+    40,
+    40,
+    60,
+    100
+   ],
+   "vi": {
+    "hoi": "Mỗi độ tuổi xem ở chỗ nào trên khuôn mặt?",
+    "cau": "Theo sách tướng cổ, 100 tuổi ứng với 100 vị trí trên mặt: 1–14 tuổi ở tai, 15–30 ở trán, 35–40 ở mắt, 41–50 ở mũi và gò má.",
+    "so": "100",
+    "nhan": "vị trí trên mặt, mỗi tuổi một chỗ",
+    "dau": [
+     "Vùng trên mặt",
+     "Tuổi mụ",
+     "Số năm"
+    ],
+    "dong": [
+     [
+      "Tai",
+      "1–14",
+      "14"
+     ],
+     [
+      "Trán",
+      "15–30",
+      "16"
+     ],
+     [
+      "Lông mày",
+      "31–34",
+      "4"
+     ],
+     [
+      "Mắt",
+      "35–40",
+      "6"
+     ],
+     [
+      "Mũi, gò má",
+      "41–50",
+      "10"
+     ],
+     [
+      "Nhân trung, miệng",
+      "51–60",
+      "10"
+     ],
+     [
+      "Cằm, hàm",
+      "61–75",
+      "15"
+     ],
+     [
+      "Vòng quanh khuôn mặt",
+      "76–100",
+      "25"
+     ]
+    ],
+    "cach": "Theo bài ca lưu niên trong Thần Tướng Toàn Biên. Tính theo tuổi mụ; nam xét bên trái trước, nữ xét bên phải trước.",
+    "link": "Xem tướng mặt của bạn"
+   },
+   "en": {
+    "hoi": "Which part of the face matches each age in Chinese face reading?",
+    "cau": "In classical Chinese face reading, 100 ages map to 100 points on the face: ages 1–14 on the ears, 15–30 on the forehead, 35–40 at the eyes, 41–50 on the nose and cheekbones.",
+    "so": "100",
+    "nhan": "points on the face, one for each age",
+    "dau": [
+     "Area",
+     "Age (East Asian count)",
+     "Years"
+    ],
+    "dong": [
+     [
+      "Ears",
+      "1–14",
+      "14"
+     ],
+     [
+      "Forehead",
+      "15–30",
+      "16"
+     ],
+     [
+      "Eyebrows",
+      "31–34",
+      "4"
+     ],
+     [
+      "Eyes",
+      "35–40",
+      "6"
+     ],
+     [
+      "Nose and cheekbones",
+      "41–50",
+      "10"
+     ],
+     [
+      "Philtrum and mouth",
+      "51–60",
+      "10"
+     ],
+     [
+      "Chin and jaw",
+      "61–75",
+      "15"
+     ],
+     [
+      "Around the face",
+      "76–100",
+      "25"
+     ]
+    ],
+    "cach": "From the yearly-fortune verse in Shen Xiang Quan Bian. Ages use the East Asian count; men start from the left side, women from the right.",
+    "link": "Read your face"
+   }
+  },
+  {
+   "ma": "ngay-vao-cung-hoang-dao",
+   "mang": "chiem_tinh",
+   "tu_khoa": [
+    "cung hoàng đạo",
+    "ngày giáp ranh",
+    "giao cung",
+    "sinh ngày nào cung gì",
+    "chiêm tinh",
+    "zodiac dates",
+    "cusp"
+   ],
+   "link": "/chiem-tinh/cung-hoang-dao",
+   "link_en": "/en/astrology",
+   "vi": {
+    "hoi": "Ngày bắt đầu 12 cung hoàng đạo có đổi theo năm không?",
+    "cau": "Có. Từ 1976 đến 2035, cả 12/12 cung hoàng đạo có năm bắt đầu sớm hoặc muộn hơn một ngày. Sinh sát ngày giao cung thì phải tra đúng năm và giờ sinh.",
+    "so": "12/12",
+    "nhan": "cung có ngày bắt đầu xê dịch theo năm",
+    "dau": [
+     "Cung",
+     "Ngày bắt đầu (số năm gặp, 1976–2035)"
+    ],
+    "dong": [
+     [
+      "Bạch Dương",
+      "20/3 (34 năm) · 21/3 (26 năm)"
+     ],
+     [
+      "Kim Ngưu",
+      "20/4 (53 năm) · 19/4 (7 năm)"
+     ],
+     [
+      "Song Tử",
+      "21/5 (52 năm) · 20/5 (8 năm)"
+     ],
+     [
+      "Cự Giải",
+      "21/6 (49 năm) · 22/6 (11 năm)"
+     ],
+     [
+      "Sư Tử",
+      "23/7 (39 năm) · 22/7 (21 năm)"
+     ],
+     [
+      "Xử Nữ",
+      "23/8 (53 năm) · 22/8 (5 năm) · 24/8 (2 năm)"
+     ],
+     [
+      "Thiên Bình",
+      "23/9 (51 năm) · 22/9 (9 năm)"
+     ],
+     [
+      "Bọ Cạp",
+      "23/10 (46 năm) · 24/10 (14 năm)"
+     ],
+     [
+      "Nhân Mã",
+      "22/11 (53 năm) · 23/11 (7 năm)"
+     ],
+     [
+      "Ma Kết",
+      "22/12 (41 năm) · 21/12 (19 năm)"
+     ],
+     [
+      "Bảo Bình",
+      "20/1 (52 năm) · 21/1 (8 năm)"
+     ],
+     [
+      "Song Ngư",
+      "19/2 (44 năm) · 18/2 (16 năm)"
+     ]
+    ],
+    "cach": "Tính thời điểm Mặt Trời vào từng cung cho 60 năm, theo giờ Việt Nam.",
+    "link": "Tra cung hoàng đạo theo ngày sinh"
+   },
+   "en": {
+    "hoi": "Do zodiac sign dates change from year to year?",
+    "cau": "Yes. Between 1976 and 2035, 12 of the 12 signs start a day earlier or later in some years. If you were born near a cusp, check your exact year and time.",
+    "so": "12/12",
+    "nhan": "signs whose start date moves between years",
+    "dau": [
+     "Sign",
+     "Start date (number of years, 1976–2035)"
+    ],
+    "dong": [
+     [
+      "Aries",
+      "Mar 20 (34 yrs) · Mar 21 (26 yrs)"
+     ],
+     [
+      "Taurus",
+      "Apr 20 (53 yrs) · Apr 19 (7 yrs)"
+     ],
+     [
+      "Gemini",
+      "May 21 (52 yrs) · May 20 (8 yrs)"
+     ],
+     [
+      "Cancer",
+      "Jun 21 (49 yrs) · Jun 22 (11 yrs)"
+     ],
+     [
+      "Leo",
+      "Jul 23 (39 yrs) · Jul 22 (21 yrs)"
+     ],
+     [
+      "Virgo",
+      "Aug 23 (53 yrs) · Aug 22 (5 yrs) · Aug 24 (2 yrs)"
+     ],
+     [
+      "Libra",
+      "Sep 23 (51 yrs) · Sep 22 (9 yrs)"
+     ],
+     [
+      "Scorpio",
+      "Oct 23 (46 yrs) · Oct 24 (14 yrs)"
+     ],
+     [
+      "Sagittarius",
+      "Nov 22 (53 yrs) · Nov 23 (7 yrs)"
+     ],
+     [
+      "Capricorn",
+      "Dec 22 (41 yrs) · Dec 21 (19 yrs)"
+     ],
+     [
+      "Aquarius",
+      "Jan 20 (52 yrs) · Jan 21 (8 yrs)"
+     ],
+     [
+      "Pisces",
+      "Feb 19 (44 yrs) · Feb 18 (16 yrs)"
+     ]
+    ],
+    "cach": "The moment the Sun enters each sign, computed for 60 years, in Vietnam time (UTC+7).",
+    "link": "Get your birth chart"
+   }
+  },
+  {
+   "ma": "huong-hop-bao-nhieu-nguoi",
+   "mang": "phong_thuy",
+   "tu_khoa": [
+    "hướng nhà",
+    "hướng hợp tuổi",
+    "hướng tây",
+    "hướng nam",
+    "hướng đông nam",
+    "bát trạch",
+    "cung phi",
+    "feng shui",
+    "kua",
+    "house direction"
+   ],
+   "link": "/phong-thuy/huong-hop-tuoi",
+   "link_en": "/en/feng-shui",
+   "ve": [
+    85,
+    100,
+    85,
+    85,
+    85,
+    100,
+    100,
+    100
+   ],
+   "vi": {
+    "hoi": "Hướng nhà nào hợp với nhiều tuổi nhất?",
+    "cau": "Không hướng nào hợp với mọi người. Trong các năm sinh 1960–2005, hướng Tây hợp 54% số tuổi nam và 57% số tuổi nữ; hướng Nam hợp 46% và 43%.",
+    "so": "4/8",
+    "nhan": "hướng hợp với mỗi người",
+    "dau": [
+     "Hướng",
+     "Tuổi nam hợp",
+     "Tuổi nữ hợp"
+    ],
+    "dong": [
+     [
+      "Bắc",
+      "46%",
+      "43%"
+     ],
+     [
+      "Đông Bắc",
+      "54%",
+      "57%"
+     ],
+     [
+      "Đông",
+      "46%",
+      "43%"
+     ],
+     [
+      "Đông Nam",
+      "46%",
+      "43%"
+     ],
+     [
+      "Nam",
+      "46%",
+      "43%"
+     ],
+     [
+      "Tây Nam",
+      "54%",
+      "57%"
+     ],
+     [
+      "Tây",
+      "54%",
+      "57%"
+     ],
+     [
+      "Tây Bắc",
+      "54%",
+      "57%"
+     ]
+    ],
+    "cach": "Tính cung phi cho từng năm sinh 1960–2005, nam và nữ. Người sinh trước Lập xuân (khoảng 4/2) thuộc năm trước.",
+    "link": "Tra hướng nhà hợp tuổi"
+   },
+   "en": {
+    "hoi": "Which house direction suits the most birth years?",
+    "cau": "No direction suits everyone. For birth years 1960–2005, West suits 54% of men and 57% of women; South suits 46% and 43%.",
+    "so": "4/8",
+    "nhan": "directions suit any one person",
+    "dau": [
+     "Direction",
+     "Men it suits",
+     "Women it suits"
+    ],
+    "dong": [
+     [
+      "North",
+      "46%",
+      "43%"
+     ],
+     [
+      "Northeast",
+      "54%",
+      "57%"
+     ],
+     [
+      "East",
+      "46%",
+      "43%"
+     ],
+     [
+      "Southeast",
+      "46%",
+      "43%"
+     ],
+     [
+      "South",
+      "46%",
+      "43%"
+     ],
+     [
+      "Southwest",
+      "54%",
+      "57%"
+     ],
+     [
+      "West",
+      "54%",
+      "57%"
+     ],
+     [
+      "Northwest",
+      "54%",
+      "57%"
+     ]
+    ],
+    "cach": "Life Kua computed for every birth year 1960–2005, men and women. People born before Start of Spring (around Feb 4) count as the previous year.",
+    "link": "Find your best directions"
+   }
+  },
+  {
+   "ma": "vo-chong-khac-menh",
+   "mang": "phong_thuy",
+   "tu_khoa": [
+    "vợ chồng khác mệnh",
+    "đông tứ mệnh",
+    "tây tứ mệnh",
+    "hướng nhà vợ chồng",
+    "couple",
+    "east group",
+    "west group"
+   ],
+   "link": "/phong-thuy",
+   "link_en": "/en/feng-shui",
+   "vi": {
+    "hoi": "Bao nhiêu cặp vợ chồng cùng nhóm hướng nhà?",
+    "cau": "Ghép ngẫu nhiên nam và nữ sinh 1960–2005, 50,6% số cặp cùng nhóm Đông hoặc Tây tứ mệnh. Khoảng một nửa số cặp khác nhóm, nên khác nhóm là chuyện thường và có cách dung hoà.",
+    "so": "50,6%",
+    "nhan": "cặp nam nữ cùng nhóm hướng",
+    "dau": [
+     "Nhóm",
+     "Năm sinh nam",
+     "Năm sinh nữ"
+    ],
+    "dong": [
+     [
+      "Đông tứ mệnh",
+      "21",
+      "20"
+     ],
+     [
+      "Tây tứ mệnh",
+      "25",
+      "26"
+     ]
+    ],
+    "cach": "Tính cung phi cho từng năm sinh 1960–2005, nam và nữ. Người sinh trước Lập xuân (khoảng 4/2) thuộc năm trước.",
+    "link": "Xem hướng nhà của bạn"
+   },
+   "en": {
+    "hoi": "How many couples share the same feng shui direction group?",
+    "cau": "Pair men and women born 1960–2005 at random and 50.6% share the East or West group. About half do not, so a mismatch is normal and can be worked around.",
+    "so": "50.6%",
+    "nhan": "of couples share the same group",
+    "dau": [
+     "Group",
+     "Birth years, men",
+     "Birth years, women"
+    ],
+    "dong": [
+     [
+      "East group",
+      "21",
+      "20"
+     ],
+     [
+      "West group",
+      "25",
+      "26"
+     ]
+    ],
+    "cach": "Life Kua computed for every birth year 1960–2005, men and women. People born before Start of Spring (around Feb 4) count as the previous year.",
+    "link": "Find your best directions"
+   }
+  },
+  {
+   "ma": "con-giap-hop-xung",
+   "mang": "hop_doi",
+   "tu_khoa": [
+    "hợp tuổi",
+    "tam hợp",
+    "lục hợp",
+    "xung tuổi",
+    "con giáp",
+    "tứ hành xung",
+    "zodiac compatibility",
+    "chinese zodiac"
+   ],
+   "link": "/hop-doi",
+   "link_en": "/en/compatibility",
+   "ve": [
+    100,
+    35,
+    20,
+    20,
+    20,
+    20,
+    10
+   ],
+   "vi": {
+    "hoi": "Hai người bất kỳ thì bao nhiêu phần trăm hợp tuổi?",
+    "cau": "Ghép hai con giáp bất kỳ, 25% là tam hợp hoặc lục hợp, chỉ 8% là xung nhau.",
+    "so": "25%",
+    "nhan": "cặp con giáp hợp nhau",
+    "dau": [
+     "Quan hệ hai con giáp",
+     "Số cặp trên 144",
+     "Tỉ lệ"
+    ],
+    "dong": [
+     [
+      "Không hợp, không xung",
+      "66",
+      "45,8%"
+     ],
+     [
+      "Tam hợp",
+      "24",
+      "16,7%"
+     ],
+     [
+      "Lục hợp",
+      "12",
+      "8,3%"
+     ],
+     [
+      "Cùng con giáp",
+      "12",
+      "8,3%"
+     ],
+     [
+      "Lục xung (đối nhau)",
+      "12",
+      "8,3%"
+     ],
+     [
+      "Lục hại",
+      "12",
+      "8,3%"
+     ],
+     [
+      "Hình",
+      "6",
+      "4,2%"
+     ]
+    ],
+    "cach": "Xét đủ 12 × 12 cặp con giáp. Hợp tuổi chỉ là một lớp tham khảo, không quyết định hai người có bền hay không.",
+    "link": "Xem hai người hợp nhau"
+   },
+   "en": {
+    "hoi": "What are the odds that two people have compatible zodiac animals?",
+    "cau": "Pick any two zodiac animals: 25% are in harmony and only 8% directly clash.",
+    "so": "25%",
+    "nhan": "of animal pairs are in harmony",
+    "dau": [
+     "Relation",
+     "Pairs out of 144",
+     "Share"
+    ],
+    "dong": [
+     [
+      "Neutral",
+      "66",
+      "45.8%"
+     ],
+     [
+      "Three Harmony",
+      "24",
+      "16.7%"
+     ],
+     [
+      "Six Harmony",
+      "12",
+      "8.3%"
+     ],
+     [
+      "Same animal",
+      "12",
+      "8.3%"
+     ],
+     [
+      "Clash (opposite)",
+      "12",
+      "8.3%"
+     ],
+     [
+      "Harm",
+      "12",
+      "8.3%"
+     ],
+     [
+      "Punishment",
+      "6",
+      "4.2%"
+     ]
+    ],
+    "cach": "All 12 × 12 animal pairs. Zodiac matching is one layer to consider; it does not decide whether a couple lasts.",
+    "link": "Check your compatibility"
+   }
+  },
+  {
+   "ma": "bang-tam-hop",
+   "mang": "hop_doi",
+   "tu_khoa": [
+    "tam hợp",
+    "tứ hành xung",
+    "con giáp hợp nhau",
+    "tuổi hợp",
+    "zodiac compatibility"
+   ],
+   "link": "/hop-doi",
+   "link_en": "/en/compatibility",
+   "vi": {
+    "hoi": "Bốn nhóm tam hợp gồm những con giáp nào?",
+    "cau": "12 con giáp chia thành 4 nhóm tam hợp: Chuột–Rồng–Khỉ; Trâu–Rắn–Gà; Hổ–Ngựa–Chó; Mèo–Dê–Heo.",
+    "so": "4",
+    "nhan": "nhóm tam hợp, mỗi nhóm 3 con giáp",
+    "dau": [
+     "Nhóm tam hợp"
+    ],
+    "dong": [
+     [
+      "Chuột · Rồng · Khỉ"
+     ],
+     [
+      "Trâu · Rắn · Gà"
+     ],
+     [
+      "Hổ · Ngựa · Chó"
+     ],
+     [
+      "Mèo · Dê · Heo"
+     ]
+    ],
+    "cach": "Cặp xung nhau: Chuột–Ngựa, Trâu–Dê, Hổ–Khỉ, Mèo–Gà, Rồng–Chó, Rắn–Heo.",
+    "link": "Xem hai người hợp nhau"
+   },
+   "en": {
+    "hoi": "Which zodiac animals form the four harmony groups?",
+    "cau": "The 12 animals form four harmony groups: Rat–Dragon–Monkey; Ox–Snake–Rooster; Tiger–Horse–Dog; Cat (Rabbit)–Goat–Pig.",
+    "so": "4",
+    "nhan": "harmony groups of three animals",
+    "dau": [
+     "Harmony group"
+    ],
+    "dong": [
+     [
+      "Rat · Dragon · Monkey"
+     ],
+     [
+      "Ox · Snake · Rooster"
+     ],
+     [
+      "Tiger · Horse · Dog"
+     ],
+     [
+      "Cat (Rabbit) · Goat · Pig"
+     ]
+    ],
+    "cach": "Clashing pairs: Rat–Horse, Ox–Goat, Tiger–Monkey, Cat (Rabbit)–Rooster, Dragon–Dog, Snake–Pig.",
+    "link": "Check your compatibility"
+   }
+  },
+  {
+   "ma": "tet-10-nam",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tết",
+    "tết nguyên đán",
+    "năm nhuận",
+    "tháng nhuận",
+    "lịch âm",
+    "mùng 1",
+    "tet",
+    "lunar new year",
+    "vietnamese new year"
+   ],
+   "link": "/lich-am",
+   "link_en": "/en/lunar-calendar",
+   "vi": {
+    "hoi": "Tết Nguyên đán 10 năm tới rơi vào ngày nào?",
+    "cau": "Tết Nguyên đán 2027 rơi vào 6/2/2027, 2028 vào 26/1/2028, 2029 vào 13/2/2029. Các năm có tháng nhuận: 2028, 2031, 2033, 2036.",
+    "so": "6/2/2027",
+    "nhan": "mùng 1 Tết 2027",
+    "dau": [
+     "Năm",
+     "Năm âm lịch",
+     "Mùng 1 Tết",
+     "Tháng nhuận"
+    ],
+    "dong": [
+     [
+      "2027",
+      "Đinh Mùi (Dê)",
+      "6/2/2027",
+      "không"
+     ],
+     [
+      "2028",
+      "Mậu Thân (Khỉ)",
+      "26/1/2028",
+      "tháng 5"
+     ],
+     [
+      "2029",
+      "Kỷ Dậu (Gà)",
+      "13/2/2029",
+      "không"
+     ],
+     [
+      "2030",
+      "Canh Tuất (Chó)",
+      "2/2/2030",
+      "không"
+     ],
+     [
+      "2031",
+      "Tân Hợi (Heo)",
+      "23/1/2031",
+      "tháng 3"
+     ],
+     [
+      "2032",
+      "Nhâm Tý (Chuột)",
+      "11/2/2032",
+      "không"
+     ],
+     [
+      "2033",
+      "Quý Sửu (Trâu)",
+      "31/1/2033",
+      "tháng 11"
+     ],
+     [
+      "2034",
+      "Giáp Dần (Hổ)",
+      "19/2/2034",
+      "không"
+     ],
+     [
+      "2035",
+      "Ất Mão (Mèo)",
+      "8/2/2035",
+      "không"
+     ],
+     [
+      "2036",
+      "Bính Thìn (Rồng)",
+      "28/1/2036",
+      "tháng 6"
+     ]
+    ],
+    "cach": "Theo âm lịch Việt Nam, múi giờ UTC+7.",
+    "link": "Xem lịch âm từng năm"
+   },
+   "en": {
+    "hoi": "When is Tet (Vietnamese New Year) over the next 10 years?",
+    "cau": "Tet 2027 falls on Feb 6, 2027, 2028 on Jan 26, 2028, 2029 on Feb 13, 2029. Leap-month years: 2028, 2031, 2033, 2036.",
+    "so": "Feb 6, 2027",
+    "nhan": "is Tet 2027",
+    "dau": [
+     "Year",
+     "Zodiac animal",
+     "Tet",
+     "Leap month"
+    ],
+    "dong": [
+     [
+      "2027",
+      "Goat",
+      "Feb 6, 2027",
+      "none"
+     ],
+     [
+      "2028",
+      "Monkey",
+      "Jan 26, 2028",
+      "month 5"
+     ],
+     [
+      "2029",
+      "Rooster",
+      "Feb 13, 2029",
+      "none"
+     ],
+     [
+      "2030",
+      "Dog",
+      "Feb 2, 2030",
+      "none"
+     ],
+     [
+      "2031",
+      "Pig",
+      "Jan 23, 2031",
+      "month 3"
+     ],
+     [
+      "2032",
+      "Rat",
+      "Feb 11, 2032",
+      "none"
+     ],
+     [
+      "2033",
+      "Ox",
+      "Jan 31, 2033",
+      "month 11"
+     ],
+     [
+      "2034",
+      "Tiger",
+      "Feb 19, 2034",
+      "none"
+     ],
+     [
+      "2035",
+      "Cat (Rabbit)",
+      "Feb 8, 2035",
+      "none"
+     ],
+     [
+      "2036",
+      "Dragon",
+      "Jan 28, 2036",
+      "month 6"
+     ]
+    ],
+    "cach": "Vietnamese lunar calendar, UTC+7.",
+    "link": "Open the lunar calendar"
+   }
+  },
+  {
+   "ma": "tet-viet-tet-trung",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tết việt nam",
+    "tết trung quốc",
+    "khác ngày",
+    "1985",
+    "lịch âm",
+    "chinese new year",
+    "tet",
+    "different dates"
+   ],
+   "link": "/lich-am",
+   "link_en": "/en/lunar-calendar",
+   "vi": {
+    "hoi": "Tết Việt Nam và Tết Trung Quốc có khi nào khác ngày?",
+    "cau": "Có, nhưng hiếm: từ 1968 đến 2100 chỉ 6 năm Tết Việt Nam khác ngày Tết Trung Quốc. Lần tới là năm 2030.",
+    "so": "6 năm",
+    "nhan": "Tết hai nước khác ngày (1968–2100)",
+    "dau": [
+     "Năm",
+     "Tết Việt Nam",
+     "Tết Trung Quốc",
+     "Lệch"
+    ],
+    "dong": [
+     [
+      "1968",
+      "29/1/1968",
+      "30/1/1968",
+      "1 ngày"
+     ],
+     [
+      "1969",
+      "16/2/1969",
+      "17/2/1969",
+      "1 ngày"
+     ],
+     [
+      "1985",
+      "21/1/1985",
+      "20/2/1985",
+      "30 ngày"
+     ],
+     [
+      "2007",
+      "17/2/2007",
+      "18/2/2007",
+      "1 ngày"
+     ],
+     [
+      "2030",
+      "2/2/2030",
+      "3/2/2030",
+      "1 ngày"
+     ],
+     [
+      "2053",
+      "18/2/2053",
+      "19/2/2053",
+      "1 ngày"
+     ]
+    ],
+    "cach": "Lịch âm Việt Nam theo UTC+7, Trung Quốc theo UTC+8. Miền Nam trước 13/6/1975 dùng UTC+8.",
+    "link": "Xem lịch âm từng năm"
+   },
+   "en": {
+    "hoi": "Do Vietnamese Tet and Chinese New Year ever fall on different days?",
+    "cau": "Yes, but rarely: only 6 times between 1968 and 2100. The next one is 2030.",
+    "so": "6 years",
+    "nhan": "with different dates (1968–2100)",
+    "dau": [
+     "Year",
+     "Vietnam",
+     "China",
+     "Gap"
+    ],
+    "dong": [
+     [
+      "1968",
+      "Jan 29, 1968",
+      "Jan 30, 1968",
+      "1 day"
+     ],
+     [
+      "1969",
+      "Feb 16, 1969",
+      "Feb 17, 1969",
+      "1 day"
+     ],
+     [
+      "1985",
+      "Jan 21, 1985",
+      "Feb 20, 1985",
+      "30 days"
+     ],
+     [
+      "2007",
+      "Feb 17, 2007",
+      "Feb 18, 2007",
+      "1 day"
+     ],
+     [
+      "2030",
+      "Feb 2, 2030",
+      "Feb 3, 2030",
+      "1 day"
+     ],
+     [
+      "2053",
+      "Feb 18, 2053",
+      "Feb 19, 2053",
+      "1 day"
+     ]
+    ],
+    "cach": "Vietnam uses UTC+7, China UTC+8. South Vietnam used UTC+8 until June 13, 1975.",
+    "link": "Open the lunar calendar"
+   }
+  },
+  {
+   "ma": "ngay-tot-2027",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "ngày tốt",
+    "cưới hỏi",
+    "ngày cưới",
+    "khai trương",
+    "nhập trạch",
+    "2027",
+    "auspicious dates",
+    "wedding dates"
+   ],
+   "link": "/xem-ngay-tot",
+   "link_en": "/en/auspicious-dates",
+   "nam": 2027,
+   "ve": [
+    70,
+    80,
+    90,
+    50,
+    90,
+    40,
+    100,
+    80,
+    70,
+    70,
+    70,
+    60
+   ],
+   "vi": {
+    "hoi": "Năm 2027 tháng nào nhiều ngày tốt để cưới, khai trương, nhập trạch?",
+    "cau": "Năm 2027 có 87 ngày sách lịch ghi hợp cưới hỏi, nhiều nhất là tháng 7 dương lịch (10 ngày).",
+    "so": "87",
+    "nhan": "ngày hợp cưới hỏi trong năm 2027",
+    "dau": [
+     "Tháng (dương lịch)",
+     "Cưới hỏi",
+     "Khai trương",
+     "Nhập trạch"
+    ],
+    "dong": [
+     [
+      "Tháng 1",
+      "7",
+      "4",
+      "7"
+     ],
+     [
+      "Tháng 2",
+      "8",
+      "4",
+      "3"
+     ],
+     [
+      "Tháng 3",
+      "9",
+      "7",
+      "7"
+     ],
+     [
+      "Tháng 4",
+      "5",
+      "4",
+      "3"
+     ],
+     [
+      "Tháng 5",
+      "9",
+      "5",
+      "8"
+     ],
+     [
+      "Tháng 6",
+      "4",
+      "6",
+      "7"
+     ],
+     [
+      "Tháng 7",
+      "10",
+      "7",
+      "7"
+     ],
+     [
+      "Tháng 8",
+      "8",
+      "5",
+      "8"
+     ],
+     [
+      "Tháng 9",
+      "7",
+      "4",
+      "6"
+     ],
+     [
+      "Tháng 10",
+      "7",
+      "5",
+      "9"
+     ],
+     [
+      "Tháng 11",
+      "7",
+      "7",
+      "7"
+     ],
+     [
+      "Tháng 12",
+      "6",
+      "2",
+      "8"
+     ]
+    ],
+    "cach": "Đếm ngày theo sách lịch cổ, chưa xét tuổi của từng người. Ngày hợp riêng bạn cần xem kèm năm sinh.",
+    "link": "Chọn ngày tốt theo tuổi"
+   },
+   "en": {
+    "hoi": "Which months of 2027 have the most auspicious days for weddings, openings and moving in?",
+    "cau": "In 2027 the traditional almanac lists 87 days suited to weddings, most of them in July (10 days).",
+    "so": "87",
+    "nhan": "wedding-friendly days in 2027",
+    "dau": [
+     "Month",
+     "Weddings",
+     "Openings",
+     "Moving in"
+    ],
+    "dong": [
+     [
+      "Jan",
+      "7",
+      "4",
+      "7"
+     ],
+     [
+      "Feb",
+      "8",
+      "4",
+      "3"
+     ],
+     [
+      "Mar",
+      "9",
+      "7",
+      "7"
+     ],
+     [
+      "Apr",
+      "5",
+      "4",
+      "3"
+     ],
+     [
+      "May",
+      "9",
+      "5",
+      "8"
+     ],
+     [
+      "Jun",
+      "4",
+      "6",
+      "7"
+     ],
+     [
+      "Jul",
+      "10",
+      "7",
+      "7"
+     ],
+     [
+      "Aug",
+      "8",
+      "5",
+      "8"
+     ],
+     [
+      "Sep",
+      "7",
+      "4",
+      "6"
+     ],
+     [
+      "Oct",
+      "7",
+      "5",
+      "9"
+     ],
+     [
+      "Nov",
+      "7",
+      "7",
+      "7"
+     ],
+     [
+      "Dec",
+      "6",
+      "2",
+      "8"
+     ]
+    ],
+    "cach": "Counted from the traditional almanac, before checking anyone's birth year. Your own best days also depend on your birth year.",
+    "link": "Pick a date for your birth year"
+   }
+  },
+  {
+   "ma": "tuoi-lam-nha-2027",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tuổi làm nhà",
+    "kim lâu",
+    "hoang ốc",
+    "tam tai",
+    "xây nhà",
+    "mượn tuổi",
+    "2027",
+    "build a house"
+   ],
+   "link": "/xem-tuoi-lam-nha",
+   "link_en": "/en/vietnamese-customs/house-building-age",
+   "nam": 2027,
+   "vi": {
+    "hoi": "Năm 2027 tuổi nào làm nhà được?",
+    "cau": "Năm 2027, trong 46 tuổi sinh từ 1960 đến 2005 chỉ 9 tuổi không phạm Kim lâu, Hoang ốc hay Tam tai: 1960, 1961, 1969, 1970, 1976, 1985, 1988, 1994, 1997. Tuổi khác thường lùi năm hoặc mượn tuổi.",
+    "so": "9/46",
+    "nhan": "tuổi không phạm điều kiêng nào",
+    "dau": [
+     "Năm sinh",
+     "Tuổi",
+     "Tuổi mụ"
+    ],
+    "dong": [
+     [
+      "1960",
+      "Canh Tý",
+      "68"
+     ],
+     [
+      "1961",
+      "Tân Sửu",
+      "67"
+     ],
+     [
+      "1969",
+      "Kỷ Dậu",
+      "59"
+     ],
+     [
+      "1970",
+      "Canh Tuất",
+      "58"
+     ],
+     [
+      "1976",
+      "Bính Thìn",
+      "52"
+     ],
+     [
+      "1985",
+      "Ất Sửu",
+      "43"
+     ],
+     [
+      "1988",
+      "Mậu Thìn",
+      "40"
+     ],
+     [
+      "1994",
+      "Giáp Tuất",
+      "34"
+     ],
+     [
+      "1997",
+      "Đinh Sửu",
+      "31"
+     ]
+    ],
+    "cach": "Xét Kim lâu, Hoang ốc và Tam tai theo tuổi mụ. Đây là tập quán dân gian, không phải điều cấm.",
+    "link": "Xem tuổi làm nhà của bạn"
+   },
+   "en": {
+    "hoi": "Which birth years can build a house in 2027, by Vietnamese custom?",
+    "cau": "In 2027, only 9 of the 46 birth years from 1960 to 2005 avoid all three customary taboos for building: 1960, 1961, 1969, 1970, 1976, 1985, 1988, 1994, 1997. Others usually wait a year or borrow a relative's age.",
+    "so": "9/46",
+    "nhan": "birth years avoid every taboo",
+    "dau": [
+     "Birth year",
+     "Zodiac year",
+     "Age (East Asian count)"
+    ],
+    "dong": [
+     [
+      "1960",
+      "Geng Zi",
+      "68"
+     ],
+     [
+      "1961",
+      "Xin Chou",
+      "67"
+     ],
+     [
+      "1969",
+      "Ji You",
+      "59"
+     ],
+     [
+      "1970",
+      "Geng Xu",
+      "58"
+     ],
+     [
+      "1976",
+      "Bing Chen",
+      "52"
+     ],
+     [
+      "1985",
+      "Yi Chou",
+      "43"
+     ],
+     [
+      "1988",
+      "Wu Chen",
+      "40"
+     ],
+     [
+      "1994",
+      "Jia Xu",
+      "34"
+     ],
+     [
+      "1997",
+      "Ding Chou",
+      "31"
+     ]
+    ],
+    "cach": "Checks Kim Lau, Hoang Oc and Tam Tai by East Asian age. A folk custom, not a rule.",
+    "link": "Check your birth year"
+   }
+  },
+  {
+   "ma": "ngay-tot-2028",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "ngày tốt",
+    "cưới hỏi",
+    "ngày cưới",
+    "khai trương",
+    "nhập trạch",
+    "2028",
+    "auspicious dates",
+    "wedding dates"
+   ],
+   "link": "/xem-ngay-tot",
+   "link_en": "/en/auspicious-dates",
+   "nam": 2028,
+   "ve": [
+    75,
+    65,
+    100,
+    45,
+    80,
+    65,
+    90,
+    75,
+    55,
+    80,
+    45,
+    65
+   ],
+   "vi": {
+    "hoi": "Năm 2028 tháng nào nhiều ngày tốt để cưới, khai trương, nhập trạch?",
+    "cau": "Năm 2028 có 92 ngày sách lịch ghi hợp cưới hỏi, nhiều nhất là tháng 3 dương lịch (11 ngày).",
+    "so": "92",
+    "nhan": "ngày hợp cưới hỏi trong năm 2028",
+    "dau": [
+     "Tháng (dương lịch)",
+     "Cưới hỏi",
+     "Khai trương",
+     "Nhập trạch"
+    ],
+    "dong": [
+     [
+      "Tháng 1",
+      "8",
+      "6",
+      "2"
+     ],
+     [
+      "Tháng 2",
+      "7",
+      "3",
+      "4"
+     ],
+     [
+      "Tháng 3",
+      "11",
+      "7",
+      "8"
+     ],
+     [
+      "Tháng 4",
+      "5",
+      "5",
+      "2"
+     ],
+     [
+      "Tháng 5",
+      "9",
+      "4",
+      "7"
+     ],
+     [
+      "Tháng 6",
+      "7",
+      "4",
+      "7"
+     ],
+     [
+      "Tháng 7",
+      "10",
+      "6",
+      "4"
+     ],
+     [
+      "Tháng 8",
+      "8",
+      "5",
+      "7"
+     ],
+     [
+      "Tháng 9",
+      "6",
+      "3",
+      "7"
+     ],
+     [
+      "Tháng 10",
+      "9",
+      "7",
+      "8"
+     ],
+     [
+      "Tháng 11",
+      "5",
+      "4",
+      "7"
+     ],
+     [
+      "Tháng 12",
+      "7",
+      "1",
+      "6"
+     ]
+    ],
+    "cach": "Đếm ngày theo sách lịch cổ, chưa xét tuổi của từng người. Ngày hợp riêng bạn cần xem kèm năm sinh.",
+    "link": "Chọn ngày tốt theo tuổi"
+   },
+   "en": {
+    "hoi": "Which months of 2028 have the most auspicious days for weddings, openings and moving in?",
+    "cau": "In 2028 the traditional almanac lists 92 days suited to weddings, most of them in March (11 days).",
+    "so": "92",
+    "nhan": "wedding-friendly days in 2028",
+    "dau": [
+     "Month",
+     "Weddings",
+     "Openings",
+     "Moving in"
+    ],
+    "dong": [
+     [
+      "Jan",
+      "8",
+      "6",
+      "2"
+     ],
+     [
+      "Feb",
+      "7",
+      "3",
+      "4"
+     ],
+     [
+      "Mar",
+      "11",
+      "7",
+      "8"
+     ],
+     [
+      "Apr",
+      "5",
+      "5",
+      "2"
+     ],
+     [
+      "May",
+      "9",
+      "4",
+      "7"
+     ],
+     [
+      "Jun",
+      "7",
+      "4",
+      "7"
+     ],
+     [
+      "Jul",
+      "10",
+      "6",
+      "4"
+     ],
+     [
+      "Aug",
+      "8",
+      "5",
+      "7"
+     ],
+     [
+      "Sep",
+      "6",
+      "3",
+      "7"
+     ],
+     [
+      "Oct",
+      "9",
+      "7",
+      "8"
+     ],
+     [
+      "Nov",
+      "5",
+      "4",
+      "7"
+     ],
+     [
+      "Dec",
+      "7",
+      "1",
+      "6"
+     ]
+    ],
+    "cach": "Counted from the traditional almanac, before checking anyone's birth year. Your own best days also depend on your birth year.",
+    "link": "Pick a date for your birth year"
+   }
+  },
+  {
+   "ma": "tuoi-lam-nha-2028",
+   "mang": "xem_ngay",
+   "tu_khoa": [
+    "tuổi làm nhà",
+    "kim lâu",
+    "hoang ốc",
+    "tam tai",
+    "xây nhà",
+    "mượn tuổi",
+    "2028",
+    "build a house"
+   ],
+   "link": "/xem-tuoi-lam-nha",
+   "link_en": "/en/vietnamese-customs/house-building-age",
+   "nam": 2028,
+   "vi": {
+    "hoi": "Năm 2028 tuổi nào làm nhà được?",
+    "cau": "Năm 2028, trong 46 tuổi sinh từ 1960 đến 2005 chỉ 8 tuổi không phạm Kim lâu, Hoang ốc hay Tam tai: 1961, 1968, 1971, 1977, 1980, 1989, 1995, 2004. Tuổi khác thường lùi năm hoặc mượn tuổi.",
+    "so": "8/46",
+    "nhan": "tuổi không phạm điều kiêng nào",
+    "dau": [
+     "Năm sinh",
+     "Tuổi",
+     "Tuổi mụ"
+    ],
+    "dong": [
+     [
+      "1961",
+      "Tân Sửu",
+      "68"
+     ],
+     [
+      "1968",
+      "Mậu Thân",
+      "61"
+     ],
+     [
+      "1971",
+      "Tân Hợi",
+      "58"
+     ],
+     [
+      "1977",
+      "Đinh Tỵ",
+      "52"
+     ],
+     [
+      "1980",
+      "Canh Thân",
+      "49"
+     ],
+     [
+      "1989",
+      "Kỷ Tỵ",
+      "40"
+     ],
+     [
+      "1995",
+      "Ất Hợi",
+      "34"
+     ],
+     [
+      "2004",
+      "Giáp Thân",
+      "25"
+     ]
+    ],
+    "cach": "Xét Kim lâu, Hoang ốc và Tam tai theo tuổi mụ. Đây là tập quán dân gian, không phải điều cấm.",
+    "link": "Xem tuổi làm nhà của bạn"
+   },
+   "en": {
+    "hoi": "Which birth years can build a house in 2028, by Vietnamese custom?",
+    "cau": "In 2028, only 8 of the 46 birth years from 1960 to 2005 avoid all three customary taboos for building: 1961, 1968, 1971, 1977, 1980, 1989, 1995, 2004. Others usually wait a year or borrow a relative's age.",
+    "so": "8/46",
+    "nhan": "birth years avoid every taboo",
+    "dau": [
+     "Birth year",
+     "Zodiac year",
+     "Age (East Asian count)"
+    ],
+    "dong": [
+     [
+      "1961",
+      "Xin Chou",
+      "68"
+     ],
+     [
+      "1968",
+      "Wu Shen",
+      "61"
+     ],
+     [
+      "1971",
+      "Xin Hai",
+      "58"
+     ],
+     [
+      "1977",
+      "Ding Si",
+      "52"
+     ],
+     [
+      "1980",
+      "Geng Shen",
+      "49"
+     ],
+     [
+      "1989",
+      "Ji Si",
+      "40"
+     ],
+     [
+      "1995",
+      "Yi Hai",
+      "34"
+     ],
+     [
+      "2004",
+      "Jia Shen",
+      "25"
+     ]
+    ],
+    "cach": "Checks Kim Lau, Hoang Oc and Tam Tai by East Asian age. A folk custom, not a rule.",
+    "link": "Check your birth year"
+   }
+  }
+ ]
+}

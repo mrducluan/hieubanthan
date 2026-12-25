@@ -470,6 +470,10 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
       admin: { position: "sidebar", components: { Field: "/components/KiemDinh#KiemDinh" } },
     },
     {
+      type: "ui", name: "so_lieu_hop_bai",   // CMS-13: số liệu engine hợp với bài
+      admin: { position: "sidebar", components: { Field: "/components/SoLieuHopBai#SoLieuHopBai" } },
+    },
+    {
       name: "goi_y_lien_ket", type: "ui",
       admin: { position: "sidebar", components: { Field: "/components/GoiYLienKet#GoiYLienKet" } },
     },

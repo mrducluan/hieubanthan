@@ -112,3 +112,27 @@ html[data-theme="light"] .btn--style-primary {
 .hbt-tk-dong li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 6px 0; } .hbt-tk-dong li > a { flex: 1 1 320px; }
 .hbt-tk-doi { display: inline-flex; flex-wrap: wrap; gap: 6px; } .hbt-tk-doi input { min-height: 32px; width: 260px; max-width: 100%; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--theme-elevation-250); background: var(--theme-elevation-0); color: inherit; font: inherit; }
 .modular-dashboard__empty { display: none; }
+
+// CMS-13 — số liệu engine: bộ chọn trong khối và cột phải của bài.
+.hbt-sl { display: grid; gap: 8px; margin-bottom: 12px;
+  p { margin: 0; }
+  input { width: 100%; padding: 8px 10px; border: 1px solid var(--theme-elevation-150); border-radius: 4px; background: var(--theme-input-bg); color: inherit; }
+  .hbt-nut { justify-self: start; }
+}
+.hbt-sl-so strong { font-size: 24px; margin-right: 4px; }
+.hbt-sl-ds { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; border: 1px solid var(--theme-elevation-100); border-radius: 4px;
+  li + li { border-top: 1px solid var(--theme-elevation-100); }
+  button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+  button:hover, button:focus-visible, button[aria-pressed="true"] { background: var(--theme-elevation-50); }
+  strong { white-space: nowrap; }
+  em { font-size: 12px; font-style: normal; color: var(--theme-success-500); }
+}
+.hbt-sl-cot { margin-bottom: 24px; border: 1px solid var(--theme-elevation-150); border-radius: 8px; padding: 12px; font-size: 13px;
+  summary { cursor: pointer; font-weight: 600; }
+  p { margin: 8px 0 4px; }
+  small { opacity: 0.75; }
+}
+.hbt-sl-muc { padding: 4px 0 8px;
+  & + & { border-top: 1px solid var(--theme-elevation-100); }
+  button { padding: 0; margin-right: 14px; background: none; border: 0; color: var(--theme-success-500); cursor: pointer; font: inherit; }
+}
