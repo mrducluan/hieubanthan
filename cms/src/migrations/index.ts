@@ -43,11 +43,12 @@ import * as migration_20261127_090000_chiem_tinh_menu_chan_trang from './2026112
 import * as migration_20261127_120000_cv_3_menu_co_van_chiem_tinh from './20261127_120000_cv_3_menu_co_van_chiem_tinh';
 import * as migration_20261127_150000_ry_2_thu_lai_bai_chan from './20261127_150000_ry_2_thu_lai_bai_chan';
 import * as migration_20261129_090000_ry_3_thu_lai_bai_chan from './20261129_090000_ry_3_thu_lai_bai_chan';
-import * as migration_20261129_190000_blog_14_o_tra_ke_mua from './20261129_190000_blog_14_o_tra_ke_mua';
 import * as migration_20261129_150000_blog_12_go_bai_mong from './20261129_150000_blog_12_go_bai_mong';
 import * as migration_20261129_180000_blog_13_mang_moi from './20261129_180000_blog_13_mang_moi';
 import * as migration_20261129_180100_blog_13_gan_mang from './20261129_180100_blog_13_gan_mang';
+import * as migration_20261129_190000_blog_14_o_tra_ke_mua from './20261129_190000_blog_14_o_tra_ke_mua';
 import * as migration_20261209_005918_en_localization from './20261209_005918_en_localization';
+import * as migration_20261209_010000_thung_rac_lich_su from './20261209_010000_thung_rac_lich_su';
 import * as migration_20261211_180000_blog_en_dot_1 from './20261211_180000_blog_en_dot_1';
 import * as migration_20261211_180100_blog_en_nguon_bai_cu from './20261211_180100_blog_en_nguon_bai_cu';
 import * as migration_20261211_180200_blog_en_canonical_so from './20261211_180200_blog_en_canonical_so';
@@ -60,6 +61,7 @@ import * as migration_20261214_090000_blog_hop_dot_3 from './20261214_090000_blo
 import * as migration_20261214_100000_bv_2_viet_lai_tru from './20261214_100000_bv_2_viet_lai_tru';
 import * as migration_20261221_090000_blog_tarot_nguoc_so from './20261221_090000_blog_tarot_nguoc_so';
 import * as migration_20261224_090000_menu_hn_ban_than from './20261224_090000_menu_hn_ban_than';
+import * as migration_20261225_100000_lich_su_cau_hinh_ban_dau from './20261225_100000_lich_su_cau_hinh_ban_dau';
 
 export const migrations = [
   {
@@ -288,11 +290,6 @@ export const migrations = [
     name: '20261129_090000_ry_3_thu_lai_bai_chan',
   },
   {
-    up: migration_20261129_190000_blog_14_o_tra_ke_mua.up,
-    down: migration_20261129_190000_blog_14_o_tra_ke_mua.down,
-    name: '20261129_190000_blog_14_o_tra_ke_mua',
-  },
-  {
     up: migration_20261129_150000_blog_12_go_bai_mong.up,
     down: migration_20261129_150000_blog_12_go_bai_mong.down,
     name: '20261129_150000_blog_12_go_bai_mong',
@@ -308,9 +305,19 @@ export const migrations = [
     name: '20261129_180100_blog_13_gan_mang',
   },
   {
+    up: migration_20261129_190000_blog_14_o_tra_ke_mua.up,
+    down: migration_20261129_190000_blog_14_o_tra_ke_mua.down,
+    name: '20261129_190000_blog_14_o_tra_ke_mua',
+  },
+  {
     up: migration_20261209_005918_en_localization.up,
     down: migration_20261209_005918_en_localization.down,
     name: '20261209_005918_en_localization',
+  },
+  {
+    up: migration_20261209_010000_thung_rac_lich_su.up,
+    down: migration_20261209_010000_thung_rac_lich_su.down,
+    name: '20261209_010000_thung_rac_lich_su',
   },
   {
     up: migration_20261211_180000_blog_en_dot_1.up,
@@ -371,5 +378,10 @@ export const migrations = [
     up: migration_20261224_090000_menu_hn_ban_than.up,
     down: migration_20261224_090000_menu_hn_ban_than.down,
     name: '20261224_090000_menu_hn_ban_than',
+  },
+  {
+    up: migration_20261225_100000_lich_su_cau_hinh_ban_dau.up,
+    down: migration_20261225_100000_lich_su_cau_hinh_ban_dau.down,
+    name: '20261225_100000_lich_su_cau_hinh_ban_dau',
   },
 ];

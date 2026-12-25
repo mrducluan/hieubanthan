@@ -693,7 +693,7 @@ await ca("ND-7 đợt 2: hình trên trang chụp ảnh thư viện (khoá lạ 
 
 await ca("mẫu cụm: không tạo tay; biến lạ chỉ cảnh báo; cộng tác viên không đọc được hai collection", async () => {
   await nem(() => payload.create({ collection: "mau-cum", user: chuBien, overrideAccess: false, draft: true,
-    data: { mau_duong: "/x/{slug}" } as never }), /đồng bộ/);
+    data: { mau_duong: "/x/{slug}" } as never }), /không có quyền|not allowed/i);
   const m = (await payload.find({ collection: "mau-cum", overrideAccess: true, where: { mau_duong: { equals: `${nd}/kien-thuc/{slug}` } } })).docs[0]!;
   // 6b-6: biến lạ trong khối = lỗi chặn xuất bản (trước chỉ cảnh báo) — web bỏ khối còn biến lạ.
   await nem(() => payload.update({ collection: "mau-cum", id: m.id, user: chuBien, overrideAccess: false,
@@ -831,6 +831,86 @@ await ca("Kiểm tra kho ảnh (ổ đĩa máy): mọi bước ✓, ảnh thử 
   assert.equal((await payload.count({ collection: "media", where: { alt: { equals: "Ảnh kiểm tra kho (tự xoá)" } }, overrideAccess: true })).totalDocs, 0);
   const tren = await kiemKhoAnh(payload, { ...process.env, VERCEL: "1" });
   assert.equal(tren.ok, false); assert.match(tren.goi_y[0] ?? "", /Vercel/);
+});
+
+// ─── CMS-9: chín lỗi rà 25/12/2026 ─────────────────────────────────────────────────────────────────────────────────
+
+await ca("Thùng rác: xoá mềm bài đang đăng, khách + máy đọc không thấy (kể cả ?trash=true), đường dẫn vẫn giữ chỗ, khôi phục được", async () => {
+  const slug = `${dau}-thung-rac`;
+  const b = await payload.create({ collection: "bai-viet", user: chuBien, overrideAccess: false, data: { ...baiSach(slug), _status: "published" } as never });
+  tao.push({ collection: "bai-viet", id: b.id });
+  const thay = async (user: unknown, trash: boolean) => (await payload.find({ collection: "bai-viet", overrideAccess: false, trash,
+    ...(user ? { user: user as never } : {}), where: { slug: { equals: slug } } })).totalDocs;
+  assert.equal(await thay(null, false), 1);
+  await nem(() => payload.update({ collection: "bai-viet", id: b.id, user: bienTap, overrideAccess: false, data: { deletedAt: new Date().toISOString() } as never }), /./);
+  await payload.update({ collection: "bai-viet", id: b.id, user: chuBien, overrideAccess: false, data: { deletedAt: new Date().toISOString() } as never });
+  assert.equal(await thay(null, false), 0); assert.equal(await thay(null, true), 0, "khách ?trash=true");
+  assert.equal(await thay(mayDoc, true), 0, "máy đọc ?trash=true"); assert.equal(await thay(ctv, true), 0, "cộng tác viên ?trash=true");
+  assert.equal(await thay(chuBien, true), 1);
+  await nem(() => payload.create({ collection: "bai-viet", user: chuBien, overrideAccess: false, draft: true, data: { ...baiSach(slug), _status: "draft" } as never }), /Thùng rác/);
+  await payload.update({ collection: "bai-viet", id: b.id, trash: true, user: chuBien, overrideAccess: false, data: { deletedAt: null } as never });
+  assert.equal(await thay(null, false), 1, "khôi phục xong lại hiện");
+});
+
+await ca("Lịch sử cấu hình chung: migration lưu bản đang chạy (đủ hai ngôn ngữ), Lưu nhầm thì khôi phục được", async () => {
+  const { up } = await import("../src/migrations/20261225_100000_lich_su_cau_hinh_ban_dau");
+  const { sql } = await import("@payloadcms/db-postgres");
+  const db = (payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<unknown> } }).drizzle;
+  const muc = (nhan: string) => ({ nhan, loai: "duong_dan", duong_dan: "/tu-vi", bieu_tuong: "la_ban", di_dong: true, con: [{ nhan: "Con", loai: "duong_dan", duong_dan: "/bat-tu", mo_ta: "Mô tả" }] });
+  const g1 = await payload.updateGlobal({ slug: "menu-dau-trang", overrideAccess: true, data: { muc: [muc("Tử vi gốc")] } as never }) as unknown as { muc: { id: string; con: { id: string }[] }[] };
+  await payload.updateGlobal({ slug: "menu-dau-trang", overrideAccess: true, locale: "en",
+    data: { muc: [{ ...muc("Zi Wei"), id: g1.muc[0]!.id, con: [{ nhan: "Child", id: g1.muc[0]!.con[0]!.id, loai: "duong_dan", duong_dan: "/bat-tu" }] }] } as never });
+  await db.execute(sql`delete from cms._menu_dau_trang_v`);   // như DB thật trước khi bật lịch sử
+  await up({ payload, req: { payload } as never, db: db as never });
+  assert.equal((await payload.countGlobalVersions({ global: "menu-dau-trang" })).totalDocs, 1);
+  await payload.updateGlobal({ slug: "menu-dau-trang", user: chuBien, overrideAccess: false, data: { muc: [muc("Lưu nhầm")] } as never });
+  const ds = await payload.findGlobalVersions({ slug: "menu-dau-trang", sort: "createdAt", user: bienTap, overrideAccess: false });
+  assert.equal(ds.totalDocs, 2);
+  await nem(() => payload.restoreGlobalVersion({ slug: "menu-dau-trang", id: String(ds.docs[0]!.id), user: bienTap, overrideAccess: false }), /./);
+  await payload.restoreGlobalVersion({ slug: "menu-dau-trang", id: String(ds.docs[0]!.id), user: chuBien, overrideAccess: false });
+  const doc = async (locale: "vi" | "en") => await payload.findGlobal({ slug: "menu-dau-trang", locale }) as unknown as { muc: { nhan: string; con: { nhan: string; mo_ta?: string }[] }[] };
+  const vi = await doc("vi"), en = await doc("en");
+  assert.equal(vi.muc[0]!.nhan, "Tử vi gốc"); assert.equal(vi.muc[0]!.con[0]!.mo_ta, "Mô tả"); assert.equal(en.muc[0]!.nhan, "Zi Wei"); assert.equal(en.muc[0]!.con[0]!.nhan, "Child");
+  // Khách không đọc được lịch sử.
+  await nem(() => payload.findGlobalVersions({ slug: "menu-dau-trang", overrideAccess: false }), /./);
+  await payload.updateGlobal({ slug: "menu-dau-trang", overrideAccess: true, data: { muc: [] } as never });
+});
+
+await ca("Luật ranh giới: trang sự kiện, dải thông báo, banner, menu chặn cụm cấm; nháp trang sự kiện vẫn lưu; công cụ mới dùng được", async () => {
+  const xau = "Chắc chắn trúng số, gọi 0909 123 456";
+  const luu = (thong_bao: string, tieu_de: string) => payload.updateGlobal({ slug: "trang-chu", user: chuBien, overrideAccess: false,
+    data: { thong_bao: { bat: false, chu: thong_bao }, banner: { bat: false, tieu_de } } as never });
+  await nem(() => luu(xau, "Tết"), /Chưa lưu được/); await nem(() => luu("Tuần này mời bạn được 40 Sao", xau), /Chưa lưu được/);
+  await luu("Tuần này mời bạn được 40 Sao", "Xem năm mới");
+  await nem(() => payload.updateGlobal({ slug: "menu-dau-trang", overrideAccess: true, data: { muc: [{ nhan: "Xem số đề trúng số", loai: "duong_dan", duong_dan: "/tu-vi" }] } as never }), /Chưa lưu được/);
+  const trang = (van: string, _status: string) => ({ tieu_de: `${dau} sự kiện`, slug: `${dau}-su-kien-${_status}`, _status,
+    khoi: [{ blockType: "van_ban", noi_dung: van }, { blockType: "cong_cu", ds: ["tarot", "ky_mon", "chiem_tinh", "nhan_tuong"] }] }) as never;
+  await nem(() => payload.create({ collection: "trang-dich", user: chuBien, overrideAccess: false, data: trang(xau, "published") }), /Chưa xuất bản được/);
+  const n = await payload.create({ collection: "trang-dich", user: chuBien, overrideAccess: false, draft: true, data: trang(xau, "draft") });
+  await nem(() => payload.update({ collection: "trang-dich", id: n.id, user: chuBien, overrideAccess: false, data: { _status: "published" } as never }), /Chưa xuất bản được/);
+  const t = await payload.create({ collection: "trang-dich", user: chuBien, overrideAccess: false, data: trang("Mời bạn xem năm mới.", "published") });
+  for (const id of [n.id, t.id]) await payload.delete({ collection: "trang-dich", id, overrideAccess: true });
+});
+
+await ca("Tên thành viên: Chủ biên thấy tên người viết, không thấy email người khác; cộng tác viên chỉ thấy mình", async () => {
+  const xem = async (user: unknown) => (await payload.find({ collection: "bien-tap-vien", user: user as never, overrideAccess: false, limit: 100,
+    req: { headers: new Headers({ authorization: "x" }) } as never })).docs as unknown as { id: number; ten_hien_thi: string; email?: string; mfa_bat?: boolean }[];
+  const cb = await xem(chuBien), ctvId = (ctv as unknown as { id: number }).id, cbId = (chuBien as unknown as { id: number }).id;
+  const c = cb.find((x) => x.id === ctvId)!;
+  assert.equal(c.ten_hien_thi, "cong_tac_vien"); assert.equal(c.email, undefined); assert.equal(c.mfa_bat, undefined);
+  assert.ok(cb.find((x) => x.id === cbId)!.email, "vẫn thấy email của mình");
+  assert.deepEqual((await xem(ctv)).map((x) => x.id), [ctvId]);
+});
+
+await ca("Dọn nháp rỗng: xoá nháp trống để yên quá hạn, giữ nháp có chữ / bài đã từng xuất bản", async () => {
+  const { donNhapRong } = await import("../src/lib/don-nhap");
+  const moi = async (data: object) => { const d = await payload.create({ collection: "bai-viet", overrideAccess: true, draft: true, data: { mang: "chung", _status: "draft", ...data } as never }); tao.push({ collection: "bai-viet", id: d.id }); return d.id; };
+  const rong = await moi({}), coChu = await moi({ noi_dung: goc(doan(chu("Ý đầu tiên"))) }), coSapo = await moi({ mo_ta_ngan: "Sapo" });
+  assert.deepEqual(await donNhapRong(payload), { bai: 0, trang: 0 }, "nháp vừa tạo chưa đụng tới");
+  const kq = await donNhapRong(payload, { truocMs: -5_000 });
+  assert.ok(kq.bai >= 1);
+  const con = (await payload.find({ collection: "bai-viet", draft: true, overrideAccess: true, trash: true, where: { id: { in: [rong, coChu, coSapo] } } })).docs.map((d) => d.id).sort();
+  assert.deepEqual(con, [coChu, coSapo].sort());
 });
 
 // dọn

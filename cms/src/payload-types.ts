@@ -313,6 +313,7 @@ export interface BaiViet {
   notfair_lien_ket?: string[] | null;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
 }
 /**
@@ -329,8 +330,6 @@ export interface Media {
    * Ảnh tự vẽ/tự chụp ghi "Hiểu Bản Thân". Ảnh lấy nơi khác phải có quyền dùng.
    */
   nguon_anh?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -508,7 +507,19 @@ export interface TrangDich {
           }
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -516,7 +527,21 @@ export interface TrangDich {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -564,6 +589,7 @@ export interface TrangDich {
   noindex?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
 }
 /**
@@ -753,7 +779,19 @@ export interface NoiDungTrang {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -761,7 +799,21 @@ export interface NoiDungTrang {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -852,7 +904,19 @@ export interface NoiDungTrang {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -860,7 +924,21 @@ export interface NoiDungTrang {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -951,7 +1029,19 @@ export interface NoiDungTrang {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -959,7 +1049,21 @@ export interface NoiDungTrang {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -1148,7 +1252,19 @@ export interface MauCum {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -1156,7 +1272,21 @@ export interface MauCum {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -1247,7 +1377,19 @@ export interface MauCum {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -1255,7 +1397,21 @@ export interface MauCum {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -1346,7 +1502,19 @@ export interface MauCum {
         | KhoiVideo
         | {
             tieu_de?: string | null;
-            ds: ('than_so' | 'hom_nay' | 'hop_doi' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy')[];
+            ds: (
+              | 'than_so'
+              | 'hom_nay'
+              | 'hop_doi'
+              | 'tu_vi'
+              | 'bat_tu'
+              | 'kinh_dich'
+              | 'phong_thuy'
+              | 'nhan_tuong'
+              | 'tarot'
+              | 'ky_mon'
+              | 'chiem_tinh'
+            )[];
             id?: string | null;
             blockName?: string | null;
             blockType: 'cong_cu';
@@ -1354,7 +1522,21 @@ export interface MauCum {
         | {
             tieu_de?: string | null;
             bai?: (number | BaiViet)[] | null;
-            mang?: ('tat_ca' | 'than_so' | 'tu_vi' | 'bat_tu' | 'kinh_dich' | 'phong_thuy' | 'chung') | null;
+            mang?:
+              | (
+                  | 'tat_ca'
+                  | 'than_so'
+                  | 'tu_vi'
+                  | 'bat_tu'
+                  | 'kinh_dich'
+                  | 'phong_thuy'
+                  | 'nhan_tuong'
+                  | 'tarot'
+                  | 'ky_mon'
+                  | 'chiem_tinh'
+                  | 'chung'
+                )
+              | null;
             so_bai?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -1719,6 +1901,7 @@ export interface BaiVietSelect<T extends boolean = true> {
   notfair_lien_ket?: T;
   updatedAt?: T;
   createdAt?: T;
+  deletedAt?: T;
   _status?: T;
 }
 /**
@@ -1764,8 +1947,6 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   chu_thich?: T;
   nguon_anh?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1901,6 +2082,7 @@ export interface TrangDichSelect<T extends boolean = true> {
   noindex?: T;
   updatedAt?: T;
   createdAt?: T;
+  deletedAt?: T;
   _status?: T;
 }
 /**
@@ -2884,7 +3066,7 @@ export interface DieuHuong {
       | null;
   };
   /**
-   * Bắt buộc, chỉ Chủ biên sửa. Đường dây khẩn cấp 115 · 113 · 111 luôn hiện ngay dưới (giữ trong code).
+   * Bắt buộc, chỉ Chủ biên sửa.
    */
   mien_tru: string;
   nhan_ung_ho?: string | null;

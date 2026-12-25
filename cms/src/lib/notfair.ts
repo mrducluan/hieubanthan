@@ -106,7 +106,8 @@ export type KetQuaNhap = { id: number | string; da_co: boolean; anh_loi: string[
 export async function nhapBaiNotFair(payload: Payload, req: PayloadRequest, slug: string, { heThong = false } = {}): Promise<KetQuaNhap> {
   // BLOG-7: bài đã nhập rồi đổi sang đường dẫn không dấu → slug gốc nằm ở slug_cu; vẫn coi là "đã có", không nhập trùng.
   const co = await payload.find({ collection: "bai-viet", where: { or: [{ slug: { equals: slug } }, { slug_cu: { in: [slug] } }] },
-    limit: 1, depth: 0, draft: true, overrideAccess: true, select: { slug: true } });
+    limit: 1, depth: 0, draft: true, trash: true, overrideAccess: true, select: { slug: true, deletedAt: true } });
+  if ((co.docs[0] as { deletedAt?: string | null } | undefined)?.deletedAt) throw new Error("Bài này đang ở Thùng rác — khôi phục ở Bài viết → Thùng rác thay vì nhập lại.");
   if (co.docs[0]) return { id: co.docs[0].id, da_co: true, anh_loi: [] };
 
   const p = await baiNotFair(slug);

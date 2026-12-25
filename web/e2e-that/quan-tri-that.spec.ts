@@ -100,6 +100,11 @@ test("lần đầu vào quản trị: đăng nhập → cấp chủ sở hữu �
     await expect(page.getByText("Application error"), t).toHaveCount(0);
   }
 
+  // Khung "Lệch theo ngôn ngữ" đọc được số (hàm 0034 chỉ mở cho service role — gọi bằng phiên người xem là luôn báo nhầm thiếu migration).
+  await page.goto("/quan-tri/hoc");
+  await expect(page.getByTestId("qt-lech-ngon-ngu")).toBeVisible();
+  if (!thieu.includes("0034")) await expect(page.getByTestId("qt-lech-ngon-ngu").getByRole("alert")).toHaveCount(0);
+
   // 5. Đăng xuất rồi vào lại: đã có TOTP → chỉ ô mã 6 số, không tạo QR mới.
   await page.context().clearCookies();
   await page.goto("/quan-tri");

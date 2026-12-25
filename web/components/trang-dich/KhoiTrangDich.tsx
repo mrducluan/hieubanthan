@@ -18,6 +18,10 @@ const CONG_CU: Record<string, { href: string; ten: string; mo: string; kieu: Kie
   bat_tu: { href: "/bat-tu", ten: "Bát tự", mo: "Tứ trụ, ngũ hành, đại vận", kieu: "bat-tu" },
   kinh_dich: { href: "/kinh-dich", ten: "Kinh Dịch", mo: "Gieo một quẻ cho việc đang cân nhắc", kieu: "kinh-dich" },
   phong_thuy: { href: "/phong-thuy", ten: "Phong thuỷ", mo: "Mệnh quái, hướng nhà hợp tuổi", kieu: "phong-thuy" },
+  nhan_tuong: { href: "/nhan-tuong", ten: "Nhân tướng", mo: "Soi gương, đo ảnh trên máy, đọc từng bộ vị", kieu: "nhan-tuong" },
+  tarot: { href: "/tarot", ten: "Tarot", mo: "Rút lá, đọc theo câu hỏi của bạn", kieu: "tarot" },
+  ky_mon: { href: "/ky-mon", ten: "Kỳ Môn Độn Giáp", mo: "Giờ này hướng nào thuận, hợp việc gì", kieu: "ky-mon" },
+  chiem_tinh: { href: "/chiem-tinh", ten: "Chiêm tinh", mo: "Bản đồ sao và vận hạn sắp tới", kieu: "chiem-tinh" },
 };
 const lk = (d?: string | null) => (d ? duongLienKet({ nhan: "", loai: "duong_dan", duong_dan: d }) : null);
 

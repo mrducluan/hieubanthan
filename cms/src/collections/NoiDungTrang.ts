@@ -196,7 +196,7 @@ export const tabKhoi = (dieuKien: (d: Partial<Doc>) => boolean, voiCheDo: boolea
   admin: { condition: dieuKien, description: "Banner, video, đoạn văn, nút mời… đặt quanh nội dung trang (mỗi vị trí ≤ 6 khối)." },
   fields: [
     ...VI_TRI_KHOI.map((v): Field => ({
-      name: v.name, label: v.label, type: "blocks", blocks: KHOI_TRANG, maxRows: 6, localized: true,
+      name: v.name, label: v.label, labels: { singular: "khối", plural: "khối" }, type: "blocks", blocks: KHOI_TRANG, maxRows: 6, localized: true,
       admin: { initCollapsed: true, condition: (d: Partial<Doc>) => !d?.nhom || cho(v.name)(d) },
     })),
     ...(voiCheDo ? [{
@@ -257,7 +257,7 @@ export const NoiDungTrang: CollectionConfig = {
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
     // ND-6: mở web ở chế độ nháp (cookie phiên, chỉ trình duyệt này) → thấy bản đang soạn trước khi Xuất bản.
     preview: (doc, { locale }) => (typeof doc.duong === "string" && DUONG_TRONG_SITE.test(doc.duong) ? linkXemTrang(doc.duong, locale) : null),
-    components: { beforeListTable: ["/components/DongBoSoTrang#DongBoSoTrang"] },
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" }, beforeListTable: ["/components/DongBoSoTrang#DongBoSoTrang"] },
     pagination: { defaultLimit: 50 },
   },
   versions: { drafts: { autosave: { interval: 2000 }, schedulePublish: true }, maxPerDoc: 0 }, // 0 = giữ mọi phiên bản (quyết định 8.3: pháp lý giữ bản cũ; tự lưu chỉ cập nhật một bản nháp)
@@ -388,7 +388,7 @@ export const NoiDungTrang: CollectionConfig = {
         tabKhoi(choKhoi, true),
         {
           label: "Mặc định trong code",
-          fields: [docChi({ name: "mac_dinh", label: "Chữ đang chạy trong code (chỉ đọc — chép ra để sửa)", type: "json", admin: { readOnly: true } })],
+          fields: [docChi({ name: "mac_dinh", label: "Chữ đang chạy trong code (chỉ đọc — chép ra để sửa)", type: "json", admin: { readOnly: true, components: { Field: "/components/DocChiJson#DocChiJson" } } })],
         },
       ],
     },

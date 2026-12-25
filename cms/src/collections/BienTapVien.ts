@@ -1,7 +1,7 @@
 // Tài khoản ban biên tập (đăng nhập /admin). Tách hẳn khỏi tài khoản người dùng web (Supabase).
 import { sql } from "@payloadcms/db-postgres";
-import { APIError, type CollectionConfig } from "payload";
-import { VAI_TRO, canMfa, chiQuanTri, daDangNhap, laQuanTri, vaiTro } from "../access";
+import { APIError, type CollectionConfig, type PayloadRequest } from "payload";
+import { VAI_TRO, canMfa, chiQuanTri, daDangNhap, laNguoiViet, laQuanTri, vaiTro } from "../access";
 import { THOI_HAN_GIAY, TEN_COOKIE, cookieHopLe, docCookie, giaiMa, kiemMa, maHoa, taoBiMat, taoCookie, uriOtp, base32 } from "../lib/totp";
 
 type NguoiMfa = { id: number | string; email?: string; vai_tro?: string; mfa_bat?: boolean | null; collection?: string; _sid?: string };
@@ -10,11 +10,16 @@ const SAI_TOI_DA = 5, KHOA_PHUT = 15;
 
 const MAT_KHAU_TOI_THIEU = 12;
 
+/** Ô của NGƯỜI KHÁC không hiện cho ai ngoài Quản trị. */
+const AN_VOI_NGUOI_KHAC = ["email", "mfa_bat", "loginAttempts", "lockUntil", "enableAPIKey", "sessions", "resetPasswordExpiration"];
+/** Script máy chủ (Local API không cookie / Authorization) là tin cậy. */
+const boQuaAnEmail = (req: PayloadRequest) => req.payloadAPI === "local" && !req.headers?.get?.("cookie") && !req.headers?.get?.("authorization");
+
 export const BienTapVien: CollectionConfig = {
   slug: "bien-tap-vien",
   labels: { singular: "Thành viên ban biên tập", plural: "Ban biên tập" },
   admin: {
-    useAsTitle: "email",
+    useAsTitle: "ten_hien_thi",
     defaultColumns: ["ten_hien_thi", "email", "vai_tro", "updatedAt"],
     group: "Hệ thống",
     description: "Tài khoản đăng nhập CMS. Mỗi người một tài khoản; không dùng chung mật khẩu.",
@@ -30,7 +35,9 @@ export const BienTapVien: CollectionConfig = {
     // Tài khoản đầu tiên đi qua màn "tạo tài khoản đầu tiên" của Payload (bỏ qua access) — hook bên dưới khoá
     // email (env CMS_EMAIL_QUAN_TRI) + vai trò quản trị cho lần đó.
     create: chiQuanTri,
-    read: ({ req }) => (laQuanTri(req) ? true : req.user ? { id: { equals: req.user.id } } : false),
+    // Ban biên tập thấy TÊN và vai trò của nhau (ô Người tạo / Người sửa cuối); email, trạng thái 2 bước của người khác bị
+    // bỏ ở hook afterRead. Cộng tác viên chỉ thấy chính mình.
+    read: ({ req }) => (laNguoiViet(req) ? true : req.user ? { id: { equals: req.user.id } } : false),
     // SEC-2: tự sửa tài khoản mình (mật khẩu, email, khoá API) cần vai trò CÓ HIỆU LỰC — phiên mới có mật khẩu, chưa qua
     // mã 2 bước thì không đổi được gì (không khoá được chủ thật ra ngoài).
     update: ({ req }) => (laQuanTri(req) ? true : vaiTro(req) ? { id: { equals: req.user!.id } } : false),
@@ -118,7 +125,12 @@ export const BienTapVien: CollectionConfig = {
     // SEC-2: khoá API không bao giờ trả ra cho ai ngoài Quản trị (kể cả chính chủ tài khoản).
     afterRead: [
       ({ doc, req }) => {
-        if (!laQuanTri(req) && doc && typeof doc === "object") delete (doc as { apiKey?: unknown }).apiKey;
+        if (!laQuanTri(req) && doc && typeof doc === "object") {
+          delete (doc as { apiKey?: unknown }).apiKey;
+          if (req.user && String((doc as { id?: unknown }).id) !== String(req.user.id) && !boQuaAnEmail(req)) {
+            for (const k of AN_VOI_NGUOI_KHAC) delete (doc as Record<string, unknown>)[k];
+          }
+        }
         return doc;
       },
     ],

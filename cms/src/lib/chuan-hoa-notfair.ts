@@ -197,7 +197,7 @@ export async function chuanHoaMotBai(payload: Payload, req: PayloadRequest | und
   if (typeof kq.data.slug === "string") {
     const goc = kq.data.slug;
     for (let n = 2; n < 20; n++) {
-      const trung = await payload.count({ collection: "bai-viet", overrideAccess: true, req,
+      const trung = await payload.count({ collection: "bai-viet", trash: true, overrideAccess: true, req,
         where: { and: [{ slug: { equals: kq.data.slug } }, { id: { not_equals: id } }] } });
       if (!trung.totalDocs) break;
       kq.data.slug = `${goc.slice(0, 72)}-${n}`;

@@ -44,3 +44,21 @@ html[data-theme="light"] .btn--style-primary {
 .hbt-tq-so { font-size: 28px; font-weight: 700; }
 .hbt-tq-moi { border-style: dashed; color: #c9a45c; }
 .hbt-tq-can-sua { margin-top: 16px; } .hbt-tq-can-sua ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Biểu tượng về trang chính: Payload đóng khung 18×18px, dấu mắt rộng hơn cao → nới bề ngang (trước bị cắt mép phải). */
+.step-nav__home { width: 30px; flex-shrink: 0; }
+
+/* Ngăn "Lịch xuất bản": nói rõ giờ chạy thật (cms/vercel.json chạy hàng việc một lần mỗi ngày, 01:00 UTC). */
+.schedule-publish__scheduler::before {
+  content: "Hệ thống chạy lịch một lần mỗi ngày, khoảng 8:00 – 9:00 sáng giờ Việt Nam. Hẹn 14:00 hôm nay thì bài lên sáng mai. Cần lên ngay thì bấm Xuất bản.";
+  display: block; margin-bottom: 20px; padding: 12px 14px; border-radius: 8px; border: 1px solid #c9a45c; line-height: 1.5;
+}
+
+/* Ô chỉ đọc thay trình soạn mã */
+.hbt-doc { margin-bottom: 24px; } .hbt-doc .field-label { margin: 0 0 6px; }
+.hbt-doc-mo { font-size: 13px; opacity: .7; margin: 6px 0 0; }
+.hbt-doc-chip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.hbt-doc-chip code { padding: 3px 8px; border-radius: 6px; background: var(--theme-elevation-100); user-select: all; }
+.hbt-doc dl { margin: 0; border: 1px solid var(--theme-elevation-150); border-radius: 8px; max-height: 70vh; overflow-y: auto; }
+.hbt-doc dl > div { padding: 10px 14px; border-top: 1px solid var(--theme-elevation-100); } .hbt-doc dl > div:first-child { border-top: 0; }
+.hbt-doc dt { font-size: 12px; opacity: .7; } .hbt-doc dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

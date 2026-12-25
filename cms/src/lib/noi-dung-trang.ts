@@ -12,7 +12,7 @@ const chu = (v: unknown) => (typeof v === "string" ? v : "");
 const BO_KHOA = new Set(["id", "blockType", "blockName", "url", "link", "nut_link", "ma_do", "tu_ngay", "den_ngay", "kieu", "co", "can", "nen"]);
 const KHOI_MOI = new Set(["loi_moi", "nut_moi", "banner"]);
 
-function chuTrongKhoi(v: unknown, khoa = ""): string[] {
+export function chuTrongKhoi(v: unknown, khoa = ""): string[] {
   if (typeof v === "string") return BO_KHOA.has(khoa) ? [] : [v];
   if (Array.isArray(v)) return v.flatMap((x) => chuTrongKhoi(x, khoa));
   if (v && typeof v === "object") return Object.entries(v).flatMap(([k, x]) => (BO_KHOA.has(k) ? [] : chuTrongKhoi(x, k)));

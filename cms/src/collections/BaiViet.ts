@@ -64,6 +64,7 @@ export const TRANG_THAI_DUYET = [
 ];
 
 const kiemDinhTruocKhiLuu: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
+  if (data.deletedAt) return data;   // đưa vào thùng rác: không chấm, không chặn vì lỗi nội dung
   const bai = { ...(originalDoc ?? {}), ...data } as BaiKiem & { _status?: string };
   const kq = kiemDinhBai(bai);
   const xuatBan = data._status === "published";
@@ -153,9 +154,11 @@ export const BaiViet: CollectionConfig<"bai-viet"> = {
     preview: (doc) => linkXemTruoc((doc as { slug?: string; ngon_ngu?: string }).slug, (doc as { ngon_ngu?: string }).ngon_ngu),
     pagination: { defaultLimit: 25 },
     // BLOG-3: bảng bài NotFair + nút "Nhập vào CMS để sửa" ở đầu danh sách bài.
-    components: { beforeListTable: ["/components/ChuanHoaNotFair#ChuanHoaNotFair", "/components/NhapNotFair#NhapNotFair"] },
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" }, beforeListTable: ["/components/ChuanHoaNotFair#ChuanHoaNotFair", "/components/NhapNotFair#NhapNotFair"] },
   },
   indexes: [{ fields: ["ngon_ngu", "slug"], unique: true }],
+  // Xoá = đưa vào Thùng rác (khôi phục được); xoá vĩnh viễn phải chọn riêng. Bài trong thùng rác vẫn giữ đường dẫn của nó.
+  trash: true,
   defaultPopulate: { tieu_de: true, slug: true, ngon_ngu: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true },
   access: { read: daXuatBanHoacNoiBo, create: taoBai, update: suaBai, delete: chiChuBien, readVersions: docPhienBan },
   versions: {

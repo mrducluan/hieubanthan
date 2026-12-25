@@ -9,6 +9,14 @@
 ---
 
 
+## CMS-9 (25/12/2026) — sửa 9 lỗi CMS + quản trị
+
+- [ ] Merge xong, Vercel tự deploy CMS và web (thứ tự nào cũng được; không env mới, không migration Supabase). CMS tự chạy 2 migration lúc build.
+- [ ] Vào CMS → **Menu đầu trang** → tab **Phiên bản**: phải thấy một bản (trạng thái đang chạy). Lưu nhầm thì mở bản cũ, bấm khôi phục.
+- [ ] Xoá thử một bài nháp: bài vào **Thùng rác** (nút ở đầu danh sách Bài viết). Đừng tích ô xoá vĩnh viễn nếu còn muốn lấy lại.
+- [ ] Mở `/quan-tri/hoc`: khung "Lệch theo ngôn ngữ" không còn báo thiếu migration 0034.
+- [ ] Lịch xuất bản vẫn chạy một lần mỗi sáng (gói Vercel hiện tại). Muốn đúng giờ hơn thì bảo em nối GitHub Actions chạy mỗi giờ.
+
 ## MASTER-2 — chạy thử năm mảng kinh doanh (2026-12-24)
 
 - [ ] **Deploy engine trước, rồi web.** Không migration, không env mới, không tăng `ENGINE_VERSION`.

@@ -1,6 +1,7 @@
 // Đầu bảng điều khiển: số bài theo trạng thái, bài chờ duyệt, điểm kiểm định trung bình, bài cần sửa — để biết hôm nay
 // làm gì trước. Mọi truy vấn chạy BẰNG QUYỀN người đang xem (cộng tác viên chỉ thấy số và tên bài của chính mình).
 import type { Payload, TypedUser } from "payload";
+import { TIEU_DE_TAM } from "../kiem-dinh/kiem-dinh";
 import { webUrl } from "../lib/web";
 
 type Bai = { id: number | string; tieu_de?: string; diem_kiem_dinh?: number | null; _status?: string; slug?: string; ghi_chu_duyet?: string | null };
@@ -17,7 +18,7 @@ export async function TongQuan({ payload, user }: { payload: Payload; user?: Typ
     payload.count({ collection: "bai-viet", where: { trang_thai_duyet: { equals: "cho_duyet" } }, ...q }),
     payload.find({
       collection: "bai-viet", ...q, limit: 6, depth: 0, sort: "diem_kiem_dinh",
-      where: { diem_kiem_dinh: { less_than: 70 } },
+      where: { and: [{ diem_kiem_dinh: { less_than: 70 } }, { tieu_de: { not_equals: TIEU_DE_TAM } }] },
       select: { tieu_de: true, diem_kiem_dinh: true, _status: true, slug: true },
     }),
   ]);

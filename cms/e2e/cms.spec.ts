@@ -983,6 +983,43 @@ test("CMS-4 gợi ý liên kết nội bộ: bài viết + trang kiến thức g
   expect((await request.post(`${CMS}/api/bai-viet/goi-y-lien-ket`, { data: {} })).status()).toBe(403);
 });
 
+test("CMS-9: lịch xuất bản chọn sẵn Xuất bản cho bài chưa đăng + nói rõ giờ chạy; xoá = Thùng rác; ô chỉ đọc không tải mã ngoài", async ({ page, request }) => {
+  const H = { authorization: `JWT ${await tokenQt(request)}` };
+  const ngoai: string[] = [];
+  page.on("request", (r) => { const h = new URL(r.url()).hostname; if (!["localhost", "127.0.0.1", ""].includes(h)) ngoai.push(h); });
+  const d = await (await request.post(`${CMS}/api/bai-viet?draft=true`, { headers: H, data: { tieu_de: "Bài thử thùng rác", mang: "chung", ngon_ngu: "vi", _status: "draft" } })).json();
+  await dangNhap(page);
+  await page.goto(`${CMS}/admin/collections/bai-viet/${d.doc.id}`);
+  await page.waitForLoadState("networkidle");
+  await page.locator(".doc-controls .popup-button, .doc-controls [class*=popup] button").first().click();
+  await page.getByText("Lịch xuất bản", { exact: true }).click();
+  await expect(page.locator(".schedule-publish input[type=radio]").first()).toBeChecked();
+  expect(await page.locator(".schedule-publish__scheduler").evaluate((e) => getComputedStyle(e, "::before").content)).toContain("8:00");
+  await page.locator(".schedule-publish").getByRole("button").first().click();
+
+  // Xoá từ giao diện (không tích "xoá vĩnh viễn") → vào Thùng rác, còn nguyên trong DB.
+  await page.locator(".doc-controls__popup, .doc-controls__dots").first().click();
+  await page.locator("#action-delete").click();
+  await page.locator("#confirm-action").click();
+  await expect.poll(async () => (await (await request.get(`${CMS}/api/bai-viet/${d.doc.id}?trash=true&draft=true&depth=0`, { headers: H })).json()).deletedAt ?? null).not.toBeNull();
+  await page.goto(`${CMS}/admin/collections/bai-viet/trash`);
+  await expect(page.getByText("Bài thử thùng rác")).toBeVisible();
+  expect((await request.delete(`${CMS}/api/bai-viet/${d.doc.id}?trash=true`, { headers: H })).ok()).toBeTruthy();
+
+  // Mẫu cụm: biến hiện dạng chữ, không có nút tạo; Trang website: chữ gốc đọc được, nhãn nút thêm khối không lộ mã ô.
+  await page.goto(`${CMS}/admin/collections/mau-cum`);
+  await expect(page.locator(".list-header a[href$='/create']")).toHaveCount(0);
+  const mau = (await (await request.get(`${CMS}/api/mau-cum?limit=50&depth=0&draft=true`, { headers: H })).json()).docs.find((m: { bien?: string[] }) => m.bien?.length);
+  await page.goto(`${CMS}/admin/collections/mau-cum/${mau.id}`);
+  await expect(page.getByTestId("doc-chi-bien")).toContainText(`{${mau.bien[0]}}`);
+  await expect(page.getByText(/Khoi_tren|Khoi tren/i)).toHaveCount(0);
+  const tv = (await (await request.get(`${CMS}/api/noi-dung-trang?limit=1&depth=0&draft=true&where[duong][equals]=/tu-vi`, { headers: H })).json()).docs[0];
+  await page.goto(`${CMS}/admin/collections/noi-dung-trang/${tv.id}`);
+  await page.getByRole("button", { name: "Mặc định trong code" }).click();
+  await expect(page.getByTestId("doc-chi-mac_dinh")).toContainText("Tử vi");
+  expect(ngoai, "không gọi máy chủ ngoài").toEqual([]);
+});
+
 test("CMS không cho index, có header bảo mật; trang gốc vào thẳng admin", async ({ request }) => {
   const r = await request.get(`${CMS}/admin/login`);
   expect(r.headers()["x-robots-tag"]).toContain("noindex");

@@ -2,8 +2,10 @@
 // Web hiện ở https://hieuban.com/su-kien/{slug} (web/app/su-kien/[slug]). Có nháp + lịch xuất bản + phiên bản;
 // biên tập viên soạn nháp, Chủ biên xuất bản. Hết hạn (het_han) → web báo "đã kết thúc" + noindex.
 // Mọi link chỉ nhận đường dẫn TRONG SITE (cùng luật với Điều hướng chân trang).
-import type { Block, CollectionConfig, Where } from "payload";
+import type { Block, CollectionBeforeChangeHook, CollectionConfig, Where } from "payload";
 import { slugField } from "payload";
+import { chuanHoaDuLieu } from "../kiem-dinh/kiem-dinh";
+import { chanKhoi } from "../lib/ranh-gioi-khoi";
 import { chiChuBien, laChuBien, laNguoiViet, laNoiBo, type VaiTro } from "../access";
 import { lamMoiKhiDoi } from "../hooks/lamMoiWeb";
 import { slugTuTruong, taoSlug } from "../lib/slug";
@@ -15,7 +17,8 @@ const duong = (bat = false) => (v: unknown) =>
 export const CONG_CU = [
   { label: "Thần số học", value: "than_so" }, { label: "Hôm nay của bạn", value: "hom_nay" }, { label: "Hợp đôi", value: "hop_doi" },
   { label: "Tử vi", value: "tu_vi" }, { label: "Bát tự", value: "bat_tu" }, { label: "Kinh Dịch", value: "kinh_dich" },
-  { label: "Phong thuỷ", value: "phong_thuy" },
+  { label: "Phong thuỷ", value: "phong_thuy" }, { label: "Nhân tướng & chỉ tay", value: "nhan_tuong" },
+  { label: "Tarot", value: "tarot" }, { label: "Kỳ Môn Độn Giáp", value: "ky_mon" }, { label: "Chiêm tinh", value: "chiem_tinh" },
 ];
 
 export const KHOI: Block[] = [
@@ -78,21 +81,33 @@ export const KHOI: Block[] = [
 const vai = (req: { user?: unknown }) => (req.user as { vai_tro?: VaiTro } | null)?.vai_tro;
 const xuatBan = (data: unknown) => (data as { _status?: string } | undefined)?._status === "published";
 
+/** Trang sự kiện cùng luật ranh giới với bài viết và Trang website: chỉ chặn khi Xuất bản, nháp vẫn lưu được. */
+const kiemRanhGioiTrang: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  if (!xuatBan(data) || data.deletedAt) return data;
+  const d = { ...(originalDoc ?? {}), ...data } as Record<string, unknown>;
+  chanKhoi("Chưa xuất bản được", { ngoai: [d.tieu_de, d.mo_ta_seo], khoi: d.khoi });
+  return data;
+};
+
 export const TrangDich: CollectionConfig = {
   slug: "trang-dich",
   labels: { singular: "Trang đích", plural: "Trang đích (sự kiện)" },
   admin: {
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" } },
     useAsTitle: "tieu_de", group: "Giao diện website", defaultColumns: ["tieu_de", "slug", "het_han", "_status", "updatedAt"],
     description: "Trang chiến dịch / sự kiện ở hieuban.com/su-kien/{slug}, ghép từ khối. Biên tập viên soạn nháp, Chủ biên xuất bản.",
   },
+  trash: true,
   versions: { drafts: { autosave: { interval: 2000 }, schedulePublish: true }, maxPerDoc: 30 },
   access: {
-    read: ({ req }): boolean | Where => (laNoiBo(req) ? true : { _status: { equals: "published" } }),
+    read: ({ req }): boolean | Where => (laNguoiViet(req) ? true
+      : laNoiBo(req) ? { deletedAt: { exists: false } }
+        : { and: [{ _status: { equals: "published" } }, { deletedAt: { exists: false } }] }),
     create: ({ req, data }) => laChuBien(req) || (laNguoiViet(req) && !xuatBan(data)),
     update: ({ req, data }) => laChuBien(req) || (laNguoiViet(req) && !xuatBan(data) && vai(req) !== "cong_tac_vien"),
     delete: chiChuBien,
   },
-  hooks: { beforeValidate: [slugTuTruong("tieu_de")], afterChange: [lamMoiKhiDoi] },
+  hooks: { beforeValidate: [({ data }) => (data ? chuanHoaDuLieu(data) : data), slugTuTruong("tieu_de")], beforeChange: [kiemRanhGioiTrang], afterChange: [lamMoiKhiDoi] },
   fields: [
     { name: "tieu_de", label: "Tiêu đề trang (SEO, H1)", type: "text", required: true, maxLength: 90 },
     { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, admin: { description: "≤ 160 ký tự, hiện trên Google + thẻ chia sẻ." } },

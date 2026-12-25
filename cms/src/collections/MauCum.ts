@@ -49,6 +49,7 @@ export const MauCum: CollectionConfig = {
     defaultColumns: ["ten", "mau_duong", "tren_web", "_status", "updatedAt"],
     description: "Khối đặt quanh nội dung kiến thức cho CẢ CỤM trang (vd 168 trang \"sao ở cung\"). Chữ kiến thức sửa ở Kho tri thức (git).",
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" } },
     pagination: { defaultLimit: 50 },
     // ND-6: web mở một trang ví dụ của cụm ở chế độ nháp.
     preview: (doc, { locale }) => linkXemTrang(typeof doc.mau_duong === "string" ? doc.mau_duong : null, locale),
@@ -59,7 +60,7 @@ export const MauCum: CollectionConfig = {
       if (laCongTacVien(req)) return false;
       return laNoiBo(req) ? true : { _status: { equals: "published" } };
     },
-    create: ({ req }) => laChuBien(req),
+    create: () => false,   // job đồng bộ dùng overrideAccess; để true thì admin hiện nút "+" mà bấm luôn báo lỗi
     update: ({ req, data }) => laChuBien(req) || (laNguoiViet(req) && !xuatBan(data)),
     delete: ({ req }) => laChuBien(req),
     readVersions: ({ req }) => laNguoiViet(req),
@@ -91,7 +92,7 @@ export const MauCum: CollectionConfig = {
     docChi({ name: "ten", label: "Tên cụm", type: "text", admin: { readOnly: true } }),
     docChi({ name: "nhom", label: "Nhóm", type: "select", options: NHOM_TRANG, admin: { readOnly: true, position: "sidebar" } }),
     docChi({ name: "tren_web", label: "Còn trên web", type: "checkbox", defaultValue: true, admin: { readOnly: true, position: "sidebar" } }),
-    docChi({ name: "bien", label: "Biến dùng được trong chữ khối", type: "json", admin: { readOnly: true,
+    docChi({ name: "bien", label: "Biến dùng được trong chữ khối", type: "json", admin: { readOnly: true, components: { Field: "/components/DocChiJson#DocChiJson" },
       description: "Gõ {ten_bien} trong chữ khối, web thay bằng giá trị của từng trang. Biến lạ chặn xuất bản; web không hiện khối còn biến lạ." } }),
     docChi({ name: "o", label: "Vị trí khối", type: "json", admin: { hidden: true } }),
     docChi({ name: "nguon_kb", label: "Nguồn kho tri thức", type: "json", admin: { hidden: true } }),

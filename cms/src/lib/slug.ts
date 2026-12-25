@@ -54,11 +54,14 @@ export const kiemTrungSlugNgonNgu = (collection: "bai-viet" | "chuyen-muc"): Col
       where: { and: conds },
       limit: 1,
       depth: 0,
-      ...(collection === "bai-viet" ? { draft: true } : {}),
+      ...(collection === "bai-viet" ? { draft: true, trash: true } : {}),
       overrideAccess: true,
       req,
     });
     if (kq.totalDocs > 0) {
+      if ((kq.docs[0] as { deletedAt?: string | null }).deletedAt) {
+        throw new APIError(`Đường dẫn "${slug}" đang thuộc một bài trong Thùng rác — khôi phục bài đó, xoá vĩnh viễn, hoặc chọn đường dẫn khác.`, 400, null, true);
+      }
       throw new APIError(`Đường dẫn "${slug}" đã tồn tại trong ngôn ngữ "${ngonNgu}" — chọn đường dẫn khác.`, 400, null, true);
     }
     return data;
