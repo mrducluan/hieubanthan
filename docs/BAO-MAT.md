@@ -197,3 +197,18 @@ do ghi rõ cạnh dòng ấy.
 **iztro + i18next 26**: iztro chỉ dùng `init` (tài nguyên nội dòng), `changeLanguage`, `t` — API không đổi qua 23 → 26.
 Kiểm: `tuvi_an_sao.tu_kiem()` (cả hai đường gọi Node) + 3.368 test Tử vi gồm golden đầu ra bản Việt (không đổi byte).
 iztro vẫn ghim 2.6.0.
+
+## SEC-DEP3 — 10 cảnh báo thư viện (2026-12-25)
+
+| Lockfile | Gói | Kéo vào bởi | Bản cũ → mới | Lỗ hổng |
+|---|---|---|---|---|
+| web | domutils (2 mức cao, 4 vừa) | sanitize-html → htmlparser2 | 4.0.2 → 4.1.2 | GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp (HTML lồng sâu làm nặng CPU) |
+| web | sanitize-html | gọi thẳng (`lib/cms-html.ts`, `lib/notfair-article.ts`) | 2.18.1 → 2.18.2 | GHSA-8g6g-w2rq-xcmc (SMIL → `javascript:`) |
+| web | postcss-selector-parser | tailwindcss (chỉ lúc build) | 6.1.5 → 6.1.6 | GHSA-67xj-gfww-g738 |
+| web, cms | semver | sharp | 7.8.5 → 7.8.6 | GHSA-rfgr-cjwv-66j6 |
+
+**Có bị khai thác không**: lỗi `sanitize-html` không chạm được site — cả hai bộ lọc không cho thẻ `svg` / `animate`
+(test `web/lib/notfair-article.test.mjs`). HTML đi vào bộ lọc chỉ từ CMS và NotFair, không phải từ khách.
+**Kiểm**: lọc 116 bài đang đăng bằng bản cũ và bản mới qua cả hai bộ lọc → kết quả giống từng ký tự.
+`sanitize-html` lấy bản vá nhỏ nhất (2.18.2), không lấy 2.19.0. Ghim cứng `postcss-selector-parser` đổi sang `^` theo
+luật SEC-DEP2.
