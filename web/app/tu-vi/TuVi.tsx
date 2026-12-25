@@ -13,6 +13,7 @@ import { useChuChung } from "@/components/cms/ChuChung";
 import Link from "@/components/khung/Lien";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { XemCungDetail } from "@/components/luan-giai/XemCungLaSo";
+import { CuonToiNeo } from "@/components/khung/CuonToiNeo";
 import {
   BookOpenText, CalendarClock, CalendarRange, ChevronDown, ChevronLeft, ChevronRight, Clock3, Compass,
   Download, HeartHandshake, MessageCircleQuestion, Moon, Orbit, ScrollText, Wrench, SlidersHorizontal, Sparkles, Waypoints,
@@ -93,6 +94,7 @@ export function TuVi() {
   const [thangNhuan, setThangNhuan] = useState<ThangNhuan>("thang_sau");
   const [lich, setLich] = useState<"viet" | "trung">("viet");
   const [moPhai, setMoPhai] = useState(false);
+  useEffect(() => { if (location.hash === "#truong-phai") setMoPhai(true); }, []);
   const nutHienThi = useRef<HTMLButtonElement>(null);
   const dsNguoiThan = useNguoiThan();
   const [xemId, setXemId] = useState<string | null>(null);
@@ -254,6 +256,7 @@ export function TuVi() {
   return (
     <TenHienProvider ten={[ls?.ten_hien, vh?.ten_hien, lnm?.ten_hien]}>
     <div className="space-y-8">
+      <CuonToiNeo giu />
       <div>
         {dau}
         <XemNguoiThanCtx.Provider value={Boolean(nt)}>

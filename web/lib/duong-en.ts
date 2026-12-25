@@ -124,6 +124,9 @@ export function banVietCuaTrang(duongEn: string): string {
   // BLOG-EN: bài / chủ đề / chuyên mục tiếng Anh có slug RIÊNG (không dịch được sang slug Việt) → về /blog; bài có bản Việt
   // tự khai hreflang nên nút đổi ngôn ngữ đi đúng bài trước khi tới đây.
   if (p === "/en/blog" || p.startsWith("/en/blog/")) return "/blog";
+  // Tháng / việc của Xem ngày tốt: đuôi URL hai ngôn ngữ khác nhau → về trang chính; máy chủ (`banVietTrangEn`) đổi đúng đuôi.
+  // Không đặt bảng đổi ở đây: tệp này nằm trong JS bố cục gốc của mọi trang (ngan-sach.json).
+  if (/^\/en\/auspicious-dates\/.*\d{4}-\d\d$/.test(p)) return "/xem-ngay-tot";
   return banViet(p + sau) ?? "/";
 }
 
