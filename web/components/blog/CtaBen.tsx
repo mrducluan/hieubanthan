@@ -18,7 +18,7 @@ export function CtaBen({ mang }: { mang: MangBlog }) {
         <BieuTuong mang={mang} className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-fg">{mang === "chung" ? "Bạn là số mấy?" : `Xem ${tt.ten} của bạn`}</span>
+        <span className="block font-medium text-fg">{tt.nut}</span>
         <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-fg-faint">{tt.ngan}</span>
       </span>
       <ArrowRight className="size-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" aria-hidden />

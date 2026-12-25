@@ -89,6 +89,8 @@ http.createServer((req, res) => {
     const t = d && (laEn ? tt.trangEn?.[d] : tt.trang[d]);
     return json(res, { docs: t ? [{ duong: d, _status: "published", ...t }] : [] });
   }
+  // tt.cmLoi: CMS lỗi khi đọc chuyên mục (khác hẳn "chuyên mục đã gỡ").
+  if (u.pathname === "/api/chuyen-muc") return tt.cmLoi ? json(res, {}, 503) : json(res, { docs: laEn ? [] : [CM_HD, CM_TS] });
   if (u.pathname.startsWith("/api/")) return json(res, { docs: [] });
   json(res, {}, 404);
 }).listen(4666, "127.0.0.1");
