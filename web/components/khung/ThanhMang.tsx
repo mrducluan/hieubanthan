@@ -6,9 +6,9 @@
 // Link thường (Lien, không prefetch). Mục có ?cach=… sáng theo query đọc sau khi mở trang (thanh nằm ở layout, máy chủ
 // không biết query → đọc trong effect để không lệch hydrate).
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "@/components/khung/Lien";
 import { useChuChung } from "@/components/cms/ChuChung";
+import { useDuongKhung } from "@/components/khung/DuongKhung";
 import { useDuongVi, useNgonNgu } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
 import { CHU_KHUNG } from "@/lib/khung-en";
@@ -17,7 +17,7 @@ import { khoaChu, mucDangXem, thanhCua } from "@/lib/thanh-mang";
 import { cn } from "@/lib/utils";
 
 export function ThanhMang({ dem = {} }: { dem?: Record<string, number> }) {
-  const hien = usePathname() ?? "/";
+  const hien = useDuongKhung();
   // EN-ALL: so khớp theo đường dẫn Việt tương đương (bản Anh: URL /en/… hoặc trang Việt được rewrite).
   const path = useDuongVi();
   const { ngonNgu } = useNgonNgu();
