@@ -24,6 +24,8 @@ export type BaiCmsTomTat = {
   noindex?: boolean | null; dua_vao_llms?: boolean | null; tra_loi_nhanh?: string | null;
   /** URL chuẩn khác do biên tập đặt (bài trùng ý định với trang kiến thức → canonical về trang đó). */
   canonical?: string | null;
+  /** IDX-1: ngày THÂN BÀI đổi lần cuối (CMS cũ chưa có → dùng updatedAt). */
+  noi_dung_sua_luc?: string | null;
   meta?: { title?: string | null; description?: string | null; image?: AnhCms | null } | null;
   loai_bai?: LoaiBai | null;
   chuyen_muc?: ChuyenMucCms[] | null;
@@ -99,7 +101,7 @@ const tv = (o: Record<string, unknown>) => chuoiTruyVan(o).join("&");
 const CHON_TOM_TAT = {
   tieu_de: true, slug: true, mo_ta_ngan: true, anh_bia: true, publishedAt: true, updatedAt: true, mang: true,
   the: true, noindex: true, dua_vao_llms: true, tra_loi_nhanh: true, meta: true, loai_bai: true, chuyen_muc: true, vecto: true,
-  slug_cu: true, canonical: true,
+  slug_cu: true, canonical: true, noi_dung_sua_luc: true,
 };
 
 /** Chuyên mục chỉ hợp lệ khi đã populate (object có ten + slug). */
@@ -452,3 +454,4 @@ export async function dsTrangDichCms(): Promise<Pick<TrangDichCms, "slug" | "upd
   })}`);
   return (r?.docs ?? []).filter((t) => t.slug);
 }
+

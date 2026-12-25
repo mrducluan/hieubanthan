@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...(nhap || b.noindex ? { robots: { index: false, follow: !nhap } } : {}),
       openGraph: {
         type: "article", title: tieuDe, description: moTa, url: duong, locale: "vi_VN", siteName: TEN_SITE,
-        ...(b.publishedAt ? { publishedTime: b.publishedAt } : {}), modifiedTime: b.updatedAt,
+        ...(b.publishedAt ? { publishedTime: b.publishedAt } : {}), modifiedTime: b.noi_dung_sua_luc ?? b.updatedAt,
         ...(b.the?.length ? { tags: b.the } : {}),
         images: og ? [{ url: og.src, width: og.w, height: og.h, alt: og.alt || b.tieu_de }] : ["/og"],
       },

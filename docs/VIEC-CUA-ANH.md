@@ -13,14 +13,14 @@
 
 Báo cáo + lộ trình: `docs/AUDIT-INDEX-BLOG-2026-12.md`.
 
-- [ ] Deploy **web trước, rồi CMS**. Không env mới, không migration.
+- [ ] Deploy **CMS trước, rồi web** (CMS tự chạy 1 migration lúc build; thứ tự ngược lại cũng không vỡ). Không env bắt buộc.
 - [ ] Search Console → Sitemap → gửi `https://hieuban.com/sitemap-blog.xml`.
 - [ ] Ảnh anh gửi là địa chỉ CŨ có chữ "đ" (đã chuyển hướng). Bài thật: `/blog/cach-xem-tu-vi-lap-la-so-va-doc-12-cung-tung-buoc`.
-- [ ] Vercel dự án CMS: đặt `NOTFAIR_TU_XUAT_BAN=0` để tạm dừng máy tự đăng (NotFair + RankYak; bài mới vẫn về làm nháp). Mở lại khi CMS báo từ 60 % bài đã vào chỉ mục.
+- [ ] Máy nay tự giữ nháp khi dưới 60 % bài vào chỉ mục hoặc tuần đã đủ 3 bài mới, và tự đăng lại khi đủ điều kiện. Nếu anh đã đặt `NOTFAIR_TU_XUAT_BAN=0` thì gỡ ra sau khi deploy.
 - [ ] Mở CMS (chờ khoảng 5 phút sau deploy): đầu bàn làm việc có dòng "Google đang giữ x / y bài blog". Nhắn em con số đó.
 - [ ] Làm theo bốn nhóm việc mới ở bàn làm việc; gộp cụm tuổi làm nhà / Kim lâu / Hoang ốc / Tam tai / xông đất trước 15/01/2027.
 - [ ] Chạy kế hoạch backlink 90 ngày trên Drive (đang 0 / 45). Đây là việc ảnh hưởng lớn nhất và em không làm thay được.
-- [ ] Quyết ba việc ở mục 8 của báo cáo (tự giữ nháp theo tỉ lệ chỉ mục · `lastmod` theo thân bài · tạm rút trang tiếng Anh chưa có lượt hiện khỏi sitemap).
+- [ ] Ba việc ở mục 8 của báo cáo đã làm theo lời anh duyệt. Không muốn gọn sitemap tiếng Anh: đặt `SITEMAP_EN_GON=0` ở dự án web.
 
 ## CMS-15 (25/12/2026) — số Google trong từng bài viết
 

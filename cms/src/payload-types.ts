@@ -244,6 +244,7 @@ export interface BaiViet {
     | number
     | boolean
     | null;
+  noi_dung_sua_luc?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1874,6 +1875,7 @@ export interface BaiVietSelect<T extends boolean = true> {
   noindex?: T;
   dua_vao_llms?: T;
   vecto?: T;
+  noi_dung_sua_luc?: T;
   generateSlug?: T;
   slug?: T;
   ngon_ngu?: T;

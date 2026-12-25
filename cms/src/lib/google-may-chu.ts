@@ -32,7 +32,9 @@ export async function docChiMuc({ hanMs = 6_000 } = {}): Promise<BangChiMuc | nu
   try {
     const r = await fetch(`${webUrl()}/api/cms/google?chi_muc=1`, { cache: "no-store", headers: { "x-cms-bi-mat": bi }, signal: AbortSignal.timeout(hanMs) });
     const j = r.ok ? ((await r.json()) as { ok: boolean; du?: BangChiMuc }) : null;
-    if (j?.ok && j.du && Object.keys(j.du).length) du = j.du;
+    // Web bản cũ (chưa có ?chi_muc) trả bảng số lượt hiện → chỉ nhận mục thật sự là trạng thái chỉ mục.
+    const loc = Object.fromEntries(Object.entries(j?.ok && j.du ? j.du : {}).filter(([k, v]) => k.startsWith("/") && typeof v?.loai === "string"));
+    if (Object.keys(loc).length) du = loc;
   } catch { /* web đang hỏi Google — lượt sau có */ }
   if (!du && nhoCm?.du) du = nhoCm.du;
   nhoCm = { het: Date.now() + (du ? 3_600_000 : 60_000), du };

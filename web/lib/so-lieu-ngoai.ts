@@ -8,7 +8,7 @@
 // Kết quả cache 1 giờ (số liệu Google trễ 1–2 ngày, gọi dày không có ích, lại tốn hạn mức API).
 import { createSign } from "node:crypto";
 import { unstable_cache } from "next/cache";
-import { chonMuc, gomBlog, phanLoaiChiMuc, type BaoCaoBlog, type ChiMuc, type KetQuaKiemUrl, type MucGsc } from "@/lib/gsc-blog";
+import { chonMuc, demChiMuc, duongCua, gomBlog, phanLoaiChiMuc, type BaoCaoBlog, type ChiMuc, type KetQuaKiemUrl, type MucGsc } from "@/lib/gsc-blog";
 import type { DongKiemChung } from "@/lib/kiem-chung";
 import type { SoPheuThe } from "@/lib/pheu-the";
 
@@ -144,6 +144,24 @@ async function chiMucBlogTho(): Promise<Record<string, ChiMuc>> {
   }));
   if (!Object.keys(ra).length && loiDau) throw loiDau;
   return ra;
+}
+
+/** IDX-1: đường dẫn /en/… có ít nhất một lượt hiện trên Google trong 28 ngày (một lượt hỏi, nhớ 12 giờ). */
+async function enCoHienTho(): Promise<string[]> {
+  const j = await goiGoogle<{ rows?: DongGsc[] }>(await gscUrl(), { startDate: doiNgay(29), endDate: doiNgay(2), dimensions: ["page"], rowLimit: 25_000, dataState: "final",
+    dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/en/" }] }] });
+  return [...new Set((j.rows ?? []).filter((d) => d.impressions > 0).flatMap((d) => duongCua(d.keys[0] ?? "")?.duong ?? []))];
+}
+
+/** IDX-1: sitemap tiếng Anh có nên tạm bỏ trang dựng theo mẫu chưa có lượt hiện không. Chỉ "có" khi ĐỌC ĐƯỢC cả hai số và blog Việt
+ *  đang dưới ngưỡng chỉ mục; mọi trường hợp khác (chưa nối Google, Google chậm quá `hanMs`, ít bài) → null = giữ đủ như cũ. */
+export async function enGonTheoChiMuc(hanMs = 2_500, nguong = 0.6): Promise<Set<string> | null> {
+  if (process.env.SITEMAP_EN_GON === "0" || !docKhoaDichVu()) return null;
+  const cho = new Promise<null>((r) => setTimeout(() => r(null), hanMs));
+  const kq = await Promise.race([Promise.all([chiMucBlog(), enCoHien()]), cho]).catch(() => null);
+  if (!kq || !kq[0].ok || !kq[1].ok) return null;
+  const d = demChiMuc(kq[0].du);
+  return d.tong >= 20 && d.da_lap / d.tong < nguong ? new Set(kq[1].du) : null;
 }
 
 async function baoCaoGscTho(): Promise<BaoCaoGsc> {
@@ -438,3 +456,4 @@ export const baoCaoGa4 = anToan(baoCaoGa4Tho, "qt-ga4");
 export const baoCaoPosthog = anToan(baoCaoPosthogTho, "qt-posthog");
 export const gscBlog = anToan(gscBlogTho, "cms-gsc-blog");
 export const chiMucBlog = anToan(chiMucBlogTho, "cms-gsc-chi-muc", 43_200);
+const enCoHien = anToan(enCoHienTho, "gsc-en-co-hien", 43_200);

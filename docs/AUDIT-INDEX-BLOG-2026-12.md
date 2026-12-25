@@ -132,11 +132,10 @@ nghĩa là bài đáng được Google giữ.
 
 ### Tuần 1 (việc của anh, khoảng 30 phút)
 
-1. Deploy web rồi CMS.
+1. Deploy CMS rồi web (thứ tự nào cũng không vỡ).
 2. Search Console → Sitemap → gửi `https://hieuban.com/sitemap-blog.xml`.
-3. **Tạm dừng máy tự đăng**: Vercel dự án CMS → đặt `NOTFAIR_TU_XUAT_BAN=0` (tắt cho cả NotFair và RankYak; bài mới vẫn
-   về làm nháp "Gửi duyệt"). Mở lại khi dòng đầu bàn làm việc báo từ 60 % bài đã vào chỉ mục. Đây là thay đổi so với
-   BLOG-10 nên em không tự bật; em đề nghị anh làm.
+3. Máy tự giữ nháp theo tỉ lệ chỉ mục (mục 8), anh không cần đặt env. Nếu anh đã đặt `NOTFAIR_TU_XUAT_BAN=0` thì gỡ ra
+   sau khi bản này lên, để máy tự đăng lại khi đủ điều kiện.
 4. Mở CMS sau khoảng 5 phút (lượt đầu web cần gần một phút để hỏi Google): đọc dòng "Google đang giữ x / y bài".
 
 ### Tuần 2–4 (trong CMS, theo bàn làm việc)
@@ -175,9 +174,18 @@ nghĩa là bài đáng được Google giữ.
 7. **"Đã đọc nhưng không lập chỉ mục" là tín hiệu chất lượng**: xử lý bằng gộp hoặc viết thêm, không bằng yêu cầu lập chỉ
    mục lại.
 
-## 8. Chưa làm, chờ anh quyết
+## 8. Ba việc anh duyệt thêm (đã làm, cùng PR)
 
-- Tự động giữ nháp khi tỉ lệ chỉ mục dưới 60 % (thay cho việc anh đặt env tay). Làm được vì CMS nay có số; cần anh đồng ý
-  đổi luật BLOG-10.
-- `lastmod` của bài chỉ đổi khi thân bài đổi (hiện đổi theo mọi lần lưu, kể cả migration sửa trường phụ).
-- Tạm cho các trang kiến thức tiếng Anh chưa có lượt hiện ra khỏi sitemap để dồn suất tải về bản Việt trước mùa Tết.
+1. **Cửa nhịp đăng** (`cms/src/lib/nhip-dang.ts`, đổi luật BLOG-10): bài mới của NotFair / RankYak dù đạt 85 điểm vẫn ở nháp khi
+   Google mới giữ dưới 60 % bài blog, hoặc 7 ngày qua đã có 3 bài mới. Ghi chú bài ghi rõ "nhịp đăng: …". Cron ngày tự đăng lại
+   bài cũ nhất khi đủ điều kiện, nên anh không phải bấm tay và không cần đặt `NOTFAIR_TU_XUAT_BAN=0` nữa. Bài đã từng lên web
+   (bản viết lại) không qua cửa này. Chỉnh bằng env CMS `NHIP_DANG_CHI_MUC` (mặc định 60, 0 = tắt) và `NHIP_DANG_BAI_TUAN`
+   (mặc định 3, 0 = tắt). Chưa đọc được số Google thì chỉ còn giới hạn 3 bài mỗi tuần.
+2. **Ngày sửa theo thân bài**: cột mới `noi_dung_sua_luc` (migration Payload `20261209_020000_idx_1_noi_dung_sua_luc`, có
+   up / down). Chỉ đổi khi tiêu đề, mô tả, trả lời nhanh, thân bài hoặc hỏi đáp đổi. Web dùng nó cho `lastmod` trong sitemap,
+   `dateModified` và dòng "Cập nhật" trên bài. Bài đang có lấy mốc đầu là ngày lưu gần nhất.
+3. **Sitemap tiếng Anh gọn lại khi blog Việt dưới 60 %**: tạm không khai trang tiếng Anh dựng theo mẫu (kiến thức con, ngày,
+   tháng, tuổi) chưa có lượt hiện nào trong 28 ngày. Trang công cụ, trang cụm và blog tiếng Anh luôn được khai. Trang bị bỏ
+   khỏi sitemap vẫn mở được, vẫn cho index, vẫn có link nội bộ, và tự vào lại khi có lượt hiện hoặc khi blog Việt đạt 60 %.
+   Không đọc được số Google thì khai đủ như cũ. Tắt hẳn bằng env web `SITEMAP_EN_GON=0`. Tác dụng của việc này khiêm tốn vì
+   Google vẫn lần theo link; nó chỉ bớt lời mời tải, không chặn.
