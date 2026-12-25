@@ -43,3 +43,22 @@ test("/blog để yên: nút EN trỏ /en/blog có chấm ở thanh đầu và c
   }
   expect(loi).toEqual([]);
 });
+
+// Bấm sớm thì thẻ hreflang của trang cũ còn sót trong <head>: nút EN phải theo trang ĐANG mở, không lấy thẻ sót.
+for (const [ten, tu, link, dich, en] of [
+  ["trang có bản Anh", "/tarot", '[data-testid=chan-trang] a[href="/tu-vi"]', "/tu-vi", "/en/zi-wei-dou-shu"],
+  ["trang có slug Anh riêng", "/tarot/la-bai", 'main a[href="/tarot/la-bai/chang-kho"]', "/tarot/la-bai/chang-kho", "/en/tarot/cards/the-fool"],
+  ["trang không khai hreflang", "/tarot", '[data-testid=chan-trang] a[href="/goi-xem"]', "/goi-xem", "/en"],
+] as const) {
+  for (const som of [true, false]) {
+    test(`nút EN theo trang đang mở khi bấm ${som ? "ngay" : "sau khi trang tải xong"}: ${ten}`, async ({ page }) => {
+      // Chặn bên thứ ba: tải trang nhanh, lúc bấm luôn rơi vào trước khi khung hydrate.
+      await page.route((u) => u.hostname !== "localhost", (r) => r.abort());
+      await page.goto(tu, { waitUntil: som ? "commit" : "networkidle" });
+      await page.locator(link).first().click();
+      await page.waitForURL(`**${dich}`);
+      await expect(page.locator("[data-thanh-dau]")).toHaveCount(1);
+      for (const khung of ["[data-thanh-dau]", "[data-testid=chan-trang]"]) await expect(nutAnh(page, khung)).toHaveAttribute("href", en);
+    });
+  }
+}

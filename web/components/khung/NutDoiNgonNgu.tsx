@@ -9,19 +9,38 @@ const QUERY_GIU = ["cach", "so"];
 /** Lựa chọn ngôn ngữ được nhớ TRÊN MÁY (localStorage, không cookie → không đụng cache CDN của trang công khai). */
 export const KHOA_NGON_NGU = "hbt.ngon_ngu";
 
+/** Trang tương đương ở ngôn ngữ `sang` theo hreflang của ĐÚNG trang đang mở. Bấm link trước khi trang hydrate xong thì thẻ hreflang
+ *  của trang cũ còn sót trong <head>, đứng TRƯỚC thẻ của trang mới → tìm thẻ tự trỏ về URL đang mở rồi lấy thẻ `sang` cùng nhóm
+ *  (mọi trang khai liền nhau: chính nó, bản kia, x-default). Trang không khai hreflang → null (dùng href theo bảng). */
+function banDichCuaTrang(sang: "vi" | "en"): string | null {
+  const ds = [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')];
+  const duong = (l: HTMLLinkElement) => { try { return new URL(l.href).pathname; } catch { return ""; } };
+  const day = sang === "en" ? "vi" : "en";
+  const i = ds.findIndex((l) => l.hreflang === day && duong(l) === location.pathname);
+  if (i < 0) return null;
+  for (const l of ds.slice(i + 1)) {
+    if (l.hreflang === sang) return duong(l) || null;
+    if (l.hreflang === day) break;   // sang nhóm của trang khác
+  }
+  return null;
+}
+
 export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: "vi" | "en"; children: React.ReactNode; className?: string; tieuDe?: string }) {
   const [dich, setDich] = useState(href);
   const duong = usePathname();
   useEffect(() => {
-    let d = href;
-    const l = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${sang}"]`);
-    if (l?.href) {
-      try { const u = new URL(l.href); if (u.origin === location.origin || u.pathname.startsWith("/")) d = u.pathname; } catch { /* giữ href máy chủ */ }
-    }
-    const q = new URLSearchParams();
-    const hien = new URLSearchParams(location.search);
-    QUERY_GIU.forEach((k) => { const v = hien.get(k); if (v && /^[\w,.-]{1,40}$/.test(v)) q.set(k, v); });
-    setDich(d.split(/[?#]/)[0] + (q.size ? `?${q}` : "") + (/^#[\w-]{1,60}$/.test(location.hash) ? location.hash : ""));
+    const doc = () => {
+      const d = banDichCuaTrang(sang) ?? href;
+      const q = new URLSearchParams();
+      const hien = new URLSearchParams(location.search);
+      QUERY_GIU.forEach((k) => { const v = hien.get(k); if (v && /^[\w,.-]{1,40}$/.test(v)) q.set(k, v); });
+      setDich(d.split(/[?#]/)[0] + (q.size ? `?${q}` : "") + (/^#[\w-]{1,60}$/.test(location.hash) ? location.hash : ""));
+    };
+    doc();
+    // Chuyển trang phía trình duyệt: metadata của trang mới (có thẻ hreflang) vào <head> SAU khi đường dẫn đã đổi → đọc lại.
+    const theo = new MutationObserver(doc);
+    theo.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["href", "hreflang"] });
+    return () => theo.disconnect();
   }, [href, sang, duong]);
   // <a> thường (không next/link): đổi ngôn ngữ là tải lại cả khung trang (html lang, khung, catalog đều đổi).
   const nho = () => { try { localStorage.setItem(KHOA_NGON_NGU, sang); sessionStorage.removeItem("hbt.goi_y_ngon_ngu.an"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
