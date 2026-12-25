@@ -3,11 +3,18 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-24 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-25 (việc mới nhất ở ngay dưới — MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## CMS-10 (25/12/2026) — màn hình sửa trang mới
+
+- [ ] Không cần đặt gì thêm: web dùng lại `CMS_URL`, `CMS_PREVIEW_SECRET`, `CMS_API_KEY` đang có. Nút "Xem trước" hiện chạy được thì khung xem trực tiếp cũng chạy.
+- [ ] Deploy xong, vào CMS → **Trang website** → mở **Tử vi**: bên phải phải thấy trang web thật. Bấm vào tiêu đề trên web, ô "Tiêu đề trang (H1)" bên trái phải mở ra.
+- [ ] Thử ô **"Muốn sửa gì trên web?"** ở đầu danh sách: dán một câu, hoặc dán link một trang.
+- [ ] Khung bên phải trống: bấm "Ẩn trang web" rồi "Xem web cạnh form"; vẫn trống thì nhắn em (thường là `CMS_URL` trên dự án web khác `https://cms.hieuban.com`).
 
 ## CMS-9 (25/12/2026) — sửa 9 lỗi CMS + quản trị
 

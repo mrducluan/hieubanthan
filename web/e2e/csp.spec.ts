@@ -2,6 +2,7 @@
 // dẫn) để HTML cache ở CDN khớp header; khách vãng lai được ghi cache (hết hạn trước nửa đêm giờ VN). Trang khác (tài
 // khoản, thanh toán, ?kw=, /en…): nonce mới mỗi lượt, không cache. Script chèn không nonce bị chặn ở cả hai loại.
 import { test, expect, type Page } from "@playwright/test";
+import { taoCsp } from "../lib/csp";
 import { coTheCacheCongKhai, headerCacheEdge, laDuongCongKhaiCache } from "../lib/vung-cache-cong-khai";
 
 function ghiViPham(page: Page): string[] {
@@ -141,3 +142,13 @@ for (const duong of ["/", "/blog", "/nap-sao"]) {
     expect(chay).toBe(0);
   });
 }
+
+test("CMS-10: chỉ lượt mang cookie xem nháp mới cho origin CMS nhúng khung; khách thường vẫn chỉ 'self'", async ({ request }) => {
+  const cu = process.env.CMS_URL;
+  process.env.CMS_URL = "https://cms.hieuban.com/";
+  try {
+    expect(taoCsp("x", false)).toContain("frame-ancestors 'self';");
+    expect(taoCsp("x", false, true)).toContain("frame-ancestors 'self' https://cms.hieuban.com;");
+  } finally { if (cu === undefined) delete process.env.CMS_URL; else process.env.CMS_URL = cu; }
+  expect((await request.get("/than-so")).headers()["content-security-policy"]).toContain("frame-ancestors 'self';");
+});

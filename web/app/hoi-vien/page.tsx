@@ -64,7 +64,7 @@ export default async function Page() {
     <div className="mx-auto max-w-3xl">
       <p className="eyebrow">Hội viên</p>
       <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">{nd.dau.h1 ?? "Hội viên năm"}</h1>
-      <p className="mt-3 max-w-2xl text-fg-muted">
+      <p data-cms="loi_dan" className="mt-3 max-w-2xl text-fg-muted">
         {nd.dau.loiDan ? <span className={lopKieuChu(nd.dau.kieuChu) || undefined}>{nd.dau.loiDan}</span> : <>
         Dành cho người muốn đọc trọn mọi luận giải trong cả năm mà không phải nạp Sao từng lần. Phần lớn công cụ vẫn miễn phí
         cho mọi người; hội viên chỉ mở thêm các báo cáo chuyên sâu.

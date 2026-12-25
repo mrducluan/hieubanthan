@@ -644,8 +644,11 @@ test("ND-7: chữ trên trang — tab trong CMS, sửa chip + hàng bảng trang
   // giao diện: tab "Chữ trên trang" liệt kê chữ gốc + ô gõ
   await dangNhap(page);
   await page.goto(`${CMS}/admin/collections/noi-dung-trang/${chu.id}`);
-  await page.locator(".tabs-field__tab-button", { hasText: "Chữ trên trang" }).click();
-  await expect(page.getByTestId("chu-tren-trang")).toContainText("Gốc: Không cần tài khoản");
+  // Payload tải tab đã nhớ sau khi trang hiện → cú bấm sớm có thể bị đè, bấm lại tới khi tab đứng yên.
+  await expect(async () => {
+    await page.locator(".tabs-field__tab-button", { hasText: "Chữ trên trang" }).click();
+    await expect(page.getByTestId("chu-tren-trang")).toContainText("Gốc: Không cần tài khoản", { timeout: 3_000 });
+  }).toPass();
 
   const r = await request.patch(`${CMS}/api/noi-dung-trang/${chu.id}`, { headers: h, data: {
     _status: "published", chu: { "dau.chip_1": "Một phút là xong", "so_sanh.hang_1_ai": "Hàng chatbot sửa từ CMS", "khoa.la": "bỏ" } } });
@@ -687,7 +690,7 @@ test("ND-7 đợt 2: xem trước bản nháp trang chủ (dải báo + thoát),
   const het = Math.floor(Date.now() / 1000) + 3600;
   const ma = createHmac("sha256", BI_MAT.preview).update(`xem-truoc:trang:/:${het}`).digest("base64url");
   await page.goto(`${WEB}/api/cms/xem-truoc?duong=%2F&het=${het}&ma=${ma}`);
-  await expect(page).toHaveURL(`${WEB}/`);
+  await expect(page).toHaveURL(`${WEB}/?xem-nhap=1`);   // CMS-10: có query → không bao giờ nhận bản cache công khai ở CDN
   await expect(page.getByTestId("dai-xem-nhap")).toBeVisible();
   await expect(page.getByTestId("hero-diem")).toContainText("Chip nháp chưa xuất bản");
   await page.getByTestId("dai-xem-nhap").getByRole("link", { name: "Thoát xem trước" }).click();
@@ -1018,6 +1021,53 @@ test("CMS-9: lịch xuất bản chọn sẵn Xuất bản cho bài chưa đăng
   await page.getByRole("button", { name: "Mặc định trong code" }).click();
   await expect(page.getByTestId("doc-chi-mac_dinh")).toContainText("Tử vi");
   expect(ngoai, "không gọi máy chủ ngoài").toEqual([]);
+});
+
+test("CMS-10: sửa trang cạnh web thật — bấm câu trên web mở đúng ô, gõ là web đổi theo bản nháp, đếm thay đổi, xuất bản; tìm bằng câu / link", async ({ page, request }) => {
+  const H = { Authorization: `JWT ${await tokenQt(request)}` };
+  const lay = async (d: string) => (await (await request.get(`${CMS}/api/noi-dung-trang?limit=1&depth=0&draft=true&where[duong][equals]=${encodeURIComponent(d)}`, { headers: H })).json()).docs[0];
+  const tv = await lay("/bat-tu");
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await dangNhap(page);
+
+  // Danh sách: cột tình trạng thật + dán link mở thẳng trang
+  await page.goto(`${CMS}/admin/collections/noi-dung-trang`);
+  await expect(page.getByTestId("o-tinh-trang").first()).toBeVisible();
+  await page.locator("#hbt-tim-site").fill("https://vidu.vn/x");
+  await page.getByRole("button", { name: "Tìm chỗ sửa" }).click();
+  await expect(page.getByTestId("lk-loi")).toContainText("không thuộc");
+  await page.locator("#hbt-tim-site").fill("https://hieuban.com/bat-tu?utm=1");
+  await page.getByRole("button", { name: "Tìm chỗ sửa" }).click();
+  await page.waitForURL(new RegExp(`/noi-dung-trang/${tv.id}`));
+
+  // Khung là web thật (CMS được nhúng nhờ cookie nháp), thẻ đo lường không nạp
+  const khung = page.frameLocator("#live-preview-iframe");
+  const h1 = khung.locator("main h1");
+  await expect(h1).toBeVisible({ timeout: 60_000 });
+  await expect(khung.locator("html")).toHaveAttribute("data-cms-sua", "1");
+  await expect(khung.locator("html")).toHaveAttribute("data-xem-nhap", "true");
+  await expect(page.getByTestId("st-dem")).toContainText("Đã sửa 0");
+  const goc = (await h1.innerText()).trim();
+
+  // Bấm câu trên web → ô H1 mở và có con trỏ; chữ gốc hiện dưới ô
+  await h1.click();
+  await expect(page.locator("#field-h1")).toBeFocused();
+  await expect(page.getByTestId("goc-h1")).toContainText(goc);
+  // Gõ → web trong khung đổi theo bản nháp mà không tải lại trang; người đọc chưa thấy
+  await page.locator("#field-h1").fill("Tiêu đề Bát tự thử CMS-10");
+  await expect(h1).toHaveText("Tiêu đề Bát tự thử CMS-10", { timeout: 30_000 });
+  await expect(page.getByTestId("st-thay-doi")).toContainText("1 thay đổi chưa lên web");
+  expect(await (await request.get(`${WEB}/bat-tu`)).text()).not.toContain("Tiêu đề Bát tự thử CMS-10");
+  await page.getByRole("button", { name: "Xuất bản 1 thay đổi" }).click();
+  await expect(page.getByTestId("st-chip")).toContainText("Web đang dùng 1 ô");
+  await choWeb(request, "/bat-tu", (s, b) => s === 200 && b.includes("Tiêu đề Bát tự thử CMS-10"));
+
+  // Bấm ở chân trang → chỉ sang Điều hướng chân trang
+  await khung.locator("footer a", { hasText: "Gieo quẻ Kinh Dịch" }).first().click();
+  await expect(page.getByTestId("tim-xa").locator("a").first()).toContainText("Điều hướng chân trang");
+  await expect(khung.locator("html")).toHaveAttribute("data-cms-sua", "1");   // vẫn ở trang cũ, không chuyển đi
+
+  expect((await request.patch(`${CMS}/api/noi-dung-trang/${tv.id}`, { headers: H, data: { h1: null, _status: "draft" } })).ok()).toBeTruthy();
 });
 
 test("CMS không cho index, có header bảo mật; trang gốc vào thẳng admin", async ({ request }) => {

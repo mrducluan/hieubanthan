@@ -13,7 +13,10 @@ export function maXemTruoc(slug: string, het: number, bi = process.env.CMS_PREVI
   if (!bi) return null;
   return createHmac("sha256", bi).update(`xem-truoc:${slug}:${het}`).digest("base64url");
 }
-const hetMoi = () => Math.floor(Date.now() / 1000) + HAN_XEM_TRUOC_GIAY;
+/** CMS-10: hạn làm tròn theo khung nửa giờ → cùng một trang trong nửa giờ ra CÙNG một link (khung xem trực tiếp hỏi lại link sau mỗi lần tự
+ *  lưu; link đổi là khung tải lại từ đầu, mất chỗ đang cuộn). Còn hiệu lực 1 giờ tới 1 giờ rưỡi; web nhận tối đa 2 giờ. */
+const KHUNG = 30 * 60;
+export const hetMoi = (ms = Date.now()) => (Math.floor(ms / 1000 / KHUNG) + 1) * KHUNG + HAN_XEM_TRUOC_GIAY;
 
 export function linkXemTruoc(slug: string | undefined | null, ngonNgu?: string | null): string | null {
   if (!slug) return null;

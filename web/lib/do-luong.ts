@@ -234,6 +234,8 @@ function nap(): Promise<PostHog | null> {
 }
 
 export function ghi(su_kien: SuKien, p: Record<string, unknown> = {}): void {
+  // CMS-10: người sửa đang xem nháp (layout gắn data-xem-nhap) → không đo, kẻo lượt xem của ban biên tập lẫn vào số liệu người dùng.
+  if (typeof document !== "undefined" && document.documentElement.dataset.xemNhap) return;
   const qc = typeof window !== "undefined" ? docNguonQc() : null;
   const props = { feature_version: PHIEN_BAN, ...locThuocTinh(p), ...(qc ? { qc } : {}) };
   if ((process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_E2E === "1") && typeof window !== "undefined") {

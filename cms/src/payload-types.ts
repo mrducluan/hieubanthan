@@ -622,15 +622,6 @@ export interface NoiDungTrang {
     | number
     | boolean
     | null;
-  /**
-   * ≤ 70 ký tự (kể cả hậu tố thương hiệu). Để trống = tiêu đề trong code.
-   */
-  tieu_de_seo?: string | null;
-  /**
-   * ≤ 160 ký tự. Để trống = mô tả trong code.
-   */
-  mo_ta_seo?: string | null;
-  anh_chia_se?: (number | null) | Media;
   h1?: string | null;
   loi_dan?: string | null;
   /**
@@ -641,6 +632,15 @@ export interface NoiDungTrang {
     can?: ('trai' | 'giua') | null;
     nen?: ('khong' | 'nhan' | 'vang' | 'ngoc') | null;
   };
+  /**
+   * ≤ 70 ký tự (kể cả hậu tố thương hiệu).
+   */
+  tieu_de_seo?: string | null;
+  /**
+   * ≤ 160 ký tự.
+   */
+  mo_ta_seo?: string | null;
+  anh_chia_se?: (number | null) | Media;
   doan?:
     | {
         chu: string;
@@ -2096,9 +2096,6 @@ export interface NoiDungTrangSelect<T extends boolean = true> {
   mau?: T;
   tren_web?: T;
   o?: T;
-  tieu_de_seo?: T;
-  mo_ta_seo?: T;
-  anh_chia_se?: T;
   h1?: T;
   loi_dan?: T;
   kieu_chu?:
@@ -2108,6 +2105,9 @@ export interface NoiDungTrangSelect<T extends boolean = true> {
         can?: T;
         nen?: T;
       };
+  tieu_de_seo?: T;
+  mo_ta_seo?: T;
+  anh_chia_se?: T;
   doan?:
     | T
     | {

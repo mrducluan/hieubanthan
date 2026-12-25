@@ -36,10 +36,15 @@ import { ChuanHoaNotFair as ChuanHoaNotFair_1108e29f9ce9ecd80a7d0e65aedb30fd } f
 import { NhapNotFair as NhapNotFair_fa8ddee3b4e347f6e70af64650e1cd37 } from '../../../components/NhapNotFair'
 import { NutXuatBan as NutXuatBan_4b04cd88ca0a1161959be6f4d6f61386 } from '../../../components/NutXuatBan'
 import { KiemKhoAnh as KiemKhoAnh_06fcada79a2b862d0a7819038f7acbcf } from '../../../components/KiemKhoAnh'
+import { ThanhSuaTrang as ThanhSuaTrang_f69cd98d471c07dc19941bdd5344bd51 } from '../../../components/ThanhSuaTrang'
+import { OTinhTrang as OTinhTrang_4eef8d162513eaffe74363fa25901dd2 } from '../../../components/TinhTrangTrang'
 import { XemTruocKb as XemTruocKb_8b7869676568a84cf1d2960e5c88576f } from '../../../components/XemTruocKb'
+import { ChuGoc as ChuGoc_6c56fd74c2388b2f9ea693ffa22f995c } from '../../../components/ChuGoc'
+import { ChuGocMang as ChuGocMang_6c56fd74c2388b2f9ea693ffa22f995c } from '../../../components/ChuGoc'
 import { ChuTrenTrang as ChuTrenTrang_3bdc5bcc137fc77e9d0e760c495930e8 } from '../../../components/ChuTrenTrang'
 import { HinhTrenTrang as HinhTrenTrang_05ebcc0bd564c2673fb590c4259d322b } from '../../../components/HinhTrenTrang'
 import { DocChiJson as DocChiJson_33931fe48b5abd65b64923ec54e44fc1 } from '../../../components/DocChiJson'
+import { TimToanSite as TimToanSite_4eef8d162513eaffe74363fa25901dd2 } from '../../../components/TinhTrangTrang'
 import { DongBoSoTrang as DongBoSoTrang_6df712906f07a37a296a3fd100cefec6 } from '../../../components/DongBoSoTrang'
 import { NhanLienKet as NhanLienKet_dd6e8d76a5866e3a11a40f1bc002464e } from '../../../components/NhanDong'
 import { NhanCot as NhanCot_dd6e8d76a5866e3a11a40f1bc002464e } from '../../../components/NhanDong'
@@ -92,10 +97,15 @@ export const importMap = {
   "/components/NhapNotFair#NhapNotFair": NhapNotFair_fa8ddee3b4e347f6e70af64650e1cd37,
   "/components/NutXuatBan#NutXuatBan": NutXuatBan_4b04cd88ca0a1161959be6f4d6f61386,
   "/components/KiemKhoAnh#KiemKhoAnh": KiemKhoAnh_06fcada79a2b862d0a7819038f7acbcf,
+  "/components/ThanhSuaTrang#ThanhSuaTrang": ThanhSuaTrang_f69cd98d471c07dc19941bdd5344bd51,
+  "/components/TinhTrangTrang#OTinhTrang": OTinhTrang_4eef8d162513eaffe74363fa25901dd2,
   "/components/XemTruocKb#XemTruocKb": XemTruocKb_8b7869676568a84cf1d2960e5c88576f,
+  "/components/ChuGoc#ChuGoc": ChuGoc_6c56fd74c2388b2f9ea693ffa22f995c,
+  "/components/ChuGoc#ChuGocMang": ChuGocMang_6c56fd74c2388b2f9ea693ffa22f995c,
   "/components/ChuTrenTrang#ChuTrenTrang": ChuTrenTrang_3bdc5bcc137fc77e9d0e760c495930e8,
   "/components/HinhTrenTrang#HinhTrenTrang": HinhTrenTrang_05ebcc0bd564c2673fb590c4259d322b,
   "/components/DocChiJson#DocChiJson": DocChiJson_33931fe48b5abd65b64923ec54e44fc1,
+  "/components/TinhTrangTrang#TimToanSite": TimToanSite_4eef8d162513eaffe74363fa25901dd2,
   "/components/DongBoSoTrang#DongBoSoTrang": DongBoSoTrang_6df712906f07a37a296a3fd100cefec6,
   "/components/NhanDong#NhanLienKet": NhanLienKet_dd6e8d76a5866e3a11a40f1bc002464e,
   "/components/NhanDong#NhanCot": NhanCot_dd6e8d76a5866e3a11a40f1bc002464e,

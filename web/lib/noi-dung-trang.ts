@@ -6,7 +6,7 @@
 // mọi khối CMS hiện dạng văn bản thuần (React tự thoát ký tự) — thoát hai lần sẽ lộ "&amp;" trên trang (ND-5).
 import { locDsThe, type TheTho } from "@/lib/loi-di-tiep";
 import type { Metadata } from "next";
-import { cookies, draftMode } from "next/headers";
+import { cookies } from "next/headers";
 import { capCuaVi, capHreflang } from "@/lib/duong-en";
 import { anhCms, COOKIE_PHAM_VI, dangHien, docPhamVi, duongLienKet, goiCms, chuoiTruyVan, type AnhCms, type LienKetCms } from "@/lib/cms";
 import { catMoTa, metaTrang, tieuDeSeo } from "@/lib/seo";
@@ -155,7 +155,8 @@ export async function dangXemNhap(): Promise<boolean> {
 /** SEC-2: phạm vi được xem nháp ("bai:<slug>" | "trang:<đường dẫn>"), null nếu không ở chế độ nháp hợp lệ. */
 export async function phamViNhap(): Promise<string | null> {
   try {
-    if (!(await draftMode()).isEnabled) return null;
+    // CMS-10: chỉ tin cookie phạm vi (đã ký HMAC, có hạn, đúng một trang) — cookie draft mode của Next không ký theo trang và bị một app Next
+    // khác cùng tên máy xoá mất (CMS + web cùng chạy ở localhost).
     return docPhamVi((await cookies()).get(COOKIE_PHAM_VI)?.value);
   } catch { return null; }
 }
@@ -184,12 +185,13 @@ export async function layNoiDungTrang(duong: string, bien: Record<string, string
 }
 
 /** LANG-2: chữ trên trang bản TIẾNG ANH của một URL, đã xuất bản ở CMS (ô `chu`, locale en, không rơi về tiếng Việt). Chỉ đọc
- *  ô `chu` — SEO / khối / hình của trang Anh vẫn do code quyết. CMS chưa nối / lỗi / chưa có chữ → {} (taoChu dùng cột `en` của
+ *  ô `chu` — SEO / khối / hình của trang Anh vẫn do code quyết. Đang xem nháp đúng trang này (CMS-10) → đọc bản nháp. CMS chưa nối / lỗi / chưa có chữ → {} (taoChu dùng cột `en` của
  *  bảng chữ). Trả bản thô: `taoChu(bang, chu, "en")` tự lọc theo bảng (khoá lạ, thẻ HTML, độ dài). */
 export async function layChuTrangEn(duong: string): Promise<Record<string, string>> {
   if (!duongHopLe(duong)) return {};
-  const r = await goiCms<{ docs?: { chu?: unknown }[] }>(`/api/noi-dung-trang?${tv({ ...theoCheDo(false, { duong: { equals: duong } }),
-    limit: 1, depth: 0, locale: "en", "fallback-locale": "none", select: { chu: true } })}`, { hanMs: HAN, the: [theTrang(duong)] });
+  const nhap = await duocXemNhap(`trang:${duong}`);
+  const r = await goiCms<{ docs?: { chu?: unknown }[] }>(`/api/noi-dung-trang?${tv({ ...theoCheDo(nhap, { duong: { equals: duong } }),
+    limit: 1, depth: 0, locale: "en", "fallback-locale": "none", select: { chu: true } })}`, { hanMs: HAN, the: [theTrang(duong)], nhap });
   const chu = r?.docs?.[0]?.chu;
   if (!chu || typeof chu !== "object" || Array.isArray(chu)) return {};
   return Object.fromEntries(Object.entries(chu as Record<string, unknown>).filter((e): e is [string, string] => typeof e[1] === "string"));

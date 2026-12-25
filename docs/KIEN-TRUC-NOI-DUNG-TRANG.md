@@ -347,7 +347,7 @@ flowchart LR
 7. Hồ sơ `/tac-gia/duc-luan` giữ trong code (đổi bằng PR), CMS chỉ thêm khối cuối trang?
 8. "Cỡ chữ" chỉ là **4 cỡ + 2 kiểu căn + 4 nền** có sẵn, không gõ CSS/px?
 9. Đồng bộ sổ trang **1 lần/ngày** (giới hạn cron Vercel Hobby) + nút "Đồng bộ ngay" là đủ?
-10. Sửa trực quan trên trang (Live Preview, phương án 3) **để sau** ND-6, chỉ làm khi xem trước bằng link chưa đủ?
+10. Sửa trực quan trên trang (Live Preview, phương án 3) **để sau** ND-6, chỉ làm khi xem trước bằng link chưa đủ? → **Đã làm ở CMS-10 (2026-12-25)**, xem mục 11.
 11. Làm theo thứ tự ND-0 → ND-1 → ND-2 trước (chân trang + 7 trang công cụ), các pha sau theo số GSC?
 
 ---
@@ -448,3 +448,16 @@ chữ, hình), ngày sửa gần nhất, link "Sửa" vào CMS, lượt bấm n�
 khớp mẫu) và **Search Console 28 ngày trước ↔ từ ngày sửa** (nhấp/ngày + CTR; mẫu cụm lọc bằng regex cùng luật `regexMau`;
 chỉ 25 dòng sửa gần nhất — hạn mức API). Kỳ sau < 7 ngày hoặc < 20 lượt hiển thị → ghi "chưa đủ số". Cache 1 giờ; thiếu khoá
 Google / PostHog → ô hiện "—" kèm lý do.
+
+## 11. CMS-10 — sửa trang cạnh web thật (2026-12-25)
+
+| Phần | Ở đâu | Ghi nhớ |
+|---|---|---|
+| Danh sách ô, so khác biệt, tìm câu | `cms/src/lib/o-chu.ts` (thuần, có test) | Một luật cho trình duyệt và máy chủ. Thêm loại ô mới vào Trang website thì thêm ở `dsOChu`, nếu không ô đó không được đếm và không tìm ra. |
+| Tìm toàn site, tình trạng, mở theo link | `cms/src/lib/tim-toan-site.ts` | `GET /api/<trang\|mẫu>/tinh-trang`, `POST …/tim-cau`, `POST …/mo-link`; chỉ ban biên tập. |
+| Thanh đầu màn sửa, mở đúng ô | `cms/src/components/ThanhSuaTrang.tsx`, `mo-o.ts` | Đổi tên một tab thì sửa bảng `TAB` trong `mo-o.ts` (Payload không có API chuyển tab). |
+| Bộ nghe trong web | `web/components/cms/DaiXemNhap.tsx`, `web/lib/xem-truc-tiep.ts` | Chỉ chạy khi web nằm trong khung và đang xem nháp. Lời dẫn đánh dấu bằng `data-cms="loi_dan"`. |
+| Cho phép nhúng | `web/lib/csp.ts` `taoCsp(…, choCmsNhung)`, `web/proxy.ts` | Chỉ lượt có cookie `hbt-xem-truoc`. |
+
+Tin nhắn giữa hai cửa sổ: web → CMS `hbt-san-sang`, `hbt-dang-hien` (chữ đang hiện), `hbt-cau` (câu vừa bấm); CMS → web `hbt-che-do`,
+`hbt-sang`, cùng `payload-document-event` của Payload sau mỗi lần lưu.

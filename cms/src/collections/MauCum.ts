@@ -9,7 +9,8 @@ import { xemKb, type NguonKb } from "../lib/kb-trang";
 import { kiemTrang } from "../lib/noi-dung-trang";
 import { regexMau } from "../lib/so-trang";
 import { baoWebLamMoi, linkXemTrang } from "../lib/web";
-import { locChu, locHinh, NHOM_TRANG, tabChu, tabHinh, tabKhoi } from "./NoiDungTrang";
+import { cuaTinhTrang } from "../lib/tim-toan-site";
+import { locChu, locHinh, NHOM_TRANG, tabChu, tabHinh, tabKhoi, TRUONG_THANH, xemTrucTiep } from "./NoiDungTrang";
 
 const HE_THONG = ["mau_duong", "nhom", "ten", "bien", "o", "nguon_kb", "tren_web", "mac_dinh"] as const;
 type Doc = Record<string, unknown> & { mau_duong?: string; bien?: unknown; _status?: string };
@@ -46,10 +47,11 @@ export const MauCum: CollectionConfig = {
   admin: {
     group: "Giao diện website",
     useAsTitle: "ten",
-    defaultColumns: ["ten", "mau_duong", "tren_web", "_status", "updatedAt"],
+    defaultColumns: ["ten", "tinh_trang", "mau_duong", "updatedAt"],
     description: "Khối đặt quanh nội dung kiến thức cho CẢ CỤM trang (vd 168 trang \"sao ở cung\"). Chữ kiến thức sửa ở Kho tri thức (git).",
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
     components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" } },
+    livePreview: xemTrucTiep("mau_duong"),
     pagination: { defaultLimit: 50 },
     // ND-6: web mở một trang ví dụ của cụm ở chế độ nháp.
     preview: (doc, { locale }) => linkXemTrang(typeof doc.mau_duong === "string" ? doc.mau_duong : null, locale),
@@ -73,6 +75,7 @@ export const MauCum: CollectionConfig = {
     afterDelete: [async ({ doc }) => { await baoWebLamMoi("mau_cum"); return doc; }],
   },
   endpoints: [
+    ...cuaTinhTrang("mau-cum", laNguoiViet),
     {
       // Khung "Nội dung kho tri thức": GET /api/mau-cum/xem-kb?duong=/tu-vi/sao-o-cung/tu-vi-cung-menh
       // → chữ engine đang trả cho trang đó (chỉ đọc) + link tệp KB. Dùng cho cả mẫu cụm lẫn ghi đè một URL.
@@ -88,6 +91,7 @@ export const MauCum: CollectionConfig = {
     },
   ],
   fields: [
+    ...TRUONG_THANH,
     docChi({ name: "mau_duong", label: "Mẫu đường dẫn", type: "text", required: true, unique: true, admin: { readOnly: true } }),
     docChi({ name: "ten", label: "Tên cụm", type: "text", admin: { readOnly: true } }),
     docChi({ name: "nhom", label: "Nhóm", type: "select", options: NHOM_TRANG, admin: { readOnly: true, position: "sidebar" } }),

@@ -55,8 +55,8 @@ export function useChu() {
 /** Lời dẫn dưới H1: chữ CMS (theo kiểu chữ đã chọn) hoặc chữ mặc định của công cụ. */
 export function LoiDan({ macDinh, className }: { macDinh?: ReactNode; className?: string }) {
   const d = useDauCms();
-  if (d.loiDan) return <p className={className ?? "mt-3 max-w-2xl text-fg-muted"}><span className={lopKieuChu(d.kieuChu) || undefined}><ChuNhan chu={d.loiDan} /></span></p>;
-  return macDinh ? <p className={className ?? "mt-3 max-w-2xl text-fg-muted"}>{macDinh}</p> : null;
+  if (d.loiDan) return <p data-cms="loi_dan" className={className ?? "mt-3 max-w-2xl text-fg-muted"}><span className={lopKieuChu(d.kieuChu) || undefined}><ChuNhan chu={d.loiDan} /></span></p>;
+  return macDinh ? <p data-cms="loi_dan" className={className ?? "mt-3 max-w-2xl text-fg-muted"}>{macDinh}</p> : null;
 }
 
 /** Như TieuDeMuc cấp 1 (cùng HTML khi CMS trống) + phủ CMS + khối phía trên — cho công cụ không dùng DauMang
@@ -70,7 +70,7 @@ export function TieuDeTrang({ nho, lon, mo_ta, bien }: { nho?: string; lon: stri
       <header className="mb-5">
         {nhoHien && <p className="eyebrow">{nhoHien}</p>}
         <h1 className="mt-1 text-2xl sm:text-3xl">{d.h1 ? <ChuNhan chu={d.h1} /> : lon}</h1>
-        {dan && <p className="mt-2 max-w-2xl text-fg-muted">{d.loiDan ? <span className={kc || undefined}><ChuNhan chu={dan} /></span> : dan}</p>}
+        {dan && <p data-cms="loi_dan" className="mt-2 max-w-2xl text-fg-muted">{d.loiDan ? <span className={kc || undefined}><ChuNhan chu={dan} /></span> : dan}</p>}
         <TraLoiNhanhDau className="mt-3" />
       </header>
       {d.khoiTren && <div className="mb-8">{d.khoiTren}</div>}

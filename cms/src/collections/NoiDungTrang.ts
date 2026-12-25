@@ -21,6 +21,8 @@ import { bocTruongHtml, boChuyenHtml } from "../lib/html";
 import { coTrangKb, type NguonKb } from "../lib/kb-trang";
 import { kiemTrang } from "../lib/noi-dung-trang";
 import { regexMau } from "../lib/so-trang";
+import { dauVet } from "../lib/o-chu.ts";
+import { cuaTinhTrang } from "../lib/tim-toan-site";
 import { baoWebLamMoi, linkXemTrang } from "../lib/web";
 
 export const NHOM_TRANG = [
@@ -158,6 +160,23 @@ export const locHinh: CollectionBeforeChangeHook = async ({ data, originalDoc, r
   return data;
 };
 
+/** CMS-10: ô chép từ chữ gốc rồi để nguyên = chưa sửa → trả về trống, để sau này code đổi chữ thì web đổi theo. Chữ gốc là chữ Việt. */
+const boTrungGoc: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
+  if (dongBo(req) || req?.locale === "en") return data;
+  const md = (data.mac_dinh ?? (originalDoc as Doc | undefined)?.mac_dinh ?? {}) as Record<string, unknown>;
+  for (const k of ["tieu_de_seo", "mo_ta_seo", "h1", "loi_dan"]) {
+    if (typeof data[k] === "string" && data[k].trim() === String(md[k] ?? "").trim()) data[k] = null;
+  }
+  type D = Record<string, unknown>;
+  const cung = (k: string, doi: (x: D) => unknown) => {
+    if (Array.isArray(data[k]) && data[k].length && dauVet((data[k] as D[]).map(doi)) === dauVet(md[k])) data[k] = [];
+  };
+  cung("doan", (x) => x.chu);
+  cung("hoi_dap", (x) => ({ hoi: x.cau_hoi, dap: x.tra_loi }));
+  cung("lien_ket", (x) => ({ ten: x.nhan, href: (x.loai ?? "duong_dan") === "duong_dan" ? x.duong_dan : null }));
+  return data;
+};
+
 const kiemDinh: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (req.context?.boQuaKiemDinh) return data;
   const d = { ...(originalDoc ?? {}), ...data } as Doc;
@@ -245,19 +264,32 @@ export const tabLoiDi = {
     admin: { initCollapsed: true }, fields: truongTheLoiDi } as Field],
 };
 
+/** CMS-10 — thanh đầu màn sửa + cột "Trên web" ở danh sách (dùng chung với Mẫu cụm). */
+export const TRUONG_THANH: Field[] = [
+  { type: "ui", name: "thanh_sua", admin: { disableListColumn: true, components: { Field: "/components/ThanhSuaTrang#ThanhSuaTrang" } } },
+  { type: "ui", name: "tinh_trang", label: "Trên web", admin: { condition: () => false, components: { Cell: "/components/TinhTrangTrang#OTinhTrang" } } },
+];
+/** CMS-10 — trang web thật ở chế độ nháp, cạnh form. Link ký giữ nguyên trong từng khung nửa giờ (lib/web.ts) nên tự lưu không làm khung tải lại. */
+export const xemTrucTiep = (o: "duong" | "mau_duong"): NonNullable<NonNullable<CollectionConfig["admin"]>["livePreview"]> => ({
+  openByDefault: true,
+  breakpoints: [{ name: "dien_thoai", label: "Điện thoại", width: 390, height: 844 }, { name: "may_tinh", label: "Máy tính", width: 1280, height: 800 }],
+  url: ({ data, locale }) => (typeof data?.[o] === "string" ? linkXemTrang(data[o] as string, locale?.code) : null),
+});
+
 export const NoiDungTrang: CollectionConfig = {
   slug: "noi-dung-trang",
   labels: { singular: "Trang website", plural: "Trang website" },
   admin: {
     group: "Giao diện website",
     useAsTitle: "ten",
-    defaultColumns: ["ten", "duong", "nhom", "tren_web", "_status", "updatedAt"],
+    defaultColumns: ["ten", "tinh_trang", "duong", "nhom", "updatedAt"],
     listSearchableFields: ["ten", "duong"],
     description: "Mỗi URL của hieuban.com là một dòng (tự đồng bộ). Ô để trống = web hiện chữ đang có trong code. Trang kiến thức: dùng \"Mẫu cụm trang\", hoặc tạo ghi đè cho một URL.",
     hidden: ({ user }) => ["cong_tac_vien", "may_doc"].includes(String((user as { vai_tro?: string } | null)?.vai_tro)),
     // ND-6: mở web ở chế độ nháp (cookie phiên, chỉ trình duyệt này) → thấy bản đang soạn trước khi Xuất bản.
     preview: (doc, { locale }) => (typeof doc.duong === "string" && DUONG_TRONG_SITE.test(doc.duong) ? linkXemTrang(doc.duong, locale) : null),
-    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" }, beforeListTable: ["/components/DongBoSoTrang#DongBoSoTrang"] },
+    components: { edit: { PublishButton: "/components/NutXuatBan#NutXuatBan" }, beforeListTable: ["/components/TinhTrangTrang#TimToanSite", "/components/DongBoSoTrang#DongBoSoTrang"] },
+    livePreview: xemTrucTiep("duong"),
     pagination: { defaultLimit: 50 },
   },
   versions: { drafts: { autosave: { interval: 2000 }, schedulePublish: true }, maxPerDoc: 0 }, // 0 = giữ mọi phiên bản (quyết định 8.3: pháp lý giữ bản cũ; tự lưu chỉ cập nhật một bản nháp)
@@ -278,11 +310,12 @@ export const NoiDungTrang: CollectionConfig = {
   },
   hooks: {
     beforeValidate: [({ data }) => (data ? chuanHoaDuLieu(data) : data)],
-    beforeChange: [giuHeThong, quyenMuc, ngayHieuLuc, xacNhanPhapLy, locChu, locHinh, kiemDinh],
+    beforeChange: [giuHeThong, quyenMuc, ngayHieuLuc, xacNhanPhapLy, locChu, locHinh, boTrungGoc, kiemDinh],
     afterChange: [lamMoiTrang],
     afterDelete: [lamMoiKhiXoa],
   },
   endpoints: [
+    ...cuaTinhTrang("noi-dung-trang", laNguoiViet),
     {
       // Nút "Đồng bộ ngay" trên danh sách: đọc sổ trang của web rồi đồng bộ (như job hằng ngày). Quản trị/Chủ biên.
       path: "/dong-bo", method: "post",
@@ -298,13 +331,14 @@ export const NoiDungTrang: CollectionConfig = {
     },
   ],
   fields: [
+    ...TRUONG_THANH,
     {
       name: "duong", label: "Đường dẫn", type: "text", required: true, unique: true, index: true,
       access: { update: () => false },
-      admin: { description: "Do đồng bộ tạo. Chỉ nhập tay khi tạo ghi đè cho một trang kiến thức (vd /tu-vi/sao-o-cung/tu-vi-cung-menh)." },
+      admin: { position: "sidebar", description: "Do đồng bộ tạo. Chỉ nhập tay khi tạo ghi đè cho một trang kiến thức (vd /tu-vi/sao-o-cung/tu-vi-cung-menh)." },
       validate: (v: unknown) => (typeof v === "string" && DUONG_TRONG_SITE.test(v.trim())) || "Đường dẫn trong site, bắt đầu bằng /",
     },
-    docChi({ name: "ten", label: "Tên trang", type: "text", admin: { readOnly: true } }),
+    docChi({ name: "ten", label: "Tên trang", type: "text", admin: { readOnly: true, position: "sidebar" } }),
     docChi({ name: "nhom", label: "Nhóm", type: "select", options: NHOM_TRANG, index: true, admin: { readOnly: true, position: "sidebar" } }),
     docChi({ name: "mau", label: "Mẫu cụm", type: "relationship", relationTo: "mau-cum", admin: { readOnly: true, position: "sidebar",
       condition: (d) => NHOM_GHI_DE.has(String(d?.nhom)) } }),
@@ -319,33 +353,36 @@ export const NoiDungTrang: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: "SEO", admin: { condition: cho("seo") },
+          label: "Đầu trang", admin: { condition: cho("dau_trang") },
           fields: [
-            { name: "tieu_de_seo", label: "Tiêu đề SEO", type: "text", maxLength: 70, localized: true,
-              admin: { description: "≤ 70 ký tự (kể cả hậu tố thương hiệu). Để trống = tiêu đề trong code." } },
-            { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, localized: true, admin: { description: "≤ 160 ký tự. Để trống = mô tả trong code." } },
-            { name: "anh_chia_se", label: "Ảnh chia sẻ (OG)", type: "upload", relationTo: "media" },
+            { name: "h1", label: "Tiêu đề trang (H1)", type: "text", maxLength: 120, localized: true, admin: { components: { afterInput: ["/components/ChuGoc#ChuGoc"] } } },
+            { name: "loi_dan", label: "Lời dẫn", type: "textarea", maxLength: 400, localized: true, admin: { components: { afterInput: ["/components/ChuGoc#ChuGoc"] } } },
+            truongKieuChu,
           ],
         },
         {
-          label: "Đầu trang", admin: { condition: cho("dau_trang") },
+          label: "SEO", admin: { condition: cho("seo") },
           fields: [
-            { name: "h1", label: "Tiêu đề trang (H1)", type: "text", maxLength: 120, localized: true },
-            { name: "loi_dan", label: "Lời dẫn", type: "textarea", maxLength: 400, localized: true },
-            truongKieuChu,
+            { name: "tieu_de_seo", label: "Tiêu đề SEO", type: "text", maxLength: 70, localized: true,
+              admin: { description: "≤ 70 ký tự (kể cả hậu tố thương hiệu).", components: { afterInput: ["/components/ChuGoc#ChuGoc"] } } },
+            { name: "mo_ta_seo", label: "Mô tả SEO", type: "textarea", maxLength: 160, localized: true, admin: { description: "≤ 160 ký tự.", components: { afterInput: ["/components/ChuGoc#ChuGoc"] } } },
+            { name: "anh_chia_se", label: "Ảnh chia sẻ (OG)", type: "upload", relationTo: "media" },
           ],
         },
         {
           label: "Giới thiệu & hỏi đáp", admin: { condition: cho("gioi_thieu"), description: "Phần \"Về công cụ\" cuối trang công cụ (Google + AI đọc được)." },
           fields: [
             { name: "doan", label: "Đoạn giới thiệu", type: "array", maxRows: 6, localized: true, labels: { singular: "Đoạn", plural: "Đoạn" },
+              admin: { components: { beforeInput: ["/components/ChuGoc#ChuGocMang"] } },
               fields: [{ name: "chu", label: "Đoạn văn", type: "textarea", required: true, maxLength: 800 }] },
             { name: "hoi_dap", label: "Hỏi đáp (FAQPage)", type: "array", maxRows: 10, localized: true, labels: { singular: "Câu hỏi", plural: "Câu hỏi" },
+              admin: { components: { beforeInput: ["/components/ChuGoc#ChuGocMang"] } },
               fields: [
                 { name: "cau_hoi", label: "Câu hỏi", type: "text", required: true, maxLength: 160 },
                 { name: "tra_loi", label: "Trả lời", type: "textarea", required: true, maxLength: 800 },
               ] },
             { name: "lien_ket", label: "Đọc thêm", type: "array", maxRows: 8, labels: { singular: "Liên kết", plural: "Liên kết" },
+              admin: { components: { beforeInput: ["/components/ChuGoc#ChuGocMang"] } },
               fields: truongLienKet },
           ],
         },
@@ -365,7 +402,7 @@ export const NoiDungTrang: CollectionConfig = {
                 description: "Bắt buộc tích mỗi lần Xuất bản trang pháp lý (tự bỏ tích sau khi xuất bản, lần sau phải xác nhận lại)." } },
             {
               name: "muc", label: "Mục", type: "array", maxRows: 20, labels: { singular: "Mục", plural: "Mục" },
-              admin: { initCollapsed: true },
+              admin: { initCollapsed: true, components: { beforeInput: ["/components/ChuGoc#ChuGocMang"] } },
               fields: [
                 { name: "neo", label: "Neo (id, vd quyen)", type: "text", required: true, maxLength: 60 },
                 { name: "tieu_de", label: "Tiêu đề mục (H2)", type: "text", required: true, maxLength: 120, localized: true },

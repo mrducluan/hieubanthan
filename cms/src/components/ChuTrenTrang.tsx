@@ -3,7 +3,7 @@
 // gốc trong code (chỉ đọc, từ sổ trang của web — mac_dinh.chu) + ô gõ chữ thay. Lưu vào ô json `chu` = { khoá: chữ }.
 // Để trống = web dùng chữ gốc. `*đoạn*` = đoạn nhấn; `{bien}` = giá trị web điền (giữ nguyên dấu ngoặc nhọn).
 import { useField, useFormFields, useLocale } from "@payloadcms/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type MucChu = { nhan?: string; mac_dinh?: string; mac_dinh_en?: string; toi_da?: number; nhom?: string; lua_chon?: { gia_tri: string; nhan: string }[] };
 
@@ -17,6 +17,7 @@ export function ChuTrenTrang({ path }: { path: string }) {
   const goc = (m: MucChu) => (en ? m.mac_dinh_en ?? "" : m.mac_dinh ?? "");
   const bang = macDinh?.chu ?? {};
   const [loc, setLoc] = useState("");
+  useEffect(() => { const bo = () => setLoc(""); window.addEventListener("hbt:bo-loc-chu", bo); return () => window.removeEventListener("hbt:bo-loc-chu", bo); }, []);   // CMS-10
   const giaTri = value && typeof value === "object" ? value : {};
 
   const nhom = useMemo(() => {

@@ -684,8 +684,9 @@ await ca("ND-7 đợt 2: hình trên trang chụp ảnh thư viện (khoá lạ 
   try {
     const link = linkXemTrang("/tu-vi");
     assert.match(String(link), /\/api\/cms\/xem-truoc\?duong=%2Ftu-vi&het=\d+&ma=/);
-    const het = Number(new URL(link!).searchParams.get("het"));   // SEC-2: link mang hạn ~1 giờ
-    assert.ok(het > Date.now() / 1000 && het <= Date.now() / 1000 + 3601);
+    const het = Number(new URL(link!).searchParams.get("het"));   // SEC-2: link mang hạn
+    assert.ok(het >= Date.now() / 1000 + 3600 && het <= Date.now() / 1000 + 5401);   // CMS-10: tròn khung nửa giờ, 1 giờ → 1 giờ rưỡi
+    assert.equal(linkXemTrang("/tu-vi"), link, "cùng khung nửa giờ → cùng link (tự lưu không làm khung xem trực tiếp tải lại)");
     assert.ok(link!.endsWith(maXemTruoc("trang:/tu-vi", het)!));
     assert.equal(linkXemTrang("evil.vn"), null);
   } finally { if (cuBi === undefined) delete process.env.CMS_PREVIEW_SECRET; else process.env.CMS_PREVIEW_SECRET = cuBi; }
@@ -911,6 +912,36 @@ await ca("Dọn nháp rỗng: xoá nháp trống để yên quá hạn, giữ nh
   assert.ok(kq.bai >= 1);
   const con = (await payload.find({ collection: "bai-viet", draft: true, overrideAccess: true, trash: true, where: { id: { in: [rong, coChu, coSapo] } } })).docs.map((d) => d.id).sort();
   assert.deepEqual(con, [coChu, coSapo].sort());
+});
+
+await ca("CMS-10: tình trạng thật từng trang, chép chữ gốc để nguyên = chưa sửa, dán câu / dán link ra đúng chỗ", async () => {
+  const { moTheoLink, timToanSite, tinhTrang } = await import("../src/lib/tim-toan-site");
+  const goc = { h1: "Câu gốc của trang thử mười", hoi_dap: [{ hoi: "Hỏi gốc?", dap: "Đáp gốc." }], chu: { "nut.nam": { nhan: "Nút", mac_dinh: "Mở năm {nam} thử mười" } } };
+  const them = { duong: `${nd}/muoi`, nhom: "tinh", ten: "Trang mười", o: ["dau_trang", "gioi_thieu"], mac_dinh: goc };
+  const so = kiemSoTrang({ trang: [...soTrang("Công cụ đổi tên").trang, them], mau: soTrang("x").mau });
+  await dongBoSoTrang(payload, so); await ghiTao();
+  const d = await timTrang(`${nd}/muoi`);
+  const sua = (data: object) => payload.update({ collection: "noi-dung-trang", id: d.id, user: chuBien, overrideAccess: false, draft: true, data: data as never }) as unknown as Promise<Record<string, unknown>>;
+  const tt = async () => (await tinhTrang(payload, "noi-dung-trang", "vi"))[String(d.id)]!;
+  assert.deepEqual([(await tt()).chay, (await tt()).nhap], [0, 0]);
+  const y = await sua({ h1: goc.h1, hoi_dap: [{ cau_hoi: "Hỏi gốc?", tra_loi: "Đáp gốc." }] });
+  assert.equal(y.h1, null); assert.equal(((y.hoi_dap ?? []) as unknown[]).length, 0);
+  await sua({ h1: "Tiêu đề mười mới", chu: { "nut.nam": "Xem năm {nam} kiểu mười" } });
+  assert.deepEqual([(await tt()).chay, (await tt()).nhap], [0, 2]);
+  await payload.update({ collection: "noi-dung-trang", id: d.id, user: chuBien, overrideAccess: false, data: { _status: "published" } as never });
+  assert.deepEqual([(await tt()).chay, (await tt()).nhap], [2, 0]);
+  await sua({ h1: "Tiêu đề mười nháp" });
+  assert.deepEqual([(await tt()).chay, (await tt()).nhap], [2, 1]);
+
+  const k = (await timToanSite(payload, ["Xem năm 2027 kiểu mười"], "vi"))[0]!;
+  assert.ok(k.mo.endsWith(`/noi-dung-trang/${d.id}?o=chu%3Anut.nam`), k.mo);
+  assert.equal((await timToanSite(payload, ["zz không có câu này ở đâu zz"], "vi")).length, 0);
+
+  const req = { payload, user: chuBien, context: {}, headers: new Headers() } as never;
+  assert.ok((await moTheoLink(req, `https://hieuban.com${nd}/muoi?x=1#a`, false)).mo?.endsWith(`/${d.id}`));
+  assert.ok((await moTheoLink(req, `${nd}/kien-thuc/abc`, false)).mau, "trang thuộc mẫu cụm → mời sửa cụm hoặc sửa riêng");
+  assert.match(String((await moTheoLink(req, "https://vidu.vn/tu-vi", false)).loi), /không thuộc/);
+  assert.match(String((await moTheoLink(req, `${nd}/khong-co`, false)).loi), /chưa quản lý/);
 });
 
 // dọn
