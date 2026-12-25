@@ -96,10 +96,9 @@ test.describe("catalog lịch + Hôm nay bản Anh", () => {
     expect(docDuongEn("2026-13")).toBeNull();
     expect(docDuong("2026-11")).toBeNull();
     for (const s of ["2026-11-16", "2026-11", "weddings-2026-12", "buying-a-car-2027-01"]) expect(duoiEn(docDuongEn(s)!)).toBe(s);
-    // Nút đổi ngôn ngữ: URL Anh → URL Việt mà trang Việt đọc ra ĐÚNG ngày / tháng / việc (nối thẳng đuôi Anh từng ra 404).
-    for (const s of ["2026-11-16", "2026-11", "weddings-2026-12", "buying-a-car-2027-01"]) {
-      expect(docDuong(banVietCuaTrang(`/en/auspicious-dates/${s}`).replace("/xem-ngay-tot/", ""))).toEqual(docDuongEn(s));
-    }
+    // Nút đổi ngôn ngữ phía trình duyệt: ngày giữ nguyên, tháng / việc về trang chính (nối thẳng đuôi Anh từng ra 404).
+    expect(banVietCuaTrang("/en/auspicious-dates/2026-11-16")).toBe("/xem-ngay-tot/2026-11-16");
+    for (const s of ["2026-11", "weddings-2026-12"]) expect(banVietCuaTrang(`/en/auspicious-dates/${s}`)).toBe("/xem-ngay-tot");
   });
   test("link sang bản Việt trong HTML máy chủ của trang tháng / việc và link tháng ở trang năm: 200, không chuyển hướng", async ({ request }) => {
     test.setTimeout(120_000);
@@ -114,6 +113,7 @@ test.describe("catalog lịch + Hôm nay bản Anh", () => {
       expect(r.status(), trang).toBe(200);
       const link = [...new Set([...(await r.text()).matchAll(mau)].map((m) => m[1]!))];
       expect(link.length, trang).toBeGreaterThan(0);
+      if (trang.startsWith("/en/auspicious")) expect(link, trang).toContain(`/xem-ngay-tot/${trang.includes("weddings") ? `cuoi-hoi-thang-3-${y}` : `thang-2-${y}`}`);
       for (const l of link.slice(0, 3)) expect((await request.get(l, { maxRedirects: 0 })).status(), `${trang} → ${l}`).toBe(200);
     }
     expect(duoiEn(docDuong("cuoi-hoi-thang-12-2026")!)).toBe("weddings-2026-12");
