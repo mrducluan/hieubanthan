@@ -23,6 +23,7 @@ import { BanTraiBai } from "@/components/tarot/BanTraiBai";
 import { BaoCaoTarot } from "@/components/tarot/BaoCaoTarot";
 import { ChieuSauTraiBai } from "@/components/tarot/ChieuSauTraiBai";
 import { LaNgay } from "@/components/tarot/LaNgay";
+import { LaQuayLai } from "@/components/tarot/LaQuayLai";
 import { LichSuTarot } from "@/components/tarot/LichSuTarot";
 import { QuatBai } from "@/components/tarot/QuatBai";
 import { XaoBai } from "@/components/tarot/XaoBai";
@@ -33,6 +34,7 @@ import { hoiMang } from "@/lib/hoi-mang";
 import { useHoSo } from "@/lib/hoso";
 import { docTraLoi } from "@/lib/nhan-tuong";
 import { luuTraiBai, useBoBai, useLichSuTarot, type TraiBaiDaLuu } from "@/lib/tarot";
+import { lanHopLe, laTrung } from "@/lib/tarot-lap-lai";
 import { SO_LA, TRAI_BAI_MAC_DINH, laMaTraiBai, type BaoCaoTarot as Bc, type HieuCau, type LaRut, type MaTraiBai } from "@/lib/tarot-chung";
 import { cn } from "@/lib/utils";
 import { useChuTarot } from "@/components/tarot/chu-tarot";
@@ -53,6 +55,7 @@ export function Tarot() {
   const hoSo = useHoSo();
   const { bo, loi: loiBo, thuLai } = useBoBai(t("loi.bo_thu_lai"));
   const [lichSu, docLichSu] = useLichSuTarot();
+  const [xinLap, setXinLap] = useState(0);
   const [buoc, setBuoc] = useState<Buoc>("hoi");
   const [cau, setCau] = useState("");
   const [chuDe, setChuDe] = useState<string | null>(null);
@@ -195,6 +198,13 @@ export function Tarot() {
     setThuTu(q.la.map((l) => l.id)); setCoNguoc(q.la.map((l) => l.nguoc)); setDaRut(q.la.map((_, i) => i)); setLat(q.la.map(() => true));
     void doc(q.la, q.trai_bai, q.cau, q.chu_de);
   };
+
+  // LAP: lá của bài đang đọc từng ra ở một lần rút khác (chỉ so mã lá trên máy).
+  const laGapLai = useMemo(() => {
+    if (!bc || !bo || !lichSu) return [];
+    const trung = new Set(laTrung(lanHopLe(lichSu, SO_LA)));
+    return bc.da_tinh.vi_tri.filter((v) => trung.has(v.id)).map((v) => bo.la[v.id]?.ten ?? "").filter(Boolean);
+  }, [bc, bo, lichSu]);
 
   const dau = (
     <DauMang Icon={Layers} hinh="tarot" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />
@@ -356,6 +366,13 @@ export function Tarot() {
           <TieuDeMuc id="bai-doc" nho={c("bai_doc.nho")} lon={c("bai_doc.lon")} />
           <BaoCaoTarot bc={bc} tb={bo.trai_bai[bc.da_tinh.trai_bai] ?? tb} boLa={bo.la} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten.ban")} cau={cau.trim() || null} />
           <ChieuSauTraiBai la={bc.da_tinh.vi_tri.map((v) => ({ id: v.id, nguoc: v.nguoc }))} />
+          {laGapLai.length > 0 && (
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-fg" data-testid="la-gap-lai">
+              <span>{t(laGapLai.length === 1 ? "lap.trong_bai" : "lap.trong_bai_nhieu", { ten: laGapLai.join(", ") })}</span>
+              <button type="button" className="vung-cham font-semibold text-gold underline-offset-4 hover:underline" data-testid="nut-xem-gap-lai"
+                onClick={() => { setXinLap((n) => n + 1); document.getElementById("khoi-la-quay-lai")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{t("lap.xem_ngay")}</button>
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap items-start gap-3">
             <Button variant="secondary" onClick={lamLai} data-testid="nut-trai-bai-moi"><RotateCcw aria-hidden /> {t("nut.trai_bai_moi")}</Button>
             {bc.hieu_cau && bc.hieu_cau.co_cau && !bc.hieu_cau.chan && (
@@ -374,6 +391,8 @@ export function Tarot() {
       <div className="mx-auto mb-8 max-w-5xl"><LaNgay hoSo={hoSo} tieuDe={c("la_ngay.tieu_de")} /></div>
 
       {!en && <div className="mx-auto mb-8 max-w-5xl empty:hidden"><HoiSau30Ngay homNay={new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10)} moDun="tarot" /></div>}
+
+      {lichSu && lichSu.length > 1 && <div className="mx-auto mb-6 max-w-5xl empty:hidden"><LaQuayLai ds={lichSu} hoSo={hoSo} xinMo={xinLap} /></div>}
 
       {lichSu && lichSu.length > 0 && <div className="mx-auto mb-10 max-w-5xl"><LichSuTarot ds={lichSu} bo={bo} onXemLai={xemLai} onDoi={docLichSu} /></div>}
 

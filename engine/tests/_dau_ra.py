@@ -416,6 +416,12 @@ def luot_goi(client=None) -> list[Luot]:
         p(f"tarot.doc_bai.{ten_tb}", "/v1/tarot/doc-bai", {"trai_bai": ten_tb, "la": la, "ngay_xem": XEM, **kw})
         p(f"tarot.the.{ten_tb}", "/v1/tarot/the", {"trai_bai": ten_tb, "la": la, "y_dinh": "quyet_dinh", "viec": "doi_viec", "linh_vuc": "cong_viec"})
         p(f"tarot.hoi.{ten_tb}", "/v1/tarot/hoi", {"cau_hoi": "Lá ở vị trí kết quả nói gì?", "trai_bai": ten_tb, "la": la})
+    # LAP: lá quay lại qua các lần rút đã lưu — cùng / đổi chiều, cùng / khác chuyện, bộ trội, không lặp
+    _l = lambda *m: [{"id": x.rstrip("-"), "nguoc": x.endswith("-")} for x in m]  # noqa: E731
+    for ten_ll, lan in (("doi_chieu", [("ba_la_loi_khuyen", _l("dai_16", "coc_5-", "gay_3"), "cong_viec"), ("ba_la_loi_khuyen", _l("dai_16-", "kiem_2", "coc_5-"), "tinh_cam"), ("mot_la", _l("dai_16-"), None)]),
+                        ("bo_troi", [("nam_la", _l("coc_1", "coc_2", "coc_3-", "coc_9", "dai_4"), "tinh_cam"), ("nam_la", _l("coc_9", "coc_5", "coc_6", "coc_10-", "tien_10"), "tinh_cam")]),
+                        ("khong_lap", [("mot_la", _l("dai_1"), None), ("mot_la", _l("dai_2"), None)])):
+        p(f"tarot.lap_lai.{ten_ll}", "/v1/tarot/lap-lai", {"lan": [{"trai_bai": a, "la": b, "chu_de": c} for a, b, c in lan], "ngay_xem": XEM})
     for tep in ("tarot_y_dinh_dev.jsonl", "tarot_y_dinh_holdout.jsonl"):
         for j, d in enumerate(_doc_jsonl(tep)):
             cau = d.get("cau_hoi") or d.get("cau") or ""
