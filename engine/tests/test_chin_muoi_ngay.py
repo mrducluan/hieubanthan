@@ -22,7 +22,8 @@ from app.tuvi_api import TuanTrietInput
 HN = dt.date(2026, 12, 26)
 MAU = [("1992-09-14", "08:00", "nu", {"noi_sinh": "ha-noi"}), ("1988-10-24", "14:20", "nam", {"noi_sinh": "da-nang"}),
        ("1979-03-02", "05:10", "nu", {"noi_sinh": "nuoc_ngoai", "mui_gio": "us-san_jose"}),
-       ("1960-07-19", "21:40", "nam", {"noi_sinh": "can-tho"}), ("2001-01-30", "11:05", "nam", {"noi_sinh": "hai-phong"})]
+       ("1960-07-19", "21:40", "nam", {"noi_sinh": "can-tho"}), ("2001-01-30", "11:05", "nam", {"noi_sinh": "hai-phong"}),
+       ("1944-05-05", "06:20", "nu", {"noi_sinh": "ha-noi"}), ("1948-12-12", "17:00", "nam", {"noi_sinh": "ha-noi"})]
 CAM = re.compile(r"chắc chắn|bạn sẽ|đại kỵ|tai hoạ|\d+ ?/ ?100|điểm số|will definitely|doomed", re.I)
 VIET = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]")
 
@@ -111,7 +112,7 @@ def test_hai_ngon_ngu_cung_cau_truc_va_khong_phan(m):
     vi, en = _goi(_than(*m)), _goi(_than(*m), "en")
     for k in ("tu", "den", "thieu"):
         assert vi[k] == en[k]
-    rut = lambda q: ([(h["ma"], [(d["tu"], d["den"], d["muc"]) for d in h["doan"]]) for h in q["hang"]],  # noqa: E731
+    rut = lambda q: ([(h["ma"], [(d["tu"], d["den"], d["muc"], bool(d["y"]), bool(d["viec"])) for d in h["doan"]]) for h in q["hang"]],  # noqa: E731
                      [(d["kieu"], d["tu"], d["den"]) for d in q["dang_de_y"]], [(x["ngay"], x["natal"]) for x in q["moc"]])
     assert rut(vi) == rut(en)
     assert not VIET.search(json.dumps(en, ensure_ascii=False))

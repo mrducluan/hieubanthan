@@ -49,14 +49,16 @@ def _cham_ngoi(s: str | None) -> str:
 
 def _cat(ds: list[dict], tu: dt.date, den: dt.date, tuoi: int, cham_bt: str = "") -> list[dict]:
     """Cắt hai đầu 90 ngày. `y` = lời chính của tháng (đúng mức); `viec` = việc nhỏ nên làm (chỉ Tử vi có)."""
-    loc = loi_cao_tuoi.cau if loi_cao_tuoi.cao(tuoi) else (lambda x: x)
+    cao, nguon = loi_cao_tuoi.cao(tuoi), "bt" if cham_bt else "tv"
     ra = []
-    for h in ds:
+    for i, h in enumerate(ds):
+        # từ 60 tuổi: bỏ câu nào do bản Việt quyết (`vi_quyet_dinh`), bản Anh bỏ đúng câu ấy
+        loc = (lambda x, k, i=i: loi_cao_tuoi._giu(("cmn", nguon, i, k), x) if cao and x else x)
         a, b = max(h["tu"], tu.isoformat()), min(h["den"], den.isoformat())
         if a <= b:
             ra.append({"tu": a, "den": b, "ten": h["tieu_de"], "muc": h["muc"], "nhan_muc": kh.nhan_muc(h["muc"]),
-                       "y": loc(_cham_ngoi(h["loi"])) or None,
-                       "viec": loc(h.get("goi_y") or "") or (cham_bt if h["muc"] == "can_chu_dong" else "") or None})
+                       "y": loc(_cham_ngoi(h["loi"]), "y") or None,
+                       "viec": loc(h.get("goi_y") or "", "viec") or (cham_bt if h["muc"] == "can_chu_dong" else "") or None})
     return ra
 
 
@@ -152,6 +154,7 @@ def _tom(hang: list, de_y: list[dict], moc: list) -> str:
     return " ".join(cau) or L("cmn.tom_khong", "90 ngày tới cả Tử vi lẫn Bát tự đều cân bằng, không có quãng nào nổi hẳn lên. Hợp làm tiếp việc đang dở.")
 
 
+@kh.vi_quyet_dinh
 def lap(ngay_sinh: dt.date, hom_nay: dt.date, tv_sinh: dict | None, bt_sinh: dict | None, noi: dict | None) -> dict:
     """`noi` = {gio_sinh, noi_sinh, vung_vn} cho bản đồ sao (None: không đọc chiêm tinh)."""
     from app.calc.chiem_tinh_natal import LoiNoiSinh  # noqa: PLC0415
