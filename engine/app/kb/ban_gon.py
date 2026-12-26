@@ -21,9 +21,12 @@ def cac_ma() -> tuple[str, ...]:
 
 
 def doc(ma: str, tep: str) -> dict:
-    if ma not in cac_ma() or tep not in TEP + ("_kiem",):
-        raise KeyError(f"{ma}/{tep}")
-    return nap.doc(f"ban_gon/{ma}/{tep}.json")
+    # `ma`, `tep` có thể đến từ URL: ghép đường dẫn bằng chính phần tử của danh sách có sẵn, không bằng chuỗi người gọi gửi.
+    m = next((x for x in cac_ma() if x == ma), None)
+    t = next((x for x in TEP + ("_kiem",) if x == tep), None)
+    if m is None or t is None:
+        raise KeyError("ban_gon")
+    return nap.doc(f"ban_gon/{m}/{t}.json")
 
 
 def muc(ma: str, tep: str) -> dict:

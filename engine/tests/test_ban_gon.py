@@ -110,6 +110,13 @@ def test_trang_va_muc_luc():
     assert C.get("/v1/ban-gon/vi").status_code == 404 and C.get("/v1/ban-gon/../vi").status_code == 404
 
 
+@pytest.mark.parametrize("ma,tep", [("../../data", "ten_en"), ("zh-hant/..", "ten"), ("zh-hant", "../../../ngon_ngu"), ("", "sao")])
+def test_khong_doc_tep_ngoai_kho(ma, tep):
+    with pytest.raises(KeyError):
+        kho.doc(ma, tep)
+    assert C.get(f"/v1/ban-gon/zh-hant/trang/{tep}/x").status_code == 404
+
+
 def test_hai_cong_cu_khong_lot_chu_viet_tren_nhieu_la():
     rd = random.Random(20261227)
     noi = [n["ma"] for n in kho.doc("zh-hant", "chung")["noi_sinh"]]
