@@ -9,6 +9,15 @@
 ---
 
 
+## Ngôn ngữ thứ ba (26/12/2026) — nghiên cứu xong, chờ anh chốt
+
+- [ ] Đọc `docs/NGHIEN-CUU-NGON-NGU-TIEP-THEO.md` mục 1 và mục 8, trả lời sáu câu hỏi (em đề xuất tiếng Hoa phồn thể, bản thử ≤ 60 trang).
+- [ ] Lấy số từ Google Keyword Planner (tài khoản Google Ads) và gửi em: Đài Loan + Hồng Kông `紫微斗數`, `八字`, `紫微命盤`, `八字命盤`; Hàn `사주`, `궁합`, `무료 사주`; Brazil `mapa astral`, `bazi`, `horóscopo chinês`. Hàn cần thêm số của Naver.
+- [ ] Hỏi bằng văn bản một cổng thanh toán quốc tế: có nhận trang bán báo cáo tử vi / chiêm tinh tự động không, với pháp nhân ở nước nào. Paddle đã cấm, không hỏi nữa.
+- [ ] Tìm một người Đài Loan rành tử vi / bát tự để đọc duyệt, hỏi giá theo từ.
+
+---
+
 ## EN-AUDIT (26/12/2026) — soát 10 mảng bản tiếng Anh
 
 Báo cáo: `docs/soat/2026-12-en-audit.md`.
