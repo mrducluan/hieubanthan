@@ -1,0 +1,13 @@
+{
+ "_ghi_chu": "DOI — mẫu câu tiếng Anh cho khối \"Lá nào làm đổi câu trả lời\" (ban biên tập, chờ người bản xứ duyệt).",
+ "tarot.doi.la_giu": "{la} could land {chieu} and the answer would still be “{a}.”",
+ "tarot.doi.la_doi": "If {la} had landed {chieu}, the answer would go from “{a}” to “{b}.”",
+ "tarot.doi.nen_hai_duong": "Before you pick a path, check whether what this card says still holds in real life.",
+ "tarot.doi.nen_giu": "Before you act on the answer, check whether what this card says still holds in real life.",
+ "tarot.doi.nen_go": "This is what's holding the answer back. Once it eases, the question is worth another look.",
+ "tarot.doi.vung": "The answer is fairly steady: flip any one of the {n} deciding cards and it is still “{a}.”",
+ "tarot.doi.mot_la": "The answer hangs on one card: {la}, in the “{vt}” position.",
+ "tarot.doi.tat_ca": "The answer is finely balanced: flip any one of the {n} deciding cards and it changes.",
+ "tarot.doi.nhieu_la": "The answer hangs on {k} of the {n} deciding cards: flip just one of them and it changes.",
+ "tarot.doi.cach_tinh": "Only {n} cards decide the answer, the ones in {vt}; the others say why and what to do. Each one is flipped and the answer worked out again in exactly the same way."
+}

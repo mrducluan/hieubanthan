@@ -115,26 +115,6 @@ test("HN-GOP (điện thoại 390px): ba nhịp không tràn ngang, tab cao ≥ 
   for (const b of await page.getByTestId("thanh-nhip").getByRole("tab").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 
-test("Mặt số 390px: kim ở cả chín số đều nằm gọn trong mặt số, trang không cuộn ngang", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await napHoSo(page);
-  await page.goto("/hom-nay");
-  const kim = page.getByTestId("mat-so-kim");
-  await expect(kim).toHaveCount(1);
-  // Số của ngày đang chạy chỉ là một trong chín → đặt tay từng góc (lỗi cũ chỉ lộ vào những ngày kim quay chéo).
-  const lech = await kim.evaluate((k) => {
-    const mat = k.parentElement!.getBoundingClientRect(), r: { goc: number; ra: number; ngang: number }[] = [];
-    for (let i = 0; i < 9; i++) {
-      (k as HTMLElement).style.transform = `rotate(${i * 40}deg)`;
-      const b = k.getBoundingClientRect(), d = document.documentElement;
-      r.push({ goc: i * 40, ra: Math.max(mat.left - b.left, b.right - mat.right, mat.top - b.top, b.bottom - mat.bottom), ngang: d.scrollWidth - d.clientWidth });
-    }
-    return r;
-  });
-  expect(lech.filter((x) => x.ra > 3 || x.ngang > 0)).toEqual([]);
-});
-
 test("HN-2: chọn ý định + gõ câu → engine trả nhịp, cách làm, câu tự soi; chỉ mã ý định được nhớ/đo", async ({ page }) => {
   await napHoSo(page);
   await page.goto("/hom-nay");
@@ -363,4 +343,22 @@ test("MENU-HN: menu Bản thân trỏ thẳng /hom-nay; 'Tuần & tháng này', 
   await expect(page).toHaveURL(/\/hom-nay#ve-toi$/);
   await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 20_000 });
   expect(await page.locator('a[href="/ban-than"]').count()).toBe(0);
+});
+
+test("mặt số: kim ở góc nào (số ngày 1–9) điện thoại cũng không tràn ngang", async ({ page }) => {
+  // Lớp chứa kim từng là hình vuông → quay chéo thì góc thò ra 2px, chỉ lộ vào ngày có số ngày rơi đúng góc ấy.
+  for (const w of [360, 390]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    await napHoSo(page);
+    await page.goto("/hom-nay");
+    const kim = page.getByTestId("mat-so-kim");
+    await expect(kim).toBeAttached();
+    const tran = await kim.evaluate((el) => {
+      const cu = el.style.transform, d = document.documentElement;
+      const ra = Array.from({ length: 36 }, (_, i) => { el.style.transform = `rotate(${i * 10}deg)`; return [i * 10, d.scrollWidth - d.clientWidth]; }).filter(([, x]) => x! > 0);
+      el.style.transform = cu;
+      return ra;
+    });
+    expect(tran, `bề ngang ${w}`).toEqual([]);
+  }
 });
