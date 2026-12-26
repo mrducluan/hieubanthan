@@ -344,3 +344,21 @@ test("MENU-HN: menu Bản thân trỏ thẳng /hom-nay; 'Tuần & tháng này', 
   await expect(page.getByTestId("the-danh-tinh")).toBeVisible({ timeout: 20_000 });
   expect(await page.locator('a[href="/ban-than"]').count()).toBe(0);
 });
+
+test("mặt số: kim ở góc nào (số ngày 1–9) điện thoại cũng không tràn ngang", async ({ page }) => {
+  // Lớp chứa kim từng là hình vuông → quay chéo thì góc thò ra 2px, chỉ lộ vào ngày có số ngày rơi đúng góc ấy.
+  for (const w of [360, 390]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    await napHoSo(page);
+    await page.goto("/hom-nay");
+    const kim = page.getByTestId("mat-so-kim");
+    await expect(kim).toBeAttached();
+    const tran = await kim.evaluate((el) => {
+      const cu = el.style.transform, d = document.documentElement;
+      const ra = Array.from({ length: 36 }, (_, i) => { el.style.transform = `rotate(${i * 10}deg)`; return [i * 10, d.scrollWidth - d.clientWidth]; }).filter(([, x]) => x! > 0);
+      el.style.transform = cu;
+      return ra;
+    });
+    expect(tran, `bề ngang ${w}`).toEqual([]);
+  }
+});
