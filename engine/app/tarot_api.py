@@ -7,6 +7,7 @@
   POST /hieu-cau   ý định của câu hỏi + trải bài gợi ý (TR-2; không trả lại câu hỏi)
   POST /the        dữ kiện thẻ chia sẻ "Câu trả lời của lá bài" (TR-3; mã danh mục + lá, không câu hỏi)
   POST /hoi        hỏi đáp tất định (nghĩa lá, vị trí trong trải bài vừa rút, trải bài, khái niệm)
+  POST /lap-lai    lá, bộ, con số quay lại qua các lần rút đã lưu trên máy (chỉ mã; không câu hỏi, không lưu)
   GET|POST /la-ngay  lá của ngày (chung) / lá riêng theo ngày sinh (POST, không lưu)
 """
 from __future__ import annotations
@@ -177,6 +178,31 @@ def api_la_ngay(ngay: _dt.date | None = None) -> dict:
 @router.post("/la-ngay")
 def api_la_ngay_rieng(inp: LaNgayInput) -> dict:
     return {"engine_version": ENGINE_VERSION, "pham_vi": "tarot_la_ngay", **tr.la_ngay(inp.ngay, inp.ngay_sinh)}
+
+
+class _LanRut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    trai_bai: str = Field(pattern=r"^[a-z_]{3,30}$")
+    la: list[_La] = Field(min_length=1, max_length=10)
+    chu_de: str | None = Field(default=None, max_length=30, pattern=r"^[a-z_]+$")
+
+
+class LapLaiInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    lan: list[_LanRut] = Field(min_length=2, max_length=20)      # mới nhất trước
+    ngay_sinh: _dt.date | None = Field(default=None, ge=_dt.date(1900, 1, 1), le=_dt.date(2100, 12, 31))
+    nam_sinh: int | None = Field(default=None, ge=1900, le=2100)
+    ngay_xem: _dt.date | None = None
+
+
+@router.post("/lap-lai")
+def api_lap_lai(inp: LapLaiInput) -> dict:
+    from app.luangiai import tarot_lap_lai as tll  # noqa: PLC0415
+    try:
+        kq = tll.doc([x.model_dump() for x in inp.lan], inp.ngay_sinh or inp.nam_sinh, inp.ngay_xem)
+    except ValueError as e:
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e)) from e
+    return {"engine_version": ENGINE_VERSION, "pham_vi": "tarot_lap_lai", **kq}
 
 
 class ChieuSauTarotInput(BaseModel):
