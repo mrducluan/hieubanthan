@@ -115,6 +115,26 @@ test("HN-GOP (điện thoại 390px): ba nhịp không tràn ngang, tab cao ≥ 
   for (const b of await page.getByTestId("thanh-nhip").getByRole("tab").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 
+test("Mặt số 390px: kim ở cả chín số đều nằm gọn trong mặt số, trang không cuộn ngang", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await napHoSo(page);
+  await page.goto("/hom-nay");
+  const kim = page.getByTestId("mat-so-kim");
+  await expect(kim).toHaveCount(1);
+  // Số của ngày đang chạy chỉ là một trong chín → đặt tay từng góc (lỗi cũ chỉ lộ vào những ngày kim quay chéo).
+  const lech = await kim.evaluate((k) => {
+    const mat = k.parentElement!.getBoundingClientRect(), r: { goc: number; ra: number; ngang: number }[] = [];
+    for (let i = 0; i < 9; i++) {
+      (k as HTMLElement).style.transform = `rotate(${i * 40}deg)`;
+      const b = k.getBoundingClientRect(), d = document.documentElement;
+      r.push({ goc: i * 40, ra: Math.max(mat.left - b.left, b.right - mat.right, mat.top - b.top, b.bottom - mat.bottom), ngang: d.scrollWidth - d.clientWidth });
+    }
+    return r;
+  });
+  expect(lech.filter((x) => x.ra > 3 || x.ngang > 0)).toEqual([]);
+});
+
 test("HN-2: chọn ý định + gõ câu → engine trả nhịp, cách làm, câu tự soi; chỉ mã ý định được nhớ/đo", async ({ page }) => {
   await napHoSo(page);
   await page.goto("/hom-nay");
