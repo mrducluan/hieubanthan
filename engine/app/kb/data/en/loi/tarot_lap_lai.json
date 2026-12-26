@@ -1,0 +1,22 @@
+{
+ "_ghi_chu": "LAP — mẫu câu tiếng Anh cho khối \"Lá quay lại\" (ban biên tập, chờ người bản xứ duyệt).",
+ "tarot.lap.thuong": "Over {n} spreads, seeing a card turn up {k} times is normal: more than half the people who draw as you did would see it too. Don't read it as a sign. Use it as a question worth going back to.",
+ "tarot.lap.vua": "Over {n} spreads, a card turning up {k} times happens to about {m} in 10 people who draw as you did. Not unusual, but worth pausing on.",
+ "tarot.lap.hiem": "Over {n} spreads, a card turning up {k} times is uncommon: about 1 in {so} people who draw as you did would see it. It is still chance, not an omen, but it is well worth a close look.",
+ "tarot.lap.nguoc": "reversed",
+ "tarot.lap.xuoi": "upright",
+ "tarot.lap.cung_chieu": "It came up {chieu} all {n} times.",
+ "tarot.lap.doi_chieu": "Last time it was {cu}; in your latest spread it was {moi}.",
+ "tarot.lap.hai_chieu": "It has been upright {x} times and reversed {y} times; the last two were both {chieu}.",
+ "tarot.lap.cung_vi_tri": "It landed in the “{ten}” position every time: the same role in your story.",
+ "tarot.lap.cung_chuyen": "You were asking about {ten} every time, so this matter may not be settled yet.",
+ "tarot.lap.khac_chuyen": "It came up for both {a} and {b}. What do those two have in common?",
+ "tarot.lap.ten_an_chinh": "Major Arcana",
+ "tarot.lap.y_an_chinh": "Major Arcana cards speak of chapters bigger than an everyday matter.",
+ "tarot.lap.ten_bo": "{ten}",
+ "tarot.lap.ten_so": "Cards numbered {so}",
+ "tarot.lap.y_so": "This number speaks of: {y}.",
+ "tarot.lap.dem": "{so} of the {tong} cards you have drawn; about {thuong} would be typical.",
+ "tarot.lap.cach_tinh": "The full 78-card deck is reshuffled for every spread, so each card has the same chance each time. A suit or number is mentioned only when it shows up far more than chance would explain. The card of the day is not counted.",
+ "tarot.lap.cung_chieu_2": "It came up {chieu} both times."
+}
