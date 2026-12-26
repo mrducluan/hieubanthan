@@ -275,6 +275,21 @@ def api_ban_do_tuvi(inp: BanDoTVInput) -> dict:
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
 
 
+# ------------------------------------------------------------------ NLTV: nhìn lại những năm đã qua
+@router.post("/nhin-lai")
+def api_nhin_lai_tuvi(inp: BanDoTVInput) -> dict:
+    from app.luangiai import tuvi_ban_do, tuvi_nhin_lai  # noqa: PLC0415
+
+    if inp.la_so.do_tin_gio is HourConfidence.UNKNOWN:
+        raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
+    dv = _DauVao(inp.la_so)
+    try:
+        kq = tuvi_nhin_lai.lap(_sinh(dv, inp.la_so.gender), dv.duong_goc, inp.ngay_xem)
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
+
+
 # ------------------------------------------------------------------ Bản đồ Trợ lực & Kích hoạt theo năm (12 cung)
 class TroLucCungInput(BaseModel):
     model_config = ConfigDict(extra="forbid")

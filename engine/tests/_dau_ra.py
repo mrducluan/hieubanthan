@@ -276,6 +276,7 @@ def luot_goi(client=None) -> list[Luot]:
         p(f"battu.ban_do.{k}", "/v1/battu/ban-do", {"la_so": ls, "ngay_xem": XEM})
         if gio_co:
             p(f"tuvi.ban_do.{k}", "/v1/tuvi/ban-do", {"la_so": ls, "ngay_xem": XEM})
+            p(f"tuvi.nhin_lai.{k}", "/v1/tuvi/nhin-lai", {"la_so": ls, "ngay_xem": XEM})
         kia_ls = kia["ls"]
         p(f"tuvi.hop_tham.{k}", "/v1/tuvi/hop-tham", {
             "la_so": ls, "quan_he": ("nguoi_yeu", "vo_chong", "ban_be", "dong_nghiep", "doi_tac")[i % 5],

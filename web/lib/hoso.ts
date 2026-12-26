@@ -95,7 +95,7 @@ export const KHOA_THEO_HO_SO = ["hbt.hom_nay", "hbt.la_bai.v1", "hbt.ba_la.v1", 
   "hbt.tong_ket_dong.v1", "hbt.mang_da_xem.v1", "hbt.nhat_ky.v1", "hbt.ngoai_tuyen.v1",
   // Dấu vết khác gắn với người dùng hồ sơ này: ý định hôm nay, đối chiếu cách Bát tự, hộp chờ kiểm chứng sau, phiếu phái,
   // lần ghé Bản thân, nhắc chuỗi đã đóng.
-  "hbt.hom_nay_y_dinh", "hbt.battu.doi_chieu.v1", "hbt.kc_sau.v1", "hbt.thanso_phieu", "hbt.ban_than_lan_ghe", "hbt.chuoi_do",
+  "hbt.hom_nay_y_dinh", "hbt.battu.doi_chieu.v1", "hbt.tuvi.nhin_lai.v1", "hbt.kc_sau.v1", "hbt.thanso_phieu", "hbt.ban_than_lan_ghe", "hbt.chuoi_do",
   // ANH-1/ANH-2: thoả thuận gửi ảnh cho AI + thoả thuận đo điểm mốc (lib/dong-y-anh-mat) — thu hồi đồng ý chung thì rút luôn.
   "hbt.dong_y_anh_mat.v1", "hbt.dong_y_do_mat.v1",
   // CT-2: thoả thuận đo bàn tay trên ảnh (ct3) + mã lựa chọn chỉ tay (vân, cung) của người này.
