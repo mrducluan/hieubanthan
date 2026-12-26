@@ -5,6 +5,7 @@
 //   3. Đường Thời Gian Chu Kỳ Đời (Jupiter / Saturn / Uranus / Chiron Return Timeline)
 // Bất biến bảng màu: 0% sắc đỏ — chỉ dùng Gold (#E5C76B), Jade (#34D399), Moon (#7DD3FC), Amber (#FBBF24), Slate (#94A3B8).
 import { HaiVe, ViecLam } from "./KhungTransit";
+import { NutLich } from "@/components/khung/NutLich";
 import { useEffect, useMemo, useState } from "react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
@@ -588,6 +589,10 @@ export function HeTrucQuanChiemTinh({
               {!en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
                 <NhacToi className="mt-2" ngay={mocDangXem.tu_ngay} ma={`ct.${mocDangXem.ma}`} moDun="hom_nay"
                   nhan={`${mocDangXem.ten} bắt đầu (bản đồ sao)`} duong="/chiem-tinh" />
+              )}
+              {en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
+                <NutLich className="mt-2" moDun="chiem_tinh" duong="/en/astrology"
+                  moc={[{ ma: `ct-${mocDangXem.ma}-${mocDangXem.tu_ngay}`, tu: mocDangXem.tu_ngay, ten: `${mocDangXem.ten} begins`, loi: mocDangXem.y_nghia }]} />
               )}
             </div>
           )}

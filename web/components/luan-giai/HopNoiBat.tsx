@@ -5,6 +5,9 @@
 import { createContext, useContext, useEffect, useId, useState } from "react";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { CalendarClock, ChevronDown, Eye, Lightbulb, Sprout, Star, type LucideIcon } from "lucide-react";
+import { NutLich } from "@/components/khung/NutLich";
+import { useDuong } from "@/components/khung/NgonNgu";
+import { ngayMayIso } from "@/lib/ba-la";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { doanCoThuatNgu, type ThuatNgu } from "@/components/hoi/ThuatNgu";
 import type { BangTyLe } from "@/lib/ty-le-kiem-chung";
@@ -109,6 +112,7 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
   const { Icon } = LOAI_HOP[loaiHop];
   const nhan = hop.nhan ?? chu(`loai.${loaiHop}`);
   const idTieuDe = useId();
+  const duong = useDuong();
   const khoang = hop.tu && hop.den ? chu("ngay_duong", { tu: ngay(hop.tu), den: ngay(hop.den) })
     : typeof hop.tu_tuoi === "number" && typeof hop.den_tuoi === "number" ? hop.tu_tuoi === hop.den_tuoi ? chu("tuoi_mot", { tuoi: String(hop.tu_tuoi) }) : chu("tuoi_khoang", { tu: String(hop.tu_tuoi), den: String(hop.den_tuoi) })
     // CY-1 / SK-1: hộp "Năm nên chú ý … hơn" — hàng dưới nêu các năm (lời nhắc chủ động, không có chip mức)
@@ -168,6 +172,11 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
         <p className="mt-2 flex items-center gap-1.5 text-xs text-fg-faint" data-testid="hop-thoi-gian">
           <CalendarClock className="size-3.5 shrink-0" aria-hidden /> {khoang}
         </p>
+      )}
+      {/* LICH: chỉ hộp nhịp của Tarot (`loai_nhip`) có khoảng ngày thật và chưa tới — đang ở trong khoảng thì không cần nhắc. */}
+      {hop.loai_nhip && hop.tu && hop.den && hop.tu > ngayMayIso() && (
+        <NutLich className="mt-2" moDun="tarot" duong={duong("/tarot")}
+          moc={[{ ma: `${hop.ma_mau ?? "tarot"}-${hop.tu}`, tu: hop.tu, den: hop.den, ten: `Tarot · ${hop.tieu_de}`, loi: hop.noi_dung }]} />
       )}
       <ViSao canCu={hop.can_cu} thuatNgu={thuatNgu} nho sach={hop.sach} />
       {hop.ma_mau && !tat && (

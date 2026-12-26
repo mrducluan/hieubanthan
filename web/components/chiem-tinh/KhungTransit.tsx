@@ -1,5 +1,7 @@
 /** CT-NB đợt 3 — một dòng khung thời gian của góc transit: vào sai số → các lần chạm đúng → ra sai số. Chỉ vẽ ngày
  *  engine trả (giờ Việt Nam); biên chưa biết (`mo_dau` / `mo_cuoi`) thì nói rõ, không đoán. */
+import { NutLich } from "@/components/khung/NutLich";
+import { ngayMayIso } from "@/lib/ba-la";
 import { dinhNgay } from "@/lib/dinh-dang";
 
 export interface KhungThoiGian {
@@ -94,15 +96,20 @@ export function QuaNha({ ds, en }: { ds?: { hanh_tinh: string; ten: string; nha:
 /** UI-CT4 ý 2 — phần thời điểm của một thẻ transit: MỘT dòng tóm tắt hiện sẵn (engine `giai_doan.ngan`, vd "Đã qua lần
  *  chạm 2/3 · lần tới 02/02/2027"), ngày chạm đúng + lời giai đoạn + nơi diễn ra gập vào "Thời điểm cụ thể". Engine cũ
  *  chưa có `ngan` → hiện như trước, không gập. Chỉ vẽ chữ engine trả. */
-export function ThoiDiemTransit({ khung, giaiDoan, noiDienRa, en }: {
+export function ThoiDiemTransit({ khung, giaiDoan, noiDienRa, en, ten, viec }: {
   khung?: KhungThoiGian | null;
   giaiDoan?: { ma: string; loi: string; ngan?: string } | null;
   noiDienRa?: { loi: string } | null;
   en: boolean;
+  ten: string; viec?: string | null;
 }) {
+  // LICH: các lần chạm đúng còn lại (ngày engine trả) → một tệp lịch.
+  const nay = ngayMayIso();
+  const moc = (khung?.lan_dinh ?? []).filter((n) => n >= nay).map((n) => ({ ma: `ct-${n}-${ten.normalize("NFD").replace(/[\u0300-\u036f]/g, "")}`, tu: n, ten, loi: viec ?? "" }));
   const chiTiet = (
     <>
       <KhungTransit k={khung} en={en} />
+      <NutLich className="mt-1.5" moDun="chiem_tinh" duong={en ? "/en/astrology" : "/chiem-tinh"} moc={moc} nhan={ten} />
       {giaiDoan && <p className="mt-1 text-xs leading-relaxed text-fg" data-testid="ct-giai-doan">{giaiDoan.loi}</p>}
       {noiDienRa && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-noi-dien-ra">{noiDienRa.loi}</p>}
     </>

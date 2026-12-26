@@ -982,7 +982,7 @@ export function KhungChiemTinh() {
                           <div>
                             <p className="font-medium text-fg">{t.doc.tieu_de}</p>
                             <p className="mt-1 leading-relaxed text-fg-muted">{t.doc.tom_tat}</p>
-                            <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
+                            <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} ten={`${t.ten_transit} ${t.ten_loai} ${t.ten_natal}`} viec={t.doc.viec_ung_dung} />
                           </div>
                           <div>
                             <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
@@ -992,7 +992,7 @@ export function KhungChiemTinh() {
                       ) : (
                         <>
                           <p className="mt-1 leading-relaxed text-fg-muted">{t.cach_doc}</p>
-                          <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
+                          <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} ten={`${t.ten_transit} ${t.ten_loai} ${t.ten_natal}`} viec={t.cach_doc} />
                         </>
                       )}
                     </li>

@@ -1,4 +1,5 @@
 // 90N — thẻ "90 ngày tới" đầu /thoi-gian-toi (engine thật): hai hàng lá số + mốc chiêm tinh trên một trục ngày, vi + en.
+import { readFile } from "node:fs/promises";
 import { test, expect, type Page } from "@playwright/test";
 import { napHoSo, HO_SO_MAU } from "./_hoso";
 
@@ -22,6 +23,15 @@ for (const [ma, duong, ten] of [["vi", "/thoi-gian-toi", "Nguyễn Đức Luân"
     await expect(k.getByTestId("cmn-chi-tiet")).toContainText(nhan.split(", ").slice(1).join(", ").split(":")[0]!);
     await k.getByRole("button", { name: ma === "vi" ? "Quãng trước" : "Previous stretch" }).click();
     await expect(doan.last()).toHaveAttribute("aria-pressed", "false");
+    // tệp lịch: tải được, đúng số mục đã chọn, không tên người xem
+    const lich = k.getByTestId("cmn-lich");
+    if (await lich.getByTestId("cmn-lich-sao").count()) await lich.getByTestId("cmn-lich-sao").check();
+    const [tep] = await Promise.all([page.waitForEvent("download"), lich.getByTestId("cmn-lich-nut").click()]);
+    expect(tep.suggestedFilename()).toMatch(ma === "vi" ? /^90-ngay-toi-.*\.ics$/ : /^next-90-days-.*\.ics$/);
+    const ics = (await readFile(await tep.path(), "utf8")).replace(/\r\n /g, "");
+    expect(ics.match(/BEGIN:VEVENT/g)?.length).toBe(Number((await lich.getByTestId("cmn-lich-nut").innerText()).match(/\d+/)![0]));
+    expect(ics).not.toContain(ten);
+    if (ma === "en") expect(ics).not.toMatch(VIET);
     // mọi quãng bấm được đủ vùng chạm; trang không cuộn ngang
     for (const b of await doan.all()) { const o = (await b.boundingBox())!; expect(Math.min(o.width, o.height)).toBeGreaterThanOrEqual(24); }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

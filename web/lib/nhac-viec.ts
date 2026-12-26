@@ -4,6 +4,7 @@
 // điện thoại (nhắc thật qua lịch, không cần máy chủ). Tài khoản: lib/tai-khoan-nhac.ts (migration 0018), tuỳ chọn.
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { dungIcs, taiTepIcs } from "@/lib/ics";
 
 export const KHOA_NHAC = "hbt.nhac.v1";
 export const NhacViec = z.object({
@@ -72,20 +73,8 @@ export function nhacSapToi(ds: NhacViec[], homNayIso: string, ngay = 7): NhacVie
 }
 /** Tệp .ics một sự kiện cả ngày (giờ địa phương), nhắc 9:00 sáng hôm đó — người dùng mở bằng ứng dụng Lịch. */
 export function icsCho(n: NhacViec, site = "hieuban.com"): string {
-  const d = n.ngay.replace(/-/g, "");
-  const sau = new Date(Date.parse(`${n.ngay}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10).replace(/-/g, "");
-  const bo = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-  const url = n.duong ? `https://${site}${n.duong}` : `https://${site}`;
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hieu Ban Than//Nhac viec//VI", "BEGIN:VEVENT",
-    `UID:${n.id.replace(/[^a-z0-9|._-]/gi, "")}@${site}`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-    `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${sau}`, `SUMMARY:${bo(n.nhan)}`, `DESCRIPTION:${bo(`Mốc bạn đã đánh dấu trên Hiểu Bản Thân — nhịp gợi ý, không phải dự báo. ${url}`)}`,
-    `URL:${url}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${bo(n.nhan)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const url = `https://${site}${n.duong ?? ""}`;
+  return dungIcs([{ uid: `${n.id.replace(/[^a-z0-9|._-]/gi, "")}@${site}`, tu: n.ngay, ten: n.nhan, url,
+    moTa: `Mốc bạn đã đánh dấu trên Hiểu Bản Thân — nhịp gợi ý, không phải dự báo. ${url}` }]);
 }
-export function taiIcs(n: NhacViec): void {
-  try {
-    const blob = new Blob([icsCho(n)], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = `nhac-${n.ngay}.ics`; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  } catch { /* trình duyệt chặn tải */ }
-}
+export function taiIcs(n: NhacViec): void { taiTepIcs(icsCho(n), `nhac-${n.ngay}.ics`); }

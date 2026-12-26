@@ -2,13 +2,15 @@
 // 90N — thẻ "90 ngày tới" đầu /thoi-gian-toi (vi + en): Tử vi (tháng âm), Bát tự (tháng tiết) và ngày hành tinh chạm bản đồ sao
 // trên MỘT trục ngày. Chỉ VẼ mức + ngày engine đã trả: không gộp mức, không điểm số, màu không đỏ. Lỗi / thiếu lá số → tự ẩn.
 import { useState } from "react";
-import { CalendarRange, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarPlus, CalendarRange, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { ngayMayIso } from "@/lib/ba-la";
-import { mocThang, viTri90, type KetQua90, type Quang90 } from "@/lib/chin-muoi-ngay";
+import { mocThang, suKien90, viTri90, type KetQua90, type Quang90 } from "@/lib/chin-muoi-ngay";
 import { dinhKhoangNgay, dinhNgay, ngayNgan } from "@/lib/dinh-dang";
 import { ghi } from "@/lib/do-luong";
+import { dungIcs, taiTepIcs } from "@/lib/ics";
+import { appNhung } from "@/lib/trinh-duyet-nhung";
 import { usePost } from "@/lib/goi-api";
 import { cn } from "@/lib/utils";
 
@@ -126,6 +128,7 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
           )}
 
           {kq.thieu.includes("gio_sinh") && <p className="text-sm text-fg-muted" data-testid="cmn-thieu-gio">{t("tg.cmn_thieu_gio")}</p>}
+          <VaoLich kq={kq} t={t} en={en} />
           <details className="group text-xs text-fg-faint">
             <summary className="flex min-h-6 cursor-pointer list-none items-center gap-1 hover:text-fg-muted">{t("tg.cmn_cach_doc")} <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden /></summary>
             <p className="mt-1">{kq.cach_doc}</p>
@@ -133,5 +136,39 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
         </>
       )}
     </section>
+  );
+}
+
+/** Tệp .ics dựng ngay trên máy (không gửi gì lên máy chủ). Ngày chiêm tinh không tích sẵn khi đã có quãng: thường nhiều, dễ làm đầy lịch. */
+function VaoLich({ kq, t, en }: { kq: KetQua90; t: ReturnType<typeof useChuThoiGian>["t"]; en: boolean }) {
+  const [quang, setQuang] = useState(true);
+  const [sao, setSao] = useState(!kq.dang_de_y.length);
+  const [bao, setBao] = useState<"xong" | "app" | "loi" | null>(null);
+  if (!kq.dang_de_y.length && !kq.moc.length) return null;
+  const url = `https://hieuban.com${en ? "/en/year-ahead" : "/thoi-gian-toi"}`;
+  const ds = suKien90(kq, { quang, sao }, { sao: t("tg.cmn_lich_ten_sao"), ve: (ve) => t("tg.cmn_ve", { ve }), den: (n) => t("tg.cmn_lich_den", { ngay: ngayNgan(n, en) }), ghiChu: t("tg.cmn_lich_ghi") }, url);
+  const tai = () => {
+    const ok = taiTepIcs(dungIcs(ds, new Date(), t("tg.cmn_td_trong")), `${en ? "next-90-days" : "90-ngay-toi"}-${kq.tu}.ics`);
+    setBao(!ok ? "loi" : appNhung(navigator.userAgent) ? "app" : "xong");
+    ghi("chart_interacted", { mo_dun: "thoi_gian", kind: "90_ngay_lich", muc: `${quang ? "quang" : ""}${sao ? "_sao" : ""}`, so_muc: ds.length });
+  };
+  const o = [["quang", quang, setQuang, kq.dang_de_y.length, "tg.cmn_lich_quang"], ["sao", sao, setSao, kq.moc.length, "tg.cmn_lich_sao"]] as const;
+  return (
+    <div className="rounded-xl border border-line bg-surface/75 p-4 text-sm" data-testid="cmn-lich">
+      <h3 className="text-base">{t("tg.cmn_lich_td")}</h3>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        {o.filter((x) => x[3] > 0).map(([ma, bat, dat, n, nhan]) => (
+          <label key={ma} className="flex min-h-11 cursor-pointer items-center gap-2 text-fg">
+            <input type="checkbox" className="size-5 accent-[rgb(var(--gold))]" checked={bat} onChange={(e) => { dat(e.target.checked); setBao(null); }} data-testid={`cmn-lich-${ma}`} />
+            {t(nhan, { n: String(n) })}
+          </label>
+        ))}
+      </div>
+      <button type="button" onClick={tai} disabled={!ds.length} data-testid="cmn-lich-nut"
+        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 px-4 font-medium text-gold hover:bg-gold/10 disabled:opacity-40">
+        <CalendarPlus className="size-4" aria-hidden />{t("tg.cmn_lich_nut", { n: String(ds.length) })}
+      </button>
+      <p className="mt-2 text-xs text-fg-muted" aria-live="polite">{t(bao ? `tg.cmn_lich_${bao}` : "tg.cmn_lich_mo_ta")}</p>
+    </div>
   );
 }
