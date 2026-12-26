@@ -116,7 +116,8 @@ export function BatTu() {
   const lnDung = ln && ln.nam === namXem ? ln : null;
   const ten = tenTheo(gopTenHien(ls?.ten_hien, lnDung?.ten_hien), en);
   const tenTru = (ds: number[]) => ds.map((i) => tru(i, "thuong")).join(", ");
-  const sinhGioTy = (goc?.birth_time ?? "") >= "23:00";
+  // Theo lá số engine đã lập (sau khi trừ giờ mùa hè) — 23:20 giờ mùa hè là 22:20, không còn là giờ Tý.
+  const sinhGioTy = ls ? (ls.co_canh_bao ?? []).some((c) => c.loai === "da_ty" || c.loai === "gio_ty") : (goc?.birth_time ?? "") >= "23:00";
   const namBanCau = Boolean(ls?.tuy_chon?.nam_ban_cau_kha_dung) || dieuHau === "noi_sinh";
   const phaiDangDung: PhaiDangDung[] = [
     { nhan: gioTy === "da_ty" ? cb("phai.gio_ty_giu") : cb("phai.gio_ty_doi"), khac: gioTy !== "da_ty" },
@@ -184,7 +185,7 @@ export function BatTu() {
               </p>
               {ls.loi_thuong?.chan_dung && <p className="font-serif text-xl leading-snug sm:text-2xl">{ls.loi_thuong.chan_dung}</p>}
               {ls.loi_thuong?.cau_tu_soi && <p className="text-sm italic text-moon">“{ls.loi_thuong.cau_tu_soi}”</p>}
-              {!en && <MangBanKhoan moDun="battu" tieuDe={cb("gs.ban_khoan")} />}
+              <MangBanKhoan moDun="battu" tieuDe={cb("gs.ban_khoan")} />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
                 <Button asChild size="lg" className="h-auto max-w-full whitespace-normal py-3 text-center">
                   <a href="#luan-giai" data-testid="bat-tu-den-luan-giai"
@@ -223,7 +224,7 @@ export function BatTu() {
       {laSo && ls && (
         <section id="luan-giai" aria-label={cb("aria.luan_giai")} className="mt-8 scroll-mt-24">
           <CachChinhBatTu.Provider value={{ cach: cachChinh }}>
-            <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo={!en} />
+            <LuanGiaiToanBo duongDan="/api/battu/luan-giai" laSo={laSoLuanGiai} ten={cb("luan_giai.ten")} moDun="battu" tuMo />
           </CachChinhBatTu.Provider>
           {/* Mốc "đọc xong" (Gate 1) ở ngay sau bài luận; góp ý + "Đọc tiếp về bạn" để CUỐI TRANG (sau hỏi đáp). */}
           <MocDocXong moDun="battu" />

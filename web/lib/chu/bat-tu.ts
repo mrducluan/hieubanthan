@@ -326,8 +326,8 @@ export const CHU_BAT_TU_UI = {
   "gs.so_tru": { nhom: T, nhan: "Số trụ ({so})", mac_dinh: "{so} trụ", en: "{so} pillars" },
   "gs.khuyet": { nhom: T, nhan: "Hành khuyết ({ds})", mac_dinh: "Khuyết: {ds}", en: "Lacks: {ds}" },
   "gs.mo_bang": { nhom: T, nhan: "Mở bảng tứ trụ", mac_dinh: "Mở bảng tứ trụ ↓", en: "Full table ↓" },
-  "gs.dt_tieu_de": { nhom: T, nhan: "Tiêu đề Dụng thần song song", mac_dinh: "Hai pháp Dụng thần song song (Không chọn thay)", en: "Dual Useful-Element Lens (Parallel)" },
-  "gs.dt_phu": { nhom: T, nhan: "Phụ đề Dụng thần", mac_dinh: "Phù ức · Điều hậu", en: "Strength vs Climate" },
+  "gs.dt_tieu_de": { nhom: T, nhan: "Tiêu đề Dụng thần song song", mac_dinh: "Hai pháp Dụng thần song song (Không chọn thay)", en: "Which element helps you? Two methods" },
+  "gs.dt_phu": { nhom: T, nhan: "Phụ đề Dụng thần", mac_dinh: "Phù ức · Điều hậu", en: "By strength · by season" },
   "gs.hop_nam": { nhom: T, nhan: "Huy hiệu hợp năm ({nam})", mac_dinh: "Năm {nam} có hành này", en: "{nam} carries this" },
   "gs.tuong_tac": { nhom: T, nhan: "Tương tác năm ({nam})", mac_dinh: "Tương tác {nam}:", en: "{nam} interactions:" },
   "gs.ln_tieu_de": { nhom: T, nhan: "Tiêu đề 12 lưu nguyệt ({nam})", mac_dinh: "12 tháng của năm {nam} mang hành gì", en: "12 Monthly Stems & Ten Gods ({nam})" },
@@ -357,7 +357,7 @@ export const CHU_BAT_TU_UI = {
   "gs.muc_luc.ban_do": { nhom: T, nhan: "Mục lục: Bánh xe", mac_dinh: "Bánh xe đời & 5 hành", en: "Life & 5-Element Wheel" },
   "gs.muc_luc.bang": { nhom: T, nhan: "Mục lục: Bảng tứ trụ", mac_dinh: "Bảng Tứ trụ", en: "4-Pillar Table" },
   "gs.muc_luc.sach_xua": { nhom: T, nhan: "Mục lục: Sách xưa", mac_dinh: "Sách xưa", en: "Classics" },
-  "gs.muc_luc.hoi": { nhom: T, nhan: "Mục lục: Hỏi đáp", mac_dinh: "Hỏi đáp", en: "Ask AI" },
+  "gs.muc_luc.hoi": { nhom: T, nhan: "Mục lục: Hỏi đáp", mac_dinh: "Hỏi đáp", en: "Ask a question" },
 } satisfies BangChu;
 
 export type KhoaBatTu = keyof typeof CHU_BAT_TU_UI;

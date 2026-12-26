@@ -303,8 +303,8 @@ export const CHU_THAN_SO_UI = {
 
   // ---------------------------------------------------------------- các trường phái khác (DoiChieuDaPhaiThanSo — CHANG-3)
   "dp.tieu_de": m(D, "Các trường phái khác đọc ngày sinh của bạn thế nào?", "How do other schools read your birth date?"),
-  "dp.dan": m(D, "Mỗi trường phái có một cách đếm riêng nên con số có thể khác nhau. Bài đọc chính ở trang này theo Pitago; phần dưới chỉ để bạn so thêm.",
-    "Each school counts in its own way, so the numbers can differ. The main reading on this page follows the Pythagorean method; this part is only for comparison."),
+  "dp.dan": m(D, "Mỗi trường phái có một cách đếm riêng nên con số có thể khác nhau. Bài đọc chính ở trang này theo cách xem bạn đang chọn (Phillips hoặc Pitago); phần dưới chỉ để bạn so thêm.",
+    "Each school counts in its own way, so the numbers can differ. The main reading on this page follows the school you have selected (Phillips or Pythagorean); this part is only for comparison."),
   "dp.mo": m(D, "Xem các trường phái khác", "Show other schools"),
   "dp.dang": m(D, "Đang tải…", "Loading…"),
   "dp.loi": m(D, "Chưa tải được phần so sánh các trường phái.", "Could not load the comparison of schools."),

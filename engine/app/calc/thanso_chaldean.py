@@ -11,6 +11,7 @@ Tầng CALC: thuần tuý, tất định, không LLM, không DB. Nghĩa số n�
 from __future__ import annotations
 
 from app.calc import thanso
+from app.calc.thanso_chi_so_ten import ten_goi as _ten_goi
 
 BANG: dict[str, int] = {
     c: so for so, chu in {
@@ -58,7 +59,7 @@ def tinh(ho_ten: str, ngay: int, thang: int, nam: int, ten_goi: str | None = Non
     Tên gọi = tên người khác thường gọi (phái này coi trọng nhất); không có thì lấy tiếng cuối của họ tên.
     """
     t = _tong_ten(ho_ten)
-    ten_goi = (ten_goi or "").strip() or (ho_ten.split()[-1] if ho_ten.split() else "")
+    ten_goi = _ten_goi(ho_ten, ten_goi)
     return {
         **{k: _so(v) for k, v in t.items()},
         "ten_goi": {"ten": ten_goi, **_so(_tong_ten(ten_goi)["so_ten"])},

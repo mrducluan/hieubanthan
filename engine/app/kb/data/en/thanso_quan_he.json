@@ -40,7 +40,7 @@
  "theo_so": {
   "1": {
    "nguoi_yeu": {
-    "vai": "Takes the initiative, likes to set the pace of the relationship, shows love through protective action.",
+    "vai": "Takes the initiative, likes to set the pace of the relationship, and shows love by protecting.",
     "can": "To have their decisions respected and some freedom of their own.",
     "tranh": "Giving orders or comparing them with others; hurting their pride in front of other people.",
     "cach_noi": "Be direct and brief; offer choices rather than demands."
@@ -60,11 +60,11 @@
    "sep": {
     "vai": "A decisive boss who expects speed and likes people who take the initiative.",
     "can": "Staff who solve problems themselves and only come to them for decisions.",
-    "tranh": "Bringing a problem without options; arguing one-on-one in front of the team.",
+    "tranh": "Bringing a problem without options; taking them on directly in front of the team.",
     "cach_noi": "Report briefly: result → what is blocking → two proposed options."
    },
    "gia_dinh": {
-    "vai": "The one who takes the brunt and often decides for the whole family.",
+    "vai": "The one who steps up when things get hard and often decides for the whole family.",
     "can": "To have their role recognized and to be trusted.",
     "tranh": "Challenging their authority head-on when tension is high.",
     "cach_noi": "Ask their opinion first, then state your own need clearly."
@@ -97,7 +97,7 @@
    },
    "gia_dinh": {
     "vai": "The one who keeps the peace, often giving way so home stays calm.",
-    "can": "To be asked for their opinion, not to have their giving way taken for granted.",
+    "can": "To be asked for their opinion, and not to have their patience taken for granted.",
     "tranh": "Raising your voice or making them take sides.",
     "cach_noi": "Ask 'what do you think?' and wait until they have finished."
    }
@@ -162,7 +162,7 @@
    "gia_dinh": {
     "vai": "The practical pillar who handles routines, finances and housework.",
     "can": "Order and shared responsibility.",
-    "tranh": "Brushing off house rules, mess, unplanned spending.",
+    "tranh": "Ignoring house rules, leaving a mess, spending without a plan.",
     "cach_noi": "Discuss concrete plans and avoid vague talk."
    }
   },
@@ -251,7 +251,7 @@
    },
    "sep": {
     "vai": "An expert boss who says little and expects quality and tight reasoning.",
-    "can": "Knowledgeable staff who work carefully and back things up.",
+    "can": "Knowledgeable staff who work carefully and back up what they say.",
     "tranh": "Vague talk without data; flattery.",
     "cach_noi": "Lay out clear reasoning with data; welcome tough questions."
    },
@@ -314,7 +314,7 @@
     "cach_noi": "Say 'who does this help?', then settle on concrete tasks."
    },
    "sep": {
-    "vai": "A visionary, humane boss who is sometimes far from practicalities.",
+    "vai": "A visionary, humane boss who sometimes loses sight of the practical side.",
     "can": "Staff who share the values and help make them real.",
     "tranh": "Belittling the mission; chasing targets only.",
     "cach_noi": "Link your proposals to the shared vision; bring a realistic plan."
@@ -322,7 +322,7 @@
    "gia_dinh": {
     "vai": "A big-hearted person who looks out for the wider family and community.",
     "can": "Understanding, and someone to share the load.",
-    "tranh": "Harshly blaming them for caring about outsiders more than family.",
+    "tranh": "Accusing them of caring more about outsiders than about family.",
     "cach_noi": "Gently tell them that the family needs them too."
    }
   }

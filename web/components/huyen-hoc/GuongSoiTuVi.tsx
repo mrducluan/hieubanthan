@@ -5,6 +5,7 @@
 //     "Năm nay & 3 tháng tới" (18 % tháng ngược nhau) nên mức tháng chỉ còn MỘT nguồn: chương ấy.
 //  2) Bản đồ Radar 6 Mảng Đời Sống — vẽ thuần SVG từ `bd.o` (/api/tuvi/ban-do: `muc`, `nhan_muc`, `chinh_tinh`, `la_gi`,
 //     `chuong` đều do engine tính), kèm thanh chi tiết trục đối xứng quang học và lời mời mở khoá cá nhân hoá theo mảng.
+import { ngayNgan } from "@/lib/dinh-dang";
 import { MangBanKhoan } from "@/components/huyen-hoc/MangBanKhoan";
 import { useState } from "react";
 import { ArrowDown, CalendarRange, ChevronDown, ChevronLeft, ChevronRight, Compass, LockKeyhole } from "lucide-react";
@@ -35,7 +36,6 @@ const MAU_MUC: Record<MucCung, string> = {
 const homNayVN = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 
 /** "2027-03-08" → "8/3" (chỉ đổi cách viết ngày engine trả). */
-const ngayNgan = (iso: string) => { const [, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}`; };
 
 export function GuongSoiTuVi({
   ls,
@@ -119,7 +119,7 @@ export function GuongSoiTuVi({
             <p className="text-sm leading-relaxed text-fg-muted">{cungMenh.chinh_tinh[0].giai_nghia.thuong_thay}</p>
           )}
           {/* Lối tắt theo mảng đứng TRƯỚC hàng nút: trên điện thoại nằm trọn màn đầu, không chui dưới thanh tab. */}
-          {!laNguoiThan && !en && <div className="pt-2"><MangBanKhoan moDun="tuvi" tieuDe={ct("gs.ban_khoan")} /></div>}
+          {!laNguoiThan && <div className="pt-2"><MangBanKhoan moDun="tuvi" tieuDe={ct("gs.ban_khoan")} /></div>}
         </div>
         {!laNguoiThan && !en && (
           <div className="flex flex-wrap items-center gap-2">
@@ -281,7 +281,7 @@ export function GuongSoiTuVi({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <p className="min-w-0 flex-1 text-fg-muted">
                       <b className="text-gold">{ct("gs.thang_day", { so: String(thangDangChon.thang) })}</b>
-                      <span className="text-fg-faint"> ({ngayNgan(thangDangChon.tu)} – {ngayNgan(thangDangChon.den)})</span>
+                      <span className="text-fg-faint"> ({ngayNgan(thangDangChon.tu, en)} – {ngayNgan(thangDangChon.den, en)})</span>
                       {" · "}{ct("gs.thang_mang", { cung: ten("cung", thangDangChon.cung_goc) })}
                       <span className="mt-0.5 block">{thangDangChon.chu_de}</span>
                     </p>

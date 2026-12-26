@@ -107,7 +107,7 @@
     "trung": {
      "ten": "Mount of Jupiter: hollow",
      "y": "A hollow mount below the index finger: following Benham, this mount's traits (ambition, wish to lead) show less strongly in you.",
-     "ham_y": "Take care to set a clear goal of your own instead of only following other people's goals.",
+     "ham_y": "Try setting a clear goal of your own instead of only following other people's goals.",
      "viec": "Write down one thing you want to take charge of this month and tell one person."
     },
     "phang": {
@@ -125,7 +125,7 @@
     "trung": {
      "ten": "Mount of Saturn: hollow",
      "y": "A hollow mount below the middle finger: following Benham, caution and comfort with time alone show less strongly in you.",
-     "ham_y": "Take care to pause and weigh things before big decisions.",
+     "ham_y": "Give yourself time to weigh things before big decisions.",
      "viec": "Before a big purchase or a big promise, give yourself one night before you answer."
     },
     "phang": {
@@ -143,7 +143,7 @@
     "trung": {
      "ten": "Mount of Apollo: hollow",
      "y": "A hollow mount below the ring finger: following Benham, the love of beauty and of self-expression shows less strongly in you.",
-     "ham_y": "Take care to make room for beauty in your daily routine.",
+     "ham_y": "Make some room for beauty in your daily routine.",
      "viec": "Each week, spend one hour on something just for its beauty: listen to music, look at art, arrange a vase of flowers."
     },
     "phang": {
@@ -161,7 +161,7 @@
     "trung": {
      "ten": "Mount of Mercury: hollow",
      "y": "A hollow mount below the little finger: following Benham, quick wit and fast replies show less strongly in you.",
-     "ham_y": "Take care to practice saying what you think in few words.",
+     "ham_y": "It is worth practicing how to say what you think in a few words.",
      "viec": "Before your next meeting, write three short sentences about what you want to say."
     },
     "phang": {
@@ -179,7 +179,7 @@
     "trung": {
      "ten": "Mount of Mars: hollow",
      "y": "A hollow mount on the edge of the hand: following Benham, staying power and the ability to take pressure show less strongly in you.",
-     "ham_y": "Take care to practice holding steady in hard tasks instead of quitting right away.",
+     "ham_y": "Practice staying with a hard task a little longer instead of quitting right away.",
      "viec": "Pick a task you feel like abandoning, work on it for exactly ten more minutes, then decide."
     },
     "phang": {
@@ -197,7 +197,7 @@
     "trung": {
      "ten": "Mount of Luna: hollow",
      "y": "A hollow Mount of Luna: following Benham, dreaminess and imagination show less strongly in you; you lean toward the concrete.",
-     "ham_y": "Take care to let yourself picture things beyond what is right in front of you now and then.",
+     "ham_y": "Now and then, let yourself picture things beyond what is right in front of you.",
      "viec": "Tonight, write five lines about a place you would like to go, without worrying about whether you can."
     },
     "phang": {
@@ -215,7 +215,7 @@
     "trung": {
      "ten": "Mount of Venus: hollow",
      "y": "A hollow thumb mount: following Benham, warmth and ease in showing affection show less strongly in you.",
-     "ham_y": "Take care to say out loud that you care, because the people close to you cannot easily guess.",
+     "ham_y": "Say out loud that you care, because the people close to you cannot easily guess.",
      "viec": "Today, send someone close to you a thank-you for one specific thing."
     },
     "phang": {
@@ -240,7 +240,7 @@
       {
        "ten": "Runs close to the base of the thumb",
        "y": "A Line of Life running close to the thumb narrows the thumb mount: Benham read it as warmth held back, someone reserved in affection.",
-       "ham_y": "Take care to show you care in words and actions, so the people close to you do not have to guess.",
+       "ham_y": "Show you care in words and actions, so the people close to you do not have to guess.",
        "viec": "This week, invite someone close to you for a meal, or call to check in."
       },
       {
@@ -295,7 +295,7 @@
       {
        "ten": "Made of many small links, like a chain",
        "y": "A Line of Head made of small links like a chain: Cheiro read it as a mind that changes easily and hesitates when it has to decide.",
-       "ham_y": "Take care to settle one thing at a time and write your decisions down.",
+       "ham_y": "It helps to settle one thing at a time and write your decisions down.",
        "viec": "For something you are torn about, write the two options on paper and set a deadline of three days to choose."
       },
       {
@@ -324,7 +324,7 @@
       {
        "ten": "Below the middle finger",
        "y": "A Line of Heart stopping below the middle finger: Cheiro read it as passionate feeling that tends to think of its own side first.",
-       "ham_y": "Take care to ask what the other person needs before saying what you want.",
+       "ham_y": "Try asking what the other person needs before saying what you want.",
        "viec": "In your next conversation with someone close, ask one question about what they want and listen to the end."
       }
      ]
@@ -335,7 +335,7 @@
       {
        "ten": "Made of many small links, like a chain",
        "y": "A Line of Heart like a chain: Cheiro read it as changeable affection, warm one moment and cool the next.",
-       "ham_y": "Take care to keep up small, regular gestures with the people you love.",
+       "ham_y": "Small, regular gestures toward the people you love go a long way.",
        "viec": "Pick one small habit with someone close (an evening message) and keep it for two full weeks."
       },
       {
@@ -364,7 +364,7 @@
       {
        "ten": "From the Mount of Luna (edge of the hand)",
        "y": "A vertical line rising from the Mount of Luna: Cheiro read it as work that depends to some degree on other people's liking, often seen in those who work with the public.",
-       "ham_y": "Take care to have an income or a skill that does not depend on anyone's favor.",
+       "ham_y": "It is wise to have one income or skill that does not depend on anyone's favor.",
        "viec": "Write down one skill you could sell on your own and spend an hour practicing it this week."
       },
       {
@@ -379,7 +379,7 @@
       {
        "ten": "Broken, uneven",
        "y": "A broken, uneven vertical line: Cheiro read it as a working life that changes often and is hard to predict.",
-       "ham_y": "Take care to keep a savings cushion and hold on to one main skill.",
+       "ham_y": "Keep a savings cushion and hold on to one main skill.",
        "viec": "Work out how much you need to live on for three months, and start setting it aside this month."
       },
       {
@@ -408,7 +408,7 @@
       {
        "ten": "I don't see it",
        "y": "No such line: Cheiro wrote that a talented, hard-working person may still find it hard to become widely known.",
-       "ham_y": "Take care to let others see your work, rather than only working quietly.",
+       "ham_y": "Let others see your work, rather than only working quietly.",
        "viec": "Pick one thing you did well this month and report the result to your manager or client in three lines."
       }
      ]
@@ -448,7 +448,7 @@
       {
        "ten": "Yes",
        "y": "This arc present: Benham read it as very sensitive nerves, easily strained and easily carried away by emotion.",
-       "ham_y": "Take care to keep a steady rest routine and cut back on stimulation in the evening.",
+       "ham_y": "Get regular rest and cut back on stimulation in the evening.",
        "viec": "Tonight, turn off screens thirty minutes before bed."
       },
       {
@@ -473,7 +473,7 @@
       {
        "ten": "Yes, touching or crossing the Line of Life",
        "y": "This slanting line touches the Line of Life: Benham wrote that the Line of Mercury should not touch the Line of Life; older books read it as a pace of life that is wearing down your energy.",
-       "ham_y": "Take care with your work–rest rhythm: eat regular meals, get enough sleep, ease off the rush. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
+       "ham_y": "Look after the balance of work and rest: eat regular meals, get enough sleep, ease off the rush. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
        "viec": "This week, pick one day to rest fully with no work, and book a general check-up if it has been more than a year."
       },
       {
@@ -498,7 +498,7 @@
       {
        "ten": "Faint, broken, or chained",
        "y": "A faint or chained wrist line: Benham wrote that the constitution is not as robust.",
-       "ham_y": "Take care to look after your energy: light regular exercise, enough sleep, and don't let tiredness drag on. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
+       "ham_y": "Look after your energy: light regular exercise, enough sleep, and don't let tiredness drag on. For real health matters, get regular check-ups — the books are not a substitute for a doctor's advice.",
        "viec": "Walk briskly for twenty minutes every day for a week, and note which days you feel better."
       },
       {
@@ -576,7 +576,7 @@
       {
        "ten": "Yes, just one line",
        "y": "A single horizontal line running across: Benham read it like a Line of Head — someone who puts all their thought into what they pursue, follows through once decided, and seldom lets feelings get in the way.",
-       "ham_y": "Take care to tell the people close to you how you feel, not only reason things out.",
+       "ham_y": "Tell the people close to you how you feel, not only what you have reasoned out.",
        "viec": "This week, tell someone close one thing you value about them that you have never said."
       },
       {
@@ -618,7 +618,7 @@
    "tro_dai": {
     "ten": "Index finger longer than ring finger",
     "y": "Your index finger is longer than your ring finger. Cheiro wrote that a clearly long index finger marks someone with strong self-respect who likes to lead and decide for others; in moderation, that is leadership.",
-    "ham_y": "Take care to ask the people you work with for their views before deciding for them.",
+    "ham_y": "Ask the people you work with for their views before deciding for them.",
     "viec": "In your next shared task, ask each person for one idea before you settle it."
    },
    "tro_ap_ut_vua": {

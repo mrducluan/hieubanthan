@@ -40,6 +40,9 @@ _CON = r"son|daughter|kid|kids|child|children|baby|toddler|teen|teenager|little 
 
 # chủ đề đời sống → từ khoá của `hoi.LINH_VUC_KW` (thứ tự = ưu tiên; mỗi mẫu khớp thêm một vế)
 _CHU_DE: list[tuple[str, str]] = [
+    # chỉ số theo tên (TS-TEN) — hỏi đúng tên chỉ số
+    (r"hidden passions?", "dam me an"), (r"balance number", "so can bang"), (r"bridge numbers?", "so cau noi"),
+    (r"subconscious self|subconscious number", "tiem thuc"), (r"rational thought( number)?", "tu duy ly tri"),
     # tình cảm
     (r"cheat\w*|affair|unfaithful|someone else|other (woman|man)|another (woman|man)", "ngoai tinh"),
     (r"divorc\w*|separat\w*", "ly hon"), (r"break ?up|broke up|split up", "chia tay"),
@@ -73,7 +76,7 @@ _CHU_DE: list[tuple[str, str]] = [
     (r"coworkers?|co workers?|colleagues?|boss|people at work|office", "dong nghiep"),
     (r"lost my job|laid off|fired|unemployed|layoffs?", "that nghiep"),
     (r"switch\w* (careers?|from|to)|career change|change (careers?|fields?)", "doi viec"),
-    (r"career|job|work|working|profession|teacher|accounting|design|medicine|law|corporate|business|company", "cong viec"),
+    (r"career|job|work|working|workplace|profession|teacher|accounting|design|medicine|law|corporate|business|company", "cong viec"),
     # tiền bạc
     (r"(?<!karmic )(?<!karma )debts?|owe|loans?|borrow\w*", "no nan"), (r"lend|borrow money|loan to", "cho vay"),
     (r"invest\w*|stocks?|shares|crypto|bitcoin", "dau tu"), (r"save money|saving|savings|can t save|slip through", "tiet kiem"),
@@ -82,7 +85,7 @@ _CHU_DE: list[tuple[str, str]] = [
     # sức khoẻ tinh thần / nhịp sống
     (r"stress\w*|pressure", "cang thang"), (r"sleep|insomnia", "mat ngu"), (r"anxious|anxiety|worry all|overthink\w*", "lo au"),
     (r"burn(ed|t)? out|burnout|exhausted|tired all the time|tired|switch off", "kiet suc"),
-    (r"balance|rest|relax\w*", "can bang cuoc song"), (r"health|healthy|well being|wellbeing", "suc khoe"),
+    (r"(?<!my )balance(?! number)|rest|relax\w*", "can bang cuoc song"), (r"health|healthy|well being|wellbeing", "suc khoe"),
     # bạn bè, xã hội
     (r"friends?|friendships?|lonely|loneliness|odd one out|fit in", "ban be"),
     (r"gossip\w*|backstab\w*|sabotag\w*|use me|using me|take advantage", "noi xau"),
@@ -103,7 +106,7 @@ _CHU_DE: list[tuple[str, str]] = [
     (r"arrows?", "mui ten bieu do ngay sinh"), (r"birth (chart|grid)|lo shu", "bieu do ngay sinh"),
     # bản thân
     (r"blind spots?|weakness\w*", "diem yeu"), (r"strengths?|talents?|good at|gifts?", "diem manh tai nang"),
-    (r"confiden\w*|self esteem", "tu tin"), (r"procrastinat\w*", "tri hoan"), (r"perfectionis\w*", "cau toan"),
+    (r"confiden\w*|self esteem|self doubt|inadequate|not good enough|never enough|imposter\w*|impostor\w*", "tu tin"), (r"procrastinat\w*|put(ting)? (things|everything) off|keep delaying", "tri hoan"), (r"perfectionis\w*", "cau toan"),
     (r"angry|anger|temper", "nong tinh"), (r"alone|introvert\w*", "huong noi"), (r"stubborn", "kho gan"),
     (r"hate change|change", "thay doi"),
     (r"personality|character|who am i|what kind of person|what drives me|who i am|about me|describe me|"
@@ -178,10 +181,12 @@ def _moc(t: str, hom_nay: dt.date) -> list[str]:
             (r"\btomorrow\b", "ngay mai"), (r"\btoday\b|\btonight\b", "hom nay"), (r"\bthis week\b", "tuan nay"),
             (r"\bnext week\b", "tuan sau"),
             (r"\bpersonal year\b", "nam ca nhan"), (r"\bpersonal month\b", "thang ca nhan"), (r"\bpersonal day\b", "ngay ca nhan"),
-            (r"\bpinnacles?\b|\bpeak period\b|\bbest period of my life\b|\bwhich age\b|\bwhat age\b", "dinh cao"),
-            (r"\bchallenge number\b|\bchallenges?\b(?= (number|in my chart))|\bpinnacle and challenge\b", "thu thach"),
+            (r"\bpinnacles?\b|\bpeak period\b|\bbest period of my life\b|\bwhich age\b|\bwhat age\b|"
+             r"\b(what|which) (stage|phase|chapter)\b|\b(stage|phase|chapter) (of|in) (my )?life\b", "dinh cao"),
+            (r"\bchallenge number\b|\bchallenges?\b(?= (number|in my chart))|\bpinnacle and challenge\b|"
+             r"\b(main|biggest|greatest|core|life) challenges?\b", "thu thach"),
             (r"\bturning points?\b|\bcycles?\b", "giai doan chu ky"),
-            (r"^when\b|\bwhen (will|is|should|do|does|can|would|are|am|might)\b|\bwhich month\b|\bwhat month\b|\bwhich year\b|"
+            (r"^when\b|\bwhen (will|is|should|do|does|can|would|are|am|might)\b|\bwhich month\b|\bwhat month\b|\b(which|what) (coming |upcoming |of the next )?\w* ?months?\b|\bcoming months?\b|\bwhich year\b|"
              r"\bwhat year\b|\bhow soon\b", "khi nao")]
     for mau, vn in bang:
         if re.search(mau, t):

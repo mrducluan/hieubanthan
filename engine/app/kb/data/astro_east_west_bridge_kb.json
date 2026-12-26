@@ -371,6 +371,7 @@
       }
     },
     "xen_ghep": "Bản đồ sao cùng thấy {muc} như {cung}; {khac}.",
+    "xen_ghep_rieng": "Bản đồ sao thấy {muc}; {khac}.",
     "xen_khac": "{he} chấm {muc}",
     "ban_do_mot": "Trên bản đồ sao của bạn, dấu hiệu rõ nhất ở mảng này: {dh}.",
     "ban_do_hai": "Trên bản đồ sao của bạn, mảng này có hai lực kéo nhau: {mo} (mở) và {siet} (siết).",

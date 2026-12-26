@@ -213,8 +213,6 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     expect((await chuViet(page)).filter((l) => !l.includes(TEN))).toEqual([]);
 
     // Bài đọc: chương đầu tiếng Anh, không Sao
-    const nut = page.getByRole("button", { name: /Show my reading|Read/ }).first();
-    if (await nut.isVisible().catch(() => false)) await nut.click();
     await expect(page.getByTestId("hop-noi-bat").first()).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText(/\bSao\b/)).toHaveCount(0);
     expect((await chuViet(page)).filter((l) => !l.includes(TEN))).toEqual([]);

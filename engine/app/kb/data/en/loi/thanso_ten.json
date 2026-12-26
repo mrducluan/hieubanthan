@@ -3,10 +3,10 @@
  "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
  "_ghi_chu": "TS-TEN — câu ghép khối chỉ số theo tên (luangiai/thanso.luan_chi_so_ten). Biên tập viên bản xứ (AI agent) đã đọc, sửa, duyệt 2026-12-09.",
  "thanso.ten.dm_khong": "No digit repeats in your name, so no single hidden passion stands out.",
- "thanso.ten.dm_rai": "Several digits tie for the most appearances ({ds}). Your talents are spread evenly, with no one hidden passion clearly ahead.",
+ "thanso.ten.dm_rai": "Several digits tie for the most appearances ({ds}). Your talents are spread evenly, with no single hidden passion out in front.",
  "thanso.ten.dm_trung": "the number {so} shares a root with your {vt}",
- "thanso.ten.dm_dam": "This trait shows up even more strongly because {ds}.",
+ "thanso.ten.dm_dam": "This trait tends to run even stronger in you because {ds}.",
  "thanso.ten.giua": "{a} {x} and {b} {y}",
  "thanso.ten.tu_duy_khai": "Based on the everyday name you entered in your profile.",
- "thanso.ten.tu_duy_cuoi": "Based on your first name (the last word of your full name). If people call you by a different name, add it to your profile."
+ "thanso.ten.tu_duy_cuoi": "Worked out from the given name in your full name. If people call you something else, add the name you go by to your profile and this number will follow it."
 }

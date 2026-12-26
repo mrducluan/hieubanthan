@@ -131,6 +131,11 @@ def dm(d: dt.date) -> str:
     return f"{th} {d.day}"
 
 
+def dmy(d: dt.date) -> str:
+    """Ngày đủ năm: "4/2/2027" (Việt) · "Feb 4, 2027" (Anh chuẩn Mỹ — "4/2/2027" sẽ bị đọc thành 2 tháng 4)."""
+    return f"{d.day}/{d.month}/{d.year}" if la_viet() else f"{dm(d)}, {d.year}"
+
+
 def am_chu(s: str | None, *, co_tien_to: bool = True) -> str:
     """Ngày âm lịch "10/11" → bản Việt giữ nguyên; bản Anh "Lunar Nov 10" (hoặc "Nov 10" khi câu đã có chữ "lunar")."""
     if not s or la_viet():

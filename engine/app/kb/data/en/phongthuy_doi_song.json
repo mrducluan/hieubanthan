@@ -20,7 +20,7 @@
   },
   "viec_nen_lam": {
    "tieu_de": "What to do",
-   "cau_hoi": "If I only do three things, which come first?"
+   "cau_hoi": "If I only do a few things, which come first?"
   }
  },
  "muc": {
@@ -41,30 +41,30 @@
  "du_nien_doi_thuong": {
   "Sinh Khí": {
    "mot_cau": "a side with momentum, good for the front door and a desk",
-   "dung": "front door, desk, the way you sit"
+   "dung": "front door, desk, the way you face when you sit"
   },
   "Thiên Y": {
    "mot_cau": "a calm, wholesome side, good for the stove and for older family members' bedrooms",
    "dung": "stove control side, bedroom for older family members"
   },
   "Diên Niên": {
-   "mot_cau": "a steady, harmonious side, good for the couple's bedroom and the head of the bed",
-   "dung": "head of the bed, the couple's bedroom"
+   "mot_cau": "a steady, harmonious side, good for the head of the bed and a bedroom two people share",
+   "dung": "head of the bed, a bedroom two people share"
   },
   "Phục Vị": {
-   "mot_cau": "a still side, good for a study desk, the family altar or a reading corner",
-   "dung": "study desk, family altar, a quiet workroom"
+   "mot_cau": "a still side, good for a study desk, a reading corner or a family altar",
+   "dung": "study desk, a quiet workroom, a family altar if you keep one"
   },
   "Hoạ Hại": {
    "mot_cau": "a mildly weak side, fine for storage or a bathroom",
    "dung": "storage, bathroom"
   },
   "Lục Sát": {
-   "mot_cau": "a side that gets muddled, fine for storage, a bathroom or stairs",
+   "mot_cau": "a side prone to friction and muddle, fine for storage, a bathroom or stairs",
    "dung": "storage, bathroom, stairs"
   },
   "Ngũ Quỷ": {
-   "mot_cau": "a side that drains, best for a bathroom or storage; not the front door",
+   "mot_cau": "a side prone to losses, best for a bathroom or storage; not the front door",
    "dung": "bathroom, storage"
   },
   "Tuyệt Mệnh": {
@@ -85,8 +85,8 @@
   "can_huong": "To see how the house suits you we need its facing direction: measure with a phone compass at the front door (or the balcony if the apartment takes its main light from there), or pick one of the 8 directions.",
   "can_bo_cuc": "Add where the front door, bedroom and kitchen are (seen from the center of the home) in the Home survey, and this part will read room by room.",
   "can_nam_xay": "With the year the house was built or the year you moved in, this part adds the time-based star layer (Flying Stars) for each room and each month.",
-  "hinh_the_truoc": "A home is first of all light, air, clear walkways and safety. What follows is worked out from the house's direction and building year as the old books describe — it only applies once those basics are sorted.",
-  "khac_nhom": "Two people in different East/West groups: no direction is good for both in Eight Mansions. The usual approach: the house and door follow the main earner, while the head of each bed and each desk follow each person's own destiny.",
+  "hinh_the_truoc": "A home is first of all light, air, clear walkways and safety. What follows is worked out from the house's direction and building year as the old books describe — it only matters once those basics are sorted.",
+  "khac_nhom": "You are in different East/West groups, and Eight Mansions has no direction that is good for both. The usual approach: the home and front door follow one person (traditionally the main earner), while each bed and desk follows the Kua of the person who uses it.",
   "cung_nhom": "The whole household is in the same group: the good directions overlap, so arranging things is easy.",
   "ban_cong": "Apartment: if your front door opens onto an enclosed corridor, many books take the balcony (where the main light and air come in) as the facing — you have chosen this method; switch it back in the direction step if you want to compare.",
   "ket": "These are layout suggestions from the old books for you to weigh up, not predictions. Light, ventilation, safety and the household's routines matter more than direction. There is nothing you need to buy.",

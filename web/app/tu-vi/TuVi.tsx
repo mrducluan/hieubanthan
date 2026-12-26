@@ -327,7 +327,7 @@ export function TuVi() {
               {/* TẦNG 2: Luận giải đời thường trọn bộ 13 chương + Cổng Mở Khoá 69 Sao & Hội Viên Năm */}
               {laSo && !nt && (
                 <section id="luan-giai" aria-label={ct("aria.luan_giai")} className="scroll-mt-24 pt-2">
-                  <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo={!en} />
+                  <LuanGiaiToanBo duongDan="/api/tuvi/luan-giai" laSo={laSoLuanGiai} ten={ct("luan_giai.ten")} moDun="tuvi" tuMo />
                   {/* TV-UI3: mốc "đọc xong" (Gate 1) ở ngay cuối bài luận; góp ý + "Đọc tiếp về bạn" xuống cuối trang, sau hỏi đáp. */}
                   <MocDocXong moDun="tuvi" />
                   {/* D3: hai lá số của cùng người đặt cạnh nhau (chỉ mức engine đã chấm) — ngay sau bài luận. */}

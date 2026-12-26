@@ -57,7 +57,7 @@ const MAU_NHIP: Record<Nhip, string> = {
 const CHU_NHIP: Record<Nhip, string> = {
   mo_rong: "text-jade", sap_xep: "text-[rgb(var(--chuy-chu))]", hai_mat: "text-[rgb(var(--chuy-chu))]", tieu_diem: "text-gold", binh: "text-fg-muted",
 };
-const ICON_CHU_DE: Record<string, string> = { tien_bac: "₫", cong_viec: "♑︎", tinh_cam: "♀︎", gia_dinh: "☽︎", hoc_xa: "☿︎", suc_khoe: "☉︎" };
+const ICON_CHU_DE: Record<string, string> = { tien_bac: "♃︎", cong_viec: "♑︎", tinh_cam: "♀︎", gia_dinh: "☽︎", hoc_xa: "☿︎", suc_khoe: "☉︎" };
 
 function nhanThang(t: string, en: boolean): string {
   const [y, m] = t.split("-");

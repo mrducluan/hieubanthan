@@ -745,6 +745,11 @@ def _cau_noi(goi: dict, pl: dict, cau_hoi: str) -> None:
     t = pl["cau_chuan_hoa"]
     dieu = mo_dau.dieu_hoi(t, cau_hoi if ngon_ngu.la_viet() else None)
     mg = mo_dau.mang_chu_y(dieu, t, cau_hoi)
+    sn = next((m for m in goi["muc"] if m.get("loai") == "so_nhom"), None)
+    if pl.get("loai") == "hop" and sn:          # "vợ sinh 1980, hướng nào hợp cả hai" hỏi HƯỚNG: câu so nhóm đứng đầu, không chen lời tình cảm
+        goi["muc"] = [sn, *(m for m in goi["muc"] if m is not sn)]
+        chung.ket(goi)
+        return
     if not mg:
         return
     sang = "" if mg == "nha_cua" else mo_dau.pt_sang(goi["muc"])      # hướng hợp nói về chỗ ngồi, không về mua đất

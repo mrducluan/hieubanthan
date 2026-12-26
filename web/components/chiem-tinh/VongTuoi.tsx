@@ -18,7 +18,7 @@ export function ngayCuaMoc(iso: string, en: boolean, tz: string | null): [string
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return ["", ""];
   const z = tz || "Asia/Ho_Chi_Minh";
-  const hien = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { timeZone: z, day: "numeric", month: en ? "long" : "numeric", year: "numeric" }).format(d);
+  const hien = new Intl.DateTimeFormat(en ? "en-US" : "vi-VN", { timeZone: z, day: "numeric", month: en ? "long" : "numeric", year: "numeric" }).format(d);
   return [hien, new Intl.DateTimeFormat("en-CA", { timeZone: z }).format(d)];
 }
 

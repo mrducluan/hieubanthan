@@ -760,7 +760,8 @@ def thoi_gian_bieu(pt: dict, ngay_xem: dt.date) -> list[dict]:
         if bt_calc.quan_he_chi(d["chi"], chi_ngay) == "lục xung":
             mot += (f" {L('bt_ds.van_xung_nho', _VAN_XUNG_NHO)}" if _nho(d["tu_tuoi_thuc"])
                     else f" {L('bt_ds.van_xung', _VAN_XUNG)}")
-        mot += _cau_hai_cach(m1, m2)
+        if d["den_ngay"] >= ngay_xem.isoformat() and not _nho(d["tu_tuoi_thuc"]):     # đã qua / tuổi nhỏ: không còn gì để "thử nhỏ"
+            mot += _cau_hai_cach(m1, m2)
         ra.append({"tu_tuoi": d["tu_tuoi_thuc"], "den_tuoi": d["tu_tuoi_thuc"] + 9, "nam_tu": d["tu_nam"],
                    "nam_den": d["den_nam"], "cung": L("bt_ds.tgb.cung", f"{d['can']} {d['chi']}", cc=_cc(d["can"], d["chi"])),
                    "nhan": L("bt_ds.tgb.nhan", f"vận {d['can']} {d['chi']}", cc=_cc(d["can"], d["chi"])),

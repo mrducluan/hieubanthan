@@ -19,7 +19,7 @@
 | 8 | Nhịp ngày, lịch, năm, tập quán, Nhân tướng, Chân dung, Thời gian tới | **xong** (2026-11-16) | 27 nhóm route + `kb.trang.bo_vi` + mục lục `kb` sạch; web mở 14 trang gốc + cụm con (lịch, Hôm nay, năm & tuổi, Nhân tướng, Chân dung, Thời gian tới) — mục 3j |
 | 9 | Tài khoản & kinh tế, Web Push theo ngôn ngữ, thẻ chia sẻ | engine push xong (đợt 1a); web + migration chưa | lời thông báo theo ngôn ngữ ở engine; cột `ngon_ngu` của đăng ký push + trang tài khoản / thẻ `/en` ở PR sau |
 | 10 | CMS + Blog + pháp lý + hub | đang làm — blog xong khung (BLOG-EN, 2026-12-11), chờ bài tiếng Anh | `docs/BLOG-EN-VA-AUDIT-2026-12.md` |
-| 11 | QC tổng | chưa | |
+| 11 | QC tổng | lượt 1 xong (EN-AUDIT, 2026-12-26) | 10 mảng, `docs/soat/2026-12-en-audit.md`; chưa có người bản xứ thật đọc |
 
 Số nhóm route = số khoá còn trong `CHUA_XONG` của `engine/tests/test_dau_ra_en.py` (hiện **60**, 2026-11-14). Làm xong route nào, test
 tự báo "đã sạch — xoá khỏi CHUA_XONG". Sau merge main #246–#249 (2026-11-10) thêm 4 nhóm: `thanso.tuan`, `thanso.hom_nay_hai` (GĐ 7), `push.tuan` (GĐ 9), `kb.chuyen_gia` (GĐ 10) → **94**.

@@ -24,7 +24,7 @@ function ngayNgan(iso?: string, en = false): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return en ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(d) : `${d.getDate()}/${d.getMonth() + 1}`;
+  return en ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(d) : `${d.getDate()}/${d.getMonth() + 1}`;
 }
 
 export function HanhTrinhNha({ mq, coSinh, sinh = null }: { mq: { quai: string; nhom: string; so?: number } | null; coSinh: boolean; sinh?: SinhSo }) {

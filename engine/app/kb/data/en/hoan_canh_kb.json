@@ -5,7 +5,7 @@
    "thuan": {
     "t18_24": {
      "tieu_de": "New to work and in a good phase: learn as fast as you can now",
-     "noi_dung": "Take on harder tasks within reach and ask a senior for feedback on each; one year of careful work beats three years of sloppy work."
+     "noi_dung": "Take on harder tasks within reach and ask a senior for feedback on each; one careful year beats three sloppy ones."
     },
     "t25_44": {
      "tieu_de": "Building your career: a good phase for taking on a bigger role",
@@ -22,7 +22,7 @@
    },
    "can_bang": {
     "t18_24": {
-     "tieu_de": "Early working years at a steady pace: try many things to find what suits you",
+     "tieu_de": "Early working years, steady pace: try different things to find what suits you",
      "noi_dung": "Each quarter, try one new skill linked to your current job, and note which tasks make you lose track of time."
     },
     "t25_44": {
@@ -78,12 +78,12 @@
    },
    "can_bang": {
     "t18_24": {
-     "tieu_de": "Money in and out evenly: learn to track spending before you learn to invest",
+     "tieu_de": "Money comes in and goes out evenly: learn to track spending before you learn to invest",
      "noi_dung": "Record your spending for a full month to see where it goes; cut one small expense that repeats every day."
     },
     "t25_44": {
      "tieu_de": "Money is fine but there is little to spare: keep discipline rather than chase opportunities",
-     "noi_dung": "Set a limit on instalment payments, and wait one more week before deciding on any big purchase."
+     "noi_dung": "Set a limit on installment payments, and wait one more week before deciding on any big purchase."
     },
     "t45_59": {
      "tieu_de": "Finances are steady: review your fixed costs every year",
@@ -104,7 +104,7 @@
      "noi_dung": "Do not lend or invest with others without clear paperwork; discuss big moves with the person who shares your expenses."
     },
     "t45_59": {
-     "tieu_de": "A time to guard money rather than earn more",
+     "tieu_de": "A time to guard money rather than chase more",
      "noi_dung": "Do not act as guarantor or put all your money in one place; wait a quarter before any new investment."
     },
     "t60": {
@@ -134,7 +134,7 @@
    },
    "can_bang": {
     "t18_24": {
-     "tieu_de": "Your health is normal: watch your sleep and screen time",
+     "tieu_de": "Your energy is average: watch your sleep and screen time",
      "noi_dung": "Turn off your phone half an hour before bed, drink enough water, and eat breakfast regularly."
     },
     "t25_44": {
@@ -210,7 +210,7 @@
      },
      "chua_noi": {
       "tieu_de": "Love at this age is going well: a good time to say thank you",
-      "noi_dung": "Tell a loved one one thing you are grateful for in them; a small thing that lasts."
+      "noi_dung": "Tell someone you love one thing you are grateful to them for; it is small, and it lasts."
      }
     },
     "t60": {
@@ -219,7 +219,7 @@
       "noi_dung": "Join groups of people your age, go to services or exercise classes; someone to talk to each day is already good."
      },
      "co_doi": {
-      "tieu_de": "Someone by your side at this age: a good phase to enjoy life together",
+      "tieu_de": "Someone by your side at this age: a good time to enjoy life together",
       "noi_dung": "Keep one small daily habit together, like a morning walk or afternoon tea."
      },
      "chua_noi": {
@@ -249,12 +249,12 @@
       "noi_dung": "Accept one new meeting each month; say early on what you need in a relationship."
      },
      "co_doi": {
-      "tieu_de": "Together at a steady pace: do not let work crowd each other out",
+      "tieu_de": "Together at a steady pace: do not let work crowd out time together",
       "noi_dung": "Agree on who handles what at home, and keep one phone-free evening a week."
      },
      "chua_noi": {
-      "tieu_de": "Love is stable and needs care, just like work",
-      "noi_dung": "Book time for the person who matters to you as you would a meeting, and keep it."
+      "tieu_de": "Love is steady, and it needs time set aside, just like work",
+      "noi_dung": "Put time with the person who matters to you in your calendar as you would a meeting, and keep it."
      }
     },
     "t45_59": {
@@ -277,7 +277,7 @@
       "noi_dung": "Stay in regular touch with old friends and neighbors, and accept invitations to gatherings with people your age."
      },
      "co_doi": {
-      "tieu_de": "Two people at a steady pace: give way on small things",
+      "tieu_de": "The two of you at a steady pace: give way on small things",
       "noi_dung": "Share chores by what each can manage, go to checkups together, and keep each other on regular meals and sleep."
      },
      "chua_noi": {
@@ -298,7 +298,7 @@
      },
      "chua_noi": {
       "tieu_de": "Love calls for being gentle with yourself right now",
-      "noi_dung": "Put your sleep, your studies and trusted friends first; love matters do not need deciding right now."
+      "noi_dung": "Put your sleep, your studies and trusted friends first; nothing about love needs deciding right now."
      }
     },
     "t25_44": {
@@ -487,7 +487,7 @@
       "noi_dung": "Each week, set aside time for the two of you to talk calmly about the home and money; if needed, see a counselor."
      },
      "chua_noi": {
-      "tieu_de": "Your family needs you to keep the peace actively",
+      "tieu_de": "Home needs you to help keep the peace right now",
       "noi_dung": "Talk less when you are tired, write down household money matters clearly, and raise anything that bothers you early."
      }
     },
@@ -778,8 +778,8 @@
      "noi_dung": "Save up a few months of expenses before planning other things."
     },
     "can_chu_dong": {
-     "tieu_de": "Employed, take the lead with money: keep instalments under control",
-     "noi_dung": "List every instalment and clear the high-interest ones first; don't open new ones yet."
+     "tieu_de": "Employed, take the lead with money: keep installments under control",
+     "noi_dung": "List every installment and clear the high-interest ones first; don't open new ones yet."
     }
    },
    "kinh_doanh": {
@@ -847,8 +847,8 @@
    "co_doi": {},
    "ket_hon": {
     "doi_cau": {
-     "nguoi_ay": "What is my spouse like on my chart?",
-     "hanh_phuc": "Is my current marriage on solid ground?"
+     "nguoi_ay": "What is my partner like in my chart?",
+     "hanh_phuc": "Is my marriage happy?"
     },
     "voi_ban": {
      "hanh_phuc": "You are already married: treat any friction the chart highlights as an area to tend together, not a verdict on your future."
@@ -858,10 +858,10 @@
     "doi_cau": {
      "som_muon": "Will my love life feel smoother moving forward?",
      "hanh_phuc": "If I remarry, can the next chapter be happy?",
-     "nguoi_ay": "What kind of partner might walk beside me next?"
+     "nguoi_ay": "What kind of partner might come next for me?"
     },
     "voi_ban": {
-     "som_muon": "After a past marriage, 'early' or 'late' simply means whenever you feel genuinely ready—not a timetable tied to age."
+     "som_muon": "After a past marriage, 'early' or 'late' simply means when you feel ready, not a timetable tied to age."
     }
    },
    "goa": {
@@ -881,12 +881,12 @@
      "con_cai": "What does my chart suggest about having children later?"
     },
     "voi_ban": {
-     "con_cai": "You do not have children yet: this reflects your chart's general pattern; whether and when to have children is always a personal decision made with your doctor."
+     "con_cai": "You do not have children yet: this reflects your chart's general pattern; whether and when to have children is your decision, with your doctor's advice."
     }
    },
    "con_nho": {
     "voi_ban": {
-     "con_cai": "Your children are still young: read this as a practical guide to your parenting rhythm over the coming years."
+     "con_cai": "Your children are still young: read this as a guide to family routines over the coming years."
     }
    },
    "con_lon": {
@@ -908,16 +908,16 @@
      "dong_nghiep": "How do I work best with my team and business partners?"
     },
     "voi_ban": {
-     "chu_hay_cong": "You run your own business: if the reading leans toward salaried roles, take that as a reminder to share responsibility with a strong partner and scale at a manageable pace—not to give up what you have built."
+     "chu_hay_cong": "You run your own business: if the reading leans toward salaried roles, take that as a reminder to share the load with someone and keep the business a size you can manage, not to give up what you have built."
     }
    },
    "tim_viec": {},
    "nghi_huu": {
     "doi_cau": {
-     "nghe_hop": "In retirement, what kinds of projects or activities suit me best?"
+     "nghe_hop": "Now that I am retired, what kind of activity suits me?"
     },
     "voi_ban": {
-     "nghe_hop": "You are retired: read this as inspiration for consulting, volunteering, hobbies, or meaningful part-time work."
+     "nghe_hop": "You are retired: read this as ideas for part-time work, volunteering or hobbies that suit you."
     }
    }
   },
@@ -929,7 +929,7 @@
      "kinh_doanh": "Does running a business suit me over the long haul?"
     },
     "voi_ban": {
-     "kinh_doanh": "You run your own business: if the reading leans toward steady salaried income, take that as a cue to keep your scope disciplined and protect a solid cash reserve—not to walk away from your venture."
+     "kinh_doanh": "You run your own business: if the reading leans toward steady salaried income, take that as a reminder to keep the business a size you can manage and hold a solid cash reserve, not to walk away from it."
     }
    },
    "tim_viec": {},
@@ -955,46 +955,46 @@
     },
     "ben": {
      "mot_moi_ben": {
-      "tl": "Your marriage sits in the steady group: few signs of disruption, and keeping consistent daily habits helps the bond endure.",
-      "gt": "The main safeguard is not taking each other for granted; your chart offers a solid base, and everyday care does the rest."
+      "tl": "Your marriage belongs to the steady group: few signs of a breakup, and keeping up the way you live together helps it last.",
+      "gt": "Just don't take each other for granted; the chart gives a good base, and how you treat each other every day does the rest."
      },
      "ben_neu_vun": {
       "tl": "Your marriage has staying power, though one or two testing stretches will ask both of you to pull together.",
-      "gt": "Signs of rupture are limited; the main pattern to watch is letting silence drag on after disagreements."
+      "gt": "There are not many signs of a breakup; the thing to watch is long silences after an argument."
      },
      "muon_moi_ben": {
-      "tl": "Your chart settles more smoothly with time. For someone already married, early years can bring sharper adjustments before the partnership steadies.",
-      "gt": "The roughest stretch usually comes while you are still learning each other's daily rhythms; once past that, the bond grows firmer."
+      "tl": "This chart settles with time. If you are already married, that means the early years tend to be the bumpy ones, and it gets steadier as you go.",
+      "gt": "The hardest stretch is usually while you are still getting used to living together; once you are past it, it holds."
      },
      "hai_lan_do": {
-      "tl": "Speaking plainly: your chart carries a pattern tradition links with marital strain. Since you are married, treat this as a reminder to guard your relationship with extra care—not as a prediction of breakup.",
-      "gt": "Couples with this exact pattern who talk openly, divide responsibilities clearly, and avoid long stretches apart stay together for life."
+      "tl": "To be blunt: tradition puts this chart in the 'two marriages' group. If you are married, take it as a reminder that this marriage needs more care than most, not as a prediction.",
+      "gt": "Couples with this pattern who keep talking, share the work clearly and avoid long stretches apart often do stay together into old age."
      }
     }
    },
    "ket_hon": {
     "ben": {
      "mot_moi_ben": {
-      "tl": "Your marriage sits in the steady group: few signs of disruption, and keeping consistent daily habits helps the bond endure.",
-      "gt": "The main safeguard is not taking each other for granted; your chart offers a solid base, and everyday care does the rest."
+      "tl": "Your marriage belongs to the steady group: few signs of a breakup, and keeping up the way you live together helps it last.",
+      "gt": "Just don't take each other for granted; the chart gives a good base, and how you treat each other every day does the rest."
      },
      "ben_neu_vun": {
       "tl": "Your marriage has staying power, though one or two testing stretches will ask both of you to pull together.",
-      "gt": "Signs of rupture are limited; the main pattern to watch is letting silence drag on after disagreements."
+      "gt": "There are not many signs of a breakup; the thing to watch is long silences after an argument."
      },
      "muon_moi_ben": {
-      "tl": "Your chart settles more smoothly with time. For someone already married, early years can bring sharper adjustments before the partnership steadies.",
-      "gt": "The roughest stretch usually comes while you are still learning each other's daily rhythms; once past that, the bond grows firmer."
+      "tl": "This chart settles with time. If you are already married, that means the early years tend to be the bumpy ones, and it gets steadier as you go.",
+      "gt": "The hardest stretch is usually while you are still getting used to living together; once you are past it, it holds."
      },
      "hai_lan_do": {
-      "tl": "Speaking plainly: your chart carries a pattern tradition links with marital strain. Since you are married, treat this as a reminder to guard your relationship with extra care—not as a prediction of breakup.",
-      "gt": "Couples with this exact pattern who talk openly, divide responsibilities clearly, and avoid long stretches apart stay together for life."
+      "tl": "To be blunt: tradition puts this chart in the 'two marriages' group. If you are married, take it as a reminder that this marriage needs more care than most, not as a prediction.",
+      "gt": "Couples with this pattern who keep talking, share the work clearly and avoid long stretches apart often do stay together into old age."
      }
     },
     "hanh_phuc": {
      "can_chu_dong": {
-      "tl": "Speaking plainly: relationships ask more deliberate work on your chart than other areas. Your marriage thrives when you invest active effort.",
-      "gt": "Demanding does not mean broken. Knowing where friction gathers lets both of you tend the right spots: regular check-ins, clear division of chores, and not letting resentment linger overnight."
+      "tl": "To be blunt: this is a hard area of your chart. Your marriage takes more work than most to stay settled.",
+      "gt": "Hard doesn't mean broken. Once you know where the trouble spots are, you can both work on them: talk regularly, split chores clearly, and don't go to bed angry."
      }
     }
    },
@@ -1005,85 +1005,85 @@
       "gt": "When you meet someone who fits, get to know each other thoroughly without feeling rushed."
      },
      "muon_thi_ben": {
-      "tl": "A later chapter tends to arrive slowly and stay steady: the right match often shows up once your own life feels grounded again.",
+      "tl": "Love after a marriage tends to arrive slowly and stay: the right person often shows up once your own life is settled again.",
       "gt": "Avoid rushing into commitment out of loneliness; give any new relationship time to prove itself."
      },
      "lan_dan": {
-      "tl": "There are a few twists along the way. Your love path afterward benefits from moving unhurriedly and observing carefully.",
-      "gt": "Detours do not mean you are unsuited for love; let a new bond weather a few seasons before making big promises."
+      "tl": "Somewhat rocky. There are twists ahead, so go slowly and get to know the person well.",
+      "gt": "Detours do not mean you are unsuited for love; give a new relationship a few seasons before making big promises."
      }
     },
     "nguoi_thu_ba": {
      "it_dau_hieu": {
-      "tl": "Few warning signs. Looking ahead to a future relationship, your chart shows little outside interference from either side.",
-      "gt": "When outside pull ever arises, it usually stems from prolonged distance rather than temperament."
+      "tl": "Few signs. Looking ahead to a future relationship, your chart doesn't point to a third person on either side.",
+      "gt": "If anything like that does happen, it usually comes from long periods apart, not from either person's nature."
      },
      "phia_ban": {
-      "tl": "Yes, leaning toward your side: you carry Peach Blossom charm, draw attention easily, and can be soft-hearted. Once committed, clear personal boundaries matter.",
-      "gt": "This warmth is an asset socially; simply be upfront about your boundaries from the start of any relationship."
+      "tl": "There are signs, and they lean toward your side: your chart carries 'Peach Blossom' (charm that draws romantic attention), and you can be soft-hearted. Once you are committed, this is where to keep your own boundary.",
+      "gt": "It helps you socially; just be clear about boundaries from the start of a relationship."
      },
      "phia_nguoi_ay": {
-      "tl": "Yes, leaning toward your partner's side: a future partner may be charismatic and draw plenty of outside interest.",
-      "gt": "That does not mean disloyalty; it means staying emotionally close and avoiding long periods apart once committed."
+      "tl": "There are signs, and they lean toward your partner's side: a future partner may well have charm and get a lot of attention.",
+      "gt": "That doesn't mean they will stray; it means the two of you shouldn't spend long periods apart once you are committed."
      },
      "ca_hai": {
-      "tl": "Yes, on both sides: both you and a future partner tend to be socially magnetic.",
-      "gt": "Shared charm sparks strong chemistry early on; building a home together works best with clear, mutual ground rules."
+      "tl": "There are signs on both sides: you and a future partner both draw attention easily.",
+      "gt": "Two charming people click quickly while dating; living together needs clear ground rules."
      }
     }
    },
    "doc_than": {
     "nguoi_thu_ba": {
      "it_dau_hieu": {
-      "tl": "Few warning signs. Once you are partnered, your chart shows little sign of third-party disruption from either side.",
-      "gt": "If temptation ever appears, it usually comes from long stretches apart rather than character."
+      "tl": "Few signs. Once you are in a relationship, your chart doesn't point to a third person on either side.",
+      "gt": "If anything like that does happen, it usually comes from long periods apart, not from either person's nature."
      },
      "phia_ban": {
-      "tl": "Yes, leaning toward your side: you carry Peach Blossom appeal, draw attention easily, and can soften quickly. Once in a relationship, setting clear boundaries protects what you build.",
-      "gt": "That warmth serves you well socially; just clarify expectations early when a relationship becomes serious."
+      "tl": "There are signs, and they lean toward your side: your chart carries 'Peach Blossom' (charm that draws romantic attention), and you can be soft-hearted. Once you are in a relationship, this is where to keep your own boundary.",
+      "gt": "It helps you socially; just be clear about boundaries when a relationship becomes serious."
      },
      "phia_nguoi_ay": {
-      "tl": "Yes, leaning toward your partner's side: a future partner is likely to be engaging and noticed by others.",
-      "gt": "That does not mean they will stray; it simply favors staying connected and not letting distance grow once you commit."
+      "tl": "There are signs, and they lean toward your partner's side: a future partner may well have charm and get a lot of attention.",
+      "gt": "That doesn't mean they will stray; it means the two of you shouldn't spend long periods apart once you are committed."
      },
      "ca_hai": {
-      "tl": "Yes, on both sides: both you and a future partner naturally draw outside attention.",
-      "gt": "Mutual charisma makes dating lively; living together thrives on transparent, agreed-upon boundaries."
+      "tl": "There are signs on both sides: you and a future partner both draw attention easily.",
+      "gt": "Two charming people click quickly while dating; living together needs clear ground rules."
      }
     }
    },
    "hen_ho": {
     "nguoi_thu_ba": {
      "it_dau_hieu": {
-      "tl": "Few warning signs. In the relationship you are exploring, your chart shows little sign of outside interference from either side.",
-      "gt": "If distance ever creeps in, it tends to come from time apart rather than wandering eyes."
+      "tl": "Few signs. In the relationship you are in now, your chart doesn't point to a third person on either side.",
+      "gt": "If anything like that does happen, it usually comes from long periods apart, not from either person's nature."
      },
      "phia_ban": {
-      "tl": "Yes, leaning toward your side: you draw attention easily and can be soft-hearted. In the relationship you are building, keep your own boundaries crisp.",
-      "gt": "Be clear with outside admirers right from now."
+      "tl": "There are signs, and they lean toward your side: you draw romantic attention easily and can be soft-hearted. With the person you are seeing, this is where to keep your own boundary.",
+      "gt": "Be clear with other admirers from now on."
      },
      "phia_nguoi_ay": {
-      "tl": "Yes, leaning toward your partner's side: the person you are seeing likely has natural charm that others notice.",
-      "gt": "That does not mean they will be unfaithful; it simply encourages staying close once you commit."
+      "tl": "There are signs, and they lean toward your partner's side: the person you are seeing may well have charm that others notice.",
+      "gt": "That doesn't mean they will stray; it means the two of you shouldn't spend long periods apart once you are committed."
      },
      "ca_hai": {
-      "tl": "Yes, on both sides: both you and the person you are seeing tend to draw outside interest.",
-      "gt": "Shared magnetism makes courtship exciting; if you plan a long-term future, agree on clear boundaries early."
+      "tl": "There are signs on both sides: you and the person you are seeing both draw attention easily.",
+      "gt": "Two charming people click quickly while dating; if you are thinking long term, agree on clear boundaries early."
      }
     }
    },
    "con_lon": {
     "con_cai": {
      "thuan": {
-      "tl": "A supportive outlook with your children: grown children tend to be a dependable source of comfort, especially in later years.",
+      "tl": "Your grown children are people you can rely on, especially in later years.",
       "gt": "Respect their space and their own households; the more trusted they feel, the closer they stay."
      },
      "can_bang": {
-      "tl": "A balanced bond: both generations care deeply, even if you warm up to each other's viewpoints slowly; regular conversation bridges the gap.",
+      "tl": "You love each other but are slow to understand each other; the more regularly you talk, the closer you get.",
       "gt": "One relaxed shared meal a week does more good than long stretches of advice."
      },
      "can_chu_dong": {
-      "tl": "Speaking plainly: your bond with your children calls for steady patience. With grown children, that means listening without rushing in and keeping contact consistent.",
+      "tl": "To be blunt: this relationship takes work. With grown children, that means listening patiently and staying in regular touch.",
       "gt": "Avoid comparing them with others; voice a concern once clearly, then let them make their own call."
      }
     }
@@ -1095,11 +1095,11 @@
       "gt": "If someone genuine appears, take all the time you need to get to know them."
      },
      "muon_thi_ben": {
-      "tl": "Companionship later on tends to arrive slowly and feel steadier once your own life has found a calm rhythm.",
-      "gt": "Never feel pressured to move forward just to avoid being alone; let any new tie grow naturally."
+      "tl": "Companionship later on tends to arrive slowly and stay, often once your own life has settled.",
+      "gt": "Don't move forward only to avoid being alone; give anything new enough time."
      },
      "lan_dan": {
-      "tl": "A few bumps along the way—if you choose to date again, take things slowly and let trust build step by step.",
+      "tl": "There are a few bumps along the way. If you choose to date again, go slowly and let trust build.",
       "gt": "Moving slowly is not a drawback; give any new relationship a few seasons before deciding."
      }
     }
@@ -1108,17 +1108,17 @@
   "nguoi": {
    "doc_than": {
     "phoi_ngau": {
-     "ten": "Future partner"
+     "ten": "Your future partner"
     }
    },
    "hen_ho": {
     "phoi_ngau": {
-     "ten": "Current or future partner"
+     "ten": "The person you are seeing"
     }
    },
    "tung_ket_hon": {
     "phoi_ngau": {
-     "ten": "Future companion"
+     "ten": "A future companion"
     }
    },
    "di_hoc": {
@@ -1128,7 +1128,7 @@
    },
    "kinh_doanh": {
     "sep": {
-     "ten": "Key partners and major clients"
+     "ten": "Key business partners and major clients"
     }
    },
    "nghi_huu": {

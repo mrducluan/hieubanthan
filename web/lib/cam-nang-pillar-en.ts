@@ -46,7 +46,7 @@ export const CAM_NANG_PILLAR_EN: Record<string, CamNangPillar> = {
     tomTat: "To read a Zi Wei Dou Shu chart as a whole instead of star by star, start from these five building blocks:",
     muc: [
       { ten: "The 12 palaces", yNghia: "Life, Parents, Fortune, Property, Career, Friends, Travel, Health, Wealth, Children, Spouse and Siblings — each palace stands for one area of life.", href: "/en/zi-wei-dou-shu/palaces" },
-      { ten: "The 14 main stars and their brightness", yNghia: "Two groups led by Zi Wei (6 stars) and Tian Fu (8 stars); each star is bright, favourable, neutral or dim depending on the branch it sits in.", href: "/en/zi-wei-dou-shu/stars" },
+      { ten: "The 14 main stars and their brightness", yNghia: "Two groups led by Zi Wei (6 stars) and Tian Fu (8 stars); each star is bright, favorable, neutral or dim depending on the branch it sits in.", href: "/en/zi-wei-dou-shu/stars" },
       { ten: "The palace and its three partners", yNghia: "A palace is never read alone: it is read with its two trine palaces and the palace opposite, which together give the full context." },
       { ten: "The Four Transformations", yNghia: "Lu, Quan, Ke and Ji follow the heavenly stem of your birth year, of each ten-year period and of each year, and show where opportunity, drive, recognition and friction gather.", href: "/en/zi-wei-dou-shu/four-transformations" },
       { ten: "Ten-year periods and the yearly chart", yNghia: "The ten-year period sets the long rhythm; the yearly and monthly charts show when to push ahead and when to hold steady." },
@@ -104,7 +104,7 @@ export const CAM_NANG_PILLAR_EN: Record<string, CamNangPillar> = {
     tieuDe: "The layers of a home feng shui reading",
     tomTat: "A practical feng shui check does not rest on the front-door direction alone. It combines four layers:",
     muc: [
-      { ten: "Your Kua number and the Eight Mansions", yNghia: "Birth year and sex give your East or West group, with four favourable directions (Sheng Qi, Tian Yi, Yan Nian, Fu Wei) and four weaker ones." },
+      { ten: "Your Kua number and the Eight Mansions", yNghia: "Birth year and sex give your East or West group, with four favorable directions (Sheng Qi, Tian Yi, Yan Nian, Fu Wei) and four weaker ones." },
       { ten: "Flying Stars by period", yNghia: "The exact facing degree of the front door and the building period set a nine-palace star chart (Period 9 runs 2024–2043), showing where energy gathers and where to keep quiet." },
       { ten: "The year's afflicted directions", yNghia: "Tai Sui, Sui Po, the Three Killings, the Five Yellow and the Two Black of the current year, so major digging or renovation avoids those sides.", href: "/en/feng-shui/annual-afflictions" },
       { ten: "Room-by-room signs", yNghia: "What you can see in the home — doors facing each other, a mirror facing the bed, beams, stove next to the sink — each with a no-cost adjustment.", href: "/en/feng-shui/home-signs" },
@@ -158,7 +158,7 @@ export const CAM_NANG_PILLAR_EN: Record<string, CamNangPillar> = {
       { ten: "The three zones", yNghia: "Forehead, nose and cheekbones, mouth and chin — read as the rhythm of early, middle and later life." },
       { ten: "The five features", yNghia: "Ears, eyebrows, eyes, nose and mouth, the main places that show how you listen, your bearing, presence, will and way of speaking.", href: "/en/face-reading/face-areas" },
       { ten: "The 12 face palaces", yNghia: "Areas such as the space between the brows (Life palace) and the nose tip (Wealth palace), each linked to one area of life." },
-      { ten: "Five-element face shapes and care", yNghia: "Recognising Metal, Wood, Water, Fire and Earth face shapes, with everyday care habits — never a medical diagnosis." },
+      { ten: "Five-element face shapes and care", yNghia: "Recognizing Metal, Wood, Water, Fire and Earth face shapes, with everyday care habits — never a medical diagnosis." },
     ],
   },
   "/tarot": {

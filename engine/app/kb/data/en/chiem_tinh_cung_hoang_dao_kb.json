@@ -47,15 +47,15 @@
     "Keen at the start, bored once the work turns routine",
     "Easily impatient with slower people"
    ],
-   "tinh_yeu": "Drawn to people who are direct and lively, with no games. Often the one who makes the first move. The bond lasts longer with a shared project to work on, and when you learn to hear the other person out before answering.",
+   "tinh_yeu": "Drawn to people who are direct and lively, with no games. Often the one who makes the first move. Love lasts longer when you have a shared project and learn to hear the other person out before answering.",
    "cong_viec": "Suits work that needs a start, quick action and clear targets. Loses interest in repetitive tasks; pair up with someone good at seeing things through.",
    "nghe": [
     "sales, opening new markets",
     "sports, coaching",
-    "rescue and incident response",
-    "start-ups, short project management"
+    "rescue and emergency response",
+    "startups, short projects"
    ],
-   "tien_bac": "Earns well when willing to act; tends to spend on impulse. A separate pot you don't touch for three months helps the money stay.",
+   "tien_bac": "Earns well when willing to act; tends to spend on impulse. A separate pot you don't touch for three months helps you hold on to money.",
    "tu_soi": "What did I start with energy lately but have not finished?",
    "viec": [
     "Before a big decision, sleep on it one night before answering.",
@@ -120,7 +120,7 @@
    "hinh_tuong": "the crab",
    "diem_manh": [
     "Looks after people at the right moment without being asked",
-    "Grateful, keeps memories, values family",
+    "Grateful, holds on to memories, values family",
     "Good instincts about people"
    ],
    "diem_mu": [
@@ -182,7 +182,7 @@
     "Fault-finding can turn into criticism",
     "Worries from wanting everything to be right"
    ],
-   "tinh_yeu": "Shows love through practical attention: remembering dates, handling small chores. Needs time to trust. Things feel lighter when you praise more than you correct and accept that your partner is not perfect.",
+   "tinh_yeu": "Shows love through practical attention: remembering dates, handling small chores. Needs time to trust. Things feel lighter when you praise more than you correct and accept that nobody is perfect.",
    "cong_viec": "Suits work that needs accuracy, analysis and process improvement. Does well with clear standards; set a limit on rounds of revision.",
    "nghe": [
     "accounting, auditing, data analysis",
@@ -209,7 +209,7 @@
     "Goes along with others and hides their own view",
     "Avoids conflict and lets problems drag on"
    ],
-   "tinh_yeu": "Wants a true partner to discuss and decide with. Values courtesy and respect. The bond lasts when you dare to say no and state what you want.",
+   "tinh_yeu": "Wants an equal partner to talk things over and decide with. Values courtesy and respect. The bond lasts when you dare to say no and state what you want.",
    "cong_viec": "Suits negotiation, networking, aesthetic work and law. Does well in a cooperative team; set a deadline for every round of weighing options.",
    "nghe": [
     "law, mediation, negotiation",
@@ -263,8 +263,8 @@
     "Tells the truth but forgets how to say it",
     "Dislikes commitment and may walk away when hemmed in"
    ],
-   "tinh_yeu": "Needs a kindred companion to travel, learn and laugh with. Cannot stand being controlled. The bond lasts when both keep their freedom and share a plan to work toward.",
-   "cong_viec": "Suits wide-horizon work: travel, teaching, links across places. Does well with autonomy; pair up with someone good at details.",
+   "tinh_yeu": "Needs a like-minded companion to travel, learn and laugh with. Cannot stand being controlled. The bond lasts when both keep their freedom and share a plan to work toward.",
+   "cong_viec": "Suits work with a wide horizon: travel, teaching, connecting people across places. Does well with autonomy; pair up with someone good at details.",
    "nghe": [
     "travel, aviation, transport",
     "teaching, training, publishing",

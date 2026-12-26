@@ -359,7 +359,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
   // engine đặt câu tóm tắt làm đoạn đầu (cho lời mời SAO-2 + diễn đạt AI) — đã hiện to ở đầu chương, không lặp lại.
   const doan = c.doan.filter((d) => d !== c.tom_tat && !(c.tom_tat && d.length > 20 && c.tom_tat.startsWith(d)));
   // TR-4: chương kể chuyện (Tarot "Câu chuyện các lá kể") đặt lời kể TRƯỚC các hộp — đọc chuyện rồi mới tới điểm tựa / chỗ cần canh.
-  const khoiDoan = (doan.length > 0 || c.van_ai) ? (
+  const vanDoan = (doan.length > 0 || c.van_ai) ? (
     <div className="prose-vn mt-4 space-y-3 text-[0.97rem] leading-relaxed text-fg-muted" data-testid="lg-doan">
       {c.van_ai && !goc
         ? doanCoThuatNgu(c.van_ai.replace(/\n\s*\n/g, "\n\n"), c.thuat_ngu)
@@ -367,6 +367,14 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
           (d) => (d.startsWith(chu("cau_tu_soi_dau")) ? "rounded-xl bg-moon/10 px-4 py-2 text-moon" : ""))}
     </div>
   ) : null;
+  // Bản đồ con số: các đoạn kể lại chính những hộp ngay trên (kèm thêm chi tiết) — gập lại để người đọc không đọc hai lần;
+  // chữ vẫn nằm trong HTML (in, tìm trong trang).
+  const khoiDoan = vanDoan && moDun === "thanso" && (c.hop?.length ?? 0) > 0 ? (
+    <details className="mt-4 rounded-2xl border border-line/80 p-3.5 print:border-0 print:p-0" data-testid="lg-doan-gap">
+      <summary className="vung-cham cursor-pointer text-sm font-medium text-jade">{chu("doan_day_du")}</summary>
+      {vanDoan}
+    </details>
+  ) : vanDoan;
   const idThan = useId();
   const cuoiRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -407,7 +415,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
       {!mo && (
         <button type="button" onClick={doiMo} aria-controls={idThan} aria-expanded={false}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/40 px-4 text-sm font-medium text-gold transition-colors hover:bg-gold/10 print:hidden">
-          {chu("doc_chuong")}{hop.length ? chu("diem_chinh", { so: String(hop.length) }) : ""} <ChevronDown className="size-4" aria-hidden />
+          {chu("doc_chuong")}{hop.length ? chu(hop.length === 1 ? "diem_chinh_1" : "diem_chinh", { so: String(hop.length) }) : ""} <ChevronDown className="size-4" aria-hidden />
         </button>
       )}
       <div id={idThan} className={cn(!mo && "hidden print:block")}>

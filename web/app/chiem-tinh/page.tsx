@@ -59,9 +59,9 @@ export default async function ChiemTinhPage() {
             cap={1}
             nho="Metaphysics · Natal, Transit & Composite Chart"
             lon="Western birth chart & East-West bridge"
-            mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today\u2019s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
+            mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today’s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
           />
-          <div className="mb-8"><TraLoiNhanh en chu={`${t.tra_loi_nhanh.hoi} ${t.tra_loi_nhanh.dap}`} /></div>
+          <div className="mb-8"><TraLoiNhanh en gap={t.tra_loi_nhanh.hoi} chu={t.tra_loi_nhanh.dap} /></div>
           <KhungChiemTinh />
         </div>
       </TrangCongCu>
@@ -82,7 +82,7 @@ export default async function ChiemTinhPage() {
       <DuongDan ds={dd} className="mb-2" />
       <TieuDeMuc cap={1} nho="Huyền học · bản đồ sao" lon={h1} mo_ta={nd.dau.loiDan ?? MAC.loiDan} />
       <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanh chu={TRA_LOI} /></div>
+      <div className="mb-8"><TraLoiNhanh gap="Bản đồ sao ở đây đọc những gì?" chu={TRA_LOI} /></div>
       <KhungChiemTinh />
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-10" />
       <CumKienThucTru tru={DUONG} className="mt-12" />

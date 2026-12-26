@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { dinhNgay, ngayAmEn } from "@/lib/dinh-dang";
 import { GIO_DAI_DIEN_KHONG_BIET, luuHoSo, moTaAm, ngayHopLe, NUOC_NGOAI, HoSo } from "@/lib/hoso";
 import { postJson } from "@/lib/goi-api";
 import { useDanhSachTinh } from "@/lib/dia-ly";
@@ -108,7 +109,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const [gio, setGio] = useState(macDinh?.do_tin_gio === "unknown" ? "" : macDinh?.gio ?? "");
   const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? "exact");
   const [gioiTinh, setGioiTinh] = useState<string>(macDinh?.gioi_tinh ?? "");
-  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? "");
+  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? (en && can === "day_du" ? NUOC_NGOAI : ""));   // bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố
   const [gioMuaHe, setGioMuaHe] = useState(Boolean(macDinh?.gio_mua_he));
   const [utcNoiSinh, setUtcNoiSinh] = useState(typeof macDinh?.utc_noi_sinh === "number" ? String(macDinh.utc_noi_sinh) : "");
   // QTE-2 giai đoạn 0: nước + thành phố nơi sinh (mã thành phố "us-san_jose" hoặc mã vùng IANA khi chọn "Khác").
@@ -137,6 +138,8 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const d = Number(ngay), m = Number(thang), y = Number(nam);
   const duSo = d > 0 && m > 0 && nam.length === 4 && y >= 1900;
   const coTheDoi = duSo && (lich === "am" ? d <= 30 : ngayHopLe(d, m, y));
+  const amChu = (am: KetQuaDoi["am"]) => (en ? `${ngayAmEn(am)} (${doi?.can_chi_nam})` : moTaAm(am, doi?.can_chi_nam));
+  const ngayChu = en && lich === "duong" && coTheDoi ? dinhNgay({ nam: y, thang: m, ngay: d }, "en-us", "day_du") : "";
   const yeuCauDoi = coTheDoi
     ? { chieu: lich === "am" ? "am_sang_duong" : "duong_sang_am", ngay: d, thang: m, nam: y,
         ...(lich === "am" && nhuan ? { nhuan: true } : {}), ...(lich === "am" && lichAm === "trung" ? { lich: "trung" } : {}),
@@ -197,6 +200,8 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
     if (!coTheDoi) return setLoi(g("hs.loi_ngay", { lich: lich === "am" ? g("hs.am") : g("hs.duong") }));
     const khongBietGio = doTin === "unknown";
     if (can === "day_du" && ((!gio && !khongBietGio) || !gioiTinh || !noiSinh)) return setLoi(g("hs.loi_day_du"));
+    // Bản Anh: chọn sẵn "ngoài Việt Nam" nên phải có thành phố (hoặc múi giờ khai tay) — thiếu thì lá số lập nhầm múi giờ.
+    if (en && can === "day_du" && noiSinh === NUOC_NGOAI && !muiGio && utcNoiSinh === "") return setLoi(g("hs.loi_thanh_pho"));
     if (can === "gioi_tinh" && !gioiTinh) return setLoi(g("hs.loi_gioi_tinh"));
     if (can === "day_du" && canVung && !vung) return setLoi(g("hs.loi_vung"));
     setLoi(null);
@@ -245,7 +250,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   function thuHoi() {
     thuHoiDongY();
     setTen(""); setNgay(""); setThang(""); setNam(""); setNhuan(false); setLich("duong"); setLichAm("viet");
-    setTenKhac(""); setGio(""); setDoTin("exact"); setGioiTinh(""); setNoiSinh(""); setGioMuaHe(false); setVung("");
+    setTenKhac(""); setGio(""); setDoTin("exact"); setGioiTinh(""); setNoiSinh(en && can === "day_du" ? NUOC_NGOAI : ""); setGioMuaHe(false); setVung("");
     setUtcNoiSinh(""); setTinhTrang("");
     setMoThem(Boolean(can)); setDoi(null); setLoiDoi(null); setLoi(null);
   }
@@ -306,9 +311,11 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
             {g("hs.thang_nhuan")}
           </label>
         )}
+        {/* Bản Anh: người Mỹ viết tháng trước ngày — đọc lại bằng chữ để thấy ngay khi gõ nhầm thứ tự (6/7 ↔ 7/6). */}
+        {ngayChu && <p className="text-sm text-fg" data-testid="ngay-bang-chu">{ngayChu}</p>}
         <p className="min-h-5 text-xs empty:min-h-0" aria-live="polite" data-testid="doi-lich">
-          {doi && lich === "duong" && <span className="text-fg-muted"><ChuNhan lopNhan="font-bold text-fg" chu={g("hs.doi_am", { am: moTaAm(doi.am, doi.can_chi_nam), ngay: doi.can_chi_ngay, thang: doi.can_chi_thang })} />{doi.lich_mien_nam_utc8 ? g("hs.mien_nam") : g("hs.lich_vn")}</span>}
-          {doi && lich === "am" && <span className="text-fg-muted"><ChuNhan lopNhan="font-bold text-fg" chu={g("hs.doi_duong", { duong: `${doi.duong.ngay}/${doi.duong.thang}/${doi.duong.nam}`, nam: doi.can_chi_nam, ngay: doi.can_chi_ngay })} />{doi.lich_mien_nam_utc8 && g("hs.mien_nam")}{lichAm === "trung" && g("hs.theo_trung")}</span>}
+          {doi && lich === "duong" && <span className="text-fg-muted"><ChuNhan lopNhan="font-bold text-fg" chu={g("hs.doi_am", { am: amChu(doi.am), ngay: doi.can_chi_ngay, thang: doi.can_chi_thang })} />{doi.lich_mien_nam_utc8 ? g("hs.mien_nam") : g("hs.lich_vn")}</span>}
+          {doi && lich === "am" && <span className="text-fg-muted"><ChuNhan lopNhan="font-bold text-fg" chu={g("hs.doi_duong", { duong: en ? dinhNgay(doi.duong, "en-us") : `${doi.duong.ngay}/${doi.duong.thang}/${doi.duong.nam}`, nam: doi.can_chi_nam, ngay: doi.can_chi_ngay })} />{doi.lich_mien_nam_utc8 && g("hs.mien_nam")}{lichAm === "trung" && g("hs.theo_trung")}</span>}
           {loiDoi && lich === "am" && <span className="text-cinnabar">{loiDoi.replace(/^Ngày không tồn tại: /, "")}</span>}
         </p>
         {doi && lich === "am" && !nhuan && doi.thang_nhuan_nam === m && (
@@ -318,8 +325,8 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
         )}
         {doi?.lech_lich_trung && doi.am_trung_quoc && (
           <p className="rounded-lg bg-moon/10 px-3 py-2 text-xs text-fg" data-testid="nhac-lich-trung">
-            <ChuNhan lopNhan="font-bold" chu={g("hs.lech_trung", { viet: moTaAm(doi.am_viet ?? doi.am, doi.can_chi_nam),
-              trung: `${doi.am_trung_quoc.ngay}/${doi.am_trung_quoc.thang}${doi.am_trung_quoc.nhuan ? g("hs.nhuan") : ""}/${doi.am_trung_quoc.nam}` })} />
+            <ChuNhan lopNhan="font-bold" chu={g("hs.lech_trung", { viet: amChu(doi.am_viet ?? doi.am),
+              trung: en ? ngayAmEn(doi.am_trung_quoc) : `${doi.am_trung_quoc.ngay}/${doi.am_trung_quoc.thang}${doi.am_trung_quoc.nhuan ? g("hs.nhuan") : ""}/${doi.am_trung_quoc.nam}` })} />
           </p>
         )}
         {gio >= "23:00" && (

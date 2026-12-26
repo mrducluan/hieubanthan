@@ -512,6 +512,15 @@
     "chua": "Cách hợp lúc này là {nen}: {ly_do}."
    }
   },
+  "kiem_tra": {
+   "ten": "có gì không ổn không",
+   "cau_dau": {
+    "co": "Quẻ không báo chỗ đáng ngại, cứ kiểm lại một lượt cho chắc: {ly_do}.",
+    "dieu_kien": "Có vài chỗ nên hỏi cho rõ rồi hãy đi tiếp: {ly_do}.",
+    "chua_voi": "Nên xem lại kỹ hơn trước khi đi tiếp: {ly_do}.",
+    "chua": "Nên dừng để kiểm lại cho rõ đã: {ly_do}."
+   }
+  },
   "tong_quat": {
    "ten": "thế của việc",
    "cau_dau": {
@@ -690,7 +699,7 @@
   "khong_quyet": "Quẻ không quyết thay bạn; nó cho biết thế của việc lúc này để bạn chọn cách làm.",
   "nguoi_kia_khong_doc": "Quẻ chỉ soi được phần việc giữa bạn và người đó, không đọc được suy nghĩ riêng của người khác.",
   "mot_mot": "Một quẻ một việc: lời này chỉ dành cho {viec}, không mang sang việc khác.",
-  "hai_cach_khac": "Hai cách đọc nhìn hai mặt: lời kinh nói về cách làm cho đúng, cấu trúc quẻ theo ngày tháng nói về thế của việc — khi hai bên chưa cùng chiều, làm theo bên dè dặt hơn.",
+  "hai_cach_khac": "Hai cách đọc nhìn hai mặt: lời kinh nói về cách làm cho đúng, cấu trúc quẻ theo ngày tháng nói về thế của việc — khi hai bên chưa cùng chiều, xem bên nào khớp với việc thật của bạn hơn; chưa rõ thì làm một bước nhỏ trước.",
   "tieu_de_tra_loi": "Câu trả lời cho câu hỏi của bạn",
   "tieu_de_nguoi_kia": "Phía người kia",
   "tieu_de_can_go": "Điều cần gỡ trước",

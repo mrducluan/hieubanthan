@@ -64,7 +64,7 @@
   {
    "loi_doi_thuong": "Bright challenging stars announce friction early so you can prepare; fallen ones creep up quietly and reward regular self-checks.",
    "loi_do_sang": {
-    "sang": "Because this challenging star sits in a bright position, friction tends to surface visibly early on, giving you time to prepare.",
+    "sang": "Because this challenging star is strongly placed here, friction tends to surface visibly early on, giving you time to prepare.",
     "ham": "Because this challenging star sits in a fallen position, friction tends to build quietly below the surface — regular check-ins catch it early."
    },
    "viec_nen_lam": "Make a regular checklist — papers, vehicles, the house — for the area with the difficult point.",
@@ -116,13 +116,13 @@
    "y_goc_tom_tat": "Reading Health Palace stars in isolation has limited value; evaluate the whole chart and find the weakest sector via branch-organ correspondences."
   },
   {
-   "loi_doi_thuong": "In the area with this trait, when trouble comes there is usually someone or something to step in in time — even so, it's worth preparing.",
-   "loi_ro": "When it comes to {mang}, when trouble comes there is usually someone or something to step in in time — even so, it's worth preparing.",
+   "loi_doi_thuong": "In the area with this trait, when trouble comes someone or something usually steps in just in time — even so, it's worth preparing.",
+   "loi_ro": "When it comes to {mang}, when trouble comes someone or something usually steps in just in time — even so, it's worth preparing.",
    "viec_nen_lam": "When something in this area gets hard, ask someone experienced or someone with a say early on instead of carrying it all alone.",
    "y_goc_tom_tat": "Zi Wei carries resolving power: malefics paired with Zi Wei lose sharp edges, and timely help tends to appear in a crunch."
   },
   {
-   "loi_doi_thuong": "Away from familiar places you easily meet influential people who help, but you can also easily feel alone in a new place.",
+   "loi_doi_thuong": "Away from familiar places you tend to meet influential people who help, but you can also easily feel alone in a new place.",
    "viec_nen_lam": "When you move somewhere new, join a group with a shared interest within the first month.",
    "y_goc_tom_tat": "Zi Wei in the Travel Palace brings influential allies away from home, though living far off can feel solitary."
   },
@@ -132,17 +132,17 @@
    "y_goc_tom_tat": "A woman with lone Zi Wei in the Fortune Palace without Zuo Fu or You Bi tends to shoulder emotional weight alone."
   },
   {
-   "loi_doi_thuong": "You suit a role with real decision-making power rather than an empty title; using that power calls for keeping to your standards.",
+   "loi_doi_thuong": "You're well suited to a role with real decision-making power rather than an empty title; using that power calls for keeping to your standards.",
    "viec_nen_lam": "When taking on a new job, ask exactly what you can decide on your own and whom you report to.",
    "y_goc_tom_tat": "Zi Wei with Qi Sha or Hua Quan in the Career Palace signals genuine authority and substantial responsibility."
   },
   {
-   "loi_doi_thuong": "You suit brain work within a system with clear processes: teaching, office work, finance, planning.",
+   "loi_doi_thuong": "You're well suited to brain work within a system with clear processes: teaching, office work, finance, planning.",
    "viec_nen_lam": "Look for a position with a clear career path, where your careful thinking gets recognized.",
    "y_goc_tom_tat": "Tian Ji is a civil-service and advisory star—teachers, analysts, bankers—without innate trouble-dissolving power."
   },
   {
-   "loi_doi_thuong": "You suit work in public view, with discipline and responsibility toward many people, such as public service, legal work or external relations.",
+   "loi_doi_thuong": "You're well suited to work in public view, with discipline and responsibility toward many people, such as public service, legal work or external relations.",
    "viec_nen_lam": "Choose an environment where public credibility is an asset, and protect it through transparency.",
    "y_goc_tom_tat": "Tai Yang is grouped with action-oriented and public-authority careers: defense, law enforcement, judiciary, and diplomacy."
   },
@@ -157,8 +157,8 @@
    "y_goc_tom_tat": "Fallen Tai Yang in the Wealth Palace without Hua Quan or Hua Lu means working nonstop on one's own while struggling to retain profits."
   },
   {
-   "loi_doi_thuong": "In your chart, this trait describes how you experience the men closest to you: your father, your partner, your son.",
-   "loi_ro": "Part of your chart describes how you experience the men closest to you: your father, your partner, your son.",
+   "loi_doi_thuong": "In your chart, this trait describes how you experience the men closest to you, such as a father, a partner or a son.",
+   "loi_ro": "Part of your chart describes how you experience the men closest to you, such as a father, a partner or a son.",
    "viec_nen_lam": "When reading this part, think of each specific person and ask yourself what you expect from them.",
    "y_goc_tom_tat": "In a woman's chart, Tai Yang represents father, husband, and sons."
   },
@@ -194,12 +194,12 @@
   },
   {
    "loi_doi_thuong": "This trait suits both disciplined work and business; business runs more smoothly when your money side also has support, and it's best to keep love and money apart.",
-   "loi_ro": "You suit both disciplined work and business; business runs more smoothly when your money side also has support, and it's best to keep love and money apart.",
+   "loi_ro": "Both disciplined work and business suit you; business runs more smoothly when your money side also has support, and it's best to keep love and money apart.",
    "viec_nen_lam": "Separate your business account from your personal spending from the very start.",
    "y_goc_tom_tat": "Lian Zhen in the Life Palace at Yin or Shen suits operations or commerce; business thrives when Wealth holds Lu, though romance can later drain resources."
   },
   {
-   "loi_doi_thuong": "You suit being in charge of an area of your own and know how to build wealth through discipline.",
+   "loi_doi_thuong": "You're well suited to being in charge of an area of your own and know how to build wealth through discipline.",
    "viec_nen_lam": "Take charge of an area with clear targets so you use this trait well.",
    "viec_ro": "Take charge of an area with clear targets so you put your disciplined work to good use.",
    "y_goc_tom_tat": "Temple or Prosperous Lian Zhen with Qi Sha builds real wealth and commands respect in a domain."
@@ -235,12 +235,12 @@
    "y_goc_tom_tat": "Tian Fu is financially astute, mild-mannered, and diligent, yet strategic beneath a calm exterior."
   },
   {
-   "loi_doi_thuong": "You suit managing and keeping order more than being on the front line where quick decisions and confrontation are needed.",
+   "loi_doi_thuong": "You do better at managing and keeping order than being on the front line where quick decisions and confrontation are needed.",
    "viec_nen_lam": "When choosing work, favor places that need someone to keep things stable and manage resources.",
    "y_goc_tom_tat": "Placing Tian Fu in an aggressive front-line role feels like forcing a round peg into a square hole."
   },
   {
-   "loi_doi_thuong": "You suit a steady income within an organization and keeping your hands clean; what you need to add is a sense of timing, not insisting everything be right at once.",
+   "loi_doi_thuong": "You're well suited to a steady income within an organization and keeping your hands clean; what you need to add is a sense of timing, not insisting everything be right at once.",
    "viec_nen_lam": "When you want to change something at work, break it into small steps quarter by quarter.",
    "y_goc_tom_tat": "Tai Yin is a civil and steady-income star; in leadership it values integrity, though clear judgment and timing matter just as much."
   },
@@ -265,7 +265,7 @@
    "y_goc_tom_tat": "Tian Liang is linked with hospitality and nourishment; in the Career Palace it points to client-facing work and hosting."
   },
   {
-   "loi_doi_thuong": "You suit the role of mediator, keeper of rules, or representative of an organization dealing with the outside.",
+   "loi_doi_thuong": "You're well suited to the role of mediator, keeper of rules, or representative of an organization dealing with the outside.",
    "viec_nen_lam": "Look for a position where your fairness is a central part of the job.",
    "y_goc_tom_tat": "Tian Liang thrives in both civil and institutional arenas with strong integrity; with Hua Quan it leans toward law or diplomacy."
   },
@@ -321,8 +321,8 @@
    "y_goc_tom_tat": "Tan Lang in Zi or Hai (Water palaces) expresses true Peach Blossom magnetism—a classic signature for performers and public figures."
   },
   {
-   "loi_doi_thuong": "In you, this trait leans toward authority and decisiveness rather than romance; you suit leading a team.",
-   "loi_ro": "Your pull leans toward authority and decisiveness rather than romance; you suit leading a team.",
+   "loi_doi_thuong": "In you, this trait leans toward authority and decisiveness rather than romance; leading a team suits you.",
+   "loi_ro": "Your pull leans toward authority and decisiveness rather than romance; leading a team suits you.",
    "viec_nen_lam": "Take on the team-lead role for a project with a clear deadline to test yourself.",
    "y_goc_tom_tat": "Tan Lang in Wu shifts from romance to martial command, carrying presence and leadership authority."
   },
@@ -422,7 +422,7 @@
    "y_goc_tom_tat": "Years meeting Tian Yue or Tian Kui bring notice and backing from senior figures even without natal Hua Quan."
   },
   {
-   "loi_doi_thuong": "You advance quickly through expertise and suit management in a corporate setting.",
+   "loi_doi_thuong": "You advance quickly through expertise and do well in management in a corporate setting.",
    "viec_nen_lam": "Choose a company where promotion follows ability, not seniority.",
    "y_goc_tom_tat": "Tian Kui and Tian Yue in the Travel Palace favor technical specialists and managers in private enterprises."
   },
@@ -494,7 +494,7 @@
    "y_goc_tom_tat": "Zi Wei and Tian Fu flanking the Life Palace bring backing from influential mentors and leaders."
   },
   {
-   "loi_doi_thuong": "You easily go along with those around you, especially when they sound certain; many troubles come from not stopping to think again.",
+   "loi_doi_thuong": "You can easily go along with those around you, especially when they sound certain; many troubles come from not stopping to think again.",
    "viec_nen_lam": "For important advice, promise an answer the next day.",
    "y_goc_tom_tat": "Qing Yang and Tuo Luo flanking the Life Palace point less to lifelong enemies and more to being easily swayed; recognizing this cuts friction."
   },
@@ -534,7 +534,7 @@
    "y_goc_tom_tat": "An annual cycle entering the Travel Palace signals movement and change even without Tian Ma."
   },
   {
-   "loi_doi_thuong": "You suit being your own boss or running a business: both decisive and good with money.",
+   "loi_doi_thuong": "Being your own boss or running a business suits you: both decisive and good with money.",
    "viec_nen_lam": "Start with a small model you decide on entirely yourself, then expand.",
    "y_goc_tom_tat": "Hua Quan meeting Hua Lu in the Wealth Palace points toward entrepreneurship and running one's own operation."
   },
@@ -570,7 +570,7 @@
    "y_goc_tom_tat": "An empty Career Palace with Di Jie favors unconventional or private paths over rigid bureaucracy."
   },
   {
-   "loi_doi_thuong": "If you do business, you suit being at the head with your siblings contributing like shareholders, rather than partnering with outside friends.",
+   "loi_doi_thuong": "If you do business, you do best at the head with your siblings contributing like shareholders, rather than partnering with outside friends.",
    "viec_nen_lam": "Put each person's contribution and profit share in writing, even with siblings.",
    "y_goc_tom_tat": "Hua Quan and Hua Lu in the Life Palace with a strong Siblings Palace favor partnering with family rather than casual friends."
   },
@@ -657,7 +657,7 @@
   {
    "loi_doi_thuong": "Your partner is capable and well liked; their help is a strength of your family.",
    "viec_nen_lam": "Acknowledge the work your partner does and let them take the lead on things they're good at.",
-   "loi_nguoi_ay": "Their chart sketches a capable, well-liked partner; helping each other is the two of you's strength.",
+   "loi_nguoi_ay": "Their chart sketches a capable, well-liked partner; helping each other is your strength as a couple.",
    "viec_nguoi_ay": "Acknowledge the work each of you does and let each take the lead on things they're good at.",
    "y_goc_tom_tat": "Zi Wei with Zuo Fu and You Bi in the Spouse Palace points to an accomplished, supportive spouse."
   },
@@ -702,12 +702,12 @@
    "y_goc_tom_tat": "Tian Ma with Di Jie in the Friends Palace means running around for others with heavy effort and thin reward."
   },
   {
-   "loi_doi_thuong": "In partnerships, you suit putting in capital or providing expertise while a capable friend runs the day-to-day.",
+   "loi_doi_thuong": "In partnerships, your best role is putting in capital or expertise while a capable friend runs the day-to-day.",
    "viec_nen_lam": "Put each person's voting rights in writing before investing.",
    "y_goc_tom_tat": "Strong natal Lu with Hua Quan in the Friends Palace fits partnering where a capable friend leads and you execute."
   },
   {
-   "loi_doi_thuong": "You suit the role of running things, while capital usually comes from well-off friends.",
+   "loi_doi_thuong": "You're well suited to the role of running things, while capital usually comes from well-off friends.",
    "viec_nen_lam": "Report on money regularly to those who put in capital, even if they don't ask.",
    "y_goc_tom_tat": "Hua Quan in Life with wealth stars in the Friends Palace means peers bring capital while you run the show."
   },
@@ -733,7 +733,7 @@
    "y_goc_tom_tat": "Zi Wei, Tian Fu, and auspicious stars in the Property Palace favor accumulating real estate steadily over time."
   },
   {
-   "loi_doi_thuong": "You suit working and having your own income all your life; long breaks in work can leave you feeling lost.",
+   "loi_doi_thuong": "It suits you to keep working and having your own income all your life; long breaks in work can leave you feeling lost.",
    "viec_nen_lam": "If you have to stop for a while, keep a small piece of work going so you don't lose the thread of your trade.",
    "y_goc_tom_tat": "Body Palace in Wealth favors continuous career engagement rather than long gaps away from earning."
   },
@@ -753,7 +753,7 @@
    "y_goc_tom_tat": "Hua Ke without Hua Quan excels as a specialist, strategist, or advisor rather than a hard-charging commander."
   },
   {
-   "loi_doi_thuong": "You have both expertise and the ability to run things; you suit heading a specialist department.",
+   "loi_doi_thuong": "You have both expertise and the ability to run things; heading a specialist department would suit you.",
    "viec_nen_lam": "Learn people-management skills to go from expert to manager.",
    "y_goc_tom_tat": "Hua Ke paired with Hua Quan elevates a specialist from solo practitioner to department head or director."
   },
@@ -764,7 +764,7 @@
    "y_goc_tom_tat": "For entrepreneurs, Hua Ke represents brand reputation and public trust rather than academic exams."
   },
   {
-   "loi_doi_thuong": "You earn through your own expertise and suit licensed independent professions.",
+   "loi_doi_thuong": "You earn through your own expertise and do well in licensed independent professions.",
    "viec_nen_lam": "Alongside your main work, take on teaching or writing about your field — it brings in clients and keeps your skills sharp.",
    "y_goc_tom_tat": "Earning Lu through Ke means monetizing expertise—teaching or publishing both sharpens skill and attracts clients."
   },
@@ -835,7 +835,7 @@
    "y_goc_tom_tat": "Hong Luan in the Parents Palace points to marriage influenced by family introductions and often occurring earlier."
   },
   {
-   "loi_doi_thuong": "Children are likely to be something the two of you discuss early, and they weigh heavily on the decision to marry.",
+   "loi_doi_thuong": "Whether to have children is likely to come up early between the two of you, and it weighs heavily on any decision to marry.",
    "viec_nen_lam": "Talk with the person about children and family plans early on.",
    "y_goc_tom_tat": "Hong Luan in the Children Palace often links marriage closely with starting a family."
   },
@@ -1016,7 +1016,7 @@
    "y_goc_tom_tat": "A 10-year Major Period entering the Health Palace places physical well-being and lifestyle habits center stage."
   },
   {
-   "loi_doi_thuong": "Old medical books hold that long-running worry drains your strength, especially the breathing and digestion; letting your mind rest is also caring for your body — this is not a substitute for a doctor.",
+   "loi_doi_thuong": "Long-running worry drains your strength: old medical books say it affects breathing and digestion most; letting your mind rest is also caring for your body — this is not a substitute for a doctor.",
    "viec_nen_lam": "Each day keep a stretch free of work thoughts, like walking or gardening, and see a doctor if tiredness lasts.",
    "y_goc_tom_tat": "Classical medicine notes that prolonged grief strains the lungs while chronic overthinking wears down digestion."
   },

@@ -41,7 +41,7 @@ export const CHU_CHAN_DUNG_UI = {
   // D3 — khối "Hai lá số giống và khác ở đâu" trên /tu-vi, /bat-tu
   "hl.eyebrow": m(T, "Tử vi và Bát tự của bạn", "Your Zi Wei and BaZi charts"),
   "hl.tieu_de": m(T, "Hai lá số giống và khác ở đâu?", "Where do your two charts agree and differ?"),
-  "hl.tom": m(T, "Hai lá số cùng mức ở {cung} mảng, nhìn khác nhau ở {khac} mảng.", "The two charts give the same level in {cung} areas and differ in {khac}."),
+  "hl.tom": m(T, "Hai lá số cùng mức ở {cung} mảng, nhìn khác nhau ở {khac} mảng.", "Areas where both charts give the same level: {cung}. Areas where they differ: {khac}."),
   "hl.vi_sao": m(T, "Khác nhau không có nghĩa là một bên sai: Tử vi nhìn hoàn cảnh quanh bạn (việc, tiền, nhà, người), Bát tự nhìn sức của chính bạn.", "A difference does not mean one is wrong: Zi Wei looks at the circumstances around you (work, money, home, people); BaZi looks at your own strength."),
   "hl.cung": m(T, "cùng thấy", "agree"),
   "hl.khac": m(T, "nhìn khác nhau", "different sides"),

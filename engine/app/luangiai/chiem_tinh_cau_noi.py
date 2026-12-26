@@ -251,7 +251,7 @@ def lap(*, ngay_sinh: dt.date, gio_sinh: str | None, gioi_tinh: str, noi_sinh: s
             cung_he = [k["he"][he] for he in ("tuvi", "battu") if md.get(he) == mt]
             khac = [k["xen_khac"].format(he=k["he"][he], muc=kh.nhan_muc(md[he]).lower())
                     for he in ("tuvi", "battu") if md.get(he) and md.get(he) != mt]
-            ghep = k["xen_ghep"].format(muc=kh.nhan_muc(mt).lower(), cung=danh_sach(cung_he), khac=danh_sach(khac))
+            ghep = k["xen_ghep" if cung_he else "xen_ghep_rieng"].format(muc=kh.nhan_muc(mt).lower(), cung=danh_sach(cung_he), khac=danh_sach(khac))
         ds.append({
             "ma": truc,
             "ten": kt["ten"],

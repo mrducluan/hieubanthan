@@ -173,7 +173,7 @@ VIEC_EN: list[tuple[str, str, str, list[str]]] = [
     ("mua_ban", "buying or selling something big", "tien_bac", [r"buy(ing)? (a )?(house|home|car|apartment|flat|condo)", r"sell(ing)? (my |the )?(house|home|car|apartment|flat)", r"put (an )?offer on", r"down payment"]),
     ("tiet_kiem", "saving and keeping money", "tien_bac", [r"sav(e|ing|ings)", r"budget(ing)?", r"spending", r"emergency fund", r"keep my money"]),
     ("to_tinh", "telling someone how you feel", "tinh_cam", [r"confess", r"tell (him|her|them) (how i feel|i love|i like)", r"ask (him|her|them) out", r"make a move", r"express my feelings"]),
-    ("quay_lai", "getting back with an ex", "tinh_cam", [r"get(ting)? back (together|with)", r"my ex", r"reconcil(e|iation)", r"second chance", r"rekindle"]),
+    ("quay_lai", "getting back with an ex", "tinh_cam", [r"get(ting)? back (together|with)", r"my ex", r"(come|comes|coming) back( to me)?", r"wants? me back", r"back together", r"reconcil(e|iation)", r"second chance", r"rekindle"]),
     ("chia_tay", "ending a relationship", "tinh_cam", [r"break(ing)? up", r"breakup", r"end (this|the|my) relationship", r"leave (him|her|them)", r"divorce", r"separate", r"let (him|her|them) go", r"walk away from (him|her)"]),
     ("ket_hon", "moving toward marriage", "tinh_cam", [r"marr(y|iage|ied)", r"propos(e|al)", r"engag(ed|ement)", r"wedding", r"move in together"]),
     ("hen_ho", "starting a relationship", "tinh_cam", [r"dat(e|ing)", r"find(ing)? (love|someone|a partner)", r"meet someone", r"new relationship", r"single", r"fall(ing)? in love", r"soulmate"]),

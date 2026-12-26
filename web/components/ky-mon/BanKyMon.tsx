@@ -379,7 +379,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 <button type="button" aria-current={dang ? "time" : undefined} data-muc={g.muc}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: g.muc }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}
                   className={cn("w-full rounded-xl border p-2.5 text-left text-sm transition", MAU[g.muc].o, dang && "ring-2 ring-gold")}>
-                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi)}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi).replace(/ \(.*\)$/, "")}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
                   <span className={cn("mt-1 block text-xs leading-snug", MAU[g.muc].chu)}>
                     {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(", ") : g.luu_y[0] ?? g.muc_nhan}
                   </span>

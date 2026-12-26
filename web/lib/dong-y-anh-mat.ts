@@ -81,6 +81,6 @@ export function ngayDongYAnhMat(d: DongYAnhMat | null | undefined, ngonNgu: "vi"
   const t = new Date(d.luc);
   // EN-ALL GĐ 8: bản Anh ngày kiểu Anh (16 Nov 2026); bản Việt giữ dd/mm/yyyy như cũ.
   if (Number.isNaN(t.getTime())) return null;
-  return ngonNgu === "en" ? t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+  return ngonNgu === "en" ? t.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })
     : t.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
 }

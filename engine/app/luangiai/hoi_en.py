@@ -223,7 +223,7 @@ def _so_phan(m: dict) -> tuple[str, str, str] | None:
                     L("tsq.sp.can_duoc", "nói rõ điều bạn cần: {x}", x=_thuong(_cham(m["can_duoc"]))) if m.get("can_duoc") else "")
         dm = (m.get("diem_mu") or [""])[0]
         return (L("tsq.sp.tong_quan", "với số chủ đạo {so}, {x}", so=so, x=_thuong(_cham(md.cau(m.get("chan_dung"))))),
-                dm, m.get("khi_cang_thang", ""))
+                dm, "")   # nét khi căng thẳng KHÔNG phải việc nên làm
     if l == "thu_thach":
         return (L("tsq.sp.thu_thach", "thử thách chính của bạn là số {so} ({mo_ta}): {x}", so=m["so"],
                   mo_ta=_thuong(_cham(m["mo_ta"])), x=_thuong(_cham(md.cau(m["y_nghia"])))), "", m.get("cach_vuot", ""))

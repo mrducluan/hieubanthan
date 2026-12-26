@@ -529,14 +529,15 @@ def _chuong_ben_trong(pt: dict, tb: dict) -> dict:
         bota, thoth = (tp.get("bota") or {}).get("loi"), (tp.get("thoth") or {}).get("loi")
         if not bota:
             # bản phủ ngôn ngữ chưa có lời B.O.T.A. → soi bằng câu tự hỏi + nghĩa ngược (mặt tối) của chính lá
-            bota, thoth = l["cau_tu_soi"], ""
+            bota, thoth = _tu_soi_la(l, v["nguoc"]), ""
         mat_toi = thoth.split("mặt tối là")[-1].strip().rstrip(".") if thoth and "mặt tối là" in thoth else ""
         noi_dung = bota + (L("tarot.bt.mat_toi", " Mặt tối của lá này: {mat_toi}.", mat_toi=mat_toi) if mat_toi else "")
         hop.append(kh.hop("cot_loi", L("tarot.bt.tieu_de", "{vt}: {ten} soi nếp nghĩ nào", vt=tb['vi_tri'][i]['ten'], ten=_ten_khong_the(l['ten'])), noi_dung,
                           can_cu=[x for x in (f"B.O.T.A. (Paul Foster Case): {bota}" if tp.get("bota") else None, f"Thoth / Golden Dawn: {thoth}" if thoth else None) if x] or _can_cu_phai(l)[:1],
                           ma=kh.ma_mau(MO_DUN, "ben_trong", l["id"], "n" if v["nguoc"] else "x"), phai="bota", la=_tom_la(l, v["nguoc"]), cau_tu_soi=_tu_soi_la(l, v["nguoc"])))
     tt = _la(pt["vi_tri"][tb["trong_tam"]]["id"])
-    return kh.chuong("ben_trong", c["tieu_de"], [str(kb.mau("ben_trong_mo"))], hop=hop, cau_hoi=c["cau_hoi"], cau_tu_soi=tt["cau_tu_soi"])
+    return kh.chuong("ben_trong", c["tieu_de"], [str(kb.mau("ben_trong_mo"))], hop=hop, cau_hoi=c["cau_hoi"],
+                     cau_tu_soi=_tu_soi_la(tt, pt["vi_tri"][tb["trong_tam"]]["nguoc"]))
 
 
 def _chuong_thoi_diem(pt: dict, tb: dict, ngay_xem: dt.date) -> dict:
@@ -740,7 +741,7 @@ def _la_viet() -> bool:
     return ngon_ngu.la_viet()
 
 
-_NHAN_CO_KHONG = re.compile(r"^(Nghiêng về (có|không)|Có điều kiện|Chưa nên vội|Leans? (yes|no)|Lean (yes|no)|Conditional|Not yet)[^:.]{0,12}:\s*",
+_NHAN_CO_KHONG = re.compile(r"^(Nghiêng về (có|không)|Có điều kiện|Chưa nên vội|Leans? (yes|no)|Conditional|Not yet|Yes|No|Possibly|Maybe)[^:.]{0,40}:\s*",
                             re.IGNORECASE)
 
 
@@ -782,6 +783,10 @@ def _hop_phia_ban(hop0: dict, V: list[dict], vt: list[dict], lv: str | None, vie
                L("tarot.tla.phia_ban_chu_y", "Trong {viec}, lá bài chỉ ra điều bạn đang có và chỗ bạn cần canh.", viec=viec))
     nd = " ".join([cau_dau, L("tarot.tla.diem_sang", "Điểm sáng: {loi}.", loi=loi(sang)),
                    L("tarot.tla.cho_can_canh", "Chỗ cần canh: {loi}.", loi=loi(canh))])
+    if diem[calc.nghieng_la(V[canh]["id"], V[canh]["nguoc"])] > 0:
+        # mọi lá đều thuận: không gọi một lá thuận là "chỗ cần canh"
+        nd = " ".join([cau_dau, L("tarot.tla.diem_sang", "Điểm sáng: {loi}.", loi=loi(sang)),
+                       L("tarot.tla.khong_la_vuong", "Không lá nào ở đây nghiêng về phía vướng; việc còn lại là làm đều những điều bạn đang có.")])
     h = {**hop0, "tieu_de": L("tarot.tla.tieu_de_phia_ban", "Phía bạn"), "noi_dung": nd, "muc": None}
     return h, cau_dau
 
@@ -833,6 +838,10 @@ def tra_loi_cau(pt: dict, tb: dict, hc: dict, ngay_xem: dt.date) -> dict:
         ngi = calc.nghieng_la(l["id"], V[i]["nguoc"])
         if hc.get("_phia_ban"):                 # CY-2: câu "phía bạn" không mang nhãn có / không của từng lá
             tl = _NHAN_CO_KHONG.sub("", tl)
+        # lá thuận ở vị trí trở ngại: chính nét tốt ấy đang bị chặn, chậm hoặc dùng quá tay — không đọc như một lời "có"
+        if vt[i]["ma"] == "dieu_can" and ngi == "tien":
+            tl = L("tarot.tla.la_tot_can", "Lá này vốn thuận, nên ở vị trí này hãy đọc là: chính nét tốt của nó đang bị chặn, đến chậm hoặc dùng quá tay.")\
+                + " " + _NHAN_CO_KHONG.sub("", tl)
         lvt = _bo_ve_trung(lvt, _viec_la(l, V[i]["nguoc"]))
         than = tl + ((" " + L("tarot.trong_chuyen", "Trong chuyện {lv}: {loi}", lv=_ten_lv(lv), loi=lvt)) if lvt else "")
         return kh.hop(ep_loai or _LOAI_NG[ngi], f"{nhan or vt[i]['ten']}: {_ten(l, V[i]['nguoc'])}", than, huong_xu_ly=_viec_la(l, V[i]["nguoc"]),
@@ -1228,7 +1237,9 @@ def bo_bai() -> dict:
 
 # ------------------------------------------------------------------ hỏi đáp
 _NGUOC = re.compile(r"(?<![a-z])(nguoc|reversed|dao nguoc|lon nguoc)(?![a-z])")
-_LA_THU = re.compile(r"(?:la|vi tri) (?:thu |so )?(\d{1,2})")
+_LA_THU = re.compile(r"(?:la|vi tri|card|position)(?: number| no)? (?:thu |so )?(\d{1,2})(?!\d)|(?<!\d)(\d{1,2})(?:st|nd|rd|th) (?:card|position)")
+_THU_TU_EN = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+_LA_THU_CHU = re.compile(rf"\b({'|'.join(_THU_TU_EN)}) (?:card|position)\b")
 _VI_TRI_TU = {"ket qua": "kha_nang", "kha nang": "kha_nang", "tuong lai": "sap_toi", "sap toi": "sap_toi", "dieu can": "dieu_can", "can tro": "dieu_can",
               "loi khuyen": "loi_khuyen", "qua khu": "qua_khu", "goc re": "goc_re", "hien tai": "hien_tai", "tam diem": "tam_diem", "hy vong": "hy_vong_noi_lo", "noi lo": "hy_vong_noi_lo",
               # QTE: tên vị trí tiếng Anh (chỉ xét khi có trải bài vừa rút)
@@ -1260,13 +1271,13 @@ def _tra_loi_la(l: dict, nguoc: bool, linh_vuc: str | None, vi_tri: dict | None 
         if linh_vuc == "suc_khoe":
             van += " " + L("an_toan.suc_khoe_nhac", "Đây là lời nhắc nhịp sống, không thay lời bác sĩ.")
     viec = ((l.get("viec_lv") or {}).get("n" if nguoc else "x") or {}).get(linh_vuc) if linh_vuc else None
-    van += " " + L("tarot.hoi.viec", "Việc nên làm: {viec}", viec=viec or l['viec'])
+    van += " " + L("tarot.hoi.viec", "Việc nên làm: {viec}", viec=viec or _viec_la(l, nguoc))
     hoi_tiep = [L("tarot.hoi.tiep_chieu", "{ten} {chieu} nghĩa là gì?", ten=_ten_khong_the(l['ten']), chieu=L("tarot.xuoi", "xuôi") if nguoc else L("tarot.nguoc", "ngược"))]
     for lv in ("tinh_cam", "cong_viec", "tien_bac"):
         if lv != linh_vuc:
             hoi_tiep.append(L("tarot.hoi.tiep_lv", "{ten} trong {lv} thì sao?", ten=_ten_khong_the(l['ten']), lv=_ten_lv(lv)))
     return {"cau_tra_loi": van, "can_cu": [L("tarot.can_cu.hinh", "Hình (Waite): {hinh}", hinh=l['hinh_anh']), *_can_cu_phai(l)], "hoi_tiep": hoi_tiep[:3], "xu_ly": "vi_tri" if vi_tri else "nghia_la",
-            "la": l["id"], "nguoc": nguoc, "linh_vuc": linh_vuc, "ten_la": l["ten"], "cau_tu_soi": l["cau_tu_soi"]}
+            "la": l["id"], "nguoc": nguoc, "linh_vuc": linh_vuc, "ten_la": l["ten"], "cau_tu_soi": _tu_soi_la(l, nguoc)}
 
 
 _LO_DOI = re.compile(r"(?<!\w)(?:(?:nguoi yeu|ny|chong|vo|ban trai|ban gai|anh ay|co ay|partner|husband|wife|boyfriend|girlfriend|"
@@ -1318,7 +1329,8 @@ def _hoi(cau: str, *, trai_bai: str | None = None, la: list[dict] | None = None,
                   linh_vuc=linh_vuc or ("tien_bac" if m_lo == "hop_tac" else "tinh_cam"),
                   hoi_tiep=[L("tarot.hoi.tiep_qh1", "Tôi nên làm gì với mối quan hệ này?"), L("tarot.hoi.tiep_qh2", "Lá nào nói về chuyện tin nhau?")])
         return kq
-    if chung.co(t, kb.tu_khoa("nguoi_khac")):
+    from app.luangiai import tarot_cau_hoi  # noqa: PLC0415
+    if chung.co(t, kb.tu_khoa("nguoi_khac")) or (not _la_viet() and not _tim_la(t)[0] and tarot_cau_hoi.y_dinh(f" {t} ") == "nguoi_khac"):
         kq.update(cau_tra_loi=str(kb.mau("hoi", "nguoi_khac")), xu_ly="nguoi_khac", linh_vuc=linh_vuc,
                   hoi_tiep=[L("tarot.hoi.tiep_qh1", "Tôi nên làm gì với mối quan hệ này?"), L("tarot.hoi.tiep_qh2", "Lá nào nói về chuyện tin nhau?")])
         return kq
@@ -1335,11 +1347,14 @@ def _hoi(cau: str, *, trai_bai: str | None = None, la: list[dict] | None = None,
     if tb and ds and not ma_la:
         m = _LA_THU.search(con)
         vt_ma = next((v for k, v in _VI_TRI_TU.items() if k in con), None)
-        i = None
-        if m and 1 <= int(m.group(1)) <= len(ds):
-            i = int(m.group(1)) - 1
+        i, thay = None, False
+        mc = _LA_THU_CHU.search(con)
+        thu = int(m.group(1) or m.group(2)) if m else _THU_TU_EN[mc.group(1)] if mc else 0
+        if 1 <= thu <= len(ds):
+            i = thu - 1
         elif vt_ma:
             i = next((j for j, v in enumerate(tb["vi_tri"]) if v["ma"] == vt_ma), None)
+            thay = i is None            # trải bài không có đúng vị trí ấy — nói rõ khi phải đọc lá gần nhất
             if i is None and vt_ma == "kha_nang" and tb.get("thoi_diem"):
                 i = tb["thoi_diem"][-1]
             if i is None and vt_ma == "sap_toi" and tb.get("thoi_diem"):
@@ -1348,6 +1363,9 @@ def _hoi(cau: str, *, trai_bai: str | None = None, la: list[dict] | None = None,
             l = _la(ds[i]["id"])
             kq.update(_tra_loi_la(l, ds[i]["nguoc"], linh_vuc, tb["vi_tri"][i]))
             kq["vi_tri"] = i
+            if thay and not _la_viet():
+                kq["cau_tra_loi"] = L("tarot.hoi.khong_vi_tri", "Trải bài này không có đúng vị trí bạn hỏi; vị trí gần nhất là '{vt}'. ",
+                                      vt=tb["vi_tri"][i]["ten"]) + kq["cau_tra_loi"]
             return kq
     if ma_la:
         l = _la(ma_la)

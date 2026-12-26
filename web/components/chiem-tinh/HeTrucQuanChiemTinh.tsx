@@ -338,7 +338,7 @@ export function HeTrucQuanChiemTinh({
             <div className="grid gap-1.5 text-xs font-semibold uppercase tracking-wider text-fg-faint" style={COT_NGUYEN_TO}>
               <span />
               {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
-                <span key={pc} className="px-1">{en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi}</span>
+                <span key={pc} className="min-w-0 px-1">{(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).split(" (")[0]}<span className="hidden sm:inline"> {(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).replace(/^[^(]*/, "")}</span></span>
               ))}
             </div>
             {maTranNguyenTo.map((hang, idx) => {
@@ -513,7 +513,7 @@ export function HeTrucQuanChiemTinh({
                             style={{ background: `color-mix(in srgb, ${MAU_GOC[g.tinh_chat]} ${Math.round(Math.max(10, 48 - g.sai_so * 7))}%, transparent)` }}
                           >
                             <span>{kh.ky}</span>
-                            <span className="mt-0.5 font-normal tabular-nums opacity-90" style={{ fontSize: 8.5 }}>{String(g.sai_so).replace(".", ",")}</span>
+                            <span className="mt-0.5 font-normal tabular-nums opacity-90" style={{ fontSize: 8.5 }}>{en ? g.sai_so : String(g.sai_so).replace(".", ",")}</span>
                           </button>
                         </td>
                       );

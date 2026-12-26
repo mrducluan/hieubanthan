@@ -25,7 +25,10 @@ from enum import Enum
 # 0.1.8 (Q5, 2026-11-12): bảng hỷ / kỵ cách cục Bát tự (dụng thần cách 2) sửa theo nguyên văn Tử Bình Chân Thuyên — Thất Sát,
 # Chính Ấn, Thiên Ấn; đổi mức chương / đại vận ở khoảng 3 % lá số. Tứ trụ không đổi.
 # 0.1.10 (Gói 1A-Plus): Thế quái Huyền Không sao 5 nhập trung giữ nguyên 5 theo Thẩm Thị Huyền Không Học (FS_SS1_CHART_P134).
-ENGINE_VERSION = "0.1.12"  # MASTER-1: bàn Huyền Không thế quái không còn bị gọi nhầm là "Song tinh đáo toạ" khi hai sao đương vận không về toạ
+# 0.1.12 (MASTER-1): bàn Huyền Không thế quái không còn bị gọi nhầm là "Song tinh đáo toạ" khi hai sao đương vận không về toạ.
+# 0.1.13 (EN-AUDIT): "tên gọi" của họ tên phương Tây (tên đứng trước, vd "Daniel James Carter") lấy tiếng ĐẦU thay tiếng cuối
+# → số tên gọi Chaldea và số Tư duy lý trí đổi cho các tên ấy; họ tên Việt không đổi.
+ENGINE_VERSION = "0.1.13"
 
 
 # ---------------------------------------------------------------------------

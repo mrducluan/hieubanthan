@@ -221,7 +221,7 @@ export function loiSolarReturn(
   if (Number.isNaN(t.getTime())) return "";
   const vnMay = !tz || tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon";
   const fmtEn = (d: Date) => {
-    const o = (z: string) => new Intl.DateTimeFormat("en-GB", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
+    const o = (z: string) => new Intl.DateTimeFormat("en-US", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
     return tz ? `${o(tz)} (your local time; ${o("UTC")} UTC)` : `${o("UTC")} UTC`;
   };
   const fmtViTz = (d: Date, z: string) => {
@@ -313,6 +313,9 @@ export function KhungChiemTinh() {
   const [vaoSyn, setVaoSyn] = useState<{ a: NguoiThe; b: NguoiThe } | null>(null);
 
   useEffect(() => { if (window.location.hash === "#hop-doi") setTab("hop_doi"); }, []);
+  // Máy chậm: gõ ngày / giờ trước khi trang chạy xong thì giá trị bị xoá im lặng, nút "Lập bản đồ" tắt mãi → khoá ô tới lúc sẵn sàng.
+  const [sanSang, setSanSang] = useState(false);
+  useEffect(() => setSanSang(true), []);
   // Gate 1: bắt đầu đọc khi bản đồ sao hiện; "đọc xong" + góp ý + lối đi tiếp ở cuối khung (CuoiBaiDoc).
   useBatDauDoc("chiem_tinh", Boolean(kq?.hanh_tinh));
 
@@ -519,6 +522,7 @@ export function KhungChiemTinh() {
               id="ct-ngay-sinh"
               data-testid="ct-ngay-sinh"
               type="date"
+              disabled={!sanSang}
               value={ngaySinh}
               onChange={(e) => setNgaySinh(e.target.value)}
               required
@@ -531,6 +535,7 @@ export function KhungChiemTinh() {
               id="ct-gio-sinh"
               data-testid="ct-gio-sinh"
               type="time"
+              disabled={!sanSang}
               value={gioSinh}
               onChange={(e) => setGioSinh(e.target.value)}
               aria-describedby="ct-gio-goi-y"

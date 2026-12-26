@@ -175,7 +175,7 @@
    "tinh_cach": "generous, quick to spot opportunities, good with people",
    "khi_nhieu": "spends freely, speculates, amorous",
    "khi_thieu": "misses opportunities",
-   "nam": "money, father, partner/wife",
+   "nam": "money, father, partner",
    "nu": "money, father",
    "cau_tu_soi": "Which opportunities do you chase for gain, and which because you enjoy them?"
   },
@@ -184,7 +184,7 @@
    "tinh_cach": "thrifty, practical, keeps their word",
    "khi_nhieu": "tight-fisted, too focused on the practical",
    "khi_thieu": "struggles to keep money",
-   "nam": "wife, salary",
+   "nam": "partner (traditionally the wife), salary",
    "nu": "salary",
    "cau_tu_soi": "Do you save to feel safe, or to live?"
   },
@@ -194,7 +194,7 @@
    "khi_nhieu": "hot-tempered, weighed down by pressure, prone to clashes",
    "khi_thieu": "lacks the drive to push through difficulty",
    "nam": "sons, pressure at work",
-   "nu": "partner/husband, pressure",
+   "nu": "partner, pressure",
    "cau_tu_soi": "Which pressure is helping you grow, and which is just wearing you down?"
   },
   "Chính Quan": {
@@ -203,7 +203,7 @@
    "khi_nhieu": "boxed in, afraid of mistakes, rigid",
    "khi_thieu": "lacks discipline",
    "nam": "daughters, position",
-   "nu": "husband, position",
+   "nu": "partner (traditionally the husband), position",
    "cau_tu_soi": "Which rules do you keep because you believe in them, and which out of fear?"
   },
   "Thiên Ấn": {
@@ -336,25 +336,25 @@
   "can_la_so": "To read a BaZi chart you need your date of birth, time of birth, sex and place of birth (a province in Vietnam, or a country abroad with its time zone). The birth time matters: the hour pillar, and the month pillar if you were born close to a solar term, depend on it; without the time you can still read the six characters of the year, month and day.",
   "nguoi_khac": "This question asks about someone else's BaZi chart. That needs their date and time of birth and their consent. If you like, ask instead about how you yourself handle that relationship.",
   "hop": "Comparing two BaZi charts needs the full date and time of birth for both people (and the other person's consent). The system only describes how the Five Elements on each side support or clash with each other — it does not rule 'compatible/incompatible' and does not rely on the Day Stem alone.",
-  "con": "Reading your child's BaZi chart needs the baby's date and time of birth. The system does not choose a birth time or a name based on the Five Elements — those choices should rest on the health of mother and baby and on what your family wants.",
-  "sinh_con_tuoi": "Whether to have a child, in which year, boy or girl, is a matter for your body and your doctor — the Four Pillars cannot decide it. Folk custom compares a child's age sign with the parents' using the Three Harmonies / Six Clashes (a custom, not a BaZi calculation); you can see it in the Age Check tool, but do not let custom decide in place of the two of you. The system does not choose a birth time or a birth year for your baby."
+  "con": "Reading your child's BaZi chart needs the baby's date and time of birth. We do not choose a birth time or a name based on the Five Elements — those choices should rest on the health of mother and baby and on what your family wants.",
+  "sinh_con_tuoi": "Whether to have a child, in which year, boy or girl, is a matter for you and your doctor — the Four Pillars cannot decide it. Folk custom compares a child's age sign with the parents' using the Three Harmonies / Six Clashes (a custom, not a BaZi calculation); you can see it in the Age Check tool, but do not let custom decide in place of the two of you. We do not choose a birth time or a birth year for your baby."
  },
  "luu_y": {
-  "ung_dung": "Colors and kinds of work linked to the Five Elements are a common folk application, not a fixed rule in the classical texts — use them for reference and don't let them decide for you. For which way a house or desk should face, look at your Kua (Eight Mansions), not your element.",
+  "ung_dung": "Linking colors and kinds of work to the Five Elements is folk practice, not a rule in the classical texts. Use it for reference and don't let it decide for you. For which way a house or desk should face, look at your Kua (Eight Mansions), not your element.",
   "suc_khoe": "The Five Elements only hint at your rhythm of living; for any health concern, see a doctor. This is not medical advice.",
   "van": "Each Luck Pillar and annual pillar is read as the theme of a period, not as events already set in stone.",
-  "dung_than": "The two ways of finding the Useful God can differ; the system does not choose for you — compare them with what you have actually lived through.",
+  "dung_than": "The two ways of finding the Useful God can differ; we do not choose for you — compare them with what you have actually lived through.",
   "thang_diem": "A strong Day Master or weak Day Master is judged on the system's published points scale; other practitioners may judge differently.",
   "lo_so": "The Four Pillars do not answer 'will it happen or not' — no one can say that from a date of birth. What they can say is which area needs more of your attention and what to do; you are still the one who decides.",
   "phap_ly": "Papers, contracts, disputes: the Four Pillars only say which years this area needs a closer check from you. Winning or losing depends on your documents and your lawyer — ask a qualified professional before you sign or sue.",
   "tien_bac": "This is not investment advice. The Four Pillars only describe the rhythm of money by period and what to do to keep it; for borrowing, putting in capital or buying and selling, work it out with real numbers.",
-  "di_xa": "Traveling far, moving home, working abroad: the Four Pillars only say in which periods you handle change more easily and what to prepare. Whether you can go depends on your paperwork, health and money — the system does not choose a country or a year for you.",
+  "di_xa": "Traveling far, moving home, working abroad: the Four Pillars only say in which periods you handle change more easily and what to prepare. Whether you can go depends on your paperwork, health and money — we do not choose a country or a year for you.",
   "an_toan": "The Four Pillars do not say whether an accident will happen — no one can say that from a date of birth. What can be said is which periods call for going more slowly, plus small things to do: leave early, do not drive when tired, check your safety gear.",
   "hau_van": "Whether old age is easy depends far more on health, savings and the people beside you than on luck. The section above only describes the rhythm of later periods so you can plan early.",
   "hoc_hanh": "Passing an exam depends on your study and how you revise; the Four Pillars only suggest a way of learning that suits you and which periods make focus easier — they do not predict exam results.",
   "quan_he": "Helpful people and difficult people are not built into anyone's date of birth; the Four Pillars only say which kinds of people you tend to get along with and which you tend to clash with — so you can choose how to keep your boundaries, not to label other people.",
   "hon_nhan": "The Four Pillars do not say for certain who leaves whom or how many marriages a person has; where this reading names a trend of the chart, it is a tendency with things to do, not something already decided. What can be read is where two people tend to clash and when the relationship tends to open up or be misunderstood — to help you choose how to talk, not to label anyone.",
-  "xac_nhan": "The system does not comment on what other people have told you — the part above only reads your own Four Pillars. If the two say different things, trust whichever matches your real experience."
+  "xac_nhan": "We do not comment on what other people have told you — the part above only reads your own Four Pillars. If the two say different things, trust whichever matches your real experience."
  },
  "cach_cuc_tbct": {
   "_nguon": "Zi Ping Zhen Quan (by Shen Xiaozhan, Qing dynasty) — the chapters On the Useful God, On Success and Failure, and the chapter on each structure. Ideas summarized, not quoted; AI draft awaiting comparison with the original.",
@@ -380,7 +380,7 @@
    },
    "thien_tai": {
     "y": "Indirect Wealth is money from outside and opportunity: quick-witted, suited to trade.",
-    "doi_thuong": "You're quick to spot outside opportunities and suit trading, deal-making, and keeping resources moving.",
+    "doi_thuong": "You're quick to spot opportunities and suit trading, deal-making and keeping money moving.",
     "hy": "A strong Day Master; Eating God and Hurting Officer producing Wealth; an Officer to protect it.",
     "ky": "Peers (Friend and Rob Wealth) competing for it; a weak Day Master unable to carry the Wealth."
    },
@@ -486,7 +486,7 @@
   "Dương Liễu Mộc": {
    "hinh_tuong": "a willow — soft, it bends with the wind without breaking",
    "tinh_chat": "gentle, adapts well, easy to like",
-   "mat_toi": "easily goes along with others, short on views of its own",
+   "mat_toi": "goes along with others easily, short on views of its own",
    "cau_tu_soi": "Is there a decision you are letting someone else make for you?"
   },
   "Tuyền Trung Thủy": {
@@ -534,7 +534,7 @@
   "Bình Địa Mộc": {
    "hinh_tuong": "a tree on the plains — growing on flat ground, close to people",
    "tinh_chat": "friendly, practical, easy to work with",
-   "mat_toi": "easily content, hesitant to reach far",
+   "mat_toi": "settles easily, hesitates to reach further",
    "cau_tu_soi": "What goal do you want to reach for this year?"
   },
   "Bích Thượng Thổ": {
@@ -557,8 +557,8 @@
   },
   "Thiên Hà Thủy": {
    "hinh_tuong": "water of the Milky Way — rain from the sky, generous",
-   "tinh_chat": "accepting, idealistic, with a rich imagination",
-   "mat_toi": "far from practical, plans struggle to touch the ground",
+   "tinh_chat": "generous, idealistic, with a rich imagination",
+   "mat_toi": "not very practical; plans have trouble getting off the ground",
    "cau_tu_soi": "What is the smallest step you can take today?"
   },
   "Đại Dịch Thổ": {
@@ -569,14 +569,14 @@
   },
   "Thoa Xuyến Kim": {
    "hinh_tuong": "gold hairpins and bracelets — precious jewelry",
-   "tinh_chat": "graceful, knows how to make themselves and others look good",
+   "tinh_chat": "graceful, knows how to bring out the best look in itself and others",
    "mat_toi": "can come to depend on praise",
    "cau_tu_soi": "Can you judge your own work without anyone's praise?"
   },
   "Tang Đố Mộc": {
    "hinh_tuong": "a mulberry tree — its leaves feed silkworms, useful to people",
    "tinh_chat": "useful, hardworking, works quietly",
-   "mat_toi": "others draw on its strength and it does not speak up",
+   "mat_toi": "lets others draw on its strength without speaking up",
    "cau_tu_soi": "Have you ever turned down a request that was too much for you?"
   },
   "Đại Khê Thủy": {
@@ -588,7 +588,7 @@
   "Sa Trung Thổ": {
    "hinh_tuong": "sandy earth — loose, light, changes shape easily",
    "tinh_chat": "flexible, adapts easily to new settings",
-   "mat_toi": "hard to hold a shape, changes easily to suit others",
+   "mat_toi": "finds it hard to hold a shape, changes easily to suit others",
    "cau_tu_soi": "Which values do you want to keep wherever you are?"
   },
   "Thiên Thượng Hỏa": {
@@ -677,13 +677,13 @@
  },
  "co_van_phu_uc": {
   "manh": {
-   "y": "When inner vitality is abundant, the classic advises channeling that energy outward through action, creative output, and disciplined work rather than letting it bottle up."
+   "y": "When you have strength to spare, the classic advises giving it an outlet: doing, making things, disciplined work, rather than bottling it up."
   },
   "yeu": {
-   "y": "When self-energy is light, the classic's principle is to prioritize building a sturdy foundation, finding reliable allies, and securing steady support before taking on heavy commitments."
+   "y": "When your own strength is on the light side, the classic says to build your base first: find people who back you and something steady to lean on before you take on heavy commitments."
   },
   "can_bang": {
-   "y": "Maintaining balance and moderation is the classic's central rule; when the elements are fairly even, keep a steady daily and work rhythm."
+   "y": "Balance and moderation are the classic's central rule; when the elements are fairly even, keep your days and your work at a steady pace."
   }
  }
 }

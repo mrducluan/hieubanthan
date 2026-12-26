@@ -156,7 +156,7 @@
     "dia_khong_nha": "Your trigram is {quai}; your Vitality direction is {huong}. Add your home's facing direction to get a full home outlook.",
     "dia_hd_khong_nha": "For important work, you can sit facing {huong} and keep the spot bright and tidy.",
     "tong_cung": "The readings that provide an outlook point the same way ({muc}). Treat this as one helpful lens—base your final call on real-world facts.",
-    "tong_khac": "The views disagree ({ds}). The system does not pick a side: each looks at one aspect, and you weigh them against your real circumstances.",
+    "tong_khac": "The views disagree ({ds}). We do not pick a side: each looks at one aspect, and you weigh them against your real circumstances.",
     "tong_mot": "Only one reading has enough input for an outlook ({ds}); add a birth hour or home direction for additional angles.",
     "doi_tac": "The other person leans toward the “{vai}” role ({hanh}): {gia_tri}. Agree in writing who owns which part; this is not a compatibility score.",
     "doi_tac_tieu_de": "Which role the other person leans toward",
@@ -510,7 +510,7 @@
   },
   "thien": {
     "cung_muc": "Both Zi Wei and BaZi point to a {muc} outlook for {nam}.",
-    "khac_muc": "Zi Wei gives {nam} a {a} outlook while BaZi reads it as {b}: each chart highlights a different angle, and the system does not pick a side.",
+    "khac_muc": "Zi Wei gives {nam} a {a} outlook while BaZi reads it as {b}: each chart highlights a different angle, and we do not pick a side.",
     "mot_mon": "{nam} according to {mon}: {muc}.",
     "nam_ca_nhan": "Personal Year {n} (numerology): {y}",
     "khong_gio": "Without a birth hour, Zi Wei and BaZi cannot be read for {nam}. Personal Year {n} (numerology): {y}",

@@ -821,13 +821,13 @@
    "ten": "Year Breaker",
    "nghia": "the day's branch clashes with the year's branch — popular date-selection books advise caution with big matters such as breaking ground or moving",
    "nguon": "The Qing-dynasty almanac only treats the Year Breaker as a direction within the year; naming days after it is a habit of popular date-selection books.",
-   "luu_y": "Only a label for your information; the system does not drop any day because of it."
+   "luu_y": "Only a label for your information; we do not drop any day because of it."
   },
   "thu_tu": {
    "ten": "Receiving Death",
    "nghia": "a day set by the solar month in the old calendar — popular date-selection books often advise postponing celebrations and new beginnings",
    "nguon": "The Qing-dynasty almanac notes that the old calendar had this day and removed it from the main set of spirits; popular date-selection books still keep it.",
-   "luu_y": "Only a label for your information; the system does not drop any day because of it."
+   "luu_y": "Only a label for your information; we do not drop any day because of it."
   }
  },
  "viec": [

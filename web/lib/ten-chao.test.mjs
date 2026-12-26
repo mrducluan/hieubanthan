@@ -12,3 +12,10 @@ test("tên thường giữ một tiếng cuối; tên một tiếng giữ nguyê
   assert.equal(tenChao({ ho_ten: "Nguyễn Đức Luân" }), "Luân");
   assert.equal(tenChao({ ho_ten: "Anh" }), "Anh");
 });
+
+test("tên phương Tây gọi tiếng đầu, tên Việt không dấu vẫn gọi tiếng cuối", async () => {
+  const { tenGoiTu } = await import("./ten-chao.ts");
+  for (const [ten, goi] of [["Emily Carter", "Emily"], ["José García", "José"], ["Hélène Roux", "Hélène"], ["Nguyen Van An", "An"],
+    ["Đỗ Thu Hà", "Hà"], ["Tạ Bích Loan", "Loan"], ["Emily", "Emily"]]) assert.equal(tenGoiTu(ten), goi);
+  assert.equal(tenChao({ ho_ten: "Emily Carter" }), "Emily");
+});

@@ -5,62 +5,62 @@
   "_trang_thai": "ban_phu_en",
   "trang_thai": "bien_tap",
   "mau_la_so": {
-    "vcd_du_kien": "On your chart: {cung} ({chi}) has no resident major star, borrowing {sao_muon} from {cung_doi}.",
-    "vcd_khong_sao": "opposing trine stars",
-    "vcd_diem_manh": " Drawing on {sao}, a key strength you can lean on is {diem_manh}.",
-    "vcd_goc_nhin": "An empty {cung} is not a deficit — it acts as an adaptable mirror drawing strength from {sao_muon} across the axis.{diem_sang}",
+    "vcd_du_kien": "On your chart: {cung} ({chi}) has no main star of its own, so it borrows {sao_muon} from {cung_doi}.",
+    "vcd_khong_sao": "the stars in the palace opposite",
+    "vcd_diem_manh": " From {sao}, one strength you can lean on is {diem_manh}.",
+    "vcd_goc_nhin": "Having no main star in the {cung} doesn't mean something is missing. It makes you more adaptable here, and you draw strength from {sao_muon} on the opposite side.{diem_sang}",
     "kk_du_kien": "On your chart: {sao} sits in {cung} ({chi}).",
-    "kk_goc_nhin": "In {cung}, {sao} carries two sides: unconventional speed and crisis agility when channeled into focused craft, balanced by watching impulsive leaps.",
-    "kk_diem_manh_mac_dinh": "unconventional speed and creative problem-solving",
-    "kk_mat_toi_mac_dinh": "impulsive leaps when under emotional pressure",
-    "sao_du_kien": "On your chart: {sao}{do_sang} resides in {cung} ({chi}).",
-    "sao_goc_nhin": "{sao} in {cung} pairs strong drive, decisiveness and independent capability on its bright side with a need for steadier pacing and calm listening under stress.",
-    "sao_tu_soi": "Self-reflection prompt for {sao} on your chart: {cau_tu_soi}",
+    "kk_goc_nhin": "In {cung}, {sao} has two sides. On the good side, you work fast, think differently and cope well in a crisis when you put that energy into one skill. The side to watch is acting on impulse.",
+    "kk_diem_manh_mac_dinh": "working fast and finding unusual solutions",
+    "kk_mat_toi_mac_dinh": "acting on impulse when you're upset",
+    "sao_du_kien": "On your chart: {sao}{do_sang} sits in {cung} ({chi}).",
+    "sao_goc_nhin": "{sao} in {cung} also has two sides. Its good side is drive, decisiveness and being able to stand on your own feet. Its harder side is that, under stress, you need to slow down and listen.",
+    "sao_tu_soi": "A question to ask yourself about {sao} in your chart: {cau_tu_soi}",
     "tt_tang_can": "hidden stems",
     "tt_du_kien": "On your Four Pillars: {ten_tt} appears in your {vi_tri}.",
-    "tt_goc_nhin": "{ten_tt} brings sharp expression, independent judgment and problem-solving drive on its bright side; the key balance is moderating intensity and keeping room for calm dialogue.",
-    "tt_tu_soi": "Self-reflection prompt from your Four Pillars: {cau_tu_soi}",
+    "tt_goc_nhin": "{ten_tt} has a good side: you speak sharply and clearly, think for yourself and push to solve problems. The side to watch is intensity: ease off a little and leave room for a calm talk.",
+    "tt_tu_soi": "A question to ask yourself from your Four Pillars: {cau_tu_soi}",
     "bc_gop_von": "From your chart ({ten_chuong}): {tra_loi}",
-    "bc_sau_do_vo": "Anchor from your chart ({ten_chuong}): {giai_thich}",
-    "bc_khac_khau": "Partnership rhythm on your chart: {song_cung}",
+    "bc_sau_do_vo": "Something to hold on to from your chart ({ten_chuong}): {giai_thich}",
+    "bc_khac_khau": "How your chart describes life as a couple: {song_cung}",
     "khong_co_vcd": "As calculated here, your {cung} ({chi}) holds the major star(s) {sao}, so it is not an empty palace. What you were told may rest on a different birth time, star-placement method or school.",
     "khong_co_tt": "As calculated here, {ten_tt} does not show on any pillar stem or among your hidden stems. What you were told may rest on a different birth time or method.",
     "bc_sau_do_vo_nam": "{nam}: your chart shows a smoother rhythm for relationships, a good time to meet people and open up again once you feel ready."
   },
   "mach": {
     "sau_do_vo": {
-      "tieu_de": "Rebuilding steadiness & opening up after a past breakup or divorce",
-      "goc_nhin_hai_mat": "In classical Eastern chart reading, early relationship turbulence reflects a learning curve around boundaries and partner dynamics rather than a permanent verdict on love. Once you step into a steadier cycle with clearer self-knowledge, a later bond built on calm mutual respect often lasts far longer.",
+      "tieu_de": "Finding your feet and opening up again after a breakup or divorce",
+      "goc_nhin_hai_mat": "In traditional chart reading, a hard first relationship is something you learn from, not a final verdict on love. Once you reach a steadier stage and know yourself better, a later relationship built on calm and mutual respect often lasts far longer.",
       "viec_thuc_te": [
-        "Stabilize your independent finances and daily personal rhythm first before rushing into a new commitment",
-        "Note the recurring friction points from the past chapter (conflict style, money habits or family boundaries) so you spot them early next time",
-        "Take time to observe a new partner across everyday situations rather than deciding quickly during a lonely stretch"
+        "Get your own finances and daily routine steady before you rush into a new commitment",
+        "Write down what kept causing trouble last time (how you argued, money habits, family boundaries) so you spot it early next time",
+        "Take time to see how a new partner behaves in everyday situations instead of deciding quickly while you're lonely"
       ]
     },
     "khac_khau_vo_chong": {
-      "tieu_de": "Cooling communication friction when partners clash frequently",
-      "goc_nhin_hai_mat": "Couples who care deeply yet argue over small things usually clash in pacing — one side pushes for an immediate answer while the other needs breathing room or reassurance first. Your chart highlights that trigger point so you can adjust how you talk, not to label the relationship incompatible.",
+      "tieu_de": "Calming things down when the two of you argue often",
+      "goc_nhin_hai_mat": "Couples who care about each other but argue over small things often just run at different speeds: one wants an answer now, the other needs some space or reassurance first. Your chart points to where that starts so you can change how you talk, not to label you a bad match.",
       "viec_thuc_te": [
-        "Agree not to debate money, parenting or extended-family issues late at night or when either person is exhausted",
-        "Replace broad blame with concrete weekly agreements (who handles which task, shared budget caps and personal rest windows)",
-        "Step outside your usual home routine for calm conversations so old tension cues do not take over"
+        "Agree not to argue about money, parenting or relatives late at night or when either of you is exhausted",
+        "Swap general blame for specific weekly agreements: who does which task, how much you can both spend, when each of you gets time to rest",
+        "Have the calm conversations somewhere other than home, so the old triggers don't take over"
       ]
     },
     "gop_von_phan_vai": {
-      "tieu_de": "Role clarity & safeguards before pooling capital with a partner",
-      "goc_nhin_hai_mat": "Co-founded ventures succeed or fracture less from generic zodiac labels and far more from whether partners truly complement missing operational lanes and put clear decision rules in writing while goodwill is high.",
+      "tieu_de": "Clear roles and safeguards before you put money in with a partner",
+      "goc_nhin_hai_mat": "Whether a joint business works depends far less on zodiac signs than on two things: do you cover each other's gaps, and did you write down how decisions get made while you were still on good terms?",
       "viec_thuc_te": [
-        "Separate three lanes clearly in writing before contributing capital: market growth, financial/bookkeeping control and daily operations",
-        "Define exit terms, valuation rules and dual-approval spending thresholds upfront in your agreement",
-        "Run a bounded 1–3 month pilot project together first to test real working chemistry before committing major capital"
+        "Before anyone puts money in, write down who handles each of three jobs: sales and growth, money and bookkeeping, and daily operations",
+        "Put in the agreement how someone can leave, how their share is valued, and what size of expense needs both signatures",
+        "Try a small 1–3 month project together first to see how you really work together before committing a large sum"
       ]
     },
     "go_loi_phan_doa": {
-      "tieu_de": "A balanced two-sided look at the chart pattern worrying you",
-      "goc_nhin_hai_mat": "Classical manuals were written in an agrarian era that prized conformity, so bold, independent or fast-moving chart patterns were often described in harsh words. In modern work and life, those very same traits become sharp assets for adaptability, specialized craft and resilience when channeled well.",
+      "tieu_de": "Both sides of the chart pattern that worries you",
+      "goc_nhin_hai_mat": "The old books come from a farming society that prized fitting in, so they often used harsh words for bold, independent or fast-moving charts. Today, put to good use, those same traits help you adapt, master a skill and bounce back.",
       "viec_thuc_te": [
-        "Treat your chart pattern as an operating manual for your temperament: place bold energy into work that rewards it rather than fearing an old label",
-        "Keep two practical stabilizers — a financial reserve buffer and unhurried communication with loved ones — to balance sharper edges"
+        "Read the pattern as a description of your temperament: put that bold energy into work that rewards it, rather than fearing an old label",
+        "Keep two things that steady you: some savings in reserve, and unhurried talks with the people you love"
       ]
     }
   }

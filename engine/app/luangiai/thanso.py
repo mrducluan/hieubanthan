@@ -134,7 +134,7 @@ def _ghep_vi_tri(so: int, chinh: dict) -> list[str]:
 
 def _ten_goi_khai(ho_ten: list[str]) -> str | None:
     """Tên gọi cho Tư duy lý trí: tên thường gọi người dùng khai (biến thể thứ hai, ô `ten_khac`) thắng; không khai thì
-    CALC lấy tiếng cuối họ tên. Không đổi theo ngôn ngữ — bản Anh và bản Việt phải ra cùng một con số."""
+    CALC lấy tiếng cuối của tên Việt, tiếng đầu của tên phương Tây (theo cách viết tên). Không đổi theo ngôn ngữ — bản Anh và bản Việt phải ra cùng một con số."""
     return ho_ten[1] if len(ho_ten) > 1 and ho_ten[1].strip() else None
 
 

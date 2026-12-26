@@ -110,7 +110,7 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
   const nhan = hop.nhan ?? chu(`loai.${loaiHop}`);
   const idTieuDe = useId();
   const khoang = hop.tu && hop.den ? chu("ngay_duong", { tu: ngay(hop.tu), den: ngay(hop.den) })
-    : typeof hop.tu_tuoi === "number" && typeof hop.den_tuoi === "number" ? chu("tuoi_khoang", { tu: String(hop.tu_tuoi), den: String(hop.den_tuoi) })
+    : typeof hop.tu_tuoi === "number" && typeof hop.den_tuoi === "number" ? hop.tu_tuoi === hop.den_tuoi ? chu("tuoi_mot", { tuoi: String(hop.tu_tuoi) }) : chu("tuoi_khoang", { tu: String(hop.tu_tuoi), den: String(hop.den_tuoi) })
     // CY-1 / SK-1: hộp "Năm nên chú ý … hơn" — hàng dưới nêu các năm (lời nhắc chủ động, không có chip mức)
     : hop.cac_nam?.length ? chu("nam_ds", { ds: hop.cac_nam.join(" · ") }) : null;
   const sac = hop.loai === "cot_loi"

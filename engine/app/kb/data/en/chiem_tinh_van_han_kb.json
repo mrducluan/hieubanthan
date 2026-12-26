@@ -6,15 +6,15 @@
   "school_id": "chiem_tinh_tay",
   "saturn_return": {
     "lan_1_29_tuoi": {
-      "ten": "First Saturn Return (around ages 28–30)",
+      "ten": "First Saturn return (around ages 28–30)",
       "y_nghia": "Saturn comes back to the exact place it held at your birth after about 29.5 years: a time to sort out which commitments are truly yours and lay the groundwork for adult responsibility.",
       "viec_nen_lam": [
-        "Settle on one career track or core skill you want to pursue over the next 5–10 years.",
+        "Settle on one career direction or core skill you want to build over the next 5–10 years.",
         "Review your financial obligations, your contracts, and how sustainable your daily routine really is."
       ]
     },
     "lan_2_58_tuoi": {
-      "ten": "Second Saturn Return (around ages 57–60)",
+      "ten": "Second Saturn return (around ages 57–60)",
       "y_nghia": "Saturn's second return invites you to drop the burdens you no longer need and distill your experience to pass on to the next generation.",
       "viec_nen_lam": [
         "Rework your schedule to put lasting health and quality time first.",
@@ -22,7 +22,7 @@
       ]
     },
     "ngoai_chu_ky": {
-      "ten": "Not Yet at Your Saturn Return",
+      "ten": "Before your first Saturn return",
       "y_nghia": "Saturn is currently moving through a different area of your chart, steadily strengthening one part of everyday life at a time.",
       "viec_nen_lam": [
         "Keep building in small, disciplined steps around this year's priorities."
@@ -30,19 +30,19 @@
     },
     "da_qua": {
       "ten": "Past your {ten}",
-      "y_nghia": "Saturn returned to its birth position around {nam}, when you were {tuoi}. The upside: what you chose to carry then is now your footing. Watch for: a commitment from that time may no longer fit, and keeping it out of habit weighs on you.",
+      "y_nghia": "Saturn returned to its birth position around {nam}, when you were {tuoi}. The upside: what you chose to carry then is now your footing. Watch for: a commitment from that time may no longer fit, and holding on to it out of habit weighs on you.",
       "viec_nen_lam": [
-        "Look back at one commitment you took on around {nam}: keep it if it still fits, plan to hand it back if it does not."
+        "Look back at one commitment you took on around {nam}: keep it if it still fits, plan how to step away if it does not."
       ]
     }
   },
   "jupiter_return": {
     "dang_trong": "Jupiter is returning to its natal sign (about every 12 years). The upside: a good time to widen study, vision and goodwill connections. Watch for: promising and accepting more than you can carry — be selective with invitations.",
-    "binh_thuong": "Jupiter is widening your experience in a new area away from its natal place. The upside: room to learn something new. Watch for: scaling up before you are steady leaves you short of breath — learn deeply first."
+    "binh_thuong": "Jupiter is widening your experience in a new area away from its natal place. The upside: room to learn something new. Watch for: scaling up before you are steady overstretches you — learn it properly first."
   },
   "solar_return": {
     "giai_thich": "The moment the Sun returns to the exact zodiac degree it held at your birth marks the central theme of your new year of life.",
-    "cach_tinh": "Worked out from the moment the Sun returns to its exact birth degree, with the chart set for your birthplace; the house the Sun lands in is where that year gathers. If you have moved, the house can differ.",
+    "cach_tinh": "Worked out from the moment the Sun returns to its exact birth degree, with the chart set for your birthplace; the house the Sun lands in shows where the year gathers. If you now live somewhere else, the house can differ.",
     "nha": {
       "1": {
         "chu_de": "A year about you",
@@ -59,19 +59,19 @@
       },
       "3": {
         "chu_de": "Learning, writing and people nearby",
-        "diem_sang": "Your mind is quick; good for a short skill, writing, teaching, and reconnecting with siblings and neighbors.",
+        "diem_sang": "Your mind is quick; good for picking up a short skill, writing, teaching, and reconnecting with siblings and neighbors.",
         "nen_de_y": "It is easy to pile up small tasks and talk more than you finish.",
         "viec": "Choose one skill to learn in 90 days and set a date to use it on something real."
       },
       "4": {
         "chu_de": "Home and family",
-        "diem_sang": "You have the energy to fix where you live, look after parents and reset your private life.",
+        "diem_sang": "You have the energy to fix up your home, look after family and reset your private life.",
         "nen_de_y": "It is easy to retreat indoors and let outside work slow down without telling anyone.",
         "viec": "Pick one long-postponed home task and finish it in the first half of the year."
       },
       "5": {
         "chu_de": "Joy, creativity and children",
-        "diem_sang": "You enjoy things more easily and make things of your own; good for hobbies, romance and time with children.",
+        "diem_sang": "Fun comes more easily and you make things of your own; good for hobbies, romance and time with children.",
         "nen_de_y": "It is easy to overdo the fun, spend on the moment or stake too much on one bet.",
         "viec": "Keep one fixed slot each week for something you do only because you like it."
       },
@@ -123,36 +123,36 @@
   },
   "moc_chu_ky_doi": {
     "jupiter_1": {
-      "ten": "First Jupiter Return",
-      "y_nghia": "The upside: curiosity and an early belief in learning take shape. Watch for: learning by whim — adults can help the child keep one small, steady study habit."
+      "ten": "First Jupiter return",
+      "y_nghia": "The upside: curiosity and an early belief in learning take shape. Watch for: interests that change by the week — an adult can help keep one small, steady study habit going."
     },
     "jupiter_2": {
-      "ten": "Second Jupiter Return",
-      "y_nghia": "The upside: stepping into a wider world, trying career paths and your own outlook. Watch for: trying too many things at once — pick two or three directions and go deep enough."
+      "ten": "Second Jupiter return",
+      "y_nghia": "The upside: stepping into a wider world, trying out careers and forming your own outlook. Watch for: trying too many things at once — pick two or three directions and go deep enough."
     },
     "saturn_1": {
-      "ten": "First Saturn Return",
+      "ten": "First Saturn return",
       "y_nghia": "The upside: a real threshold of adulthood — choosing long-term commitments and owning your path. Watch for: pressure to settle everything now or regret over past choices — change step by step, not all at once."
     },
     "jupiter_3": {
-      "ten": "Third Jupiter Return",
+      "ten": "Third Jupiter return",
       "y_nghia": "The upside: mature expertise, deeper partnerships, sharing what you have built up. Watch for: too many invitations — protect time for your main work and family."
     },
     "uranus_doi_xung": {
-      "ten": "Midlife Uranus Opposition",
+      "ten": "Midlife Uranus opposition",
       "y_nghia": "The upside: rekindling a wish for independence you once set aside, to refresh how you live. Watch for: the urge to drop everything and start over — test changes on a small scale first."
     },
     "jupiter_4": {
-      "ten": "Fourth Jupiter Return",
+      "ten": "Fourth Jupiter return",
       "y_nghia": "The upside: a broad, mature view that suits leading, mentoring and lifelong learning. Watch for: taking on others' responsibilities — hand tasks back and save your energy."
     },
     "chiron_hoi_quy": {
-      "ten": "Chiron Return",
+      "ten": "Chiron return",
       "y_nghia": "The upside: making peace with old hurts and turning experience into understanding that supports others. Watch for: old pain may resurface — talk to someone you trust rather than carrying it alone."
     },
     "saturn_2": {
-      "ten": "Second Saturn Return",
-      "y_nghia": "The upside: shedding burdens you no longer need and passing on solid experience. Watch for: feeling slowed down or overlooked — keep steady movement and one useful task each day."
+      "ten": "Second Saturn return",
+      "y_nghia": "The upside: shedding burdens you no longer need and passing on solid experience. Watch for: feeling slowed down or overlooked — keep moving and do one useful thing each day."
     }
   }
 }

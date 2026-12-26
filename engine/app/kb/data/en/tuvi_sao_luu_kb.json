@@ -4,7 +4,7 @@
  "sao": {
   "loc": {
    "ten": "Annual Lu Cun",
-   "loi": "In {nam}, things around {vat} hold steady and even — the gain comes from persistence, from doing things solidly rather than doing them big.",
+   "loi": "In {nam}, matters around {vat} stay steady; what you gain comes from keeping at it and doing things well, not from going big.",
    "nen_lam": "Keep a steady rhythm in this area: keep what's going well running, and don't rush to expand.",
    "nen_lam_nho": "Keep your child's study and daily routines steady; whatever is going well, keep it going.",
    "theo_cung": {
@@ -21,7 +21,7 @@
      "nen_lam": "Finish what you hold before taking on more; if you plan to change jobs, wait for a clear written agreement."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage suit a calm, lasting rhythm: small things done for each other count more than big promises.",
+     "loi": "In {nam}, your relationship does best at a calm, lasting pace: small things done for each other count more than big promises.",
      "nen_lam": "Keep one shared habit each week; talk openly about shared money so one person doesn't carry it all."
     },
     "Điền Trạch": {
@@ -40,7 +40,7 @@
   },
   "kinh": {
    "ten": "Annual Qing Yang",
-   "loi": "In {nam}, around {vat} you may need to grab chances and move fast, with the odd head-on clash.",
+   "loi": "In {nam}, you may need to move fast and compete over matters around {vat}, with the occasional head-on clash.",
    "nen_lam": "State your conditions clearly from the start, and wait a day before replying when you're heated.",
    "nen_lam_nho": "When your child is upset, give them time to calm down before talking; help them say clearly what they want.",
    "theo_cung": {
@@ -57,11 +57,11 @@
      "nen_lam": "Set out tasks and authority clearly at the start; raise disagreements with a manager in private."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage turn blunt and quick; frankness settles things early, but sharp words hurt.",
+     "loi": "In {nam}, you and your partner may both speak bluntly and react fast; being frank settles things early, but sharp words hurt.",
      "nen_lam": "In an argument, each person names one thing they need; leave big issues overnight before talking again."
     },
     "Điền Trạch": {
-     "loi": "In {nam}, home matters need settling once and for all: repairs, shares, boundaries with neighbors.",
+     "loi": "In {nam}, home matters need settling once and for all: repairs, who owns what share, boundaries with neighbors.",
      "nen_lam": "Put every property agreement in writing; hire builders under contract and check electrical and scaffold safety."
     },
     "Thiên Di": {
@@ -76,7 +76,7 @@
   },
   "da": {
    "ten": "Annual Tuo Luo",
-   "loi": "In {nam}, things around {vat} may run slow, drag on, and get caught up in small fiddly matters.",
+   "loi": "In {nam}, matters around {vat} may move slowly, drag on or get stuck on small details.",
    "nen_lam": "Add spare time to every task, take it step by step, and keep a note of what's still pending.",
    "nen_lam_nho": "Break schoolwork into small parts and do one at a time; remind your child to note what is unfinished.",
    "theo_cung": {
@@ -93,7 +93,7 @@
      "nen_lam": "Keep a list of pending items and follow up weekly; submit dated paperwork a few days early."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage may hold unspoken grudges and small issues that drag; raising them early makes them lighter.",
+     "loi": "In {nam}, your relationship may hold unspoken grudges and small issues that drag; raising them early makes them lighter.",
      "nen_lam": "Bring up anything bothering you within the week; finish what you promised each other."
     },
     "Điền Trạch": {
@@ -101,7 +101,7 @@
      "nen_lam": "Add spare time and money to home repairs; track property paperwork with dated receipts."
     },
     "Thiên Di": {
-     "loi": "In {nam}, trips may run late, with missed appointments and red tape; good preparation keeps the trip whole.",
+     "loi": "In {nam}, trips may run late, with missed appointments and red tape; good preparation keeps the trip on track.",
      "nen_lam": "Leave earlier than needed and carry all your papers; have a backup plan for long trips."
     },
     "Tật Ách": {
@@ -178,7 +178,7 @@
      "nen_lam": "Clarify scope when you take on work; keep exchanges in writing and don't talk about colleagues behind their backs."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage become a main topic: it is time to say what is still unclear between you.",
+     "loi": "In {nam}, your relationship becomes a main topic: it is time to say what is still unclear between you.",
      "nen_lam": "Make time to plan the year together; listen to outsiders, but decide as a couple."
     },
     "Điền Trạch": {
@@ -214,7 +214,7 @@
      "nen_lam": "Break work into small weekly goals; don't decide to quit while feeling down."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage need more care for each other; your partner or their family may need you to check in.",
+     "loi": "In {nam}, you and your partner need to look after each other more; your partner or their family may need you to check in.",
      "nen_lam": "Check in on and look after the health of your partner and both families; keep one evening a week just for the two of you."
     },
     "Điền Trạch": {
@@ -233,7 +233,7 @@
   },
   "bach_ho": {
    "ten": "Annual Bai Hu",
-   "loi": "In {nam}, around {vat} urgent matters may need handling right away, or disputes over paperwork may come up.",
+   "loi": "In {nam}, urgent matters around {vat} may need handling right away, or a dispute over paperwork may come up.",
    "nen_lam": "Keep your files and contracts clear; take more care than usual when traveling or doing heavy work.",
    "nen_lam_nho": "Remind your child to take care on the road and in sports; keep their school papers in one place.",
    "theo_cung": {
@@ -250,7 +250,7 @@
      "nen_lam": "Keep files and written exchanges clear; read everything at work before you sign."
     },
     "Phu Thê": {
-     "loi": "In {nam}, love and marriage may see harsh words in a rush; settling things at once is lighter than letting them pile up.",
+     "loi": "In {nam}, harsh words may slip out in the heat of the moment; settling things right away is easier than letting them pile up.",
      "nen_lam": "Pause when heated and agree to talk later; read and sign shared papers (home, car, loans) together."
     },
     "Điền Trạch": {
@@ -259,7 +259,7 @@
     },
     "Thiên Di": {
      "loi": "In {nam}, take more care than usual when out and traveling; sudden arguments may come up outside.",
-     "nen_lam": "Keep a safe speed, wear a helmet and don't drive tired; walk away from arguments in crowds."
+     "nen_lam": "Keep a safe speed, wear a seat belt or helmet, and don't drive tired; walk away from arguments in crowds."
     },
     "Tật Ách": {
      "loi": "In {nam}, watch for knocks and small injuries during exercise or physical work.",
@@ -269,8 +269,8 @@
    "loi_nho": "In {nam}, {vat} may bring urgent things to handle and small bumps."
   }
  },
- "kep_loc": "The annual Qing Yang and Tuo Luo always sit on either side of the annual Lu Cun: the gain around {vat} in {nam} comes with things to compete for and delays around it — hold steady and you gain, rush and you lose.",
- "chu_y": "In {nam}, {ds} are your main areas with places to slow down — not a bad omen, just a reason to work more carefully.",
+ "kep_loc": "The year's Qing Yang and Tuo Luo always sit on either side of the year's Lu Cun. So whatever you gain around {vat} in {nam} comes with some competition and some delay: hold steady and you keep it; rush and it tends to slip away.",
+ "chu_y": "Where to slow down a little in {nam}: {ds}. It isn't a bad omen, just a reason to take more care.",
  "can_cu": "Annual stars are placed by the stem and branch of the year viewed: Lu Cun by the stem, Qing Yang = Lu + 1, Tuo Luo = Lu − 1, Tian Ma by the year branch's trine, Tian Kui / Tian Yue and Wen Chang / Wen Qu by the stem; Tai Sui on the year branch, Sang Men = Tai Sui + 2, Bai Hu = Tai Sui + 8. Annual stars are extra reading for the year and do not change its level.",
  "tat_ach": {
   "loi": "In {nam}, look after your health more carefully than usual: keep your sleep rhythm, and take more care when traveling and doing heavy work.",
@@ -284,13 +284,13 @@
  },
  "ket_hop": {
   "diep": {
-   "loi": "In {nam}, the friction already in your chart and this year's own friction overlap around {vat} — a year when haste and clashes come more easily than usual.",
+   "loi": "In {nam}, friction already in your chart meets friction the year brings, right around {vat} — rushing and clashing come more easily than usual.",
    "nen_lam": "Worth watching: sleep on urgent decisions; state your conditions before agreeing; travel a little slower than usual.",
    "nen_lam_nho": "Worth watching: when your child is upset, help them slow down; leave urgent choices until the next day; take more care when out and playing.",
    "can_cu": "The Complete Book calls this «Qing Yang and Tuo Luo stacked» (羊陀迭并): the Life palace or the palace opposite already holds Qing Yang / Tuo Luo, and this year's moving Qing Yang / Tuo Luo land there again."
   },
   "loc_ma": {
-   "loi": "In {nam}, gain travels together with movement around {vat} — trips, moves and new ways of working pay off more than staying put.",
+   "loi": "In {nam}, gain and movement come together around {vat} — trips, moves and new ways of working pay off more than staying put.",
    "nen_lam": "If a chance comes to travel, take new work or move, weigh it carefully and then act; set aside money for travel costs.",
    "nen_lam_nho": "A good year for your child to explore and learn in new settings; prepare ahead so it doesn't feel strange.",
    "can_cu": "The Complete Book calls this «Lu and Ma racing together» (禄马交驰): the moving Tian Ma shares a palace with Lu Cun."

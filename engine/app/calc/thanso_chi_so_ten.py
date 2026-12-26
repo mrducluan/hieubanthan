@@ -8,10 +8,12 @@ tính tay). Nghĩa của con số nằm ở KB `thanso_chi_so_ten.json`, không 
 
 Quy ước riêng cho tên Việt: "tên gọi" của Tư duy lý trí là TÊN THƯỜNG GỌI người dùng tự khai (ô `ten_khac` của hồ sơ,
 web gửi làm biến thể thứ hai) — sách phương Tây dùng "first name", tức tên người ta gọi mình hằng ngày. Không khai thì
-lấy TIẾNG CUỐI của họ tên (cùng quy ước `tenGoi` của web và phái Chaldea), nên tên kép "Ngọc Ánh" chỉ lấy "Ánh" trừ khi
+lấy TIẾNG CUỐI của họ tên Việt / TIẾNG ĐẦU của tên phương Tây (`ho_dung_truoc`, cùng quy ước `tenGoi` của web và phái Chaldea), nên tên kép "Ngọc Ánh" chỉ lấy "Ánh" trừ khi
 người dùng khai "Ngọc Ánh".
 """
 from __future__ import annotations
+
+import unicodedata
 
 from app.calc import thanso
 from app.calc import thanso_mo_rong as mr
@@ -45,12 +47,30 @@ def so_can_bang(ho_ten: str) -> int:
     return thanso.rut_gon(sum(thanso.gia_tri(c) for c in dau), giu_master=False)
 
 
+# Họ Việt hay gặp (không dấu): người gõ tên không dấu ("Nguyen Van An") vẫn là họ đứng trước.
+_HO_VIET = frozenset("nguyen tran le pham huynh hoang phan vu vo dang bui do ho ngo duong ly dinh truong trinh doan "
+                     "luong dao luu trieu quach ta thai diep chau tang cao lam mai to ha".split())
+
+
+def ho_dung_truoc(ho_ten: str) -> bool:
+    """Tên viết lối Việt (họ trước, tên gọi cuối)? Có dấu chỉ tiếng Việt có (đ, hỏi, nặng, ơ ư, ă) hoặc tiếng đầu là một họ
+    Việt. Còn lại ("Emily Carter", "José García", "Hélène Roux")
+    là lối phương Tây: tên gọi đứng ĐẦU. Xét theo cách viết tên, KHÔNG theo ngôn ngữ trang (hai bản ra cùng một số)."""
+    s = unicodedata.normalize("NFD", ho_ten.lower())
+    if "đ" in s or any(c in s for c in "\u0309\u0323\u0306\u031b"):
+        return True
+    dau = ho_ten.split()[0].lower() if ho_ten.split() else ""
+    return "".join(c for c in unicodedata.normalize("NFD", dau) if not unicodedata.combining(c)) in _HO_VIET
+
+
 def ten_goi(ho_ten: str, khai: str | None = None) -> str:
-    """Tên thường gọi người dùng khai (có chữ cái) thắng; không thì tiếng cuối của họ tên Việt."""
+    """Tên thường gọi người dùng khai (có chữ cái) thắng; không thì tiếng cuối của họ tên Việt, tiếng đầu của tên phương Tây."""
     if khai and any(c.isalpha() for c in khai):
         return " ".join(khai.split())
     tach = ho_ten.split()
-    return tach[-1] if tach else ""
+    if not tach:
+        return ""
+    return tach[-1] if ho_dung_truoc(ho_ten) else tach[0]
 
 
 def tu_duy_ly_tri(ho_ten: str, d: int, khai: str | None = None) -> int:

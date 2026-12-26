@@ -4,9 +4,9 @@
   "_nguon": "LH-2 (2026-11-17): the 'Questions answered' layer of the BaZi life reading (English overlay). Rewritten by the editors from how Zi Ping reads the Six Relations and careers (Zi Ping Zhen Quan, 'On palaces, the Useful God and the Six Relations'; the Six Relations section of Yuan Hai Zi Ping). Answers shared with Zi Wei live in tuvi_luan_hoi_kb.json; this file keeps only the BaZi-specific parts. Draft, awaiting expert review.",
   "vai": {
     "phoi_ngau": {
-      "ten": "Your spouse",
-      "ten_nam": "Your wife",
-      "ten_nu": "Your husband",
+      "ten": "Your partner",
+      "ten_nam": "Your partner",
+      "ten_nu": "Your partner",
       "goi": "your partner"
     },
     "cha_me": {
@@ -26,8 +26,8 @@
       "goi": "your boss"
     },
     "nguoi_ngoai": {
-      "ten": "Juniors and the next generation",
-      "goi": "juniors and the next generation"
+      "ten": "Juniors and younger people",
+      "goi": "juniors and younger people"
     }
   },
   "thap_than_nguoi": {
@@ -36,7 +36,7 @@
       "song": "Respect their principles; tell them about things ahead of time and don't catch them off guard."
     },
     "Thất Sát": {
-      "kieu": "someone fierce, strong, commanding, and a little hot-tempered",
+      "kieu": "someone strong-willed, intense, used to taking charge, and a little hot-tempered",
       "song": "Don't confront them when they're tense; keep it short and clear, and do what you promised."
     },
     "Chính Tài": {
@@ -56,15 +56,15 @@
       "song": "Give them quiet time; don't push them to talk before they're ready."
     },
     "Thực Thần": {
-      "kieu": "someone mild, who enjoys life's pleasures, is good with their hands, and is easy to be around",
-      "song": "Eating and having fun together is the fastest way to get close; when something is urgent, remind them gently."
+      "kieu": "someone mild and easy to be around, who enjoys the good things in life and is good with their hands",
+      "song": "Sharing a meal or a good time is the fastest way to get close; when something is urgent, remind them gently."
     },
     "Thương Quan": {
       "kieu": "someone smart, sharp, talented, and outspoken",
-      "song": "Acknowledge their talent first, then give feedback; don't get into a war of words."
+      "song": "Acknowledge their talent first, then give feedback; don't turn it into an argument."
     },
     "Tỷ Kiên": {
-      "kieu": "someone on an equal footing with you, independent and with opinions of their own",
+      "kieu": "someone who stands on an equal footing with you, independent and with their own opinions",
       "song": "Treat them fairly, like a friend; for shared work, make clear who does what."
     },
     "Kiếp Tài": {
@@ -74,17 +74,17 @@
   },
   "chan_dung_mau": {
     "phoi_ngau": "{vai} tends to be {kieu}.",
-    "ro": "In your chart, the presence of {goi} is clear: this is a relationship with a real effect on your life.",
-    "dam": "In your chart, the weight of {goi} is very large: they strongly sway your decisions.",
-    "mong": "In your chart, the presence of {goi} is faint: the affection is there, but each side usually looks after itself.",
-    "mong_sep": "In your chart, the presence of {goi} is faint: you rarely get close guidance from the people above you, so you mostly handle things yourself and speak up for yourself.",
-    "dam_nguoi_ngoai": "In your chart, the weight of {goi} is very large: you often take the lead, teach others, and people under you rely on your strength.",
-    "mong_nguoi_ngoai": "In your chart, the presence of {goi} is faint: you seldom have people under you to help, so you often do the work yourself or train newcomers on your own.",
+    "ro": "In your chart, {goi} show up clearly: this relationship has a real effect on your life.",
+    "dam": "A lot of weight in your chart goes to {goi}: they strongly sway your decisions.",
+    "mong": "In your chart, {goi} show up only faintly: the affection is there, but each side usually looks after itself.",
+    "mong_sep": "In your chart, {goi} shows up only faintly: you rarely get close guidance from the people above you, so you mostly handle things yourself and speak up for yourself.",
+    "dam_nguoi_ngoai": "In your chart, {goi} carry a lot of weight: you often take the lead, teach others, and people under you rely on your strength.",
+    "mong_nguoi_ngoai": "In your chart, {goi} show up only faintly: you seldom have people under you to help, so you often do the work yourself or train newcomers on your own.",
     "vang": "In your chart, there's almost no sign of {goi}: you learned early to manage on your own and rely little on this relationship.",
     "con_dam": "The children star is very strong in your chart: children take up a large share of your heart and energy.",
-    "con_ro": "The children star is clearly present in your chart: children are a real bond and weigh heavily in your choices.",
+    "con_ro": "The children star is clearly present in your chart: children, your own or those close to you, are a real bond and count in your choices.",
     "con_mong": "The children star is thin in your chart: children may come later than planned, or you and your children need time to understand each other.",
-    "con_vang": "The children star is faint in your chart: children often come late, and this area needs more effort from you than from most people.",
+    "con_vang": "The children star is almost absent in your chart: children often come late, and this area asks for more effort from you than from most people.",
     "ro_cha_me": "Your parents have a moderate place in the chart: enough to turn to when needed, not enough to decide for you.",
     "ro_anh_em": "Siblings and friends have a moderate place: there for each other when it matters, each handling their own affairs.",
     "ro_sep": "Superiors have a moderate place: someone assigns and judges your work, but no one stands over you.",
@@ -94,7 +94,7 @@
     "Ấn": {
       "hop": "Your parents, especially your mother, are real support: their advice and protection are just what you need.",
       "nang": "Your parents, especially your mother, worry about you so much that you can come to lean on them, or feel overprotected.",
-      "mo": "You can't rely much on your parents, especially your mother; you learn most of life's lessons on your own.",
+      "mo": "You could not lean much on your parents, especially your mother; most of life's lessons you learned on your own.",
       "vua": "Your parents, especially your mother, influence you in moderation: they give you good habits without tying you down."
     },
     "Tỷ Kiếp": {
@@ -105,7 +105,7 @@
     },
     "Quan Sát": {
       "hop": "Bosses and structure push you upward: with someone demanding a lot of you, you do better.",
-      "nang": "Pressure from bosses and from above often weighs more than you can carry; you get tense easily and end up with the short end.",
+      "nang": "Pressure from bosses and from above often weighs more than you can carry; you get tense easily and end up losing out.",
       "mo": "You don't like being managed; you do better with independence than with many layers of bosses.",
       "vua": "Things with your boss are moderate: there are demands, but they don't crush you."
     },
@@ -113,28 +113,28 @@
       "hop": "You're good at teaching and leading the people under you: juniors, students, and staff are where your talent gets used.",
       "nang": "You put so much energy into the people under you and into showing what you can do that you wear yourself out.",
       "mo": "You rarely speak up or pass on what you know; people under you find it hard to tell what you want.",
-      "vua": "Things with juniors and the next generation are ordinary: when the work is clear, it goes smoothly."
+      "vua": "Things with juniors and younger people are ordinary: when it is clear who does what, they go smoothly."
     },
     "Tài": {
       "hop": "You keep a good handle on money and work; the people who depend on you benefit.",
       "nang": "Money and the duty of supporting others take more than you can handle; you can wear yourself out providing for the whole family.",
-      "mo": "You don't care much about holding on to things; your family may sometimes feel short on material support from you.",
+      "mo": "Money and possessions are not what you give most of; your family may sometimes wish for more practical support from you.",
       "vua": "You provide for your family within your means."
     },
     "phoi_ngau": {
       "hop": "Your partner is a support for you: with them around, things go better for you.",
-      "nang": "Your partner has more pull on you than you can comfortably take; you tend to give in until you lose your own share.",
+      "nang": "Your partner has more pull on you than is comfortable; you tend to give in until there is little left of what you wanted.",
       "mo": "Your partner doesn't get very involved in your personal life; the two of you can easily end up each doing your own thing.",
-      "vua": "You influence each other in moderation; neither one overpowers the other.",
-      "xung": "You two tend to clash over everyday habits; the closer you live, the more you need clear rules for talking things out.",
+      "vua": "You influence each other about equally; neither one overpowers the other.",
+      "xung": "You two tend to clash over everyday habits; once you live together, agree on how you will talk things out.",
       "hop_chi": "You two have a natural bond: even after a fight, you find your way back easily."
     },
     "con": {
-      "hop": "Your children are your joy and where you put your heart; you teach them through the way you live.",
+      "hop": "Children are a joy to you and where you put your heart; they learn from the way you live.",
       "nang": "You worry about your children so much that you tend to do things for them; they need room to do things themselves.",
       "mo": "You and your children are slow to understand each other; make a point of spending time alone with them.",
-      "vua": "Things with your children are ordinary: close, but not too close.",
-      "xung": "You and your children tend to disagree as they grow up; talk in agreements instead of orders."
+      "vua": "Things with children are ordinary: close, but not too close.",
+      "xung": "You and your children tend to disagree more as they grow up; make agreements with them instead of giving orders."
     }
   },
   "cach_nghe": {
@@ -155,7 +155,7 @@
       ]
     },
     "chinh_tai": {
-      "viec": "work that brings in steady money and builds savings through effort and diligence",
+      "viec": "work that brings in steady money and builds savings through effort",
       "nganh": [
         "accounting and finance",
         "operations and treasury management",
@@ -213,20 +213,20 @@
   },
   "nghe_mau": {
     "tl": "You're best suited to {viec}. The closest fields: {nganh}.",
-    "hanh_ca_hai": "By the Five Elements, both ways of reading your chart see that you need more {hanh}: fields in {nganh} are where you're most likely to get a lift.",
+    "hanh_ca_hai": "By the Five Elements, both methods say you need more {hanh}. Fields linked with it: {nganh}. That is where you're most likely to get a lift.",
     "hanh_mot": "By the Five Elements, the two ways of reading your chart name different elements: {ds}. Fields tied to these elements are all worth trying; the system doesn't choose for you.",
     "nhan": {
       "chinh": "Both methods call for it",
       "phu": "One method calls for it",
       "khong": "Not needed"
     },
-    "than_yeu": "Your chart's own strength is still thin, so take this road through a craft or inside an organization first; don't put up capital on your own yet."
+    "than_yeu": "Your own strength in the chart is on the light side, so start with a craft or inside an organization; don't put up capital on your own yet."
   },
   "tra_loi": {
     "kiem_bang_gi": {
       "chinh_tai": {
         "tl": "You do best earning steady money from a main job: a salary, a fixed income, saving month by month.",
-        "gt": "Your money is money earned by effort. A steady source and disciplined saving suit you better than quick wins."
+        "gt": "For you, money comes from steady effort. A reliable source and disciplined saving suit you better than quick wins."
       },
       "thien_tai": {
         "tl": "You do best earning through business, moving capital around, and several sources at once.",
@@ -243,13 +243,13 @@
     },
     "hanh_phuc": {
       "thuan": {
-        "tl": "Yes. The marriage side of your chart is on the favorable side: marriage is something you can lean on.",
+        "tl": "Yes. This side of your chart is favorable: marriage is something you can lean on.",
         "gt": "What keeps it lasting is that you two still do things together and can still talk to each other."
       }
     },
     "quy_nhan": {
       "nhieu": {
-        "tl": "Yes, plenty. Your chart has many helper stars: when things get hard, someone usually reaches out a hand.",
+        "tl": "Yes, plenty. Your chart has many helper stars: when things get hard, someone usually steps in.",
         "gt": "Helpers come to people who ask; if you need something, say so."
       },
       "co": {
@@ -259,12 +259,12 @@
     }
   },
   "dong_mang": {
-    "hy": "a year when your spouse star arrives: if you're single, a good chance to meet someone; if you're in a relationship, a good time to build on it",
-    "thuan": "at least one way of reading the chart sees this year supporting this area, and neither flags it as needing care"
+    "hy": "the year's element is your partner star: if you're single, a good chance to meet someone; if you're in a relationship, a good time to build on it",
+    "thuan": "at least one of the two methods sees support for this area this year, and neither asks for extra care"
   },
   "vi_sao_muon": {
-    "vang": "the chart shows few signs of a spouse, so love often arrives after something else in your life has settled",
-    "xung": "your partner's place in the chart keeps shifting, so homes or shared plans tend to change",
+    "vang": "the chart shows few signs of a partner, so love often arrives after something else in your life has settled",
+    "xung": "the partner position in your chart is under a clash, so where you live or what you plan together tends to change",
     "hinh": "the two of you tend to hold on to small hurts without saying so",
     "co_qua": "you're used to looking after yourself, so opening up comes slowly"
   },

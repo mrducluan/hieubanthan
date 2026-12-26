@@ -6,6 +6,7 @@ import { boChuGiai } from "@/lib/ten-hien";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { LaSoBatTu, LuuNienBatTu, QuanHe } from "@/lib/battu-kieu";
+import { CHI_EN } from "@/lib/con-giap-en";
 import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { useTen } from "@/components/khung/TenHien";
@@ -24,7 +25,7 @@ const MAU_TS: Record<string, string> = { "cát": "var(--ls-cat)", "hung": "var(-
 // --------------------------------------------------------------------------- bảng tứ trụ
 export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
   const m = ls.mo_rong;
-  const { c, tru } = useChuBatTu();
+  const { c, tru, en } = useChuBatTu();
   const ten = useTen();
   const hc = (c: string) => m?.bang_hanh.can[c];
   const hz = (c: string) => m?.bang_hanh.chi[c];
@@ -58,7 +59,7 @@ export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
           <span key={i} className="relative flex flex-col items-center">
             <span className="font-serif text-4xl leading-none sm:text-5xl" style={{ color: mau(hz(t.chi)) }}>{ten("chi", t.chi)}</span>
             <span className="mt-1.5 text-[0.7rem] text-[var(--ls-mo)]">
-              {ten("hanh", hz(t.chi))}{m?.khong_vong.ngay.includes(t.chi) && i !== 2 ? <b className="ml-1 rounded bg-[var(--ls-tt-nen)] px-1 text-[var(--ls-tt-chu)]" title={c("kv.title")}>{c("kv")}</b> : null}
+              {en && CHI_EN[t.chi] ? `${CHI_EN[t.chi]} · ` : ""}{ten("hanh", hz(t.chi))}{m?.khong_vong.ngay.includes(t.chi) && i !== 2 ? <b className="ml-1 rounded bg-[var(--ls-tt-nen)] px-1 text-[var(--ls-tt-chu)]" title={c("kv.title")}>{c("kv")}</b> : null}
             </span>
           </span>
         ))}

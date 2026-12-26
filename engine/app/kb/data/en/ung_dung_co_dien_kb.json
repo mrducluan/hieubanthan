@@ -5,34 +5,34 @@
   "_trang_thai": "ban_phu_en",
   "trang_thai": "bien_tap",
   "tieu_de": {
-    "battu": "Classical Scholarship Lens (Zi Ping Zhen Quan · Qiong Tong Bao Jian)",
-    "tuvi": "Classical Scholarship Lens (Chart Foundation · Patterns · Verses)",
-    "phongthuy": "Classical Scholarship Lens (Eight Mansions · Xuan Kong on Real Layout)"
+    "battu": "What the classics say (Zi Ping Zhen Quan · Qiong Tong Bao Jian)",
+    "tuvi": "What the classics say (Chart basics · Patterns · Old verses)",
+    "phongthuy": "What the classics say (Eight Mansions · Xuan Kong on your floor plan)"
   },
   "nguyen_tac_uu_tien": {
-    "battu": "Presents both Useful-God methods side by side (Balance/Climate & Month-Branch Pattern) together with seasonal Qiong Tong Bao Jian stems; omits generic five-element compass directions so it never contradicts Eight Mansions.",
-    "tuvi": "Summarizes classical chart foundations (Nayin vs Bureau relation, Life/Body Lords, Origin Palace) and expands 'Why we say this' technical notes across chapters.",
-    "phongthuy": "Reads Mountain–Facing star pairs from the 81 Xuan Kong combinations on the actual rooms you mapped (or strictly Facing & Sitting sectors when no floorplan is entered); Star 2 in Period 9 is treated accurately as Upcoming Sheng Qi."
+    "battu": "Shows two methods for finding your helpful element side by side (balance and season; month pattern), with the stems Qiong Tong Bao Jian lists for your birth month. It gives no compass directions by element, so it never contradicts Eight Mansions.",
+    "tuvi": "Gathers the technical basics of your chart (birth-year element and Bureau, Life and Body rulers, Origin Palace) and opens the 'Why we say this' notes in every chapter.",
+    "phongthuy": "Reads the Mountain and Facing star pair, from the 81 Xuan Kong combinations, for each room you mapped. With no floor plan, it shows only the front and back of the home. In Period 9, Star 2 counts as an upcoming favorable star (Sheng Qi)."
   },
   "battu": {
     "nhan_cach_cuc": "Month-Branch Pattern (Zi Ping Zhen Quan)",
-    "nhan_hai_cach": "Two Useful-God Methods",
-    "cung_can": "Both classical methods point to: {ds}.",
-    "khac_nhau": "Balance/Climate method favors: {c1} · Month-Pattern method favors: {c2} (shown side by side without choosing for you).",
-    "trung_hoa": "Your Four Pillars are relatively balanced; prioritize steady pacing across luck decades.",
-    "nhan_dieu_hau": "Seasonal Climate Reference (Qiong Tong Bao Jian)",
-    "noi_dung_dieu_hau": "{can} Day Master born in the {chi} month: classical seasonal tuning prioritizes {can_dh}."
+    "nhan_hai_cach": "Two ways to find your helpful element",
+    "cung_can": "Both methods say you need: {ds}.",
+    "khac_nhau": "By balance and season you need: {c1} · by month pattern you need: {c2} (both shown; we don't choose for you).",
+    "trung_hoa": "Your Four Pillars are fairly balanced; what matters most is keeping a steady pace through each ten-year luck period.",
+    "nhan_dieu_hau": "Seasonal balance by birth month (Qiong Tong Bao Jian)",
+    "noi_dung_dieu_hau": "{can} Day Master born in the {chi} month: the book lists these stems in order of priority: {can_dh}."
   },
   "tuvi": {
-    "nhan_lap_cuc": "Nayin Life Element & Five-Element Bureau",
-    "noi_dung_lap_cuc": "Life Nayin: {nap_am} · Bureau: {cuc} ({menh_cuc}).",
-    "nhan_chu_than": "Life Lord · Body Lord · Body Palace",
-    "noi_dung_chu_than": "Life Lord: {menh_chu} · Body Lord: {than_chu} · Body Palace in {than_cu}.",
-    "nhan_lai_nhan": "Origin Palace (Birth-Stem Transformation Root)",
-    "noi_dung_lai_nhan": "Birth-year stem {can_nam} places your Origin Palace at {cung_lai} ({chi_lai}) — a core self-driven life arena in Flying-Star reading."
+    "nhan_lap_cuc": "Birth-year element (Nayin) & Bureau",
+    "noi_dung_lap_cuc": "Birth-year element: {nap_am} · Bureau: {cuc} ({menh_cuc}).",
+    "nhan_chu_than": "Life ruler · Body ruler · Body Palace",
+    "noi_dung_chu_than": "Life ruler: {menh_chu} · Body ruler: {than_chu} · Body Palace in {than_cu}.",
+    "nhan_lai_nhan": "Origin Palace (where your birth-year transformations start)",
+    "noi_dung_lai_nhan": "Birth-year stem {can_nam} puts your Origin Palace at {cung_lai} ({chi_lai}) — in the Flying Star school, the area of life you are most closely tied to."
   },
   "phongthuy": {
-    "chua_khai_phong": "Room layout not yet mapped: showing only the Facing sector (front) and Sitting sector (back). Map your rooms to inspect each room's exact star pair.",
+    "chua_khai_phong": "You haven't mapped your rooms yet, so this shows only the front (Facing) and back (Sitting) of the home. Map your rooms to see the star pair for each one.",
     "ten_vi_tri": {
       "huong_thu": "Facing Sector (Front — {phuong})",
       "toa_son": "Sitting Sector (Back — {phuong})",
@@ -48,21 +48,21 @@
   },
   "doi_chieu_hai_phai": {
     "bt_thuan_hk_tinh": {
-      "tieu_de": "Two-School Lens at the Main Entrance (Eight Mansions & Period-9 Flying Stars)",
-      "goc_bat_trach": "Eight Mansions lens (personal trigram alignment): this entrance direction matches the householder's group, supporting long-term personal steadiness.",
-      "goc_huyen_khong_van_9": "Period-9 Flying Star lens (timely sector qi, star pair {cap}): the entrance sector carries stars that are best kept calm and uncluttered.",
+      "tieu_de": "Two schools on your main entrance (Eight Mansions & Period 9 Flying Stars)",
+      "goc_bat_trach": "Eight Mansions (does it suit the person living there?): this entrance direction matches the householder's group, which favors feeling settled over the long term.",
+      "goc_huyen_khong_van_9": "Period 9 Flying Stars (what is the timing at the door? Star pair {cap}): the stars at the entrance are best kept calm and uncluttered.",
       "cach_dung_hoa": {
-        "sao_tho": "Keep your entrance, bed-head and stove facing aligned with Eight Mansions, while styling the doorway in crisp light neutral tones without harsh heat lamps or heavy drilling.",
-        "chung": "Keep your entrance, bed-head and stove facing aligned with Eight Mansions, while keeping the doorway clear and softly lit, with nothing stacked against the door and no heavy renovation unless needed."
+        "sao_tho": "Keep your entrance, headboard and stove facing as Eight Mansions suggests. At the doorway itself, use white or light gray, keep it tidy and airy, and avoid hot, harsh lamps or heavy drilling.",
+        "chung": "Keep your entrance, headboard and stove facing as Eight Mansions suggests. Keep the doorway clear and softly lit, with nothing stacked against the door, and avoid heavy renovation there unless it's needed."
       }
     },
     "hk_vuong_bt_lech": {
-      "tieu_de": "Two-School Lens at the Main Entrance (Eight Mansions & Period-9 Flying Stars)",
-      "goc_bat_trach": "Eight Mansions lens (personal trigram alignment): this entrance direction belongs to the opposite East/West group from the householder.",
-      "goc_huyen_khong_van_9": "Period-9 Flying Star lens (timely sector qi, star pair {cap}): the entrance welcomes timely or prosperous Period-9 qi favorable for activity and commerce.",
+      "tieu_de": "Two schools on your main entrance (Eight Mansions & Period 9 Flying Stars)",
+      "goc_bat_trach": "Eight Mansions (does it suit the person living there?): this entrance direction belongs to the other East/West group from the householder.",
+      "goc_huyen_khong_van_9": "Period 9 Flying Stars (what is the timing at the door? Star pair {cap}): the entrance has a star that is in season now or coming into season, good for work and trade.",
       "cach_dung_hoa": {
-        "sao_9_1": "Keep the entrance bright and open to welcome Period-9 flow, while orienting your bed-head, stove-mouth and desk chair toward your personal Eight Mansions directions.",
-        "chung": "Keep the entrance clear and tidy so the favorable flow at this sector can settle, while orienting your bed-head, stove-mouth and desk chair toward your personal Eight Mansions directions."
+        "sao_9_1": "Keep the entrance bright and open to make the most of Period 9, and turn your headboard, stove and desk chair toward your own Eight Mansions directions for balance.",
+        "chung": "Keep the entrance clear and tidy so this favorable side can do its work, and turn your headboard, stove and desk chair toward your own Eight Mansions directions for balance."
       }
     }
   }

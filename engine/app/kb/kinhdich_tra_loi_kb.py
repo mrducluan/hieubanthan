@@ -12,7 +12,7 @@ from app.kb import nap
 _F = Path(__file__).parent / "data" / "kinhdich_tra_loi.json"
 NGHIENG = ("co", "dieu_kien", "chua_voi", "chua")
 XU_HUONG = ("tien", "tien_giu", "giu", "hop_tac", "cho", "than_trong", "lui", "ket")
-KIEU_CAU = ("co_nen", "ket_qua", "nguoi_kia", "khi_nao", "cach_lam", "tong_quat")
+KIEU_CAU = ("co_nen", "ket_qua", "nguoi_kia", "khi_nao", "cach_lam", "kiem_tra", "tong_quat")
 
 
 @nap.nho

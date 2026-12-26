@@ -10849,7 +10849,8 @@
     "la nguoc",
     "reversed",
     "bai nguoc",
-    "nguoc nghia la gi"
+    "nguoc nghia la gi",
+    "upside down"
    ],
    "an_chinh": [
     "an chinh",
@@ -10867,7 +10868,8 @@
    "decan": [
     "decan",
     "thoi gian",
-    "khi nao"
+    "khi nao",
+    "timing"
    ],
    "dai_dien": [
     "significator",
@@ -10878,14 +10880,17 @@
     "celtic",
     "10 la",
     "muoi la",
-    "chu thap"
+    "chu thap",
+    "ten card"
    ],
    "tarot_la_gi": [
     "tarot la gi",
     "co chinh xac",
     "co dung khong",
     "co tin duoc",
-    "me tin"
+    "me tin",
+    "what is tarot",
+    "accurate"
    ],
    "da_so": [
     "nhieu la cung bo",
@@ -10900,7 +10905,18 @@
     "nhieu la tien",
     "nhieu la an chinh",
     "nhieu la hoang gia",
-    "nhieu la at"
+    "nhieu la at",
+    "mostly cups",
+    "mostly swords",
+    "mostly wands",
+    "mostly pentacles",
+    "so many",
+    "a lot of",
+    "many cups",
+    "many swords",
+    "many wands",
+    "many pentacles",
+    "many major"
    ],
    "la_lap": [
     "la cung so",
@@ -10920,7 +10936,18 @@
     "ba la tieu dong",
     "bon la tieu dong",
     "la lap lai",
-    "lap so"
+    "lap so",
+    "same number",
+    "three aces",
+    "three kings",
+    "three queens",
+    "three knights",
+    "three pages",
+    "four aces",
+    "four kings",
+    "four queens",
+    "four knights",
+    "four pages"
    ]
   },
   "trai_bai": {
@@ -10929,21 +10956,28 @@
    ],
    "nam_la": [
     "5 la",
-    "nam la"
+    "nam la",
+    "five card"
    ],
    "ba_la_thoi_gian": [
     "3 la",
-    "ba la"
+    "ba la",
+    "three card",
+    "past present future"
    ],
    "mot_la": [
     "1 la",
-    "mot la"
+    "mot la",
+    "one card",
+    "single card"
    ],
    "hai_lua_chon": [
     "hai lua chon",
     "2 lua chon",
     "a hay b",
-    "hai con duong"
+    "hai con duong",
+    "two paths",
+    "two choices"
    ],
    "khi_nao": [
     "trai bai khi nao",

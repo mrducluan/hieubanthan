@@ -99,7 +99,16 @@ def _giai_doan(ngay: int, thang: int, nam: int, y: int, quy_uoc: str) -> tuple[d
 
 
 def _mm(t: dict) -> str:
-    return f"{t['thang']}/{t['nam']}"
+    return _thang_nam(t["thang"], t["nam"])
+
+
+def _thang_nam(thang: int, nam: int) -> str:
+    """"6/2027" ở bản Việt; "June 2027" ở bản Anh (số/số dễ bị đọc thành ngày)."""
+    from app import ngon_ngu  # noqa: PLC0415
+    if ngon_ngu.la_viet():
+        return f"{thang}/{nam}"
+    from app.luangiai.hoi_en import _THANG_EN  # noqa: PLC0415
+    return f"{_THANG_EN[thang - 1]} {nam}"
 
 
 def _tuoi(g: dict) -> str:
@@ -222,10 +231,10 @@ def _muoi_hai_thang(ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc:
                 ghi = L("tsbd.mh.ghi_9", " Vì đang trong năm khép lại, hợp để chuẩn bị — cam kết lớn để từ 1/{nam}.", nam=t["nam"] + 1)
             elif t["nam_ca_nhan"] == 1 and k == "khep_lai":
                 ghi = L("tsbd.mh.ghi_1", " Trong năm mở đầu, đây là dọn chỗ cho việc mới.")
-            doan.append(L("tsbd.mh.danh_dau", "Tháng nên đánh dấu — {nhom}: {thang}/{nam} (tháng cá nhân {so}, {nhan}): {viec}.{ghi}",
-                          nhom=van["nhom_viec"][k].lower(), thang=t["thang"], nam=t["nam"], so=t["so"], nhan=t["nhan"].lower(),
+            doan.append(L("tsbd.mh.danh_dau", "Tháng nên đánh dấu — {nhom}: {thang_nam} (tháng cá nhân {so}, {nhan}): {viec}.{ghi}",
+                          nhom=van["nhom_viec"][k].lower(), thang_nam=_mm(t), so=t["so"], nhan=t["nhan"].lower(),
                           viec=", ".join(t["hop_de"]), ghi=ghi))
-    doan.append(L("tsbd.mh.nhip", "Nhịp từng tháng: {ds}.", ds="; ".join(f"{t['thang']}/{t['nam']} · {t['so']} {t['nhan']}" for t in thang_ds)))
+    doan.append(L("tsbd.mh.nhip", "Nhịp từng tháng: {ds}.", ds="; ".join(f"{_mm(t)} · {t['so']} {t['nhan']}" for t in thang_ds)))
     if any(t["thang"] == 1 for t in thang_ds[1:]):
         doan.append(van["ghi_chu_thang_1"])
     hien, _, dd = _giai_doan(ngay, thang, nam, y, quy_uoc)

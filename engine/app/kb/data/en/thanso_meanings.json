@@ -31,7 +31,7 @@
   "4": {
    "tu_khoa": "Foundations, discipline, building",
    "mat_toi": "Rigid, afraid of change, grinds away without asking what for",
-   "phan_chung": "When did you last tear down a system you had built yourself?"
+   "phan_chung": "When did you last throw out a system you had built yourself?"
   },
   "5": {
    "tu_khoa": "Freedom, change, experience",
@@ -50,7 +50,7 @@
   },
   "8": {
    "tu_khoa": "Power, organization, material matters",
-   "mat_toi": "Measures people by results, struggles to rest, confuses worth with price",
+   "mat_toi": "Measures people by results, struggles to rest, confuses people's worth with price",
    "phan_chung": "Is there anything you do without weighing what you get out of it?"
   },
   "9": {
@@ -70,7 +70,7 @@
   },
   "33": {
    "tu_khoa": "Leading through service",
-   "mat_toi": "Dissolves the self into the role",
+   "mat_toi": "Gets so absorbed in helping that no self is left",
    "phan_chung": "What do you want just for yourself, unrelated to anyone else?"
   }
  },

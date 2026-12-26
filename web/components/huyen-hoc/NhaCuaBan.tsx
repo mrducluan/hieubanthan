@@ -321,7 +321,7 @@ function ChuongNha({ c, so, huongNha, daNeu }: { c: Chuong; so: number; huongNha
   const [theoChiPhi, setTheoChiPhi] = useState(false);
   const hanhDong = theoChiPhi && c.hanh_dong_chi_phi ? c.hanh_dong_chi_phi : c.hanh_dong;
   const { c: t, en, huong, duNien, ten } = useChuPT();
-  const ngayNgan = (iso: string) => (en ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
+  const ngayNgan = (iso: string) => (en ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
     : `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`);
   return (
     <section id={`nha-${c.ma}`} aria-labelledby={`nha-td-${c.ma}`} className="scroll-mt-24" data-testid={`nha-chuong-${c.ma}`}>

@@ -6,6 +6,6 @@
  "ky_mon.can_cu_can": "Heaven stem {tren}{kem}, Earth stem {duoi}",
  "ky_mon.can_cu_kem": " (with {can})",
  "ky_mon.can_cu_ten_khac": "Some books call this deity {ten} in Yin-cycle charts.",
- "ky_mon.phep_tri_nhuan": "The intercalary (zhi run) method follows the old books; it has no outside cross-check yet.",
+ "ky_mon.phep_tri_nhuan": "The intercalary (zhi run) method follows the old books; we have not yet been able to check it against an independent chart.",
  "ky_mon.can_kinh_do": "Reading by true solar time needs the longitude of where you are."
 }

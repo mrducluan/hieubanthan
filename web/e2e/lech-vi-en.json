@@ -23,6 +23,18 @@
   "/bat-tu | /en/bazi": {
     "chi_en": [
       {
+        "ma": "hs-noi-sinh",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "hs-o-tim",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "noi-sinh-nuoc-ngoai",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
         "ma": "nhan-o-ngay",
         "ly_do": "Nhãn ngày bản Anh"
       }
@@ -30,6 +42,18 @@
   },
   "/tu-vi | /en/zi-wei-dou-shu": {
     "chi_en": [
+      {
+        "ma": "hs-noi-sinh",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "hs-o-tim",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "noi-sinh-nuoc-ngoai",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
       {
         "ma": "nhan-o-ngay",
         "ly_do": "Nhãn ngày bản Anh"
@@ -61,6 +85,20 @@
       {
         "ma": "cum-kien-thuc-tru",
         "ly_do": "Thiếu khối kiến thức cụm 12 cung hoàng đạo (chưa mở bản Anh)"
+      }
+    ],
+    "chi_en": [
+      {
+        "ma": "ct-noi-sinh",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "ct-nuoc-ngoai",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
+      },
+      {
+        "ma": "ct-o-tim",
+        "ly_do": "Form bản Anh chọn sẵn 'Outside Vietnam (any city)' nên ô gõ thành phố hiện ngay; bản Việt mở sẵn danh sách tỉnh"
       }
     ]
   },

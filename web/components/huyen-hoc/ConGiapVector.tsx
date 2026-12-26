@@ -2,6 +2,7 @@
 // Mão là con mèo. Vẽ quanh gốc (0, 0) trong khung 24 × 24, nét tròn đầu, màu do nơi gọi truyền (màu hành của chữ).
 // Chuyển động: thở nhẹ (`.cg-tho` trong globals.css), tắt khi giảm chuyển động.
 import type { SVGProps } from "react";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 
 const NET: Record<string, string[]> = {
   // Tý — chuột: thân tròn, tai tròn, mõm nhọn, đuôi dài cong
@@ -30,10 +31,14 @@ const NET: Record<string, string[]> = {
   "Hợi": ["M-8 1C-8 -4 -4.6 -7 0 -7C4.6 -7 8 -4 8 1C8 6 4.6 9 0 9C-4.6 9 -8 6 -8 1Z", "M-6 -4.6L-8.6 -9L-3.2 -6.6M6 -4.6L8.6 -9L3.2 -6.6", "M-3.2 3C-3.2 0.8 3.2 0.8 3.2 3C3.2 5.2 -3.2 5.2 -3.2 3Z", "M-1.2 3h.01M1.2 3h.01", "M-3.4 -1.6h.01M3.4 -1.6h.01"],
 };
 
+// Bản Anh: lịch Trung Quốc và người đọc tiếng Anh gọi Mão là con THỎ (tập quán Việt là mèo).
+const THO = ["M-6 3C-6 -1.4 -3.4 -3.6 0 -3.6C3.4 -3.6 6 -1.4 6 3C6 6.8 3.6 9 0 9C-3.6 9 -6 6.8 -6 3Z", "M-3.6 -3C-5.8 -6 -5.8 -10.4 -3.8 -11C-1.8 -11.4 -0.8 -7.6 -0.9 -3.6M3.6 -3C5.8 -6 5.8 -10.4 3.8 -11C1.8 -11.4 0.8 -7.6 0.9 -3.6", "M-2.4 2h.01M2.4 2h.01", "M-1 4.6L0 5.5L1 4.6M0 5.5V7"];
+
 type P = { chi: string; mau: string; co?: number; x?: number; y?: number; dong?: boolean; mo?: number } & Omit<SVGProps<SVGGElement>, "x" | "y">;
 
 export function ConGiapVector({ chi, mau, co = 24, x = 0, y = 0, dong = true, mo = 1, ...g }: P) {
-  const net = NET[chi];
+  const en = useNgonNgu().ngonNgu === "en";
+  const net = en && chi === "Mão" ? THO : NET[chi];
   if (!net) return null;
   return (
     <g transform={`translate(${x} ${y}) scale(${co / 24})`} opacity={mo} aria-hidden {...g}>

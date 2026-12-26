@@ -8,11 +8,11 @@
  "muc": {
   "cach_tinh_duong_doi": {
    "tieu_de": "How the Life Path number is calculated",
-   "noi_dung": "Add up every digit of your day, month and year of birth on the Gregorian calendar, then keep reducing until one digit is left. The exceptions are 11, 22 and 33, the master numbers, which are kept as they are. Example 24/10/1988: 2+4+1+0+1+9+8+8 = 33 → keep 33."
+   "noi_dung": "Add up every digit of your day, month and year of birth on the Gregorian calendar, then keep reducing until one digit is left. The exceptions are 11, 22 and 33, the master numbers, which are kept as they are. Example October 24, 1988: 2+4+1+0+1+9+8+8 = 33 → keep 33. Many Western books reduce the day, month and year separately before adding, which can give a different number (here 6 + 1 + 8 = 15 → 6). The reading tells you when the two methods disagree."
   },
   "chu_dao_la_duong_doi": {
    "tieu_de": "Ruling number and Life Path",
-   "noi_dung": "Two names for the same number. Popular Vietnamese books call it the 'ruling number'; books translated from English call it the Life Path."
+   "noi_dung": "Two names for the same idea: your number from your date of birth. Popular Vietnamese books call it the 'ruling number'; most English books call it the Life Path."
   },
   "am_duong_lich": {
    "tieu_de": "Lunar or Gregorian calendar?",
@@ -60,7 +60,7 @@
   },
   "chu_y": {
    "tieu_de": "Is Y a vowel or a consonant?",
-   "noi_dung": "This site uses a fixed rule: Y is a vowel when it stands alone, not next to another vowel in the same syllable (e.g. 'Ly', 'Vy'); next to another vowel it is a consonant (e.g. 'Nguyen', 'Huy'). It only affects the Soul Urge and Personality numbers."
+   "noi_dung": "This site uses a fixed rule: Y is a vowel when no other vowel stands next to it in that word (as in 'Lynn' or 'Emily'); next to another vowel it is a consonant (as in 'Joy' or 'Maya'). It only affects the Soul Urge and Personality numbers."
   },
   "dau_tieng_viet": {
    "tieu_de": "Accents, special letters and your birth-certificate name",

@@ -112,7 +112,7 @@
    "diem_manh": "disciplined, follows through, fair and square",
    "mat_toi": "rigid, dry in matters of the heart, solitary",
    "bieu_hien": "usually weighs cost and results before talking about feelings",
-   "khi_sang": "Bright: the wealth star well placed — decisive, good with money, practical in business, able to build wealth on their own.",
+   "khi_sang": "Bright: the wealth star well placed — decisive, good with money, practical in business, able to build wealth on your own.",
    "khi_ham": "Fallen: rigid, solitary, money comes and goes; clashes easily through blunt speech — needs more softness with people and discipline with spending.",
    "cau_tu_soi": "Do the people close to you feel your care, or only your worrying?"
   },
@@ -126,7 +126,7 @@
    "cau_tu_soi": "Which hard task are you leaving for 'later'?"
   },
   "Liêm Trinh": {
-   "tinh_chat": "The Prisoner star: principled, strong emotions, magnetic and ambitious.",
+   "tinh_chat": "Called the Prisoner star in the old books, but only as a nickname: principled, strong emotions, magnetic and ambitious.",
    "diem_manh": "upright once convinced, persistent, able to organize",
    "mat_toi": "hot-tempered, stubborn, easily caught up in gossip and disputes",
    "bieu_hien": "often reacts strongly to anything that breaks a principle",
@@ -162,7 +162,7 @@
    "cau_tu_soi": "Of all the things you want, which do you really need?"
   },
   "Cự Môn": {
-   "tinh_chat": "The Dark star: sharp, a good talker, questions and analyzes everything to the end.",
+   "tinh_chat": "Called the Dark star in the old books, but only as a nickname: sharp, a good talker, questions and analyzes everything to the end.",
    "diem_manh": "arguing a case, critical thinking, work that uses words",
    "mat_toi": "suspicious, words can stir up disputes, slow to trust people",
    "bieu_hien": "often asks 'why' more than others",
@@ -198,7 +198,7 @@
    "cau_tu_soi": "The last time you acted too fast, what did you learn?"
   },
   "Phá Quân": {
-   "tinh_chat": "The Consumer star: breaks the old to build the new, loves reform, won't be boxed in.",
+   "tinh_chat": "Called the Consuming star in the old books, because it wears out the old: breaks the old to build the new, loves reform, won't be boxed in.",
    "diem_manh": "dares to change, innovates, starts ventures",
    "mat_toi": "wasteful, impulsive, drops things halfway",
    "bieu_hien": "often wants to start over when the old way isn't working",
@@ -239,7 +239,7 @@
   "Thái Dương": {
    "Mệnh": "Outgoing, generous, likes to be recognized; tends to take on other people's work.",
    "Huynh Đệ": "Often the one who looks after siblings and friends; should avoid carrying everything for them.",
-   "Phu Thê": "Expects a decent, honourable partner; can get so busy outside that little time is left for home.",
+   "Phu Thê": "Expects a decent, honorable partner; can get so busy outside that little time is left for home.",
    "Tử Nữ": "Wants to be a role model for the children; the children are often open and like to express themselves.",
    "Tài Bạch": "Money comes through reputation and visible work; being generous, needs discipline to hold on to it.",
    "Tật Ách": "Can burn out from overwork; worth keeping an eye on your eyes, having regular check-ups as your doctor advises, and resting regularly.",
@@ -478,7 +478,7 @@
   "Kỵ": {
    "Mệnh": "You tend to make things hard for yourself, going over the same thing again and again and blaming yourself when it isn't done. Write down what is worrying you, then pick one small thing to do right now.",
    "Huynh Đệ": "Matters with siblings or close friends easily weigh on you, especially shared money. Keep money separate from affection, and write it down if you lend.",
-   "Phu Thê": "The two of you easily misunderstand each other over things left unsaid. Set aside one time each week to talk openly, without blame.",
+   "Phu Thê": "The two of you tend to misunderstand each other over things left unsaid. Set aside one time each week to talk openly, without blame.",
    "Tử Nữ": "You worry about your children more than needed and get tense when they don't do things your way. Hear them out before giving your view.",
    "Tài Bạch": "Money in and out often snags: unexpected costs, late payments. Keep an emergency fund and track spending every month.",
    "Tật Ách": "Stress tends to build up and sleep gets shallow when something is on your mind. Keep a fixed bedtime and have regular checkups as your doctor advises.",
@@ -578,7 +578,7 @@
  },
  "chu_de_han": {
   "Mệnh": "A Life Palace stage: reshaping your own way of living, your career and your goals.",
-  "Huynh Đệ": "A Siblings Palace stage: relationships with siblings, friends and partners come to the table.",
+  "Huynh Đệ": "A Siblings Palace stage: relationships with siblings, friends and partners come to the fore.",
   "Phu Thê": "A Spouse Palace stage: love, marriage and close partnerships take center stage.",
   "Tử Nữ": "A Children Palace stage: children, the next generation, creativity, investing in what you create.",
   "Tài Bạch": "A Wealth Palace stage: money, income and how you manage your finances.",
@@ -592,7 +592,7 @@
  },
  "chu_de_han_ngan": {
   "Mệnh": "reshaping your own way of living, your career and your goals",
-  "Huynh Đệ": "relationships with siblings, friends and partners come to the table",
+  "Huynh Đệ": "relationships with siblings, friends and partners come to the fore",
   "Phu Thê": "love, marriage and close partnerships take center stage",
   "Tử Nữ": "children, the next generation, creativity, investing in what you create",
   "Tài Bạch": "money, income and how you manage your finances",
@@ -644,7 +644,7 @@
   },
   "tu_hoa": {
    "tieu_de": "Step 5 · The Four Transformations of the birth year",
-   "cach_doc": "The heavenly stem of your birth year 'recolours' four stars: Hua Lu (ease, gain), Hua Quan (ability, taking charge), Hua Ke (reputation, studies), Hua Ji (snags, things to learn). See which palaces they land in to know where your life's energy gathers."
+   "cach_doc": "The heavenly stem of your birth year 'recolors' four stars: Hua Lu (ease, gain), Hua Quan (ability, taking charge), Hua Ke (reputation, studies), Hua Ji (snags, things to learn). See which palaces they land in to know where your life's energy gathers."
   },
   "dai_han": {
    "tieu_de": "Step 6 · The 10-year periods",
@@ -686,7 +686,7 @@
   },
   "mien_nam_1975": {
    "tieu_de": "Born in southern Vietnam before 1975",
-   "noi_dung": "Before 13/06/1975 southern Vietnam used UTC+8 for certain periods, so the clock time must be converted to UTC+7 before placing the stars; people born in the South from 1960 to 13/06/1975 also get their lunar date from the southern calendar of that time (based on UTC+8). We ask your place of birth and convert automatically."
+   "noi_dung": "Before June 13, 1975 southern Vietnam used UTC+8 for certain periods, so the clock time must be converted to UTC+7 before placing the stars; people born in the South from 1960 to June 13, 1975 also get their lunar date from the southern calendar of that time (based on UTC+8). We ask your place of birth and convert automatically."
   },
   "chinh_xac": {
    "tieu_de": "Is Zi Wei Dou Shu accurate?",
@@ -1042,7 +1042,7 @@
     "y": "Bright, and with Tai Yang and good stars, it suits both work with words and work that runs things; with Tian Fu and Wen Qu, both career and income are steady."
    },
    "Thiên Di": {
-    "y": "Away from home you easily meet people who lift you up and help you grow; the only worry is petty people around you. With difficult stars, life away from home is less settled — choose your companions carefully."
+    "y": "Away from home you can easily meet people who lift you up and help you grow; the only worry is petty people around you. With difficult stars, life away from home is less settled — choose your companions carefully."
    },
    "Phúc Đức": {
     "y": "Bright and with good stars, you know how to enjoy life. Weak and with difficult stars, body and mind find it hard to rest — keep a fixed rest time each day."
@@ -1099,7 +1099,7 @@
     "y": "Suits carrying things out and supporting; with good stars both work and money look good. Weak or with difficult stars, your position may be moved at times — make the scope of your responsibility clear."
    },
    "Thiên Di": {
-    "y": "Away from home you meet helpers and grow; the book advises not sitting still in one place. With difficult stars you easily compete with outsiders — give way half a step and things stay calm."
+    "y": "Away from home you meet helpers and grow; the book advises not sitting still in one place. With difficult stars you tend to compete with outsiders — give way half a step and things stay calm."
    },
    "Phúc Đức": {
     "y": "The book says good fortune is complete, and with good stars there is little to worry about. With difficult stars your mind is often busy — try writing your worries on paper before sleep."
@@ -1156,7 +1156,7 @@
     "y": "Alone, work is ordinary and progress slow; even with good stars it is often more name than substance — measure yourself by what you have finished."
    },
    "Thiên Di": {
-    "y": "With good stars, away from home you meet helpers and earn money; weak and with difficult stars, you easily get caught up in gossip — stay out of matters that are not yours."
+    "y": "With good stars, away from home you meet helpers and earn money; weak and with difficult stars, you can easily get caught up in gossip — stay out of matters that are not yours."
    },
    "Phúc Đức": {
     "y": "Alone, it is tiring; bright, there is good fortune; weak, you are often running about; with good stars, later life is relaxed."
@@ -1176,7 +1176,7 @@
     "y": "The book says that when young your work goes well one moment and falls apart the next, and only later goes as you wish; with Zi Wei or Tan Lang it is good, and dim it is weaker. Be patient and don't quit at the first stumble."
    },
    "Thiên Di": {
-    "y": "Alone, you are restless away from home; with good stars you earn money in busy places; with difficult stars you easily get caught up in gossip — wait a beat before reacting."
+    "y": "Alone, you are restless away from home; with good stars you earn money in busy places; with difficult stars you tend to get caught up in gossip — wait a beat before reacting."
    },
    "Phúc Đức": {
     "y": "Hard to sit still, often overworks; with good stars later life goes as you wish — practice resting before you are tired."

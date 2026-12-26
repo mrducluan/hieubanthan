@@ -28,7 +28,7 @@ export function LichSuTarot({ ds, bo, onXemLai, onDoi }: { ds: TraiBaiDaLuu[]; b
           <li key={q.id} className="flex flex-wrap items-center gap-3 py-2.5 text-sm">
             <span className="min-w-0 flex-1">
               <span className="block text-fg">{bo.trai_bai[q.trai_bai]?.ngan ?? SO_LA[q.trai_bai]} · {tomTat(q)}</span>
-              <span className="block truncate text-xs text-fg-faint">{new Date(q.luc).toLocaleString(en ? "en-GB" : "vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}{q.cau ? ` · “${q.cau}”` : ""}</span>
+              <span className="block truncate text-xs text-fg-faint">{new Date(q.luc).toLocaleString(en ? "en-US" : "vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}{q.cau ? ` · “${q.cau}”` : ""}</span>
             </span>
             <Button variant="secondary" size="sm" onClick={() => onXemLai(q)} data-testid="nut-xem-lai">{c("ls.xem_lai")}</Button>
             <button type="button" onClick={() => { xoaTraiBai(q.id); onDoi(); }} className="text-xs text-fg-faint underline-offset-4 hover:underline" aria-label={c("ls.xoa_aria")}>{c("ls.xoa")}</button>

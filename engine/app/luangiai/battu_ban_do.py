@@ -121,7 +121,7 @@ def _nguoi(tt: str | None, g: str | None, gioi: str, lon: bool) -> str | None:
 
 
 def _chu(o: dict) -> str:
-    return _t("can", o["can"]) if o["hang"] == "can" else _t("chi", o["chi"])
+    return _t("can", o["can"]) if o["hang"] == "can" else _ten.chi_ro(o["chi"])   # bản Anh: can Mậu và chi Ngọ cùng là "Wu"
 
 
 def _dung(pt: dict, hanh: str) -> str | None:

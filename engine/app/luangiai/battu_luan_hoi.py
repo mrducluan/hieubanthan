@@ -136,6 +136,9 @@ def _mo_ta_nhom(pt: dict, g: str) -> str:
     )
 
 
+_TRU_EN = ("year", "month", "day", "hour")
+
+
 def _mo_ta_ngay(pt: dict) -> str:
     tru = pt["ls"]["tru"][2]
     tt = pt["ls"]["thap_than_chi"][2][0]
@@ -143,7 +146,10 @@ def _mo_ta_ngay(pt: dict) -> str:
         qh = [q["mo_ta"] for q in pt["mr"]["quan_he"] if 2 in q["tru"] and not q["loai"].startswith("can ")]
         qh_str = f"; {'; '.join(qh)}" if qh else "; không xung, hình, hợp với trụ khác"
     else:
-        qh = [_ten.ten("quan_he", q["loai"]) for q in pt["mr"]["quan_he"] if 2 in q["tru"] and not q["loai"].startswith("can ")]
+        # nêu trụ bên kia ("six harm with the hour branch") — chỉ in tên quan hệ thì hai trụ cùng loại ra "six harm; six harm"
+        qh = list(dict.fromkeys(
+            f"{_ten.ten('quan_he', q['loai'])} with the {_TRU_EN[next((t for t in q['tru'] if t != 2), 2)]} branch"
+            for q in pt["mr"]["quan_he"] if 2 in q["tru"] and not q["loai"].startswith("can ")))
         qh_str = f"; {'; '.join(qh)}" if qh else L("lh.bt.khong_qh", "; không xung, hình, hợp với trụ khác")
     return L("lh.bt.mo_ta_ngay", "Chi ngày {chi} (cung vợ chồng), bản khí là {tt}{qh}",
              chi=_ten.ten("chi", tru["chi"]), tt=_ten.ten("thap_than", tt), qh=qh_str)
@@ -486,7 +492,7 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
             _tl(chuong, "ben", b, cu, gt=f"{_o('ben', b).get('gt', '')} {thang}" if b in ("muon_moi_ben", "hai_lan_do") else None),
             _tl(chuong, "nguoi_thu_ba", nhan_nguoi_thu_ba(pt), cu + [
                 L("lh.bt.than_sat_dao_hoa", "Thần sát: {ds}", ds=dh_ds or L("lh.bt.khong_dao_hoa", "không có Đào Hoa, Hồng Diễm")),
-                f"{_ten.ten('nhom_thap_than', 'Tỷ Kiếp')}: {_mo_ta_nhom(pt, 'Tỷ Kiếp')}",
+                _mo_ta_nhom(pt, "Tỷ Kiếp"),
             ]),
             _tl(chuong, "som_muon", sm, cu, gt=" ".join(
                 [_o("som_muon", sm).get("gt", ""), *lh.cau_vi_sao_muon([_chuoi("vi_sao_muon", m) for m in vi_sao_muon(pt)]), *them])),
@@ -499,14 +505,14 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
         # bạn → người nhà: phần vật chất bạn lo (Tài) + cách bạn với con; rồi mới tới người nhà → bạn (cha mẹ)
         di = [_chuoi("tac_dong", "Tài", _the(pt, "Tài")), *nq["con"]["ban_voi_ho"][:1], *nq["cha_me"]["ho_voi_ban"][:1]]
         ra.append(_tl(chuong, "tac_dong_nha", "co",
-                      [f"{_ten.ten('nhom_thap_than', 'Tài')}: {_mo_ta_nhom(pt, 'Tài')}", *nq["con"]["can_cu"][:1], *nq["cha_me"]["can_cu"][:1]],
+                      [_mo_ta_nhom(pt, "Tài"), *nq["con"]["can_cu"][:1], *nq["cha_me"]["can_cu"][:1]],
                       tl=di[0], gt=" ".join(di[1:3])))
         return ra
     if chuong == "su_nghiep":
         ma_n = ma_nghe(pt)
         o = _kb("cach_nghe", ma_n) or {}
         cu = [L("lh.bt.cach_cuc_cu", "Cách cục theo tháng sinh: {ten}", ten=_ten.ten("cach_cuc_bt", pt["cach_2"]["ten"])),
-              f"{_ten.ten('nhom_thap_than', 'Quan Sát')}: {_mo_ta_nhom(pt, 'Quan Sát')}"]
+              _mo_ta_nhom(pt, "Quan Sát")]
         s, muc = nq["sep"], cm["su_nghiep"]["muc"]
         ts_hoc = ", ".join(_ten.ten("than_sat", t) for t in ("Văn Xương", "Học Đường") if t in pt["than_sat"])
         return [
@@ -516,11 +522,11 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
                 cu[:1] + [L("lh.bt.than_cu", "Thân {ket_luan}", ket_luan=_ten.ten("than_vuong", pt["ls"]["than"]["ket_luan"]))]),
             _tl(chuong, "trai_nghe", muc, cu, viec=o.get("viec") or L("lh.tv.viec_mac_dinh", "bạn làm tốt nhất")),
             _tl(chuong, "hoc_hanh", nhan_hoc_hanh(pt, cm), [
-                f"{_ten.ten('nhom_thap_than', 'Ấn')}: {_mo_ta_nhom(pt, 'Ấn')}",
+                _mo_ta_nhom(pt, "Ấn"),
                 L("lh.bt.than_sat_hoc", "Thần sát học hành: {ds}", ds=ts_hoc or L("lh.tv.khong_co", "không có")),
             ]),
             _tl(chuong, "sep", s["muc"], s["can_cu"], gt=" ".join(x for x in [*s["ho_voi_ban"], _o("sep", s["muc"]).get("gt", "")] if x)),
-            _tl(chuong, "dong_nghiep", muc_nhom(pt, "Tỷ Kiếp"), [f"{_ten.ten('nhom_thap_than', 'Tỷ Kiếp')}: {_mo_ta_nhom(pt, 'Tỷ Kiếp')}"]),
+            _tl(chuong, "dong_nghiep", muc_nhom(pt, "Tỷ Kiếp"), [_mo_ta_nhom(pt, "Tỷ Kiếp")]),
             _tl(chuong, "di_xa", nhan_di_xa(pt), [
                 L("lh.bt.dich_ma_cu", "Dịch Mã: {co}; trụ năm – tháng – ngày: {xung}",
                   co=L("lh.bt.co", "có") if "Dịch Mã" in pt["than_sat"] else L("lh.tv.khong_co", "không có"),
@@ -529,16 +535,16 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
             _trac_tro(chuong, tin, dm, cu),
         ]
     if chuong == "tien_bac":
-        cu = [f"{_ten.ten('nhom_thap_than', 'Tài')}: {_mo_ta_nhom(pt, 'Tài')}",
-              f"{_ten.ten('nhom_thap_than', 'Tỷ Kiếp')}: {_mo_ta_nhom(pt, 'Tỷ Kiếp')}"]
+        cu = [_mo_ta_nhom(pt, "Tài"),
+              _mo_ta_nhom(pt, "Tỷ Kiếp")]
         nk, kha = lh.giai_doan_kha(tgb, pt["tuoi"])
         ra = [
             _tl(chuong, "kiem_bang_gi", nhan_kiem_bang_gi(pt),
-                cu[:1] + [f"{_ten.ten('nhom_thap_than', 'Thực Thương')}: {_mo_ta_nhom(pt, 'Thực Thương')}"]),
+                cu[:1] + [_mo_ta_nhom(pt, "Thực Thương")]),
             _tl(chuong, "giu_tien", nhan_giu_tien(pt), cu),
             _tl(chuong, "cong_danh", nhan_cong_danh(pt),
-                [f"{_ten.ten('nhom_thap_than', 'Quan Sát')}: {_mo_ta_nhom(pt, 'Quan Sát')}",
-                 f"{_ten.ten('nhom_thap_than', 'Ấn')}: {_mo_ta_nhom(pt, 'Ấn')}"]),
+                [_mo_ta_nhom(pt, "Quan Sát"),
+                 _mo_ta_nhom(pt, "Ấn")]),
             _tl(chuong, "kinh_doanh", nhan_kinh_doanh(pt, cm), cu),
         ]
         if kha:
@@ -552,7 +558,7 @@ def _tra_loi(chuong: str, pt: dict, cm: dict, dm: list[dict], nq: dict[str, dict
                           [L("lh.bt.khong_dai_van_thuan", "Không còn đại vận nào hai cách cùng chấm Thuận lợi từ tuổi hiện tại")]))
         ra.append(_trac_tro(chuong, tin, dm, cu))
         return ra
-    cu = [f"{_ten.ten('nhom_thap_than', 'Tỷ Kiếp')}: {_mo_ta_nhom(pt, 'Tỷ Kiếp')}"]
+    cu = [_mo_ta_nhom(pt, "Tỷ Kiếp")]
     qn_ds = ", ".join(_ten.ten("than_sat", t) for t in QUY_NHAN if t in pt["than_sat"])
     tp_ds = ", ".join(_ten.ten("than_sat", t) for t in ("Kiếp Sát", "Vong Thần") if t in pt["than_sat"])
     return [

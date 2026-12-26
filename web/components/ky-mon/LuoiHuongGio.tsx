@@ -44,7 +44,7 @@ export function LuoiHuongGio({ ngay, tieuDe, en, ten, dangXem, onChon }: {
               return (
                 <tr key={g.luc} data-dang={dongDang ? "1" : undefined}>
                   <th scope="row" className={cn("whitespace-nowrap text-left font-normal", dongDang ? "font-semibold text-gold" : "text-fg-muted")}>
-                    {ten("chi", g.chi)} <span className="text-[0.65rem] text-fg-faint">{Number(g.khung.slice(0, 2))}h</span>
+                    {ten("chi", g.chi).replace(/ \(.*\)$/, "")} <span className="text-[0.65rem] text-fg-faint">{Number(g.khung.slice(0, 2))}h</span>
                   </th>
                   {(g.huong_muc ?? []).map((h) => {
                     const dang = dongDang && dangXem.phuong === h.phuong;

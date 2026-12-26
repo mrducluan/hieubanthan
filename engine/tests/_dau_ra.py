@@ -645,6 +645,13 @@ def _co_ten(nhom: str | None, gia_tri: str) -> bool:
     return bool(nhom) and ten.muc(nhom, gia_tri) is not None
 
 
+# Soát bản Anh 2026-12-26: lỗi chỉ thấy khi đọc thành phẩm — ngày kiểu Việt (14/6/1992, người Mỹ đọc nhầm tháng), chữ lặp đôi khi ghép
+# tên đã có sẵn từ ("Life Palace palace"), giá trị rỗng lọt vào câu ("Ages 54–None"), mẩu câu cụt ("like ;", "passing through the ,").
+_KHOA_KY_THUAT = {"ma", "ma_mau", "slug", "duong", "id", "url", "han", "trich", "nguyen_van", "source_id", "school_id"}
+_LOI_ANH = _re.compile(r"\b\d{1,2}/\d{1,2}/(?:19|20)\d{2}\b|\b([Pp]alace|[Gg]ate|[Pp]eriod|[Yy]ear|[Hh]ouse|the|a|of|to|in|is|and)\s+\1\b"
+                      r"|\bPalace palace\b|\bNone\b(?=[–.,;:)]|$)|\b(?:like|the|a|an|of|with|and|in|through) [;:,.](?!\.)")
+
+
 def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
     """Danh sách lỗi của MỘT phản hồi tiếng Anh: chữ Việt còn sót, `{slot}` chưa thay, rác ghép chuỗi. Chuỗi người gọi
     gửi vào (tên, câu hỏi) được bỏ khỏi chữ trước khi soát — engine được phép nhắc lại tên người dùng."""
@@ -692,6 +699,8 @@ def loi_en(du_lieu: Any, than: Any = None, toi_da: int = 8) -> list[str]:
                 ra.append(f"{duong}: chữ Việt «{s[max(0, m.start() - 25):m.start() + 35]}»")
             elif _SLOT.search(s) and not (cha == "hoi_hom_qua" and khoa in ("cau", "cau_rieng")):
                 ra.append(f"{duong}: slot chưa thay «{_SLOT.search(s).group(0)}»")
+            elif khoa not in _KHOA_KY_THUAT and (r := _LOI_ANH.search(s)):
+                ra.append(f"{duong}: chữ Anh hỏng «{s[max(0, r.start() - 25):r.end() + 25]}»")
             elif khoa not in ("ma", "ma_mau", "slug", "duong", "id", "url") and len(s) > 20 and (r := _RAC.search(s)):
                 ra.append(f"{duong}: rác ghép chuỗi «{s[max(0, r.start() - 20):r.start() + 20]}»")
 

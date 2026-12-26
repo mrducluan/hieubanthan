@@ -11,7 +11,7 @@
       "nguyen_to": "lua",
       "pham_chat": "thong_linh",
       "chu_tinh": "hoa_tinh",
-      "tom_tat": "Aries stands out for taking the initiative, being straightforward, and spotting the chance to begin."
+      "tom_tat": "Aries takes the initiative, is straightforward, and spots the chance to begin."
     },
     "kim_nguu": {
       "ten": "Taurus",
@@ -19,7 +19,7 @@
       "nguyen_to": "dat",
       "pham_chat": "kien_dinh",
       "chu_tinh": "kim_tinh",
-      "tom_tat": "Taurus stands out for steady building, valuing what is real and substantial, and keeping a stable pace."
+      "tom_tat": "Taurus builds steadily, values what is real and solid, and keeps an even pace."
     },
     "song_tu": {
       "ten": "Gemini",
@@ -27,7 +27,7 @@
       "nguyen_to": "khi",
       "pham_chat": "linh_hoat",
       "chu_tinh": "thuy_tinh",
-      "tom_tat": "Gemini stands out for a quick nose for information, connecting in many directions, and learning on the fly."
+      "tom_tat": "Gemini picks up information quickly, connects in many directions, and learns on the fly."
     },
     "cu_giai": {
       "ten": "Cancer",
@@ -35,7 +35,7 @@
       "nguyen_to": "nuoc",
       "pham_chat": "thong_linh",
       "chu_tinh": "mat_trang",
-      "tom_tat": "Cancer stands out for protectiveness, valuing a sense of security, and close, warm bonds."
+      "tom_tat": "Cancer is protective, needs to feel secure, and values close, warm bonds."
     },
     "su_tu": {
       "ten": "Leo",
@@ -43,7 +43,7 @@
       "nguyen_to": "lua",
       "pham_chat": "kien_dinh",
       "chu_tinh": "mat_troi",
-      "tom_tat": "Leo stands out for warm self-direction and a need for room to create, generously and sincerely."
+      "tom_tat": "Leo is warm, generous and sincere, and needs room to create."
     },
     "xu_nu": {
       "ten": "Virgo",
@@ -51,7 +51,7 @@
       "nguyen_to": "dat",
       "pham_chat": "linh_hoat",
       "chu_tinh": "thuy_tinh",
-      "tom_tat": "Virgo stands out for careful sorting, fine-tuning processes, and being practically useful."
+      "tom_tat": "Virgo sorts carefully, improves how things work, and likes to be useful."
     },
     "thien_binh": {
       "ten": "Libra",
@@ -59,7 +59,7 @@
       "nguyen_to": "khi",
       "pham_chat": "thong_linh",
       "chu_tinh": "kim_tinh",
-      "tom_tat": "Libra stands out for weighing things fairly, handling relationships well, and a sense of harmony and beauty."
+      "tom_tat": "Libra weighs things fairly, handles relationships well, and has a sense of harmony and beauty."
     },
     "bo_cap": {
       "ten": "Scorpio",
@@ -67,7 +67,7 @@
       "nguyen_to": "nuoc",
       "pham_chat": "kien_dinh",
       "chu_tinh": "hoa_tinh",
-      "tom_tat": "Scorpio stands out for deep focus, looking straight at the heart of things, and holding firmly to commitments."
+      "tom_tat": "Scorpio focuses deeply, looks straight at the heart of things, and holds firmly to commitments."
     },
     "nhan_ma": {
       "ten": "Sagittarius",
@@ -75,7 +75,7 @@
       "nguyen_to": "lua",
       "pham_chat": "linh_hoat",
       "chu_tinh": "moc_tinh",
-      "tom_tat": "Sagittarius stands out for its wide view, a love of exploring big ideas, and experiences far from home."
+      "tom_tat": "Sagittarius takes the wide view and loves big ideas and experiences far from home."
     },
     "ma_ket": {
       "ten": "Capricorn",
@@ -83,7 +83,7 @@
       "nguyen_to": "dat",
       "pham_chat": "thong_linh",
       "chu_tinh": "tho_tinh",
-      "tom_tat": "Capricorn stands out for long-haul discipline, taking responsibility, and building foundations step by step."
+      "tom_tat": "Capricorn is disciplined for the long haul, takes responsibility, and builds step by step."
     },
     "bao_binh": {
       "ten": "Aquarius",
@@ -91,7 +91,7 @@
       "nguyen_to": "khi",
       "pham_chat": "kien_dinh",
       "chu_tinh": "tho_tinh",
-      "tom_tat": "Aquarius stands out for independent thinking, caring about better systems, and the good of the group."
+      "tom_tat": "Aquarius thinks independently and cares about better systems and the good of the group."
     },
     "song_ngu": {
       "ten": "Pisces",
@@ -99,14 +99,14 @@
       "nguyen_to": "nuoc",
       "pham_chat": "linh_hoat",
       "chu_tinh": "moc_tinh",
-      "tom_tat": "Pisces stands out for subtle compassion, rich artistic intuition, and a generous heart."
+      "tom_tat": "Pisces is compassionate, intuitive about art, and generous at heart."
     }
   },
   "hanh_tinh": {
     "mat_troi": {
       "ten": "Sun",
       "ky_hieu": "☉",
-      "vai_tro": "your core sense of self and your source of self-directed vitality",
+      "vai_tro": "your core sense of self and what gives you energy",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "You feel most alive when you start something new and make your own call; you bounce back fast and dare to go first.",
@@ -131,7 +131,7 @@
         "su_tu": {
           "diem_sang": "You shine when you create, lead and are recognized; generous, warm and inspiring.",
           "nen_de_y": "You can feel slighted when overlooked and want the spotlight; feedback may be hard to take.",
-          "viec_ung_dung": "Find one thing you are proud of doing without anyone's praise, and leave room for others to shine too."
+          "viec_ung_dung": "Find one thing you are proud of that nobody praised you for, and leave room for others to shine too."
         },
         "xu_nu": {
           "diem_sang": "You are at your best organizing, improving and being genuinely useful; careful, practical and dedicated.",
@@ -140,7 +140,7 @@
         },
         "thien_binh": {
           "diem_sang": "You are strong at balancing sides, building harmony and beauty; fair, courteous and good at teamwork.",
-          "nen_de_y": "You can hesitate and delay decisions to avoid upsetting anyone; sometimes you accommodate too much.",
+          "nen_de_y": "You can hesitate and delay decisions to avoid upsetting anyone; sometimes you give in too much.",
           "viec_ung_dung": "Give small decisions a short deadline; practice saying 'no' gently."
         },
         "bo_cap": {
@@ -161,7 +161,7 @@
         "bao_binh": {
           "diem_sang": "You are strong at thinking differently, improving how things work and serving the common good; independent, open to the new, loyal to friends.",
           "nen_de_y": "You can seem distant, hold tightly to your views and shy away from emotional closeness.",
-          "viec_ung_dung": "Test a new idea right away with a real group; ask loved ones how they feel, not only what they think."
+          "viec_ung_dung": "Try a new idea out with a real group soon; ask loved ones how they feel, not only what they think."
         },
         "song_ngu": {
           "diem_sang": "You are strong in imagination and compassion; intuitive, artistic and kind-hearted.",
@@ -173,10 +173,10 @@
     "mat_trang": {
       "ten": "Moon",
       "ky_hieu": "☽",
-      "vai_tro": "your natural emotional rhythm, habitual reflexes, and need for security",
+      "vai_tro": "your emotional rhythm, your habits, and your need for security",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "You need freedom and quick responses; feelings flare up and pass fast, and you say what you see.",
+          "diem_sang": "You need freedom and quick responses; feelings flare up and pass fast, and you say what you feel.",
           "nen_de_y": "Waiting irritates you, and when annoyed you may speak before thinking.",
           "viec_ung_dung": "When annoyed, move for ten minutes (a walk, the stairs) before you reply."
         },
@@ -187,11 +187,11 @@
         },
         "song_tu": {
           "diem_sang": "You calm down by talking, reading and understanding what is going on; your feelings are flexible.",
-          "nen_de_y": "You may analyze feelings instead of feeling them; your mind finds it hard to rest.",
+          "nen_de_y": "You may analyze feelings instead of feeling them, and your mind finds it hard to rest.",
           "viec_ung_dung": "Write three lines each night: what happened, how you felt, what you need."
         },
         "cu_giai": {
-          "diem_sang": "You need a sense of family, to be sheltered and to shelter others; warm-hearted with a long memory.",
+          "diem_sang": "You need to belong somewhere, to be looked after and to look after others; you are warm-hearted with a long memory.",
           "nen_de_y": "Your mood rises and falls with the atmosphere at home; careless words hurt.",
           "viec_ung_dung": "Make one corner of home truly comfortable; when someone hurts you, ask what they meant instead of guessing."
         },
@@ -217,7 +217,7 @@
         },
         "nhan_ma": {
           "diem_sang": "You need space and new experiences to feel happy; optimistic and quick to bounce back.",
-          "nen_de_y": "You may dodge heavy feelings by going out or keeping busy; sitting with sadness is hard.",
+          "nen_de_y": "You may dodge heavy feelings by going out or keeping busy; staying with sadness is hard.",
           "viec_ung_dung": "When something sad happens, set aside some time just to think it through before looking for something new to do."
         },
         "ma_ket": {
@@ -231,7 +231,7 @@
           "viec_ung_dung": "See loved ones in person more often; when they are sad, ask 'do you want me to listen or to advise?'."
         },
         "song_ngu": {
-          "diem_sang": "You sense things finely, empathize easily and need quiet time and your own inner world.",
+          "diem_sang": "You are finely tuned to moods, empathize easily and need quiet time in your own inner world.",
           "nen_de_y": "You may absorb other people's feelings as your own and feel drained without knowing why; you may want to run from it all.",
           "viec_ung_dung": "After seeing many people, give yourself quiet time; practice asking 'is this feeling mine or theirs?'."
         }
@@ -248,7 +248,7 @@
           "viec_ung_dung": "In an important conversation, wait until the other person finishes and repeat their point in one sentence before you answer."
         },
         "kim_nguu": {
-          "diem_sang": "You think slowly but solidly, remember for a long time and say little but clearly; you learn best by doing and seeing real examples.",
+          "diem_sang": "You think slowly but solidly, remember for a long time and choose your words; you learn best by doing and seeing real examples.",
           "nen_de_y": "Once you hold an opinion it is hard to shift; you may skip new information because the old way still seems fine.",
           "viec_ung_dung": "When choosing, write down two options with concrete numbers (time, cost) before you settle."
         },
@@ -299,7 +299,7 @@
         },
         "song_ngu": {
           "diem_sang": "You think in images and intuition and have a rich imagination; you speak gently and sense what others feel.",
-          "nen_de_y": "You may drift, forget details and be vague about agreements; you may nod along just to close the matter.",
+          "nen_de_y": "You may drift, forget details and be vague about agreements; you may nod along just to end the conversation.",
           "viec_ung_dung": "Put anything important in writing (a message, a note) right after you agree on it."
         }
       }
@@ -307,7 +307,7 @@
     "kim_tinh": {
       "ten": "Venus",
       "ky_hieu": "♀",
-      "vai_tro": "how you appreciate value and beauty and build goodwill",
+      "vai_tro": "what you value and find beautiful, and how you build goodwill",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "In love you take the lead, enjoy the thrill of something new, and show it openly; your taste is bold and eye-catching.",
@@ -315,8 +315,8 @@
           "viec_ung_dung": "When you like someone or something, wait three days before deciding; if you still like it, go ahead."
         },
         "kim_nguu": {
-          "diem_sang": "You love slowly and steadily and show it through practical care; you enjoy quality things, good food and a comfortable home.",
-          "nen_de_y": "You may want to hold on tightly and resist change in a relationship; comfort can take a big share of your spending.",
+          "diem_sang": "You take your time in love and show it through practical care; you enjoy quality things, good food and a comfortable home.",
+          "nen_de_y": "You may want to hold on tightly and resist change in a relationship; comfort can take up a big share of your spending.",
           "viec_ung_dung": "Set a fixed monthly amount for your own pleasures and stop when it is used up."
         },
         "song_tu": {
@@ -327,7 +327,7 @@
         "cu_giai": {
           "diem_sang": "You love by protecting and remember small things about the person you care for; you like keepsakes and a warm atmosphere.",
           "nen_de_y": "You may feel hurt when care is not returned the way you hoped; you keep old things for sentimental reasons.",
-          "viec_ung_dung": "State one need in a concrete sentence (\"I need a message when you will be late\") instead of waiting to be guessed."
+          "viec_ung_dung": "State one need in a concrete sentence (\"I need a message when you will be late\") instead of waiting for someone to guess."
         },
         "su_tu": {
           "diem_sang": "You love warmly and generously and like being appreciated openly; your taste is stylish with a touch of flair.",
@@ -336,7 +336,7 @@
         },
         "xu_nu": {
           "diem_sang": "You show affection through deeds: helping, organizing, remembering things for the other person; you like neatness and refinement.",
-          "nen_de_y": "You may criticize small details and expect a lot of yourself and your partner; sweet words do not come easily.",
+          "nen_de_y": "You may criticize small details and expect a lot of yourself and your partner; saying tender things does not come easily.",
           "viec_ung_dung": "For one week, swap one piece of criticism a day for one specific thank-you and notice how the mood changes."
         },
         "thien_binh": {
@@ -361,7 +361,7 @@
         },
         "bao_binh": {
           "diem_sang": "You want friendship inside love and respect personal space; your taste is unusual and unlike the crowd.",
-          "nen_de_y": "You may keep emotional distance so the other person feels far away; very close bonds can feel tight.",
+          "nen_de_y": "You may keep an emotional distance that leaves the other person outside; very close bonds can feel tight.",
           "viec_ung_dung": "Tell your partner clearly how much time alone you need, so distance is not mistaken for coldness."
         },
         "song_ngu": {
@@ -383,7 +383,7 @@
         },
         "kim_nguu": {
           "diem_sang": "You have staying power: slow to start but you finish what you begin; you excel at work that needs persistence and craft.",
-          "nen_de_y": "Changing course once you have started is hard; you anger slowly but stay angry long.",
+          "nen_de_y": "Changing course once you have started is hard; you are slow to anger but stay angry for a long time.",
           "viec_ung_dung": "When pushed to change plans, ask for a short pause to rearrange before you answer."
         },
         "song_tu": {
@@ -392,7 +392,7 @@
           "viec_ung_dung": "Each day pick three main tasks and finish them before opening anything new."
         },
         "cu_giai": {
-          "diem_sang": "You act most strongly when protecting your family and the place you belong; you are persistent and good at the indirect route.",
+          "diem_sang": "You act most strongly when protecting your family and the place you belong; you are persistent and good at finding the indirect route.",
           "nen_de_y": "You may sulk instead of speaking plainly; your mood strongly affects your energy for work.",
           "viec_ung_dung": "When upset, say one concrete sentence about what you need that day instead of letting it pile up."
         },
@@ -403,7 +403,7 @@
         },
         "xu_nu": {
           "diem_sang": "You work precisely and methodically, improving bit by bit; you excel at tasks that need skill and checking.",
-          "nen_de_y": "You may hoard work for fear others will not do it well and carry quiet stress; make time to rest.",
+          "nen_de_y": "You may keep all the work because others might not do it well, and carry quiet stress; make time to rest.",
           "viec_ung_dung": "Hand one small task to someone else and accept a \"good enough\" result the first time."
         },
         "thien_binh": {
@@ -424,7 +424,7 @@
         "ma_ket": {
           "diem_sang": "You are disciplined, work steadily to plan, handle pressure and climb step by step.",
           "nen_de_y": "You may overwork out of duty and hold anger until it turns cold; make time to rest.",
-          "viec_ung_dung": "Set aside one session a week to move your body just to feel well, with no performance target."
+          "viec_ung_dung": "Exercise once a week just to feel good, with no performance target."
         },
         "bao_binh": {
           "diem_sang": "You act on ideals and in your own way; you are good at reinventing processes and teamwork toward a shared goal.",
@@ -441,65 +441,65 @@
     "moc_tinh": {
       "ten": "Jupiter",
       "ky_hieu": "♃",
-      "vai_tro": "where you broaden your understanding, your beliefs, and your generosity",
+      "vai_tro": "what you learn, what you believe in, and how generous you are",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "People born while Jupiter was in Aries (a cohort of about one year) tend to do well when they open their own path; they trust their strength and get excited by new starts.",
+          "diem_sang": "People born while Jupiter was in Aries (about a year's worth of birthdays) tend to do well when they open their own path; they trust their strength and get excited by new starts.",
           "nen_de_y": "You may take on too much out of confidence in your strength.",
           "viec_ung_dung": "Each year pick one new project to lead yourself and see it through to a result."
         },
         "kim_nguu": {
-          "diem_sang": "People born while Jupiter was in Taurus (a cohort of about one year) grow through steady building: savings, skill and a settled routine; they are generous with family.",
+          "diem_sang": "People born while Jupiter was in Taurus (about a year's worth of birthdays) grow through steady building: savings, skill and a settled routine; they are generous with family.",
           "nen_de_y": "You may spend freely on comfort.",
           "viec_ung_dung": "Keep a regular monthly saving, however small."
         },
         "song_tu": {
-          "diem_sang": "People born while Jupiter was in Gemini (a cohort of about one year) grow through learning, reading and conversation; they know many people and often find openings through introductions.",
+          "diem_sang": "People born while Jupiter was in Gemini (about a year's worth of birthdays) grow through learning, reading and conversation; they know many people and often find openings through introductions.",
           "nen_de_y": "You may know a little about a lot without going deep.",
           "viec_ung_dung": "Each year choose one field to study properly, besides what you read for fun."
         },
         "cu_giai": {
-          "diem_sang": "People born while Jupiter was in Cancer (a cohort of about one year) feel well off when the family is at peace; they like helping and looking after relatives.",
+          "diem_sang": "People born while Jupiter was in Cancer (about a year's worth of birthdays) feel rich when things are peaceful at home; they like helping and looking after relatives.",
           "nen_de_y": "You may over-protect the people close to you.",
           "viec_ung_dung": "Help relatives in ways that let them do it themselves rather than doing it for them."
         },
         "su_tu": {
-          "diem_sang": "People born while Jupiter was in Leo (a cohort of about one year) are big-hearted, like doing things on a large scale and have a flair for creative and public work.",
+          "diem_sang": "People born while Jupiter was in Leo (about a year's worth of birthdays) are big-hearted, like doing things on a large scale and have a flair for creative and public work.",
           "nen_de_y": "You may show off or promise big.",
           "viec_ung_dung": "Attach a concrete date to every big promise."
         },
         "xu_nu": {
-          "diem_sang": "People born while Jupiter was in Virgo (a cohort of about one year) grow by doing each detail well; good fortune comes through skill and being useful.",
+          "diem_sang": "People born while Jupiter was in Virgo (about a year's worth of birthdays) grow by doing each detail well; good fortune comes through skill and being useful.",
           "nen_de_y": "You may get lost in small things and lose the big picture.",
           "viec_ung_dung": "Once a quarter, look at where your small tasks are leading."
         },
         "thien_binh": {
-          "diem_sang": "People born while Jupiter was in Libra (a cohort of about one year) do well through partnership, good relationships and fair dealing; they make friends easily.",
+          "diem_sang": "People born while Jupiter was in Libra (about a year's worth of birthdays) do well through partnership, good relationships and fair dealing; they make friends easily.",
           "nen_de_y": "You may say yes too often to avoid upsetting anyone.",
           "viec_ung_dung": "Choose your collaborators carefully and agree on clear terms from the start."
         },
         "bo_cap": {
-          "diem_sang": "People born while Jupiter was in Scorpio (a cohort of about one year) grow stronger by going deep into one thing; they are good at getting to the root and handling shared resources.",
-          "nen_de_y": "You may pour everything into a single direction.",
+          "diem_sang": "People born while Jupiter was in Scorpio (about a year's worth of birthdays) grow stronger by going deep into one thing; they are good at getting to the root and handling shared resources.",
+          "nen_de_y": "You may put everything into a single direction.",
           "viec_ung_dung": "When you commit to something big, always keep a backup plan."
         },
         "nhan_ma": {
-          "diem_sang": "People born while Jupiter was in Sagittarius (a cohort of about one year) are optimistic, love travel and higher learning and have strong faith in what they pursue.",
+          "diem_sang": "People born while Jupiter was in Sagittarius (about a year's worth of birthdays) are optimistic, love travel and higher learning and have strong faith in what they pursue.",
           "nen_de_y": "You may be so optimistic that you overlook risk.",
           "viec_ung_dung": "Before a big step, write down three things that may not go as hoped and how you would handle each."
         },
         "ma_ket": {
-          "diem_sang": "People born while Jupiter was in Capricorn (a cohort of about one year) advance slowly but surely through discipline and responsibility; they earn trust once results show.",
+          "diem_sang": "People born while Jupiter was in Capricorn (about a year's worth of birthdays) advance slowly but surely through discipline and responsibility; they earn trust once results show.",
           "nen_de_y": "You may be strict with your own enjoyment.",
           "viec_ung_dung": "Allow yourself a small pleasure after each finished stage of work."
         },
         "bao_binh": {
-          "diem_sang": "People born while Jupiter was in Aquarius (a cohort of about one year) grow through new ideas, friends and community; they enjoy work for the common good.",
+          "diem_sang": "People born while Jupiter was in Aquarius (about a year's worth of birthdays) grow through new ideas, friends and community; they enjoy work for the common good.",
           "nen_de_y": "You may chase distant ideals and forget what is close by.",
           "viec_ung_dung": "Turn one community idea into something you can do within a month."
         },
         "song_ngu": {
-          "diem_sang": "People born while Jupiter was in Pisces (a cohort of about one year) are compassionate and understanding, with a gift for art and helping others.",
+          "diem_sang": "People born while Jupiter was in Pisces (about a year's worth of birthdays) are compassionate and understanding, with a gift for art and helping others.",
           "nen_de_y": "You may feel you have helped enough because your intentions are good, without checking whether it truly helps.",
           "viec_ung_dung": "Set clear limits on the time and money you give to others."
         }
@@ -508,65 +508,65 @@
     "tho_tinh": {
       "ten": "Saturn",
       "ky_hieu": "♄",
-      "vai_tro": "lessons in discipline, real-world limits, and professional maturity",
+      "vai_tro": "discipline, real-world limits, and maturity at work",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "People born while Saturn was in Aries (a cohort of about two and a half years) learn patience and self-control; they mature by seeing through what they start.",
+          "diem_sang": "People born while Saturn was in Aries (about two and a half years of birthdays) learn patience and self-control; they mature by seeing through what they start.",
           "nen_de_y": "When young you may rush, or the opposite, hold back from stepping forward.",
           "viec_ung_dung": "Practice finishing one task fully before starting another."
         },
         "kim_nguu": {
-          "diem_sang": "People born while Saturn was in Taurus (a cohort of about two and a half years) learn about money and self-worth; they build a solid base by persisting step by step.",
+          "diem_sang": "People born while Saturn was in Taurus (about two and a half years of birthdays) learn about money and self-worth; they build a solid base by persisting step by step.",
           "nen_de_y": "You may worry about not having enough even when you do.",
           "viec_ung_dung": "Keep a simple income and spending sheet and review it each month."
         },
         "song_tu": {
-          "diem_sang": "People born while Saturn was in Gemini (a cohort of about two and a half years) learn to think and speak with focus; they improve through serious study.",
+          "diem_sang": "People born while Saturn was in Gemini (about two and a half years of birthdays) learn to think and speak with focus; they improve through serious study.",
           "nen_de_y": "You may dread speaking in public or fear you do not understand enough.",
           "viec_ung_dung": "Prepare three main points before each time you speak."
         },
         "cu_giai": {
-          "diem_sang": "People born while Saturn was in Cancer (a cohort of about two and a half years) learn about family and a sense of security; they mature by being able to look after themselves and their family.",
+          "diem_sang": "People born while Saturn was in Cancer (about two and a half years of birthdays) learn about family and a sense of security; they mature by being able to look after themselves and their family.",
           "nen_de_y": "You may carry heavy household duties or find it hard to express feelings.",
           "viec_ung_dung": "Split household tasks clearly with the people you live with."
         },
         "su_tu": {
-          "diem_sang": "People born while Saturn was in Leo (a cohort of about two and a half years) learn to be confident without needing approval; they improve by patiently training a creative craft.",
+          "diem_sang": "People born while Saturn was in Leo (about two and a half years of birthdays) learn to be confident without needing approval; they improve by patiently training a creative craft.",
           "nen_de_y": "You may hold back from showing yourself for fear of being judged.",
           "viec_ung_dung": "Each month show one piece of your work to someone else."
         },
         "xu_nu": {
-          "diem_sang": "People born while Saturn was in Virgo (a cohort of about two and a half years) learn about craft, skills and work habits; they are trusted for being careful.",
+          "diem_sang": "People born while Saturn was in Virgo (about two and a half years of birthdays) learn about craft, skills and work habits; they are trusted for being careful.",
           "nen_de_y": "You may be a perfectionist and blame yourself when things are not perfect; make time to rest.",
           "viec_ung_dung": "Before you start, set a \"good enough\" level for each task."
         },
         "thien_binh": {
-          "diem_sang": "People born while Saturn was in Libra (a cohort of about two and a half years) learn about commitment and fairness in relationships; they keep lasting bonds when agreements are clear.",
+          "diem_sang": "People born while Saturn was in Libra (about two and a half years of birthdays) learn about commitment and fairness in relationships; they keep lasting bonds when agreements are clear.",
           "nen_de_y": "You may shy away from ties, or stay in a relationship only out of duty.",
           "viec_ung_dung": "State clearly what each side expects in shared work and close relationships."
         },
         "bo_cap": {
-          "diem_sang": "People born while Saturn was in Scorpio (a cohort of about two and a half years) learn about trust, control and shared resources; they grow stronger by facing hard matters head on.",
+          "diem_sang": "People born while Saturn was in Scorpio (about two and a half years of birthdays) learn about trust, control and shared resources; they grow stronger by facing hard matters head on.",
           "nen_de_y": "You may keep too much to yourself and find it hard to ask for help.",
           "viec_ung_dung": "Choose one trusted person to talk to when something weighs on you."
         },
         "nhan_ma": {
-          "diem_sang": "People born while Saturn was in Sagittarius (a cohort of about two and a half years) learn to turn beliefs into disciplined action; they grow up through higher learning and experience.",
+          "diem_sang": "People born while Saturn was in Sagittarius (about two and a half years of birthdays) learn to turn beliefs into disciplined action; they grow up through higher learning and experience.",
           "nen_de_y": "You may be skeptical, or rigid about your views.",
           "viec_ung_dung": "Hear an opposing view all the way through before arguing back."
         },
         "ma_ket": {
-          "diem_sang": "People born while Saturn was in Capricorn (a cohort of about two and a half years) take on responsibility early, organize well and build a steady career over time.",
+          "diem_sang": "People born while Saturn was in Capricorn (about two and a half years of birthdays) take on responsibility early, organize well and build a steady career over time.",
           "nen_de_y": "You may overwork and rarely let yourself rest.",
           "viec_ung_dung": "Each month hand one task fully to someone else and accept their way of doing it, even if it differs from yours."
         },
         "bao_binh": {
-          "diem_sang": "People born while Saturn was in Aquarius (a cohort of about two and a half years) learn to hold their own ground within a group; they are good at building systems and organizing communities.",
+          "diem_sang": "People born while Saturn was in Aquarius (about two and a half years of birthdays) learn to hold their own ground within a group; they are good at building systems and organizing communities.",
           "nen_de_y": "You may feel out of place, or shy away from belonging to a group.",
           "viec_ung_dung": "Join one group with shared interests on a regular basis."
         },
         "song_ngu": {
-          "diem_sang": "People born while Saturn was in Pisces (a cohort of about two and a half years) learn to set boundaries and turn imagination into concrete work.",
+          "diem_sang": "People born while Saturn was in Pisces (about two and a half years of birthdays) learn to set boundaries and turn imagination into concrete work.",
           "nen_de_y": "You may blur wishes with real work, or shy from responsibility for fear you lack the strength.",
           "viec_ung_dung": "Link each wish to one step you can take this week."
         }
@@ -575,7 +575,7 @@
     "thien_vuong": {
       "ten": "Uranus",
       "ky_hieu": "♅",
-      "vai_tro": "your need to change old ways of doing things and keep room to be independent",
+      "vai_tro": "your need to do things differently and stay independent",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "The generation born while Uranus was in Aries (about six to seven years) shares a drive toward innovating through action and daring to try new methods first. This belongs to a whole generation; what is personal to you shows in the house Uranus occupies and the aspects it makes.",
@@ -642,7 +642,7 @@
     "hai_vuong": {
       "ten": "Neptune",
       "ky_hieu": "♆",
-      "vai_tro": "imagination, humane ideals, and the hazy areas that need a practical anchor",
+      "vai_tro": "imagination, ideals, and the hazy areas that need a practical anchor",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "The generation born while Neptune was in Aries (about twelve to fourteen years) shares an ideal of standing up for what they believe. This belongs to a whole generation; what is personal to you shows in the house Neptune occupies and the aspects it makes.",
@@ -709,7 +709,7 @@
     "diem_vuong": {
       "ten": "Pluto",
       "ky_hieu": "♇",
-      "vai_tro": "letting go of the old and rebuilding your inner strength at a deep level",
+      "vai_tro": "letting go of the old and rebuilding your inner strength",
       "theo_cung": {
         "bach_duong": {
           "diem_sang": "The generation born while Pluto was in Aries (anywhere from about a decade to several decades) lives through deep change around self-assertion and a pioneering spirit. This belongs to a whole generation; what is personal to you shows in the house Pluto occupies and the aspects it makes.",
@@ -779,62 +779,62 @@
       "vai_tro": "a new lesson you need to practice on purpose in order to grow",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "What to practice: deciding for yourself and standing up for what you want.",
+          "diem_sang": "Worth practicing: deciding for yourself and standing up for what you want.",
           "nen_de_y": "You may be used to leaning on others' opinions before choosing.",
           "viec_ung_dung": "Each week make one small decision without asking anyone."
         },
         "kim_nguu": {
-          "diem_sang": "What to practice: building your own stability, slowing down, valuing what you already have.",
+          "diem_sang": "Worth practicing: building your own stability, slowing down, valuing what you already have.",
           "nen_de_y": "You may get swept up in turmoil and other people's business.",
           "viec_ung_dung": "Keep one steady daily habit for a month."
         },
         "song_tu": {
-          "diem_sang": "What to practice: being curious, asking questions, listening to many points of view.",
+          "diem_sang": "Worth practicing: being curious, asking questions, listening to many points of view.",
           "nen_de_y": "You may assume you already know enough.",
           "viec_ung_dung": "Ask one more question before giving your opinion."
         },
         "cu_giai": {
-          "diem_sang": "What to practice: caring for your home and letting yourself express feelings.",
+          "diem_sang": "Worth practicing: caring for your home and letting yourself express feelings.",
           "nen_de_y": "You may focus only on work and position.",
           "viec_ung_dung": "Set aside one evening a week for family."
         },
         "su_tu": {
-          "diem_sang": "What to practice: expressing yourself, creating, letting yourself have fun.",
+          "diem_sang": "Worth practicing: expressing yourself, creating, letting yourself have fun.",
           "nen_de_y": "You may hide in the crowd.",
           "viec_ung_dung": "This month take on one role in front of others."
         },
         "xu_nu": {
-          "diem_sang": "What to practice: working with routine, attending to detail, helping in concrete ways.",
+          "diem_sang": "Worth practicing: working with routine, attending to detail, helping in concrete ways.",
           "nen_de_y": "You may drift and avoid practical tasks.",
           "viec_ung_dung": "Each morning write a list of the day's tasks."
         },
         "thien_binh": {
-          "diem_sang": "What to practice: cooperating, listening, weighing others' views.",
+          "diem_sang": "Worth practicing: cooperating, listening, weighing others' views.",
           "nen_de_y": "You may be used to working alone, your own way.",
           "viec_ung_dung": "Invite someone to join your next task."
         },
         "bo_cap": {
-          "diem_sang": "What to practice: going deep, sharing honestly, daring to change.",
+          "diem_sang": "Worth practicing: going deep, sharing honestly, daring to change.",
           "nen_de_y": "You may cling to familiar safety.",
           "viec_ung_dung": "Tell someone you trust one thing you have kept to yourself."
         },
         "nhan_ma": {
-          "diem_sang": "What to practice: looking far ahead, learning big things, living by your own beliefs.",
+          "diem_sang": "Worth practicing: looking far ahead, learning big things, living by your own beliefs.",
           "nen_de_y": "You may get absorbed in small details.",
           "viec_ung_dung": "Each quarter read one book that widens your view."
         },
         "ma_ket": {
-          "diem_sang": "What to practice: taking responsibility and setting long-term goals.",
+          "diem_sang": "Worth practicing: taking responsibility and setting long-term goals.",
           "nen_de_y": "You may stay too long in the safety of family.",
           "viec_ung_dung": "Write one career goal for the next five years."
         },
         "bao_binh": {
-          "diem_sang": "What to practice: contributing to a group and thinking of the common good.",
+          "diem_sang": "Worth practicing: contributing to a group and thinking of the common good.",
           "nen_de_y": "You may crave being singled out for attention.",
           "viec_ung_dung": "Join a group effort without needing your name on it."
         },
         "song_ngu": {
-          "diem_sang": "What to practice: trusting your intuition, loosening control, living with more compassion.",
+          "diem_sang": "Worth practicing: trusting your intuition, loosening control, living with more compassion.",
           "nen_de_y": "You may scrutinize and worry over every detail.",
           "viec_ung_dung": "Spend ten minutes a day sitting still, doing nothing."
         }
@@ -846,62 +846,62 @@
       "vai_tro": "familiar strengths you already have, but shouldn't hide in for too long",
       "theo_cung": {
         "bach_duong": {
-          "diem_sang": "Familiar strength you already have: independence, quickness, daring to act alone.",
+          "diem_sang": "A strength you already have: independence, quickness, daring to act alone.",
           "nen_de_y": "If you rely on it alone, it can turn into working alone and not listening to others.",
           "viec_ung_dung": "Use your quickness to get things started, then invite others in."
         },
         "kim_nguu": {
-          "diem_sang": "Familiar strength you already have: holding on to resources, persistence, a settled life.",
+          "diem_sang": "A strength you already have: holding on to resources, persistence, a settled life.",
           "nen_de_y": "If you rely on it alone, you may resist change even when change is needed.",
           "viec_ung_dung": "Use your steadiness to hold the base, then try one deliberate change."
         },
         "song_tu": {
-          "diem_sang": "Familiar strength you already have: talking, improvising, knowing a bit of everything.",
+          "diem_sang": "A strength you already have: talking, improvising, knowing a bit of everything.",
           "nen_de_y": "If you rely on it alone, you may know a lot but lack a direction you believe in.",
           "viec_ung_dung": "Put your knowledge to work for one larger goal."
         },
         "cu_giai": {
-          "diem_sang": "Familiar strength you already have: caring and staying close to family.",
+          "diem_sang": "A strength you already have: caring and staying close to family.",
           "nen_de_y": "If you rely on it alone, you may withdraw and hesitate to step outside.",
           "viec_ung_dung": "Bring that same thoughtfulness into shared work."
         },
         "su_tu": {
-          "diem_sang": "Familiar strength you already have: confidence and enjoying attention.",
+          "diem_sang": "A strength you already have: confidence and enjoying attention.",
           "nen_de_y": "If you rely on it alone, you may need too much recognition.",
           "viec_ung_dung": "Use your confidence to lift others up."
         },
         "xu_nu": {
-          "diem_sang": "Familiar strength you already have: carefulness, thoroughness, being good at the job.",
+          "diem_sang": "A strength you already have: carefulness, thoroughness, being good at the job.",
           "nen_de_y": "If you rely on it alone, you may worry and nitpick too much.",
           "viec_ung_dung": "Be thorough, then let go once the work is good enough."
         },
         "thien_binh": {
-          "diem_sang": "Familiar strength you already have: tact and getting along with others easily.",
+          "diem_sang": "A strength you already have: tact and getting along with others easily.",
           "nen_de_y": "If you rely on it alone, you may forget what you yourself want.",
           "viec_ung_dung": "Use your tact to say clearly what you need."
         },
         "bo_cap": {
-          "diem_sang": "Familiar strength you already have: sharp perception and endurance when things get hard.",
+          "diem_sang": "A strength you already have: sharp perception and endurance when things get hard.",
           "nen_de_y": "If you rely on it alone, you may get used to living on edge and find it hard to relax.",
           "viec_ung_dung": "Keep your endurance, but practice enjoying calm moments."
         },
         "nhan_ma": {
-          "diem_sang": "Familiar strength you already have: optimism, love of freedom, having faith.",
+          "diem_sang": "A strength you already have: optimism, love of freedom, having faith.",
           "nen_de_y": "If you rely on it alone, you may talk theory and skip the details.",
           "viec_ung_dung": "Let faith drive you, then check each concrete step."
         },
         "ma_ket": {
-          "diem_sang": "Familiar strength you already have: responsibility and being used to carrying the load.",
+          "diem_sang": "A strength you already have: responsibility and being used to carrying the load.",
           "nen_de_y": "If you rely on it alone, you may put tasks before feelings.",
           "viec_ung_dung": "Keep your maturity, but make room for family."
         },
         "bao_binh": {
-          "diem_sang": "Familiar strength you already have: independence and ease with teamwork.",
+          "diem_sang": "A strength you already have: independence and ease with teamwork.",
           "nen_de_y": "If you rely on it alone, you may stand outside your own feelings.",
           "viec_ung_dung": "Use your teamwork skills for something you truly enjoy."
         },
         "song_ngu": {
-          "diem_sang": "Familiar strength you already have: empathy and strong intuition.",
+          "diem_sang": "A strength you already have: empathy and strong intuition.",
           "nen_de_y": "If you rely on it alone, you may drift and find it hard to stick to tasks.",
           "viec_ung_dung": "Listen to your intuition, then write down a concrete plan."
         }
@@ -929,7 +929,7 @@
         },
         "cu_giai": {
           "diem_sang": "Sensitive spot: feeling short of support and care. Once you understand it, you are often good at helping people in the same situation.",
-          "nen_de_y": "You may use caring for others in place of receiving care.",
+          "nen_de_y": "You may look after others instead of letting anyone look after you.",
           "viec_ung_dung": "Do one small thing each day to look after yourself."
         },
         "su_tu": {
@@ -976,39 +976,39 @@
     }
   },
   "loi": {
-    "ten_asc": "Ascendant (Asc)",
+    "ten_asc": "Ascendant",
     "ten_mc": "Midheaven (MC)",
     "tuoi_chua_du": "The detailed birth chart and transit readings are only available to people aged {tuoi} and over.",
     "mat_trang_doi_cung": "Birth time unknown: over the course of this date the Moon moves from {c0} into {c1} ({d0}° → {d1}°). Add your birth time if you know it to pin down your Moon sign and the 12 houses.",
     "mat_trang_mot_cung": "Even without a birth time, the Moon stays in {c0} for all 24 hours of this date ({d0}° → {d1}°).",
-    "phuong_phap_lich": "Deterministic astronomical calculation with an error under 0.25 arcminutes: the same date, time, and place always produce the same chart. No personal data is stored."
+    "phuong_phap_lich": "Planet positions are calculated astronomically, with an error under 0.25 arcminutes: the same date, time, and place always give the same chart. No personal data is stored."
   },
   "pham_gia_ptolemy": {
-    "nguon_tham_chieu": "Classical essential dignities table synthesized from Claudius Ptolemy, Tetrabiblos, Book I, Chapters 17-19 (Houses of the Planets and Exaltations of the seven classical bodies).",
+    "nguon_tham_chieu": "Table of classical essential dignities, based on Claudius Ptolemy, Tetrabiblos, Book I, Chapters 17-19 (Houses of the Planets and Exaltations of the seven classical bodies).",
     "muc": {
       "vuong_dia": {
-        "ten": "Domicile (Rulership)",
-        "giai_thich": "The planet is in the sign it rules in Ptolemy's classical scheme: its natural abilities come out smoothly, actively, and steadily."
+        "ten": "Domicile (its own sign)",
+        "giai_thich": "The planet is in the sign it rules in Ptolemy's classical scheme: it works smoothly and steadily, on its own terms."
       },
       "vuong_ton": {
         "ten": "Exaltation",
-        "giai_thich": "The planet is in its sign of honor in Ptolemy's table: its qualities are clearly lifted, and its sharpness comes out easily with discipline."
+        "giai_thich": "The planet is in its place of honor in Ptolemy's table: its best qualities show, all the more when you use them with discipline."
       },
       "vuong_dia_kiem_vuong_ton": {
-        "ten": "Domicile & Exaltation",
-        "giai_thich": "Mercury in Virgo is both in its own sign and exalted in Ptolemy's table: analytical thinking, sorting, and practical application reach a high degree of sharpness."
+        "ten": "Domicile and exaltation",
+        "giai_thich": "Mercury in Virgo is both in its own sign and exalted in Ptolemy's table: analysis, sorting and practical thinking are especially sharp."
       },
       "tu_dia": {
         "ten": "Detriment",
-        "giai_thich": "The planet is in the sign opposite the one it rules: it needs to be used consciously and through real practice rather than on autopilot."
+        "giai_thich": "The planet is in the sign opposite the one it rules: it takes conscious effort and practice to use it well; it does not run on autopilot."
       },
       "suy_dia": {
         "ten": "Fall",
-        "giai_thich": "The planet is in the sign opposite its exaltation: its energy tends to turn inward, or it needs time and some friction to find the right way to express itself."
+        "giai_thich": "The planet is in the sign opposite its exaltation: it tends to turn inward, or needs time and some friction before it finds the right way to express itself."
       },
       "tu_dia_kiem_suy_dia": {
-        "ten": "Detriment & Fall",
-        "giai_thich": "Mercury in Pisces sits opposite Virgo: thinking leans toward intuition and the big picture rather than separating out details, so it helps to anchor it with concrete notes."
+        "ten": "Detriment and fall",
+        "giai_thich": "Mercury in Pisces sits opposite Virgo: thinking leans toward intuition and the big picture and away from detail, so concrete notes help."
       }
     }
   }

@@ -7,11 +7,11 @@
   "he_nha": {
     "whole_sign": {
       "ten": "Whole Sign Houses",
-      "giai_thich": "Each whole zodiac sign is one house, counted from the sign that holds the Ascendant — the classical Greek system: clear, with no distorted houses at any latitude. The Midheaven (MC) is calculated separately, so it may not fall in the 10th house, especially at high latitudes."
+      "giai_thich": "Each whole zodiac sign is one house, counted from the sign that holds the Ascendant — the classical Greek system: every house is the same size at any latitude. The Midheaven (MC) is calculated separately, so it may not fall in the 10th house, especially at high latitudes."
     },
     "placidus": {
       "ten": "Placidus Houses",
-      "giai_thich": "Divides each house by thirds of the day and night arcs (semi-diurnal and semi-nocturnal) of each zodiac degree; automatically falls back to Whole Sign at latitudes of 66° or more."
+      "giai_thich": "Divides the sky by time: each quarter of a degree's daily path, above and below the horizon, is split into three equal parts. It automatically falls back to Whole Sign at latitudes of 66° or more."
     },
     "khong_gio_solar": {
       "ten": "Solar Chart (Birth Time Unknown)",
@@ -21,62 +21,62 @@
   "nha": {
     "1": {
       "ten": "1st House · Self & How You Meet Life",
-      "linh_vuc": "how you first present yourself and your personal drive",
+      "linh_vuc": "how you come across and how you get things going",
       "y_chinh": "In the 1st house this point shows on the surface: your manner, how you start new things and the first impression others have of you."
     },
     "2": {
       "ten": "2nd House · Your Own Money & Sense of Worth",
-      "linh_vuc": "how you earn, hold on to what you own, and value your real abilities",
+      "linh_vuc": "the money you earn, what you own, and your sense of what you are worth",
       "y_chinh": "In the 2nd house this point is about how you earn and keep money and how you rate your own abilities."
     },
     "3": {
       "ten": "3rd House · Learning, Communication & Close Surroundings",
-      "linh_vuc": "writing, everyday exchanges, and connections close to home",
-      "y_chinh": "In the 3rd house this point shows in everyday learning, talking and writing, and in ties with siblings and neighbors."
+      "linh_vuc": "writing, everyday conversation, and the people close by",
+      "y_chinh": "In the 3rd house this point shows in everyday learning, talking and writing, and in ties with siblings, neighbors and others nearby."
     },
     "4": {
       "ten": "4th House · Home, Family Roots & Inner Anchor",
-      "linh_vuc": "your family foundation, where you live, and the peace you feel behind closed doors",
+      "linh_vuc": "family roots, where you live, and the peace you feel behind closed doors",
       "y_chinh": "In the 4th house this point sits in home life, your family of origin and what helps you feel at ease when you get home."
     },
     "5": {
       "ten": "5th House · Creativity, Joy & Self-Expression",
-      "linh_vuc": "passion projects, healthy hobbies, and your bond with children",
+      "linh_vuc": "creative projects, hobbies, and time with children",
       "y_chinh": "In the 5th house this point pours into joy: hobbies, creativity, dating and how you play with children."
     },
     "6": {
       "ten": "6th House · Daily Work Rhythm & Staying Well",
-      "linh_vuc": "work routines, daily discipline, and physical training",
+      "linh_vuc": "daily work, routines, and keeping fit",
       "y_chinh": "In the 6th house this point shows in your daily work habits, how you organize your routine and keep up your energy."
     },
     "7": {
       "ten": "7th House · Partners, One-to-One Ties & Mutual Agreements",
-      "linh_vuc": "marriage, equal business partners, and clear two-way commitments",
+      "linh_vuc": "a life partner, equal business partners, and clear two-way commitments",
       "y_chinh": "In the 7th house this point shows through your partner, your close collaborators, and the agreements between two people."
     },
     "8": {
       "ten": "8th House · Shared Resources, Taxes & Debts, Deep Renewal",
-      "linh_vuc": "managing shared capital, insurance, inheritance, and coming through hard tests",
+      "linh_vuc": "shared money, insurance, inheritance, and getting through hard times",
       "y_chinh": "In the 8th house this point concerns shared money and property, debt, insurance, inheritance, and the times you have to change from within."
     },
     "9": {
       "ten": "9th House · Higher Study, Long Journeys & Worldview",
-      "linh_vuc": "in-depth study, foreign languages, going abroad, and your philosophy of life",
+      "linh_vuc": "in-depth study, foreign languages, time abroad, and your philosophy of life",
       "y_chinh": "In the 9th house this point leans toward higher learning, travel, foreign languages, and the beliefs you choose to live by."
     },
     "10": {
       "ten": "10th House · Career, Social Standing & Public Responsibility",
-      "linh_vuc": "your long-term career path, reputation, and contribution to society",
+      "linh_vuc": "your long-term career, reputation, and what you contribute",
       "y_chinh": "In the 10th house this point appears in your career, social position and how the wider world knows you."
     },
     "11": {
       "ten": "11th House · Community, Like-Minded Networks & Long-Range Goals",
-      "linh_vuc": "like-minded teams, professional associations, and long-term goals",
+      "linh_vuc": "like-minded groups, professional networks, and long-term goals",
       "y_chinh": "In the 11th house this point shows through friends, the groups you join and your long-term goals."
     },
     "12": {
       "ten": "12th House · Quiet Reflection & Mental Recovery",
-      "linh_vuc": "time to settle your mind, untangle private worries, and rest deeply",
+      "linh_vuc": "quiet time, private worries, and deep rest",
       "y_chinh": "In the 12th house this point works behind the scenes: when you are alone, when you rest, and in what you rarely say out loud."
     }
   },
@@ -89,7 +89,7 @@
       "su_tu": "Leo Rising: people see you as confident, warm and noticeable; you walk into new places with clear presence.",
       "xu_nu": "Virgo Rising: people see you as neat, modest and considerate; you connect by helping with something concrete.",
       "thien_binh": "Libra Rising: people see you as polite, likable and tactful; you enter new places with courtesy.",
-      "bo_cap": "Scorpio Rising: people see you as private, deep and observant; you keep your distance until you trust.",
+      "bo_cap": "Scorpio Rising: people see you as private, deep and observant; you keep your distance until you trust someone.",
       "nhan_ma": "Sagittarius Rising: people see you as cheerful, open and playful; you treat new places as an adventure.",
       "ma_ket": "Capricorn Rising: people see you as serious, mature and measured; you earn trust by being on time and keeping your word.",
       "bao_binh": "Aquarius Rising: people see you as different, friendly yet a little distant; you connect through ideas.",

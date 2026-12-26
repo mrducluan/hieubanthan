@@ -4,6 +4,7 @@
 // Xem docs/THIET-KE-UI.md §8.
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { tenGoiTu } from "./ten-chao";
 
 export const KHOA_HO_SO = "hbt.hoso.v1";
 
@@ -158,19 +159,16 @@ export function hoTenList(h: Pick<HoSo, "ho_ten" | "ten_khac">): string[] {
   return h.ten_khac ? [h.ho_ten, h.ten_khac] : [h.ho_ten];
 }
 
+/** Tên gọi hằng ngày theo CÁCH VIẾT TÊN (Việt: tiếng cuối; phương Tây: tiếng đầu) — cùng luật ở cả hai ngôn ngữ và engine. */
 export function tenGoi(h: Pick<HoSo, "ho_ten">): string {
-  const phan = h.ho_ten.trim().split(/\s+/);
-  return phan[phan.length - 1] ?? h.ho_ten;
+  return tenGoiTu(h.ho_ten);
 }
 
 export { tenChao } from "./ten-chao";
 
-/** EN-ALL: tên gọi ở bản Anh. Hồ sơ dùng chung hai ngôn ngữ — tên Việt (có dấu) đặt họ trước nên gọi tên cuối như bản Việt;
- *  tên Anh / không dấu gọi tên đầu ("John Smith" → John). Tên thường gọi (`ten_khac`) có thì dùng luôn. */
+/** EN-ALL: tên gọi ở bản Anh. Tên thường gọi (`ten_khac`) có thì dùng luôn. */
 export function tenGoiEn(h: Pick<HoSo, "ho_ten" | "ten_khac">): string {
-  if (h.ten_khac?.trim()) return h.ten_khac.trim();
-  if (/[^\u0000-\u024f]|[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(h.ho_ten)) return tenGoi(h);
-  return h.ho_ten.trim().split(/\s+/)[0] ?? h.ho_ten;
+  return h.ten_khac?.trim() || tenGoi(h);
 }
 
 /** Ngày có tồn tại không (31/2 → false). Kiểm tra định dạng, không phải tính toán huyền học. */

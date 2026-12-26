@@ -39,6 +39,9 @@ _HOI_LONG = [r"co (that long|thuong|yeu|thich|nghi|quay lai|quan tam|tin|con thu
              r"co y gi", r"that long", r"co dang tin", r"co lua", r"co phan boi", r"co giu loi", r"thai do"]
 _CACH_LAM = [r"nen lam (gi|the nao|sao|nhu the nao)", r"lam sao", r"lam the nao", r"cach nao", r"nen ung xu", r"nen noi",
              r"xu ly (the nao|sao)", r"nen (bat dau|chuan bi|tiep can|xu ly|ung xu|doi dien)", r"bang cach nao"]
+# "Hợp đồng này có gì khuất tất không?" — hỏi có chỗ XẤU không: câu "thế đang thuận" / "quẻ nghiêng về có" trả lời ngược cực.
+_KIEM_TRA = [r"co (gi|dieu gi|cho nao|van de gi) (?:\w+ ){0,2}(khuat tat|mo am|khong on|bat on|bat thuong|truc trac|dang ngo|sai sot|cam bay)",
+             r"co (khuat tat|mo am|cam bay|dang ngo|truc trac) (?:\w+ ){0,2}(khong|ko|k)\b", r"co van de gi (khong|ko|k)\b"]
 _VAI = [("con", [r"con (toi|em|minh|tui)", r"con (trai|gai)", r"\bchau (toi|em|minh|noi|ngoai)", r"dua con", r"\bbe (nha|nha toi)",
                  r"cho con (di|hoc|thi|lam|o)", r"con minh"]),
         ("cha_me", [r"\b(bo|me|ba|cha|ma) (toi|em|minh)", r"(bo|cha) me", r"ong ba (toi|em|minh|noi|ngoai)"]),
@@ -52,7 +55,9 @@ _VAI = [("con", [r"con (toi|em|minh|tui)", r"con (trai|gai)", r"\bchau (toi|em|m
 
 # ----------------------------------------------------------------------------- 1. hiểu câu
 def kieu_cau(t: str) -> str:
-    """Kiểu câu hỏi Kinh Dịch: co_nen · ket_qua · nguoi_kia · khi_nao · cach_lam · tong_quat (câu đã chuẩn hoá)."""
+    """Kiểu câu hỏi Kinh Dịch: co_nen · ket_qua · kiem_tra · nguoi_kia · khi_nao · cach_lam · tong_quat (câu đã chuẩn hoá)."""
+    if chung.co(t, _KIEM_TRA):
+        return "kiem_tra"
     if chung.co(t, _NGUOI_KIA) and chung.co(t, _HOI_LONG) and not chung.co(t, [r"co nen"]):
         return "nguoi_kia"
     k = hc_chung.kieu(t)
@@ -129,6 +134,8 @@ def chu_loi(que: dict) -> dict | None:
 
 
 _TEN_QUE_DAU = re.compile(r"^([^:]{1,40}):\s*")
+_TEN_QUE_DAU_EN = re.compile(r"^[A-Z][^:.]{1,30}:\s*")
+_TAG_THEO_NGHIENG = {"co": "tien", "dieu_kien": "tien_giu", "chua_voi": "cho", "chua": "lui"}
 
 
 def loi_que_tu(so: int) -> str | None:
@@ -137,10 +144,8 @@ def loi_que_tu(so: int) -> str | None:
     dich = (((kbq.que_van(so) or {}).get("que_tu") or {}).get("dich") or "").strip()
     if _nn.la_viet():
         return _TEN_QUE_DAU.sub("", dich, count=1).strip() or None
-    m = re.search(r"\(([^)]+)\)", _tn.ten("que_ten", (kbq.que(so) or {}).get("ten", "")))
-    if m and dich.lower().startswith(m.group(1).lower()) and dich[len(m.group(1)):len(m.group(1)) + 1] in ".:":
-        dich = dich[len(m.group(1)) + 1:].strip()
-    return dich or None
+    dich = _TEN_QUE_DAU_EN.sub("", dich, count=1).strip()       # "Meng: things go through" / "The Well: you can move the town"
+    return dich[:1].upper() + dich[1:] or None
 
 
 def tag_hao_chu(que: dict, goi: dict) -> tuple[str, str | None]:
@@ -316,10 +321,13 @@ def _ly_do(chinh: str, que: dict, goi: dict, gn: dict, pt: dict | None, dt: dict
     c = chu_loi(que)
     nhu = L("kd.tl.nhu", "như ")
     if c and c["loai"] == "que_tu":
-        # Lời làm chủ là QUÁI TỪ (0 / 3 / 6 hào động): nói là lời QUẺ, lấy câu quái từ — không lấy câu Đại tượng, không gọi
-        # là "lời hào". Hai bản cùng dùng câu quái từ (câu "Hiểu đơn giản" của quẻ đã nằm ở đoạn đầu và hộp, không lặp).
+        # Lời làm chủ là QUÁI TỪ (0 / 3 / 6 hào động): nói là lời QUẺ, không lấy câu Đại tượng, không gọi
+        # là "lời hào".
+        # Ưu tiên phần "Hiểu đơn giản" của quẻ: câu quái từ trần ("lấy vợ tốt", "nuôi trâu cái tốt") không làm lý do được cho
+        # câu hỏi đời nay (review bản Anh 2026-12-26); nguyên văn quái từ vẫn ở "Lời kinh".
+        from app.luangiai.kinhdich_doi_song import hieu_don_gian  # noqa: PLC0415
         ten_q = _tn.ten("que_ten", (kbq.que(c["que"]) or {}).get("ten", ""))
-        s = (loi_que_tu(c["que"]) or "").strip().rstrip(".")
+        s = (hieu_don_gian(c["que"]) or loi_que_tu(c["que"]) or "").strip().rstrip(".")
         if s:
             s = s[0].lower() + s[1:]
             return (L("kd.tl.loi_que_vi", "lời quẻ {que} làm chủ ví ", que=ten_q) + s) if s.startswith(nhu) \
@@ -353,7 +361,13 @@ def tra_loi(que: dict, pl: dict, goi: dict, gn: dict, muc: str, *, pt: dict | No
              "can_chu_dong": "chua" if n == "chua" else "chua_voi"}[muc]
     # hai cách đọc chính (lời kinh ↔ dụng thần theo ngày tháng) khác CHIỀU mới nói; Mai Hoa chỉ xét khi là phái chính
     khac = [k for k, v in ng.items() if v and k != chinh and k != "mai_hoa" and _xa(n, v)]
+    if hc["kieu"] == "co_nen" and tag == "giu" and n == "dieu_kien" and chinh == "nghia_ly" and muc == "can_bang":
+        n = "chua_voi"                      # lời hào "giữ nguyên, chưa đổi" trả lời câu "có nên" là chưa vội, không phải "làm được"
+    # Việc nên làm / chỗ dễ vấp phải CÙNG CHIỀU với câu trả lời: phái đang đọc nghiêng "có" mà lấy lời dặn của hào "nên dừng" thì
+    # bài tự nói ngược ("nghiêng về có… Việc nên làm: dừng ở đây").
     xh = kb.xu_huong(tag)
+    if _xa(n, xh.get("nghieng") or n):
+        xh = {**xh, **{x: kb.xu_huong(_TAG_THEO_NGHIENG[n]).get(x) for x in ("vap", "nen")}}
     ly_do = _ly_do(chinh, que, goi, gn, pt, dt, tag)
     nk = nguoi_kia(pt, hc, dt)
     kieu = hc["kieu"]

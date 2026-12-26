@@ -171,6 +171,15 @@
     color-scheme: dark;
   }
 
+  /* Bản đồ lá số vẽ trên khung LUÔN tối: màu năm hành phải là bộ nền tối kể cả khi trang ở nền Sáng (chữ Kim, Thuỷ chìm). */
+  .ban-do-sao {
+    --hanh-hoa: rgb(251 113 133); --hanh-hoa-s: rgb(255 205 140);
+    --hanh-thuy: rgb(126 172 255); --hanh-thuy-s: rgb(200 225 255);
+    --hanh-moc: rgb(45 212 191); --hanh-moc-s: rgb(167 243 208);
+    --hanh-kim: rgb(214 221 235); --hanh-kim-s: rgb(255 255 255);
+    --hanh-tho: rgb(251 191 36); --hanh-tho-s: rgb(254 240 138);
+  }
+
   /* TM-1: thanh mảng dính dưới menu chính (h-11) đang hiện → --tm-h = chiều cao của nó; neo (#mục) cộng thêm khoảng này
      vào scroll-margin sẵn có (scroll-mt-*) nên không bị thanh che. Đặt bằng CSS (không chờ JavaScript) → mở thẳng link
      có #neo cũng đúng. Thanh ẩn khi cuộn (điện thoại, data-an="1") → 0. */

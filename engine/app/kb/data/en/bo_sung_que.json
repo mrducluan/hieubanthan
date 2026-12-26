@@ -23,42 +23,42 @@
    ],
    "bang": {
     "tieu_de": "Qian (The Creative): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -76,7 +76,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: The Sequence of the Hexagrams begins with heaven and earth: once there are heaven and earth, all things are born. Qian, heaven, comes first as the source."
+     "nghia": "The Sequence of the Hexagrams begins with heaven and earth: once there are heaven and earth, all things are born. Qian, heaven, comes first as the source."
     }
    ],
    "y_chinh": [
@@ -102,42 +102,42 @@
    ],
    "bang": {
     "tieu_de": "Kun (The Receptive): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -181,42 +181,42 @@
    ],
    "bang": {
     "tieu_de": "Zhun (Difficult Beginnings): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -260,42 +260,42 @@
    ],
    "bang": {
     "tieu_de": "Meng (Youthful Folly): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -339,42 +339,42 @@
    ],
    "bang": {
     "tieu_de": "Xu (Waiting): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ]
     ]
    },
@@ -418,42 +418,42 @@
    ],
    "bang": {
     "tieu_de": "Song (Conflict): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the second place (line 2)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the third place (line 3)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -497,42 +497,42 @@
    ],
    "bang": {
     "tieu_de": "Shi (The Army): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -576,42 +576,42 @@
    ],
    "bang": {
     "tieu_de": "Bi (Holding Together): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -655,42 +655,42 @@
    ],
    "bang": {
     "tieu_de": "Xiao Xu (Small Taming): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -734,42 +734,42 @@
    ],
    "bang": {
     "tieu_de": "Lu (Treading): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -813,42 +813,42 @@
    ],
    "bang": {
     "tieu_de": "Tai (Peace): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -892,49 +892,49 @@
    ],
    "bang": {
     "tieu_de": "Pi (Standstill): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Pi (Standstill) a good or a bad hexagram?",
-     "dap": "Pi is a hard, blocked hexagram, but not for ever: the fifth and top lines show the standstill lifting and joy following."
+     "dap": "Pi is a hard, blocked hexagram, but not forever: the fifth and top lines show the standstill lifting and joy following."
     },
     {
      "hoi": "If I cast Pi (Standstill), which changing line is the most favorable?",
@@ -945,7 +945,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot flow freely for ever, so Pi, standstill, follows Tai."
+     "nghia": "The Sequence of the Hexagrams: Things cannot flow freely forever, so Pi, standstill, follows Tai."
     }
    ],
    "y_chinh": [
@@ -971,42 +971,42 @@
    ],
    "bang": {
     "tieu_de": "Tong Ren (Fellowship): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -1024,7 +1024,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot stay blocked for ever, so Tong Ren, fellowship, follows Pi."
+     "nghia": "The Sequence of the Hexagrams: Things cannot stay blocked forever, so Tong Ren, fellowship, follows Pi."
     }
    ],
    "y_chinh": [
@@ -1042,7 +1042,7 @@
     {
      "tieu_de": "Examples of reading Da You (Great Possession) in everyday life",
      "danh_sach": [
-      "Asking about using a bonus: invest responsibly and give some away.",
+      "Asking about using a bonus: use it responsibly and give some away.",
       "Asking about leading a successful team: share the credit.",
       "Asking about a good result: keep being modest."
      ]
@@ -1050,49 +1050,49 @@
    ],
    "bang": {
     "tieu_de": "Da You (Great Possession): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Da You (Great Possession) a good or a bad hexagram?",
-     "dap": "Da You is very favorable — supreme success. The early lines warn to stay mindful of difficulty and not show off."
+     "dap": "Da You is very favorable: the text promises great success. The early lines warn to stay mindful of difficulty and not show off."
     },
     {
      "hoi": "If I cast Da You (Great Possession), which changing line is the most favorable?",
@@ -1123,48 +1123,48 @@
      "danh_sach": [
       "Asking how to get noticed at work: through steady results, not self-promotion.",
       "Asking about a family disagreement: give way at the right moment.",
-      "Asking about a big ambition: modest steps bring it about."
+      "Asking about a big ambition: modest steps will get you there."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Qian (Modesty): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -1208,42 +1208,42 @@
    ],
    "bang": {
     "tieu_de": "Yu (Enthusiasm): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -1287,42 +1287,42 @@
    ],
    "bang": {
     "tieu_de": "Sui (Following): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -1366,42 +1366,42 @@
    ],
    "bang": {
     "tieu_de": "Gu (Repairing Decay): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -1445,49 +1445,49 @@
    ],
    "bang": {
     "tieu_de": "Lin (Approach): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Lin (Approach) a good or a bad hexagram?",
-     "dap": "Lin is very favorable now, but the judgment warns that 'in the eighth month there will be misfortune' — growth does not last for ever."
+     "dap": "Lin is very favorable now, but the judgment warns that 'in the eighth month there will be misfortune' — growth does not last forever."
     },
     {
      "hoi": "If I cast Lin (Approach), which changing line is the most favorable?",
@@ -1524,42 +1524,42 @@
    ],
    "bang": {
     "tieu_de": "Guan (Contemplation): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -1603,42 +1603,42 @@
    ],
    "bang": {
     "tieu_de": "Shi He (Biting Through): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -1676,48 +1676,48 @@
      "danh_sach": [
       "Asking about a rebrand: polish, but keep the product strong.",
       "Asking about a first date: be yourself, nicely presented.",
-      "Asking about spending on looks: moderately."
+      "Asking about spending on looks: keep it moderate."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Bi (Grace): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -1755,48 +1755,48 @@
      "danh_sach": [
       "Asking about a declining company: protect your skills and plan ahead.",
       "Asking about a fading relationship: talk honestly.",
-      "Asking about an investment losing value: cut losses."
+      "Asking about something that keeps costing you money: stop paying into it."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Bo (Splitting Apart): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the second place (line 2)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -1834,48 +1834,48 @@
      "danh_sach": [
       "Asking about recovering after a setback: start small, learn the lesson.",
       "Asking about reconnecting with someone: go gently.",
-      "Asking about rebuilding finances: step by step."
+      "Asking about rebuilding finances: go step by step."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Fu (Return): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -1893,7 +1893,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot be split apart for ever; when it reaches the bottom it comes back up. So Fu, return, follows Bo."
+     "nghia": "The Sequence of the Hexagrams: Things cannot be split apart forever; when it reaches the bottom it comes back up. So Fu, return, follows Bo."
     }
    ],
    "y_chinh": [
@@ -1919,42 +1919,42 @@
    ],
    "bang": {
     "tieu_de": "Wu Wang (Innocence): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -1998,42 +1998,42 @@
    ],
    "bang": {
     "tieu_de": "Da Xu (Great Taming): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -2069,7 +2069,7 @@
     {
      "tieu_de": "Examples of reading Yi (Nourishment) in everyday life",
      "danh_sach": [
-      "Asking about a caring job: suitable.",
+      "Asking about a job caring for others: it suits this hexagram.",
       "Asking about a relationship: nourish it with kind words.",
       "Asking about spending: spend on what nourishes you long term."
      ]
@@ -2077,42 +2077,42 @@
    ],
    "bang": {
     "tieu_de": "Yi (Nourishment): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the second place (line 2)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -2150,55 +2150,55 @@
      "danh_sach": [
       "Asking about burnout at work: redistribute tasks.",
       "Asking about a strained relationship: a real change is needed.",
-      "Asking about debts: restructure."
+      "Asking about debts: work out a new repayment plan."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Da Guo (Great Excess): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Da Guo (Great Excess) a good or a bad hexagram?",
-     "dap": "Da Guo is tense but not hopeless: it furthers to have somewhere to go. Line three warns that stubbornly carrying on leads to collapse."
+     "dap": "Da Guo is tense but not hopeless: having a clear direction helps. Line three warns that stubbornly carrying on leads to collapse."
     },
     {
      "hoi": "If I cast Da Guo (Great Excess), which changing line is the most favorable?",
@@ -2235,42 +2235,42 @@
    ],
    "bang": {
     "tieu_de": "Kan (The Abyss): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -2288,7 +2288,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot be in excess for ever; they fall into danger; so Kan follows Da Guo."
+     "nghia": "The Sequence of the Hexagrams: Things cannot be in excess forever; they fall into danger; so Kan follows Da Guo."
     }
    ],
    "y_chinh": [
@@ -2306,7 +2306,7 @@
     {
      "tieu_de": "Examples of reading Li (The Clinging Fire) in everyday life",
      "danh_sach": [
-      "Asking about a communications role: suitable.",
+      "Asking about a communications role: it suits this hexagram.",
       "Asking about a relationship: close but not dependent.",
       "Asking about finances: be transparent."
      ]
@@ -2314,49 +2314,49 @@
    ],
    "bang": {
     "tieu_de": "Li (The Clinging Fire): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Li (The Clinging Fire) a good or a bad hexagram?",
-     "dap": "Li is favorable: perseverance brings success. Line four warns that what flares up too fast burns out fast."
+     "dap": "Li is favorable: staying steady pays off. Line four warns that what flares up too fast burns out fast."
     },
     {
      "hoi": "If I cast Li (The Clinging Fire), which changing line is the most favorable?",
@@ -2386,49 +2386,49 @@
      "tieu_de": "Examples of reading Xian (Influence) in everyday life",
      "danh_sach": [
       "Asking about a new romance: be sincere, do not rush.",
-      "Asking about winning customers: through understanding.",
+      "Asking about winning customers: understand them first.",
       "Asking about acting on a feeling: wait a little."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Xian (Influence): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -2466,48 +2466,48 @@
      "danh_sach": [
       "Asking about staying in a job: commitment builds reputation.",
       "Asking about a marriage: it lasts through commitment.",
-      "Asking about long-term investing: regular and steady."
+      "Asking about long-term savings: regular and steady."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Heng (Duration): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -2545,48 +2545,48 @@
      "danh_sach": [
       "Asking whether to leave a toxic workplace: yes, with a plan.",
       "Asking about a tense relationship: give each other space.",
-      "Asking about a risky investment: pull out."
+      "Asking about money in a risky place: step back from it."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Dun (Retreat): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -2604,7 +2604,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot stay in one place for ever, so Dun, retreat, follows Heng."
+     "nghia": "The Sequence of the Hexagrams: Things cannot stay in one place forever, so Dun, retreat, follows Heng."
     }
    ],
    "y_chinh": [
@@ -2623,49 +2623,49 @@
      "tieu_de": "Examples of reading Da Zhuang (Great Power) in everyday life",
      "danh_sach": [
       "Asking about pushing a project: you have momentum, do not overpower others.",
-      "Asking about a relationship: strong but gentle.",
+      "Asking about a relationship: be strong but gentle.",
       "Asking about borrowing to grow: not too much."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Da Zhuang (Great Power): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -2683,7 +2683,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot retreat for ever, so Da Zhuang, great power, follows Dun."
+     "nghia": "The Sequence of the Hexagrams: Things cannot retreat forever, so Da Zhuang, great power, follows Dun."
     }
    ],
    "y_chinh": [
@@ -2701,50 +2701,50 @@
     {
      "tieu_de": "Examples of reading Jin (Progress) in everyday life",
      "danh_sach": [
-      "Asking about a promotion: likely, if earned.",
-      "Asking about a relationship moving forward: positive.",
-      "Asking about income: rising."
+      "Asking about a promotion: it looks likely if you have earned it.",
+      "Asking about a relationship moving forward: a good time to take the first step.",
+      "Asking about income: it is on the way up."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Jin (Progress): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -2788,42 +2788,42 @@
    ],
    "bang": {
     "tieu_de": "Ming Yi (Darkening of the Light): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -2867,42 +2867,42 @@
    ],
    "bang": {
     "tieu_de": "Jia Ren (The Family): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -2946,42 +2946,42 @@
    ],
    "bang": {
     "tieu_de": "Kui (Opposition): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -3025,42 +3025,42 @@
    ],
    "bang": {
     "tieu_de": "Jian (Obstruction): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ]
     ]
    },
@@ -3104,42 +3104,42 @@
    ],
    "bang": {
     "tieu_de": "Xie (Deliverance): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -3157,7 +3157,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot stay blocked for ever, so Xie, deliverance, follows Jian."
+     "nghia": "The Sequence of the Hexagrams: Things cannot stay blocked forever, so Xie, deliverance, follows Jian."
     }
    ],
    "y_chinh": [
@@ -3183,42 +3183,42 @@
    ],
    "bang": {
     "tieu_de": "Sun (Decrease): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -3256,55 +3256,55 @@
      "danh_sach": [
       "Asking about expanding: yes, with support.",
       "Asking about a relationship: build each other up.",
-      "Asking about investing: a time of increase."
+      "Asking about money: there is room to grow, so share what you gain."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Yi (Increase): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Yi (Increase) a good or a bad hexagram?",
-     "dap": "Increase is favorable — it furthers to undertake things. The top line warns that taking without giving invites attack."
+     "dap": "Increase is favorable: a good time to start something. The top line warns that taking without giving invites attack."
     },
     {
      "hoi": "If I cast Yi (Increase), which changing line is the most favorable?",
@@ -3335,48 +3335,48 @@
      "danh_sach": [
       "Asking about ending a bad partnership: decide and announce it clearly.",
       "Asking about a habit: break it now.",
-      "Asking about a losing investment: cut it."
+      "Asking about something that keeps losing money: stop feeding it."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Guai (Breakthrough): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -3414,55 +3414,55 @@
      "danh_sach": [
       "Asking about a surprise opportunity: do your checks.",
       "Asking about a sudden romance: slow down before committing.",
-      "Asking about an attractive offer: due diligence."
+      "Asking about an attractive offer: check every detail first."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Gou (Coming to Meet): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
-      "The matter has reached its end",
-      "Not in a hurry"
+      "This has run its course",
+      "Not yet, do not rush"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Gou (Coming to Meet) a good or a bad hexagram?",
-     "dap": "Gou warns not to 'marry that woman': a small influence grows. The first line says stop a small bad influence early."
+     "dap": "Gou warns against rushing into a union: a small influence that slips in can keep growing. The first line says to stop a small bad influence early."
     },
     {
      "hoi": "If I cast Gou (Coming to Meet), which changing line is the most favorable?",
@@ -3492,49 +3492,49 @@
      "tieu_de": "Examples of reading Cui (Gathering) in everyday life",
      "danh_sach": [
       "Asking about a big meeting or event: yes, organize it well.",
-      "Asking about meeting both families: a good time.",
-      "Asking about pooling money: with discipline."
+      "Asking about introducing your partner to the family: a good time.",
+      "Asking about pooling money: only with discipline."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Cui (Gathering): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -3570,50 +3570,50 @@
     {
      "tieu_de": "Examples of reading Sheng (Pushing Upward) in everyday life",
      "danh_sach": [
-      "Asking about a promotion: rung by rung.",
-      "Asking about a relationship: growing.",
-      "Asking about a business: steady growth."
+      "Asking about a promotion: it comes one rung at a time.",
+      "Asking about a relationship: it grows little by little.",
+      "Asking about a business: expect steady growth, not a sudden jump."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Sheng (Pushing Upward): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -3657,42 +3657,42 @@
    ],
    "bang": {
     "tieu_de": "Kun (Oppression): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -3736,42 +3736,42 @@
    ],
    "bang": {
     "tieu_de": "Jing (The Well): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the second place (line 2)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -3815,49 +3815,49 @@
    ],
    "bang": {
     "tieu_de": "Ge (Revolution): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Ge (Revolution) a good or a bad hexagram?",
-     "dap": "Ge brings supreme success when the change is fitting. Line three says discuss the change thoroughly before acting."
+     "dap": "Ge brings great success when the change is fitting. Line three says discuss the change thoroughly before acting."
     },
     {
      "hoi": "If I cast Ge (Revolution), which changing line is the most favorable?",
@@ -3888,48 +3888,48 @@
      "danh_sach": [
       "Asking about building a team: value talent.",
       "Asking about settling into a new home: create routines.",
-      "Asking about assets: stable."
+      "Asking about money: your footing is stable, so keep it that way."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Ding (The Cauldron): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -3973,42 +3973,42 @@
    ],
    "bang": {
     "tieu_de": "Zhen (Arousing Thunder): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4052,42 +4052,42 @@
    ],
    "bang": {
     "tieu_de": "Gen (Keeping Still): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ]
     ]
    },
@@ -4123,50 +4123,50 @@
     {
      "tieu_de": "Examples of reading Jian (Gradual Progress) in everyday life",
      "danh_sach": [
-      "Asking about a career path: step by step.",
-      "Asking about a relationship: slow and sure.",
-      "Asking about savings: gradually."
+      "Asking about a career path: take it one step at a time.",
+      "Asking about a relationship: let it grow, slow and sure.",
+      "Asking about savings: build them up gradually."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Jian (Gradual Progress): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
@@ -4184,7 +4184,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot stay still for ever; so gradual progress follows keeping still."
+     "nghia": "The Sequence of the Hexagrams: Things cannot stay still forever; so gradual progress follows keeping still."
     }
    ],
    "y_chinh": [
@@ -4210,42 +4210,42 @@
    ],
    "bang": {
     "tieu_de": "Gui Mei (The Marrying Maiden): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4289,42 +4289,42 @@
    ],
    "bang": {
     "tieu_de": "Feng (Abundance): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4368,42 +4368,42 @@
    ],
    "bang": {
     "tieu_de": "Lu (The Wanderer): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4441,48 +4441,48 @@
      "danh_sach": [
       "Asking how to persuade a client: gently and repeatedly.",
       "Asking about changing a partner's habit: little by little.",
-      "Asking about investing: small, regular amounts."
+      "Asking about savings: small, regular amounts."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Xun (The Gentle Wind): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4518,50 +4518,50 @@
     {
      "tieu_de": "Examples of reading Dui (The Joyous Lake) in everyday life",
      "danh_sach": [
-      "Asking about a sales or team role: suitable.",
-      "Asking about a relationship: shared joy.",
+      "Asking about a sales or team role: it suits this hexagram.",
+      "Asking about a relationship: what you enjoy together holds you together.",
       "Asking about spending for fun: be careful."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Dui (The Joyous Lake): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -4605,49 +4605,49 @@
    ],
    "bang": {
     "tieu_de": "Huan (Dispersion): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine in the second place (line 2)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ]
     ]
    },
    "hoi_dap": [
     {
      "hoi": "Is Huan (Dispersion) a good or a bad hexagram?",
-     "dap": "Huan brings success: crossing the great water is favorable. Line four says leaving narrow cliques leads to a bigger union."
+     "dap": "Huan brings success, even for a big crossing. Line four says leaving narrow cliques leads to a bigger union."
     },
     {
      "hoi": "If I cast Huan (Dispersion), which changing line is the most favorable?",
@@ -4677,49 +4677,49 @@
      "tieu_de": "Examples of reading Jie (Limitation) in everyday life",
      "danh_sach": [
       "Asking about a budget: set one you can keep.",
-      "Asking about boundaries in a relationship: healthy ones.",
-      "Asking about a study schedule: realistic."
+      "Asking about boundaries in a relationship: set healthy ones.",
+      "Asking about a study schedule: make it realistic."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Jie (Limitation): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Nine in the fifth place (line 5)",
       "Go ahead",
-      "Leans toward yes"
+      "The signs are good"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4737,7 +4737,7 @@
     {
      "sach": "Zhou Yi (Book of Changes)",
      "chuong": "Xu Gua (Sequence of the Hexagrams)",
-     "nghia": "The Sequence of the Hexagrams: Things cannot be scattered for ever; they need limits; so Jie follows Huan."
+     "nghia": "The Sequence of the Hexagrams: Things cannot be scattered forever; they need limits; so Jie follows Huan."
     }
    ],
    "y_chinh": [
@@ -4763,42 +4763,42 @@
    ],
    "bang": {
     "tieu_de": "Zhong Fu (Inner Truth): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the second place (line 2)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Six in the third place (line 3)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4836,48 +4836,48 @@
      "danh_sach": [
       "Asking about a big expansion: not now.",
       "Asking about a relationship: care about the small things.",
-      "Asking about investing: small amounts only."
+      "Asking about spending: keep to small amounts only."
      ]
     }
    ],
    "bang": {
     "tieu_de": "Xiao Guo (Small Excess): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Six in the second place (line 2)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Nine in the third place (line 3)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Six in the fifth place (line 5)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six at the top (line 6)",
       "Better to stop or pull back",
-      "Not right now"
+      "This is not the time"
      ]
     ]
    },
@@ -4921,42 +4921,42 @@
    ],
    "bang": {
     "tieu_de": "Ji Ji (After Completion): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Nine at the beginning (line 1)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Six in the second place (line 2)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the third place (line 3)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fourth place (line 4)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fifth place (line 5)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },
@@ -5000,42 +5000,42 @@
    ],
    "bang": {
     "tieu_de": "Wei Ji (Before Completion): where each changing line leans",
-    "chu_thich": "When a line changes, its text is read first. The middle column sums up where the line text leans; the last column is how the hexagram answers a 'should I' question. Drawn by the editorial team from the verdict words in the Zhou Yi line texts.",
+    "chu_thich": "When a line changes, you read its text first. The middle column sums up what that line suggests, and the last column shows how it answers a \"should I\" question. Our editors drew this from the verdict words in the Zhou Yi line texts.",
     "cot": [
      "Changing line",
-     "The line text leans toward",
+     "What the line text suggests",
      "If you ask 'should I'"
     ],
     "dong": [
      [
       "Six at the beginning (line 1)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the second place (line 2)",
-      "Hold steady, stay the course",
-      "Yes, with conditions"
+      "Stay where you are for now",
+      "It depends on how you handle it"
      ],
      [
       "Six in the third place (line 3)",
-      "Not yet time",
-      "Not in a hurry"
+      "Wait, it is not time yet",
+      "Not yet, do not rush"
      ],
      [
       "Nine in the fourth place (line 4)",
-      "It can be done, but keep it right",
-      "Yes, with conditions"
+      "Yes, if you do it properly",
+      "It depends on how you handle it"
      ],
      [
       "Six in the fifth place (line 5)",
-      "You need people working with you",
-      "Leans toward yes"
+      "Do not go it alone",
+      "The signs are good"
      ],
      [
       "Nine at the top (line 6)",
-      "Be careful, easy to slip",
-      "Not in a hurry"
+      "Go carefully, there is a risky spot here",
+      "Not yet, do not rush"
      ]
     ]
    },

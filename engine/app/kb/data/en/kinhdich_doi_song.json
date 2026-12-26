@@ -2,34 +2,34 @@
  "_nguon": "EN-ALL GĐ 6 — bản phủ tiếng Anh của đọc quẻ đời thường (mức, nhóm việc, chủ đề, lục thú, động hoá, vị trí hào, làm rõ, mẫu). Ban biên tập viết từ nghĩa bản Việt; chờ người bản xứ duyệt. Không phủ 'tu_khoa' (nhận diện câu hỏi thuộc nhánh hỏi đáp) và 'cum_cam'.",
  "_trang_thai": "bien_tap",
  "trang_thai": {
-  "tuan_khong": "falling into a gap (the void): the time has not come yet; it will be clearer once this stretch has passed",
+  "tuan_khong": "in a temporary gap (the void): the time has not come yet, and it will be clearer once this stretch has passed",
   "nguyet_pha": "clashed by this month (month break): hard to complete this month; look again next month",
-  "am_dong": "still, but stirred by the day (hidden movement): it seems quiet, but it is shifting underneath",
-  "nhat_pha": "weak and clashed by the day (day break): today is not the moment",
-  "nhap_mo": "locked in (entering the storehouse): the matter is stuck, waiting for the day it opens",
+  "am_dong": "still, but stirred by the day (hidden movement): it seems quiet, yet something is shifting underneath",
+  "nhat_pha": "weak, and clashed by the day (day break): today is not the moment",
+  "nhap_mo": "locked in (entering the storehouse): the matter is stuck and waits for the day that opens it",
   "nhat_hop": "tied down by the day (day combination): the matter is on hold, waiting for a clashing day to free it"
  },
  "muc": {
   "thuan": {
    "nhan": "Favorable",
-   "mo_ta": "The hexagram leans favorable: what you asked about has momentum — the task is to keep the pace and do it the right way.",
-   "ket_luan": "This has momentum. Go ahead, but do it the right way."
+   "mo_ta": "The hexagram leans favorable. What you asked about has momentum, and the task is to keep the pace and do it the right way.",
+   "ket_luan": "This has momentum. Go ahead, and do it the right way."
   },
   "can_bang": {
    "nhan": "Balanced",
-   "mo_ta": "The hexagram does not lean clearly either way: the outcome depends on how and when you act.",
-   "ket_luan": "This is not settled yet. The result lies in how you go about it and when."
+   "mo_ta": "The hexagram does not lean clearly either way. The outcome depends on how and when you act.",
+   "ket_luan": "This is not settled yet. The result lies in how you go about it, and when."
   },
   "can_chu_dong": {
    "nhan": "Needs care",
-   "mo_ta": "The hexagram shows resistance: not that it cannot be done, but that it needs more preparation, a different moment or a different approach.",
-   "ket_luan": "This is meeting resistance. Not a reason to give up — change the approach or the timing."
+   "mo_ta": "The hexagram shows resistance. It can still be done, but it needs more preparation, a different moment or a different approach.",
+   "ket_luan": "This is meeting resistance. That is no reason to give up, but change the approach or the timing."
   }
  },
  "nhom_hanh_dong": {
   "thuan": "Do now",
-  "can_bang": "Do to see more clearly",
-  "can_chu_dong": "If things are stuck: slow down and do these first"
+  "can_bang": "Do this to see more clearly",
+  "can_chu_dong": "If things get stuck, slow down and do these first"
  },
  "chu_de": {
   "chuyen_viec": {
@@ -47,7 +47,7 @@
     ],
     "can_chu_dong": [
      "Do not give notice until you have a firm offer in hand.",
-     "Find out about the new place properly: ask someone who works there.",
+     "Look into the new place properly: ask someone who works there.",
      "Let this busy spell pass, then think again."
     ]
    },
@@ -62,16 +62,16 @@
     "thuan": [
      "Prepare 3 things you have achieved, with figures.",
      "Ask for a conversation with the person who decides.",
-     "Take on one hard task so your ability shows."
+     "Take on one hard task that shows what you can do."
     ],
     "can_bang": [
      "Ask directly what the selection criteria are.",
-     "Find someone who went before you and ask about their experience.",
+     "Find someone who has been through it and ask how it went.",
      "Do your current job well; do not rush to ask for more."
     ],
     "can_chu_dong": [
-     "This is not the moment to push for an answer.",
-     "Look at what you still lack against the requirements.",
+     "Do not push for an answer before they are ready to give it.",
+     "Compare what you have with what the role asks for, and find the gap.",
      "Keep good relations even if it does not happen this round."
     ]
    },
@@ -89,9 +89,9 @@
      "Decide from the start who looks after the money."
     ],
     "can_bang": [
-     "Recalculate 6 months of cash flow, including months with no customers.",
+     "Work out 6 months of cash flow again, including months with no customers.",
      "Ask two people in the trade about the real difficulties.",
-     "Do not borrow more to do it."
+     "Do not take on more debt to do it."
     ],
     "can_chu_dong": [
      "Only use money your household could afford to lose.",
@@ -132,33 +132,33 @@
    "ten": "Money owed and getting it back",
    "hanh_dong": {
     "thuan": [
-     "Remind them at the right time, to the right person, with a specific date.",
-     "Suggest paying back in instalments on a clear schedule.",
+     "Remind the right person at the right time, and name a specific date.",
+     "Suggest paying you back in installments on a clear schedule.",
      "Keep a record of every conversation."
     ],
     "can_bang": [
-     "Ask directly where they are stuck.",
+     "Ask directly what is holding up the payment.",
      "Accept part of it first rather than waiting for all of it.",
-     "Find a respected go-between to help."
+     "Ask someone you both respect to help."
     ],
     "can_chu_dong": [
      "Stop lending more for now.",
      "Keep papers and messages as evidence.",
-     "Treat this money as gone to spare yourself the worry — anything that comes back is a bonus."
+     "Plan as if this money is gone, to spare yourself the worry. Anything that comes back is a bonus."
     ]
    },
    "cau_tiep": [
     "How can I remind someone of a debt and keep the friendship?",
-    "When is it time to go to the law?"
+    "When is it time to take legal action?"
    ]
   },
   "mua_nha": {
    "ten": "Buying a house or land",
    "hanh_dong": {
     "thuan": [
-     "Check the legal papers with the proper authority.",
+     "Have the title and legal papers checked properly.",
      "Visit the house in the evening and when it rains.",
-     "Agree a price with a deadline; do not drag it out."
+     "Agree on a price with a deadline, and do not let it drag on."
     ],
     "can_bang": [
      "Look at two more places to have something to compare with.",
@@ -168,7 +168,7 @@
     "can_chu_dong": [
      "Do not pay a deposit before reading the papers carefully.",
      "Hire an independent person to check the legal side.",
-     "Step back for a moment — good prices will still be there."
+     "Step back for a moment. There will be other good prices."
     ]
    },
    "cau_tiep": [
@@ -182,15 +182,15 @@
     "thuan": [
      "Get the papers ready so you can close quickly when a buyer comes.",
      "Price it on real recent sales.",
-     "Fix the small things that make the house look brighter."
+     "Fix the small things that make the house look cared for."
     ],
     "can_bang": [
      "Set the lowest price you would accept before advertising.",
-     "Advertise through two channels and compare the enquiries.",
-     "Ask clearly whether the buyer already has the money."
+     "Advertise in two places and compare the inquiries you get.",
+     "Ask buyers directly whether their money is ready."
     ],
     "can_chu_dong": [
-     "Do not rush to cut the price because of one criticism.",
+     "Do not cut the price just because one buyer criticized it.",
      "Ask yourself whether you really need to sell right now.",
      "Be careful with buyers who push for a quick deposit."
     ]
@@ -206,12 +206,12 @@
     "thuan": [
      "Test-drive on the roads you use every day.",
      "Count the monthly running costs, not just the price.",
-     "Close within the week, with the papers ready."
+     "If it checks out, close within the week with the papers ready."
     ],
     "can_bang": [
      "Compare two models and ask people who own them.",
      "Have a mechanic you trust look at a used car.",
-     "Do not take a long loan to buy a car."
+     "Avoid a long loan to buy a car."
     ],
     "can_chu_dong": [
      "Step back and see whether your current vehicle still works well.",
@@ -228,23 +228,23 @@
    "ten": "Exams and studies",
    "hanh_dong": {
     "thuan": [
-     "Revise the parts that come up most and do real papers against the clock.",
+     "Review the parts that come up most, and practice real papers against the clock.",
      "Get enough sleep the week before the exam.",
      "Prepare your documents and route the day before."
     ],
     "can_bang": [
      "Ask people who have taken it about the real difficulties.",
-     "Split revision into days, with someone to check on you.",
+     "Split your review into days, and have someone check on you.",
      "Have a plan B in case the result is not what you hoped."
     ],
     "can_chu_dong": [
-     "Postpone if you can — if you are not ready, do not sit it yet.",
-     "Go back over the basics; do not rely on tricks.",
+     "If you are not ready, postpone the exam if you can.",
+     "Go back over the basics instead of relying on tricks.",
      "Cut back on other things to focus."
     ]
    },
    "cau_tiep": [
-    "How should I revise in the time left?",
+    "How should I study in the time left?",
     "If I do not pass this time, what should I do?"
    ]
   },
@@ -263,8 +263,8 @@
     ],
     "can_chu_dong": [
      "Do not sign while there is anything you do not understand.",
-     "Ask someone who knows to read the file again.",
-     "Allow extra time as a buffer."
+     "Ask someone who knows this kind of paperwork to read the file again.",
+     "Leave extra time as a buffer."
     ]
    },
    "cau_tiep": [
@@ -273,16 +273,16 @@
    ]
   },
   "tinh_cam": {
-   "ten": "Love and that special someone",
+   "ten": "Love and someone special",
    "hanh_dong": {
     "thuan": [
-     "Say honestly what you want; do not guess what they think.",
+     "Say honestly what you want instead of guessing what they think.",
      "Arrange to meet in person, not just by message.",
      "Keep a steady pace; do not rush."
     ],
     "can_bang": [
      "Ask yourself: do I feel at ease when I am with this person?",
-     "Give both of you a clear period of time to reflect.",
+     "Agree on a set time for both of you to think it over.",
      "Talk with a friend who sees things clearly."
     ],
     "can_chu_dong": [
@@ -300,18 +300,18 @@
    "ten": "Engagement and marriage",
    "hanh_dong": {
     "thuan": [
-     "Talk clearly about three things: money, children and both families.",
+     "Talk clearly about three things: money, whether you want children, and both families.",
      "Set the date together; do not leave it all to one side.",
      "Meet both families early."
     ],
     "can_bang": [
      "Talk about what you each fear most about living together.",
-     "Give each other more time living close to understand each other.",
-     "Ask wise elders on both sides for advice."
+     "Spend more everyday time together before you decide.",
+     "Ask advice from someone older whom you both trust."
     ],
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
-     "Look at whether the things you often argue about can be solved.",
+     "Look at the things you keep arguing about: can they be solved?",
      "See a marriage counselor if needed."
     ]
    },
@@ -324,9 +324,9 @@
    "ten": "A marriage in trouble or separation",
    "hanh_dong": {
     "thuan": [
-     "Set aside a time to talk with no children and no phones.",
+     "Set aside a time to talk with no phones and no interruptions.",
      "Say what you need, without listing their faults.",
-     "Agree one small thing to do together this week."
+     "Agree on one small thing to do together this week."
     ],
     "can_bang": [
      "Write down what is still there between you and what has been lost.",
@@ -334,14 +334,14 @@
      "Do not bring up separating while you are angry."
     ],
     "can_chu_dong": [
-     "Keep yourself and your children safe before anything else.",
-     "Take a short time apart with a set date to meet again.",
-     "Write down shared money and papers clearly."
+     "Put your own safety first, and that of any children.",
+     "If you need time apart, keep it short and set a date to meet again.",
+     "Make a clear list of shared money and papers."
     ]
    },
    "cau_tiep": [
     "Where should the two of us start talking?",
-    "Does the other person still want to keep the family together?"
+    "Does the other person still want to stay together?"
    ]
   },
   "gia_dinh": {
@@ -350,22 +350,22 @@
     "thuan": [
      "Visit or call regularly, on a schedule.",
      "Ask your parents' view before deciding big things.",
-     "Split the jobs clearly between siblings."
+     "If others can help, split the jobs clearly."
     ],
     "can_bang": [
      "Listen to everything first, then say your piece.",
      "Pick a time when everyone is calm to talk.",
-     "Ask someone your parents trust to be the bridge."
+     "Ask someone your parents trust to help you talk."
     ],
     "can_chu_dong": [
      "Do not argue about old matters right now.",
-     "Take care of the concrete things in front of you and let the gossip go.",
-     "Keep your own strength so you can keep caring for them in the long run."
+     "Take care of what is in front of you and let the talk go.",
+     "Look after your own strength, so you can keep caring for them."
     ]
    },
    "cau_tiep": [
     "How should I talk with my parents?",
-    "How can we share the family duties fairly between siblings?"
+    "How can we share the family duties fairly?"
    ]
   },
   "con_cai": {
@@ -378,26 +378,26 @@
     ],
     "can_bang": [
      "Talk with teachers and people close to your child.",
-     "Lower expectations to what your child can manage.",
-     "Agree one way of raising them as a family."
+     "Set expectations your child can manage.",
+     "Agree on one approach among the adults who raise them."
     ],
     "can_chu_dong": [
-     "Do not make big decisions for your child.",
+     "Do not make the big decisions on your child's behalf.",
      "Keep medical appointments if it is about health — do not guess.",
-     "Look for a professional instead of asking around."
+     "Talk to a professional instead of asking around."
     ]
    },
    "cau_tiep": [
     "How can I be there for my child right now?",
-    "How can the whole family agree on how to raise our child?"
+    "How can the adults agree on how to raise our child?"
    ]
   },
   "suc_khoe": {
-   "ten": "Health and daily rhythm",
+   "ten": "Health and daily habits",
    "hanh_dong": {
     "thuan": [
      "Keep a fixed bedtime and cut down screens in the evening.",
-     "Go for regular checkups on time.",
+     "Keep up your regular checkups.",
      "Move gently every day."
     ],
     "can_bang": [
@@ -406,14 +406,14 @@
      "Ask the doctor what worries you instead of searching and guessing."
     ],
     "can_chu_dong": [
-     "Rest properly, without taking work with you.",
-     "Follow the doctor's instructions and do not stop halfway.",
-     "Ask a family member to go to appointments with you."
+     "Rest properly, and leave work behind when you do.",
+     "Follow your doctor's instructions through to the end.",
+     "Ask someone close to you to come to appointments."
     ]
    },
    "cau_tiep": [
     "Which habit should I start changing first?",
-    "Where is my daily rhythm draining me?"
+    "What in my daily routine is draining me?"
    ]
   },
   "di_xa": {
@@ -422,17 +422,17 @@
     "thuan": [
      "Settle your accommodation and job before you go.",
      "Prepare your papers and 3 months of emergency money.",
-     "Arrange to meet someone you know at the destination."
+     "Arrange to meet someone you know when you get there."
     ],
     "can_bang": [
      "Make a short trial trip first.",
      "Work out whether you can come back if it does not suit you.",
-     "Talk it through properly with the family staying behind."
+     "Talk it through properly with anyone staying behind."
     ],
     "can_chu_dong": [
-     "Postpone until things at home are settled.",
+     "If things at home are not settled, postpone.",
      "Read contracts and conditions carefully before signing.",
-     "Do not go through unknown middlemen."
+     "Do not go through agents you know nothing about."
     ]
    },
    "cau_tiep": [
@@ -455,7 +455,7 @@
     ],
     "can_chu_dong": [
      "Get documents replaced early; do not wait.",
-     "Learn from where you kept it.",
+     "Decide on one fixed place for it next time.",
      "Let it go if it is not very valuable."
     ]
    },
@@ -479,7 +479,7 @@
     ],
     "can_chu_dong": [
      "Stay calm and do not retaliate.",
-     "Prefer a settlement if that door is still open.",
+     "Settle if that door is still open.",
      "Protect your evidence; do not act in a hurry."
     ]
    },
@@ -498,18 +498,18 @@
     ],
     "can_bang": [
      "Ask directly about what is bothering you.",
-     "Expect less and keep the relationship at a comfortable level.",
+     "Expect a little less, and keep the friendship at a comfortable level.",
      "Do not talk about one person to another."
     ],
     "can_chu_dong": [
-     "Keep some distance for a while.",
+     "If it feels uneasy, keep some distance for a while.",
      "Do not lend money right now.",
      "Focus on your own work, not on comparing yourself."
     ]
    },
    "cau_tiep": [
     "How should I talk to my friend again?",
-    "How can I keep the friendship without being used?"
+    "How can I stay friends without being used?"
    ]
   },
   "khac": {
@@ -518,15 +518,15 @@
     "thuan": [
      "Commit to one small step this week.",
      "Tell the people involved what you plan to do.",
-     "Note a date to look back in 1 month."
+     "Put a date in your calendar to look back in 1 month."
     ],
     "can_bang": [
      "Write down the gains and losses of each option.",
-     "Ask one more person outside the situation.",
+     "Ask one person outside the situation.",
      "Wait for more information, then decide."
     ],
     "can_chu_dong": [
-     "No big moves for now.",
+     "Hold off on anything big that you cannot undo.",
      "Prepare the parts you control.",
      "Set a date to review in 2 weeks."
     ]
@@ -537,16 +537,16 @@
    ]
   },
   "tinh_cam_nu": {
-   "ten": "Love and that special someone (that person is a woman)",
+   "ten": "Love and someone special (that person is a woman)",
    "hanh_dong": {
     "thuan": [
-     "Say honestly what you want; do not guess what they think.",
+     "Say honestly what you want instead of guessing what they think.",
      "Arrange to meet in person, not just by message.",
      "Keep a steady pace; do not rush."
     ],
     "can_bang": [
      "Ask yourself: do I feel at ease when I am with this person?",
-     "Give both of you a clear period of time to reflect.",
+     "Agree on a set time for both of you to think it over.",
      "Talk with a friend who sees things clearly."
     ],
     "can_chu_dong": [
@@ -561,16 +561,16 @@
    ]
   },
   "tinh_cam_nam": {
-   "ten": "Love and that special someone (that person is a man)",
+   "ten": "Love and someone special (that person is a man)",
    "hanh_dong": {
     "thuan": [
-     "Say honestly what you want; do not guess what they think.",
+     "Say honestly what you want instead of guessing what they think.",
      "Arrange to meet in person, not just by message.",
      "Keep a steady pace; do not rush."
     ],
     "can_bang": [
      "Ask yourself: do I feel at ease when I am with this person?",
-     "Give both of you a clear period of time to reflect.",
+     "Agree on a set time for both of you to think it over.",
      "Talk with a friend who sees things clearly."
     ],
     "can_chu_dong": [
@@ -588,18 +588,18 @@
    "ten": "Engagement and marriage (that person is a woman)",
    "hanh_dong": {
     "thuan": [
-     "Talk clearly about three things: money, children and both families.",
+     "Talk clearly about three things: money, whether you want children, and both families.",
      "Set the date together; do not leave it all to one side.",
      "Meet both families early."
     ],
     "can_bang": [
      "Talk about what you each fear most about living together.",
-     "Give each other more time living close to understand each other.",
-     "Ask wise elders on both sides for advice."
+     "Spend more everyday time together before you decide.",
+     "Ask advice from someone older whom you both trust."
     ],
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
-     "Look at whether the things you often argue about can be solved.",
+     "Look at the things you keep arguing about: can they be solved?",
      "See a marriage counselor if needed."
     ]
    },
@@ -612,18 +612,18 @@
    "ten": "Engagement and marriage (that person is a man)",
    "hanh_dong": {
     "thuan": [
-     "Talk clearly about three things: money, children and both families.",
+     "Talk clearly about three things: money, whether you want children, and both families.",
      "Set the date together; do not leave it all to one side.",
      "Meet both families early."
     ],
     "can_bang": [
      "Talk about what you each fear most about living together.",
-     "Give each other more time living close to understand each other.",
-     "Ask wise elders on both sides for advice."
+     "Spend more everyday time together before you decide.",
+     "Ask advice from someone older whom you both trust."
     ],
     "can_chu_dong": [
      "Do not force a timeline while one of you is still unsure.",
-     "Look at whether the things you often argue about can be solved.",
+     "Look at the things you keep arguing about: can they be solved?",
      "See a marriage counselor if needed."
     ]
    },
@@ -636,9 +636,9 @@
    "ten": "A marriage in trouble or separation (that person is a woman)",
    "hanh_dong": {
     "thuan": [
-     "Set aside a time to talk with no children and no phones.",
+     "Set aside a time to talk with no phones and no interruptions.",
      "Say what you need, without listing their faults.",
-     "Agree one small thing to do together this week."
+     "Agree on one small thing to do together this week."
     ],
     "can_bang": [
      "Write down what is still there between you and what has been lost.",
@@ -646,23 +646,23 @@
      "Do not bring up separating while you are angry."
     ],
     "can_chu_dong": [
-     "Keep yourself and your children safe before anything else.",
-     "Take a short time apart with a set date to meet again.",
-     "Write down shared money and papers clearly."
+     "Put your own safety first, and that of any children.",
+     "If you need time apart, keep it short and set a date to meet again.",
+     "Make a clear list of shared money and papers."
     ]
    },
    "cau_tiep": [
     "Where should the two of us start talking?",
-    "Does the other person still want to keep the family together?"
+    "Does the other person still want to stay together?"
    ]
   },
   "hon_nhan_tt_nam": {
    "ten": "A marriage in trouble or separation (that person is a man)",
    "hanh_dong": {
     "thuan": [
-     "Set aside a time to talk with no children and no phones.",
+     "Set aside a time to talk with no phones and no interruptions.",
      "Say what you need, without listing their faults.",
-     "Agree one small thing to do together this week."
+     "Agree on one small thing to do together this week."
     ],
     "can_bang": [
      "Write down what is still there between you and what has been lost.",
@@ -670,14 +670,14 @@
      "Do not bring up separating while you are angry."
     ],
     "can_chu_dong": [
-     "Keep yourself and your children safe before anything else.",
-     "Take a short time apart with a set date to meet again.",
-     "Write down shared money and papers clearly."
+     "Put your own safety first, and that of any children.",
+     "If you need time apart, keep it short and set a date to meet again.",
+     "Make a clear list of shared money and papers."
     ]
    },
    "cau_tiep": [
     "Where should the two of us start talking?",
-    "Does the other person still want to keep the family together?"
+    "Does the other person still want to stay together?"
    ]
   }
  },
@@ -709,45 +709,45 @@
  },
  "hoa": {
   "tiến thần": {
-   "doi_thuong": "the matter takes one more step in the direction it is already going"
+   "doi_thuong": "the matter moves one step further in the direction it is already going"
   },
   "thoái thần": {
-   "doi_thuong": "the matter steps back a beat and cools off unless you hold on to it"
+   "doi_thuong": "the matter takes a step back and cools off unless you hold on to it"
   },
   "hồi đầu sinh": {
    "doi_thuong": "this very change gives the matter extra strength"
   },
   "hồi đầu khắc": {
-   "doi_thuong": "the move is knocked back by its own result — if you act, plan your way out"
+   "doi_thuong": "the move is undone by its own result, so if you act, plan your way out"
   },
   "hoá tiết": {
    "doi_thuong": "the move drains your strength; you give more than you get"
   },
   "hoá khắc xuất": {
-   "doi_thuong": "you cut things back yourself — firm, but it takes effort"
+   "doi_thuong": "you cut things back yourself, which is firm but takes effort"
   },
   "hoá tỷ": {
-   "doi_thuong": "it changes but stays the same in nature"
+   "doi_thuong": "it changes, but its nature stays the same"
   },
   "phục ngâm": {
-   "doi_thuong": "marking time, restless but not yet able to move"
+   "doi_thuong": "you are marking time: restless, but not yet able to move"
   },
   "phản ngâm": {
-   "doi_thuong": "flipping back and forth, changing your mind again and again"
+   "doi_thuong": "things flip back and forth, with one change of mind after another"
   }
  },
  "vi_tri_hao": {
-  "1": "the bottom line — the matter is at its very start, still early; look after the foundations",
-  "2": "line two — the matter has a footing and is under way inside; it needs people to work with",
-  "3": "line three — the matter reaches a threshold; it is easy to rush, so be careful during the change",
-  "4": "line four — the matter has just entered a new stage, close to the person who decides; keep to proper form",
-  "5": "line five — the matter is at its peak, the right moment to close, but you must live up to the position",
-  "6": "the top line — the matter has reached its end; think about wrapping up, do not try to drag it on"
+  "1": "line one, the bottom line: the matter is only just beginning, so look after the foundations",
+  "2": "line two: the matter has found its footing, but it is still taking shape inside and needs people to work with",
+  "3": "line three: the matter is at a turning point where it is easy to rush, so be careful as things change",
+  "4": "line four: the matter has just entered a new stage, close to whoever decides, so do things by the book",
+  "5": "line five: the matter is at its height, the point where things get settled, provided you are up to the position",
+  "6": "line six, the top line: the matter has reached its end, so think about wrapping up rather than dragging it on"
  },
- "the_ung": "In a hexagram, the Self line stands for you and the Other line for the person or matter on the other side.",
+ "the_ung": "In a hexagram, the Self line (Shi) stands for you, and the Response line (Ying) stands for the person or matter on the other side.",
  "lam_ro": {
   "mua_ban": {
-   "cau_hoi": "Are you buying or selling? The two are read from different lines of the hexagram.",
+   "cau_hoi": "Are you buying or selling? Each is read from a different line of the hexagram.",
    "lua_chon": [
     {
      "nhan": "I am buying"
@@ -758,7 +758,7 @@
    ]
   },
   "tinh_cam": {
-   "cau_hoi": "Is there one person in particular? If so, tell us whether they are a woman or a man, so the reading looks at the right line for them. No one specific yet? Just skip.",
+   "cau_hoi": "Are you asking about one particular person? If so, tell us whether they are a woman or a man: the traditional method reads a different line for each. If there is no one specific yet, just skip.",
    "lua_chon": [
     {
      "nhan": "They are a woman"
@@ -772,14 +772,14 @@
    ]
   },
   "hai_viec": {
-   "cau_hoi": "One hexagram can only shed light on one matter. Which would you like to look at first?"
+   "cau_hoi": "One hexagram can only shed light on one matter. Which one would you like to look at first?"
   }
  },
  "mau": {
-  "phuc_than": "What you asked about has not shown itself in the hexagram yet: the person or thing you care about is still in the background, and it is not yet time for it to appear.",
-  "khong_hao_dong": "There are no changing lines: the matter is quiet and no big shift is under way — read it by the hexagram's overall message.",
-  "suc_khoe": "This is a suggestion about daily rhythm from the old texts, not a substitute for a doctor — if anything feels wrong, get it checked.",
-  "luc_do": "Looking at the moment you asked, this matter has some support behind it — even though the hexagram's words still urge care. Use that support for the part you have already prepared well, and do not start anything new yet.",
-  "mot_que_mot_viec": "One hexagram, one matter: to ask about something else, ask a new question; for this matter, reflect on this hexagram rather than casting again."
+  "phuc_than": "What you asked about does not show in the hexagram yet. The person or thing you care about is still in the background, and its time has not come.",
+  "khong_hao_dong": "There are no changing lines, so the matter is quiet and no big shift is under way. Read it by the hexagram's overall message.",
+  "suc_khoe": "This is a suggestion about daily habits from the old texts, not a substitute for a doctor. If anything feels wrong, get it checked.",
+  "luc_do": "At the moment you asked, this matter has some support behind it, even though the hexagram's words still urge care. Use that support for the part you have already prepared well, and do not start anything new yet.",
+  "mot_que_mot_viec": "One hexagram, one matter. If you want to ask about something else, ask a new question. For this one, stay with this hexagram instead of casting again."
  }
 }
