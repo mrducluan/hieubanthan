@@ -44,11 +44,10 @@ def doc(pt: dict, tb: dict, hc: dict, tl: dict) -> dict | None:
         l, nguoc, moi = tr._la(V[i]["id"]), V[i]["nguoc"], nghieng({i})
         x = {"so": i, "vi_tri": vt[i]["ten"], "la": tr._tom_la(l, nguoc), "doi": moi != goc,
              "dang": tr._tu_khoa(l, nguoc)[:3], "khi_khac": str(l["tra_loi"]["x" if nguoc else "n"])}
-        t = {"la": tr._ten_co_mao_tu(l["ten"], hoa_dau=True), "chieu": _chieu(not nguoc), "a": ten_kq[goc], "b": ten_kq[moi]}
         if moi == goc:
-            x["loi"] = L("tarot.doi.la_giu", "{la} có ra {chieu} thì câu trả lời vẫn là “{a}”.", **t)
+            x["loi"] = L("tarot.doi.la_giu", "{la} có ra {chieu} thì câu trả lời vẫn là “{a}”.", la=tr._ten_co_mao_tu(l["ten"], hoa_dau=True), chieu=_chieu(not nguoc), a=ten_kq[goc])
         else:
-            x["loi"] = L("tarot.doi.la_doi", "Nếu {la} ra {chieu}, câu trả lời từ “{a}” thành “{b}”.", **{**t, "la": tr._ten_co_mao_tu(l["ten"])})
+            x["loi"] = L("tarot.doi.la_doi", "Nếu {la} ra {chieu}, câu trả lời từ “{a}” thành “{b}”.", la=tr._ten_co_mao_tu(l["ten"]), chieu=_chieu(not nguoc), a=ten_kq[goc], b=ten_kq[moi])
             x["nen"] = (L("tarot.doi.nen_hai_duong", "Trước khi chọn đường, xem điều lá này nói còn đúng ngoài đời không.") if hai
                         else L("tarot.doi.nen_giu", "Trước khi làm theo câu trả lời, kiểm lại xem điều lá này nói còn đúng ngoài đời không.") if _BAC[moi] < _BAC[goc]
                         else L("tarot.doi.nen_go", "Đây là chỗ đang níu câu trả lời lại. Gỡ được nó thì chuyện này đáng nhìn lại."))
