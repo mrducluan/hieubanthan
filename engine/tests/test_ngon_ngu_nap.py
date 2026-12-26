@@ -52,7 +52,11 @@ def test_middleware_doc_header_va_query(monkeypatch):
     try:
         assert client.get("/_test/ngon-ngu").json()["ngon_ngu"] == "vi"
         assert client.get("/_test/ngon-ngu", headers={"x-ngon-ngu": "en-US"}).json()["ngon_ngu"] == "en"
+        # NN-1: ngôn ngữ có trong sổ mà CHƯA mở → người ngoài nhận bản mặc định; máy thử bật bằng env
+        assert client.get("/_test/ngon-ngu?ngon_ngu=zh-Hant").json()["ngon_ngu"] == "vi"
+        monkeypatch.setenv("NGON_NGU_THU", "zh-hant")
         assert client.get("/_test/ngon-ngu?ngon_ngu=zh-Hant").json()["ngon_ngu"] == "zh-hant"
+        monkeypatch.delenv("NGON_NGU_THU")
         # header thắng query; mã lạ → vi; lượt sau không "dính" lượt trước
         assert client.get("/_test/ngon-ngu?ngon_ngu=en", headers={"x-ngon-ngu": "vi"}).json()["ngon_ngu"] == "vi"
         assert client.get("/_test/ngon-ngu", headers={"x-ngon-ngu": "klingon"}).json()["ngon_ngu"] == "vi"

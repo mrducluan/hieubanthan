@@ -1,0 +1,214 @@
+{
+ "mang": {
+  "than_so": {
+   "ten": "f2e218a54ca0f0",
+   "nhan": "1406dd90d428f4",
+   "cta": "6c8d894beb8752",
+   "mo_dau": [
+    "866609c5288134",
+    "8b84ca0384a15a",
+    "8f0d5aacf754dc"
+   ],
+   "cau_hoi": [
+    "45f3b847850e6f",
+    "2c15a51d005990",
+    "e4dd977b236d26"
+   ],
+   "chung": {
+    "cau": "97c8211ca7774e",
+    "cau_hoi": "8000efaad9b89f",
+    "cta": "99558de07b27a6"
+   }
+  },
+  "tu_vi": {
+   "ten": "2c918bc1801ef3",
+   "nhan": "86160f1685ff53",
+   "nhan_muon": "4a4e7006805585",
+   "cta": "70a7aaba35bf20",
+   "mo_dau": [
+    "911db8f307d9e6",
+    "1a8ce62c229463",
+    "e0c0e5e2762838"
+   ],
+   "cau_hoi": [
+    "faec023a2a3326",
+    "79d01cabd06d9e",
+    "baf3d8cdc7814e"
+   ],
+   "chung": {
+    "cau": "8ed896fd20a046",
+    "cau_hoi": "295eb938fb46e0",
+    "cta": "900e68a54a0d00"
+   },
+   "thieu_gio": {
+    "cau": "d1591f1a79303b",
+    "cau_hoi": "4cbc005d9a3599",
+    "cta": "19237b0ab80d47"
+   },
+   "thieu_noi_sinh": {
+    "cau": "b85d3bfb251c3d",
+    "cau_hoi": "718fdf1216dba3",
+    "cta": "64ae3fc330c547"
+   }
+  },
+  "bat_tu": {
+   "ten": "08891d6ee22bdf",
+   "nhan": "17bdead938de3d",
+   "cta": "4324308e43e520",
+   "mo_dau": [
+    "de35ed8faa66e5",
+    "37d3a57044f70e",
+    "812df532cf1a28"
+   ],
+   "than": {
+    "vượng": "766a63b7ac06ea",
+    "nhược": "cd8381192188a1",
+    "trung hoà": "197b970d2ebbc9"
+   },
+   "thieu_gio_than": "4236996bbde8c8",
+   "thieu_noi_sinh_than": "9add13de3989c8",
+   "cau_hoi": [
+    "3547dcad0e51e5",
+    "8f87c1511d9b4d",
+    "c089057bff3702"
+   ],
+   "chung": {
+    "cau": "98c73b090c815a",
+    "cau_hoi": "5c41b8e48bc71d",
+    "cta": "400fc1ef603d87"
+   }
+  },
+  "phong_thuy": {
+   "ten": "1be3d2f41a2c78",
+   "nhan": "9c5701ebd02acc",
+   "cta": "9497851d6fbec9",
+   "mo_dau": [
+    "7785f234826362",
+    "9becc458c4748f",
+    "9146b424181fc7"
+   ],
+   "cau_hoi": [
+    "420f21895e89b8",
+    "cf3878cc008db8",
+    "83fcb5dce18395"
+   ],
+   "chung": {
+    "cau": "8f14e94fd6c031",
+    "cau_hoi": "2a31857f9298d8",
+    "cta": "f31a7a573ee7a7"
+   },
+   "thieu_gioi_tinh": {
+    "cau": "0f1634a17662fc",
+    "cau_hoi": "915f7de48d924a",
+    "cta": "89d701108a4531"
+   }
+  },
+  "kinh_dich": {
+   "ten": "c2ba0f0f8f81b0",
+   "nhan": "7331c7232d81c8",
+   "cta": "eeb1b1705bb2d9",
+   "mo_dau": [
+    "61fad4e84415ae",
+    "a76017e9aed7ee",
+    "f451f1110d6b65"
+   ],
+   "cau_hoi": [
+    "fea13baa218283",
+    "2f4a342fe878ab",
+    "24dc9592a8e170"
+   ],
+   "chung": {
+    "cau": "d41b897eb36401",
+    "cau_hoi": "b88cceefed4cac",
+    "cta": "e2355251d252a9"
+   }
+  },
+  "chiem_tinh": {
+   "ten": "6c75db7a1fdc20",
+   "nhan": "353b8ad64b7b89",
+   "nhan_giap": "6faf9746a7cb96",
+   "cta": "5ad20e8b0857f5",
+   "mo_dau": [
+    "c5d8d4cb4ae21a",
+    "b173ac0e0231f1",
+    "bdb1f981ff7eff",
+    "303bbb3a810058"
+   ],
+   "cau_hoi": [
+    "bbe7f69c1e00d7",
+    "ae1330564c2488",
+    "ddeb27a16d0ec6"
+   ],
+   "chung": {
+    "cau": "7821488ab9456d",
+    "cau_hoi": "f33fc46e2218cc",
+    "cta": "aa251398727f6d"
+   },
+   "thieu_gio": {
+    "cau": "c687dbc3ed1ade",
+    "cau_hoi": "6768ad492b806f",
+    "cta": "ddc2f1e994135b"
+   }
+  },
+  "hop_doi": {
+   "ten": "b1414f09b37ddf",
+   "nhan": "f90ee48ad6b9e4",
+   "cta": "25cd3dc77ec91c",
+   "mo_dau": [
+    "e3ad9fde1cfafd",
+    "7dc8b9c1505f39",
+    "f1f5645761cfa2"
+   ],
+   "cau_hoi": [
+    "8112bf607f0758",
+    "0425bb5273b6ad",
+    "43afea726a900b"
+   ],
+   "chung": {
+    "cau": "e75d4391eb92fc",
+    "cau_hoi": "86280795d7e555",
+    "cta": "d27d25930e8828"
+   }
+  },
+  "hom_nay": {
+   "ten": "274fbaa1b5b35e",
+   "nhan": "4212682f345365",
+   "cta": "c31b442367d8bd",
+   "mo_dau": [
+    "05851d236dd79e",
+    "fcadd9ad8cc223",
+    "d2cc15e8548a8e"
+   ],
+   "cau_hoi": [
+    "b2c05b43fcffe9",
+    "0b6250a4bb6f95",
+    "93cdacce73fb3f"
+   ],
+   "chung": {
+    "cau": "2f4ba90cf2b328",
+    "cau_hoi": "38081727779f53",
+    "cta": "928977e668577d"
+   }
+  },
+  "xem_ngay": {
+   "ten": "0472cbddcda256",
+   "nhan": "2ebbedcc948d46",
+   "cta": "a68650cbc3f716",
+   "mo_dau": [
+    "3f97a353ec9249",
+    "32fc1b5a653ce7",
+    "133d831155fd92"
+   ],
+   "cau_hoi": [
+    "53321ecadbfae4",
+    "48e821e5c38d80",
+    "0f5bcfff650d25"
+   ],
+   "chung": {
+    "cau": "b8c4f83a8c0919",
+    "cau_hoi": "fd4cecbea2c32f",
+    "cta": "0472cbdded8e27"
+   }
+  }
+ }
+}

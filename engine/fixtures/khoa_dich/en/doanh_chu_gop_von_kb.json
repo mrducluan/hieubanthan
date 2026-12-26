@@ -1,0 +1,60 @@
+{
+ "lam": {
+  "mo_thi_truong": {
+   "ten": "17de76b7dd20e0",
+   "nen_de_y": "110e4bb0b3efa5"
+  },
+  "kiem_soat_tai_chinh": {
+   "ten": "71fb0dfd5c1eef",
+   "nen_de_y": "013a8bf1c3d89e"
+  },
+  "van_hanh": {
+   "ten": "6c3b8e2a67c6b1",
+   "nen_de_y": "0dace721058567"
+  }
+ },
+ "khau_con_trong": {
+  "mo_thi_truong": "8e2534ea72e457",
+  "kiem_soat_tai_chinh": "ed849d9c8c66f7",
+  "van_hanh": "be6e20d5fafbd3"
+ },
+ "tong_quan": {
+  "du": {
+   "nhan": "5ac17c9547deaf",
+   "tom_tat": "ba392e01412430"
+  },
+  "thieu": {
+   "nhan": "3bd739ba51b0c0",
+   "tom_tat": "3054aa31319441"
+  }
+ },
+ "dieu_le": [
+  {
+   "ma": "c3a1afb5c3a1af",
+   "tieu_de": "52f330624166ac",
+   "noi_dung": "42356a05e05199"
+  },
+  {
+   "ma": "b85bee47b85bee",
+   "tieu_de": "9714fc420a72c2",
+   "noi_dung": "56e2a144c5e2e1"
+  },
+  {
+   "ma": "7cb9a6b47cb9a6",
+   "tieu_de": "4c0a4714ceb8b6",
+   "noi_dung": "7ffab89b19cc69"
+  }
+ ],
+ "dieu_le_them": {
+  "ty_le_50_50": {
+   "tieu_de": "48c903b2f2a9de",
+   "noi_dung": "60c3bf2cef9fcd"
+  },
+  "thieu_tai_chinh": {
+   "tieu_de": "8cb9ced509c0d6",
+   "noi_dung": "442a51b04008ab"
+  }
+ },
+ "ranh_gioi": "a515ca18e76605",
+ "khau_gan_nhat": "a97b239a30decc"
+}

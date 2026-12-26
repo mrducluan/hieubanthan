@@ -16,6 +16,7 @@ import re
 from app import config
 from app.calc import tarot as calc
 from app.kb import nap, tarot_kb as kb
+from app.kb import dinh_dang
 from app.luangiai import doi_song_khuon as kh
 from app.kb.loi import L
 
@@ -114,19 +115,16 @@ def _ten(l: dict, nguoc: bool) -> str:
     return f"{l['ten']}{L('tarot.nguoc_hau_to', ' (ngược)') if nguoc else ''}"
 
 
-_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
 def _ngay(d: dt.date | None) -> str | None:
     if not d:
         return None
-    return d.strftime("%d/%m/%Y") if _la_viet() else f"{_THANG_EN[d.month - 1]} {d.day}, {d.year}"
+    return dinh_dang.ngay(d.day, d.month, d.year, hai_so=True)
 
 
 def _ngay_ngan(d: dt.date | None) -> str:
     if not d:
         return ""
-    return d.strftime("%d/%m") if _la_viet() else f"{_THANG_EN[d.month - 1]} {d.day}"
+    return dinh_dang.ngay_thang(d.day, d.month, hai_so=True)
 
 
 def _decan_ngay_cap(tu: dt.date | None, den: dt.date | None) -> tuple[str, str]:

@@ -1,0 +1,179 @@
+{
+ "source_id": "037c78c9037c78",
+ "school_id": "6de96ca46de96c",
+ "khung": {
+  "tieu_de": "a63fc82b0d60df",
+  "phu_de": "65a95f4ee34f09",
+  "ranh_gioi": "043734f3cb538e",
+  "tuoi_nho": "ff05a7c2c588d8",
+  "nhan_ky_mon": "6aa92f50693285",
+  "nhan_luc_hao": "a74331cc546985",
+  "chua_co_gio_tot": "2884657c08240b",
+  "ung_ky_ghi_chu": "cd3cfbfe7e016c",
+  "ly_do_dung_than": "93073bc91fcc4b",
+  "ly_do_phu": "637063b669d975",
+  "ly_do_ky": "6cbbb09439a437",
+  "muc_gio_nhan": {
+   "thuan": "d998ba5ee18698",
+   "binh": "a29bff8cf46f36",
+   "cham": "2f90774f34d73e"
+  },
+  "loi_viec_mau": {
+   "thuan": "a23da05f3b1d27",
+   "binh": "e57a598fb96b2a",
+   "cham": "77a4bb81fe0561"
+  }
+ },
+ "tinh_huong": {
+  "dam_phan_thuong_vu": {
+   "ten": "e4bae1b061e67b",
+   "mo_ta": "c6aa164a2b20d0",
+   "viec_ky_mon": "df5e27a3df5e27",
+   "viec_kinh_dich": "d085cdb9d085cd",
+   "trich_ky_mon": {
+    "sach": "b8ce6d7a18eb16",
+    "han": "c7863161c78631",
+    "y_nghia": "b48745389f351c",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "6c06c8ffe8b255",
+    "han": "17554470175544",
+    "y_nghia": "3ed3e408449598",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "9393452eca22f3",
+    "eadeb518aca3ed",
+    "ce78320de5f985"
+   ]
+  },
+  "ky_ket_hop_dong": {
+   "ten": "c723112dca2bbd",
+   "mo_ta": "3d9de2375cc33e",
+   "viec_ky_mon": "5c403f975c403f",
+   "viec_kinh_dich": "23dcfa5723dcfa",
+   "trich_ky_mon": {
+    "sach": "1deb1a408738b0",
+    "han": "3361d1f13361d1",
+    "y_nghia": "b0828fdee589ab",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "1bc6b0bd12fdbd",
+    "han": "719be64e719be6",
+    "y_nghia": "1a7278f0a1d199",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "64884ccdbe51c2",
+    "8a1b40027b728e",
+    "6c5472c5e91fd2"
+   ]
+  },
+  "thu_hoi_cong_no": {
+   "ten": "b41cec0fbf22af",
+   "mo_ta": "b661fba2f136d7",
+   "viec_ky_mon": "4b4b98d04b4b98",
+   "viec_kinh_dich": "58dca6b358dca6",
+   "trich_ky_mon": {
+    "sach": "56cfbb20b79d1c",
+    "han": "f56a54e8f56a54",
+    "y_nghia": "e1a3b38bd9dfc9",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "07679fce1b5bb0",
+    "han": "ba013b7aba013b",
+    "y_nghia": "72be329c79039d",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "2d9ba5eadfbf82",
+    "44ceb82287c774",
+    "fefd94f2b048f9"
+   ]
+  },
+  "ra_mat_khai_truong": {
+   "ten": "7765427787c61e",
+   "mo_ta": "47aa86ade4749f",
+   "viec_ky_mon": "412e5116412e51",
+   "viec_kinh_dich": "b162acdbb162ac",
+   "trich_ky_mon": {
+    "sach": "1a1b96f0a98e1a",
+    "han": "349664a2349664",
+    "y_nghia": "1ce45b6cc793c9",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "5c459b77e5157c",
+    "han": "4b9906184b9906",
+    "y_nghia": "2c4f4b8279ebfc",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "c0bad595514312",
+    "74448dec692757",
+    "8aa7041db0ae8c"
+   ]
+  },
+  "hoa_giai_bat_dong": {
+   "ten": "de07be07bbe414",
+   "mo_ta": "6504400db78f6a",
+   "viec_ky_mon": "dd0669d4dd0669",
+   "viec_kinh_dich": "61f86bf861f86b",
+   "trich_ky_mon": {
+    "sach": "b1ad2a6a79d249",
+    "han": "6ec082886ec082",
+    "y_nghia": "6ec5e940c60cc1",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "7d188e5d96084f",
+    "han": "8a89bd418a89bd",
+    "y_nghia": "1c0fd45d4c9cbb",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "0584cc15846773",
+    "87b19ac0b270ca",
+    "c72537cc28710b"
+   ]
+  },
+  "cho_tin_ket_qua": {
+   "ten": "81d2a2e792b8d0",
+   "mo_ta": "ca1635c25ff445",
+   "viec_ky_mon": "23dcfa5723dcfa",
+   "viec_kinh_dich": "23dcfa5723dcfa",
+   "trich_ky_mon": {
+    "sach": "22c04e204eadda",
+    "han": "5df324915df324",
+    "y_nghia": "5d600fa18fb999",
+    "source_id": "9d09823c9d0982",
+    "school_id": "1bb479181bb479"
+   },
+   "trich_luc_hao": {
+    "sach": "e4c96ef61e8888",
+    "han": "b0411216b04112",
+    "y_nghia": "3c8b4ab637ed32",
+    "source_id": "bb439c16bb439c",
+    "school_id": "50245ac350245a"
+   },
+   "chuan_bi_thuc_te": [
+    "2486238c3fc1b2",
+    "4bc748fe8d2ce6",
+    "0fac2613bff60e"
+   ]
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "source_id": "3acfea433acfea",
+ "school_id": "7c9b1af07c9b1a",
+ "khung": {
+  "tieu_de": "9e7374b72d53ee",
+  "phu_de": "68b6702b06a3d3",
+  "ranh_gioi": "c6d91e61a233d5"
+ },
+ "ngu_loai_nhat": {
+  "bao": {
+   "ten": "2a36eeb8b82956",
+   "y_nghia": "dcf40c1814b96a",
+   "source_id": "5e8d39435e8d39",
+   "school_id": "7c9b1af07c9b1a"
+  },
+  "nghia": {
+   "ten": "4a7580d5ff4838",
+   "y_nghia": "2b8bfd9c697cde",
+   "source_id": "5e8d39435e8d39",
+   "school_id": "7c9b1af07c9b1a"
+  },
+  "che": {
+   "ten": "862713b498e0e6",
+   "y_nghia": "d799be799a669a",
+   "source_id": "5e8d39435e8d39",
+   "school_id": "7c9b1af07c9b1a"
+  },
+  "chuyen": {
+   "ten": "33b0a7155377d0",
+   "y_nghia": "1a32377ccc2843",
+   "source_id": "5e8d39435e8d39",
+   "school_id": "7c9b1af07c9b1a"
+  },
+  "phat": {
+   "ten": "4b953896e05af8",
+   "y_nghia": "185ff080057e02",
+   "source_id": "5e8d39435e8d39",
+   "school_id": "7c9b1af07c9b1a"
+  }
+ },
+ "loi": {
+  "tu_ly": "fc8fa48057442b",
+  "tu_tuyet": "a37fdd0e75f4b3",
+  "thap_ac_dien_thuc": "d47fd2a81c71ec",
+  "thap_ac_khong": "c3a4b622915ff3",
+  "dien_thuc": {
+   "thai_tue": "a6fc5b09c23cf1",
+   "nguyet_kien": "f3ec45949f1d42",
+   "thai_duong": "61b12e73c122d3"
+  },
+  "noi": "d03502c4d03502",
+  "duong_cong": "b958f0b2403be2",
+  "duong_cong_hiep_ky": "4f13b4bc4d527d",
+  "tam_sat": "dbff3c7f43a4df",
+  "nhuan": "ef1af73f11052b"
+ },
+ "trich_co_thu": {
+  "ngu_loai": {
+   "sach": "16093eb361a1fc",
+   "y_nghia": "2fa0201999413c"
+  },
+  "phat_nhat": {
+   "sach": "16093eb361a1fc",
+   "y_nghia": "c3514a28786026"
+  },
+  "tu_ly_tu_tuyet": {
+   "sach": "cc5ee3ef0bac94",
+   "y_nghia": "fd6ba9d4ff795f"
+  },
+  "tu_ly_viec": {
+   "sach": "6f7118362f82db",
+   "y_nghia": "0a86f54c55c8ca"
+  },
+  "thap_ac_bien_ngoa": {
+   "sach": "9c318d20ce9549",
+   "y_nghia": "e512732dc0df0d"
+  },
+  "thap_ac_dien_thuc": {
+   "sach": "9c318d20ce9549",
+   "y_nghia": "16108db3e56377"
+  },
+  "tam_sat": {
+   "sach": "ffaab4ecdd5b10",
+   "y_nghia": "6d5dc7cdbdbc33"
+  },
+  "tam_sat_thong_thu": {
+   "sach": "f4ef541933ba39",
+   "y_nghia": "04e27d1fedae23"
+  },
+  "duong_cong": {
+   "sach": "41427d88fe1ee7",
+   "y_nghia": "e991313ed06522"
+  },
+  "bien_ngoa_chung": {
+   "sach": "41427d88fe1ee7",
+   "y_nghia": "abe2dd47516341"
+  }
+ }
+}

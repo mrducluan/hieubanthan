@@ -1,0 +1,1662 @@
+{
+ "source": {
+  "tu_binh_chan_thuyen": "ac7787516a464b",
+  "trich_thien_tuy": "73b196f1ce6852",
+  "uyen_hai_tu_binh": "840c7be995bc23",
+  "tam_menh_thong_hoi": "61365f240b8d45"
+ },
+ "van_han": {
+  "thap_than": {
+   "Tỷ Kiên": {
+    "mang": "f5dae60f494d8b",
+    "can": {
+     "nhan": "6d22b48ffb7561",
+     "tre": {
+      "y": "dd0f1dd3162a33",
+      "tranh": "d12ea180b7117b",
+      "lam": "fef92379f9e00d"
+     },
+     "lon": {
+      "y": "d813b4e1f2bb24",
+      "tranh": "9fe9d8f3da90f5",
+      "lam": "6ff6a2a5c2fed0"
+     }
+    },
+    "thuan": {
+     "nhan": "ffc5caa219531a",
+     "y": "cc33b47e8324ef",
+     "lam": "14852c52da9fe2"
+    }
+   },
+   "Kiếp Tài": {
+    "mang": "7eb0bfa2581aff",
+    "can": {
+     "nhan": "9a05106ff14db7",
+     "tre": {
+      "y": "790fa6571fe517",
+      "tranh": "b55f0c744c2f49",
+      "lam": "ba444540541edd"
+     },
+     "lon": {
+      "y": "8c77bdbe6988d6",
+      "tranh": "b60f8ce8d1b28c",
+      "lam": "292017c6c35bd2"
+     }
+    },
+    "thuan": {
+     "nhan": "05b1f7b8989332",
+     "y": "fe7f61d23ecc45",
+     "lam": "7682e2608e2a87"
+    }
+   },
+   "Thực Thần": {
+    "mang": "ff7f9a578208c0",
+    "can": {
+     "nhan": "4a63d16529afd4",
+     "tre": {
+      "y": "f6f15ada01a70d",
+      "tranh": "435ea40222be5e",
+      "lam": "787d28fdf3e236"
+     },
+     "lon": {
+      "y": "83be7ce9eddc29",
+      "tranh": "1746a1bc4f601d",
+      "lam": "7f222d905b7fdf"
+     }
+    },
+    "thuan": {
+     "nhan": "81d4ad30bfd77e",
+     "y": "b2f2426a84ede6",
+     "lam": "e1d742034877d3"
+    }
+   },
+   "Thương Quan": {
+    "mang": "92c1a9b1a05bfe",
+    "can": {
+     "nhan": "b7a4699efb71f7",
+     "tre": {
+      "y": "66b60d7044227c",
+      "tranh": "1ff61a6b78a33a",
+      "lam": "e0344a480cbea4"
+     },
+     "lon": {
+      "y": "5289d46fb4b9e0",
+      "tranh": "cb401974b1d0ab",
+      "lam": "55c5ebbaa237f0"
+     }
+    },
+    "thuan": {
+     "nhan": "c2f5cb40302730",
+     "y": "4bf2bb5822d851",
+     "lam": "fd82aefddb21cb"
+    }
+   },
+   "Thiên Tài": {
+    "mang": "b559b8b2d8b0fe",
+    "can": {
+     "nhan": "d27dd635020bf5",
+     "tre": {
+      "y": "474a70842dc631",
+      "tranh": "f8716cec457a66",
+      "lam": "b08d2be4cacd50"
+     },
+     "lon": {
+      "y": "af538837c7a76a",
+      "tranh": "8c7892b2548ea2",
+      "lam": "c8e636871ad8b2"
+     }
+    },
+    "thuan": {
+     "nhan": "94f34191f4703c",
+     "y": "5cd1605b73ec76",
+     "lam": "a0f3392b20418c"
+    }
+   },
+   "Chính Tài": {
+    "mang": "e78ed314c0a310",
+    "can": {
+     "nhan": "6e792466dc38be",
+     "tre": {
+      "y": "302f4dbbc434b9",
+      "tranh": "addffad578bca5",
+      "lam": "af333c0eb5b67a"
+     },
+     "lon": {
+      "y": "f354ed3bff559b",
+      "tranh": "787a6868acce77",
+      "lam": "60d60f51c0ed58"
+     }
+    },
+    "thuan": {
+     "nhan": "1c9936121d3319",
+     "y": "b6baed3800f056",
+     "lam": "051de8e7170d09"
+    }
+   },
+   "Thất Sát": {
+    "mang": "e097cad4eeaeec",
+    "can": {
+     "nhan": "9f52d681257931",
+     "tre": {
+      "y": "f48f4cfac14c65",
+      "tranh": "e3560744f70320",
+      "lam": "3d0da6fd4bbe67"
+     },
+     "lon": {
+      "y": "0e2b5ec0fe05d2",
+      "tranh": "bccdb0f4feb085",
+      "lam": "ff88f0c0cf27c9"
+     }
+    },
+    "thuan": {
+     "nhan": "4210c09718846e",
+     "y": "1f040c221f6cb1",
+     "lam": "4d28adfce240a9"
+    }
+   },
+   "Chính Quan": {
+    "mang": "33235572b8915c",
+    "can": {
+     "nhan": "068172c24526b5",
+     "tre": {
+      "y": "6bd8a8c2ceab46",
+      "tranh": "e4b038c738f28c",
+      "lam": "66bdc27d4b00ab"
+     },
+     "lon": {
+      "y": "ac45556ce63932",
+      "tranh": "d9a05093481e50",
+      "lam": "d54cb737abcb1d"
+     }
+    },
+    "thuan": {
+     "nhan": "8c52e1b514d9f6",
+     "y": "2c56787c656c31",
+     "lam": "292475bc65b280"
+    }
+   },
+   "Thiên Ấn": {
+    "mang": "d50f3ea5d01003",
+    "can": {
+     "nhan": "67f59e0108ea2b",
+     "tre": {
+      "y": "34478402182a88",
+      "tranh": "5a48770b3336e3",
+      "lam": "c9619731a223ba"
+     },
+     "lon": {
+      "y": "04156c053eba5b",
+      "tranh": "571b7f421a5b99",
+      "lam": "8d0cd24774f5cb"
+     }
+    },
+    "thuan": {
+     "nhan": "e429efa1d04627",
+     "y": "e5b14069ee833e",
+     "lam": "3e896fe28663da"
+    }
+   },
+   "Chính Ấn": {
+    "mang": "ec4f0f9b60b90f",
+    "can": {
+     "nhan": "a9c1956e6863f5",
+     "tre": {
+      "y": "f5f42c03d972d4",
+      "tranh": "11b5ecc2d7e803",
+      "lam": "605f02e6dbe2f4"
+     },
+     "lon": {
+      "y": "4012b17c5e0edd",
+      "tranh": "e670a6f24d2875",
+      "lam": "b5dd97edad633a"
+     }
+    },
+    "thuan": {
+     "nhan": "8ea1d8ba340c36",
+     "y": "f3126063949f21",
+     "lam": "1d1ab67c64da40"
+    }
+   }
+  },
+  "nho": {
+   "can": {
+    "nhan": "138fd53193d52b",
+    "Tỷ Kiếp": {
+     "nhan": "e29794957792d7",
+     "mang": "757e5660f9f643",
+     "y": "b363c3121bc919",
+     "tranh": "b4ba1c6111e81a",
+     "lam": "936592c44a46bc"
+    },
+    "Ấn": {
+     "nhan": "e4d5b515f9a33c",
+     "mang": "18d9c73895075e",
+     "y": "71b77e81f649aa",
+     "tranh": "88f750cf886343",
+     "lam": "d1930708fe10de"
+    },
+    "Thực Thương": {
+     "nhan": "d2ed347c47cbdc",
+     "mang": "6676d393922d36",
+     "y": "2c52b354eb1970",
+     "tranh": "03826641dd0c36",
+     "lam": "60c0670dc15c3a"
+    },
+    "Tài": {
+     "nhan": "1bddc192dc9adf",
+     "mang": "8c144b29c71e3e",
+     "y": "1e731f4ecc8aaa",
+     "tranh": "f8a646ba25686c",
+     "lam": "24a7f27c6d1ed6"
+    },
+    "Quan Sát": {
+     "nhan": "9463a581855e3c",
+     "mang": "b2f013419784a9",
+     "y": "36a7180c842736",
+     "tranh": "e596c4003d7abc",
+     "lam": "4cbf8a85a604de"
+    }
+   },
+   "thuan": {
+    "nhan": "709b75667daa4e",
+    "Tỷ Kiếp": {
+     "nhan": "cacfad56c33207",
+     "mang": "757e5660f9f643",
+     "y": "fcaccce629fbcd",
+     "lam": "c6886e88fd923b"
+    },
+    "Ấn": {
+     "nhan": "7d320042420948",
+     "mang": "1b9582782d26e2",
+     "y": "f8e83f1f413e57",
+     "lam": "21494cded99f04"
+    },
+    "Thực Thương": {
+     "nhan": "6452bbd0ecfc4b",
+     "mang": "50ea9f79de1e4f",
+     "y": "afbf4eee039a06",
+     "lam": "b307d1b59cc211"
+    },
+    "Tài": {
+     "nhan": "7b77ed95956481",
+     "mang": "70bdc489609422",
+     "y": "e982fc6626fbd4",
+     "lam": "1b0c9a53fd63e1"
+    },
+    "Quan Sát": {
+     "nhan": "0f64cafe60fc1d",
+     "mang": "dd98c44ef02e68",
+     "y": "d018bc6e9bd244",
+     "lam": "c56e1eea9b022c"
+    }
+   }
+  },
+  "co": {
+   "nam_tuoi": {
+    "nhan": "0c878dff91179a",
+    "y": "14dd4763be4f48",
+    "tranh": "165443a779bcfd",
+    "lam": "cd5df1ba9fb90c"
+   },
+   "xung_tuoi": {
+    "nhan": "072391b240d073",
+    "y": "1551c65dcc9216",
+    "tranh": "0ef92ec498a053",
+    "lam": "f2129dc99e39db"
+   },
+   "va_tuoi": {
+    "nhan": "2a3fec354905c0",
+    "y": "796aab5338218e"
+   },
+   "tam_tai": {
+    "nhan": "8ac25a7d8215e3",
+    "y": "71e5caa8646374",
+    "tranh": "0cd49bd1aaee1c",
+    "lam": "755eba384978d4"
+   },
+   "xung_ngay": {
+    "nhan": "3ca10dcff61a31",
+    "y": "46afa12dd11198",
+    "tranh": "4c64edb6f14610",
+    "lam": "fe2597e1ef8cc5"
+   },
+   "hinh_ngay": {
+    "nhan": "2103def3947863",
+    "y": "439e8230b63cfe"
+   }
+  }
+ },
+ "muc": {
+  "thuan": "00f61d3b1b984d",
+  "can_bang": "41b3b12a5386ea",
+  "can_chu_dong": "d7be935ff630d4"
+ },
+ "than": {
+  "manh": "9e3dc93467d2d6",
+  "yeu": "e79138c21f27e6",
+  "can_bang": "98cd824936f9f8"
+ },
+ "nhom": {
+  "Tỷ Kiếp": "f9004c39450b69",
+  "Ấn": "37baea8d2530b8",
+  "Thực Thương": "e5ff6c0021dd0c",
+  "Tài": "0fdcef8c1d4670",
+  "Quan Sát": "be7a89f0fed26f"
+ },
+ "nhat_chu": {
+  "Giáp": {
+   "hinh_tuong": "74dec5d0e169ad",
+   "chan_dung": "b1e50196b9ce70",
+   "cau_tu_soi": "58152e37d0a3c7",
+   "manh": {
+    "manh": "d136b78a109087",
+    "de_vap": "65e3defc833761",
+    "loi_khuyen": "28e59bedc89ff0"
+   },
+   "yeu": {
+    "manh": "3c52002b6c42a2",
+    "de_vap": "953e6cc8f700fb",
+    "loi_khuyen": "60594f7ac7f525"
+   },
+   "can_bang": {
+    "manh": "abe474e71623a0",
+    "de_vap": "45c89f7090271d",
+    "loi_khuyen": "3da8266ae9c409"
+   }
+  },
+  "Ất": {
+   "hinh_tuong": "febef4848acf03",
+   "chan_dung": "4aa92585e6638c",
+   "cau_tu_soi": "e7f5c8af838d4c",
+   "manh": {
+    "manh": "5ab29ec020f5a4",
+    "de_vap": "19d7c012289729",
+    "loi_khuyen": "8eb41c3dbf4908"
+   },
+   "yeu": {
+    "manh": "3d37bbb8701c9c",
+    "de_vap": "d28ba74fd9f483",
+    "loi_khuyen": "28499fcf82f443"
+   },
+   "can_bang": {
+    "manh": "29158ad52507aa",
+    "de_vap": "6e9905f51dcb0a",
+    "loi_khuyen": "d7397e6a5c72aa"
+   }
+  },
+  "Bính": {
+   "hinh_tuong": "8aedd8e1f99f99",
+   "chan_dung": "51bcc7aefef192",
+   "cau_tu_soi": "75522f1430b4f3",
+   "manh": {
+    "manh": "d6353bfd8d5b2e",
+    "de_vap": "05e6c372f599f5",
+    "loi_khuyen": "a4323e482953b8"
+   },
+   "yeu": {
+    "manh": "5765b6fa454e46",
+    "de_vap": "7100862a6edbad",
+    "loi_khuyen": "b382eccbcf25fe"
+   },
+   "can_bang": {
+    "manh": "1753508f1df836",
+    "de_vap": "a0ccbd02424a42",
+    "loi_khuyen": "8243cddb33a542"
+   }
+  },
+  "Đinh": {
+   "hinh_tuong": "b39a1ec1c7916e",
+   "chan_dung": "48f980a99d3a3b",
+   "cau_tu_soi": "d72b07c6e6a85a",
+   "manh": {
+    "manh": "ec27c583afd8b7",
+    "de_vap": "71c28f9ea05e98",
+    "loi_khuyen": "e35f4f4128c044"
+   },
+   "yeu": {
+    "manh": "900fe6a4bc0c52",
+    "de_vap": "4d5a751ad2555b",
+    "loi_khuyen": "aea18d005d8b82"
+   },
+   "can_bang": {
+    "manh": "3d4bc7fd412220",
+    "de_vap": "207bc12788271c",
+    "loi_khuyen": "7c5468e8b77dae"
+   }
+  },
+  "Mậu": {
+   "hinh_tuong": "a109202e0005b2",
+   "chan_dung": "aa5def3a0cedc8",
+   "cau_tu_soi": "5580d2260a7bee",
+   "manh": {
+    "manh": "76d60d3a1def49",
+    "de_vap": "8ff5f4950f8e8f",
+    "loi_khuyen": "70c6124c8a2def"
+   },
+   "yeu": {
+    "manh": "06b9018a8a7232",
+    "de_vap": "9b16a419ddd96c",
+    "loi_khuyen": "429b4d432c1fe9"
+   },
+   "can_bang": {
+    "manh": "9e2b0448c1765e",
+    "de_vap": "41803061bb268e",
+    "loi_khuyen": "6f26637b623578"
+   }
+  },
+  "Kỷ": {
+   "hinh_tuong": "5207e7882ddac3",
+   "chan_dung": "c135ed6467c486",
+   "cau_tu_soi": "8cc088c396a8b9",
+   "manh": {
+    "manh": "a1eb0ad26a6bad",
+    "de_vap": "9716de0e0a6871",
+    "loi_khuyen": "b596386eb19db6"
+   },
+   "yeu": {
+    "manh": "4206c433e77524",
+    "de_vap": "2caa95c96119f3",
+    "loi_khuyen": "6f9c21e0ac7b8e"
+   },
+   "can_bang": {
+    "manh": "d6499deaf4d21f",
+    "de_vap": "a26d8dacfa8fc3",
+    "loi_khuyen": "cfc42129c2baef"
+   }
+  },
+  "Canh": {
+   "hinh_tuong": "c139d93301eb41",
+   "chan_dung": "365aa3574b6c33",
+   "cau_tu_soi": "54c1c88760ff1a",
+   "manh": {
+    "manh": "a1b0cfc26b1c75",
+    "de_vap": "adc9fd5c539b5e",
+    "loi_khuyen": "58ac2812490e24"
+   },
+   "yeu": {
+    "manh": "7a5798469459da",
+    "de_vap": "7c32e32d86ad69",
+    "loi_khuyen": "a7f6031b8802df"
+   },
+   "can_bang": {
+    "manh": "93ee8c032f93b8",
+    "de_vap": "457081417687e0",
+    "loi_khuyen": "34e52a85057b14"
+   }
+  },
+  "Tân": {
+   "hinh_tuong": "396f593fda23cf",
+   "chan_dung": "03c69cfc711ba0",
+   "cau_tu_soi": "f6591299d42126",
+   "manh": {
+    "manh": "cebc107db23cfa",
+    "de_vap": "fb56cec2bb62c0",
+    "loi_khuyen": "f1a4e8a12a6c48"
+   },
+   "yeu": {
+    "manh": "9393d89646c42f",
+    "de_vap": "090266d8e59d62",
+    "loi_khuyen": "31a0370e95ec91"
+   },
+   "can_bang": {
+    "manh": "fa1b976d0dfecb",
+    "de_vap": "c76f0920844bbe",
+    "loi_khuyen": "6376584fd62726"
+   }
+  },
+  "Nhâm": {
+   "hinh_tuong": "178bd679d696c9",
+   "chan_dung": "9011bea2cfe0ca",
+   "cau_tu_soi": "389e5a569e3d09",
+   "manh": {
+    "manh": "30b1e7d24a21af",
+    "de_vap": "4e715ba355b4bf",
+    "loi_khuyen": "f80f64c8863686"
+   },
+   "yeu": {
+    "manh": "dda21b9f3ac92b",
+    "de_vap": "be506e29cae603",
+    "loi_khuyen": "d16aaa4ebb01b8"
+   },
+   "can_bang": {
+    "manh": "bd4efca99a6f83",
+    "de_vap": "97f4eec108fc79",
+    "loi_khuyen": "cec8128ed588bd"
+   }
+  },
+  "Quý": {
+   "hinh_tuong": "56c2a3086366ff",
+   "chan_dung": "2817ace23d1630",
+   "cau_tu_soi": "28d566d60e672d",
+   "manh": {
+    "manh": "2ecfc6008001d5",
+    "de_vap": "1d61e73eddae82",
+    "loi_khuyen": "d520dabc1f1ebe"
+   },
+   "yeu": {
+    "manh": "7f0bf6e067b36d",
+    "de_vap": "c4c44d6ff8e6b2",
+    "loi_khuyen": "31be0fc518e77b"
+   },
+   "can_bang": {
+    "manh": "dbb94e7874ee63",
+    "de_vap": "ed49a9760a6150",
+    "loi_khuyen": "3edd5fe701ce63"
+   }
+  }
+ },
+ "noi_bat": {
+  "Tỷ Kiên": {
+   "y": "dc83ef47daa616",
+   "de_vap": "ac61e038bea19e",
+   "loi_khuyen": "bf0daafb6575b9"
+  },
+  "Kiếp Tài": {
+   "y": "6d4710151554d8",
+   "de_vap": "1bbd7879830062",
+   "loi_khuyen": "8063a132ea4cad"
+  },
+  "Thực Thần": {
+   "y": "cf688c7c806ec4",
+   "de_vap": "5b46adfa004225",
+   "loi_khuyen": "72b5db5c91a68e"
+  },
+  "Thương Quan": {
+   "y": "21af2ce5d4f2e0",
+   "de_vap": "0d68c7bf3596d2",
+   "loi_khuyen": "94be41d4035c09"
+  },
+  "Thiên Tài": {
+   "y": "813f9e07a097f4",
+   "de_vap": "569e3315dbc4ba",
+   "loi_khuyen": "6fadb4120c8c3a"
+  },
+  "Chính Tài": {
+   "y": "74424556a033be",
+   "de_vap": "be13a2ac90ebb4",
+   "loi_khuyen": "9e65ef5073e474"
+  },
+  "Thất Sát": {
+   "y": "9663f45979b87c",
+   "de_vap": "14b8104d7714f6",
+   "loi_khuyen": "bddd51e9db5f02"
+  },
+  "Chính Quan": {
+   "y": "3ab27f271dc0d5",
+   "de_vap": "20d4516d220c93",
+   "loi_khuyen": "5a724ae7e6ef48"
+  },
+  "Thiên Ấn": {
+   "y": "f8dc43ac2ce00b",
+   "de_vap": "f7fb7ef35afe44",
+   "loi_khuyen": "4ff5304c6c3127"
+  },
+  "Chính Ấn": {
+   "y": "acecbe5775fa68",
+   "de_vap": "a387bd40107376",
+   "loi_khuyen": "89f071bd140656"
+  }
+ },
+ "cach": {
+  "chinh_quan": {
+   "ten": "22ab5438e122df",
+   "y": "25d0cdd0bae019",
+   "de_vap": "bb958acdb73f82",
+   "loi_khuyen": "254c75c6c9a13e",
+   "nghe": "3f1be74e71f039"
+  },
+  "that_sat": {
+   "ten": "88b5a65f7c8b4f",
+   "y": "66cff6c6c01365",
+   "de_vap": "6a94d602ec1a05",
+   "loi_khuyen": "67b6f296589f30",
+   "nghe": "4aef5f12490e21"
+  },
+  "chinh_tai": {
+   "ten": "029b54ea2d40ca",
+   "y": "e8b84950d7f3df",
+   "de_vap": "dde35ff3058f71",
+   "loi_khuyen": "ef32fcdc2ef519",
+   "nghe": "06f3181ee71cc2"
+  },
+  "thien_tai": {
+   "ten": "a5538770e0078b",
+   "y": "b7045f880ab4ec",
+   "de_vap": "5765fb98f00fab",
+   "loi_khuyen": "9379eeac43b085",
+   "nghe": "5dd47b656c2e45"
+  },
+  "chinh_an": {
+   "ten": "b9abfcec11d581",
+   "y": "5ceac6b4e4bcf1",
+   "de_vap": "c10366cb86faad",
+   "loi_khuyen": "653b1c6fa7f808",
+   "nghe": "d701ef0bbbf2af"
+  },
+  "thien_an": {
+   "ten": "b6c15706514e48",
+   "y": "72752c768819f3",
+   "de_vap": "05a541e8a5169a",
+   "loi_khuyen": "bff057f0e20445",
+   "nghe": "49baff6dc170b9"
+  },
+  "thuc_than": {
+   "ten": "c20171aa6a71e4",
+   "y": "8ac1e15e6dec72",
+   "de_vap": "83dec2903cabda",
+   "loi_khuyen": "b4846d4b08c169",
+   "nghe": "d8d0453d24d09d"
+  },
+  "thuong_quan": {
+   "ten": "2940a7331c9576",
+   "y": "7fcbba1ac72e0d",
+   "de_vap": "4786ca2ba73658",
+   "loi_khuyen": "8f588f69a9574b",
+   "nghe": "cc1ab9cf961f0a"
+  },
+  "kien_loc": {
+   "ten": "d8eee9dfa4e8e6",
+   "y": "fbc1298a20b764",
+   "de_vap": "87b42d552f054c",
+   "loi_khuyen": "4d7d197720686f",
+   "nghe": "b0818c079c6249"
+  },
+  "duong_nhan": {
+   "ten": "fb7aefb5e0e749",
+   "y": "84ec0eb93d4bc8",
+   "de_vap": "19d5a4a087d9f6",
+   "loi_khuyen": "a254738d6f6e31",
+   "nghe": "318a8c0dd1087d"
+  },
+  "nguyet_kiep": {
+   "ten": "f26b5a52f28211",
+   "y": "a83e0e34465c9e",
+   "de_vap": "4ef5359087fd2d",
+   "loi_khuyen": "6846b3bf4212dc",
+   "nghe": "12b20a03d00081"
+  }
+ },
+ "hanh": {
+  "Kim": {
+   "ten": "dcb8896cc44544",
+   "thua": "f6726c7900a2a2",
+   "thua_loi_khuyen": "07a7f66b82215d",
+   "thieu": "ba485409f43b37",
+   "thieu_loi_khuyen": "229b23d2c186ac",
+   "mau": "6113ef41d96e21",
+   "huong": "03f46fa856e8a3",
+   "nghe": "aef4bf13038bde",
+   "thoi_quen": "b03f8e3d617b98",
+   "co_the": "ad8503698ae181",
+   "nhip_thua": "877f523d9ee045",
+   "nhip_thieu": "893a740fd37699",
+   "loi_khuyen_sk": "21831882223ef6",
+   "tieu_de_thua": "0c33e94284d1f7",
+   "tieu_de_thieu": "6a5e0e5c65e543"
+  },
+  "Mộc": {
+   "ten": "384f497bcdfad2",
+   "thua": "4b7e495d5940bc",
+   "thua_loi_khuyen": "1758e5d29e59b7",
+   "thieu": "a74b9c907b5fed",
+   "thieu_loi_khuyen": "eac629b5b833fd",
+   "mau": "17193de0086180",
+   "huong": "601b5ad8a3608b",
+   "nghe": "7bf2c206ab6db9",
+   "thoi_quen": "b32f355a17f53a",
+   "co_the": "2e746658a3a689",
+   "nhip_thua": "afab40b45d22db",
+   "nhip_thieu": "93e3cb82cf70f9",
+   "loi_khuyen_sk": "1453a5452c6997",
+   "tieu_de_thua": "3f5fd62a0d9a5e",
+   "tieu_de_thieu": "6a3c5b294ffefb"
+  },
+  "Thủy": {
+   "ten": "9c57922612ac96",
+   "thua": "8a41417fa6ec15",
+   "thua_loi_khuyen": "951a54b8d237d9",
+   "thieu": "16d560aab81e0e",
+   "thieu_loi_khuyen": "43bdde792be4ee",
+   "mau": "bb48d46c3f0154",
+   "huong": "49877a1c43f853",
+   "nghe": "49da2b61953d45",
+   "thoi_quen": "c65d7537f23fdc",
+   "co_the": "b32d0cbcbf46ae",
+   "nhip_thua": "d87ffffae26b2c",
+   "nhip_thieu": "b723a9f4a7828a",
+   "loi_khuyen_sk": "6c7cba58bd4155",
+   "tieu_de_thua": "a4b3e61f7089c7",
+   "tieu_de_thieu": "a2b1b0e28e4ff5"
+  },
+  "Hỏa": {
+   "ten": "a34a80a9bb067f",
+   "thua": "42a07d44749789",
+   "thua_loi_khuyen": "ec465671cc792c",
+   "thieu": "91c629d7425178",
+   "thieu_loi_khuyen": "1547b33e3bf730",
+   "mau": "21a8afdb2a6655",
+   "huong": "22dd59c80dd2da",
+   "nghe": "92b7b172ea7432",
+   "thoi_quen": "48db949b8884d3",
+   "co_the": "959c6867017ea3",
+   "nhip_thua": "07a67d52348bfd",
+   "nhip_thieu": "e25812f74b695f",
+   "loi_khuyen_sk": "10b3b94bcc64d5",
+   "tieu_de_thua": "4022e10c5fa4aa",
+   "tieu_de_thieu": "02696993e83fc6"
+  },
+  "Thổ": {
+   "ten": "90b78ac68799c6",
+   "thua": "e988c05e98f62c",
+   "thua_loi_khuyen": "154c8a97f6e4e2",
+   "thieu": "3d7ca606cdd4c3",
+   "thieu_loi_khuyen": "d8042bb3566b46",
+   "mau": "3e1b91ed8fddbf",
+   "huong": "4169de6dbf7a2b",
+   "nghe": "a238e0ea7b7d04",
+   "thoi_quen": "22ca4f6f9fa426",
+   "co_the": "985f0caa61d235",
+   "nhip_thua": "eea84b5e91069c",
+   "nhip_thieu": "1b8956ef5afa8f",
+   "loi_khuyen_sk": "f9f363ef81de8c",
+   "tieu_de_thua": "605ac189458409",
+   "tieu_de_thieu": "467fa053b66dec"
+  }
+ },
+ "than_sat": {
+  "Thiên Ất Quý Nhân": {
+   "tieu_de": "7ab3fccc872fed",
+   "y": "c25d6dd86ce187",
+   "loi_khuyen": "5199c190a25e21"
+  },
+  "Văn Xương": {
+   "tieu_de": "62951aa58fe097",
+   "y": "36f413087dfbff",
+   "loi_khuyen": "d1160f270a3814"
+  },
+  "Thái Cực Quý Nhân": {
+   "tieu_de": "a3b1e78324c00d",
+   "y": "9664da714678e6",
+   "loi_khuyen": "34926ee1fd687b"
+  },
+  "Hoa Cái": {
+   "tieu_de": "764cfcb6fab570",
+   "y": "5230789dcd26ad",
+   "loi_khuyen": "ef64e2ba73fc5b"
+  },
+  "Dịch Mã": {
+   "tieu_de": "025027bcd3d0c3",
+   "y": "23b1ba0472cc96",
+   "loi_khuyen": "3d89de59ba9368"
+  },
+  "Tướng Tinh": {
+   "tieu_de": "ab4b8c4e97b030",
+   "y": "5e0145fc8c533c",
+   "loi_khuyen": "0c3d467089fa30"
+  },
+  "Đào Hoa": {
+   "tieu_de": "8b38fe392c673d",
+   "y": "ac1f817c7390d3",
+   "loi_khuyen": "a84c2ae002db8d"
+  },
+  "Hồng Diễm": {
+   "tieu_de": "52c8a5720c7a75",
+   "y": "65c32108218427",
+   "loi_khuyen": "b997073c48548c"
+  },
+  "Vong Thần": {
+   "tieu_de": "43612d77321c3a",
+   "y": "1020070c686023",
+   "loi_khuyen": "34a1e15a7325ee"
+  },
+  "Kiếp Sát": {
+   "tieu_de": "31271520df499b",
+   "y": "a7f9f7b5416c0f",
+   "loi_khuyen": "7f33387e25f1c3"
+  },
+  "Khôi Cương": {
+   "tieu_de": "bbb57392340965",
+   "y": "a2974fd523c6b7",
+   "loi_khuyen": "af68a45da94919"
+  },
+  "Dương Nhận": {
+   "tieu_de": "50dc3feed1a1ee",
+   "y": "709838a8f388b1",
+   "loi_khuyen": "57c4527e9cd413"
+  },
+  "Cô Thần": {
+   "tieu_de": "74c6ccbfaa60c7",
+   "y": "6053ea6a4c55c1",
+   "loi_khuyen": "f27a40169672a7"
+  },
+  "Quả Tú": {
+   "tieu_de": "d4abcc61afa858",
+   "y": "edd2147bf77d21",
+   "loi_khuyen": "0d642ac72db1a2"
+  },
+  "Lộc Thần": {
+   "tieu_de": "1a75588d44a590",
+   "y": "5934c698e058d4",
+   "loi_khuyen": "2f61f9c22144c6"
+  },
+  "Kim Dư": {
+   "tieu_de": "24dd63596649c5",
+   "y": "aefae4c7362e48",
+   "loi_khuyen": "a9e324342fe395"
+  },
+  "Thiên Đức": {
+   "tieu_de": "e1927add60da05",
+   "y": "cdcfd16faeb187",
+   "loi_khuyen": "60617161fbf4ed"
+  },
+  "Nguyệt Đức": {
+   "tieu_de": "e1927add60da05",
+   "y": "cdcfd16faeb187",
+   "loi_khuyen": "60617161fbf4ed"
+  }
+ },
+ "tinh_huong": {
+  "su_nghiep": {
+   "quan_an": {
+    "tieu_de": "f26dc62109f926",
+    "y": "13f69af9612fc9",
+    "loi_khuyen": "9abed5789b2256"
+   },
+   "tai_sinh_quan": {
+    "tieu_de": "aa0b6ba1c9249c",
+    "y": "e7e70569e4a8ee",
+    "loi_khuyen": "07355f8002a25c"
+   },
+   "quan_ro": {
+    "tieu_de": "6acf8ad9f119a3",
+    "y": "a2febe4a0b3285",
+    "loi_khuyen": "a600d55870d148"
+   },
+   "quan_nang": {
+    "tieu_de": "58260c144c5311",
+    "y": "a069b9a5b272cd",
+    "loi_khuyen": "c2db6433ded61f"
+   },
+   "thuong_kien_quan": {
+    "tieu_de": "7d9b89386f2928",
+    "y": "f8bd34434205ac",
+    "loi_khuyen": "3eebbc285b4050"
+   },
+   "tu_lam": {
+    "tieu_de": "08d7ec860be0c8",
+    "y": "9407c05282dc41",
+    "loi_khuyen": "7c4f76f7ed7ae3"
+   },
+   "thieu_khung": {
+    "tieu_de": "5c1a64685432e1",
+    "y": "138d90c6ccf029",
+    "loi_khuyen": "8a2f34fcc2a1f9"
+   },
+   "sat_lo": {
+    "tieu_de": "8d98105aa51081",
+    "y": "dd814fd49fcdfb",
+    "loi_khuyen": "3282159fbc231f"
+   },
+   "chinh_quan_lo": {
+    "tieu_de": "c5dd16c735fd52",
+    "y": "9c49cdb8ff22b9",
+    "loi_khuyen": "e1d86dbc80036f"
+   }
+  },
+  "tien_bac": {
+   "tai_ganh_duoc": {
+    "tieu_de": "ee6669519ca308",
+    "y": "baf4a7a279bb51",
+    "loi_khuyen": "39513a22f78d11"
+   },
+   "tai_nang_than_yeu": {
+    "tieu_de": "20adc51cbee406",
+    "y": "ed860a2e8da863",
+    "loi_khuyen": "bde37a2f375adc"
+   },
+   "tai_vua": {
+    "tieu_de": "a41e5a285b5992",
+    "y": "3b3ab345cf3a89",
+    "loi_khuyen": "8bf2bf34ef4f9a"
+   },
+   "thuc_sinh_tai": {
+    "tieu_de": "2a9c641d25d41a",
+    "y": "80de8bac3fa188",
+    "loi_khuyen": "0325b82e3ffd56"
+   },
+   "kiep_tai": {
+    "tieu_de": "9d704fe51299c8",
+    "y": "c17bd58659fee1",
+    "loi_khuyen": "97e10d23bab90c"
+   },
+   "tai_vang": {
+    "tieu_de": "409ec44b662616",
+    "y": "696d1d0e1bde7b",
+    "loi_khuyen": "890540d3efae56"
+   },
+   "chinh_tai_lo": {
+    "tieu_de": "15a69303204245",
+    "y": "552ad9b4222627",
+    "loi_khuyen": "25f9b9c579ae67"
+   },
+   "thien_tai_lo": {
+    "tieu_de": "24feecbd4a3aa3",
+    "y": "06daa7aab01dc5",
+    "loi_khuyen": "9316bd1ae39a7d"
+   }
+  },
+  "tinh_cam": {
+   "nam.sao_ro": {
+    "tieu_de": "a0155917158b30",
+    "y": "49e51cbe034cb8",
+    "loi_khuyen": "a765e9eb0c84df"
+   },
+   "nu.sao_ro": {
+    "tieu_de": "9e710456c15c93",
+    "y": "c5bca99a4759b8",
+    "loi_khuyen": "77883d0d1df679"
+   },
+   "nam.sao_nang": {
+    "tieu_de": "c1a3a57b5e51d5",
+    "y": "1c17cebcf52432",
+    "loi_khuyen": "70b9493f37c8af"
+   },
+   "nu.sao_nang": {
+    "tieu_de": "62a6a565c8cea4",
+    "y": "90baf9970eaf5f",
+    "loi_khuyen": "06a28936dc5ca0"
+   },
+   "nam.sao_vang": {
+    "tieu_de": "89169aaa9d7827",
+    "y": "299e47c91ced4a",
+    "loi_khuyen": "150e13ab21328b"
+   },
+   "nu.sao_vang": {
+    "tieu_de": "0af885e3114a98",
+    "y": "4af6b5261efc52",
+    "loi_khuyen": "0aa141b2efbb29"
+   },
+   "nu.quan_sat_lan": {
+    "tieu_de": "eca28e9a934209",
+    "y": "2aaaedfac504fb",
+    "loi_khuyen": "9f042f82a0bee5"
+   },
+   "nam.tranh": {
+    "tieu_de": "7258e0d477290f",
+    "y": "5bcc5d3c637e4f",
+    "loi_khuyen": "b0629354b97c6e"
+   },
+   "chi_ngay_xung": {
+    "tieu_de": "c2c1858d244784",
+    "y": "9a61dc33d01088",
+    "loi_khuyen": "e4511f0a1f7252"
+   },
+   "chi_ngay_hinh": {
+    "tieu_de": "928d66a40c9e90",
+    "y": "78e598fc8bab5c",
+    "loi_khuyen": "b05d8f97165d0e"
+   },
+   "chi_ngay_hop": {
+    "tieu_de": "7e15113f20f19b",
+    "y": "26071d3e84a2b9",
+    "loi_khuyen": "f5ff6b8a4a26d4"
+   }
+  },
+  "gia_dinh": {
+   "an_ro": {
+    "tieu_de": "b29c09b77807c5",
+    "y": "eedb93d203ab53",
+    "loi_khuyen": "56f611a3a02425"
+   },
+   "an_nang": {
+    "tieu_de": "429c0df4976d38",
+    "y": "d63f385e7ceeab",
+    "loi_khuyen": "971c2c3833d913"
+   },
+   "an_vang": {
+    "tieu_de": "a06e5eedb56b1b",
+    "y": "3ec35bbb86fbff",
+    "loi_khuyen": "9714c6f5a4405e"
+   },
+   "tai_pha_an": {
+    "tieu_de": "7c9a2615e92345",
+    "y": "5abf2917a9c25e",
+    "loi_khuyen": "3b4b050263ad01"
+   },
+   "nam_thang_xung": {
+    "tieu_de": "dc13dc95ed7cdb",
+    "y": "7093e307d50f7a",
+    "loi_khuyen": "255f6c972ca2ed"
+   },
+   "nam_thang_hop": {
+    "tieu_de": "fa19bfdd89e29f",
+    "y": "66e3b2232c8245",
+    "loi_khuyen": "4d5e0b0de97d2d"
+   },
+   "anh_em_do": {
+    "tieu_de": "cbd596ea63ba9b",
+    "y": "8e3915695ad647",
+    "loi_khuyen": "d38d1e3b32b2f1"
+   },
+   "anh_em_tranh": {
+    "tieu_de": "99bd85a6893978",
+    "y": "e1ca76952135f1",
+    "loi_khuyen": "fc06823df390bf"
+   },
+   "anh_em_it": {
+    "tieu_de": "9b74cda6ddc554",
+    "y": "45c506e0fa2ba6",
+    "loi_khuyen": "6cd7aa90aa9b33"
+   },
+   "con_ro": {
+    "tieu_de": "bad21b2efa77b8",
+    "y": "36e2d48be55cb2",
+    "loi_khuyen": "680fdcaa12b318"
+   },
+   "con_vang": {
+    "tieu_de": "f4fc8d7a4e0757",
+    "y": "2543045bf15623",
+    "loi_khuyen": "e27409bf8844a4"
+   },
+   "con_vang_lon": {
+    "tieu_de": "6df7d9fec562b4",
+    "y": "0f00fe6690e31d",
+    "loi_khuyen": "24eade3c7e1e99"
+   },
+   "gio_ngay_xung": {
+    "tieu_de": "e191abb7ed9715",
+    "y": "874c6278bce443",
+    "loi_khuyen": "1ef230cb73b39e"
+   },
+   "gio_ngay_hop": {
+    "tieu_de": "5cfc3d7a322343",
+    "y": "79e4d8292136e1",
+    "loi_khuyen": "0cbce8080e8213"
+   }
+  },
+  "hoc_tap": {
+   "an_hoc": {
+    "tieu_de": "bc6f50b6b4e1a8",
+    "y": "ebf0eb2ee07d5c",
+    "loi_khuyen": "c6be2f508a2bc1"
+   },
+   "thuc_than_hoc": {
+    "tieu_de": "8b57fb7c00fd26",
+    "y": "731d8feaa9dd57",
+    "loi_khuyen": "8e0eee8ed57c1b"
+   },
+   "thuong_quan_hoc": {
+    "tieu_de": "cf675186cea2f5",
+    "y": "48de4180f36843",
+    "loi_khuyen": "aa5348610c897f"
+   },
+   "thien_an_hoc": {
+    "tieu_de": "2c1c2b08c03cd3",
+    "y": "2f78feff21ef9e",
+    "loi_khuyen": "7432658e9826b0"
+   },
+   "kieu_doat_thuc": {
+    "tieu_de": "9c6ccd87af5ddf",
+    "y": "61c48b4f863095",
+    "loi_khuyen": "97b39ec8aee07e"
+   },
+   "hoc_mong": {
+    "tieu_de": "82067788c97c1f",
+    "y": "8b992cadf491a9",
+    "loi_khuyen": "2c4676295196ad"
+   },
+   "nen_mong": {
+    "tieu_de": "62ba1626f5d482",
+    "y": "c87109fbfca478",
+    "loi_khuyen": "29a65f8ab32d2f"
+   }
+  },
+  "quan_he": {
+   "ban_do": {
+    "tieu_de": "f76828dc612788",
+    "y": "1b942f9502c5c1",
+    "loi_khuyen": "b482f293ac1e37"
+   },
+   "ban_tranh": {
+    "tieu_de": "a7e09394a83bd7",
+    "y": "738a4ad6883b4c",
+    "loi_khuyen": "443bb2f67c62b4"
+   },
+   "ban_it": {
+    "tieu_de": "395084dee9df0c",
+    "y": "8bfbd2f1f778b0",
+    "loi_khuyen": "f28142f1ff748b"
+   },
+   "ban_vua": {
+    "tieu_de": "1a3c90efe8f262",
+    "y": "0893e319010d67",
+    "loi_khuyen": "4b59e6c2a248c8"
+   },
+   "ap_luc_ngoai": {
+    "tieu_de": "f447fc01e4bef9",
+    "y": "ddb3e753c25a6d",
+    "loi_khuyen": "e72dc0708c44d7"
+   }
+  }
+ },
+ "phoi_ngau": {
+  "Tỷ Kiên": {
+   "tieu_de": "e7db225c761c27",
+   "y": "b70251489d3dc4",
+   "loi_khuyen": "dd7561a758c547"
+  },
+  "Kiếp Tài": {
+   "tieu_de": "4e859514c9daa2",
+   "y": "96862d105398b1",
+   "loi_khuyen": "5e306a56df7e80"
+  },
+  "Thực Thần": {
+   "tieu_de": "cc3e3c813b115a",
+   "y": "2807ea6acbc2d2",
+   "loi_khuyen": "790699ed97c782"
+  },
+  "Thương Quan": {
+   "tieu_de": "2ae1647d68eb79",
+   "y": "9f0dc8797858cd",
+   "loi_khuyen": "a86d39ab96084a"
+  },
+  "Thiên Tài": {
+   "tieu_de": "895d8526bb18ee",
+   "y": "efe6df778292ae",
+   "loi_khuyen": "8526ae6d47d409"
+  },
+  "Chính Tài": {
+   "tieu_de": "5ee37f4fcc22e0",
+   "y": "b0574adafc45af",
+   "loi_khuyen": "dc15ae07da417e"
+  },
+  "Thất Sát": {
+   "tieu_de": "8fffceed958942",
+   "y": "f2ada894050ee2",
+   "loi_khuyen": "3293ba36620f9d"
+  },
+  "Chính Quan": {
+   "tieu_de": "82ed3e7cbf3cb2",
+   "y": "3d8ddb73140589",
+   "loi_khuyen": "b502c3382a240f"
+  },
+  "Thiên Ấn": {
+   "tieu_de": "ac2f839fc5ceac",
+   "y": "56aa4752ca8e4d",
+   "loi_khuyen": "41c8687e36e3e5"
+  },
+  "Chính Ấn": {
+   "tieu_de": "9ac6d71f642876",
+   "y": "a08aff4cdb893a",
+   "loi_khuyen": "6f30a2e192504c"
+  }
+ },
+ "suc_khoe": {
+  "than": {
+   "manh": {
+    "y": "2aef4785318314",
+    "loi_khuyen": "ed4465bb30c03f"
+   },
+   "yeu": {
+    "y": "c5a119f030cc53",
+    "loi_khuyen": "44ceb06ceda2a5"
+   },
+   "can_bang": {
+    "y": "5b7fe3f5952282",
+    "loi_khuyen": "cbcde7252adbde"
+   }
+  },
+  "can_doi": "51e8aa826f121a",
+  "chung": "ee0eca9c3c3aaa"
+ },
+ "van": {
+  "Tỷ Kiên": {
+   "chu_de": "4e710275a7c69a",
+   "nen_thuan": "a1960c4a80e0ff",
+   "de_vap": "6fab8bcbcada43",
+   "nen_chu_dong": "cce3c1be059ef8"
+  },
+  "Kiếp Tài": {
+   "chu_de": "21648f1d36bcc8",
+   "nen_thuan": "5cea6de1c53322",
+   "de_vap": "c727bf5ed3d943",
+   "nen_chu_dong": "f61bf6fec554aa"
+  },
+  "Thực Thần": {
+   "chu_de": "9adaba2e343b9e",
+   "nen_thuan": "56973b8e0e04a0",
+   "de_vap": "bde555cfeeb24c",
+   "nen_chu_dong": "f844eab55c1a52"
+  },
+  "Thương Quan": {
+   "chu_de": "851ed3e8366fce",
+   "nen_thuan": "83ae14d46d6440",
+   "de_vap": "270f7f613fab6c",
+   "nen_chu_dong": "9502a898d4e006"
+  },
+  "Thiên Tài": {
+   "chu_de": "a73b9464acbf9f",
+   "nen_thuan": "4b34611aebee78",
+   "de_vap": "ada3fd2cb6c2b2",
+   "nen_chu_dong": "05689c08cdf792"
+  },
+  "Chính Tài": {
+   "chu_de": "498ae1bb370133",
+   "nen_thuan": "787d5ff1fed940",
+   "de_vap": "b9db462edb203a",
+   "nen_chu_dong": "1a4e4120d6e748"
+  },
+  "Thất Sát": {
+   "chu_de": "eb602f5af9a9ae",
+   "nen_thuan": "c71096e67137f3",
+   "de_vap": "f3d7bf82eb3df4",
+   "nen_chu_dong": "0ca93f74466c12"
+  },
+  "Chính Quan": {
+   "chu_de": "bcde33caa7edf5",
+   "nen_thuan": "de2fe5d747ec47",
+   "de_vap": "26ca0586d66264",
+   "nen_chu_dong": "14dc831e5463da"
+  },
+  "Thiên Ấn": {
+   "chu_de": "b72dd6e0c3fb22",
+   "nen_thuan": "ed8cd9feb92184",
+   "de_vap": "686edd4043cfc0",
+   "nen_chu_dong": "8551e9988294ab"
+  },
+  "Chính Ấn": {
+   "chu_de": "73cebe6824da98",
+   "nen_thuan": "b1531a0f1dd7e7",
+   "de_vap": "2d87e7618b591d",
+   "nen_chu_dong": "81620386799532"
+  }
+ },
+ "van_nho": {
+  "Tỷ Kiên": {
+   "chu_de": "ef7d660b580b2f",
+   "nen_thuan": "05bb70f5d47de2",
+   "de_vap": "11436f54eb1b29",
+   "nen_chu_dong": "a7a803723fe915"
+  },
+  "Kiếp Tài": {
+   "chu_de": "95394d7b04aef4",
+   "nen_thuan": "4c68e6d4bafe62",
+   "de_vap": "82bb9d1020b61b",
+   "nen_chu_dong": "ed4114ccf58e59"
+  },
+  "Thực Thần": {
+   "chu_de": "93ec4720a48e87",
+   "nen_thuan": "e2506e5353f24a",
+   "de_vap": "93db04f8a2a9f5",
+   "nen_chu_dong": "8f096cf8ffd002"
+  },
+  "Thương Quan": {
+   "chu_de": "9d030c4123fa94",
+   "nen_thuan": "c17391c83a8e14",
+   "de_vap": "e68adc056743b4",
+   "nen_chu_dong": "83e134c1d04039"
+  },
+  "Thiên Tài": {
+   "chu_de": "f8cef7628e5878",
+   "nen_thuan": "181b3646e8bb51",
+   "de_vap": "99277f66e5573d",
+   "nen_chu_dong": "fab62a8202b3ed"
+  },
+  "Chính Tài": {
+   "chu_de": "8c4983f8c2e7ff",
+   "nen_thuan": "fb34643e929cab",
+   "de_vap": "fe370b59612bf2",
+   "nen_chu_dong": "f6c9a0ff388e8c"
+  },
+  "Thất Sát": {
+   "chu_de": "75190a96d0cb95",
+   "nen_thuan": "f7b53cdf1ecd66",
+   "de_vap": "c7453f0aa7cbdb",
+   "nen_chu_dong": "50d8b06bbf08d1"
+  },
+  "Chính Quan": {
+   "chu_de": "5e8ad2f64010ab",
+   "nen_thuan": "a8c349a04d50e7",
+   "de_vap": "381728eb14b980",
+   "nen_chu_dong": "bc0c97011b2839"
+  },
+  "Thiên Ấn": {
+   "chu_de": "83000db55f3d0e",
+   "nen_thuan": "d5ac48fa7a809f",
+   "de_vap": "5870c8d84e66da",
+   "nen_chu_dong": "4c51e53bfb41fd"
+  },
+  "Chính Ấn": {
+   "chu_de": "ffc68f61bef1fa",
+   "nen_thuan": "cd534ca6fc3d9b",
+   "de_vap": "bfb232634afbe1",
+   "nen_chu_dong": "7c86df17ebd712"
+  }
+ },
+ "thang": {
+  "Tỷ Kiên": "fd28a0f622b651",
+  "Kiếp Tài": "2520250123b490",
+  "Thực Thần": "17e7e9bea247a5",
+  "Thương Quan": "a79c714dbadd41",
+  "Thiên Tài": "aed7e81ec429ef",
+  "Chính Tài": "553a0766c6bef4",
+  "Thất Sát": "f9a43b5f4ee56c",
+  "Chính Quan": "708afc62574010",
+  "Thiên Ấn": "9064bfe8387885",
+  "Chính Ấn": "94486adf1f97b6"
+ },
+ "thang_nho": {
+  "Tỷ Kiên": "1cb6996ee843b8",
+  "Kiếp Tài": "5787132108fdc4",
+  "Thực Thần": "fb5b6055a81cd2",
+  "Thương Quan": "19e4b170f23239",
+  "Thiên Tài": "c53a46fea4d94d",
+  "Chính Tài": "73b8aba6872cc5",
+  "Thất Sát": "7dbc24fb9633e6",
+  "Chính Quan": "b4c2919bbd2231",
+  "Thiên Ấn": "771fd34b0bcb78",
+  "Chính Ấn": "8664f4e58d5e9b"
+ },
+ "van_tham_chieu": {
+  "dang_di": {
+   "cuoc_doi_tom": "0db9395069d1fa",
+   "cuoc_doi_dau": "da6b6a5383d4aa",
+   "cuoc_doi_sau": "8a69855112ae13",
+   "nam_nay_tieu_de": "90b12e9b94a155",
+   "nam_nay_hop": "479ed45cb1e1d9",
+   "nam_nay_muc": "32d9c5daa2d90b",
+   "nam_nay_tom": "d2a651a23ef209"
+  },
+  "chua_khoi": {
+   "cuoc_doi_tom": "26334f631d6953",
+   "cuoc_doi_dau": "c3bc07ced94786",
+   "cuoc_doi_sau": "8a69855112ae13",
+   "nam_nay_tieu_de": "ed5f0febe8b113",
+   "nam_nay_hop": "271410c94e6798",
+   "nam_nay_muc": "c270f60114fd12",
+   "nam_nay_tom": "1df9e31eceac2d"
+  },
+  "da_qua_van_cuoi": {
+   "cuoc_doi_tom": "0eae1dc1e5a0b3",
+   "cuoc_doi_dau": "b794483c01a61a",
+   "cuoc_doi_sau": "08ec0c2ba46b7c",
+   "nam_nay_tieu_de": "d546179525895a",
+   "nam_nay_hop": "0a0c25a65438e4",
+   "nam_nay_tom": "24bd82a5d95c56"
+  }
+ },
+ "nam_quan_he": {
+  "xung": {
+   "tieu_de": "53355e8a8d3b69",
+   "y": "73be09ecfa2e46",
+   "loi_khuyen": "76df5513134987"
+  },
+  "hop": {
+   "tieu_de": "b56575aacc0a06",
+   "y": "b20ab06c5648a5",
+   "loi_khuyen": "a3dd3ddaadd8e3"
+  },
+  "hinh": {
+   "tieu_de": "000f21f161a722",
+   "y": "5b0da9ba82e2b8",
+   "loi_khuyen": "f166de678f5bea"
+  }
+ },
+ "nam_quan_he_nho": {
+  "xung": {
+   "tieu_de": "c396563a6838aa",
+   "y": "dd11c17ac649b1",
+   "loi_khuyen": "640fa73ed417f8"
+  }
+ },
+ "tom_tat": {
+  "tong_quan": {
+   "thuan": "5747a61cee343e",
+   "can_bang": "400ebcf99e75f7",
+   "can_chu_dong": "ca2f04859bb691"
+  },
+  "ngu_hanh": {
+   "thuan": "a6eca19b759c98",
+   "can_bang": "cf8aaf8122ee19",
+   "can_chu_dong": "278d0f01a80fd0"
+  },
+  "su_nghiep": {
+   "thuan": "23946551e7b44e",
+   "can_bang": "8220fe136e4481",
+   "can_chu_dong": "356bfce6f76385"
+  },
+  "tien_bac": {
+   "thuan": "c9112574110af5",
+   "can_bang": "bace5ecc1e7010",
+   "can_chu_dong": "dceb16d24a751d"
+  },
+  "tinh_cam": {
+   "thuan": "e1310913df6e92",
+   "can_bang": "a2f7777cf5a506",
+   "can_chu_dong": "03b42ae85da725"
+  },
+  "gia_dinh": {
+   "thuan": "e1a248d5729bd1",
+   "can_bang": "4befefd36be7ee",
+   "can_chu_dong": "58b42fa33052ee"
+  },
+  "hoc_tap": {
+   "thuan": "1a722d4252a2a1",
+   "can_bang": "03260e583b6650",
+   "can_chu_dong": "be274352e41059"
+  },
+  "suc_khoe": {
+   "thuan": "1e77a3edbdf739",
+   "can_bang": "4021e88ee07105",
+   "can_chu_dong": "0078fabf4ac0cd"
+  },
+  "quan_he": {
+   "thuan": "508eab78bbb9ac",
+   "can_bang": "d6e63c7431c9b1",
+   "can_chu_dong": "36440c22067aa0"
+  }
+ },
+ "tom_tat_nho": {
+  "tong_quan": {
+   "thuan": "ccbf7906772076",
+   "can_bang": "eea6020c95b0e4",
+   "can_chu_dong": "72777235760fbb"
+  },
+  "ngu_hanh": {
+   "thuan": "151d3d2c4a49a0",
+   "can_bang": "aeac999a0579ab",
+   "can_chu_dong": "feb1525240fd9f"
+  },
+  "su_nghiep": {
+   "thuan": "f2842ae6d8fc7d",
+   "can_bang": "a8115b426efd52",
+   "can_chu_dong": "28d29e5bfa009c"
+  },
+  "tien_bac": {
+   "thuan": "bf230caf4e154f",
+   "can_bang": "c467d5d9cf5e21",
+   "can_chu_dong": "6db4a4f25f07cd"
+  },
+  "gia_dinh": {
+   "thuan": "60f1b3f29fcced",
+   "can_bang": "625bbb8e514322",
+   "can_chu_dong": "b8ad7fccc10a6e"
+  },
+  "hoc_tap": {
+   "thuan": "eb6bb559735181",
+   "can_bang": "e3639ca70a74d2",
+   "can_chu_dong": "4746ec5f6300f0"
+  },
+  "suc_khoe": {
+   "thuan": "01a560ff468320",
+   "can_bang": "ef40419a15ffac",
+   "can_chu_dong": "849ecfa79ec441"
+  },
+  "quan_he": {
+   "thuan": "a51aeea5879ed6",
+   "can_bang": "c9b6911c64cac1",
+   "can_chu_dong": "360553cd0bb7be"
+  }
+ },
+ "cau_tu_soi": {
+  "ngu_hanh": "ce5535873ca1f1",
+  "cuoc_doi": "56ed1b3c292b44",
+  "su_nghiep": "e0f81ff1fdcb0e",
+  "tien_bac": "439033247da7d9",
+  "tinh_cam": "51b406b3c3ad8f",
+  "gia_dinh": "66a1da26a1bb94",
+  "hoc_tap": "bdab9f1c582814",
+  "suc_khoe": "432c004d6a87fe",
+  "quan_he": "21d64508ded009",
+  "nam_nay": "bcc32a981db46a",
+  "loi_khuyen": "c3405241bfce4c"
+ },
+ "doi_chieu": {
+  "cach_1": {
+   "ten": "92c0e1874da7d3",
+   "mo_ta": "baa41049d48f01"
+  },
+  "cach_2": {
+   "ten": "d07f7748796f35",
+   "mo_ta": "cfd73a66594fd3"
+  },
+  "hoi_nam": "6a798b1a3c14d2",
+  "hoi_van": "4e5a0671ef109c",
+  "lua_chon": {
+   "thuan": "109126b9bbd5dc",
+   "can_bang": "a29bff8cf46f36",
+   "can_chu_dong": "ef90c7d7cf695c",
+   "khong_nho": "43210bd889b971"
+  },
+  "ket_luan": {
+   "cach_1": "a5855e42be9808",
+   "cach_2": "856392cdf12cad",
+   "nghieng_1": "bf9c089c3cf258",
+   "nghieng_2": "9b1375ced78ed8",
+   "chua_ro": "0cea3b088850ff"
+  },
+  "ly_do": {
+   "it_nam_qua": "d60de95f260000",
+   "hai_cach_trung": "8b3313f65c1086"
+  }
+ },
+ "luu_y_mang": {
+  "tien_bac": {
+   "thuan": {
+    "luu_y": "4269cab6e82e81",
+    "viec": "71647205437975"
+   },
+   "can_bang": {
+    "luu_y": "681ca12ff763f8",
+    "viec": "a252f8620e3557"
+   },
+   "can_chu_dong": {
+    "luu_y": "be13ffe017fe8f",
+    "viec": "8f6d8387bde04b"
+   }
+  },
+  "cong_viec": {
+   "thuan": {
+    "luu_y": "37a7ee54b4b79a",
+    "viec": "32ee8fb4fb71e1"
+   },
+   "can_bang": {
+    "luu_y": "53dfa382b5b275",
+    "viec": "52f7a90a40ab82"
+   },
+   "can_chu_dong": {
+    "luu_y": "9c748943f0a05e",
+    "viec": "f271e7c2497ded"
+   }
+  },
+  "tinh_cam": {
+   "thuan": {
+    "luu_y": "5b890369150a73",
+    "viec": "36141d0ca005d2"
+   },
+   "can_bang": {
+    "luu_y": "b78a24e8f5a506",
+    "viec": "103ea90ec89756"
+   },
+   "can_chu_dong": {
+    "luu_y": "67a2ef9d5c128d",
+    "viec": "52238bdeaa1c76"
+   }
+  },
+  "con_cai": {
+   "thuan": {
+    "luu_y": "43ed5dac892e03",
+    "viec": "50baec589067c9"
+   },
+   "can_bang": {
+    "luu_y": "98e46db8bf314f",
+    "viec": "4ec284f183eef0"
+   },
+   "can_chu_dong": {
+    "luu_y": "b0bee6a5b2e66b",
+    "viec": "ece27f3b942147"
+   }
+  },
+  "di_lai": {
+   "thuan": {
+    "luu_y": "74444f32b62062",
+    "viec": "268574a1553bae"
+   },
+   "can_bang": {
+    "luu_y": "c427fa25c941d8",
+    "viec": "56bc2c6473f898"
+   },
+   "can_chu_dong": {
+    "luu_y": "e9aef3568e25b2",
+    "viec": "d1c5e0f610e91a"
+   }
+  },
+  "giay_to": {
+   "thuan": {
+    "luu_y": "f512b17d41a18f",
+    "viec": "02b45daadf2d43"
+   },
+   "can_bang": {
+    "luu_y": "9faf8597bfab6b",
+    "viec": "37c5a3d8c56d21"
+   },
+   "can_chu_dong": {
+    "luu_y": "4688f6bdc7fb6b",
+    "viec": "9f2fe3e98ded62"
+   }
+  },
+  "suc_khoe": {
+   "thuan": {
+    "luu_y": "58c9b521b2c9ce",
+    "viec": "f4a6f13a0f553e"
+   },
+   "can_bang": {
+    "luu_y": "b05951bd120b2b",
+    "viec": "90102bb0d10b3f"
+   },
+   "can_chu_dong": {
+    "luu_y": "1bebc993235660",
+    "viec": "8fd78a088116ad"
+   }
+  }
+ },
+ "ngoai_cach": {
+  "duoi": "66c4b60e477b10",
+  "chuyen_vuong": {
+   "tieu_de": "5388970d3487e2",
+   "y": "21f6d8fd8215ed"
+  },
+  "hoa_khi": {
+   "tieu_de": "1e0cdb3d469e3c",
+   "y": "d5b64312fc66ab"
+  },
+  "tong_tai": {
+   "tieu_de": "900a8909bf2bac",
+   "y": "c5bfae1a167305"
+  },
+  "tong_sat": {
+   "tieu_de": "900a8909bf2bac",
+   "y": "8b0c0e5c72ab1d"
+  }
+ }
+}

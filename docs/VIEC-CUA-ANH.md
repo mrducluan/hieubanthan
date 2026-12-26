@@ -9,11 +9,14 @@
 ---
 
 
-## Ngôn ngữ thứ ba (26/12/2026) — nghiên cứu xong, chờ anh chốt
+## NN-1 (26/12/2026) — nền nhiều ngôn ngữ, ủng hộ bản Anh, app Rust
 
-- [ ] Đọc `docs/NGHIEN-CUU-NGON-NGU-TIEP-THEO.md` mục 1 và mục 8, trả lời sáu câu hỏi (em đề xuất tiếng Hoa phồn thể, bản thử ≤ 60 trang).
-- [ ] Lấy số từ Google Keyword Planner (tài khoản Google Ads) và gửi em: Đài Loan + Hồng Kông `紫微斗數`, `八字`, `紫微命盤`, `八字命盤`; Hàn `사주`, `궁합`, `무료 사주`; Brazil `mapa astral`, `bazi`, `horóscopo chinês`. Hàn cần thêm số của Naver.
-- [ ] Hỏi bằng văn bản một cổng thanh toán quốc tế: có nhận trang bán báo cáo tử vi / chiêm tinh tự động không, với pháp nhân ở nước nào. Paddle đã cấm, không hỏi nữa.
+- [ ] Deploy engine và web (thứ tự nào cũng được, không migration).
+- [ ] Nhận ủng hộ từ khách nước ngoài: đặt env `UNG_HO_PAYPAL` ở dự án web trên Vercel (`paypal.me/tên` hoặc email PayPal) rồi Redeploy. Chưa đặt thì thẻ ủng hộ ở bản Anh chỉ hiện khi có ví `UNG_HO_VI`.
+- [ ] Sau deploy mở `/en/bazi`, kéo xuống cuối bài: có thẻ "Support us", bấm ra `/en/support`.
+- [ ] Trả lời hai câu còn lại ở `docs/NGHIEN-CUU-NGON-NGU-TIEP-THEO.md` mục 8: ưu tiên phồn thể, Brazil hay Hàn; ngân sách người bản xứ.
+- [ ] Trước khi mở bản phồn thể: gửi giấy phép dịch + bán bằng văn bản của bốn cuốn Tử vi Đài Loan / Hồng Kông (mua sách chưa phải là có quyền này).
+- [ ] Lấy số từ Google Keyword Planner gửi em: Đài Loan + Hồng Kông `紫微斗數`, `八字`, `紫微命盤`, `八字命盤`; Hàn `사주`, `궁합`, `무료 사주` (thêm số Naver); Brazil `mapa astral`, `bazi`, `horóscopo chinês`.
 - [ ] Tìm một người Đài Loan rành tử vi / bát tự để đọc duyệt, hỏi giá theo từ.
 
 ---

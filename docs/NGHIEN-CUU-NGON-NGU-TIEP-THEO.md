@@ -1,6 +1,6 @@
 # Ngôn ngữ tiếp theo sau Việt / Anh: thị trường, kiến trúc, có nên dùng Rust (26/12/2026)
 
-> Đề xuất, **chờ chủ dự án chốt**. Chưa đổi dòng mã nào. Khâu vòng tăng trưởng: THU HÚT (thị trường mới) → NẠP. Đo bằng hiển thị / nhấp Search
+> Chủ dự án đã trả lời một phần ngày 26/12/2026 (mục 8). Phần nền bước A đã làm lượt đầu (mục 9). Khâu vòng tăng trưởng: THU HÚT (thị trường mới) → NẠP. Đo bằng hiển thị / nhấp Search
 > Console theo ngôn ngữ, `reading_completed` theo `ngon_ngu`, `payment_succeeded` theo nước. Kế thừa `KE-HOACH-QUOC-TE.md`
 > (QTE-1) và `DANH-GIA-KIEN-TRUC-DA-NGON-NGU.md` (QTE-2).
 
@@ -228,7 +228,17 @@ Nhớ kết quả ngắn hạn trong bộ nhớ (khoá băm, vài phút, không 
 - Công cụ lá số miễn phí ở đó rất nhiều; [fate.windada.com](https://www.similarweb.com/website/fate.windada.com/) khoảng 557.000 lượt / tháng. Mình phải thắng bằng bài luận dễ hiểu và "Các cách đọc khác", không phải bằng bảng lá số.
 - Mở ngôn ngữ mới khi bản Việt và bản Anh chưa có đà là chia sức. Vì vậy mới có ba cửa ở mục 4.
 
-## 8. Cần anh trả lời
+## 8. Câu hỏi và câu trả lời của chủ dự án (26/12/2026)
+
+- **Làm phần nền ngay:** có → mục 9.
+- **Sách đã mua đều có bản quyền** → bốn tệp ở mục 5.4 **không tắt** ở bản phồn thể. Còn một điểm phải kiểm trước khi mở bản phồn thể: mua sách là
+  quyền sở hữu cuốn sách; quyền dịch và bán nội dung rút từ sách ở Đài Loan là giấy phép riêng. Có văn bản thì gửi để đối chiếu theo `app/kb/ban_quyen.py`.
+- **Pháp nhân quốc tế chưa có, tạm dùng ủng hộ tự nguyện** → bản Anh hiện thẻ ủng hộ dẫn tới `/en/support` khi đã đặt `UNG_HO_PAYPAL`
+  hoặc `UNG_HO_VI`. Ủng hộ là quà: không mở chương, không đổi Sao. Cửa "thu tiền quốc tế" ở mục 4 vì vậy vẫn chưa qua cho việc *bán*.
+- **Sẽ làm app điện thoại trong 12 tháng, Rust đảm nhận** → mục 10.
+- **Còn chờ:** tiêu chí đứng đầu (câu 1) và ngân sách người bản xứ (câu 5).
+
+Câu hỏi gốc:
 
 1. **Tiêu chí nào đứng đầu?** (a) khớp sản phẩm, đánh chắc → phồn thể (em chọn); (b) đông người → Brazil; (c) chịu trả tiền, chấp nhận làm mạng xã hội → Hàn.
 2. **Cho em làm bước A (nền) ngay không?** Người dùng không thấy khác gì, nhưng sửa lỗi lệch bản dịch đang có.
@@ -236,3 +246,39 @@ Nhớ kết quả ngắn hạn trong bộ nhớ (khoá băm, vài phút, không 
 4. **Pháp nhân để thu tiền quốc tế**: anh định mở hộ kinh doanh / công ty ở Việt Nam, hay ở nước khác (vd Singapore)? Câu này quyết định cổng nào nhận.
 5. **Ngân sách người bản xứ**: vẫn 300–500 USD / tháng như QTE-1, hay có khoản riêng cho bản thử?
 6. **Có định làm app điện thoại trong 12 tháng tới không?** Có thì câu trả lời về Rust đổi.
+
+## 9. Phần nền đã làm (NN-1, 26/12/2026)
+
+| Điểm yếu | Đo được | Đã vá |
+|---|---|---|
+| Câu Việt viết lại, câu Anh giữ ý cũ mà không ai biết | Dựng lại lịch sử git từng câu: **303 câu Anh** đi với câu Việt đã đổi; 45 câu nói khác ý | Đọc hết 303, dịch lại 45. Mỗi câu dịch (48.744 câu) nay nhớ dấu vân tay câu Việt; câu Việt đổi mà câu dịch chưa đổi thì CI đỏ |
+| Chèn / xoá một mục giữa danh sách làm mọi câu dịch phía sau nhảy chỗ | Dựng lại được lỗi; kho hiện tại **chưa** có danh sách nào bị lệch | `scripts/khoa_dich.py --dong-bo` dời bản dịch theo **nội dung** câu Việt, mục mới để trống. Thử 300 lượt chèn, xoá, xáo ngẫu nhiên: không câu nào gán nhầm mà không bị báo |
+| Ngôn ngữ chưa có bản dịch vẫn trả lời người ngoài bằng chữ Việt | 170 / 170 lượt gọi phồn thể | Sổ `engine/app/ngon_ngu.json`: ngôn ngữ `mo: false` không phục vụ người ngoài |
+| Ngày, số, chữ nối viết cứng hai kiểu ở từng mô-đun | 11 mô-đun tự giữ bảng tháng tiếng Anh | `kb/dinh_dang.py` + `kb/loi.danh_sach` đọc sổ; 9 mô-đun đã chuyển |
+| Mã "Việt / không phải Việt" cứ tăng | 422 lời gọi `la_viet()` ở engine, 1.258 cặp chữ Việt / Anh viết cứng ở web | Hai sổ nợ **chỉ giảm**, thêm chỗ mới là CI đỏ |
+
+Cách dùng khi sửa kho Việt: sửa câu Việt → sửa câu Anh tương ứng → `cd engine && PYTHONPATH=. python scripts/khoa_dich.py --dong-bo`. Câu Anh vẫn đúng ý
+thì đọc xong rồi `--xac-nhan tệp:đường`. Máy không bao giờ tự nhận một câu cũ là đúng.
+
+Còn lại của bước A: gỡ dần 422 + 1.258 chỗ theo từng mảng (Bát tự trước), tách bảng chữ web theo ngôn ngữ. Làm tới đâu hạ sổ tới đó.
+
+## 10. App điện thoại bằng Rust — hướng kiến trúc
+
+Quyết định của chủ dự án: Rust đảm nhận app. Câu trả lời ở mục 6 vì vậy đổi ở **một** chỗ: phần tính được chuyển dần sang lõi Rust, còn web, kho lời và DB giữ nguyên.
+
+```
+            lõi Rust (chỉ CALC: tiết khí → âm lịch → tứ trụ → an sao → quẻ → bản đồ sao)
+           /            |                 \
+  Python engine     app iOS / Android    WebAssembly (tuỳ chọn)
+  (gọi qua PyO3)    (tính trên máy)
+        │
+  RULES + kho lời + hỏi đáp: vẫn ở Python, app gọi API
+```
+
+- **Giữ luật "một bộ tính duy nhất".** Mô-đun nào chuyển sang Rust thì Python gọi chính lõi đó, không nuôi hai bản. Trong lúc chuyển, Python là đối chứng.
+- **Cửa nghiệm thu đã có sẵn:** golden dạng JSON trong `engine/fixtures/golden` (5.000 tứ trụ, 1.000 lá Tử vi, âm lịch 1901–2099, chiêm tinh…). Rust phải trùng từng số. Mẫu thử tiết khí đã trùng 4.824 / 4.824 mốc.
+- **An sao Tử vi** hiện là thư viện JavaScript. Trước khi tự viết, kiểm hai bản Rust giấy phép MIT đã có (mục 6.2) với golden, gồm cả chỗ dự án thay lịch Trung Quốc bằng lịch Việt.
+- **Lời luận trên app** tải từ engine. Muốn đọc khi mất mạng thì lưu bài đã mở trên máy, không chép kho lời vào app (kho lời đổi hằng tuần, và là phần có giá trị nhất).
+- **Chưa chốt:** giao diện viết bằng Rust luôn (Tauri, Dioxus) hay bằng Swift / Kotlin gọi lõi Rust. Cần thử camera (tướng mặt, chỉ tay), la bàn, thông báo và mua trong app trên máy thật rồi mới chọn.
+- **Tiền trong app:** Apple và Google có luật riêng cho nội dung số mở bằng tiền; "ủng hộ" trong app cũng bị ràng buộc. Phải đọc chính sách hiện hành trước khi thiết kế cách thu.
+- **Thứ tự:** (1) lõi lịch + tiết khí + tứ trụ, chạy song song Python trong CI; (2) an sao; (3) app thử một mảng; (4) phần còn lại.

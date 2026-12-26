@@ -87,7 +87,8 @@ def do_vang() -> dict[str, int]:
         if not goc.exists():
             continue
         vi, en = json.loads(goc.read_text("utf-8")), json.loads(f.read_text("utf-8"))
-        n = sum(1 for d in _la(vi) if _lay(en, d) is _VANG)
+        # "" = mục mới do `scripts/khoa_dich.py --dong-bo` chừa chỗ (NN-1): chưa dịch, `nap.gop` hiện chữ Việt
+        n = sum(1 for d in _la(vi) if (x := _lay(en, d)) is _VANG or x == "")
         if n:
             kq[f.name] = n
     return kq

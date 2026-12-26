@@ -23,7 +23,7 @@ from typing import Literal
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import gioi_han, ngon_ngu
+from app import gioi_han, loi_http, ngon_ngu
 from app.config import ENGINE_VERSION
 from app.kb import so_thuc_the, y_dinh_chung
 
@@ -41,9 +41,9 @@ def _khoa_agent(request: Request, x_agent_key: str = Header("")) -> None:
     if not k:
         raise HTTPException(404, detail="Not Found")
     if not hmac.compare_digest(x_agent_key.encode(), k.encode()):
-        raise HTTPException(403, detail="Thiếu hoặc sai khoá agent" if ngon_ngu.la_viet() else "Missing or wrong agent key.")
+        raise loi_http.loi(403, "sai_khoa_agent", "Thiếu hoặc sai khoá agent")
     if not _han_muc.xin(hashlib.sha256(x_agent_key.encode()).hexdigest()[:16]):
-        raise HTTPException(429, detail="Quá hạn mức của cửa agent" if ngon_ngu.la_viet() else "Agent rate limit reached.")
+        raise loi_http.loi(429, "qua_han_muc_agent", "Quá hạn mức của cửa agent")
 
 
 router = APIRouter(prefix="/v1/agent", tags=["agent"], dependencies=[Depends(_khoa_agent)])
