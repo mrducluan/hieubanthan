@@ -681,6 +681,26 @@ export const CHU_TU_VI_UI = {
   "gs.muc_luc.hoi": m(T, "Hỏi đáp", "Ask a question"),
   "gs.cong_cu.tieu_de": m(T, "Công cụ phân tích chuyên sâu", "Deep Specialized Tools"),
   "gs.cong_cu.mo_ta": m(T, "Chọn từng công cụ để xem chuyên sâu", "Select a tab to load on demand"),
+  // NLTV — nhìn lại những năm đã qua
+  "nl.tieu_de": m(CT, "Nhìn lại những năm đã qua", "Look back at your past years"),
+  "nl.dan": m(CT, "Bạn kể trước, lá số nói sau, rồi xem hai bên khớp nhau tới đâu.", "You go first, then the chart. See how closely the two line up."),
+  "nl.cac_nam": m(CT, "Các năm để nhìn lại", "Years to look back on"),
+  "nl.thu_lai": m(CT, "Thử lại", "Try again"),
+  "nl.vi_sao": m(CT, "Vì sao nói vậy", "Why it says this"),
+  "nl.vi_sao_dan": m(CT, "Lá số cộng các điểm thuận và điểm vướng của từng năm:", "The chart adds up what helps and what gets in the way each year:"),
+  "nl.mo": m(CT, "Xem lá số nói gì", "See what the chart says"),
+  "nl.mo_dan": m(CT, "Mở rồi thì câu trả lời khoá lại, để so cho công bằng.", "Once you open it, your answers lock so the comparison stays fair."),
+  "nl.con": m(CT, "Kể thêm {n} năm nữa để so được.", "Describe {n} more to compare."),
+  "nl.ban_ke": m(CT, "Bạn kể", "You said"),
+  "nl.la_so": m(CT, "Lá số", "Chart"),
+  "nl.trung": m(CT, "Khớp", "Match"),
+  "nl.thieu": m(CT, "Cần nhớ được ít nhất {n} năm thì mới so được.", "It takes at least {n} years you remember to compare."),
+  "nl.khop_so": m(CT, "Khớp {khop} trên {n} năm bạn kể", "{khop} of the {n} years you described match"),
+  "nl.dinh_gio": m(CT, "Xem lại giờ sinh", "Check your birth time"),
+  "nl.muoi_nam": m(CT, "Đọc mười năm tới", "Read the next ten years"),
+  "nl.lam_lai": m(CT, "Xoá và kể lại", "Clear and start over"),
+  "nl.cach_tinh": m(CT, "Cách so", "How this compares"),
+  "nl.rieng_tu": m(CT, "Câu trả lời từng năm chỉ lưu trên máy bạn. Hiểu Bản Thân chỉ đếm số năm khớp, không biết là năm nào.", "Your year-by-year answers stay on this device. We only count how many matched, not which years."),
 };
 
 /** Mã độ sáng (engine, chữ Việt) → khoá chữ viết tắt trên lá số. */

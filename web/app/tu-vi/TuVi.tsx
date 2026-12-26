@@ -44,6 +44,7 @@ import { DinhGioSinh } from "@/components/huyen-hoc/DinhGioSinh";
 import { HopThamTuVi } from "@/components/huyen-hoc/HopThamTuVi";
 import { ChonNguoiXem, XemNguoiThanCtx } from "@/components/huyen-hoc/NguoiThan";
 import { ChonYDinh, XacNhanYDinh, type GoiYVec } from "@/components/huyen-hoc/XacNhanYDinh";
+import { NhinLaiTuVi } from "@/components/huyen-hoc/NhinLaiTuVi";
 import { BanDoTuVi } from "@/components/huyen-hoc/BanDoTuVi";
 import { LaSoTuVi, type PhaiDoSang } from "@/components/huyen-hoc/LaSoTuVi";
 import { KhungLaSo } from "@/components/huyen-hoc/KhungLaSo";
@@ -341,6 +342,9 @@ export function TuVi() {
                   <BanDoTuVi laSo={laSoGocChuan} duLieu={bd} coBaoCao={!nt} onChonCung={xemCung} />
                 </div>
               )}
+
+              {/* NLTV: người xem tự đối chiếu những năm đã qua — chỉ lá số của chính mình (người thân thì không biết hỏi ai). */}
+              {laSoGocChuan && !khongBietGio && !nt && <NhinLaiTuVi laSo={laSoGocChuan} />}
 
               {/* TẦNG 4: Thiên Bàn 12 Cung Truyền Thống + Chi Tiết Cung & Trợ Lực */}
               <section id="la-so-chuyen-sau" aria-label={ct("aria.la_so")} className="scroll-mt-24 space-y-4 pt-2">
