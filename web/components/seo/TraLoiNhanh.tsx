@@ -4,9 +4,20 @@ import { taoChu } from "@/lib/chu-trang";
 import { CHU_KIEN_THUC } from "@/lib/chu/kien-thuc";
 import { NutChiaSeTrang } from "@/components/chia-se/NutChiaSeTrang";
 
-export function TraLoiNhanh({ chu, en = false }: { chu?: string | null; en?: boolean }) {
+/** `gap` (câu hỏi): trang công cụ — câu trả lời nằm trong <details> (vẫn có trong HTML máy chủ) để ô nhập ở màn đầu điện thoại. */
+export function TraLoiNhanh({ chu, en = false, gap }: { chu?: string | null; en?: boolean; gap?: string }) {
   if (!chu) return null;
   const nhan = taoChu(CHU_KIEN_THUC, null, en ? "en" : "vi")("tln.nhan");
+  if (gap) return (
+    <details className="group rounded-xl border border-gold/25 bg-gold/[0.04] px-4 py-2.5 text-sm" data-testid="tra-loi-nhanh">
+      <summary className="cursor-pointer list-none py-1 text-fg [&::-webkit-details-marker]:hidden">
+        <span className="eyebrow mr-2">{nhan}</span>{gap}
+        <span aria-hidden className="ml-1 inline-block text-fg-faint transition-transform group-open:rotate-180">⌄</span>
+      </summary>
+      <p className="mt-2 leading-relaxed text-fg-muted">{chu}</p>
+      <NutChiaSeTrang traLoi={chu} className="mt-3" />
+    </details>
+  );
   return (
     <section aria-label={nhan} className="rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
       <p className="eyebrow">{nhan}</p>

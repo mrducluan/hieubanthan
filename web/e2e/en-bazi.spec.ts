@@ -208,7 +208,7 @@ test.describe("/en/bazi trên trình duyệt", () => {
     await page.fill("#gio-sinh", "08:30");
     await page.selectOption("#gioi-tinh", "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
-    await page.selectOption("#noi-sinh", "nuoc_ngoai");
+    await expect(page.locator("#noi-sinh")).toHaveValue("nuoc_ngoai");      // bản Anh chọn sẵn "Outside Vietnam (any city)"
     await chonNoiSinh(page, "hs", "new york", "New York City");
     await expect(page.getByTestId("hs-noi-da-chon")).toContainText("United States");
     await page.getByRole("button", { name: "Agree and see my result" }).click();
@@ -223,7 +223,7 @@ test.describe("/en/bazi trên trình duyệt", () => {
     expect(await chuViet(page)).toEqual([]);
 
     // Chương đầu bài đọc (bản Anh: miễn phí, không Sao)
-    await page.getByRole("button", { name: "Show my reading" }).click();
+    // Bài đọc tự mở (như bản Việt), không bắt bấm "Show my reading".
     await expect(page.getByTestId("hop-noi-bat").first()).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Your BaZi reading")).toBeVisible();
     await expect(page.getByText(/Sao\b/)).toHaveCount(0);

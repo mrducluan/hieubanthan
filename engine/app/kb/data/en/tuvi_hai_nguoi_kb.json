@@ -8,7 +8,7 @@
     },
     "can": {
       "ten": "How you think and decide",
-      "mo_ta": "Whether the two of you easily agree when a choice has to be made."
+      "mo_ta": "Whether the two of you tend to agree when a choice has to be made."
     },
     "chi": {
       "ten": "Zodiac animal",
@@ -35,7 +35,7 @@
       "can_dung_hoa": "Different rhythms, so you need to give way"
     },
     "can": {
-      "hop": "You easily agree on how to do things",
+      "hop": "You can easily agree on how to do things",
       "binh_hoa": "Each has their own view, without getting in the way",
       "can_dung_hoa": "You may compete over which way to go"
     },
@@ -75,7 +75,7 @@
           "nen": "Split work by stage — who opens it, who polishes it — and note it clearly on the task board."
         },
         "doi_tac": {
-          "y": "Your strengths complement each other, so together you easily make a well-rounded business team.",
+          "y": "Your strengths complement each other, so together you tend to make a well-rounded business team.",
           "nen": "Put each side's contribution in writing, including the effort that is not measured in money."
         },
         "sep": {
@@ -163,7 +163,7 @@
     "can": {
       "hop": {
         "nguoi_yeu": {
-          "y": "You easily agree on where to go out, how to spend money or long-term plans.",
+          "y": "You can easily agree on where to go out, how to spend money or long-term plans.",
           "nen": "Make the most of being in sync to plan the next six months together."
         },
         "vo_chong": {
@@ -171,7 +171,7 @@
           "nen": "Write down the big decisions you have made so you do not remember them differently later."
         },
         "ban_be": {
-          "y": "You easily get each other to try new things, because your ways of thinking fit.",
+          "y": "You tend to get each other to try new things, because your ways of thinking fit.",
           "nen": "Learn a skill or run a small project together — this fit is likely to produce results."
         },
         "dong_nghiep": {
@@ -179,7 +179,7 @@
           "nen": "Make a point of inviting others' input, so the team does not feel the two of you decide alone."
         },
         "doi_tac": {
-          "y": "You easily agree on strategy, and contract talks have few snags.",
+          "y": "You can easily agree on strategy, and contract talks have few snags.",
           "nen": "Still settle everything with complete paperwork, because easy agreement is when details get skipped."
         },
         "sep": {
@@ -191,7 +191,7 @@
           "nen": "Let the younger one speak first and the older one after — it keeps the child's confidence."
         },
         "gia_dinh": {
-          "y": "At home, the two of you easily agree when a shared family decision has to be made.",
+          "y": "At home, the two of you tend to agree when a shared family decision has to be made.",
           "nen": "Take the role of opening the discussion when relatives need to settle something, so others can follow easily."
         }
       },
@@ -236,10 +236,10 @@
         },
         "vo_chong": {
           "y": "As a couple you may compete over who decides about money, the home or how to raise the children.",
-          "nen": "Give each person their own decision areas outright; shared areas need both to nod."
+          "nen": "Give each person their own decision areas outright; shared areas need a yes from both."
         },
         "ban_be": {
-          "y": "You easily argue to the bitter end, even about things that do not matter.",
+          "y": "You can easily argue to the bitter end, even about things that do not matter.",
           "nen": "Set a playful rule: if a debate runs past five minutes, change the subject."
         },
         "dong_nghiep": {
@@ -247,7 +247,7 @@
           "nen": "Ask the team lead to settle who decides which part at the very start of the project."
         },
         "doi_tac": {
-          "y": "You easily disagree about where to grow, especially when choosing between quick profit and lasting value.",
+          "y": "You tend to disagree about where to grow, especially when choosing between quick profit and lasting value.",
           "nen": "Write into your agreement how to break a deadlock, for example by asking a mediator you both trust."
         },
         "sep": {
@@ -310,7 +310,7 @@
         },
         "ban_be": {
           "y": "Your friendship is ordinary; how close you get depends on shared interests.",
-          "nen": "Find a shared interest, like a sport or a favourite dish, as a reason to meet."
+          "nen": "Find a shared interest, like a sport or a favorite dish, as a reason to meet."
         },
         "dong_nghiep": {
           "y": "Working together has no particular snags and no special chemistry.",
@@ -371,7 +371,7 @@
     "cung_phi": {
       "hop": {
         "nguoi_yeu": {
-          "y": "You easily like the same kind of home, the same favourite coffee shops and the same seats.",
+          "y": "You tend to like the same kind of home, the same favorite coffee shops and the same seats.",
           "nen": "When you think about moving in together, a home direction that suits you both is usually easy to find."
         },
         "vo_chong": {
@@ -383,7 +383,7 @@
           "nen": "If you are thinking of renting together, you can easily find a place you both like."
         },
         "dong_nghiep": {
-          "y": "You easily agree on how to set up a shared workspace.",
+          "y": "You can easily agree on how to set up a shared workspace.",
           "nen": "When the team rearranges desks, put forward one plan together."
         },
         "doi_tac": {

@@ -221,7 +221,7 @@ export function Tarot() {
         <TieuDeMuc id="buoc-hoi" nho={c("hoi_bai.nho")} lon={c("hoi_bai.lon")} />
         {buoc !== "hoi" ? (
           <div className="glass flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl px-5 py-3 text-sm" data-testid="buoc-hoi-gon">
-            <p className="min-w-0 flex-1 text-fg-muted">
+            <p className="min-w-0 flex-1 basis-64 text-fg-muted">
               {cau.trim() ? <>{t("hoi_gon.ban_hoi")} <span className="text-fg">“{cau.trim()}”</span> · </> : null}{tb ? <>{t("hoi_gon.trai_bai")} <b className="text-fg">{tb.ngan}</b></> : null}
             </p>
             <Button variant="secondary" size="sm" onClick={lamLai} data-testid="nut-lam-lai"><RotateCcw aria-hidden /> {t("nut.hoi_khac")}</Button>

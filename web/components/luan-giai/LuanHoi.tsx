@@ -271,7 +271,7 @@ function DongMang({ ds, moDun, chuong }: { ds: NamMang[]; moDun: string; chuong:
       <div id={idKhung} aria-live="polite" className="mt-2 rounded-xl bg-surface/40 px-4 py-3 text-sm" data-testid="lh-nam-chi-tiet">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-semibold text-fg">{g.nam}</span>
-          <span className="text-xs text-fg-faint">{chu("lh.tuoi", { tuoi: String(g.tuoi) })}</span>
+          <span className="text-xs text-fg-faint">{chu(moDun === "battu" ? "lh.tuoi_tron" : "lh.tuoi", { tuoi: String(g.tuoi) })}</span>
           <span data-muc={g.muc} className="chip-muc rounded-full px-2 py-0 text-xs">{g.nhan_muc || nhanMuc[g.muc]}</span>
         </p>
         <p className="mt-1 leading-relaxed text-fg-muted">

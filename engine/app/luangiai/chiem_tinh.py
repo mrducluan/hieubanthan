@@ -274,8 +274,10 @@ def _noi_dien_ra(natal: dict, transit: dict, t: dict, ten_natal: str) -> dict | 
     if not natal.get("nha"):
         return None
     dinh = [n["kinh_do"] for n in natal["nha"]]
-    if t["natal"] in ("asc", "mc"):
-        so_goc = 1 if t["natal"] == "asc" else 10
+    if t["natal"] == "asc":
+        so_goc = 1
+    elif t["natal"] == "mc":                    # nhà Whole Sign: Thiên Đỉnh có thể rơi nhà 9 hoặc 11, không mặc định nhà 10
+        so_goc = ctl.nha_cua_kinh_do(natal["truc"]["mc"]["kinh_do"], dinh)
     elif t["natal"] in natal["thien_the"]:
         so_goc = ctl.nha_cua_kinh_do(natal["thien_the"][t["natal"]]["kinh_do"], dinh)
     else:

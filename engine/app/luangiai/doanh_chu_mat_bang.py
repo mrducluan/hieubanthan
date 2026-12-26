@@ -23,6 +23,7 @@ from app.calc import phongthuy as pt
 from app.config import hom_nay_vn
 from app.kb import ten as ten_kb
 from app.kb.nap import doc, nho
+from app.luangiai import lich_hien
 from app.luangiai.doanh_chu_ngay import ngay_tot
 
 LOAI_HINH = ("van_phong", "cua_hang", "quan_ca_phe", "xuong_kho")
@@ -312,7 +313,7 @@ def doi_khu_giu_yen(ngay_xem: dt.date | None = None, phuong_cua: str | None = No
     nay, giua_nay = khu(nam_nay)
     toi, giua_toi = khu(nam_toi)
     ds = lambda xs: ", ".join(x["phuong"] for x in xs)            # noqa: E731
-    loi = k["loi"].format(ngay=f"{lx.day}/{lx.month}/{lx.year}", nam=nam_toi, toi=ds(toi) or k["giua"], nay=ds(nay) or k["giua"])
+    loi = k["loi"].format(ngay=lich_hien.dmy(lx), nam=nam_toi, toi=ds(toi) or k["giua"], nay=ds(nay) or k["giua"])
     if giua_toi:
         loi += " " + k["giua_toi"]
     cua_toi = bool(phuong_cua) and phuong_cua in {x["phuong_ma"] for x in toi}

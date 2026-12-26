@@ -9,6 +9,7 @@ import Link from "@/components/khung/Lien";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { conToi, type NgayKM, type ViecKM } from "@/lib/ky-mon";
+import { LichGio } from "@/components/ky-mon/LichGio";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { chuKm } from "@/lib/chu/ky-mon";
 import { tenTheo } from "@/lib/ten-hien";
@@ -77,20 +78,20 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
       {n?.viec && dungViec && (
         n.viec.gio_tot.length > 0 ? (
           <ul className="mt-3 space-y-1.5 text-sm">
-            {n.viec.gio_tot.map((g) => <li key={g.luc}>{g.loi}{g.ban_dem ? <span className="text-fg-faint">{t.gio_dem}</span> : null}</li>)}
+            {n.viec.gio_tot.map((g) => <li key={g.luc}>{g.loi}{g.ban_dem ? <span className="text-fg-faint">{t.gio_dem}</span> : null}{utc !== null && <LichGio ngay={ngay} khung={g.khung} utc={utc} viec={t.viec[viec]} maViec={viec} phuong={tenTheo(n!.ten_hien, ngonNgu === "en")("huong", g.phuong)} loi={g.loi} />}</li>)}
           </ul>
         ) : <p className="mt-3 text-sm text-fg-muted">{n.viec.loi}</p>
       )}
       {n?.viec && dungViec && (n.viec.gio_vua?.length ?? 0) > 0 && (
         <div className="mt-3 text-sm text-fg-muted" data-testid="km-gio-vua">
           <p>{n.viec.loi_vua}</p>
-          <ul className="mt-1.5 space-y-1.5">{n.viec.gio_vua!.map((g) => <li key={g.luc}>{g.loi}</li>)}</ul>
+          <ul className="mt-1.5 space-y-1.5">{n.viec.gio_vua!.map((g) => <li key={g.luc}>{g.loi}{utc !== null && <LichGio ngay={ngay} khung={g.khung} utc={utc} viec={t.viec[viec]} maViec={viec} phuong={tenTheo(n!.ten_hien, ngonNgu === "en")("huong", g.phuong)} loi={g.loi} />}</li>)}</ul>
         </div>
       )}
       {n?.viec && dungViec && (n.viec.gio_sach?.length ?? 0) > 0 && (
         <div className="mt-3 text-sm text-fg-muted" data-testid="km-gio-sach">
           <p>{n.viec.loi_sach_gio}</p>
-          <ul className="mt-1.5 space-y-1.5">{n.viec.gio_sach!.map((g) => <li key={g.luc}>{g.loi}</li>)}</ul>
+          <ul className="mt-1.5 space-y-1.5">{n.viec.gio_sach!.map((g) => <li key={g.luc}>{g.loi}{utc !== null && <LichGio ngay={ngay} khung={g.khung} utc={utc} viec={t.viec[viec]} maViec={viec} loi={g.loi} />}</li>)}</ul>
         </div>
       )}
       {n?.viec?.ranh_gioi && <p className="mt-2 text-xs text-fg-faint">{n.viec.ranh_gioi}</p>}

@@ -458,6 +458,8 @@ def thuong(s: str) -> str:
     if not s:
         return s
     w = s.split()
+    if len(w) > 1 and w[1].startswith("(") and not _nn.la_viet():      # "Dui (The Joyous Lake)": tên quẻ, sao, cung
+        return s
     if len(w) > 1 and w[1][:1].isupper() and not w[1][:1].isdigit():
         return s
     return s[0].lower() + s[1:]
@@ -1329,6 +1331,11 @@ def que_mo(dq: dict | None, t: str, raw: str | None = None, moc: str | None = No
     from app.luangiai import kinhdich_doi_song as kd  # noqa: PLC0415
     dieu = dieu_hoi(t, raw, goc=goc)
     cd = dq.get("chu_de") or {}
+    ma_cd = (cd.get("ma") or "khac").removesuffix("_nam").removesuffix("_nu")
+    if ma_cd not in ("khac", "con_cai", "gia_dinh", "thi_cu", "suc_khoe") and str((dieu or {}).get("mang") or "").startswith("con"):
+        dieu = None         # "bán nhà để ở gần con gái": việc là bán nhà — không mở "Về con cái" rồi dặn chuyện nuôi con
+    if dieu and not _nn.la_viet() and ma_cd != "khac":
+        dieu = {**dieu, "nhan_en_thay": True}
     ten_cd = (L("hoi.kd.mo.viec_hoi", "việc bạn hỏi") if cd.get("ma") in (None, "khac")
               else L("hoi.kd.mo.chuyen", "chuyện {cd}", cd=thuong(cd["ten"].split(" (")[0])))
     kl = (dq.get("ket_luan") or "").split(": ", 1)[-1]
@@ -1368,7 +1375,7 @@ def que_mo(dq: dict | None, t: str, raw: str | None = None, moc: str | None = No
         phan.append(L("hoi.md.khong_dau_tu", KHONG_DAU_TU))
     if la_quyet_dinh(t):
         phan.append(L("hoi.kd.mo.khong_quyet", KHONG_QUYET_QUE))
-    dau = dau_cau(dieu, ten_cd, L("hoi.kd.mo.vao", "vào {moc}", moc=moc) if moc else None)
+    dau = dau_cau(None if (dieu or {}).get("nhan_en_thay") else dieu, ten_cd, L("hoi.kd.mo.vao", "vào {moc}", moc=moc) if moc else None)
     # CY-3: một điểm sáng từ chính lần gieo (hộp "Điểm đang có lợi" của gói đọc quẻ), rồi lời nhắc + việc của mảng
     sang = next((cau(h.get("noi_dung") or "") for h in dq.get("hop") or [] if h.get("loai") == "diem_manh" and h.get("noi_dung")), "")
     phan = hai_mat(phan, dieu, t, raw, sang=sang, goc=goc)
@@ -1401,7 +1408,7 @@ def _so_phan(m: dict) -> tuple[str, str, str] | None:
             return (f"với số chủ đạo {so}, {thuong(bo_dau_cham(m['cach_yeu']))}", m.get("dau_hieu_lech", ""),
                     f"nói rõ điều bạn cần: {thuong(bo_dau_cham(m['can_duoc']))}" if m.get("can_duoc") else "")
         dm = (m.get("diem_mu") or [""])[0]
-        return f"với số chủ đạo {so}, {thuong(bo_dau_cham(cau(m.get('chan_dung'))))}", dm, m.get("khi_cang_thang", "")
+        return f"với số chủ đạo {so}, {thuong(bo_dau_cham(cau(m.get('chan_dung'))))}", dm, ""   # nét khi căng thẳng không phải việc nên làm
     if l == "thu_thach":
         return (f"thử thách chính của bạn là số {m['so']} ({thuong(bo_dau_cham(m['mo_ta']))}): "
                 f"{thuong(bo_dau_cham(cau(m['y_nghia'])))}", "", m.get("cach_vuot", ""))

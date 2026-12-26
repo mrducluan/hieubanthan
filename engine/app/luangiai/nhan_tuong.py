@@ -400,8 +400,9 @@ def _chuong_tuong_la_so(nh: dict, battu: dict | None) -> dict:
         if not can:
             continue
         qh = [_quan_he_hanh(hanh_hinh, h) for h in can]
-        tot = "trung" if "trung" in qh else "sinh" if "sinh" in qh else "duoc_sinh" if "duoc_sinh" in qh else qh[0]
-        loi = {"trung": "la_so_trung", "sinh": "la_so_sinh", "duoc_sinh": "la_so_trung_tinh", "khac": "la_so_khac",
+        # cần nhiều hành: có hành trùng / sinh thì nói điều ấy; không thì hành KÌM nhau nói trước "không đụng nhau"
+        tot = next(x for x in ("trung", "sinh", "duoc_sinh", "khac", "bi_khac", "trung_tinh") if x in qh)
+        loi = {"trung": "la_so_trung", "sinh": "la_so_sinh", "duoc_sinh": "la_so_duoc_sinh", "khac": "la_so_khac",
                "bi_khac": "la_so_bi_khac", "trung_tinh": "la_so_trung_tinh"}[tot]
         can_hien = ", ".join(_tn.ten("hanh", h) for h in can)
         hinh_hien = _tn.ten("hanh", hanh_hinh)

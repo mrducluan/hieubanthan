@@ -122,7 +122,10 @@ QUY_TAC_EN: list[tuple[re.Pattern[str], str]] = [(re.compile(m), t) for m, t in 
     (r" — nháp AI chờ duyệt\.?", "."),
     (r" \((?:[\w.]+ — )?(?:nháp AI|AI draft)\)", ""),
     (r"\s*\((?:AI|editorial)?\s*drafts?(?:,\s*\d{4})?(?:,?\s*awaiting[^)]*)?\)", ""),
-    (r";\s*drafts?\s+awaiting[^.]*", ""),
+    (r";\s*(?:AI |editorial )?drafts?\s+awaiting[^.\"]*", ""),
+    # (kinhdich.hoi) nhãn nháp nội bộ nằm giữa câu
+    (r"are an editorial draft awaiting an expert's check", "are written by our editors"),
+    (r"\beditorial (translation|summary)\b", r"our \1"),
     # Lưới an toàn bản Anh: tên thư viện / bộ đối chiếu nội bộ → chữ tiếng Anh
     (r"(?<![\w\"])(?:library |software |thư viện |phần mềm )?iztro(?: \(MIT\))?(?![\w\"])", "chart engine"),
     (r"(?<![\w\"])(?:lasotuvi|TuViMCP|anko-ki-maya|aov\.cc)(?: \(MIT\))?(?![\w\"])", "reference source"),
@@ -143,6 +146,17 @@ _NGOAC_LONG = re.compile(r'\(([^()"\n]*?)\s*\(([^()"\n]*)\)([^()"\n]*)\)')
 _NGOAC_LIEN = re.compile(r'\(([^()"\n]*)\) \(([^()"\n]*)\)')
 
 
+# Bản Anh (chính tả Mỹ): ngày đủ năm viết kiểu Việt "4/2/2027" sẽ bị đọc thành 2 tháng 4 → "Feb 4, 2027". Lưới an toàn cho
+# mọi chỗ ghép ngày trong RULES / bảng số liệu; ngày KHÔNG có năm không đoán ở đây (trùng dạng "13/4" của số nợ nghiệp).
+_NGAY_DU = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})/((?:19|20)\d{2})(?![\d/])")
+_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _ngay_en(m: re.Match[str]) -> str:
+    ngay, thang = int(m.group(1)), int(m.group(2))
+    return f"{_THANG_EN[thang - 1]} {ngay}, {m.group(3)}" if 1 <= thang <= 12 and 1 <= ngay <= 31 else m.group(0)
+
+
 def _gon_ngoac(van_ban: str) -> str:
     for _ in range(3):
         moi = _NGOAC_LONG.sub(lambda m: f"({m.group(1)}, {m.group(2)}{m.group(3)})", van_ban)
@@ -161,6 +175,7 @@ def loc(van_ban: str) -> str:
         for mau, thay in QUY_TAC_EN:
             van_ban = mau.sub(thay, van_ban)
         van_ban = _gon_ngoac(van_ban)
+        van_ban = _NGAY_DU.sub(_ngay_en, van_ban)
     # DT-1: chữ dị thể / kiêng huý của bản Tứ khố (khối mở rộng B+, phông không có) → chữ chuẩn khi trả ra người đọc.
     return chu_di_the.hien(van_ban)
 

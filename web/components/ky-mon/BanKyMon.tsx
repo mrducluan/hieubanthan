@@ -5,6 +5,7 @@ import { kemNgonNgu } from "@/lib/sao-client";
 // bấm một khung giờ → xin engine bàn của giờ ấy. Không tên, không ngày sinh; không lưu gì.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LaBanKyMonSvg } from "@/components/ky-mon/LaBanKyMonSvg";
+import { LichGio } from "@/components/ky-mon/LichGio";
 import { LuoiHuongGio } from "@/components/ky-mon/LuoiHuongGio";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
@@ -277,7 +278,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={g.luc}>
                         <button type="button" className="text-left underline decoration-gold/50 underline-offset-4 hover:text-gold"
                           onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_tot" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
-                          {g.loi}</button>{g.ban_dem ? <span className="text-fg-faint">{t.gio_dem}</span> : null}
+                          {g.loi}</button>{g.ban_dem ? <span className="text-fg-faint">{t.gio_dem}</span> : null}{chonViec && !ban.gio_mat_troi && <LichGio ngay={ngay.ngay} khung={g.khung} utc={tc.utc} viec={d.viec!.ten} maViec={chonViec} phuong={ten("huong", g.phuong)} loi={g.loi} />}
                       </li>
                     ))}
                   </ul>
@@ -292,7 +293,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={g.luc}>
                         <button type="button" className="text-left underline decoration-line underline-offset-4 hover:text-gold"
                           onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_vua" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
-                          {g.loi}</button>
+                          {g.loi}</button>{chonViec && !ban.gio_mat_troi && <LichGio ngay={ngay.ngay} khung={g.khung} utc={tc.utc} viec={d.viec!.ten} maViec={chonViec} phuong={ten("huong", g.phuong)} loi={g.loi} />}
                       </li>
                     ))}
                   </ul>
@@ -306,7 +307,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={g.luc}>
                         <button type="button" className="text-left underline decoration-line underline-offset-4 hover:text-gold"
                           onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: "gio_sach" }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}>
-                          {g.loi}</button>
+                          {g.loi}</button>{chonViec && !ban.gio_mat_troi && <LichGio ngay={ngay.ngay} khung={g.khung} utc={tc.utc} viec={d.viec!.ten} maViec={chonViec} loi={g.loi} />}
                       </li>
                     ))}
                   </ul>
@@ -379,7 +380,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 <button type="button" aria-current={dang ? "time" : undefined} data-muc={g.muc}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: g.muc }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}
                   className={cn("w-full rounded-xl border p-2.5 text-left text-sm transition", MAU[g.muc].o, dang && "ring-2 ring-gold")}>
-                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi)}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi).replace(/ \(.*\)$/, "")}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
                   <span className={cn("mt-1 block text-xs leading-snug", MAU[g.muc].chu)}>
                     {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(", ") : g.luu_y[0] ?? g.muc_nhan}
                   </span>

@@ -19,6 +19,7 @@ from app.kb.loi import L, danh_sach
 CHUONG_BO = frozenset({"su_nghiep", "hoc_tap"})
 MANG_BO = frozenset({"cong_viec"})
 NGUOI_BO = frozenset({"sep"})
+DAN_GIAN_BO = frozenset({"truoc_cuoi", "cuoi_muon", "hai_le", "cau_duyen", "ban_khoan", "cha_me_nuoi"})
 CHUONG_UU_TIEN = ("tong_quan", "gia_dinh", "an_nhan", "tinh_cam")      # "Điều quan trọng nhất"
 
 
@@ -177,6 +178,9 @@ def _luan_hoi(lh: dict, khoa: tuple) -> None:
         for n in lh["nguoi"]:
             _nguoi(n)
     g = lh.get("hoa_giai") or {}
+    if isinstance(g.get("dan_gian"), list):          # tập quán chuyện cưới xin, nuôi con nhỏ không còn hợp tuổi này
+        from app.luangiai.hoan_canh import _ma_dan_gian  # noqa: PLC0415
+        g["dan_gian"] = [x for x in g["dan_gian"] if _ma_dan_gian().get(x.get("loi", "")) not in DAN_GIAN_BO]
     for k, ds in g.items():
         if isinstance(ds, list):
             g[k] = [y for i, x in enumerate(ds) if (y := _muc(x)) and not _q(khoa + ("hg", k, i), False)]

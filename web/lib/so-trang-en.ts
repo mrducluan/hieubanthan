@@ -282,12 +282,12 @@ export const SO_TRANG_EN: Readonly<Record<string, TrangCongCuEn>> = {
       doan: [
         "Numerology turns the letters of your name and the digits of your birth date into a few core numbers. The Life Path comes from your birth date; Expression, Soul Urge and Personality come from your name. Every number here comes with the sum that produced it, so you can check it yourself.",
         "Each core number is a set of tendencies, not a verdict: you get its strengths, its blind spots and a short checklist to tick the traits that fit you. The portrait reads your Life Path through love, work and turning points, with a personal layer from your other numbers.",
-        "There are two common ways to add the Life Path (reducing each part first, or adding every digit at once); for some dates they give different numbers, and the page shows both. You can also switch to the Phillips school (Ruling Number and 4 Pyramids) and compare the two. The reading is cultural reference, not a prediction.",
+        "There are two common ways to add the Life Path (reducing each part first, or adding every digit at once); for some dates they give different numbers, and the page shows both. You can also switch between the Phillips school (Ruling Number and 4 Pyramids) and the Pythagorean one and compare the two. The reading is cultural reference, not a prediction.",
       ],
       hoi_dap_tieu_de: "Questions people ask",
       hoi_dap: [
         { hoi: "Is it free?", dap: "Yes. The numerology reading in English is free and needs no account." },
-        { hoi: "Which numerology is this?", dap: "Pythagorean numerology by default — letters A–Z map to 1–9 and master numbers 11, 22 and 33 are kept — with David A. Phillips’s Ruling Number and 4 Pyramids as a second school." },
+        { hoi: "Which numerology is this?", dap: "Two schools, one page. It opens with David A. Phillips’s method (your Ruling Number and the 4 Pyramids), and you can switch to classic Pythagorean numerology, where letters A–Z map to 1–9 and the master numbers 11, 22 and 33 are kept." },
         { hoi: "How do the Pythagorean and Phillips schools differ?", dap: "Both use the Pythagorean letter table for names, but Phillips puts the weight on the birth chart, the arrows of personality and the 4 Pyramids (the peaks of a life), and reads a Ruling Number from 2 to 11 and 22/4. The page lets you switch between the two to compare." },
         { hoi: "Why are there two ways to add my Life Path?", dap: "Western books reduce the day, month and year separately before adding; many sites add every digit at once. For some dates the two give different numbers, so you choose and the page shows both." },
         { hoi: "Does it predict anything?", dap: "No. Each number comes with a shadow side and a question to test whether it fits you. Personal years are a rhythm to compare with your life, not a forecast." },

@@ -21,6 +21,8 @@ export function ONoiSinhGon({ id, nhan, giaTri, doi, en, lopO = "h-10", lopNhan 
   lopNhan?: string;
 }) {
   const { tinh, loi, thuLai } = useDanhSachTinh();
+  // Bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố, không bắt chọn trong danh sách tỉnh trước.
+  const tinhHien = giaTri.tinh || (en ? NUOC_NGOAI : "");
   const tinhChon = tinh?.find((t) => t.ma === giaTri.tinh);
   return (
     <div className="space-y-2">
@@ -28,13 +30,13 @@ export function ONoiSinhGon({ id, nhan, giaTri, doi, en, lopO = "h-10", lopNhan 
       <select
         id={`${id}-tinh`}
         data-testid={`${id}-chon-noi`}
-        value={giaTri.tinh}
+        value={tinhHien}
         onChange={(e) => doi({ ...NOI_TRONG, tinh: e.target.value })}
         disabled={!tinh && !loi}
         className={`${lopO} w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg`}
       >
-        <option value="">{tinh ? (en ? "Select birthplace" : "Chọn nơi sinh") : (en ? "Loading…" : "Đang tải…")}</option>
-        <option value={NUOC_NGOAI}>{en ? "Born outside Vietnam" : "Sinh ở nước ngoài"}</option>
+        <option value="">{tinh ? (en ? "Not given" : "Chọn nơi sinh") : (en ? "Loading…" : "Đang tải…")}</option>
+        <option value={NUOC_NGOAI}>{en ? "Outside Vietnam (any city)" : "Sinh ở nước ngoài"}</option>
         {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
       </select>
       {loi && (
@@ -42,8 +44,8 @@ export function ONoiSinhGon({ id, nhan, giaTri, doi, en, lopO = "h-10", lopNhan 
           {loi} {en ? "Retry" : "Thử lại"}
         </button>
       )}
-      {giaTri.tinh === NUOC_NGOAI && (
-        <ChonNuocThanhPho id={id} giaTri={giaTri.ngoai} doi={(ma) => doi({ ...giaTri, ngoai: ma })} />
+      {tinhHien === NUOC_NGOAI && (
+        <ChonNuocThanhPho id={id} giaTri={giaTri.ngoai} doi={(ma) => doi({ ...giaTri, tinh: NUOC_NGOAI, ngoai: ma })} />
       )}
       {tinhChon && tinhChon.vung === null && (
         <select

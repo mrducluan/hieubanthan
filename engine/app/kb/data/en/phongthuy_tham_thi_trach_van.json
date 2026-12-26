@@ -12,40 +12,40 @@
   },
   "quy_tac": [
     {
-      "ten": "Four Natal Mountain-Facing Structures",
-      "nghia_doi_thuong": "Each Period chart falls into one of four mountain-facing balances guiding how rooms and entrances work together.",
-      "mat_tich_cuc": "A Prosperous Mountain, Prosperous Facing chart balances settled living and outside opportunity well only when the back is truly solid and the front truly open.",
-      "mat_tieu_cuc_can_chu_y": "Reversed or double-star structures benefit from thoughtful interior layout rather than forcing exterior changes."
+      "ten": "The four mountain–facing patterns",
+      "nghia_doi_thuong": "Knowing which of the four patterns your home has tells you which side to keep solid and quiet and which to open up.",
+      "mat_tich_cuc": "When the pattern is Prosperous Mountain, Prosperous Facing and the back really is solid and the front really is open, the home balances rest and opportunity well.",
+      "mat_tieu_cuc_can_chu_y": "If the pattern is reversed or both stars sit on one side, there is no need to move: keep noisy areas away from quiet ones, and put the desk and bed on sides with a strong or rising star."
     },
     {
-      "ten": "Castle Gate Auxiliary Airflow",
-      "nghia_doi_thuong": "An adjacent sector holding Period-timely stars can serve as a helpful secondary opening.",
-      "mat_tich_cuc": "When the palace beside the door forms a timely City Gate and has open space, a path or light, the home gains an extra spot that supports the main facing.",
-      "mat_tieu_cuc_can_chu_y": "Only apply when an actual side door, corridor, or open space exists there."
+      "ten": "The City Gate: a helpful second opening",
+      "nghia_doi_thuong": "A window, balcony or open spot on the City Gate side, next to the front, can let more air into the whole home.",
+      "mat_tich_cuc": "When the side next to the front is a timely City Gate and has open space, a path or light, the home gains an extra spot that supports the main facing.",
+      "mat_tieu_cuc_can_chu_y": "It only counts if that side is actually open. If it is walled in or dark, don't knock through; just keep it clean and lit."
     },
     {
-      "ten": "Sum-of-Ten and Three-Pattern Charts",
-      "nghia_doi_thuong": "Special whole-house star harmonies keep energy flowing smoothly across rooms.",
-      "mat_tich_cuc": "Naturally supportive flow across living and work zones.",
-      "mat_tieu_cuc_can_chu_y": "Keep central walkways open so circulation is not blocked."
+      "ten": "Sum-of-ten and three-string charts",
+      "nghia_doi_thuong": "In these charts the stars link up across the whole home; keep hallways clear to make the most of it.",
+      "mat_tich_cuc": "The rooms tend to work together, which softens clashes between one side and another.",
+      "mat_tieu_cuc_can_chu_y": "It still depends on a tidy home and clear walkways; boxed-in rooms lose most of the benefit."
     },
     {
-      "ten": "Boundary Bearing Verification (Ti Gua)",
-      "nghia_doi_thuong": "If the facing sits right on the border between two mountains, re-measure several times away from steel, motorbikes and appliances before renovating.",
-      "mat_tich_cuc": "Accurate measurement prevents applying the wrong natal chart.",
-      "mat_tieu_cuc_can_chu_y": "Re-measure away from metal frames before making major renovation plans."
+      "ten": "When the facing is close to a border (Ti Gua)",
+      "nghia_doi_thuong": "If the facing sits right on the border between two mountains, re-measure several times away from steel, vehicles and appliances before renovating.",
+      "mat_tich_cuc": "A careful reading outdoors tells you which chart applies, so you choose rooms correctly from the start.",
+      "mat_tieu_cuc_can_chu_y": "Near a border the chart can switch to a replacement chart and change how some sides read; measure at three spots before any major renovation."
     },
     {
-      "ten": "Double-Trigger 2-5 Overlap at Entrance",
-      "nghia_doi_thuong": "When annual 5 or 2 overlaps natal 2-5 stars at the main door, keeping the entrance calm and clutter-free is top priority.",
-      "mat_tich_cuc": "Early maintenance and quiet routines easily keep daily life steady.",
-      "mat_tieu_cuc_can_chu_y": "When the door palace already holds the 2–5 pair and the year's 5 or 2 flies in again, small drawn-out snags in health or work come more easily if you dig or alter the door; keep this area undisturbed for the year."
+      "ten": "Stars 2 and 5 doubling up at the front door",
+      "nghia_doi_thuong": "In a year when star 5 or 2 returns to a front door that already holds the 2–5 pair, don't knock through or alter the door; keep the entrance softly lit and clear.",
+      "mat_tich_cuc": "Spotting it early is most of the work: lighten the schedule, keep up regular checkups and keep the home tidy and bright.",
+      "mat_tieu_cuc_can_chu_y": "When the front door side already holds the 2–5 pair and the year's 5 or 2 flies in again, small, drawn-out snags in health or work are more likely if you dig or alter the door; keep this area undisturbed for the year."
     },
     {
-      "ten": "Monthly Five Yellow or Two Black at Kitchen",
-      "nghia_doi_thuong": "When monthly 5 or 2 visits the kitchen sector, pay extra care to stove, fire, and food hygiene.",
-      "mat_tich_cuc": "Keeping the kitchen clean and well-ventilated maintains smooth household rhythm.",
-      "mat_tieu_cuc_can_chu_y": "Double-check gas, electrical outlets, and avoid noisy kitchen repairs this solar month."
+      "ten": "Monthly star 5 or 2 on the kitchen side",
+      "nghia_doi_thuong": "In a month when star 5 or 2 reaches the kitchen, avoid major repairs there, keep the stove clean and dry, and eat well.",
+      "mat_tich_cuc": "Knowing the month in advance gives you time to clean the range hood, check wiring and plumbing, and keep regular meals.",
+      "mat_tieu_cuc_can_chu_y": "Not a month for drilling or refitting the kitchen, or for letting the cooking area stay damp or greasy; mind food hygiene."
     }
   ]
 }

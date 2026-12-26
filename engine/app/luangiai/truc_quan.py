@@ -481,10 +481,12 @@ def thanso(goi: dict) -> list[dict]:
             so.append({"nhan": L(f"hoi.tq.ts.vt.{m['vi_tri']}", _TEN_SO[m["vi_tri"]]), "gia_tri": m["so"],
                        "chu_thich": m.get("ten_linh_vuc") or "", "_goc": 0})
         elif m["loai"] == "thang_ca_nhan":
-            so.append({"nhan": L("hoi.tq.ts.thang", "Tháng {t}", t=m["thang"]), "gia_tri": m["so"],
+            so.append({"nhan": (L("hoi.tq.ts.thang", "Tháng {t}", t=m["thang"]) if m.get("thang")
+                                else L("hoi.tq.ts.thang_ca_nhan", "Tháng cá nhân")), "gia_tri": m["so"],
                        "chu_thich": m.get("chu_de") or "", "_goc": 1})
         elif m["loai"] == "dinh_cao" and m.get("hien_tai"):
-            so.append({"nhan": L("hoi.tq.ts.chang", "Chặng {a}–{b} tuổi", a=m["tu_tuoi"], b=m["den_tuoi"]), "gia_tri": m["so"],
+            so.append({"nhan": (L("hoi.tq.ts.chang", "Chặng {a}–{b} tuổi", a=m["tu_tuoi"], b=m["den_tuoi"]) if m["den_tuoi"] is not None
+                                 else L("hoi.tq.ts.chang_cuoi", "Từ {a} tuổi", a=m["tu_tuoi"])), "gia_tri": m["so"],
                        "chu_thich": m.get("chu_de") or "", "_goc": 1})
     so.sort(key=lambda s: s["_goc"])   # số gốc của người hỏi đứng trước nhịp thời gian
     for i, s in enumerate(so):

@@ -1,6 +1,7 @@
 "use client";
 // PT-HK — Huyền Không phi tinh: nhập năm xây + toạ sơn (hoặc độ la bàn) → hạ quái bàn 3×3 (Nam ở trên).
 // Mỗi cung: sơn tinh (trái) · hướng tinh (phải) · vận tinh (giữa dưới) · lưu niên (góc). Engine tính hết.
+import { ngayNgan } from "@/lib/dinh-dang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -409,7 +410,7 @@ export function HuyenKhong() {
                         if (!o) return null;
                         return (
                           <li key={`${th.nam}-${th.thang}`} data-muc={o.muc} className="chip-muc rounded-lg px-2.5 py-1.5 text-xs">
-                            <span className="font-semibold">{t("hk.thang_dong", { thang: tn("chi", th.chi_thang), ngay: `${Number(th.tu_ngay.slice(8, 10))}/${Number(th.tu_ngay.slice(5, 7))}`, muc: o.nhan_muc })}</span>
+                            <span className="font-semibold">{t("hk.thang_dong", { thang: tn("chi", th.chi_thang), ngay: ngayNgan(th.tu_ngay, en), muc: o.nhan_muc })}</span>
                             <span className="opacity-80"> · {o.y}</span>
                           </li>
                         );

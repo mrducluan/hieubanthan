@@ -124,7 +124,7 @@ export function BaiDaLuu() {
         {dangMo && <KhungTai dong={4} />}
         {loiBai && <p role="alert" className="text-sm text-fg-muted">{loiBai}</p>}
         {bai && (laBaoCaoDoiSong(bai.noi_dung)
-          ? <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? (en ? "saved reading" : "đã lưu")} />
+          ? <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? (en ? "saved" : "đã lưu")} />
           : laHoiDap(bai.noi_dung) ? <HoiDapDaLuu nd={bai.noi_dung} nhanBanHoi={c("bl.ban_hoi")} /> : <BaiCu noiDung={bai.noi_dung} />)}
       </div>
     );

@@ -5,64 +5,64 @@
  "source_id": "bien_tap_chiem_tinh_2026",
  "school_id": "chiem_tinh_tay",
  "tieu_de_khoi": "What stands out in your birth chart",
- "dan_khoi": "A few features that set your chart apart, from the clearest down. These describe character and habits, not predictions of events.",
+ "dan_khoi": "The features that set your chart apart, clearest first. They describe character and habits; they do not predict events.",
  "vai_truc": {
   "asc": "how you enter new places and how people see you at first",
   "mc": "career direction and your public role"
  },
  "chu_tinh": {
-  "tieu_de": "{ht} leads the whole chart",
-  "loi": "{ht} rules your {cung_moc} Ascendant, so its tone colours every other part of the chart. {y} {ht} sits in {cung}, house {nha}: your life often turns around {linh_vuc}.",
-  "loi_khong_nha": "{ht} rules your {cung_moc} Ascendant, so its tone colours every other part of the chart. {y} {ht} sits in {cung}.",
+  "tieu_de": "Your chart ruler: {ht}",
+  "loi": "{ht} is the ruler of {cung_moc}, your Rising sign, so it sets the tone for the rest of the chart. {y} It sits in {cung}, house {nha}, so your life often turns around this area: {linh_vuc}.",
+  "loi_khong_nha": "{ht} is the ruler of {cung_moc}, your Rising sign, so it sets the tone for the rest of the chart. {y} It sits in {cung}.",
   "can_cu": "The traditional ruler of {cung_moc} is {ht} (Ptolemy's table of domiciles); {ht} is in {cung}{pg}.",
   "theo_ht": {
    "mat_troi": {
-    "y": "You live by the sense that you are doing something meaningful and being yourself.",
+    "y": "You need to feel that what you do matters and that you can be yourself while doing it.",
     "viec": "Each quarter, ask yourself whether the work you are doing is still work you chose.",
-    "nen_de_y": "When work stops feeling meaningful you can lose your spark fast; keep a few small tasks you do out of duty, not inspiration."
+    "nen_de_y": "When work stops feeling meaningful you can lose your spark fast; keep a few small tasks going out of plain duty."
    },
    "mat_trang": {
-    "y": "You follow your feelings and your need for safety more than people realise.",
-    "viec": "Before a big decision, sleep on it so the feelings can settle.",
-    "nen_de_y": "Swings in mood can drag decisions along; finalise big ones only when you feel settled."
+    "y": "You follow your feelings and your need for safety more than people realize.",
+    "viec": "Before a big decision, sleep on it.",
+    "nen_de_y": "Mood swings can carry your decisions with them; settle the big ones only when you feel calm."
    },
    "thuy_tinh": {
     "y": "You understand life through words, questions and exchange; your mind is your main tool.",
     "viec": "Write a few lines of your thoughts each day; writing shows you more than thinking alone.",
-    "nen_de_y": "Thinking a lot can turn into never acting; set a limit for each round of weighing things up."
+    "nen_de_y": "Thinking can take the place of acting; give yourself a time limit for each decision."
    },
    "kim_tinh": {
-    "y": "You lean towards harmony, beauty and easy relationships with others.",
+    "y": "You lean toward harmony, beauty and easy relationships.",
     "viec": "When choosing between keeping the peace and telling the truth, try the truth in a gentle voice.",
-    "nen_de_y": "Wanting harmony can make you avoid hard conversations; still raise what needs clearing early."
+    "nen_de_y": "Wanting harmony can make you avoid hard conversations; raise what needs clearing up early."
    },
    "hoa_tinh": {
-    "y": "You live through action, need a goal to pour energy into and do not shy away from friction.",
+    "y": "You live through action. You need a goal to pour energy into, and friction does not scare you.",
     "viec": "Always keep one clear physical or work goal so your drive has somewhere to go.",
     "nen_de_y": "Too much drive can clash with people and drain you; rest between pushes."
    },
    "moc_tinh": {
-    "y": "You tend to expand, keep learning, trust in good outcomes and be generous with others.",
+    "y": "You keep learning and reaching further, expect things to turn out well and are generous with others.",
     "viec": "Each time you want to open something new, check whether the old thing is finished.",
-    "nen_de_y": "You promise widely and take on a lot; choose fewer things and finish them."
+    "nen_de_y": "You promise easily and take on a lot; choose fewer things and finish them."
    },
    "tho_tinh": {
     "y": "You play the long game, take responsibility seriously and grow steadier over time.",
     "viec": "Set small milestones so you can see your progress, not only the distant goal.",
-    "nen_de_y": "You can be hard on yourself and slow to enjoy; acknowledge each small step you have made."
+    "nen_de_y": "You can be hard on yourself and slow to enjoy what you have done; give yourself credit for each small step."
    }
   }
  },
  "cum_sao": {
   "tieu_de": "Many planets gathered in {cung}",
-  "loi": "{so} planets ({ds}) sit together in {cung}{o_nha}. This part of your life gets a lot of your energy. {y}",
-  "o_nha": ", house {nha}, the area of {linh_vuc}",
+  "loi": "You have {so} planets together in {cung} ({ds}){o_nha}. This part of your life gets a lot of your energy. {y}",
+  "o_nha": ", in house {nha}: {linh_vuc}",
   "can_cu": "Stellium: {so} of the 10 main planets in {cung}.",
   "theo_nguyen_to": {
    "lua": {
     "y": "Here you are eager, want to act now and think big.",
     "viec": "Pick one task in this area and see it through before opening another.",
-    "nen_de_y": "So much force in one place can make you hasty and neglect other parts of life."
+    "nen_de_y": "So much force in one place can make you hasty, and other parts of life get neglected."
    },
    "dat": {
     "y": "Here you are practical and patient and want results you can hold.",
@@ -77,13 +77,13 @@
    "nuoc": {
     "y": "Here you are sensitive, invest a lot of feeling and remember for a long time.",
     "viec": "Have one trusted person to talk to about this area when it weighs on you.",
-    "nen_de_y": "Investing so much feeling here can make you hold on long and get hurt more easily."
+    "nen_de_y": "With so much feeling in one place, you may hold on too long and get hurt more easily."
    }
   },
   "o_nha_ngan": ", house {nha}"
  },
  "nguyen_to": {
-  "tieu_de_troi": "Strongly tilted towards {ten}",
+  "tieu_de_troi": "Strong in {ten}",
   "tieu_de_thieu": "No {ten} at all",
   "tieu_de_ca_hai": "Plenty of {troi}, no {thieu}",
   "can_cu": "The 10 main planets by element: Fire {lua}, Earth {dat}, Air {khi}, Water {nuoc}.",
@@ -105,12 +105,12 @@
     "nen_de_y": "You can be rigid and reluctant to try what is not yet certain."
    },
    "khi": {
-    "y": "Half the chart or more is in Air signs: you live through ideas, conversation and relationships.",
+    "y": "Half the chart or more is in Air signs: you live for ideas, conversation and company.",
     "viec": "Each week, pick one idea and turn it into real work.",
-    "nen_de_y": "You can live in your head more than in reality, overlooking your own and others' feelings."
+    "nen_de_y": "You can live in your head and miss what you or other people are feeling."
    },
    "nuoc": {
-    "y": "Half the chart or more is in Water signs: you live by feel, read people well and bond deeply.",
+    "y": "Half the chart or more is in Water signs: you go by feel, read people well and bond deeply.",
     "viec": "Keep a fixed daily routine so feelings do not pull the whole day off course.",
     "nen_de_y": "You can absorb others' emotions and tire yourself out with worry."
    }
@@ -122,25 +122,25 @@
     "diem_sang": "On the plus side, you are rarely impulsive and weigh things before acting."
    },
    "dat": {
-    "y": "No planets in Earth signs: money, paperwork and steady routines may be what you tend to forget.",
+    "y": "No planets in Earth signs: money, paperwork and routines are the things you tend to forget.",
     "viec": "Set reminders for recurring tasks: bills, documents, sleep.",
     "diem_sang": "On the plus side, you are not boxed in and readily find unusual ways of doing things."
    },
    "khi": {
     "y": "No planets in Air signs: you may find it hard to say what you think or to step back and see things objectively.",
     "viec": "When confused, write both sides of the issue on paper before deciding.",
-    "diem_sang": "On the plus side, you live true to what you feel and act rather than talk."
+    "diem_sang": "On the plus side, you act on what you feel instead of talking about it."
    },
    "nuoc": {
     "y": "No planets in Water signs: you may find it hard to name your own feelings and other people's.",
     "viec": "Each evening ask yourself one question: how did I feel today, and why.",
-    "diem_sang": "On the plus side, you stay calm and decide objectively when others are shaken."
+    "diem_sang": "On the plus side, you stay calm and think clearly when others are shaken."
    }
   }
  },
  "pham_chat": {
-  "tieu_de_troi": "Mostly {ten}",
-  "tieu_de_thieu": "Little that is {ten}",
+  "tieu_de_troi": "Strongly {ten}",
+  "tieu_de_thieu": "Not much {ten} energy",
   "can_cu": "The 10 main planets by mode: Cardinal {thong_linh}, Fixed {kien_dinh}, Mutable {linh_hoat}.",
   "ten": {
    "thong_linh": "cardinal",
@@ -154,7 +154,7 @@
     "nen_de_y": "You can start many things at once and leave them unfinished."
    },
    "kien_dinh": {
-    "y": "You are good at holding a rhythm, sticking with something for the long haul and not giving up easily.",
+    "y": "You are good at keeping a steady pace, sticking with things for the long haul and not giving up.",
     "viec": "Each year, review whether an old habit still fits.",
     "nen_de_y": "You can cling to old ways after circumstances have changed."
    },
@@ -183,21 +183,21 @@
   }
  },
  "goc_sat": {
-  "tieu_de": "{a} and {b} almost exactly in aspect",
-  "loi": "{a} ({vai_a}) and {b} ({vai_b}) form a {loai} only {orb}° from exact, tighter than most other aspects, so this trait shows clearly. {cach_doc}",
+  "tieu_de": "{a} and {b}: an almost exact aspect",
+  "loi": "{a}: {vai_a}. {b}: {vai_b}. The {loai} between them is only {orb}° from exact, so this trait shows clearly. {cach_doc}",
   "can_cu": "{a} {loai} {b}, {orb}° from exact (tight aspect under 2°).",
   "viec": {
-   "hoi_tu": "Notice that these two needs always travel together in you, and use them for the same task.",
+   "hoi_tu": "These two needs always show up together in you, so give them the same task.",
    "thuan_nhip": "Put this ease to work on a goal with a clear target rather than letting it drift.",
    "co_xat_truong_thanh": "When these two needs pull against each other, give each its own slot in the week."
   }
  },
  "hanh_tinh_manh": {
   "tieu_de": "{ht} is a strength you can use easily",
-  "loi": "{ht} in {cung}: {pg}{o_nha}. The part of you tied to {vai} is where you work most naturally.",
-  "o_nha": ", and in house {nha}, an angular house, so it shows clearly to others",
+  "loi": "{ht} is in {cung} — {pg}{o_nha}. What it covers comes most naturally to you: {vai}.",
+  "o_nha": ", in house {nha}, an angular house, so other people notice it",
   "can_cu": "{ht} in {cung}: {pg} in Ptolemy's table{nha}.",
   "viec": "When a task is hard, start from this strength before moving to the weaker parts.",
-  "nen_de_y": "An easy strength can also become a rut; notice the other parts of you that rarely get used."
+  "nen_de_y": "An easy strength can become a rut; notice which other sides of you rarely get used."
  }
 }

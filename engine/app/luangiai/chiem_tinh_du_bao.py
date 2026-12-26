@@ -177,7 +177,7 @@ def doc_du_bao(
         for c in cham:                                     # 1. mốc chạm đúng của hành tinh chậm
             if cd in c["chu_de"] and th in c["thang"]:
                 loai = _loai_cham(c)
-                ngay = ", ".join(_ngay_ngan(n) for n in c["ngay"] if n.startswith(th))
+                ngay = ", ".join(dict.fromkeys(_ngay_ngan(n) for n in c["ngay"] if n.startswith(th)))
                 ten_loai = c["ten_loai"].split(" (")[0].lower()
                 mo_dau = (khuon["cham"] if c["y_diem"] else khuon["cham_tron"]).format(
                     tr=c["ten_transit"], loai=ten_loai, na=c["ten_natal"], ngay=ngay, y_diem=c["y_diem"])

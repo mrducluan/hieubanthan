@@ -203,7 +203,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
           )}
         </div>
       </div>
-      <BaoCaoDoiSongView bc={bc} ten={ten} nhan={t("bc.nhan")}
+      <BaoCaoDoiSongView bc={bc} ten={en ? "face" : ten} nhan={t("bc.nhan")}
         hanhDong={<Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {t("bc.in")}</Button>}
         chanTrang={chanTrang} />
       {/* SX-C: câu sách tướng xưa gắn với đúng các nét đã chọn (engine chọn + đã nói giảm; web chỉ hiển thị). */}

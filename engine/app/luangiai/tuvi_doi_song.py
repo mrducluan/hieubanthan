@@ -28,7 +28,7 @@ from app.calc import tuvi_phi_hoa as phi_calc
 from app.kb import tuvi_doi_song_kb as kb
 from app.kb import tuvi_kb
 from app.kb import ten as _tk
-from app.kb.loi import L
+from app.kb.loi import L, danh_sach
 from app.luangiai import tuvi_nhip_3_thang as nhip3
 from app.luangiai import tuvi_phi_hoa as phl
 from app.luangiai import loi_cao_tuoi, loi_tre, tuvi_sao_luu as tvsl
@@ -789,7 +789,8 @@ def _chuong_suc_khoe(cc: dict, hoc: tuple, ls: dict | None = None, nam_am_xem: i
     # Tóm tắt nêu đúng chỗ nên giữ của LÁ NÀY (bộ phận sách xưa gắn với sao ở Tật Ách, không có thì sao ở Mệnh)
     bp = next((((kb.suc_khoe(s_["ten"]) or {}).get("bo_phan") or "") for s_, _ in nguon
                if (kb.suc_khoe(s_["ten"]) or {}).get("bo_phan")), "")
-    bp = ", ".join(p.strip() for p in re.split(r",| và | and ", bp)[:2] if p.strip())
+    ds_bp = [p.strip() for p in re.split(r",| và | and ", bp)[:2] if p.strip()]
+    bp = ", ".join(ds_bp) if ngon_ngu.la_viet() else danh_sach(ds_bp)
     cho = L("tvds.sk.cho", f"; chỗ nên giữ kỹ nhất là {bp}", bp=bp) if bp else ""
     nhip = L(f"tvds.sk.nhip.{x['muc']}", {"thuan": f"Sức của bạn khá bền{cho}.",
                                           "can_bang": f"Sức của bạn lên xuống theo nếp ăn ngủ{cho}.",

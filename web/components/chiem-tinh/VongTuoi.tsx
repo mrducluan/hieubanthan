@@ -5,6 +5,7 @@
 import { HaiVe, ViecLam } from "@/components/chiem-tinh/KhungTransit";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import { NhacToi } from "@/components/khung/NhacToi";
+import { NutLich } from "@/components/khung/NutLich";
 import { muiGioMay } from "@/lib/mui-gio-may";
 
 export interface MotVongTuoi {
@@ -18,7 +19,7 @@ export function ngayCuaMoc(iso: string, en: boolean, tz: string | null): [string
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return ["", ""];
   const z = tz || "Asia/Ho_Chi_Minh";
-  const hien = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { timeZone: z, day: "numeric", month: en ? "long" : "numeric", year: "numeric" }).format(d);
+  const hien = new Intl.DateTimeFormat(en ? "en-US" : "vi-VN", { timeZone: z, day: "numeric", month: en ? "long" : "numeric", year: "numeric" }).format(d);
   return [hien, new Intl.DateTimeFormat("en-CA", { timeZone: z }).format(d)];
 }
 
@@ -54,6 +55,10 @@ export function VongTuoi({ dl, en }: { dl?: VongTuoiDl | null; en: boolean }) {
             {!en && /^\d{4}-\d{2}-\d{2}$/.test(isoToi) && (
               <NhacToi className="mt-2" ngay={isoToi} ma={`ct.vong_tuoi.${toi.nam}`} moDun="hom_nay"
                 nhan={`Vòng tuổi mới bắt đầu: ${toi.chu_de.toLowerCase()} (bản đồ sao)`} duong="/chiem-tinh" />
+            )}
+            {en && isoToi && (
+              <NutLich className="mt-2" moDun="chiem_tinh" duong="/en/astrology"
+                moc={[{ ma: `ct-solar-year-${toi.nam}`, tu: isoToi, ten: `New solar year: ${toi.chu_de}`, loi: `${toi.diem_sang} ${toi.viec}` }]} />
             )}
           </div>
         )}

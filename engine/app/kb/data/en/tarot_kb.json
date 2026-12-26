@@ -69,30 +69,30 @@
   "hoa": {
    "ten": "Fire",
    "tinh": "active, hot, outward",
-   "loi": "Fire is will and the energy to start; a lot of Fire rushes, little Fire lacks drive."
+   "loi": "Fire is will and the energy to start. Plenty of it moves fast and can rush; too little, and nothing gets going."
   },
   "thuy": {
    "ten": "Water",
    "tinh": "receptive, soft, inward",
-   "loi": "Water is feeling and relationship; a lot of Water sinks into moods, little Water runs dry."
+   "loi": "Water is feeling and relationship. Plenty of it runs deep and can sink into moods; too little, and things feel dry."
   },
   "khi": {
    "ten": "Air",
    "tinh": "active, light, rational",
-   "loi": "Air is thought and speech; a lot of Air overthinks, little Air decides without weighing."
+   "loi": "Air is thought and speech. Plenty of it sees every angle and can overthink; too little, and decisions get made without weighing."
   },
   "dat": {
    "ten": "Earth",
    "tinh": "receptive, heavy, slow",
-   "loi": "Earth is what you can touch and the patience to build; a lot of Earth resists change, little Earth struggles to take shape."
+   "loi": "Earth is what you can touch and the patience to build. Plenty of it holds steady and can resist change; too little, and plans struggle to take shape."
   }
  },
  "pham_gia": {
   "loi": {
    "manh": "same element — this card's qualities are amplified, bright side and shadow alike",
    "hop": "two friendly elements — this card is supported, its bright side shows more easily",
-   "trung": "two neutral elements — this card keeps its strength, only its shade changes",
-   "xung": "two opposing elements — this card is held back, likely to show up skewed or late"
+   "trung": "two neutral elements — this card keeps its strength, with only a change of tone",
+   "xung": "two opposing elements — this card is held back, so it may show up late or slightly off"
   },
   "suc": {
    "tiep_suc": "supported",
@@ -412,17 +412,17 @@
   "tung_la": {
    "tieu_de": "What each position says",
    "cau_hoi": "What story is each card telling in its place?",
-   "mo_ta": "One card per position: which card appeared, upright or reversed, and whether neighboring cards amplify or block it. Classical school sources sit under 'Basis'."
+   "mo_ta": "One card per position: which card appeared, upright or reversed, and whether the cards beside it strengthen or hold it back. The sources are under 'Why we say this'."
   },
   "dong_chay": {
    "tieu_de": "How the cards flow",
-   "cau_hoi": "Are the cards pushing or blocking each other?",
-   "mo_ta": "Which card supports which, which pulls another the other way, and where the figures on the cards are looking."
+   "cau_hoi": "Are the cards helping or blocking each other?",
+   "mo_ta": "Which cards support each other, which pull in different directions, and where the figures on the cards are looking."
   },
   "ben_trong": {
-   "tieu_de": "What is inside",
+   "tieu_de": "Questions the cards ask you",
    "cau_hoi": "Which card is mirroring your own habits of mind?",
-   "mo_ta": "Each focus card mirrors one habit of your own thinking, with a question to ask yourself."
+   "mo_ta": "Each key card reflects one of your own habits of mind, with a question to ask yourself."
   },
   "thoi_diem": {
    "tieu_de": "Timing (as a hint)",
@@ -436,7 +436,7 @@
   },
   "tuong_va_la": {
    "tieu_de": "Your face and your card",
-   "cau_hoi": "Which court card is 'playing' you?",
+   "cau_hoi": "Which court card stands for you?",
    "mo_ta": "The significator is chosen from the face shape you observed yourself (face reading) plus age and gender — for you alone."
   },
   "tra_loi": {
@@ -447,7 +447,7 @@
   "cau_chuyen": {
    "tieu_de": "The story the cards tell",
    "cau_hoi": "What story do the cards make together about what you asked?",
-   "mo_ta": "Reads the cards in table order as one continuous story, using each card's meaning in your exact matter; then points to what to lean on and what to watch."
+   "mo_ta": "Reads the cards in table order as one continuous story, using what each card means for the matter you asked about, then points to what to lean on and what to watch."
   }
  },
  "dai_dien": {
@@ -467,117 +467,117 @@
   }
  },
  "mau": {
-  "mo_dau": "This reading is built from the {so} cards you drew for the {trai_bai} spread, combining four sourced ways of reading tarot. Cards do not tell the future; they name what is already here so you can see it more clearly. Whether it rings true is for you to judge.",
-  "ket": "Tarot here is a way of looking at something again, not a verdict. A 'heavy' card is where to slow down, a 'bright' card is where to put your energy — what to do is always in your hands.",
+  "mo_dau": "This reading comes from the '{trai_bai}' spread (cards drawn: {so}) and draws on four documented traditions of tarot. Cards do not tell the future; they name what is already here so you can see it more clearly. Whether it rings true is for you to judge.",
+  "ket": "A tarot reading is a way of looking at something again, not a verdict. A 'heavy' card marks where to slow down, a 'bright' card where to put your energy. What you do is always in your hands.",
   "an_chinh": {
-   "nhieu": "Many Major Arcana ({so}/{tong}): this is bigger than a daily matter, partly beyond what you can arrange — treat it as a chapter, not a task.",
-   "vua": "{so}/{tong} Major Arcana: a few points matter a lot, the rest is everyday business you can handle.",
-   "it": "Almost no Major Arcana ({so}/{tong}): this is within reach, solved with small actions and habits."
+   "nhieu": "With {so} Major Arcana among {tong} cards, this is bigger than a daily matter and partly beyond what you can arrange. Treat it as a chapter, not a task.",
+   "vua": "Major Arcana make up {so} of the {tong} cards: a few points matter a lot, and the rest is everyday business you can handle.",
+   "it": "Few or no Major Arcana ({so} of {tong}): this is within your reach, and small actions and habits will do most of the work."
   },
-  "nguyen_to_troi": "The dominant element is {ten} ({so}/{tong} cards): {loi}",
-  "nguyen_to_thieu": "No {ten} card at all: {thieu}",
+  "nguyen_to_troi": "{ten} leads this spread ({so} of {tong} cards). {loi}",
+  "nguyen_to_thieu": "There is no {ten} card here: {thieu}",
   "thieu": {
-   "hoa": "no fire — you do not truly want this yet, or lack the energy to start; the first job is to find the spark again.",
-   "thuy": "no water — the matter is being handled with reasons and tasks, and the feelings have not been said out loud.",
-   "khi": "no air — nothing has been said clearly, no decision made; talk it through plainly before acting.",
-   "dat": "no earth — plenty of ideas and feelings but nothing you can touch yet; write down the first step and do it."
+   "hoa": "the spark is missing. You may not truly want this yet, or you lack the energy to start — find what makes you want it first.",
+   "thuy": "the feelings are missing. The matter is being handled with reasons and tasks — say out loud how you feel about it.",
+   "khi": "the plain words are missing. Nothing has been said clearly and no decision has been made — talk it through before you act.",
+   "dat": "the ground is missing. There are plenty of ideas and feelings but nothing you can touch yet — write down the first step and do it."
   },
   "so_hoc": {
-   "tien": "The numbers climb ({day}): the matter is moving forward, a little more each step — do not cut corners.",
-   "lui": "The numbers fall ({day}): the matter is returning to its first step — not quite a setback, more a redo done properly.",
-   "lap": "A number repeats ({day}): a lesson is being pointed out again; {so} is about {y}.",
-   "hon_hop": "The numbers go up and down ({day}): no clear rhythm yet — pick one direction and hold it for a few weeks."
+   "tien": "The numbers climb ({day}): the matter is moving forward a little at a time, so do not cut corners.",
+   "lui": "The numbers fall ({day}): the matter is going back to its first step. That is less a setback than a chance to redo it properly.",
+   "lap": "A number repeats ({day}), as if to underline a lesson. In this reading, {so} stands for {y}.",
+   "hon_hop": "The numbers go up and down ({day}): there is no clear pattern yet, so pick one direction and hold it for a few weeks."
   },
   "suc": {
-   "tiep_suc": "The neighboring card supports this one — its bright side shows more easily.",
-   "bi_kim": "The neighboring card holds this one back — its qualities show weaker or skewed; take the initiative rather than wait.",
-   "binh": "The neighboring card neither pushes nor blocks — this card keeps its plain meaning.",
-   "triet_tieu": "The two cards either side pull in opposite directions, so neither can block this one — it keeps its plain meaning.",
-   "tiep_suc_nguoc": "The neighboring card sharpens this card's reversed side — the skew shows sooner, so notice it early.",
-   "bi_kim_nguoc": "The neighboring card softens this card's reversed side — the snag may be lighter than you fear."
+   "tiep_suc": "The cards beside it support this one, so its bright side shows more easily.",
+   "bi_kim": "The cards beside it hold this one back, so it comes through weaker or slightly off. Make the first move rather than wait.",
+   "binh": "The cards beside it neither push nor block, so this card keeps its plain meaning.",
+   "triet_tieu": "The cards on either side pull in opposite directions, so neither can block this one. It keeps its plain meaning.",
+   "tiep_suc_nguoc": "The cards beside it sharpen the reversed side: what is off shows up sooner, so you can catch it early.",
+   "bi_kim_nguoc": "The cards beside it soften the reversed side: the snag may be lighter than you fear."
   },
   "huong_nhin": {
-   "toi": "The figure on {ten} looks toward {den} — you are facing {y}.",
-   "ve": "The figure on {ten} turns back to {den} — you are still looking at {y}; what comes next may come from the side you have not been watching.",
-   "thang": "The figure on {ten} looks straight out — you are facing this head on, not avoiding it.",
-   "ngoai": "The figure on {ten} looks out of the spread — something outside the question is pulling at you.",
-   "doi_dau": "{a} and {b} look at each other — two forces meet here; a straight conversation is needed.",
+   "toi": "The figure on {ten} looks toward {den}: your attention is on {y}.",
+   "ve": "The figure on {ten} turns back toward {den}: part of you is still looking at {y}. The next development may come from the side you have not been watching.",
+   "thang": "The figure on {ten} looks straight out: you are facing this head-on, not avoiding it.",
+   "ngoai": "The figure on {ten} looks out of the spread: something outside the question is pulling at you.",
+   "doi_dau": "{a} and {b} look at each other: two forces meet here, and a straight conversation is needed.",
    "lat": "The card is reversed, so the figure faces the opposite way from the original picture."
   },
-  "thoi_diem_mo": "Timing here is a HINT — each suit has a habitual pace (days, weeks or months), and each card has a window in the year by the old way of tying cards to the seasons. Not a forecast date: use it to choose when to act, not to sit and wait.",
-  "thoi_diem_decan": "{ten} moves at the pace of {nhip}. Within the year, {tu}–{den} is when this kind of thing is clearest. {trong}",
-  "thoi_diem_cung": "{ten} belongs to the season of {cung} ({tu}–{den}); suggested pace: {nhip}. {trong}",
+  "thoi_diem_mo": "The timing here is a HINT. Each suit has its usual pace (days, weeks or months), and the old tradition ties each card to a season, which gives it a window in the year. This is not a forecast date: use it to choose when to act, not as a reason to sit and wait.",
+  "thoi_diem_decan": "{ten} moves at a pace of {nhip}. In the yearly cycle, this kind of thing shows most clearly around {tu}–{den}. {trong}",
+  "thoi_diem_cung": "{ten} is tied to {cung} season ({tu}–{den}); suggested pace: {nhip}. {trong}",
   "thoi_diem_hanh_tinh": "{ten} is tied to {hanh_tinh}: {nhip}.",
-  "thoi_diem_bo": "{ten} belongs to the suit of {bo}: {nhip}.",
-  "dang_trong": "You are inside this window now — if you mean to act, act now.",
-  "sap_toi": "This window opens in {ngay} days — until then is the time to prepare.",
-  "cua_so_xa": "That window is still far off ({ngay} days) — for now take the pace of {nhip} as your guide.",
-  "viec_mo": "A card is not a forecast but something to do. Below are two or three concrete actions, doable within three days, drawn from the very cards you pulled.",
-  "ben_trong_mo": "On this layer, each card is one of your own habits of mind coming into view. Nobody judges you here — you look, you ask, you decide.",
-  "dai_dien_mo": "The significator is the court card that 'plays' you in the spread. Here it is chosen from the face shape you observed yourself (face reading) plus age and gender — for you alone, never for someone else.",
-  "dai_dien_thieu": "This chapter needs your birth year, gender and the face shape from the face-reading survey (your own mirror). Without them, skip it — the reading lacks nothing.",
+  "thoi_diem_bo": "{ten} belongs to the suit of {bo}, which moves at a pace of {nhip}.",
+  "dang_trong": "You are inside this window now. If you have already decided to act, this is the time.",
+  "sap_toi": "Days until this window opens: {ngay}. Use them to prepare.",
+  "cua_so_xa": "That window is still far off ({ngay} days), so for now take a pace of {nhip} as your guide.",
+  "viec_mo": "A card is useful when it gives you something to do. Here are concrete actions you can finish within three days, taken from the very cards you drew.",
+  "ben_trong_mo": "Here each card holds up a mirror to one of your own habits of mind. Nobody is judging you: you look, you ask, you decide.",
+  "dai_dien_mo": "The significator is the court card that stands for you in the spread. Here it is chosen from the face shape you observed yourself (face reading) plus your age and gender. It is for you alone, never for someone else.",
+  "dai_dien_thieu": "This chapter needs your birth year, your gender and the face shape from the face-reading survey (your own mirror). Without them, just skip it: the rest of the reading is complete.",
   "dai_dien_loi": "A {hinh} face matches the suit of {bo} ({nguyen_to}); {tuoi_gioi} → {ten}. {la_loi}",
-  "khong_dau_hieu": "All cards here sit at a plain level — nothing special to say, and that is usually a good sign.",
+  "khong_dau_hieu": "None of the cards here strengthen or hold back another. There is nothing extra to read, and that is usually a good sign.",
   "hoi": {
-   "nghia_la": "{ten}{nguoc}: {y} Keywords: {tu_khoa}.",
-   "nghia_linh_vuc": "In {linh_vuc}: {loi}",
+   "nghia_la": "{ten}{nguoc}. {y} Keywords: {tu_khoa}.",
+   "nghia_linh_vuc": "On {linh_vuc}: {loi}",
    "trai_bai": "{ten}: {mo_ta} Positions: {vi_tri}.",
    "khong_hieu": "I could not tell which card or spread you are asking about. Ask about a card by name (e.g. 'What does the Tower mean', 'Three of Cups reversed in love'), a spread ('What is the Celtic Cross'), or a concept ('reversed cards', 'Major Arcana'). If you are weighing something in your own life (work, love, a decision), type it into the question field above and ask about your side — e.g. 'How can I work better with my boss?' rather than 'Does my boss hate me?'.",
-   "nguoi_khac": "Tarot here reads for the person asking: the cards cannot tell what someone else is doing or thinking — ask 'what should I do about this' and the spread can answer. You can draw the three-card Situation – Obstacle – Advice spread for yourself; as for what is in the other person's heart, the only way to know is to ask them directly.",
-   "vi_tri": "{ten}{nguoc} in the '{vi_tri}' position ({hoi}): {y}"
+   "nguoi_khac": "Tarot here reads for the person asking. The cards cannot tell what someone else is doing or thinking, but if you ask 'What should I do about this?', the spread can answer. Try the three-card Situation – Obstacle – Advice spread for yourself. As for what is in the other person's heart, the only way to know is to ask them directly.",
+   "vi_tri": "{ten}{nguoc} in the '{vi_tri}' position ({hoi}). {y}"
   },
   "khai_niem": {
-   "la_nguoc": "A reversed card is one drawn upside down. In Waite's way, a reversed card means the card's quality is blocked, weakened, turned inward or passing — not a bad sign. Marseille and Thoth readers do not use reversals; they read the neighboring cards instead. Here you choose whether to use them when you shuffle.",
+   "la_nguoc": "A reversed card is one drawn upside down. In Waite's way of reading, it means the card's quality is blocked, weakened, turned inward or passing; it is not a bad sign. Marseille and Thoth readers do not use reversals and read the neighboring cards instead. Here you choose whether to use them when you shuffle.",
    "an_chinh": "The 22 Major Arcana (0 The Fool → XXI The World) speak of the big chapters and forces beyond your control; the 56 Minor Arcana (four suits: Wands – Cups – Swords – Pentacles) speak of everyday matters.",
-   "pham_gia": "Elemental dignities (Golden Dawn): each card carries an element; two neighboring cards of the same element strengthen each other, Fire is friendly with Air and Earth, Water with Air and Earth, while Fire–Water and Air–Earth oppose. It is the 'neighboring card' way of reading instead of reversals.",
+   "pham_gia": "Elemental dignities (Golden Dawn): each card carries an element. Two neighboring cards of the same element strengthen each other; Fire is friendly with Air and Earth, and so is Water; Fire opposes Water, and Air opposes Earth. It is a way of reading a card through its neighbors instead of through reversals.",
    "decan": "A decan is one third of a zodiac sign (10 degrees, about 10 days). The Golden Dawn tied the 36 pip cards 2–10 to the 36 decans — here used as a timing hint, not a forecast date.",
-   "dai_dien": "The significator is the court card chosen to 'play' the person asking. Waite chose by age and appearance; here it comes from the face shape you observed yourself plus your age — for you alone.",
+   "dai_dien": "The significator is the court card chosen to stand for the person asking. Waite chose it by age and appearance; here it comes from the face shape you observed yourself plus your age, for you alone.",
    "celtic": "The Celtic Cross is the ten-card spread Waite recorded in 1910: a cross of six cards (heart of the matter, what crosses it, root, recent past, what you aim for, near future) and a staff of four (you, your surroundings, hopes and fears, likely outcome).",
-   "tarot_la_gi": "Tarot is a deck of 78 cards from 15th-century Italy, used from the 18th–19th century to reflect on a question. Here tarot is a way of looking at something again through images and four sourced schools — not a prediction, not a substitute for a doctor, a lawyer or your own decision.",
+   "tarot_la_gi": "Tarot is a deck of 78 cards from 15th-century Italy, used since the 18th–19th century to reflect on a question. Here it is a way of looking at something again through images and four schools with written sources. It is not a prediction, and it does not replace a doctor, a lawyer or your own decision.",
    "da_so": "When a spread leans heavily toward one group of cards, the Golden Dawn (Book T) reads one extra layer for the whole table: many Wands point to energy and friction; many Cups to feeling and enjoyment; many Swords to worry, tension and things that need saying plainly; many Pentacles to work, money and possessions; many Major Arcana to forces larger than your own arranging; many court cards to a matter that involves many people; many Aces to strength and fresh starts. Read this background first, then go card by card. It is not a prediction.",
    "la_lap": "When three or four cards of the same number (or the same court rank) turn up in one spread, the Golden Dawn method reads one more background layer. A few examples: four Aces mean great power and force, three Aces riches and success; four Tens anxiety and responsibility, three Tens buying and selling; four Sevens disappointments, three Sevens treaties and compacts; four Sixes pleasure, three Sixes gain; four Fives order, three Fives quarrels; four Fours rest and peace; three Threes something not said straight, so ask plainly; four Queens authority and influence, three Knights news and unexpected meetings. It matters most in spreads of five cards or more. It is background, not a prediction — each card is still read in its own position."
   },
   "tra_loi": {
    "nghieng": {
     "quyet_dinh": {
-     "tien": "Leans YES — {viec} has support, provided you keep to the condition below.",
-     "dieu_kien": "Not quite yes, not quite no — {viec} works if you clear one thing first.",
-     "cho": "Not yet — for {viec}, the spread suggests getting a few things clear before you decide."
+     "tien": "Leans YES — when it comes to {viec}, you have support, provided you keep to the condition below.",
+     "dieu_kien": "Not quite yes, not quite no — when it comes to {viec}, it can work if you clear one thing first.",
+     "cho": "Not yet — when it comes to {viec}, get a few things clear before you decide."
     },
     "ket_qua": {
-     "tien": "Leans favorable — {viec} has momentum if you keep your current approach.",
-     "dieu_kien": "It depends — {viec} can go well, but one point needs handling.",
-     "cho": "Stuck for now — {viec} has no momentum yet; change the approach before expecting results."
+     "tien": "Leans favorable — when it comes to {viec}, there is momentum if you keep your current approach.",
+     "dieu_kien": "It depends — when it comes to {viec}, things can go well, but one point needs handling.",
+     "cho": "Stuck for now — when it comes to {viec}, there is no momentum yet; change the approach before expecting results."
     },
     "lua_chon": {
-     "tien": "Path B has more support right now — if you choose it, remember what needs clearing below.",
-     "dieu_kien": "The two paths are nearly level — what decides it is how you walk, not which path.",
-     "cho": "Path A is steadier right now — not the time to switch, unless you clear what is below."
+     "tien": "Path B has more support right now — if you choose it, remember what to clear below.",
+     "dieu_kien": "The two paths are nearly level — what decides it is how you go about it, not which one you pick.",
+     "cho": "Path A is steadier right now — if you still prefer path B, clear what is below first."
     },
     "thoi_diem": {
-     "tien": "The timing is open — {viec} suits acting soon, within the suggested window below.",
-     "dieu_kien": "Not quite ripe — get the condition below in place, then it is time.",
-     "cho": "Not the time — let the window below pass and use it to prepare."
+     "tien": "The timing leans your way — when it comes to {viec}, make use of the window suggested below.",
+     "dieu_kien": "Not quite ripe — get the condition below in place first; then it is time.",
+     "cho": "Not the time yet — let the window below pass and use it to prepare."
     },
     "cach_lam": {
-     "tien": "You are on the right track — keep going and add just one thing from below.",
-     "dieu_kien": "The approach needs one adjustment — clear what is below first, the rest follows.",
-     "cho": "Your current approach is holding you back — stop, change direction along the advice below."
+     "tien": "You are on the right track — keep going, and add just one thing from below.",
+     "dieu_kien": "Your approach needs one adjustment — clear what is below first, and the rest follows.",
+     "cho": "Your current approach is holding you back — pause, and change direction with the advice below."
     },
     "ly_do": {
-     "tien": "The root is not your ability — it is the thing below, and it can be cleared.",
+     "tien": "The root is not a lack of ability — it is the thing below, and it can be cleared.",
      "dieu_kien": "The root is a repeating habit — once you see it, you can change it.",
-     "cho": "The root is something old left unfinished — close it first, then things change."
+     "cho": "The root is something old left unfinished — close it first, then things can change."
     },
     "hieu_minh": {
-     "tien": "Right now you are strongest in what the main card says — put your energy there.",
-     "dieu_kien": "You have enough, but you are using it askew in one place — fix that first.",
-     "cho": "You are more tired than you think — the first job is to recover, not to push harder."
+     "tien": "Right now you are strongest where the main card points — put your energy there.",
+     "dieu_kien": "You have what you need, but in one place you are using it the wrong way — fix that first.",
+     "cho": "You may be more tired than you think — recover first instead of pushing harder."
     },
     "tong_quat": {
-     "tien": "Overall the cards are favorable — the place to put your energy is the main card below.",
-     "dieu_kien": "Overall some support, some snags — read the main card and what needs clearing below.",
-     "cho": "Overall the cards counsel going slowly — get what is below clear before doing more."
+     "tien": "Overall the cards are favorable — put your energy into what the main card below points to.",
+     "dieu_kien": "Overall there is some support and some friction — read the main card and what needs clearing below.",
+     "cho": "Overall the cards advise going slowly — get what is below clear before doing more."
     }
    },
    "tieu_de": {
@@ -590,12 +590,12 @@
     "dieu_kien": "Depends on how you go about it",
     "cho": "Stuck for now"
    },
-   "viec_mac_dinh": "what you are asking about",
-   "khong_cau": "You did not type a question, so this part reads by the topic you chose. Next time type a specific question (e.g. 'Should I change jobs?') — the reading will answer exactly that.",
-   "quyet_cua_ban": "The cards give you a lean and a condition; the decision stays yours — especially for big matters like money, work or marriage.",
-   "nguoi_khac": "Your question is about another person's heart — tarot here cannot read other people. The answer below reads your side: where you stand in this and what you can do.",
-   "lua_chon_khong_tach": "This spread does not separate two paths, so the part below reads it as 'should I change'. To set two paths side by side, draw again with the 'Two choices' spread.",
-   "goi_y_trai_bai": "A question like this reads clearest with the '{ten}' spread.",
+   "viec_mac_dinh": "this matter",
+   "khong_cau": "You did not type a question, so this part follows the topic you chose. Next time, type a specific question (e.g. 'Should I change jobs?') and the reading will answer exactly that.",
+   "quyet_cua_ban": "The cards give you a lean and a condition. The decision stays yours, especially on big matters like money, work or marriage.",
+   "nguoi_khac": "Your question is about what is in another person's heart, and tarot here cannot read other people. The answer below reads your side: where you stand in this and what you can do.",
+   "lua_chon_khong_tach": "This spread does not separate two paths, so the part below reads your question as 'Should I change?'. To set two paths side by side, draw again with the 'Two choices' spread.",
+   "goi_y_trai_bai": "A question like this reads most clearly with the '{ten}' spread.",
    "vi_sao": "{vi_tri} — {la}: {loi}",
    "dieu_kien": "What to clear first ({vi_tri} — {la}): {loi}",
    "hai_duong": "{ten_duong} — {la}: {loi}",
@@ -611,88 +611,88 @@
    },
    "hai_duong_nhan": "Path A is {a}; path B is {b}.",
    "hai_duong_mac_dinh": "Path A is keeping things as they are; path B is making the change.",
-   "chua_ro_cau": "I could not tell whether your question is a 'should I', 'when' or 'how', so this part reads the answering cards in general.",
-   "thoi_diem": "Timing hint (not a forecast date): {la} in the {vi_tri} position points to {khoang}. {trong}",
-   "suc_khoe": "This is a note about pace and habits, not medical advice; if something feels wrong, see a doctor.",
+   "chua_ro_cau": "I could not tell whether you are asking 'should I', 'when' or 'how', so this part reads the answering cards in general.",
+   "thoi_diem": "Timing hint (not a forecast date): {la} in the '{vi_tri}' position points to {khoang}. {trong}",
+   "suc_khoe": "This is a note about pace and habits, not medical advice. If something feels wrong, see a doctor.",
    "truoc_khi": "Before you decide: {ds}",
-   "an_toan": "There is something heavy in what you typed — cards are not the place to answer this. If you are thinking of harming yourself, please reach out to someone close or a crisis line right now (in the US call or text 988; in the UK call 116 123). The cards below stay visible, but this answer stops here.",
+   "an_toan": "What you typed sounds heavy, and cards are not the place to answer it. If you are thinking of harming yourself, please reach out to someone close or a crisis line right now (in the US call or text 988; in the UK call 116 123). The cards below stay visible, but this answer stops here.",
    "tu_choi": "This question is outside what tarot here answers (lottery numbers, time of death, medical diagnosis, choosing people by the cards). The cards below can still be read as a reminder to look at yourself.",
    "chua_rut": "This needs your own cards: type your question in the Question field above, pick the '{ten}' spread, shuffle, and draw. Your reading will open with the answer right at the top.",
-   "thoi_diem_khong_cua_so": "{la} in the {vi_tri} position is not tied to a specific window of dates (per Book T) — its pace is {nhip}. Do not wait for a date; once the 'What must be done first' position is done, the time has come."
+   "thoi_diem_khong_cua_so": "{la} in the '{vi_tri}' position is not tied to specific dates (Book T). Its pace: {nhip}. Do not wait for a date: once the 'What must be done first' position is done, the time has come."
   },
-  "viec_mo_cau": "A card is not a forecast but something to do. Below are two or three concrete actions for {viec}, doable within three days, drawn from the very cards you pulled.",
-  "thoi_diem_hoang_gia": "{ten} moves at the pace of {nhip}. Within the year, {tu}–{den} is when this kind of thing is clearest. {trong}",
+  "viec_mo_cau": "A card is useful when it gives you something to do. Here are concrete actions on {viec} that you can finish within three days, taken from the very cards you drew.",
+  "thoi_diem_hoang_gia": "{ten} moves at a pace of {nhip}. In the yearly cycle, this kind of thing shows most clearly around {tu}–{den}. {trong}",
   "cau_chuyen": {
-   "mo": "Reading the cards in table order, for {viec}:",
-   "mo_chung": "Reading the cards in table order:",
-   "viec_chung": "what you are asking about",
+   "mo": "Here are the cards in table order, read for {viec}:",
+   "mo_chung": "Here are the cards in table order:",
+   "viec_chung": "this matter",
    "noi": {
     "tien_tien": {
-     "tieu_de": "Moving at the right pace",
-     "loi": "For {viec}, what you already have is carrying what comes next — keep the rhythm, take it step by step, do not stop halfway."
+     "tieu_de": "A good pace from first card to last",
+     "loi": "On {viec}: what you already have is carrying what comes next. Keep going step by step, and do not stop halfway."
     },
     "tien_dieu_kien": {
-     "tieu_de": "Good start, the later part needs a condition",
-     "loi": "For {viec}, the first part is going well, but the rest only completes when you get a few things clear — do not let early momentum make you careless."
+     "tieu_de": "A good start, with a condition later on",
+     "loi": "On {viec}: the first part is going well, but the rest only comes together when you get a few things clear. Do not let early momentum make you careless."
     },
     "tien_cho": {
-     "tieu_de": "Momentum now, but this direction trips easily",
-     "loi": "For {viec}, you have momentum, but keeping the same approach leads to a stumble later — use what is working to fix the approach before pushing on."
+     "tieu_de": "Momentum now, a stumble if nothing changes",
+     "loi": "On {viec}: you have momentum, but the same approach can trip you up later. Use what is working to fix the approach before you push on."
     },
     "dieu_kien_tien": {
      "tieu_de": "Clear the condition and the road opens",
-     "loi": "For {viec}, the story moves from weighing things up to opening out — clear what is askew and the later part is smoother than you think."
+     "loi": "On {viec}: the story moves from weighing things up to opening out. Clear what is off, and the later part may be smoother than you think."
     },
     "dieu_kien_dieu_kien": {
-     "tieu_de": "Everything turns on the condition",
-     "loi": "For {viec}, the whole story turns on a condition — success lies in how much you make clear, not in luck."
+     "tieu_de": "It opens and closes on a condition",
+     "loi": "On {viec}: the outcome depends less on luck than on how much you make clear."
     },
     "dieu_kien_cho": {
-     "tieu_de": "From something askew to a hasty step",
-     "loi": "For {viec}, the story moves from something askew to a step that is easy to rush — straighten the skew first, then move, so heat does not decide for you."
+     "tieu_de": "From something unsettled to a hasty step",
+     "loi": "On {viec}: the story moves from something unsettled to a step that is easy to rush. Settle it first, then move, so that impatience does not decide for you."
     },
     "cho_tien": {
      "tieu_de": "From stuck to open",
-     "loi": "For {viec}, the hard part sits behind you; the next stretch is lighter if you carry the lesson from where you got stuck."
+     "loi": "On {viec}: the harder part comes first. The next stretch is lighter if you carry the lesson from where you got stuck."
     },
     "cho_dieu_kien": {
      "tieu_de": "Out of the snag, not fully clear yet",
-     "loi": "For {viec}, you are coming out of the snag but the road is not fully open — small steps, each with a clear condition."
+     "loi": "On {viec}: you are coming out of the snag, but the road is not fully open. Take small steps, each with a clear condition."
     },
     "cho_cho": {
-     "tieu_de": "The whole road says slow down",
-     "loi": "For {viec}, the whole road counsels slowing down — not the time to push; put your energy into clearing what is stuck first."
+     "tieu_de": "The first and last cards both say slow down",
+     "loi": "On {viec}: this story opens and closes on caution. It is not the time to push; put your energy into clearing what is stuck first."
     }
    },
    "hai_duong": {
     "tien": {
-     "tieu_de": "The path of change has more cards behind it",
-     "loi": "Set side by side, path B has more support for {viec} — but read 'What you have not seen' carefully before you step."
+     "tieu_de": "Path B has more support",
+     "loi": "On {viec}, path B has more support when the two are set side by side. Read 'What you have not seen' carefully before you step."
     },
     "dieu_kien": {
      "tieu_de": "Two paths nearly level",
-     "loi": "Set side by side, the two paths are nearly level for {viec} — what decides it is the 'What you have not seen' card and how you go about it, not which path you pick."
+     "loi": "On {viec}, the two paths are nearly level. What decides it is the 'What you have not seen' card and how you go about it, not which path you pick."
     },
     "cho": {
-     "tieu_de": "The path of staying put has more cards behind it",
-     "loi": "Set side by side, path A has more support for {viec} — if you still want to change, get 'What you have not seen' clear first."
+     "tieu_de": "Path A has more support",
+     "loi": "On {viec}, path A has more support when the two are set side by side. If you still prefer path B, get 'What you have not seen' clear first."
     }
    },
-   "tua": "Lean on this: {tu_khoa}. A question to ask yourself: {hoi}",
-   "canh": "This is where you could slip: {tu_khoa}. A question to ask yourself: {hoi}",
-   "chuyen_cua_ban": "your matter",
+   "tua": "What this card gives you: {tu_khoa}. Ask yourself: {hoi}",
+   "canh": "Themes to watch here: {tu_khoa}. Ask yourself: {hoi}",
+   "chuyen_cua_ban": "your situation",
    "mot_la": {
     "tien": {
      "tieu_de": "One card, leaning yes",
-     "loi": "For {viec}, the single card you drew is backing you — put your energy into exactly what it says, step by step."
+     "loi": "On {viec}: the single card you drew backs you. Put your energy into what it says, step by step."
     },
     "dieu_kien": {
      "tieu_de": "One card, yes with a condition",
-     "loi": "For {viec}, the single card you drew shows it works once you get clear what the card points to — clear it first, then move."
+     "loi": "On {viec}: the single card you drew says it can work once you clear up what it points to. Do that first, then move."
     },
     "cho": {
-     "tieu_de": "One card, counseling patience",
-     "loi": "For {viec}, the single card you drew counsels slowing down — clear what it points to before doing more."
+     "tieu_de": "One card, advising patience",
+     "loi": "On {viec}: the single card you drew advises slowing down. Clear up what it points to before doing more."
     }
    }
   }
@@ -736,7 +736,7 @@
   "ba_la_loi_khuyen": {
    "ten": "Three cards: Situation – Obstacle – Advice",
    "ngan": "3 cards",
-   "mo_ta": "For something you are stuck on: the real situation, what is in the way, what to do.",
+   "mo_ta": "For when you are stuck: the real situation, what is in the way, what to do.",
    "vi_tri": [
     {
      "ten": "Situation",
@@ -840,7 +840,7 @@
    ],
    "truc": [
     {
-     "ten": "Heart x what crosses it"
+     "ten": "Heart of the matter × what crosses it"
     },
     {
      "ten": "Vertical: root – heart – what you aim for"
@@ -891,7 +891,7 @@
   "khi_nao": {
    "ten": "Three cards: When",
    "ngan": "3 cards",
-   "mo_ta": "For 'when' questions: what must be done first, the sign that the time has come, and the timing card (decan / zodiac window per Book T) — a hint, not a forecast date.",
+   "mo_ta": "For 'when' questions: what must be done first, the sign that the time has come, and the timing card (its decan or zodiac window in Book T). A hint, not a forecast date.",
    "vi_tri": [
     {
      "ten": "What must be done first",
@@ -921,16 +921,16 @@
   ],
   "nghi_viec": [
    "Know exactly what you will do in the first 3 months after leaving.",
-   "Hand over cleanly and keep good terms with the old place.",
+   "Hand your work over cleanly and leave on good terms.",
    "Have 3–6 months of expenses set aside."
   ],
   "nhan_viec": [
    "Ask clearly about pay, the actual work and your direct manager before accepting.",
    "Talk to someone who works or worked there.",
-   "Compare real cost of living (commute, hours) alongside the salary figure."
+   "Weigh the real costs (commute, hours) alongside the salary."
   ],
   "phong_van": [
-   "Practice answering the 3 hardest questions you fear.",
+   "Practice your answers to the 3 questions you dread most.",
    "Research the company and the role before the meeting.",
    "Prepare 2 questions to ask them back."
   ],
@@ -941,8 +941,8 @@
   ],
   "khoi_nghiep": [
    "Sell small first, measure real customers, then commit big money.",
-   "Work out the sum you could lose without hurting your family.",
-   "Talk to someone who has done this in the same trade."
+   "Work out how much you could lose without hurting your household.",
+   "Talk to someone who has done this in the same line of work."
   ],
   "hop_tac": [
    "Put the agreement on paper: who contributes what, who decides what, how it is split.",
@@ -955,8 +955,8 @@
    "Set a check-in point after 2 weeks."
   ],
   "hoc_thi": [
-   "Make a day-by-day revision plan, no cramming at the end.",
-   "Do a timed past paper.",
+   "Make a day-by-day study plan, with no cramming at the end.",
+   "Do a practice exam against the clock.",
    "Sleep enough on the nights before the exam."
   ],
   "dau_tu": [
@@ -970,9 +970,9 @@
    "Talk plainly with the lender about a repayment schedule."
   ],
   "mua_ban": [
-   "Check the legal paperwork carefully and ask a professional.",
+   "Check the legal paperwork carefully and ask a professional to look at it.",
    "Count the extra costs beyond the price.",
-   "Do not pay while being rushed."
+   "Do not pay while someone is rushing you."
   ],
   "tiet_kiem": [
    "Set a fixed amount aside the day you get paid.",
@@ -997,12 +997,12 @@
   "ket_hon": [
    "Talk openly about money, where to live and children.",
    "Spend enough time with both families.",
-   "Do not decide while being rushed."
+   "Do not decide while someone is rushing you."
   ],
   "hen_ho": [
    "Meet new people through things you enjoy doing.",
    "Go slowly and watch how the other person behaves when things are not fun.",
-   "Keep your own rhythm of life."
+   "Keep your own life going."
   ],
   "gia_dinh": [
    "Pick a moment when everyone is calm to talk.",
@@ -1017,7 +1017,7 @@
   "di_xa": [
    "Have a job or a place to stay sorted before you go.",
    "Keep enough for the trip back if it does not work out.",
-   "Ask people who went before you and use legal channels."
+   "Talk to people who have made the same move, and use official channels."
   ],
   "suc_khoe": [
    "Sleep enough at regular hours for 7 days straight.",
@@ -1027,7 +1027,7 @@
   "_linh_vuc": {
    "cong_viec": [
     "Write down what you want to have a year from now.",
-    "Ask someone ahead of you in the trade.",
+    "Ask someone further along in your field.",
     "Take the first step this week."
    ],
    "tien_bac": [
@@ -1079,12 +1079,12 @@
     "tinh_cam": "Standing forever at the doorway, or rushing in before you know each other. Set up one more ordinary meeting so you can see more clearly.",
     "cong_viec": "The new thing is being delayed out of fear, or jumped into without looking. Write down three things you don't know about it yet, then go and ask.",
     "tien_bac": "Easy to spend on impulse, or to sit on money and dare nothing. Set a small limit for the trial amount and stop when you reach it.",
-    "suc_khoe": "An uneven rhythm, careless when in a hurry. Go to bed on time for a few nights and slow down one notch when you are out on the road."
+    "suc_khoe": "Your days are uneven, and hurry makes you careless. Go to bed on time for a few nights, and slow down when you are out on the road."
    },
-   "viec": "Do ONE small piece of the thing you keep postponing because you are 'not ready yet' - today, in 30 minutes.",
+   "viec": "Do ONE small piece of the thing you keep postponing because you are 'not ready yet' — today, for 30 minutes.",
    "cau_tu_soi": "The last time you started something without knowing how it would turn out, what did it teach you?",
    "tra_loi": {
-    "x": "Leans yes: start, as long as the first step is small and you accept not knowing everything. Check one thing: if it goes wrong, can I step back?",
+    "x": "Leans yes: Start, as long as the first step is small and you accept not knowing everything. Check one thing: if it goes wrong, can I step back?",
     "n": "Possibly, if you can separate fear from recklessness. Before you decide, ask someone who has done this and set yourself a maximum for the trial."
    },
    "truong_phai": null,
@@ -1116,14 +1116,14 @@
     "showing off",
     "knowing but not doing"
    ],
-   "hinh_anh": "A man stands behind a table laid with four objects - a wand, a cup, a sword and a coin; one hand raises a wand to the sky, the other points to the ground, and the infinity sign floats above his head.",
+   "hinh_anh": "A man stands behind a table laid with four objects — a wand, a cup, a sword and a coin; one hand raises a wand to the sky, the other points to the ground, and the infinity sign floats above his head.",
    "y_xuoi": "You already have all the tools on the table; what is left is to get to work. This card is about focus: turning an idea into a task, and words into action.",
    "y_nguoc": "Reversed: skill is being used to show off or to cut corners, or you have everything you need and still do nothing. Ask yourself: am I doing the work, or performing it?",
    "linh_vuc": {
     "tinh_cam": "You are appealing and have a way with words. The relationship needs you to do what you promised, not just to speak well.",
     "cong_viec": "A good time to present, negotiate or start a project. You have the skills; the problem is choosing one thing.",
     "tien_bac": "Money comes from craft and from how you speak. Be careful with offers that sound too smooth, whether yours or someone else's.",
-    "suc_khoe": "Your rhythm suits skilled hands and a busy mind. Rest your eyes and hands after every hour."
+    "suc_khoe": "Busy hands and a busy mind: rest your eyes and hands every hour."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Words are running ahead of actions, possibly on both sides. Keep one small promise fully this week before making another.",
@@ -1131,11 +1131,11 @@
     "tien_bac": "Be wary of quick-money invitations that sound too smooth. Transfer nothing until there is paperwork and you have asked a second person.",
     "suc_khoe": "A racing mind and a body that moves little. Set a reminder to stand up every hour and cut screens before bed."
    },
-   "viec": "Write down four things you already have for this (energy, money, people you know, time) - then use one of them today.",
+   "viec": "Write down four things you already have for this (energy, money, people you know, time) — then use one of them today.",
    "cau_tu_soi": "Which thing have you 'known how to do' for a long time and still not done?",
    "tra_loi": {
-    "x": "Leans yes: you already have what you need. The condition is to pick one thing and start now, without waiting for more tools.",
-    "n": "Not yet: check whether this offer is transparent, and whether you truly want to do it or only want to be seen doing it."
+    "x": "Leans yes: You already have what you need. The condition is to pick one thing and start now, without waiting for more tools.",
+    "n": "Not yet: Check whether this offer is transparent, and whether you truly want to do it or only want to be seen doing it."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1173,7 +1173,7 @@
     "tinh_cam": "A relationship with much left unsaid; its pull comes from reserve, but too much reserve and the other person cannot get in.",
     "cong_viec": "Not enough information to decide; there is something behind the scenes worth asking about. Suits research, writing and keeping professional confidences.",
     "tien_bac": "Hold your money; don't open anything new yet. There is a clause or a figure you haven't read carefully.",
-    "suc_khoe": "Your rhythm needs quiet and enough sleep. Your body is saying something small; listen instead of brushing it off."
+    "suc_khoe": "You need quiet and enough sleep. Your body is saying something small; listen instead of brushing it off."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "It is easy to get carried away by passion, or to ignore your own feelings. Pick a quiet moment, ask one direct question and listen to the whole answer.",
@@ -1185,7 +1185,7 @@
    "cau_tu_soi": "What have you known about this for a long time while waiting for someone else to say it?",
    "tra_loi": {
     "x": "Possibly, once you know enough: this card says something has not yet come to light. Ask more, wait a few days, and notice your own first feeling.",
-    "n": "Not yet: you may be deciding on the surface, or brushing aside what you sense. Look properly at what is still unclear before you say yes."
+    "n": "Not yet: You may be deciding on the surface, or brushing aside what you sense. Look properly at what is still unclear before you say yes."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1231,11 +1231,11 @@
     "tien_bac": "Easy to spend on others until your own fund runs short, or to buy things to soothe yourself. Set aside a portion for yourself first.",
     "suc_khoe": "Looking after everyone and forgetting yourself: rushed meals, short sleep. Sit down for one calm meal a day and go to bed earlier."
    },
-   "viec": "Cook a proper meal for yourself, water the plants, or tidy a corner of your desk - one real act of care, 20 minutes.",
-   "cau_tu_soi": "What are you nurturing - and is it nurturing you back?",
+   "viec": "Cook a proper meal for yourself, water the plants, or tidy a corner of your desk — one real act of care, 20 minutes.",
+   "cau_tu_soi": "What are you nurturing — and is it nurturing you back?",
    "tra_loi": {
-    "x": "Leans yes: this has ground to grow in. The condition is that you tend it steadily and wait patiently instead of demanding results right away.",
-    "n": "Yes, on a condition: that you still have the energy. Check whether you are taking this on because you want to or because you can't bear to refuse. If you are running on empty, better to postpone."
+    "x": "Leans yes: This has ground to grow in. The condition is that you tend it steadily and wait patiently instead of demanding results right away.",
+    "n": "Yes, on one condition: that you still have the energy. Check whether you are taking this on because you want to or because you can't bear to refuse. If you are running on empty, better to postpone."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1271,9 +1271,9 @@
    "y_nguoc": "Reversed: the frame is turning into control, or you are dodging a role you need to carry. Ask yourself: what am I afraid of if I let go a little?",
    "linh_vuc": {
     "tinh_cam": "A dependable, steady but dry presence. The relationship needs you to soften where being right doesn't matter.",
-    "cong_viec": "A managing role; suits building processes and team discipline. Careful: the more orders, the less people do.",
+    "cong_viec": "A managing role; suits building processes and team discipline. Careful: the more orders you give, the less people do on their own.",
     "tien_bac": "Money should have a plan and spending discipline. A good time to set a budget, not a time to gamble.",
-    "suc_khoe": "Your rhythm needs fixed hours. If you tend to tense your shoulders and jaw, remember to loosen them; don't take on everything and forget to rest."
+    "suc_khoe": "Fixed hours suit you. If you tend to tense your shoulders and jaw, remember to loosen them; don't take on everything and forget to rest."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "One side is making every decision, or avoiding its share of the load. Let the other person decide one shared matter this week.",
@@ -1281,8 +1281,8 @@
     "tien_bac": "The budget is either squeezed too hard or left unattended. Sit down, make a simple spending sheet and keep a reserve.",
     "suc_khoe": "Stress from wanting to control everything; neck and shoulders tire easily. Delegate one task and take a full half-day off this week."
    },
-   "viec": "Write a three-line 'rule' for this matter (who - what - by when) and stick it where you see it every morning.",
-   "cau_tu_soi": "Where are you 'playing king' when really you are just afraid of losing control?",
+   "viec": "Write a three-line 'rule' for this matter (who — what — by when) and stick it where you see it every morning.",
+   "cau_tu_soi": "Where are you acting like the boss when really you are just afraid of losing control?",
    "tra_loi": {
     "x": "Leans yes, if there is a plan: this card backs doing things properly. Check three things: the budget, who is responsible, and the timeline.",
     "n": "Better to change the approach first: the plan lacks a frame or is squeezed too tight. Look again at who has the right to decide and why, then move."
@@ -1323,7 +1323,7 @@
     "tinh_cam": "A relationship moving toward going public, meeting the family, engagement or marriage. Say clearly what each of you considers 'the right way' at home.",
     "cong_viec": "Suits organizations with structure, apprenticeship, qualifications and mentors. Follow the process before proposing changes.",
     "tien_bac": "Money should go through transparent channels with clear contracts and paperwork. Avoid channels you only 'heard about'.",
-    "suc_khoe": "A rhythm built on routine; keep your regular checkups on schedule. Eating by family habit is good if the habit is healthy."
+    "suc_khoe": "Routine does you good; keep your regular checkups on schedule. Eating by family habit is good if the habit is healthy."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "The two of you get along easily, but one of you keeps giving way until you forget yourself. Talk privately about what each of you really needs.",
@@ -1373,7 +1373,7 @@
     "tinh_cam": "Feelings are becoming clear; it may be time to say what has gone unsaid. If you are torn between two people, this card says choose by your values, not by fear.",
     "cong_viec": "Partnership, or a choice between two directions. Suits matters that need both sides to talk it through; don't let anyone choose for you.",
     "tien_bac": "Shared money decisions (family, partners) need both sides to agree on paper.",
-    "suc_khoe": "A light rhythm; suits walking or exercising with a partner. Mind your breathing and your hands when sitting for long."
+    "suc_khoe": "Light movement suits you, such as walking or exercising with a partner. Mind your breathing and your hands when you sit for long stretches."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "The two of you are out of step and no one has said it, or you are staying because change feels awkward. Name one thing that doesn't fit, in an ordinary tone of voice.",
@@ -1385,7 +1385,7 @@
    "cau_tu_soi": "If no one were watching, what would you choose?",
    "tra_loi": {
     "x": "Leans yes, if this matches your values. Check: you are choosing because you want it, not because you fear losing the other option.",
-    "n": "Not yet: the choice is being steered by fear or temptation. Wait until you can say clearly why you are choosing, and the people involved agree."
+    "n": "Not yet: The choice is being steered by fear or temptation. Wait until you can say clearly why you are choosing, and the people involved agree."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1423,19 +1423,19 @@
     "tinh_cam": "You are taking the lead in the relationship; good if you share a direction, tiring if the other person only gets to sit in the back.",
     "cong_viec": "The project is in motion; suits travel, relocation and closing deals. Keep a moderate speed; too fast and things fall off.",
     "tien_bac": "Money from decisiveness. Plan big outlays like a vehicle or a long trip carefully; don't chase two money goals at once.",
-    "suc_khoe": "Your pace is speeding up. Mind your back, neck and sleep when traveling a lot; if you drive, ease off one notch."
+    "suc_khoe": "Your pace is speeding up. Mind your back, neck and sleep when traveling a lot; if you drive, ease off a little."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "You are pulling in two directions, or you try to win every argument. Stop one debate and ask where you both want to go.",
     "cong_viec": "The matter has lost direction from too many goals or from forcing beyond your strength. Cross off one goal and keep the one that matters most.",
     "tien_bac": "Easy to spend heavily to keep up with others. Postpone the big purchase by at least a week and don't borrow more.",
-    "suc_khoe": "Running over the speed limit, sleeping little, back and neck tense. Drive slower and drop one task a day to make room for rest."
+    "suc_khoe": "You are going too fast: little sleep, a tense back and neck. Drive slower and drop one task a day to make room for rest."
    },
-   "viec": "Pick one unfinished task and push it past a clear milestone within three days - then stop, and don't open anything new.",
+   "viec": "Pick one unfinished task and push it past a clear milestone within three days — then stop, and don't open anything new.",
    "cau_tu_soi": "Where are you winning and still not feeling at peace?",
    "tra_loi": {
-    "x": "Leans yes: this card suits determination and action. The condition is that you pick one clear direction and keep a pace you can sustain.",
-    "n": "Not yet: you are being pulled in two directions. Settle what you truly want and drop one goal before you speed up."
+    "x": "Leans yes: This card suits determination and action. The condition is that you pick one clear direction and keep a pace you can sustain.",
+    "n": "Not yet: You are being pulled in two directions. Settle what you truly want and drop one goal before you speed up."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1468,11 +1468,11 @@
    ],
    "hinh_anh": "A woman crowned with flowers gently closes the jaws of a lion; the infinity sign hovers above her head, with a green meadow and mountains behind.",
    "y_xuoi": "Strength here is not muscle but a gentle hand that can close a lion's mouth: patience with what is wild in you and in others. This card says: you don't need to strain.",
-   "y_nguoc": "Reversed: you are either straining or giving up; instinct (temper, fear, craving) is holding your hand. Ask yourself: who am I really fighting?",
+   "y_nguoc": "Reversed: you are either straining or giving up; instinct (temper, fear, craving) is in the driver's seat. Ask yourself: who am I really fighting?",
    "linh_vuc": {
     "tinh_cam": "Feelings need patience and gentleness; don't use pressure. If someone is heated, wait until they cool down before you talk.",
     "cong_viec": "Work that needs staying power, taming something difficult (a hard client, a hard task). You win through persistence, not commands.",
-    "tien_bac": "Money needs soft discipline: ease the urge to buy rather than banning it. Stamina beats one big blow.",
+    "tien_bac": "Money needs soft discipline: ease the urge to buy rather than banning it. Steady effort beats one big push.",
     "suc_khoe": "This card suits building endurance: steady exercise rather than heavy sessions. Keep your heart checkups on schedule and steady your breathing when anger rises."
    },
    "linh_vuc_nguoc": {
@@ -1484,7 +1484,7 @@
    "viec": "When a flash of temper or a craving rises in the next three days, count 10 breaths before you act.",
    "cau_tu_soi": "Which 'lion' in you are you treating gently, and which one are you pinning down?",
    "tra_loi": {
-    "x": "Leans yes: you have the strength for this, if you go by patience rather than force. Check: can I keep calm when I hit an obstacle?",
+    "x": "Leans yes: You have the strength for this, if you go by patience rather than force. Check: can I keep calm when I hit an obstacle?",
     "n": "Possibly, once you regain your self-control. Don't decide while angry, afraid or exhausted; sleep on it and look again."
    },
    "truong_phai": null,
@@ -1529,12 +1529,12 @@
     "tinh_cam": "The pause has become distance and the other person finds it hard to reach you. Send a message to check in, or arrange a short meeting.",
     "cong_viec": "Working alone for too long, reluctant to ask anyone. Bring what you are working on to someone you trust and hear their feedback.",
     "tien_bac": "Avoiding your spending records, or deciding every amount without asking anyone. Go through this month's figures with someone who knows the subject.",
-    "suc_khoe": "Rarely going out, rarely seeing people; sleep rhythm drifts. Spend some time outdoors each day and talk with one person."
+    "suc_khoe": "Rarely going out, rarely seeing people; sleep hours drift. Spend some time outdoors each day and talk with one person."
    },
    "viec": "One evening without screens: write down three things this situation has taught you so far.",
    "cau_tu_soi": "When was the last time you sat still for 30 minutes doing nothing?",
    "tra_loi": {
-    "x": "Not yet: this card says you need more time to think, or to ask someone who knows the matter. Step forward once things are clear inside you.",
+    "x": "Not yet: This card says you need more time to think, or to ask someone who knows the matter. Step forward once things are clear inside you.",
     "n": "Possibly, if you stop stalling under the name of 'still thinking'. Set a concrete deadline to decide and ask at least one person's opinion."
    },
    "truong_phai": null,
@@ -1570,22 +1570,22 @@
    "y_xuoi": "Something is turning that is not of your doing: luck, circumstances, other people. This card says: don't cling to what is passing; keep your hands ready for what is arriving.",
    "y_nguoc": "Reversed: the wheel is turning slowly, or you are resisting a change you would do better to follow. Ask yourself: what am I holding on to that has finished its turn?",
    "linh_vuc": {
-    "tinh_cam": "Feelings may change rhythm: a surprise meeting, a return, or a new chapter. No one is to blame; it is the rhythm.",
+    "tinh_cam": "Feelings may shift: a surprise meeting, a return, or a new chapter. No one is to blame; things move in cycles.",
     "cong_viec": "Opportunity comes from outside, a bit of luck at work. Seize it quickly, knowing it also passes.",
     "tien_bac": "Money rises and falls with the times and with luck. Keep a cushion so you are not caught short when less comes in.",
     "suc_khoe": "Your body follows the seasons. When you notice a shift in sleep or appetite, note it and keep an eye on it; don't treat yourself."
    },
    "linh_vuc_nguoc": {
-    "tinh_cam": "An old story is repeating, or you cling to a rhythm that has passed. Look at what is different this time and try responding another way.",
+    "tinh_cam": "An old story is repeating, or you are clinging to a phase that has passed. Look at what is different this time and try responding another way.",
     "cong_viec": "Opportunity is slow to arrive, or you are resisting a change that is already clear. Do your current work well and get your papers ready for when the door opens.",
     "tien_bac": "Money is on a down or flat stretch. Don't sell in a hurry or borrow to recover; keep your reserve and wait.",
     "suc_khoe": "Eating and sleeping are sliding back into old unhealthy patterns. Log your bedtime for a week to see where to adjust."
    },
    "viec": "List three things in this situation that are NOT in your hands and cross them off your worry list; keep the ones that are.",
-   "cau_tu_soi": "Have you seen this situation 'turn' before - and how did it end that time?",
+   "cau_tu_soi": "Have you seen this situation 'turn' before — and how did it end that time?",
    "tra_loi": {
-    "x": "Leans yes: circumstances are moving your way. Take it now, but prepare a way back, because a favorable stretch has its end.",
-    "n": "Not yet: the timing isn't right, or you are repeating an old choice. Wait for things to become clearer and look at what you learned last time."
+    "x": "Leans yes: Circumstances are moving your way. Take it now, but prepare a way back, because a favorable stretch has its end.",
+    "n": "Not yet: The timing isn't right, or you are repeating an old choice. Wait for things to become clearer and look at what you learned last time."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1620,10 +1620,10 @@
    "y_xuoi": "Everything is being weighed: you receive exactly what you sowed, no more and no less. This card is about clear-headed decisions, documents, plain speech, and carrying your own share.",
    "y_nguoc": "Reversed: there is unfairness somewhere, or you are dodging your part of the responsibility. Ask yourself: if the scales were honest, what would I owe, and to whom?",
    "linh_vuc": {
-    "tinh_cam": "The relationship needs to be even-handed: who gives, who receives. Formal matters (registration, dividing property) should be set out in writing.",
+    "tinh_cam": "The relationship needs to be even-handed: who gives, who receives. Formal matters (marriage papers, dividing property) should be set out in writing.",
     "cong_viec": "Contracts, legal matters, evaluations, appraisals. Decide by reason, with records; if you are wrong, admit it early.",
-    "tien_bac": "Taxes, contracts, splitting shared money - put it on paper. For legal disputes, ask a lawyer, not a card.",
-    "suc_khoe": "Your rhythm needs balance: work and rest, eating and movement. Mind your lower back when sitting long, and keep your regular checkup."
+    "tien_bac": "Taxes, contracts, splitting shared money — put it on paper. For legal disputes, ask a lawyer, not a card.",
+    "suc_khoe": "You need balance: work and rest, eating and movement. Mind your lower back when sitting long, and keep your regular checkup."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Something is uneven: one person always gives, the other always receives. Speak plainly about each side's share of the work and the money.",
@@ -1631,11 +1631,11 @@
     "tien_bac": "The documents, the contract or the split has a mismatch somewhere. Go through it line by line; for anything big, ask a lawyer.",
     "suc_khoe": "Work and rest are out of balance, with long hours sitting. Get up and move every hour and keep your checkup schedule."
    },
-   "viec": "Write two columns for this matter: my part - their part. Fix one imbalance within 72 hours.",
+   "viec": "Write two columns for this matter: my part — their part. Fix one imbalance within 72 hours.",
    "cau_tu_soi": "Where are you demanding fairness, and where are you quietly enjoying unfairness?",
    "tra_loi": {
-    "x": "Yes, on a condition: that everything is clear. This card backs a fair decision with paperwork. Check the contract and ask yourself whether you can live with the consequences.",
-    "n": "Not yet: something is still unfair or not transparent. Clarify responsibilities and reread the terms; for legal matters, ask a lawyer."
+    "x": "Yes, on one condition: that everything is clear. This card backs a fair decision with paperwork. Check the contract and ask yourself whether you can live with the consequences.",
+    "n": "Not yet: Something is still unfair or not transparent. Clarify responsibilities and reread the terms; for legal matters, ask a lawyer."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1681,11 +1681,11 @@
     "tien_bac": "Money is stuck and you won't cut your losses. Accept letting a small amount go to free the rest; don't borrow to hold on.",
     "suc_khoe": "Long sitting, little change of posture, a sluggish mood. Stretch for a few minutes each morning and keep your regular checkup."
    },
-   "viec": "Pick one thing you keep pushing that won't budge - pause it for 7 days and note what you see when you stop trying.",
+   "viec": "Pick one thing you keep pushing that won't budge — pause it for 7 days and note what you see when you stop trying.",
    "cau_tu_soi": "What are you 'sacrificing' that no one actually asked for?",
    "tra_loi": {
-    "x": "Not yet: this card says pause and look at the matter from another angle. The answer tends to appear once you allow yourself to wait a little longer.",
-    "n": "Yes, on a condition: that you stop waiting for someone else to decide for you. Set a deadline and choose. Check whether waiting longer still helps at all."
+    "x": "Not yet: This card says pause and look at the matter from another angle. The answer tends to appear once you allow yourself to wait a little longer.",
+    "n": "Yes, on one condition: that you stop waiting for someone else to decide for you. Set a deadline and choose. Check whether waiting longer still helps at all."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1717,25 +1717,25 @@
     "a drawn-out ending"
    ],
    "hinh_anh": "An armored skeleton rides a white horse carrying a banner with a white rose; a king lies fallen beneath, a priest clasps his hands, a child offers flowers, and the sun rises between two distant towers.",
-   "y_xuoi": "Something is ending to make room: a phase, a role, a way of living. This card is not about physical loss; it is about closing a door at the right time so another can open.",
+   "y_xuoi": "Something is ending to make room: a phase, a role, a way of living. This card is not about physical death; it is about closing a door at the right time so another can open.",
    "y_nguoc": "Reversed: the old thing is over but you still cling to it, and the long ending wears everyone out. Ask yourself: what am I keeping only because I fear the empty space?",
    "linh_vuc": {
-    "tinh_cam": "A chapter of the relationship closes (a break-up, or the old way of being together has run its course). Sadness is right; dragging it out is not needed.",
+    "tinh_cam": "A chapter of the relationship closes (a break-up, or the old way of being together has run its course). It is right to be sad; there is no need to drag it out.",
     "cong_viec": "The old work ends: leaving, changing field, closing a project. Clear up properly before starting the new thing.",
     "tien_bac": "Cut the loss, close unused accounts, drop old spending habits. Not the time to expand.",
-    "suc_khoe": "Your body needs a change of routine: drop one draining habit. Go for your regular checkup to know the real numbers instead of fearing them; this card is not about illness."
+    "suc_khoe": "Your body needs a change of routine: drop one draining habit. Go for your regular checkup so you know where you stand instead of worrying; this card is not about illness."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Something has ended and you both still cling, and both of you are tired. Write down what you fear losing, then talk plainly about the next step.",
     "cong_viec": "The old work has lost its life and you haven't dared let go. List what needs handing over and set a closing date.",
     "tien_bac": "Still holding a loss or an old spending habit out of regret. Cut one expense you no longer use this week.",
-    "suc_khoe": "You know which habit drains you and haven't dropped it yet. Reduce it bit by bit and keep your checkup to get real numbers."
+    "suc_khoe": "You know which habit drains you and haven't dropped it yet. Reduce it bit by bit and keep your checkup so you know where you stand."
    },
    "viec": "Drop ONE thing that has outlived its use (a habit, an object, a recurring appointment) within 72 hours.",
    "cau_tu_soi": "What in this situation ended long ago that you haven't yet allowed to end?",
    "tra_loi": {
-    "x": "Not yet: this card favors closing what is finished over starting straight away. Clear up the old part first, then move on.",
-    "n": "Yes, on a condition: that you let go of what is finished; the change is being held back. Check whether what you are holding is still of any use, then set a closing date."
+    "x": "Not yet: This card favors closing what is finished over starting straight away. Clear up the old part first, then move on.",
+    "n": "Yes, on one condition: that you let go of what is finished; the change is being held back. Check whether what you are holding is still of any use, then set a closing date."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1782,7 +1782,7 @@
     "tien_bac": "Spending swings from too loose to too tight. Set a fixed weekly amount; anything over goes to next week.",
     "suc_khoe": "Eating and sleeping are erratic, often made up for with food or drink. Return to a fixed bedtime and ease the compensating habit gradually."
    },
-   "viec": "Pick one thing that is 'too much' (work hours, coffee, messaging) - cut it by 20% for three days and note how you feel.",
+   "viec": "Pick one thing that is 'too much' (work hours, coffee, messaging) — cut it by 20% for three days and note how you feel.",
    "cau_tu_soi": "Which cup are you pouring too much into, and which one is running dry?",
    "tra_loi": {
     "x": "Leans yes, if you go gradually: this card suits a measured approach with adjustments along the way. Don't pour all your energy or money in at once.",
@@ -1817,14 +1817,14 @@
     "weakness",
     "looking away"
    ],
-   "hinh_anh": "A goat-headed devil sits on a black pedestal; two figures stand below with loose chains around their necks - loose enough to slip off; a torch points downward.",
+   "hinh_anh": "A goat-headed devil sits on a black pedestal; two figures stand below with loose chains around their necks — loose enough to slip off; a torch points downward.",
    "y_xuoi": "There is a chain you put on yourself: a habit, a person, a fear, a way of earning. This card points at where the chain is loose; you can take it off, you just haven't wanted to look.",
    "y_nguoc": "Reversed: you may be starting to see the chain and loosen it — but the old books read it as weakness, pettiness, looking away. Ask yourself: am I really loosening it, or just forgetting it for now?",
    "linh_vuc": {
     "tinh_cam": "A relationship heavy with desire or dependence; a strong pull but exhausting. Set clear boundaries before you lose yourself.",
-    "cong_viec": "The job holds you by money or by fear of losing your seat; the environment has small temptations (small gains, small lies). Look at why you are still there.",
+    "cong_viec": "The job holds you by money or by fear of losing your place; there are small temptations around you (small gains, small lies). Look at why you are still there.",
     "tien_bac": "Debt, small gambling, buying to fill a feeling. This card suggests stopping one spending habit and looking hard at any loan.",
-    "suc_khoe": "Draining habits (late nights, drink, screens) are steering you. Keep your checkup to get real numbers; if you need help, see a doctor."
+    "suc_khoe": "Draining habits (late nights, drink, screens) are steering you. Keep your checkup so you know where you stand; if you need help, see a doctor."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "You are starting to see where you depend too much in the relationship, but it is easy to look away. Keep one small boundary you have stated and act exactly on it.",
@@ -1835,8 +1835,8 @@
    "viec": "Write the name of ONE habit or person that is 'holding' you; do one small thing to loosen it (one day without, one time saying no).",
    "cau_tu_soi": "Which chain are you calling 'comfortable'?",
    "tra_loi": {
-    "x": "Not yet: check whether you truly want this, or whether temptation, fear or habit is pulling you along. If you find it hard to stop, that is the moment to slow down.",
-    "n": "Yes, on a condition: go step by step. The card shows you have begun to see what binds you, but the old books also read it as a weak moment when the old habit returns easily. Act when you have a small plan and a trusted person to check in with."
+    "x": "Not yet: Check whether you truly want this, or whether temptation, fear or habit is pulling you along. If you find it hard to stop, that is the moment to slow down.",
+    "n": "Yes, on one condition: go step by step. The card shows you have begun to see what binds you, but the old books also read it as a weak moment when the old habit returns easily. Act when you have a small plan and a trusted person to check in with."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1885,7 +1885,7 @@
    "viec": "For 72 hours: no big decisions; call someone you trust and tell what just broke in three sentences; get enough sleep.",
    "cau_tu_soi": "Which 'tower' of yours is built on something you have always known isn't true?",
    "tra_loi": {
-    "x": "Not yet: this card shows the foundation has a weak spot. Check the weakest point of the plan; if it can't stand, don't build on it.",
+    "x": "Not yet: This card shows the foundation has a weak spot. Check the weakest point of the plan; if it can't stand, don't build on it.",
     "n": "Possibly, if you are willing to fix what is broken instead of propping it up. Face what has been shaken, deal with it first, then decide on the new thing."
    },
    "truong_phai": null,
@@ -1932,11 +1932,11 @@
     "tien_bac": "Easy to count on money that is 'about to come' with nothing on paper. Budget only with the money already in hand.",
     "suc_khoe": "Energy is running out while you pretend to be fine. Cut back on tasks, drink enough water and go to bed early several nights in a row."
    },
-   "viec": "Each evening for three days, write one thing that went fine today - however small. Drink some water before bed.",
+   "viec": "Each evening for three days, write one thing that went fine today — however small. Drink some water before bed.",
    "cau_tu_soi": "Which star did you stop looking at when you got tired?",
    "tra_loi": {
-    "x": "Leans yes: this card shows a direction with real hope in it. Go slowly, keep the pace light, and don't promise anyone too soon.",
-    "n": "Yes, on a condition: that the hope has a basis. Check whether you are relying on facts or just wishing. Rest and recover before you decide."
+    "x": "Leans yes: This card shows a direction with real hope in it. Go slowly, keep the pace light, and don't promise anyone too soon.",
+    "n": "Yes, on one condition: that the hope has a basis. Check whether you are relying on facts or just wishing. Rest and recover before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -1982,12 +1982,12 @@
     "tinh_cam": "Misunderstandings are slowly being cleared and the unsaid is becoming clear. Choose a moment for an honest talk and keep your voice soft.",
     "cong_viec": "Information is clearing and rumors are dying down. Write down what has been confirmed and decide only on that.",
     "tien_bac": "The blurry amount is becoming clear. Compare the statements again and ask right away about anything still unclear.",
-    "suc_khoe": "Sleep and mood are settling. Keep an even sleep rhythm; if the worry lingers, see a doctor."
+    "suc_khoe": "Sleep and mood are settling. Keep regular sleep hours; if the worry lingers, see a doctor."
    },
    "viec": "Write your biggest fear about this as one sentence; next to it, list the evidence FOR and AGAINST. Do nothing else yet.",
    "cau_tu_soi": "Are you seeing, or imagining?",
    "tra_loi": {
-    "x": "Not yet: too much is still unclear, and it is easy to decide from fear or imagination. Check the facts on paper, wait a little, then decide.",
+    "x": "Not yet: Too much is still unclear, and it is easy to decide from fear or imagination. Check the facts on paper, wait a little, then decide.",
     "n": "Possibly, once you have rechecked what was blurry: the mist is lifting. Confirm the key facts before you say yes."
    },
    "truong_phai": null,
@@ -2034,11 +2034,11 @@
     "tien_bac": "Income is steady but spending is too generous. Set aside a share every time money comes in.",
     "suc_khoe": "Easy to overdo it while on a high. Take breaks, cover up in the sun and keep your early bedtime."
    },
-   "viec": "Show off (in the good sense) one thing you just finished to one person - and thank someone who helped.",
+   "viec": "Show off (in the good sense) one thing you just finished to one person — and thank someone who helped.",
    "cau_tu_soi": "Which joy are you hiding for fear of looking like a show-off?",
    "tra_loi": {
-    "x": "Leans yes, clearly: this card shows the matter bright and favorable. Still complete every step and share the credit with those who helped.",
-    "n": "Yes, on a condition: don't overrate it. Check whether the plan rests on a passing burst of enthusiasm. Lower your expectations one notch, then do it."
+    "x": "Leans yes, clearly: This card shows the matter bright and favorable. Still complete every step and share the credit with those who helped.",
+    "n": "Yes, on one condition: don't overrate it. Check whether the plan rests on a passing burst of enthusiasm. Lower your expectations a little, then do it."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2077,19 +2077,19 @@
     "tinh_cam": "A time to look back in the relationship: to forgive, to reconcile, or to decide firmly once things are clear. Decide by what you have learned.",
     "cong_viec": "A time for review and evaluation, or a change of direction that follows a real calling; old results are reconsidered.",
     "tien_bac": "A good time to settle old matters (debts, paperwork, insurance). Close the books; make financial decisions by your new values.",
-    "suc_khoe": "If some signal has kept repeating for a long time, this card is a reminder to get a general checkup to know the real numbers, then change your routine."
+    "suc_khoe": "If some signal has kept repeating for a long time, this card is a reminder to get a general checkup so you know where you stand, then change your routine."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "You blame yourself or the other person too harshly over the past. Write down what you learned, then decide whether it needs saying again.",
-    "cong_viec": "You know you need a change of direction but haven't dared, or you criticize yourself into standing still. Take one small trial step, such as enquiring at a new place.",
+    "cong_viec": "You know you need a change of direction but haven't dared, or you criticize yourself into standing still. Take one small trial step, such as sending one inquiry to a new place.",
     "tien_bac": "An old matter is being avoided. List the debts and unfinished business and settle the smallest one first.",
     "suc_khoe": "Self-blame is costing you sleep. Rest at regular hours, and go for the general checkup if you have put it off for long."
    },
-   "viec": "Write a three-line letter of forgiveness (to someone or to yourself) about this - whether you send it is up to you.",
+   "viec": "Write a three-line letter of forgiveness (to someone or to yourself) about this — whether you send it is up to you.",
    "cau_tu_soi": "Which call have you heard many times and kept saying 'later' to?",
    "tra_loi": {
-    "x": "Leans yes: this card backs a decision that has ripened after looking back. Check that you decide because you understood the old lesson, not because you are in a hurry.",
-    "n": "Not yet: you are judging yourself harshly or still avoiding an old matter. Settle what is unfinished before deciding on the new thing."
+    "x": "Leans yes: This card backs a decision that has ripened after looking back. Check that you decide because you understood the old lesson, not because you are in a hurry.",
+    "n": "Not yet: You are judging yourself harshly or still avoiding an old matter. Settle what is unfinished before deciding on the new thing."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2125,7 +2125,7 @@
    "y_nguoc": "Reversed: almost done but one piece is missing, or you fear the ending and so drag it out. Ask yourself: what is the missing piece, and who holds it?",
    "linh_vuc": {
     "tinh_cam": "The relationship is ripe and whole and may move to a new stage (living together, traveling far together). It is enough; don't ask for more.",
-    "cong_viec": "Finishing a large project, going abroad, reaching a wider market. Close, hand over, then rest a beat.",
+    "cong_viec": "Finishing a large project, going abroad, reaching a wider market. Close, hand over, then take a short rest.",
     "tien_bac": "Money tied to finished work: sign-off, final payment. Close the old books before you think about expanding.",
     "suc_khoe": "A good time for travel and a change of air. Keep your yearly checkup as a way of 'closing the circle'."
    },
@@ -2138,8 +2138,8 @@
    "viec": "Write down where this matter is already 'done'; send a thank-you or hand over one thing within 72 hours.",
    "cau_tu_soi": "What have you already finished without allowing yourself to celebrate?",
    "tra_loi": {
-    "x": "Leans yes, clearly: this matter has what it needs to be completed. Settle the final steps and keep your commitment until it is done.",
-    "n": "Yes, on a condition: that you find the missing piece. Check which step is still unfinished or who hasn't agreed yet. Complete that part, then close."
+    "x": "Leans yes, clearly: This matter has what it needs to be completed. Settle the final steps and keep your commitment until it is done.",
+    "n": "Yes, on one condition: that you find the missing piece. Check which step is still unfinished or who hasn't agreed yet. Complete that part, then close."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2177,7 +2177,7 @@
     "tinh_cam": "A new attraction, or fresh excitement inside an old relationship; say out loud that you want to meet.",
     "cong_viec": "A new project or new idea; best to start while the excitement is still warm.",
     "tien_bac": "A small outlay for something new; not the time to put everything in.",
-    "suc_khoe": "The card's rhythm is a fresh start: a good moment to begin exercising, but do not overdo the first day."
+    "suc_khoe": "A fresh start: a good moment to begin exercising, but do not overdo the first day."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Interest flares and cools quickly, plans made and dropped; pick one concrete date and keep it.",
@@ -2188,8 +2188,8 @@
    "viec": "Take the first step of the new idea within 24 hours — even if it is only opening a file and giving it a name.",
    "cau_tu_soi": "Which idea is catching light in you that you have not dared to say out loud?",
    "tra_loi": {
-    "x": "Leans yes: this is an opening card, good for getting started while the excitement lasts. What to check: whether you have enough energy to keep going after the first week.",
-    "n": "Not yet: the enthusiasm is there but has not become action. Try one small step first; if that step flows, then plan further."
+    "x": "Leans yes: This is an opening card, good for getting started while the excitement lasts. What to check: whether you have enough energy to keep going after the first week.",
+    "n": "Not yet: The enthusiasm is there but has not become action. Try one small step first; if that step flows, then plan further."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2221,7 +2221,7 @@
     "tinh_cam": "The relationship is steady but you want more; talk about shared plans instead of keeping them in your head.",
     "cong_viec": "Long-term planning, partnerships far away; a time to decide whether to go or stay.",
     "tien_bac": "You have a base and are thinking of expanding; do not wait too long, and do not pour everything in.",
-    "suc_khoe": "Your rhythm is steady; good for a long-term training plan, or a trip to change the scenery."
+    "suc_khoe": "You are on steady ground: good for a long-term training plan, or a trip for a change of scenery."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "The two of you talk a lot about the future but do nothing; pick one shared thing to do this month.",
@@ -2232,8 +2232,8 @@
    "viec": "Write a three-step plan for the thing you want to expand; do step 1 this week.",
    "cau_tu_soi": "Which wall are you standing on, and why have you not come down?",
    "tra_loi": {
-    "x": "Yes, on a condition: you need a clear plan. This card shows you at a threshold of choice. Write down where you would go and what you lose by staying, then decide.",
-    "n": "Not yet: you are hesitating to step out rather than missing the means. Ask yourself carefully what you are waiting for; if you cannot name it, this is not the moment."
+    "x": "Yes, on one condition: you need a clear plan. This card shows you at a threshold of choice. Write down where you would go and what you lose by staying, then decide.",
+    "n": "Not yet: You are hesitating to step out rather than missing the means. Ask yourself carefully what you are waiting for; if you cannot name it, this is not the moment."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2266,7 +2266,7 @@
     "tinh_cam": "Love at a distance, or waiting for word; good for someone widening their circle.",
     "cong_viec": "Expanding into new markets, import and export, working with outside partners; waiting for what you planted to bear fruit.",
     "tien_bac": "Money follows a waiting rhythm: what you have put in needs time to show results; don't rush to pull out.",
-    "suc_khoe": "Your rhythm needs a longer view: book checkups and training by the quarter; walking and looking into the distance rests the eyes."
+    "suc_khoe": "Take the longer view: book checkups and training by the quarter; walking and looking into the distance rests the eyes."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "A tense stretch of waiting is easing. Tell each other what you learned, then give each other a gentle break.",
@@ -2277,7 +2277,7 @@
    "viec": "Send a greeting or a proposal to a person or partner far away within 72 hours.",
    "cau_tu_soi": "Which 'ship' did you send out and then forget to track?",
    "tra_loi": {
-    "x": "Leans yes: the card shows that what you planted is on its way to bearing fruit. What to check: whether you can wait long enough without pulling out early.",
+    "x": "Leans yes: The card shows that what you planted is on its way to bearing fruit. What to check: whether you can wait long enough without pulling out early.",
     "n": "Possibly, once you have rested: the reversed card is a hard stretch coming to a close. Take the lesson from what you just went through, then start something new."
    },
    "truong_phai": null,
@@ -2305,13 +2305,13 @@
     "settled but not glad"
    ],
    "hinh_anh": "Four wands hold up a garland of flowers; two people raise bouquets in greeting, with a castle behind them.",
-   "y_xuoi": "A milestone is done and there is ground to celebrate on: a home, a group, a ceremony, stability after a hard stretch. This card says: pause for a beat and enjoy it, then move on.",
+   "y_xuoi": "A milestone is done and there is ground to celebrate on: a home, a group, a ceremony, stability after a hard stretch. This card says: pause and enjoy it, then move on.",
    "y_nguoc": "Reversed: it is still a milestone, but the joy is smaller, or things are settled while your heart is not at ease. Ask yourself: do I allow myself to rest?",
    "linh_vuc": {
     "tinh_cam": "Warm feelings, talk of moving in together, meeting the family, a ceremony; also good for making peace after a tense spell.",
     "cong_viec": "The end of a phase, a handover, a team celebration; a stable base for the next step.",
     "tien_bac": "Enough money for a milestone (a home, a ceremony); spending on something shared fits, but set a limit.",
-    "suc_khoe": "Your rhythm is steady; good for a short break, going home, eating with family; protect your sleep after the celebrations."
+    "suc_khoe": "A steady spell, good for a short break, going home, eating with family; protect your sleep after the celebrations."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "A happy milestone but your heart is uneasy; say what still bothers you before planning more about a shared home.",
@@ -2322,8 +2322,8 @@
    "viec": "Arrange a small meal or a word of congratulations for something just finished — within three days.",
    "cau_tu_soi": "Which milestone have you passed without celebrating it?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a happy milestone on solid ground. What to check: whether this suits the people you live with.",
-    "n": "Leans yes: it is still a happy milestone, only the joy is smaller than hoped. What to check: whether you have given yourself a rest, or are just getting it over with."
+    "x": "Leans yes: This is the card of a happy milestone on solid ground. What to check: whether this suits the people close to you.",
+    "n": "Leans yes: It is still a happy milestone, only the joy is smaller than hoped. What to check: whether you have given yourself a rest, or are just getting it over with."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2358,7 +2358,7 @@
     "tinh_cam": "Petty quarrels, jealousy, too many people getting involved; set ground rules for talking before discussing the issue.",
     "cong_viec": "Competition within the team, many opinions; good for contests and bidding; someone needs to coordinate.",
     "tien_bac": "Money being fought over (splitting, bidding, pricing); do not decide while things are noisy.",
-    "suc_khoe": "Your rhythm is disrupted; exercise to let off steam (boxing, running); give your ears a rest from the noise."
+    "suc_khoe": "Your routine is disrupted; exercise to let off steam (boxing, running); give your ears a rest from the noise."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Small quarrels easily turn into arguing points and contradicting each other. Pick a calm moment to discuss one thing, not everything at once.",
@@ -2369,8 +2369,8 @@
    "viec": "For your most recent argument, write down what each side really wants (one line per person).",
    "cau_tu_soi": "Who are you fighting with — and what are you fighting over?",
    "tra_loi": {
-    "x": "Yes, on a condition: that you can handle competition, because the card shows many people contending. What to check: whether there are clear rules and someone to referee.",
-    "n": "Not yet: the reversed card is rivalry turning into a dispute, sometimes with tricks. Put every agreement in writing and argue from facts before you decide."
+    "x": "Yes, on one condition: that you can handle competition, because the card shows many people contending. What to check: whether there are clear rules and someone to referee.",
+    "n": "Not yet: The reversed card is rivalry turning into a dispute, sometimes with tricks. Put every agreement in writing and argue from facts before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2409,13 +2409,13 @@
     "tinh_cam": "Good news not yet made public, or you need the other person's praise to feel settled; acknowledge yourself first, then say what you hope for.",
     "cong_viec": "You did well but no one has noticed; send a summary of the results to the people who need to know instead of waiting to be mentioned.",
     "tien_bac": "The bonus has not arrived or is smaller than hoped; do not spend what you have not received, and check what was promised.",
-    "suc_khoe": "Overconfidence leads to skipped meals and late nights; keep the eating and sleeping rhythm you had before things got busy."
+    "suc_khoe": "Overconfidence leads to skipped meals and late nights; keep the meal and sleep times you had before things got busy."
    },
    "viec": "Publicly thank one person who contributed to the thing you just achieved.",
    "cau_tu_soi": "The last time you won, who was walking behind you?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of victory and recognition. What to check: whether you are doing it because it is worth doing, or because you want to be seen.",
-    "n": "Yes, on a condition: that you hold off on showing off, because the win is still temporary. Check who truly supports you and what is still unfinished before moving on."
+    "x": "Leans yes: This is the card of victory and recognition. What to check: whether you are doing it because it is worth doing, or because you want to be seen.",
+    "n": "Yes, on one condition: that you hold off on showing off, because the win is still temporary. Check who truly supports you and what is still unfinished before moving on."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2459,8 +2459,8 @@
    "viec": "List the things you are 'holding on to'; cross out one that is no longer worth it and let it go.",
    "cau_tu_soi": "What are you pushing against that really only needs you to stand still?",
    "tra_loi": {
-    "x": "Yes, on a condition: that you are ready to stand firm, because the card shows you holding the high ground. What to check: whether this is worth defending against so many sides.",
-    "n": "Not yet: you are worn out from being on the defensive. Rest to get your strength back and ask whether what you are holding is still worth it, then decide."
+    "x": "Yes, on one condition: that you are ready to stand firm, because the card shows you holding the high ground. What to check: whether this is worth defending against so many sides.",
+    "n": "Not yet: You are worn out from being on the defensive. Rest to get your strength back and ask whether what you are holding is still worth it, then decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2506,8 +2506,8 @@
    "viec": "Clear all the pending messages and emails about this matter in one sitting; send one message you have been putting off.",
    "cau_tu_soi": "Which message are you waiting for that you could send first yourself?",
    "tra_loi": {
-    "x": "Leans yes: things are moving quickly and the door is open. What to check: whether you have enough information, because fast and incomplete often means redoing it.",
-    "n": "Not yet: something is blocking you, or you are rushing and getting it wrong. Work out whether you are slow because of a real obstacle or because you do not want this, and clear that first."
+    "x": "Leans yes: Things are moving quickly and the door is open. What to check: whether you have enough information, because fast and incomplete often means redoing it.",
+    "n": "Not yet: Something is blocking you, or you are rushing and getting it wrong. Work out whether you are slow because of a real obstacle or because you do not want this, and clear that first."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2551,8 +2551,8 @@
    "viec": "Stop work an hour early today; tomorrow finish the last step with one person helping.",
    "cau_tu_soi": "What wound are you carrying while still standing guard?",
    "tra_loi": {
-    "x": "Yes, on a condition: that you have the strength left to finish, because the card shows you close to the goal. What to check: whether you are getting enough rest to continue without overloading.",
-    "n": "Not yet: you are out of strength and dug in. Recover, ask someone for help, then decide whether this is still worth finishing."
+    "x": "Yes, on one condition: that you have the strength left to finish, because the card shows you close to the goal. What to check: whether you are getting enough rest to continue without overloading.",
+    "n": "Not yet: You are out of strength and dug in. Recover, ask someone for help, then decide whether this is still worth finishing."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2596,8 +2596,8 @@
    "viec": "Delegate or drop TWO tasks from this week's list; tell one person that you need help.",
    "cau_tu_soi": "Which wand are you carrying only because no one told you to put it down?",
    "tra_loi": {
-    "x": "Not yet: do not take on more, you are already carrying too much. It can be done if you first drop or hand off two things.",
-    "n": "Yes, on a condition: that you truly set down part of the load, because the reversed card shows the weight easing. What to check: whether the new thing would add more to your shoulders."
+    "x": "Not yet: Do not take on more, you are already carrying too much. It can be done if you first drop or hand off two things.",
+    "n": "Yes, on one condition: that you truly set down part of the load, because the reversed card shows the weight easing. What to check: whether the new thing would add more to your shoulders."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2641,8 +2641,8 @@
    "viec": "Try one small thing you have long been curious about (a class, a lesson, a phone call) — today.",
    "cau_tu_soi": "What are you excited about — and can you keep it up for 21 days?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of news and invitations. What to check: whether someone experienced can guide you at the start.",
-    "n": "Not yet: the enthusiasm is still impulsive and the good news has not arrived. Wait for more information and try small before committing."
+    "x": "Leans yes: This is the card of news and invitations. What to check: whether someone experienced can guide you at the start.",
+    "n": "Not yet: The enthusiasm is still impulsive and the good news has not arrived. Wait for more information and try small before committing."
    },
    "nhan_vat": "An enthusiastic young person who loves to start things and gets bored easily; a bringer of news and new ideas.",
    "ten_nguyen_to_phu": "Earth of Fire",
@@ -2668,11 +2668,11 @@
    "tu_khoa_nguoc": [
     "impatient",
     "quitting midway",
-    "running into people"
+    "clashing with people"
    ],
    "hinh_anh": "An armored knight on a rearing horse, his tunic marked with salamanders, holds a wand against a desert background.",
    "y_xuoi": "Charging forward, fast and hot — a journey, or someone arriving like a gust of wind. This card is about the passion to act: good for setting out, poor for things that need patience.",
-   "y_nguoc": "Reversed: impatient, leaving things unfinished, running into other people. Ask yourself: am I charging ahead because I want to arrive, or because I cannot bear standing still?",
+   "y_nguoc": "Reversed: impatient, leaving things unfinished, clashing with other people. Ask yourself: am I charging ahead because I want to arrive, or because I cannot bear standing still?",
    "linh_vuc": {
     "tinh_cam": "Someone arrives fast and passionate, and tends to leave; lots of excitement, little staying; say clearly what you want.",
     "cong_viec": "Business travel, changing jobs, urgent projects; good for anyone who needs a push; someone has to keep the pace steady.",
@@ -2688,8 +2688,8 @@
    "viec": "Do the most urgent item on your list first thing tomorrow morning, then stop and check whether it was the right thing to do.",
    "cau_tu_soi": "Where are you running to — and who is running after you?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of fast moves, changing places, setting out. What to check: whether someone can keep pace with you so nothing is left unfinished.",
-    "n": "Not yet: you are charging ahead because you cannot stand still. Work out where you want to end up and what is still unfinished, then go."
+    "x": "Leans yes: This is the card of fast moves, changing places, setting out. What to check: whether someone can keep pace with you so nothing is left unfinished.",
+    "n": "Not yet: You are charging ahead because you cannot stand still. Work out where you want to end up and what is still unfinished, then go."
    },
    "nhan_vat": "A fast, passionate person who is always on the move and short on patience.",
    "ten_nguyen_to_phu": "Fire of Fire",
@@ -2712,7 +2712,7 @@
     "warmth",
     "confidence",
     "natural charm",
-    "in charge of her affairs"
+    "in charge of your own affairs"
    ],
    "tu_khoa_nguoc": [
     "jealousy",
@@ -2720,13 +2720,13 @@
     "loss of confidence"
    ],
    "hinh_anh": "A queen sits on a throne with lion heads, holding a wand and a sunflower, with a black cat at her feet.",
-   "y_xuoi": "Warm, confident, in charge of her own affairs while staying friendly. This card is about natural charm: knowing what you want and making others want it too.",
+   "y_xuoi": "Someone warm and confident, in charge of their own affairs and still friendly. This card is about natural charm: knowing what you want and making others want it too.",
    "y_nguoc": "Reversed: jealous, hot-tempered, hard to please; or losing confidence and withdrawing. Ask yourself: am I in charge, or am I controlling?",
    "linh_vuc": {
     "tinh_cam": "A warm, attractive person; the relationship needs confidence, not jealousy; take the lead in making plans.",
     "cong_viec": "A friendly leader; good for looking after clients and leading a team; do not take on everyone's work.",
     "tien_bac": "Confident with money, knows how to spend on beautiful things; be careful of being too generous.",
-    "suc_khoe": "The card's pace is lively, with plenty of socialising; eat and drink in moderation at gatherings; keep your sleep rhythm."
+    "suc_khoe": "The card's pace is lively, with plenty of socializing; eat and drink in moderation at gatherings; protect your sleep."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Jealousy or fussiness rising, or you withdraw into yourself; say what worries you in short sentences and check up on the other person less.",
@@ -2737,8 +2737,8 @@
    "viec": "Take the initiative to invite or host a small get-together this week — you are the one who calls.",
    "cau_tu_soi": "When do you feel warmest toward other people?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a confident, warm person who is in charge of her affairs. What to check: whether you have enough people working with you, rather than carrying it all.",
-    "n": "Yes, on a condition: that you lead rather than control, because this card reversed often goes with jealousy or lost confidence. Look at why you want to do this first."
+    "x": "Leans yes: This is the card of a confident, warm person who is in charge of their own affairs. What to check: whether you have enough people working with you, rather than carrying it all.",
+    "n": "Yes, on one condition: that you lead rather than control, because this card reversed often goes with jealousy or lost confidence. Look at why you want to do this first."
    },
    "nhan_vat": "A warm, confident person with natural charm; prone to jealousy when confidence slips.",
    "ten_nguyen_to_phu": "Water of Fire",
@@ -2770,7 +2770,7 @@
    "y_xuoi": "Someone who leads through vision and decisiveness — it may be you, or someone you need to meet. This card is about being at the head: choosing the direction, owning the results, and leaving room for others.",
    "y_nguoc": "Reversed: domineering, hot-tempered, expecting too much of yourself and others. Ask yourself: am I leading, or am I pushing?",
    "linh_vuc": {
-    "tinh_cam": "A strong, decisive person; the relationship needs you to give the other person the floor; do not turn your home into a company.",
+    "tinh_cam": "A strong, decisive person; the relationship needs you to give the other person the floor; do not run your home like a company.",
     "cong_viec": "A director, business owner, project leader; good for big decisions; remember to listen before deciding.",
     "tien_bac": "Money from business, taken in hand; be careful of risky decisions made out of confidence.",
     "suc_khoe": "The card runs hot and busy; watch your temper and keep routine checkups; sleep enough even when busy."
@@ -2784,8 +2784,8 @@
    "viec": "Close ONE decision that has been discussed for more than two weeks; tell the people involved in three sentences.",
    "cau_tu_soi": "Who are you leading — and have you asked them where they want to go?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a leader who dares to decide. What to check: whether you have listened enough to the people involved.",
-    "n": "Yes, on a condition: that you change your approach first, because the reversed card shows pushing more than leading. It can be done if you lower your expectations and listen to the people working with you."
+    "x": "Leans yes: This is the card of a leader who dares to decide. What to check: whether you have listened enough to the people involved.",
+    "n": "Yes, on one condition: that you change your approach first, because the reversed card shows pushing more than leading. It can be done if you lower your expectations and listen to the people working with you."
    },
    "nhan_vat": "A decisive leader with vision; becomes domineering under strain.",
    "ten_nguyen_to_phu": "Air of Fire",
@@ -2833,8 +2833,8 @@
    "viec": "Say or text one honest sentence to someone you care about — today.",
    "cau_tu_soi": "What is your heart full of right now?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a beginning that comes from the heart. One thing to check: do you truly want this yourself, or only for someone else?",
-    "n": "Not yet: your heart is unsteady and feelings are shifting. Let things settle, name what you sincerely want, then decide."
+    "x": "Leans yes: This is the card of a beginning that comes from the heart. One thing to check: do you truly want this yourself, or only for someone else?",
+    "n": "Not yet: Your heart is unsteady and feelings are shifting. Let things settle, name what you sincerely want, then decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2866,19 +2866,19 @@
     "tinh_cam": "Feelings flow both ways. A good time to open up or to make peace; the two of you understand each other.",
     "cong_viec": "A two-way partnership with a colleague you get along with. A small agreement can be signed.",
     "tien_bac": "Shared money between two people. Split things clearly; a small joint venture can pay off.",
-    "suc_khoe": "A rhythm you can keep together with someone. Mind how you eat alongside the other person; you do not have to match them."
+    "suc_khoe": "Healthy habits are easier with company. Mind how you eat when you share meals; you do not have to match the other person."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "One side gives more; small misunderstandings. Each of you says one thing you need, and you listen to the end before replying.",
     "cong_viec": "The partnership is out of step and the work piles up on one side. Go over who does what, and write it down.",
     "tien_bac": "Shared money with no clear owner. Sit down together and set out who contributes what and who pays for what.",
-    "suc_khoe": "Your rhythm has drifted to match the other person's. Keep the sleep and meal times that suit you."
+    "suc_khoe": "Your routine has drifted to match the other person's. Keep the sleep and meal times that suit you."
    },
    "viec": "Have a 20-minute conversation with the most important person in this matter, phones away.",
    "cau_tu_soi": "Who are you handing your cup to, and are they handing one back?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of two sides moving the same way. One thing to check: does the other person truly agree, or are they just nodding to get it over with?",
-    "n": "Yes, on a condition: the balance has to be restored. The reversed card shows one side leaning too far. Say clearly what each of you gives and receives before moving on."
+    "x": "Leans yes: This is the card of two sides moving the same way. One thing to check: does the other person truly agree, or are they just nodding to get it over with?",
+    "n": "Yes, on one condition: the balance has to be restored. The reversed card shows one side leaning too far. Say clearly what each of you gives and receives before moving on."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2926,8 +2926,8 @@
    "viec": "Invite two friends to meet up or have a video call within the next three days.",
    "cau_tu_soi": "When was the last time you felt joy together with other people?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of shared joy, with friends behind you. One thing to check: do the people around you want this as well?",
-    "n": "Yes, on a condition: keep things in moderation. The reversed card is things wrapping up fast, but it can also mean overdoing the fun. Finish the job cleanly, then celebrate."
+    "x": "Leans yes: This is the card of shared joy, with friends behind you. One thing to check: do the people around you want this as well?",
+    "n": "Yes, on one condition: keep things in moderation. The reversed card is things wrapping up fast, but it can also mean overdoing the fun. Finish the job cleanly, then celebrate."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -2971,8 +2971,8 @@
    "viec": "List three things already present in this matter that you are so used to you no longer notice them.",
    "cau_tu_soi": "What is your fourth cup?",
    "tra_loi": {
-    "x": "Not yet: you are bored, so you tend to wave things away or say yes just for a change of scene. Look closely at the offer in front of you before you answer.",
-    "n": "Leans yes: the reversed card is the moment of waking up and taking the new cup. One thing to check: have you read the terms of the offer properly?"
+    "x": "Not yet: You are bored, so you tend to wave things away or say yes just for a change of scene. Look closely at the offer in front of you before you answer.",
+    "n": "Leans yes: The reversed card is the moment of waking up and taking the new cup. One thing to check: have you read the terms of the offer properly?"
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3011,12 +3011,12 @@
     "tinh_cam": "You are starting to stop missing what was lost and to look at what remains. Meet someone close to you and tell them what happened.",
     "cong_viec": "You have accepted that the project failed and are picking up the parts you can still use. Write three lessons, then start a small task.",
     "tien_bac": "Stop staring at the lost amount. Check what you still have, keep a cushion, and do not chase the loss with a risky move.",
-    "suc_khoe": "Your rhythm starts to return. Eat and sleep regularly, walk outside, and see a doctor if the sadness drags on."
+    "suc_khoe": "Your routine is starting to return. Eat and sleep regularly, walk outside, and see a doctor if the sadness drags on."
    },
    "viec": "Write down three things that remain after this (a person, a skill, a lesson); do one thing with one of them.",
    "cau_tu_soi": "What are the two cups behind you?",
    "tra_loi": {
-    "x": "Not yet: you are looking at what was lost. Let the regret settle, name what remains, and only then decide on the new thing.",
+    "x": "Not yet: You are looking at what was lost. Let the regret settle, name what remains, and only then decide on the new thing.",
     "n": "Possibly, if you have stopped looking back: the reversed card is the moment of crossing the bridge. One thing to check: are you deciding because you want to move on, or to forget quickly?"
    },
    "truong_phai": null,
@@ -3061,7 +3061,7 @@
    "viec": "Call an old friend or visit an old place this week; afterwards, write down what you brought back to the present.",
    "cau_tu_soi": "Which memory gives you strength, and which one holds you back?",
    "tra_loi": {
-    "x": "Yes, on a condition: this has to suit who you are today, not just the longing. This is the card of warm memories. One thing to check: are you painting the past rosy?",
+    "x": "Yes, on one condition: this has to suit who you are today, not just the longing. This is the card of warm memories. One thing to check: are you painting the past rosy?",
     "n": "Possibly, if you stop measuring this by the past. The reversed card points to what is coming; prepare for the next step, then decide."
    },
    "truong_phai": null,
@@ -3108,8 +3108,8 @@
    "viec": "Write down the seven options you have; cross out all but ONE; take the first step of that one within 72 hours.",
    "cau_tu_soi": "Which cup do you prefer to look at rather than drink from?",
    "tra_loi": {
-    "x": "Not yet: many options are in front of you, and many are only wishes. Check each one against the facts, then pick one.",
-    "n": "Leans yes: the reversed card is the moment of waking up and choosing something real. One thing to check: the option should come with figures, not just promises."
+    "x": "Not yet: Many options are in front of you, and many are only wishes. Check each one against the facts, then pick one.",
+    "n": "Leans yes: The reversed card is the moment of waking up and choosing something real. One thing to check: the option should come with figures, not just promises."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3153,7 +3153,7 @@
    "viec": "Pick one 'good enough' thing that is holding you; write down the deeper thing you are looking for; schedule the first step of leaving.",
    "cau_tu_soi": "What are you staying in only because it is not bad?",
    "tra_loi": {
-    "x": "Yes, on a condition: you are leaving something that has run dry to look for something deeper. The card leans toward the step. One thing to check: have you prepared enough so you do not leave empty-handed?",
+    "x": "Yes, on one condition: you are leaving something that has run dry to look for something deeper. The card leans toward the step. One thing to check: have you prepared enough so you do not leave empty-handed?",
     "n": "Possibly, if you welcome the joy and still remember what you are looking for. The reversed card is joy and feasting; enjoy it, then make the big decision."
    },
    "truong_phai": null,
@@ -3200,7 +3200,7 @@
    "viec": "Give or share one thing (a meal, a compliment, a small amount) with someone less fortunate this week.",
    "cau_tu_soi": "Which of your wishes has already come true without you noticing?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a wish fulfilled and contentment. One thing to check: does this give you what you need, or only add to what you already have?",
+    "x": "Leans yes: This is the card of a wish fulfilled and contentment. One thing to check: does this give you what you need, or only add to what you already have?",
     "n": "Possibly, if you look honestly at what is still wrong: the reversed card speaks of truth, and of mistakes and gaps too. Fix the gaps first, then decide."
    },
    "truong_phai": null,
@@ -3230,25 +3230,25 @@
     "family expectations"
    ],
    "hinh_anh": "A family raises their arms beneath a rainbow of ten cups; two children dance holding hands, with a house and a river in the distance.",
-   "y_xuoi": "Shared happiness: a family in harmony, a peaceful home, a full heart. This is the overflowing cup of the suit, reminding you that the greatest joy is the joy you have company in.",
+   "y_xuoi": "Shared happiness: a family in harmony, a peaceful home, a full heart. This is the overflowing cup of the suit, a reminder that the greatest joy is the kind you share.",
    "y_nguoc": "Reversed: trouble at home, happiness only on the surface, family expectations weighing you down. Ask yourself: who at home is unhappy that I have not asked yet?",
    "linh_vuc": {
-    "tinh_cam": "Family happiness, a wedding, children. A good time to go home and gather everyone.",
+    "tinh_cam": "Happiness with the people you call family: perhaps a wedding, perhaps children. A good time to bring everyone together.",
     "cong_viec": "A team that feels like family; work that fits your home values. Keep the balance between work and home.",
     "tien_bac": "Enough money for the household; buying a home together. Spending on family fits the moment.",
-    "suc_khoe": "A peaceful home helps you stay well. Eat meals at home, and look after the older people in the family: take them for a checkup."
+    "suc_khoe": "A peaceful home helps you stay well. Eat at home when you can, and help the older people in your life keep up with their checkups."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Trouble at home behind a happy front. Ask each person at home, one on one, what they need, and listen before you give advice.",
     "cong_viec": "Work is pulling you away from the family table. Set a fixed time to be home two days a week.",
     "tien_bac": "Family expectations are weighing on your finances. Say clearly what you can cover, and do not borrow more to save face.",
-    "suc_khoe": "Tension at home is costing you sleep. Find a quiet corner for yourself, and take the older family members for a regular checkup."
+    "suc_khoe": "Tension at home is costing you sleep. Find a quiet corner for yourself, and help the older people in your life keep up with their checkups."
    },
-   "viec": "Organize a family meal or a call with the whole family within three days; ask each person about one thing that is making them happy.",
-   "cau_tu_soi": "Is your family truly happy, or happy for the photo?",
+   "viec": "Arrange a meal or a call with the people you call family within three days; ask each person about one thing that is making them happy.",
+   "cau_tu_soi": "Are the people at home truly happy, or happy for the photo?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a peaceful home and shared happiness. One thing to check: do the people at home want this too?",
-    "n": "Yes, on a condition: the family has to talk to each other first. The reversed card shows happiness on the surface. Ask each person what they think before you decide."
+    "x": "Leans yes: This is the card of a peaceful home and shared happiness. One thing to check: do the people at home want this too?",
+    "n": "Yes, on one condition: the family has to talk to each other first. The reversed card shows happiness on the surface. Ask each person what they think before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3292,8 +3292,8 @@
    "viec": "Write three lines about what you feel about this matter; send one of them to the person involved.",
    "cau_tu_soi": "Which fish has just popped out of your cup?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a gentle invitation and small good news. One thing to check: have you tested this feeling against something real?",
-    "n": "Not yet: the reversed card is sweet talk and charm, sometimes pretense. Ask exactly what will be done and when before you say yes."
+    "x": "Leans yes: This is the card of a gentle invitation and small good news. One thing to check: have you tested this feeling against something real?",
+    "n": "Not yet: The reversed card is sweet talk and charm, sometimes pretense. Ask exactly what will be done and when before you say yes."
    },
    "nhan_vat": "A dreamy, sensitive young person who often brings news about matters of the heart.",
    "ten_nguyen_to_phu": "Earth of Water",
@@ -3339,8 +3339,8 @@
    "viec": "Make one specific invitation (day, time, activity) to someone you care about within 72 hours.",
    "cau_tu_soi": "Which fine words have you said but not yet acted on?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of an invitation or an offer drawing near. One thing to check: the offer should come with specific terms, not just fine words.",
-    "n": "Not yet: the reversed card is trickery and double-dealing. Ask for something in writing and check through another channel before you agree."
+    "x": "Leans yes: This is the card of an invitation or an offer drawing near. One thing to check: the offer should come with specific terms, not just fine words.",
+    "n": "Not yet: The reversed card is trickery and double-dealing. Ask for something in writing and check through another channel before you agree."
    },
    "nhan_vat": "A romantic who makes offers from the heart; when off balance, they slide into empty promises.",
    "ten_nguyen_to_phu": "Fire of Water",
@@ -3371,7 +3371,7 @@
     "meddling"
    ],
    "hinh_anh": "A queen sits on a throne at the water's edge, gazing at a lidded cup decorated with two angels.",
-   "y_xuoi": "Someone who understands other people's feelings without losing herself; it may be you, or someone who is helping you. This card is about mature intuition and care that keeps its boundaries.",
+   "y_xuoi": "Someone who understands other people's feelings without losing themselves; it may be you, or someone who is helping you. This card is about mature intuition and care that keeps its boundaries.",
    "y_nguoc": "Reversed: the old books read it several ways — a good woman, or someone of standing who is not yet to be fully trusted. Ask yourself: whom am I trusting for appearances rather than actions?",
    "linh_vuc": {
     "tinh_cam": "A gentle, understanding person. The relationship needs you to stay yourself while you look after the other person.",
@@ -3388,8 +3388,8 @@
    "viec": "Ask someone close to you 'how have you been lately?' and only listen for 15 minutes, with no advice.",
    "cau_tu_soi": "Are you carrying feelings that belong to someone else?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of someone who understands and knows how to listen. One thing to check: can you do this and still keep your strength while looking after others?",
-    "n": "Yes, on a condition: trust what people do. The reversed card is someone of standing who is not yet to be fully trusted, or success that comes with some trouble. Start with something small before handing over something big."
+    "x": "Leans yes: This is the card of someone who understands and knows how to listen. One thing to check: can you do this and still keep your strength while looking after others?",
+    "n": "Yes, on one condition: trust what people do. The reversed card is someone of standing who is not yet to be fully trusted, or success that comes with some trouble. Start with something small before handing over something big."
    },
    "nhan_vat": "A gentle, empathetic carer; when off balance, they slide into worry and dependence.",
    "ten_nguyen_to_phu": "Water of Water",
@@ -3435,8 +3435,8 @@
    "viec": "Tell someone about one thing you have been keeping inside for more than a month.",
    "cau_tu_soi": "What are you holding down beneath the calm?",
    "tra_loi": {
-    "x": "Leans yes: this is the card of a calm person who weighs things carefully. One thing to check: decide with both head and heart, without pushing down what still feels wrong.",
-    "n": "Not yet: the reversed card is a double-dealing person, crooked dealings and a risk of losing money. Check the terms and who stands behind the deal before you decide."
+    "x": "Leans yes: This is the card of a calm person who weighs things carefully. One thing to check: decide with both head and heart, without pushing down what still feels wrong.",
+    "n": "Not yet: The reversed card is a double-dealing person, crooked dealings and a risk of losing money. Check the terms and who stands behind the deal before you decide."
    },
    "nhan_vat": "A calm, generous advisor; when off balance, they slide into suppression or manipulation.",
    "ten_nguyen_to_phu": "Air of Water",
@@ -3482,8 +3482,8 @@
    "viec": "Write ONE sentence about what you have decided in this matter; read it aloud; send it to the person involved if needed.",
    "cau_tu_soi": "What have you already seen clearly but not yet dared to say in a full sentence?",
    "tra_loi": {
-    "x": "Leans yes: this card backs a clear decision. The condition is that you can give your reason in one sentence and are willing to be honest with the people involved.",
-    "n": "Not yet: your head is still muddled, and the reasoning is sharp but not clear. Check your information again and wait until you can explain it without snapping."
+    "x": "Leans yes: This card backs a clear decision. The condition is that you can give your reason in one sentence and are willing to be honest with the people involved.",
+    "n": "Not yet: Your head is still muddled, and the reasoning is sharp but not clear. Check your information again and wait until you can explain it without snapping."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3524,10 +3524,10 @@
     "suc_khoe": "It is easy to believe health claims with no clear source. Ask a qualified person, and go to bed on time several nights in a row."
    },
    "viec": "Write down your two options and a deadline you set yourself for choosing; tell one person that date.",
-   "cau_tu_soi": "What are you covering your eyes so that you do not have to see?",
+   "cau_tu_soi": "What are you covering your eyes to avoid seeing?",
    "tra_loi": {
-    "x": "Not yet: you are blindfolded, avoiding one side of the matter. Take the blindfold off first by gathering the missing information and setting yourself a date to choose.",
-    "n": "Not yet: the reversed card is falsehood and duplicity. Check what you are told against papers, messages and a second source before you decide."
+    "x": "Not yet: You are blindfolded, avoiding one side of the matter. Take the blindfold off first by gathering the missing information and setting yourself a date to choose.",
+    "n": "Not yet: The reversed card is falsehood and duplicity. Check what you are told against papers, messages and a second source before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3571,8 +3571,8 @@
    "viec": "Write the pain out in three clear sentences; tell one person you trust within 72 hours.",
    "cau_tu_soi": "Which of the three swords did your own hand put there?",
    "tra_loi": {
-    "x": "Not yet: your heart is hurting right now, and any decision is likely to be a reaction to the wound. Let the worst of it pass, talk to someone you trust, then choose.",
-    "n": "Not yet: your mind is muddled and mistakes come easily. Cut back, sleep enough and recheck the facts before you decide."
+    "x": "Not yet: Your heart is hurting right now, and any decision is likely to be a reaction to the wound. Let the worst of it pass, talk to someone you trust, then choose.",
+    "n": "Not yet: Your mind is muddled and mistakes come easily. Cut back, sleep enough and recheck the facts before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3616,8 +3616,8 @@
    "viec": "Two days without discussing or reading anything about this matter; sleep a full 7 hours each night.",
    "cau_tu_soi": "When was the last time you rested without feeling guilty?",
    "tra_loi": {
-    "x": "Not yet: this card says rest first, decide later. Give yourself a few quiet days, then look again; a decision made while exhausted tends to go wrong.",
-    "n": "Yes, on a condition: plan carefully without holding yourself too tight. The reversed card is wise management, caution and thrift. Put your papers in order and work out the costs, then decide."
+    "x": "Not yet: This card says rest first, decide later. Give yourself a few quiet days, then look again; a decision made while exhausted tends to go wrong.",
+    "n": "Yes, on one condition: plan carefully without holding yourself too tight. The reversed card is wise management, caution and thrift. Put your papers in order and work out the costs, then decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3662,7 +3662,7 @@
    "cau_tu_soi": "Which fight are you fighting only so that you do not lose?",
    "tra_loi": {
     "x": "Better to change the approach first: winning this could cost you a person or your good name. Ask what you gain if you win; if it is only about winning, stop.",
-    "n": "Not now: reversed, the card still means loss after a contest. Let the past go and do not keep fighting just to win it back."
+    "n": "Not now: Reversed, the card still means loss after a contest. Let the past go and do not keep fighting just to win it back."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3706,7 +3706,7 @@
    "viec": "Schedule one thing this week that takes you 'to the other shore' (change your seat, change your schedule, tidy a corner); leave one old thing behind.",
    "cau_tu_soi": "Who is carrying you across, and have you thanked them yet?",
    "tra_loi": {
-    "x": "Leans yes: this card speaks of leaving a hard stretch for a calmer one. Go slowly, with a plan, and ask someone you trust to travel part of the way with you.",
+    "x": "Leans yes: This card speaks of leaving a hard stretch for a calmer one. Go slowly, with a plan, and ask someone you trust to travel part of the way with you.",
     "n": "Possibly, if you speak clearly first. The reversed card is when hidden things are said; choose the moment and the words so the truth is well received."
    },
    "truong_phai": null,
@@ -3738,7 +3738,7 @@
    "y_nguoc": "Reversed: good advice and guidance — but also gossip and idle talk. Ask yourself: what advice from someone who knows have I not yet listened to?",
    "linh_vuc": {
     "tinh_cam": "Hiding things, small lies, peeking at a phone. Secret doings wear a relationship thin.",
-    "cong_viec": "Manoeuvring at the company, borrowing other people's ideas. Be careful of being found out; do it straight instead.",
+    "cong_viec": "Office maneuvering, borrowing other people's ideas. Be careful of being found out; do it straight instead.",
     "tien_bac": "Hidden money, clever loopholes. Check contracts and middlemen carefully.",
     "suc_khoe": "Dodging self-care: skipping checkups, hiding a habit. Book the routine checkup instead of avoiding it."
    },
@@ -3796,8 +3796,8 @@
    "viec": "Do ONE thing you believe is 'impossible' in this matter, at the smallest possible size (one phone call, one question).",
    "cau_tu_soi": "Which of the eight ropes did you tie yourself?",
    "tra_loi": {
-    "x": "Not yet: you feel tied up, and many of the ropes are made of fear. Try one small step first to see whether the path is really as narrow as you think.",
-    "n": "Not yet: the reversed card is unease, opposition and the unforeseen. Prepare a backup plan and wait until things are clearer before you decide."
+    "x": "Not yet: You feel tied up, and many of the ropes are made of fear. Try one small step first to see whether the path is really as narrow as you think.",
+    "n": "Not yet: The reversed card is unease, opposition and the unforeseen. Prepare a backup plan and wait until things are clearer before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3841,8 +3841,8 @@
    "viec": "Tonight, write your worries on paper and fold it away; tomorrow morning, read it and cross out every line that has no evidence.",
    "cau_tu_soi": "Of the nine worries, how many are real in daylight?",
    "tra_loi": {
-    "x": "Not yet: when the worry is this heavy, fear makes every option look worse. Wait for morning, list the real evidence, and ask one clear-headed person.",
-    "n": "Not yet: the reversed card is suspicion and a reasonable fear. Check what you doubt against papers and figures before you decide."
+    "x": "Not yet: When the worry is this heavy, fear makes every option look worse. Wait for morning, list the real evidence, and ask one clear-headed person.",
+    "n": "Not yet: The reversed card is suspicion and a reasonable fear. Check what you doubt against papers and figures before you decide."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -3886,7 +3886,7 @@
    "viec": "Take one full day off; the next day write three small tasks for the coming week; ask one person to check whether you did them.",
    "cau_tu_soi": "What has ended for good, and is there anywhere you already feel lighter?",
    "tra_loi": {
-    "x": "Not yet: this card speaks of an ending, not a beginning. Let the old matter close fully and rest to regain your strength before planning the next step.",
+    "x": "Not yet: This card speaks of an ending, not a beginning. Let the old matter close fully and rest to regain your strength before planning the next step.",
     "n": "Possibly, if you use this good spell to strengthen your base: the reversed card is advantage and favor, but none of it lasts. Do the solid groundwork first, and don't plan as if the good run will continue."
    },
    "truong_phai": null,
@@ -3932,7 +3932,7 @@
    "cau_tu_soi": "Who are you keeping watch on, and why?",
    "tra_loi": {
     "x": "Possibly, but ask more questions first: this card is the curious, quick one whose information is still thin. Check the source and ask the people involved before you decide.",
-    "n": "Not yet: the reversed card is the unforeseen catching you unprepared. Get ready, check your sources and have a backup plan before you decide."
+    "n": "Not yet: The reversed card is the unforeseen catching you unprepared. Get ready, check your sources and have a backup plan before you decide."
    },
    "nhan_vat": "A sharp, curious, watchful young person; when off balance, this turns into prying.",
    "ten_nguyen_to_phu": "Earth of Air",
@@ -3978,8 +3978,8 @@
    "viec": "About your most recent argument: write three of your reasons, then write three of the other person's.",
    "cau_tu_soi": "Who are you galloping toward with your sword drawn?",
    "tra_loi": {
-    "x": "Leans yes: this card is a time for quick, decisive action. Go ahead, but check once more before signing, and do not trample the people working with you.",
-    "n": "Not yet: the reversed card is charging ahead regardless. Slow down, ask one other person's opinion, and see whether you are following reason or your temper."
+    "x": "Leans yes: This card is a time for quick, decisive action. Go ahead, but check once more before signing, and do not trample the people working with you.",
+    "n": "Not yet: The reversed card is charging ahead regardless. Slow down, ask one other person's opinion, and see whether you are following reason or your temper."
    },
    "nhan_vat": "A decisive, fast, sharp person; when off balance, this turns harsh and reckless.",
    "ten_nguyen_to_phu": "Fire of Air",
@@ -4025,8 +4025,8 @@
    "viec": "State one boundary clearly to one person within 72 hours: short, with no long explanation.",
    "cau_tu_soi": "With whom are you being 'clear' when you are really being cold?",
    "tra_loi": {
-    "x": "Leans yes: this card suits a decision made with a clear head and firm boundaries. Go ahead once you have weighed the information fully and are not letting a passing feeling lead the way.",
-    "n": "Not yet: while you are shutting everyone out, the reversed card is cold and bitter. Listen to one more friend you trust and check whether this choice would isolate you."
+    "x": "Leans yes: This card suits a decision made with a clear head and firm boundaries. Go ahead once you have weighed the information fully and are not letting a passing feeling lead the way.",
+    "n": "Not yet: While you are shutting everyone out, the reversed card is cold and bitter. Listen to one more friend you trust and check whether this choice would isolate you."
    },
    "nhan_vat": "An experienced, independent, clear-spoken person; when off balance, this turns bitter.",
    "ten_nguyen_to_phu": "Water of Air",
@@ -4055,7 +4055,7 @@
     "rigid"
    ],
    "hinh_anh": "The king sits upright on his throne with sword raised, looking straight ahead; clouds and birds behind him.",
-   "y_xuoi": "Someone who judges by reason: a lawyer, a judge, a strict head of something. This card is about a mature mind that decides on principle, not on sentiment.",
+   "y_xuoi": "Someone who judges by reason: a lawyer, a judge, a strict boss. This card is about a mature mind that decides on principle, not on sentiment.",
    "y_nguoc": "Reversed: abusing power, cold, using logic to force others. Ask yourself: am I right by the rules, or right by the people?",
    "linh_vuc": {
     "tinh_cam": "A serious, rational person. The relationship needs warmth alongside reason.",
@@ -4072,8 +4072,8 @@
    "viec": "Write one clear principle for this matter (one line) and apply it fairly to yourself first.",
    "cau_tu_soi": "Whom are you judging by the rules without asking them?",
    "tra_loi": {
-    "x": "Leans yes: this card stands on the side of a decision with principles and figures behind it. Go ahead once you have read the paperwork carefully and can explain it fairly to everyone.",
-    "n": "Not yet: the reversed card is reason or power used to force a result. Check whether this decision is fair to the people it affects, and ask a professional."
+    "x": "Leans yes: This card stands on the side of a decision with principles and figures behind it. Go ahead once you have read the paperwork carefully and can explain it fairly to everyone.",
+    "n": "Not yet: The reversed card is reason or power used to force a result. Check whether this decision is fair to the people it affects, and ask a professional."
    },
    "nhan_vat": "A person who judges by reason and carries authority; when off balance, this turns cold and domineering.",
    "ten_nguyen_to_phu": "Air of Air",
@@ -4121,7 +4121,7 @@
    "viec": "Start ONE tangible thing for this matter (open the account, write the application, clear a desk) within 24 hours.",
    "cau_tu_soi": "Which seed is already in your hand, still unplanted?",
    "tra_loi": {
-    "x": "Leans yes: this card is a beginning with a real base, something you can touch. Take it, start small, and make sure you have time to tend it.",
+    "x": "Leans yes: This card is a beginning with a real base, something you can touch. Take it, start small, and make sure you have time to tend it.",
     "n": "Possibly, if you don't let it slip any further. Reversed, the chance tends to drift or wait too long; take the first step soon and don't demand results right away."
    },
    "truong_phai": null,
@@ -4166,7 +4166,7 @@
    "cau_tu_soi": "Which ball have you been juggling for so long without setting it down?",
    "tra_loi": {
     "x": "Possibly, you can do both if you can make the schedule work. This card is about balancing two things; go ahead once you know how many hours each takes and you stop adding more.",
-    "n": "Not yet: reversed, this is overload, balls dropping. Let go of one thing you are carrying first, then see whether you have energy for something new."
+    "n": "Not yet: Reversed, this is overload, balls dropping. Let go of one thing you are carrying first, then see whether you have energy for something new."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -4205,12 +4205,12 @@
     "tinh_cam": "Two people each doing things their own way, neither listening. Sit down and plan one shared task, clear about who does which part.",
     "cong_viec": "The team lacks coordination and rushes sloppy work. Hold a short meeting to settle the shared plan and write down each person's deadline.",
     "tien_bac": "Money put into a joint venture without a clear agreement. Put each person's contribution in writing before adding any more.",
-    "suc_khoe": "Training without a plan, done on impulse. Ask someone qualified for guidance and get a routine checkup so you have real numbers."
+    "suc_khoe": "Training without a plan, done on impulse. Ask someone qualified for guidance and get a routine checkup so you know your starting point."
    },
    "viec": "Meet or message the two people you work with: who does what, by when. Write it down.",
    "cau_tu_soi": "What are you building, with whom, and from which plan?",
    "tra_loi": {
-    "x": "Leans yes: this card suits work done with others, with skill and a plan. Go ahead when each person knows their part and someone is actually listened to.",
+    "x": "Leans yes: This card suits work done with others, with skill and a plan. Go ahead when each person knows their part and someone is actually listened to.",
     "n": "Possibly, if the way you coordinate can be fixed. Reversed, this is a missing shared plan; settle the plan and divide the work clearly before you start."
    },
    "truong_phai": null,
@@ -4302,8 +4302,8 @@
    "viec": "Call or message one person you trust and ask for help with one specific thing (money, work, advice).",
    "cau_tu_soi": "Which lit door are you walking past without knocking?",
    "tra_loi": {
-    "x": "Not yet: this card is a stretch of lack, when strength is thin. Take care of the basics first, food, shelter, someone to lean on, then think about something new.",
-    "n": "Not yet: reversed, this card is disorder and careless spending. Put your money and your routine back in order before taking on anything new."
+    "x": "Not yet: This card is a stretch of lack, when strength is thin. Take care of the basics first, food, shelter, someone to lean on, then think about something new.",
+    "n": "Not yet: Reversed, this card is disorder and careless spending. Put your money and your routine back in order before taking on anything new."
    },
    "truong_phai": null,
    "viec_lv": null,
@@ -4349,7 +4349,7 @@
    "viec": "Give a small amount (money, an hour, an item) to someone who needs it; accept one offer of help you have been refusing.",
    "cau_tu_soi": "Are you on the giving side or the receiving side, and are you at ease there?",
    "tra_loi": {
-    "x": "Leans yes: this card is giving and receiving in fair measure, with someone willing to support you. Go ahead when the terms on both sides are clear and no one is left carrying a heavy debt of gratitude.",
+    "x": "Leans yes: This card is giving and receiving in fair measure, with someone willing to support you. Go ahead when the terms on both sides are clear and no one is left carrying a heavy debt of gratitude.",
     "n": "Possibly, but look at the scales first. Reversed, this is giving to keep power, or receiving and owing; act once the conditions have been spoken out loud."
    },
    "truong_phai": null,
@@ -4383,18 +4383,18 @@
     "tinh_cam": "A relationship ripening slowly; assess whether to keep nurturing it, without forcing.",
     "cong_viec": "A long project awaiting results; review your numbers; patience has a limit.",
     "tien_bac": "A long-term commitment that hasn't paid off yet; review it, don't pull out early, and don't pour more in blindly.",
-    "suc_khoe": "Health habits take time; assess after three months; get a checkup so you have numbers."
+    "suc_khoe": "Health habits take time; assess after three months; get a checkup so you have something to measure against."
    },
    "linh_vuc_nguoc": {
     "tinh_cam": "Impatient for the relationship to move faster, or giving up before you understand each other. Look back at what you have nurtured and choose clearly whether to continue or stop.",
     "cong_viec": "Quitting before the work ripens, or pouring energy into the wrong spot. Review three months of numbers, keep what is growing, cut what is going nowhere.",
     "tien_bac": "Pulling money out too early out of impatience, or adding more to something unclear. Check the numbers again, don't borrow to double down, and keep a cushion.",
-    "suc_khoe": "Dropping a good habit because you don't see results yet. Keep it one more month, note the small changes, and get a routine checkup for real numbers."
+    "suc_khoe": "Dropping a good habit because you don't see results yet. Keep it one more month, note the small changes, and get a routine checkup to see where you stand."
    },
    "viec": "Write three measures for the thing you are waiting on; set a review date (30 days); decide then, not today.",
    "cau_tu_soi": "Which plant are you waiting on, and how long has it been?",
    "tra_loi": {
-    "x": "Not yet: this card is the moment of standing in the garden before the season has come. Patience has a limit; set a date to review the numbers, then decide whether to continue or change.",
+    "x": "Not yet: This card is the moment of standing in the garden before the season has come. Patience has a limit; set a date to review the numbers, then decide whether to continue or change.",
     "n": "Possibly, once you change the approach. Reversed, this is impatience or effort in the wrong place; look at where you are spending your energy and keep going where results are showing."
    },
    "truong_phai": null,
@@ -4441,7 +4441,7 @@
    "viec": "Pick one skill tied to this matter; practice it 20 minutes a day for seven days; tick each day off.",
    "cau_tu_soi": "Which coin are you carving right now, and how many have you finished?",
    "tra_loi": {
-    "x": "Leans yes: this card sides with diligent work, learning a trade, progress day by day. Go ahead when you are ready to put in steady effort without expecting instant results.",
+    "x": "Leans yes: This card sides with diligent work, learning a trade, progress day by day. Go ahead when you are ready to put in steady effort without expecting instant results.",
     "n": "Possibly, if you change your working rhythm. Reversed, this is going through the motions or perfecting without finishing; set a clear deadline and check whether you are practicing or just repeating."
    },
    "truong_phai": null,
@@ -4486,7 +4486,7 @@
    "viec": "Invite one person to the place or project you are proud of (your home, your work, a skill) and show them.",
    "cau_tu_soi": "Are you enjoying your garden, or just standing guard over it?",
    "tra_loi": {
-    "x": "Leans yes: this card is self-sufficiency, results made by your own hands. Go ahead when you can do it on your own strength and still keep the life you have built.",
+    "x": "Leans yes: This card is self-sufficiency, results made by your own hands. Go ahead when you can do it on your own strength and still keep the life you have built.",
     "n": "Possibly, if you don't lean entirely on anyone. Reversed, this is dependence or plenty with loneliness; check whether this keeps you in charge of yourself before you say yes."
    },
    "truong_phai": null,
@@ -4514,24 +4514,24 @@
     "rich but hollow"
    ],
    "hinh_anh": "An old man sits with his dogs while a couple and a child stand under an archway, ten coins arranged across the scene.",
-   "y_xuoi": "Wealth in the widest sense: a home, a trade, habits, people; three generations under one gate. This card is about what lasts, and reminds you that riches are not only money.",
+   "y_xuoi": "Wealth in the widest sense: a home, a trade, habits, people; three generations under one roof. This card is about what lasts, and reminds you that riches are not only money.",
    "y_nguoc": "Reversed: quarrels over property within the family, tradition as a burden, rich but empty. Ask yourself: what have I received from my family, and what am I leaving behind?",
    "linh_vuc": {
     "tinh_cam": "Family stability, a marriage with a solid base, many generations; look again at what the family expects.",
     "cong_viec": "A family business, a trade passed down, long-term stability; suits long commitments.",
     "tien_bac": "Large assets, inheritance, property; paperwork between siblings needs to be clear.",
-    "suc_khoe": "Pay attention to health patterns that run in the family (eating habits, the elders' conditions); get checkups for the whole family."
+    "suc_khoe": "Pay attention to health patterns that run in the family (eating habits, conditions older relatives have had); keep checkups up to date."
    },
    "linh_vuc_nguoc": {
-    "tinh_cam": "Family pressure and the clan's expectations weigh on the two of you. Tell your relatives clearly what the two of you decide for yourselves.",
+    "tinh_cam": "Family pressure and relatives' expectations weigh on the two of you. Tell your relatives clearly what the two of you decide for yourselves.",
     "cong_viec": "The family business or inherited trade has become a burden. Separate your responsibilities clearly and say what you want to do differently.",
     "tien_bac": "Shared family property easily breeds disputes. Put it in writing, consult a professional before dividing anything, and don't rely on verbal promises.",
-    "suc_khoe": "The whole household's habits are wearing you down too. Change one shared eating or sleeping habit and take the family for a checkup."
+    "suc_khoe": "The whole household's habits are wearing you down too. Change one shared eating or sleeping habit and encourage everyone to keep up with their checkups."
    },
-   "viec": "Call or visit an elder in your family; ask about one thing in the family trade or household ways that you don't yet know.",
+   "viec": "Call or visit an older relative, or someone of that generation you trust; ask about one part of the family work or home traditions that you do not know yet.",
    "cau_tu_soi": "What wealth in your family isn't money?",
    "tra_loi": {
-    "x": "Leans yes: this card is a long-term base with the family behind you. Go ahead when this benefits the whole household over time and the paperwork is clear.",
+    "x": "Leans yes: This card is a long-term base with the family behind you. Go ahead when this benefits the whole household over time and the paperwork is clear.",
     "n": "Possibly, but clear up the family matter first. Reversed, this is disputes over property or the weight of expectations; go ahead once you have talked it through with your relatives."
    },
    "truong_phai": null,
@@ -4576,8 +4576,8 @@
    "viec": "Sign up for or begin one small course or lesson connected to this matter this week.",
    "cau_tu_soi": "Which coin are you holding without having looked at it closely?",
    "tra_loi": {
-    "x": "Leans yes: this card is a practical start, learning from small tasks. Go ahead when you are willing to learn gradually and do each part carefully, without expecting big results at once.",
-    "n": "Not yet: reversed, this is dreaming of results without doing the learning. Finish one concrete preparation step first, then decide."
+    "x": "Leans yes: This card is a practical start, learning from small tasks. Go ahead when you are willing to learn gradually and do each part carefully, without expecting big results at once.",
+    "n": "Not yet: Reversed, this is dreaming of results without doing the learning. Finish one concrete preparation step first, then decide."
    },
    "nhan_vat": "A hard-working, practical young person who loves to learn; when off balance, slow and plodding.",
    "ten_nguyen_to_phu": "Earth of Earth",
@@ -4605,7 +4605,7 @@
     "dullness",
     "stubbornness"
    ],
-   "hinh_anh": "A knight sits on a black horse standing still in a ploughed field, holding a coin.",
+   "hinh_anh": "A knight sits on a black horse standing still in a plowed field, holding a coin.",
    "y_xuoi": "Slow, steady, and the job gets done: no flying, but you arrive. This card is about responsible persistence, suited to anything that takes time.",
    "y_nguoc": "Reversed: stuck in a rut, dull, set in your ways, refusing to change. Ask yourself: am I persevering, or am I stuck?",
    "linh_vuc": {
@@ -4623,8 +4623,8 @@
    "viec": "Finish ONE task that has been unfinished for over a month; open nothing new until it is done.",
    "cau_tu_soi": "What are you most persistent about, and what are you simply stuck in?",
    "tra_loi": {
-    "x": "Leans yes: this card is steady, sure-handed work, so go slowly. Go ahead when you have a step-by-step plan and can accept results that arrive gradually.",
-    "n": "Not yet: reversed, this is inertia, clinging to the old way. Check whether you want this or are just afraid of change; try one small change first."
+    "x": "Leans yes: This card is steady, sure-handed work, so go slowly. Go ahead when you have a step-by-step plan and can accept results that arrive gradually.",
+    "n": "Not yet: Reversed, this is inertia, clinging to the old way. Check whether you want this or are just afraid of change; try one small change first."
    },
    "nhan_vat": "A persistent, trustworthy person who moves slowly and surely; when off balance, stuck and dull.",
    "ten_nguyen_to_phu": "Fire of Earth",
@@ -4672,7 +4672,7 @@
    "viec": "Do one act of care for yourself (a proper meal, a tidy sleeping corner, a checkup booked) before caring for anyone else.",
    "cau_tu_soi": "Who do you care for most, and who cares for you?",
    "tra_loi": {
-    "x": "Leans yes: this card is practical care and skillful management. Go ahead when this keeps the household running and you still have energy left for yourself.",
+    "x": "Leans yes: This card is practical care and skillful management. Go ahead when this keeps the household running and you still have energy left for yourself.",
     "n": "Possibly, if you don't carry it all alone. Reversed, this is looking after everyone until you forget yourself; go ahead once someone is sharing the load."
    },
    "nhan_vat": "A practical, warm carer who runs the home; when off balance, overbusy and forgetful of themselves.",
@@ -4719,7 +4719,7 @@
    "viec": "Use your experience or money to help someone get started (one coaching session, one small sum) this week.",
    "cau_tu_soi": "Where are you 'the king', and does anyone get to enjoy your vineyard?",
    "tra_loi": {
-    "x": "Leans yes: this card is a firm financial base and someone experienced enough to take the lead. Go ahead when the plan has clear numbers and a fallback.",
+    "x": "Leans yes: This card is a firm financial base and someone experienced enough to take the lead. Go ahead when the plan has clear numbers and a fallback.",
     "n": "Possibly, if your motives are clean. Reversed, this is greed or using money to hold people; check who you are really doing this for, and whether it binds anyone."
    },
    "nhan_vat": "An accomplished, stable person who supports others; when off balance, greedy and rigid.",
@@ -4874,34 +4874,34 @@
   "_nguon": "Book T / Liber LXXVIII (The Equinox I:8, 1912) — verbatim text in fixtures/nguon/tarot_liber_78.json.",
   "at": {
    "4": {
-    "nghia": "Four Aces: great power and force."
+    "nghia": "Four Aces: great force and many beginnings, as if several doors opened at once."
    },
    "3": {
-    "nghia": "Three Aces: riches, success."
+    "nghia": "Three Aces: a favorable background for money and success, with real ground to start from."
    }
   },
   "hiep_si": {
    "4": {
-    "nghia": "Four Knights: swiftness, rapidity."
+    "nghia": "Four Knights: everything moves fast, so prepare ahead and you will not be swept along."
    },
    "3": {
-    "nghia": "Three Knights: unexpected meetings. Knights, in general, shew news."
+    "nghia": "Three Knights: unexpected meetings, and news on the way."
    }
   },
   "hoang_hau": {
    "4": {
-    "nghia": "Four Queens: authority, influence."
+    "nghia": "Four Queens: authority and influence. Your words carry weight right now."
    },
    "3": {
-    "nghia": "Three Queens: powerful friends."
+    "nghia": "Three Queens: friends or mentors in solid positions."
    }
   },
   "vua": {
    "4": {
-    "nghia": "Four Kings: meetings with the great."
+    "nghia": "Four Kings: meetings with people of standing, the ones who make decisions."
    },
    "3": {
-    "nghia": "Three Kings: rank and honor."
+    "nghia": "Three Kings: rank and honor, recognition for a position earned."
    }
   },
   "tieu_dong": {
@@ -4909,79 +4909,79 @@
     "nghia": "Four Pages: new ideas or plans."
    },
    "3": {
-    "nghia": "Three Pages: society of the young."
+    "nghia": "Three Pages: the company of young people, and a mood of learning."
    }
   },
   "10": {
    "4": {
-    "nghia": "Four 10s: anxiety, responsibility."
+    "nghia": "Four 10s: worry, because responsibilities are piling up all at once."
    },
    "3": {
-    "nghia": "Three 10s: buying and selling (commerce)."
+    "nghia": "Three 10s: buying, selling and deals."
    }
   },
   "9": {
    "4": {
-    "nghia": "Four 9s: added responsibilities."
+    "nghia": "Four 9s: more responsibility handed to you."
    },
    "3": {
-    "nghia": "Three 9s: much correspondence."
+    "nghia": "Three 9s: a lot of messages back and forth."
    }
   },
   "8": {
    "4": {
-    "nghia": "Four 8s: much news."
+    "nghia": "Four 8s: a rush of news."
    },
    "3": {
-    "nghia": "Three 8s: much journeying."
+    "nghia": "Three 8s: a lot of travel and moving around."
    }
   },
   "7": {
    "4": {
-    "nghia": "Four 7s: disappointments."
+    "nghia": "Four 7s: things may fall short of what you hoped, so lower expectations a little and recheck the plan."
    },
    "3": {
-    "nghia": "Three 7s: treaties and compacts."
+    "nghia": "Three 7s: agreements and commitments between people."
    }
   },
   "6": {
    "4": {
-    "nghia": "Four 6s: pleasure."
+    "nghia": "Four 6s: pleasure and ease."
    },
    "3": {
-    "nghia": "Three 6s: gain, success."
+    "nghia": "Three 6s: gain and results."
    }
   },
   "5": {
    "4": {
-    "nghia": "Four 5s: order, regularity."
+    "nghia": "Four 5s: order and routine."
    },
    "3": {
-    "nghia": "Three 5s: quarrels, fights."
+    "nghia": "Three 5s: arguments flare easily, so slow down when you speak."
    }
   },
   "4": {
    "4": {
-    "nghia": "Four 4s: rest, peace."
+    "nghia": "Four 4s: rest and peace."
    },
    "3": {
-    "nghia": "Three 4s: industry."
+    "nghia": "Three 4s: steady, hard work."
    }
   },
   "3": {
    "4": {
-    "nghia": "Four 3s: resolution, determination."
+    "nghia": "Four 3s: resolve and determination."
    },
    "3": {
-    "nghia": "Three 3s: deceit."
+    "nghia": "Three 3s: something has not been said straight, so ask plainly before you trust it."
    }
   },
   "2": {
    "4": {
-    "nghia": "Four 2s: conferences, conversations."
+    "nghia": "Four 2s: meetings and conversations."
    },
    "3": {
-    "nghia": "Three 2s: reorganization, recommendation."
+    "nghia": "Three 2s: things being rearranged, or an introduction from someone."
    }
   }
  }

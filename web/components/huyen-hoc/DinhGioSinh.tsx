@@ -136,7 +136,7 @@ function DanhSachUngVien({ d, onDung }: { d: DinhGioOutputT; onDung: (lech: -1 |
   const { ngonNgu } = useNgonNgu();
   const maLech = d.ly_do_lech && LY_DO_LECH.has(d.ly_do_lech) ? d.ly_do_lech : "chung";
   const lechCau = { nhan: t(`dg.lech.${maLech}.nhan`), cau: t(`dg.lech.${maLech}.cau`) };
-  const ngayHien = (iso: string) => (ngonNgu === "en" ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : ngayVN(iso));
+  const ngayHien = (iso: string) => (ngonNgu === "en" ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : ngayVN(iso));
   // Ngày đã nhập theo đồng hồ = ngày của ứng viên "giờ đã nhập"; ứng viên khác ngày này thì ghi rõ ngày.
   const ngayNhap = d.ung_vien.find((u) => u.la_gio_nhap)?.ngay_duong ?? d.ung_vien.find((u) => u.la_gio_nhap)?.dau_vao?.birth_date;
   return (

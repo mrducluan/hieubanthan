@@ -121,7 +121,7 @@
  "noi_dung": {
   "1": {
    "bat_dau": {
-    "nhan": "A good day to open the show",
+    "nhan": "A good day to get something started",
     "cach_lam": "Pick exactly one new task and take the first step before noon: send the email, set up the folder, make the opening call.",
     "tu_soi": "Did you take the first step of your new task before your lunch break today?"
    },
@@ -297,7 +297,7 @@
     "tu_soi": "Which backlog task did you fully close today?"
    },
    "hoc_tap": {
-    "nhan": "Revise steadily to plan",
+    "nhan": "Study steadily, to a plan",
     "cach_lam": "Split what you need to learn into small blocks with start and end times, and tick each block off when done.",
     "tu_soi": "Did you study in the time blocks you set for today?"
    },
@@ -333,7 +333,7 @@
    },
    "tinh_cam": {
     "nhan": "Show love through actions",
-    "cach_lam": "Do something practical for your partner, like fixing something, cooking their favourite dish or handling some paperwork for them.",
+    "cach_lam": "Do something practical for your partner, like fixing something, cooking their favorite dish or handling some paperwork for them.",
     "tu_soi": "Did you do one specific thing to help your partner today?"
    },
    "di_chuyen": {
@@ -395,7 +395,7 @@
    },
    "chi_tieu": {
     "nhan": "If the urge to buy hits, wait",
-    "cach_lam": "The day is full of appetite for the new, so for big items write down the name and price and look again after a night's sleep; if you still need it, buy it.",
+    "cach_lam": "Everything new looks tempting today. For big items, write down the name and price and look again after a night's sleep. If you still need it, buy it.",
     "tu_soi": "For today's big item, did you sleep on it before deciding?"
    },
    "gia_dinh": {
@@ -562,7 +562,7 @@
    "sang_tao": {
     "nhan": "Turn an idea into a plan",
     "cach_lam": "Take an idea you already have and write the steps to make it a finished product, with a deadline for the first step.",
-    "tu_soi": "Does your favourite idea have a next step and a deadline yet?"
+    "tu_soi": "Does your favorite idea have a next step and a deadline yet?"
    },
    "nghi_ngoi": {
     "nhan": "Rest to decide more clearly",
@@ -571,7 +571,7 @@
    },
    "tinh_cam": {
     "nhan": "Leave work at the door when you are together",
-    "cach_lam": "The day is focused on practical matters, so when you meet your partner, switch off work talk and ask about their day.",
+    "cach_lam": "The day is focused on practical matters, so when you are with your partner, switch off work talk and ask about their day.",
     "tu_soi": "When you were with your partner today, did you put work talk aside?"
    }
   },

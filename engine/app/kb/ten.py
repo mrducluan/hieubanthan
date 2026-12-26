@@ -92,6 +92,13 @@ def ten(nhom: str, vi: str | int, ngon_ngu_: str | None = None) -> str:
     return m.get("en") or m.get("pinyin") or str(vi)
 
 
+def chi_ro(vi: str) -> str:
+    """Địa chi trong câu văn: bản Anh kèm con giáp ("Wu (Horse)") vì pinyin của chi Ngọ trùng can Mậu; bản Việt nguyên chữ."""
+    t = ten("chi", vi)
+    n = None if ngon_ngu.la_viet() else nghia("chi", vi)
+    return f"{t} ({n})" if n and "(" not in t else t
+
+
 def nghia(nhom: str, vi: str | int) -> str | None:
     m = muc(nhom, vi)
     return m.get("nghia") if m else None

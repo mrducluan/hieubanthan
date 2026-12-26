@@ -54,7 +54,12 @@ def _tieu_de(l: dict) -> str:
 
 
 def _ngay(tu: list[int], den: list[int]) -> str:
-    return f"{tu[1]}/{tu[0]}–{den[1]}/{den[0]}"
+    from app import ngon_ngu  # noqa: PLC0415
+    if ngon_ngu.la_viet():
+        return f"{tu[1]}/{tu[0]}–{den[1]}/{den[0]}"
+    from app.luangiai import lich_hien  # noqa: PLC0415 — bản Anh "Apr 21 – May 20" (năm chỉ để dựng ngày)
+    import datetime as dt  # noqa: PLC0415
+    return " – ".join(lich_hien.dm(dt.date(2024, x[0], x[1])) for x in (tu, den))
 
 
 def slug_en(en: str) -> str:
@@ -68,7 +73,7 @@ def trang_la_bai(ma: str, slug: str) -> dict:
     ten = l["ten"]
     bo = kb.bo().get(l["bo"] or "") or {}
     nt = kb.nguyen_to()[l["nguyen_to"]]
-    thuoc = (L("trang_tr.thuoc.an_chinh", "ẩn chính số {so}", so=l["so"]) if l["loai"] == "an_chinh"
+    thuoc = (L("trang_tr.thuoc.an_chinh", "ẩn chính số {so}", so=l["so"], nt=nt["ten"]) if l["loai"] == "an_chinh"
              else L("trang_tr.thuoc.bo", "bộ {bo} ({bo_en}), nguyên tố {nt}", bo=bo["ten"], bo_en=bo["en"], nt=nt["ten"]))
     # AUD-P0: câu đầu tự đứng.
     tra_loi_nhanh = L("trang_tr.tra_loi", "{ten} ({en}) là lá {thuoc} trong tarot; từ khoá: {tk}. {y}.",

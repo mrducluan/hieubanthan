@@ -182,7 +182,7 @@ export default async function Page() {
       ) : <DuongDan ds={dd} className="mb-2" />}
       <TieuDeMuc cap={1} nho={c.nho} lon={h1} mo_ta={nd.dau.loiDan ?? (en ? MAC_EN.moTa : MAC.moTa)} />
       <KhoiCms ds={nd.khoi.tren} duong={DUONG_CHI_TAY} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanh chu={tl} en={en} /></div>
+      <div className="mb-8"><TraLoiNhanh chu={tl} en={en} gap={en ? "How does this palm reading work?" : "Xem chỉ tay ở đây dựa vào đâu?"} /></div>
 
       {tvTay && <CongTacPhai />}
 

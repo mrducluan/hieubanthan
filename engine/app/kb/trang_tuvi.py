@@ -282,7 +282,10 @@ def _hoac(ds: list[str]) -> str:
 
 def _khi(dk: dict) -> str:
     """Điều kiện tĩnh viết bằng lời theo ngôn ngữ lượt gọi (bản Việt: `_khi_vi`, không đổi; bản Anh: `_khi_en`)."""
-    return _khi_vi(dk) if ngon_ngu.la_viet() else "With " + _khi_en(dk)
+    if ngon_ngu.la_viet():
+        return _khi_vi(dk)
+    en = _khi_en(dk)
+    return "With " + en if en else "In general"
 
 
 def _khi_vi(dk: dict) -> str:
@@ -353,7 +356,9 @@ def _khi_vi(dk: dict) -> str:
         noi, phu = (noi, phu + [gt]) if noi else (gt, phu)
     lop = " hoặc ".join(_LOP[x] for x in _l(dk.get("lop")) if x in _LOP)
     chinh = " ".join(x for x in (" ".join(chu), noi) if x)
-    if lop and (la_cung or not noi):
+    if lop and not chinh:
+        cau = ""        # chỉ nói về lớp hạn chung, không có cung / sao cụ thể → không in điều kiện
+    elif lop and (la_cung or not noi):
         # "mười năm (đại hạn) đi qua cung Tật Ách" / "… đi qua cung có Thất Sát"
         cau = f"{lop} đi qua {chinh}" if la_cung else f"{lop} đi qua cung có {chinh.removeprefix('có ')}"
     else:
@@ -430,6 +435,8 @@ def _khi_en(dk: dict) -> str:
     if la_cung:
         chu, noi = [f"the Body Palace falling in the {tc(dk['cung_than'])}" if isinstance(dk.get("cung_than"), str)
                     else f"the {_hoac_en([tc(c) for c in cung])}"], ""
+        if not cung and not dk.get("cung_than"):
+            chu = []
     phu: list[tuple[bool, str]] = []                      # (bản Việt bắt đầu bằng "gặp ", chữ)
     xung = dk.get("vi_tri_hoa") == "xung_chieu"
     if xung:
@@ -452,7 +459,9 @@ def _khi_en(dk: dict) -> str:
         noi, phu = (noi, phu + [(False, gt)]) if noi else (gt, phu)
     lop = " or ".join(_LOP_EN[x] for x in _l(dk.get("lop")) if x in _LOP_EN)
     chinh = " ".join(x for x in (" ".join(chu), noi) if x)
-    if lop and (la_cung or not noi):
+    if lop and not chinh:
+        cau = f"{lop} passing through that palace"
+    elif lop and (la_cung or not noi):
         cau = f"{lop} passing through {chinh}" if la_cung else f"{lop} passing through a palace with {chinh}"
     else:
         cau = chinh

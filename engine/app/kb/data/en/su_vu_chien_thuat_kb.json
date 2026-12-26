@@ -1,18 +1,18 @@
 {
-  "_nguon": "Stage 3.1 English overlay — short-term matters, tactical layer: Hourly Qi Men (doors, stems, hour direction) and Six Lines Na Jia (deciding line, feeding / opposing lines, timing). The two are read separately, with no combined score (CD-1). Chinese quotations are verbatim from ky_mon_co_kim_do_thu.json and tang_san_boc_dich.json.",
+  "_nguon": "Stage 3.1 English overlay — short-term matters, tactical layer: Hourly Qi Men (doors, stems, hour direction) and Six Lines Na Jia (significator line, feeding / opposing lines, timing). The two are read separately, with no combined score (CD-1). Chinese quotations are verbatim from ky_mon_co_kim_do_thu.json and tang_san_boc_dich.json.",
   "_trang_thai": "bien_tap",
   "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "source_id": "su_vu_chien_thuat",
   "school_id": "ky_mon_luc_hao",
   "khung": {
     "tieu_de": "Short-Term Matters: Tactical Timing (Qi Men · Six Lines)",
-    "phu_de": "For one specific matter coming up in the next few days. Qi Men picks the hour and the direction to sit facing or set out toward, based on the moment. Six Lines looks at the strength of the line that stands for your matter (the deciding line) and the timing it points to in the hexagram you just cast. The two views are read separately, with no combined score.",
+    "phu_de": "For one specific matter coming up in the next few days. Qi Men picks the hour and the direction to sit facing or set out toward, based on the moment. Six Lines looks at the strength of the line that stands for your matter (the significator line) and the timing it points to in the hexagram you just cast. The two views are read separately, with no combined score.",
     "ranh_gioi": "Use the results to prepare your options and choose a calm pace for talks. They don't replace legal or financial advice, and they don't promise who wins or loses.",
     "tuoi_nho": "Readings for business deals and transactions are open only to people 16 and older.",
     "nhan_ky_mon": "View 1 · Hourly Qi Men Dun Jia (choosing the hour and direction to act)",
-    "nhan_luc_hao": "View 2 · Six Lines Na Jia (the deciding line and its timing)",
+    "nhan_luc_hao": "View 2 · Six Lines Na Jia (the significator line and its timing)",
     "chua_co_gio_tot": "On this day, every daytime hour runs into a chart pattern that calls for slowing down. Put your effort into preparing your paperwork carefully, or move it to the next day if it isn't urgent.",
-    "ung_ky_ghi_chu": "The timing point is the nearest stem-branch day when the deciding line is freed up (it comes out of Void, is stirred by a clash, or meets a day that supports it). Use it to time a reminder message, not as a firm promise.",
+    "ung_ky_ghi_chu": "The timing point is the nearest stem-branch day when the significator line is freed up (it comes out of Void, is stirred by a clash, or meets a day that supports it). Use it to time a reminder message, not as a firm promise.",
     "ly_do_dung_than": "This matter takes {ten} as the main line ({chinh}){phu}.",
     "ly_do_phu": "; also look at {ten} ({lt})",
     "ly_do_ky": "; keep an eye on {ten} ({lt})",
@@ -43,13 +43,13 @@
       "trich_luc_hao": {
         "sach": "Zeng Shan Bu Yi · Volume 3 (Six Harmonies, Ch. 19)",
         "han": "然必用神有气相宜用若失陷無益",
-        "y_nghia": "Even when the hexagram looks harmonious on the surface, what counts is whether the deciding line has real strength. If that line is weak or sunk, promises have not yet turned into real numbers.",
+        "y_nghia": "Even when the hexagram looks harmonious on the surface, what counts is whether the significator line has real strength. If that line is weak or sunk, promises have not yet turned into real numbers.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
       "chuan_bi_thuc_te": [
         "Settle your maximum concession and your fallback option before you sit down to negotiate.",
-        "Use the first meeting to hear what the other side really needs. If the deciding line is still quiet or in Void, don't push to close every term in one go.",
+        "Use the first meeting to hear what the other side really needs. If the significator line is still quiet or in Void, don't push to close every term in one go.",
         "Write up and confirm the points you agreed on right after the meeting."
       ]
     },
@@ -118,7 +118,7 @@
       "trich_luc_hao": {
         "sach": "Zeng Shan Bu Yi · Volume 2 (Returning and Wandering Souls, Ch. 26)",
         "han": "須以用神爲主然後以此參之",
-        "y_nghia": "When judging an expansion, always start from the real strength of the deciding line, then use the hexagram's outward clash or harmony patterns only as a second reference.",
+        "y_nghia": "When judging an expansion, always start from the real strength of the significator line, then use the hexagram's outward clash or harmony patterns only as a second reference.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },
@@ -143,7 +143,7 @@
       "trich_luc_hao": {
         "sach": "Zeng Shan Bu Yi · Volume 3 (Six Clashes, Ch. 20)",
         "han": "用神旺𨿽沖不破用神失陷凶而又凶",
-        "y_nghia": "In a disagreement, if the underlying goodwill (the deciding line) is still strong, the clash is only a passing moment that lets you speak your minds. If it is worn out, take a break and let things cool down before you talk.",
+        "y_nghia": "In a disagreement, if the underlying goodwill (the significator line) is still strong, the clash is only a passing moment that lets you speak your minds. If it is worn out, take a break and let things cool down before you talk.",
         "source_id": "tang_san_boc_dich",
         "school_id": "luc_hao"
       },

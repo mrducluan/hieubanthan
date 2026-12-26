@@ -5,6 +5,7 @@
 //   3. Đường Thời Gian Chu Kỳ Đời (Jupiter / Saturn / Uranus / Chiron Return Timeline)
 // Bất biến bảng màu: 0% sắc đỏ — chỉ dùng Gold (#E5C76B), Jade (#34D399), Moon (#7DD3FC), Amber (#FBBF24), Slate (#94A3B8).
 import { HaiVe, ViecLam } from "./KhungTransit";
+import { NutLich } from "@/components/khung/NutLich";
 import { useEffect, useMemo, useState } from "react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { cn } from "@/lib/utils";
@@ -338,7 +339,7 @@ export function HeTrucQuanChiemTinh({
             <div className="grid gap-1.5 text-xs font-semibold uppercase tracking-wider text-fg-faint" style={COT_NGUYEN_TO}>
               <span />
               {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
-                <span key={pc} className="px-1">{en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi}</span>
+                <span key={pc} className="min-w-0 px-1">{(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).split(" (")[0]}<span className="hidden sm:inline"> {(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).replace(/^[^(]*/, "")}</span></span>
               ))}
             </div>
             {maTranNguyenTo.map((hang, idx) => {
@@ -513,7 +514,7 @@ export function HeTrucQuanChiemTinh({
                             style={{ background: `color-mix(in srgb, ${MAU_GOC[g.tinh_chat]} ${Math.round(Math.max(10, 48 - g.sai_so * 7))}%, transparent)` }}
                           >
                             <span>{kh.ky}</span>
-                            <span className="mt-0.5 font-normal tabular-nums opacity-90" style={{ fontSize: 8.5 }}>{String(g.sai_so).replace(".", ",")}</span>
+                            <span className="mt-0.5 font-normal tabular-nums opacity-90" style={{ fontSize: 8.5 }}>{en ? g.sai_so : String(g.sai_so).replace(".", ",")}</span>
                           </button>
                         </td>
                       );
@@ -588,6 +589,10 @@ export function HeTrucQuanChiemTinh({
               {!en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
                 <NhacToi className="mt-2" ngay={mocDangXem.tu_ngay} ma={`ct.${mocDangXem.ma}`} moDun="hom_nay"
                   nhan={`${mocDangXem.ten} bắt đầu (bản đồ sao)`} duong="/chiem-tinh" />
+              )}
+              {en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
+                <NutLich className="mt-2" moDun="chiem_tinh" duong="/en/astrology"
+                  moc={[{ ma: `ct-${mocDangXem.ma}-${mocDangXem.tu_ngay}`, tu: mocDangXem.tu_ngay, ten: `${mocDangXem.ten} begins`, loi: mocDangXem.y_nghia }]} />
               )}
             </div>
           )}

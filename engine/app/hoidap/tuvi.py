@@ -32,6 +32,7 @@ from app.luangiai import hoi as _h, tuvi_luu_nguyet as lnl
 from app.luangiai import tuvi_nhip_3_thang as nhip3, tuvi_phi_hoa as phl
 from app.luangiai import truc_quan, tuvi_sao_luu as tvsl, tuvi_the_cung as the_cung
 from app.luangiai import sach_ghi_mon as sgm
+from app.luangiai import lich_hien
 from app.luangiai import tuvi_hien as _th
 from app.luangiai.truc_quan import L3, NGUOI_THAN
 from app.narrative import hoi_van
@@ -1277,7 +1278,7 @@ def _lop_thuong(lop: str) -> str:
 
 def _ngay(d: dt.date | str) -> str:
     d = dt.date.fromisoformat(d) if isinstance(d, str) else d
-    return f"{d.day}/{d.month}/{d.year}"
+    return lich_hien.dmy(d)
 
 
 def _ten_thang(t: dict) -> str:

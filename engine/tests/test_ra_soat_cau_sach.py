@@ -333,7 +333,7 @@ def test_luc_hao_thuc_chien_dung_loai_que(loai, chi, nn):
     nt = ra["thuc_chien_luu_y"]["nguyen_tac"]
     assert nt["ma"] == "luc_xung_luc_hop" and "theo_loai" not in nt
     dung, sai = (("Lục Xung", "Lục Hợp") if loai == "luc_xung" else ("Lục Hợp", "Lục Xung")) if nn == "vi" else \
-        (("Six-Clash", "Six-Harmony") if loai == "luc_xung" else ("Six-Harmony", "Six-Clash"))
+        (("Six Clash", "Six Harmon") if loai == "luc_xung" else ("Six Harmon", "Six Clash"))
     assert dung in nt["ten"] and sai not in nt["ten"]
     assert nt["mat_tich_cuc"].split(":")[0].count(dung) == 1 and sai not in nt["mat_tich_cuc"].split(".")[0]
     assert sai not in nt["mat_tich_cuc"] + nt["mat_tieu_cuc_can_chu_y"]      # quẻ không biến → không câu "biến sang"

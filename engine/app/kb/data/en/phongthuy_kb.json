@@ -12,11 +12,11 @@
   },
   "Diên Niên": {
    "y_nghia": "Harmony, lasting bonds, the couple's relationship.",
-   "dung_cho": "the couple's bedroom, the head of the bed"
+   "dung_cho": "a bedroom two people share, the head of the bed"
   },
   "Phục Vị": {
    "y_nghia": "Stability, ease, study, reflection.",
-   "dung_cho": "study desk, family altar, a quiet workroom"
+   "dung_cho": "study desk, a quiet workroom, a family altar if you keep one"
   },
   "Hoạ Hại": {
    "y_nghia": "Gossip, small hitches.",
@@ -71,7 +71,7 @@
   "duong_dam": {
    "ten_khac": null,
    "tieu_de": "A road running straight at the house",
-   "noi_dung": "Landform feng shui calls this a 'road arrow': qi and traffic rush straight at the door. In practice: noise, dust, and a risk of vehicles running in.",
+   "noi_dung": "Landform feng shui calls this a 'road arrow': qi and traffic rush straight at the door. In practice: noise, dust, and the risk of a vehicle running into the house.",
    "goi_y": "Set the door back, add a gate, a low wall or a screen of plants in front.",
    "giai_thich_hien_dai": "A road or long corridor aimed at the door channels wind, dust and noise straight into the house; you always see cars or people heading your way, so it is hard to relax sitting near the door.",
    "viec": [
@@ -110,13 +110,13 @@
    "giai_thich_hien_dai": "A pole or big tree right by the door blocks light and the way in, is easy to bump into, and power lines near the house need a safety check.",
    "viec": [
     {
-     "lam": "Keep the entrance clear; don't lean bikes or things against the pole."
+     "lam": "Keep the entrance clear; don't lean bikes or other things against the pole."
     },
     {
      "lam": "Add a porch light to make up for the blocked light."
     },
     {
-     "lam": "Apply to have the pole moved or the tree trimmed under local rules when you renovate."
+     "lam": "When you renovate, ask the utility company or the city about moving the pole or trimming the tree."
     }
    ]
   },
@@ -196,9 +196,9 @@
   },
   "bep_doi_cua": {
    "tieu_de": "Stove facing the front door",
-   "noi_dung": "The Three Essentials of Yang Dwellings treats the door and the stove as two of the three key elements; a stove facing the door is exposed and catches draughts.",
-   "goi_y": "Turn the stove or add a partition; in practice this keeps the flame steady and the kitchen private.",
-   "giai_thich_hien_dai": "Opening the door shows the stove at once: draughts from the door blow the flame about, cooking smells drift back into the house, and the home loses privacy. A dry island with no cooktop does not count as a stove — it even screens the stove quite well.",
+   "noi_dung": "The Three Essentials of the Home treats the door and the stove as two of the three key elements; a stove facing the door is exposed and catches drafts.",
+   "goi_y": "Turn the stove or add a partition; it keeps the flame steady and the kitchen private.",
+   "giai_thich_hien_dai": "Opening the door shows the stove at once: drafts from the door blow the flame about, cooking smells drift back into the house, and the home loses privacy. A dry island with no cooktop does not count as a stove — it even screens the stove quite well.",
    "viec": [
     {
      "lam": "Close the door while cooking; turn the way you stand if the cooktop is portable."
@@ -233,7 +233,7 @@
    "tieu_de": "Stairs facing the front door",
    "noi_dung": "The belief: qi coming through the door runs straight up or down and does not gather. In practice: a cramped entrance and little privacy.",
    "goi_y": "Add a partition or screen, or turn the foot of the stairs if you can.",
-   "giai_thich_hien_dai": "Stairs running straight at the door make the entrance cramped, let outsiders see straight upstairs, and pull draughts up the stairwell.",
+   "giai_thich_hien_dai": "Stairs running straight at the door make the entrance cramped, let outsiders see straight upstairs, and pull drafts up the stairwell.",
    "viec": [
     {
      "lam": "Keep the foot of the stairs clear, with nothing piled there."
@@ -298,7 +298,7 @@
   },
   "cua_doi_nhau": {
    "tieu_de": "Room doors facing each other",
-   "noi_dung": "The belief: two doors directly facing cause 'quarrelling'. In practice: little privacy, draughts.",
+   "noi_dung": "The belief: two doors directly facing cause 'quarreling'. In practice: little privacy, drafts.",
    "goi_y": "Use a curtain, hang the doors to open away from each other, keep them closed.",
    "giai_thich_hien_dai": "Two room doors facing each other let each room see into the other and carry sound straight across; in an apartment, a door facing the neighbor's door can also clash when both open.",
    "viec": [
@@ -306,7 +306,7 @@
      "lam": "Make a habit of closing room doors; keep the bed off the straight line between the two doors."
     },
     {
-     "lam": "A wooden bead curtain or a half-height screen just inside the door; in an apartment do everything inside your own door and hang nothing that points at the flat opposite."
+     "lam": "A wooden bead curtain or a half-height screen just inside the door; in an apartment do everything inside your own door and hang nothing that points at the apartment opposite."
     },
     {
      "lam": "Move one of the two doors when you renovate the room."
@@ -368,7 +368,7 @@
    "giai_thich_hien_dai": "A stove next to the bathroom is a food-hygiene issue: damp and smells from the bathroom drift to where you cook; a bathroom door opening onto the kitchen makes it worse.",
    "viec": [
     {
-     "lam": "Always keep the bathroom door shut; don't keep chopping boards or baskets against the shared wall."
+     "lam": "Always keep the bathroom door shut; don't keep cutting boards or baskets against the shared wall."
     },
     {
      "lam": "Run the bathroom extractor long enough after use; a glass screen or curtain between the two areas."
@@ -406,7 +406,7 @@
   "cua_hang": {
    "tieu_de": "Shops and offices",
    "noi_dung": "Yang-dwelling rules apply to a business too: an open, bright, easy-to-find entrance; a solid cashier counter with support behind and a view of the door.",
-   "goi_y": "Choose a visible spot with an unblocked entrance; the owner's seat faces a good direction if possible."
+   "goi_y": "Choose a visible spot with a clear entrance; the owner's seat faces a good direction if possible."
   },
   "can_ho": {
    "tieu_de": "Apartments",
@@ -473,7 +473,7 @@
    "tieu_de": "Front door looking straight out to a balcony or large window",
    "noi_dung": "Landform feng shui calls this a 'piercing arrow': qi entering the door rushes straight out to the balcony without settling in the house — 'open at the front, open at the back'. Very common in apartments.",
    "goi_y": "Place something that breaks the straight view between the door and the balcony: a shoe cabinet, open shelving, a plant or a curtain; no special objects needed.",
-   "giai_thich_hien_dai": "Opening the front door shows straight through to the balcony: with both open, strong draughts pull dust in and slam doors, and people in the corridor can see the whole flat, so privacy is hard.",
+   "giai_thich_hien_dai": "Opening the front door shows straight through to the balcony: with both open, strong drafts pull dust in and slam doors, and people in the corridor can see your whole apartment, so privacy is hard.",
    "viec": [
     {
      "lam": "Place a sofa or bookcase across part of the straight line from door to balcony; close one of the two in strong wind."
@@ -488,7 +488,7 @@
   },
   "ban_tho_gio_thoi": {
    "tieu_de": "Air conditioning or a ceiling fan blowing straight at the family altar",
-   "noi_dung": "Apartments often put the altar in the living room right under a ceiling fan or in front of the air-conditioning unit. Feng shui practitioners compare this to the Book of Burial's line 'qi scatters when it meets wind': the draught blows the incense and candle flames and scatters ash.",
+   "noi_dung": "In many Vietnamese apartments the family altar stands in the living room, right under a ceiling fan or in front of the air-conditioning unit. Feng shui practitioners compare this to the Book of Burial's line 'qi scatters when it meets wind': the draft blows the incense and candle flames and scatters ash.",
    "goi_y": "Adjust the vanes or move the altar out of the airflow; fit a deflector to the air-conditioning unit.",
    "giai_thich_hien_dai": "Air from the air conditioning or ceiling fan blowing straight at the incense bowl scatters ash and makes the flame flicker — messy, and a risk of catching curtains or paper.",
    "viec": [
@@ -507,7 +507,7 @@
    "tieu_de": "Where to put the safe",
    "noi_dung": "Folk belief: the safe holds your valuables, so it belongs somewhere hidden and solid, out of sight from the door; not right at the entrance or anywhere everyone passing can see it. In practice: this is first about security — a heavy safe needs a strong floor, a dry spot and to be hard to carry off.",
    "goi_y": "Put the safe in a corner of the main bedroom or study, against a wall, out of view from the door; bolt it to the floor or wall if you can. No need to fuss over the exact direction — hidden and secure matters more.",
-   "giai_thich_hien_dai": "A safe visible from the door tells strangers where the valuables are; in a damp spot the papers inside go mouldy. A hidden corner with a strong, dry floor is both safer and more reassuring.",
+   "giai_thich_hien_dai": "A safe visible from the door tells strangers where the valuables are; in a damp spot the papers inside go moldy. A hidden corner with a strong, dry floor is both safer and more reassuring.",
    "viec": [
     {
      "lam": "Move the safe to a hidden corner of the room, out of sight of the doorway; put important papers in moisture-proof bags."
@@ -539,8 +539,8 @@
   },
   "gieng_cu": {
    "tieu_de": "An old well in the garden or house",
-   "noi_dung": "Folk belief: an old well no longer used should be filled in properly, with an offering to the land as local custom has it, never in a hurry or with rubbish. In practice: an abandoned well is dangerous for small children and easily pollutes the groundwater.",
-   "goi_y": "If it is no longer used: cover it securely today, then fill it with clean sand and soil in layers (ask an experienced builder); whether to make an offering to the land is up to your family. Don't throw rubbish or waste into the well.",
+   "noi_dung": "Folk belief: an old well no longer used should be filled in properly, in Vietnam often with a small offering to the land, never in a hurry or with trash. In practice: an abandoned well is dangerous for small children and easily pollutes the groundwater.",
+   "goi_y": "If it is no longer used: cover it securely today, then fill it with clean sand and soil in layers (ask an experienced builder); any offering to the land is up to your family. Don't throw trash or waste into the well.",
    "giai_thich_hien_dai": "An open well can cause people or pets to fall in; standing water breeds mosquitoes; waste dumped into it seeps into the whole neighborhood's water. Filled properly, the ground won't sink later either.",
    "viec": [
     {
@@ -556,7 +556,7 @@
   },
   "cua_so_dau_giuong": {
    "tieu_de": "A window right behind or beside the head of the bed",
-   "noi_dung": "Folk belief: the head of the bed should rest against a solid wall ('support'); a window behind it makes for restless sleep. In practice: draughts, streetlight and noise through the window make sleep fitful.",
+   "noi_dung": "Folk belief: the head of the bed should rest against a solid wall ('support'); a window behind it makes for restless sleep. In practice: drafts, streetlight and noise through the window make sleep fitful.",
    "goi_y": "If you can turn the bed, put the head against a solid wall. If you can't, draw heavy curtains, close the window at night and use a tall, solid headboard.",
    "giai_thich_hien_dai": "Cold air blowing on your head and neck at night leaves you tired; early light through the window wakes you sooner than you want. A headboard against a solid wall keeps you warmer and quieter.",
    "viec": [
@@ -567,21 +567,21 @@
      "lam": "Hang blackout curtains; add a tall, solid headboard if you can't move the bed."
     },
     {
-     "lam": "When you renovate, lay the room out so the head of the bed isn't under a window; replace a draughty window."
+     "lam": "When you renovate, lay the room out so the head of the bed isn't under a window; replace a drafty window."
     }
    ]
   },
   "giuong_sat_cua": {
    "tieu_de": "A bed next to or in line with the door",
-   "noi_dung": "Folk belief: a bed in line with the room door or right by the door makes the sleeper jumpy and restless. In practice: people passing, the door opening and draughts break up your sleep.",
+   "noi_dung": "Folk belief: a bed in line with the room door or right by the door makes the sleeper jumpy and restless. In practice: people passing, the door opening and drafts break up your sleep.",
    "goi_y": "Move the bed off the door's straight line, with the head against a wall and the door still in view. In a small rented room you can't rearrange, use a curtain or a low shelf between the door and the bed.",
-   "giai_thich_hien_dai": "Lying down, people feel safer when they can see the door without lying right in the walkway. A door opening straight onto the bed brings draughts, corridor light and noise.",
+   "giai_thich_hien_dai": "Lying down, people feel safer when they can see the door without lying right in the walkway. A door that opens straight onto the bed brings drafts, corridor light and noise.",
    "viec": [
     {
      "lam": "Move the bed off the door's straight line if the room allows; close the door when you sleep."
     },
     {
-     "lam": "Hang a curtain or set a low shelf between door and bed; fit draught strips to cut wind and noise."
+     "lam": "Hang a curtain or set a low shelf between door and bed; fit draft strips to cut wind and noise."
     },
     {
      "lam": "When you renovate, change which way the door opens or where it sits so the bed isn't in the walkway."
@@ -592,7 +592,7 @@
    "tieu_de": "An upstairs bathroom above the kitchen",
    "noi_dung": "Folk belief: a bathroom should not sit right above the stove or the altar, seen as 'uncleanliness pressing down on the cooking place'. In practice: the real concern is the waste pipe running through the kitchen ceiling — leaks, seepage, smells.",
    "goi_y": "Check the kitchen ceiling for damp stains; the upstairs bathroom's drain pipe should be fully enclosed with an access panel for repairs. No need for demolition — keeping it dry and clean is what matters.",
-   "giai_thich_hien_dai": "A leaking drain pipe in the kitchen ceiling drips dirty water onto where you cook; damp turns the ceiling mouldy. Waterproofing the upstairs bathroom floor and checking the pipes regularly is enough.",
+   "giai_thich_hien_dai": "A leaking drain pipe in the kitchen ceiling drips dirty water onto where you cook; damp turns the ceiling moldy. Waterproofing the upstairs bathroom floor and checking the pipes regularly is enough.",
    "viec": [
     {
      "lam": "Look for stains or damp on the kitchen ceiling; sniff for odd smells around the ceiling when the toilet upstairs is flushed."
@@ -623,13 +623,13 @@
    ]
   },
   "gan_chua": {
-   "tieu_de": "A house near a pagoda, communal temple or church",
-   "noi_dung": "Folk belief: living right next to a pagoda, communal temple or church means qi is 'too still' or 'too crowded' for a home. In practice: what affects daily life is bells, loudspeakers, crowds on festival days and parking.",
-   "goi_y": "Before buying, visit on the full moon, the first day of the lunar month and festival days to gauge the noise and traffic. A front door that doesn't look straight at the gate gives more privacy; a curtain or light screening with plants is enough.",
-   "giai_thich_hien_dai": "Places of worship get crowded on their festival calendar: noise, incense smoke and cars parked by your door are real; ordinary days are quiet. Whether it suits you depends on your household's routine.",
+   "tieu_de": "A house near a temple or church",
+   "noi_dung": "Folk belief: living right next to a temple or church means qi is 'too still' or 'too crowded' for a home. In practice: what affects daily life is bells, loudspeakers, crowds on festival days and parking.",
+   "goi_y": "Before buying, visit on its busiest days to gauge the noise and traffic — for a church, service days and holidays; for a Buddhist temple, the full moon, the first day of the lunar month and festivals. A front door that doesn't look straight at the gate gives more privacy; a curtain or light screening with plants is enough.",
+   "giai_thich_hien_dai": "Places of worship fill up on festival days: the noise, incense smoke and cars parked by your door are real, but ordinary days are quiet. Whether it suits you depends on your household's routine.",
    "viec": [
     {
-     "lam": "Ask the neighbors about the festival calendar and bell times; visit on a full-moon day before deciding to buy."
+     "lam": "Ask the neighbors about the festival calendar and bell times; visit on a busy worship day before deciding to buy."
     },
     {
      "lam": "Heavy curtains and well-sealed windows on the side facing the place of worship; a light row of plants in front."
@@ -643,7 +643,7 @@
    "tieu_de": "Bedroom door facing the bathroom door",
    "noi_dung": "Folk belief: a bedroom door looking straight at the bathroom door lets 'unclean qi' flow straight into the room. In practice: smells, damp and the sound of water from the bathroom get into the bedroom.",
    "goi_y": "Always keep the bathroom door shut and run the exhaust fan after use; hang a curtain or set a low shelf so the two doors don't look straight at each other. No need to swap rooms.",
-   "giai_thich_hien_dai": "Two facing doors make a straight draught: smells and damp from the bathroom reach the bedroom faster, and flushing at night wakes you more easily.",
+   "giai_thich_hien_dai": "Two facing doors make a straight draft: smells and damp from the bathroom reach the bedroom faster, and flushing at night wakes you more easily.",
    "viec": [
     {
      "lam": "Close the bathroom door when not in use; open the bedroom window to air the room every morning."
@@ -658,12 +658,12 @@
   },
   "bep_nuoc": {
    "tieu_de": "Stove squeezed between the sink, fridge or washing machine",
-   "noi_dung": "Folk tradition calls this 'water and fire clashing': the stove (fire) right next to the sink, fridge or washing machine (water) is a poor match. In practice: water splashes onto the hob while you cook, heat makes the fridge work harder, and the cook has no room to stand.",
-   "goi_y": "Leave a stretch of worktop between the stove and the sink for prepping; keep the fridge and washing machine away from the side of the stove.",
+   "noi_dung": "Folk tradition calls this 'water and fire clashing': the stove (fire) right next to the sink, fridge or washing machine (water) is a poor match. In practice: water splashes onto the stovetop while you cook, heat makes the fridge work harder, and the cook has no room to stand.",
+   "goi_y": "Leave a stretch of countertop between the stove and the sink for prepping; keep the fridge and washing machine away from the side of the stove.",
    "giai_thich_hien_dai": "A stove right by the sink means water and oil splash back and forth and the cook has nowhere to put things; a fridge next to the stove soaks up heat, uses more power and its seals wear out sooner. A gap between them is cleaner and easier to work with.",
    "viec": [
     {
-     "lam": "Clear a stretch of worktop between the stove and the sink for prepping; wipe around the stove after washing up."
+     "lam": "Clear a stretch of countertop between the stove and the sink for prepping; wipe around the stove after washing up."
     },
     {
      "lam": "Fit a splash guard between the sink and the stove; move the fridge a little away from the side of the stove."
@@ -709,7 +709,7 @@
   },
   "mau_son": {
    "tieu_de": "Paint and tile colors by element",
-   "noi_dung": "Folk tradition picks colors by the element of your destiny: Metal suits white, gray and silver (its own element) plus yellow and earthy brown (Earth produces Metal); Wood suits green (its own) plus blue and black (Water produces Wood); Water suits blue and black (its own) plus white and gray (Metal produces Water); Fire suits red, pink and orange (its own) plus green (Wood produces Fire); Earth suits yellow and earthy brown (its own) plus red and orange (Fire produces Earth). Color is a folk suggestion; it cannot change your luck.",
+   "noi_dung": "Folk tradition picks colors by the element of your birth year: Metal suits white, gray and silver (its own element) plus yellow and earthy brown (Earth produces Metal); Wood suits green (its own) plus blue and black (Water produces Wood); Water suits blue and black (its own) plus white and gray (Metal produces Water); Fire suits red, pink and orange (its own) plus green (Wood produces Fire); Earth suits yellow and earthy brown (its own) plus red and orange (Fire produces Earth). Color is a folk suggestion; it cannot change your luck.",
    "goi_y": "Use your element's colors as accents (one feature wall, curtains, cushions) rather than painting the whole room; main walls are still best in light, soft colors so the home stays bright. Very dark floor tiles make a room feel stuffy and show dust — light or wood-tone floors are easier to live with.",
    "giai_thich_hien_dai": "Wall and floor colors decide whether a room is bright or dim: light walls and a mid-tone floor make it feel spacious and save on lighting. Colors the occupants actually like matter just as much — using your element's color in the details is enough.",
    "viec": [
@@ -726,12 +726,12 @@
   },
   "nen_thap": {
    "tieu_de": "A floor lower than the street",
-   "noi_dung": "Feng shui practitioners often call a floor sunk below the road in front 'water pouring into the house', where qi can't gather. In practice, the clearest problem is heavy rain flooding in, a damp house and furniture at the foot of the walls wearing out fast.",
+   "noi_dung": "Feng shui practitioners describe a floor below street level as 'water pouring into the house', a place where qi can't gather. In practice, the clearest problem is heavy rain flooding in, a damp house and furniture at the foot of the walls wearing out fast.",
    "goi_y": "Deal with water first: a raised threshold, a drain in front of the door, electrical items and valuables kept up high; raise the floor when you can.",
-   "giai_thich_hien_dai": "A house below the street takes rainwater and mud straight in; long-term damp makes walls mouldy and the air heavy — the discomfort is real, no need to talk about qi.",
+   "giai_thich_hien_dai": "A house below the street takes rainwater and mud straight in; long-term damp makes walls moldy and the air heavy — the discomfort is real, no need to talk about qi.",
    "viec": [
     {
-     "lam": "Keep electrical items, papers and valuables up off the floor; keep the drain in front of the door clear of rubbish."
+     "lam": "Keep electrical items, papers and valuables up off the floor; keep the drain in front of the door clear of trash."
     },
     {
      "lam": "Fit a removable flood barrier at the door and a dehumidifier in rooms at floor level."
@@ -751,7 +751,7 @@
      "lam": "Open windows and vents every morning; clear things that block light along the middle of the house."
     },
     {
-     "lam": "Fit an exhaust fan and a dehumidifier; use warm-white bright lighting in the middle of a narrow tube house."
+     "lam": "Fit an exhaust fan and a dehumidifier; use warm-white bright lighting in the middle of a long, narrow house."
     },
     {
      "lam": "Add a light well or skylight in the middle of the house, fix leaks and damp-proof the walls when you renovate."
@@ -778,7 +778,7 @@
   "goc_nhon": {
    "tieu_de": "A sharp corner or wall edge of another building pointing at you",
    "noi_dung": "Landform feng shui calls this 'corner sha': a corner, roof edge or outside wall edge pointing straight at a door or window. In practice: you always see a sharp edge thrusting toward you, which is uncomfortable over time; inside the house, sharp corners mean bumps and scrapes.",
-   "goi_y": "Block the straight view of the sharp corner with a curtain, a broad leafy plant or louvres; indoors, round off or pad cabinet and wall corners you often knock.",
+   "goi_y": "Block the straight view of the sharp corner with a curtain, a broad leafy plant or louvers; indoors, round off or pad cabinet and wall corners you often knock.",
    "giai_thich_hien_dai": "A sharp edge right in your line of sight makes many people tense without knowing why; blocking part of the view is enough to feel easier. Sharp corners inside the house are simply easy to bump into.",
    "viec": [
     {
@@ -788,13 +788,13 @@
      "lam": "Place a broad leafy plant or a blind in front of the window facing the sharp corner; pad cabinet corners indoors."
     },
     {
-     "lam": "Add louvres or a hedge in front when you renovate the facade."
+     "lam": "Add louvers or a hedge in front when you renovate the facade."
     }
    ]
   },
   "nha_cu_mua_lai": {
    "tieu_de": "An older house bought second-hand, before moving in",
-   "noi_dung": "Folk custom: before moving into an older house people usually clean it thoroughly, repair and repaint, open it up to air, then choose a day to move in and light incense to announce themselves, following family custom. In practice: this is the time to check wiring, plumbing, waterproofing and termites — easiest while the house is empty.",
+   "noi_dung": "Folk custom: before moving into an older house people clean it thoroughly, repair and repaint, and open it up to air, then choose a day to move in; in Vietnam many families also light incense to announce themselves. In practice: this is the time to check wiring, plumbing, waterproofing and termites — easiest while the house is empty.",
    "goi_y": "Work in order: check electrical wiring, plumbing, leaks and termites; repair, repaint and clean thoroughly; air the house for a few days; then move your things in and hold any ceremony your family follows.",
    "giai_thich_hien_dai": "A house someone else lived in for years often has hidden faults: old wiring, leaking pipes, damp walls. Fixing them while the house is empty is cheaper and more reassuring; a deep clean that clears the old smell also helps it feel like 'your' home.",
    "viec": [
@@ -802,7 +802,7 @@
      "lam": "Open every door and window for several days and clear out what the previous owners left; list what needs fixing."
     },
     {
-     "lam": "Change the locks, check and replace old sockets and taps; treat for termites."
+     "lam": "Change the locks, check and replace old outlets and faucets; treat for termites."
     },
     {
      "lam": "Rewire, waterproof and repaint throughout before moving your things in."
@@ -844,7 +844,7 @@
    ]
   },
   "duong_lon_on": {
-   "tieu_de": "A house right by a main road or motorway, with constant noise",
+   "tieu_de": "A house right by a main road or freeway, with constant noise",
    "noi_dung": "Feng shui practitioners often say a house by a busy road with fast traffic has 'hurried qi' and struggles to stay calm. In practice: noise, dust and vibration are the biggest issues, especially for bedrooms facing the road.",
    "goi_y": "Put bedrooms and the study at the back, away from the road; use double glazing, heavy curtains and a row of plants to cut dust on the street side.",
    "giai_thich_hien_dai": "Constant noise makes sleep lighter and people more irritable even once they are used to it; road dust settles in the house fast. Cutting noise in the bedroom is the most worthwhile investment.",
@@ -878,7 +878,7 @@
  "giai_thich": {
   "bat_trach": {
    "tieu_de": "What is Eight Mansions?",
-   "noi_dung": "A method that sorts houses and people into 8 trigrams (East group: Kan, Li, Zhen, Xun; West group: Qian, Kun, Gen, Dui); each person has 4 good directions (Sheng Qi, Tian Yi, Yan Nian, Fu Wei) and 4 weaker ones. Foundation: The Three Essentials of Yang Dwellings."
+   "noi_dung": "A method that sorts houses and people into 8 trigrams (East group: Kan, Li, Zhen, Xun; West group: Qian, Kun, Gen, Dui); each person has 4 good directions (Sheng Qi, Tian Yi, Yan Nian, Fu Wei) and 4 weaker ones (Huo Hai, Liu Sha, Wu Gui, Jue Ming — old names that sound severe but simply rank the sides). Foundation: The Three Essentials of the Home."
   },
   "loan_dau_ly_khi": {
    "tieu_de": "Form and Compass School",
@@ -890,10 +890,10 @@
   },
   "cung_phi_menh": {
    "tieu_de": "Kua number is not the same as your element",
-   "noi_dung": "The Kua number (destiny trigram) is used for Eight Mansions and comes from your birth year and sex; your Na Yin element (for example 'Roadside Earth') is a different system and is not used to choose directions in Eight Mansions."
+   "noi_dung": "The Kua number (your personal trigram) is used for Eight Mansions and comes from your birth year and sex; your Na Yin element (for example 'Roadside Earth') is a different system and is not used to choose directions in Eight Mansions."
   },
   "tam_yeu": {
-   "tieu_de": "The Three Essentials of Yang Dwellings",
+   "tieu_de": "The Three Essentials of the Home",
    "noi_dung": "A book by Zhao Jiufeng (Qing dynasty): the three key elements of a home are the Door, the Master room (main bedroom) and the Stove; it looks at the Eight Mansions relation between them."
   },
   "khoa_hoc": {
@@ -902,11 +902,11 @@
   },
   "la_ban": {
    "tieu_de": "Measuring direction with your phone",
-   "noi_dung": "A phone compass is easily thrown off by metal, magnets and steel in the walls; stand outside the door, away from cars and metal posts, take several readings, and allow for magnetic declination."
+   "noi_dung": "A phone compass is easily thrown off by metal, magnets and steel in the walls; stand outside the door, away from cars and metal posts, and take several readings. A compass points to magnetic north while a map uses true north; the gap is about 1° in Vietnam but more than 10° in some places, so allow for it when you compare the two."
   },
   "vo_chong_khac_menh": {
    "tieu_de": "A couple in different East/West groups",
-   "noi_dung": "The common approach: the door or house direction follows the main earner (usually the person on the deed or carrying the finances), while bedrooms, the head of the bed and desks follow each person. No arrangement suits both perfectly."
+   "noi_dung": "The common approach: the door or house direction follows one person — traditionally the main earner or whoever is on the deed — while bedrooms, the head of the bed and desks follow each person. No arrangement suits both perfectly."
   },
   "ngu_hoang": {
    "tieu_de": "The 5 Yellow star and the year you renovate",
@@ -932,7 +932,7 @@
  },
  "luu_y": {
   "bat_trach": "Eight Mansions is one school of Compass feng shui; feng shui here is cultural reference. Light, ventilation, safety and the occupants' needs matter more than direction.",
-  "dan_gian": "This item is a common folk belief, not a rule in the classical books — the practical reasons are given so you can weigh it yourself.",
+  "dan_gian": "This is a common folk belief, not a rule from the classical books. We give the practical reasons so you can weigh it yourself.",
   "nam": "Annual stars and building-age rules are traditional conventions; don't put off necessary work (safety repairs) because of them.",
   "am_trach": "Grave feng shui is a cultural belief; we never attribute anyone's luck to a grave.",
   "vat_treo": "Mirrors, wind chimes or bagua plaques hung by the door: treat them as decoration and as a screen for the view — we don't class anything as a 'cure', and there is nothing you need to buy for a peaceful home. A mirror aimed straight at the house opposite easily causes friction with neighbors; taking it down lightens the doorway and the mood."
@@ -941,12 +941,12 @@
   "vi_tri_phong": {
    "cua_chinh": {
     "tieu_de": "The front door (door)",
-    "noi_dung": "The Three Essentials of Yang Dwellings treats the door as one of the three key elements of a home: it should open in a good direction, Sheng Qi being the most favored.",
+    "noi_dung": "The Three Essentials of the Home treats the door as one of the three key elements of a home: it should open in a good direction, Sheng Qi being the most favored.",
     "thuc_te": "The door welcomes people and light; just as important is a clear, unblocked entrance."
    },
    "phong_ngu_chinh": {
-    "tieu_de": "Main bedroom of the head of the household (master)",
-    "noi_dung": "The main earner's room should be in that person's own good direction: Tian Yi for health, Yan Nian for the couple, Sheng Qi for vitality.",
+    "tieu_de": "Main bedroom (the “master” of the three essentials)",
+    "noi_dung": "Traditionally the main bedroom goes in the main earner's good direction: Tian Yi for health, Yan Nian for the couple, Sheng Qi for vitality.",
     "thuc_te": "A bedroom needs quiet, enough darkness and ventilation; away from the kitchen and bathroom."
    },
    "bep": {
@@ -994,7 +994,7 @@
  "quy_tac_thuc_hanh": {
   "moc_lap_xuan": {
    "tieu_de": "The feng shui year turns at Li Chun (Start of Spring)",
-   "noi_dung": "Annual stars, Flying Star periods and the BaZi year turn at the hour of Li Chun (around February 3–5), not on the first day of Tet or January 1. The Kua number also uses Li Chun by default; for the folk Tet-based count, the 'Start of year' switch lets you compare."
+   "noi_dung": "Annual stars, Flying Star periods and the BaZi year turn at the hour of Li Chun (around February 3–5), not on the Lunar New Year or January 1. The Kua number also uses Li Chun by default; for the folk count from the Lunar New Year (Tet), the 'Start of year' switch lets you compare."
   },
   "hanh_lang_chung_cu": {
    "tieu_de": "Apartments: deal with things inside your own door",
@@ -1018,11 +1018,11 @@
   },
   "sua_nha_sua_thoi_quen": {
    "tieu_de": "Fix the house or fix the habit?",
-   "noi_dung": "Much of what feels uncomfortable at home comes from how it is used (clutter, stuffiness, things blocking the way), not from direction. The reading always separates two groups: jobs for the house (rearranging, repairs) and jobs for habits (tidying, closing doors, routines). We don't match Flying Stars with numerology numbers — the classics give no bridge between the two systems; other areas are only suggested through shared intentions."
+   "noi_dung": "Much of what feels uncomfortable at home comes from how it is used (clutter, stuffiness, things blocking the way), not from direction. The reading always separates two groups: jobs for the house (rearranging, repairs) and jobs for habits (tidying, closing doors, routines). We don't match Flying Stars with numerology numbers: the classics give no link between the two systems."
   }
  },
  "mau_an_toan": "The old books link this pair of stars with {thu} — this is a reminder to look after your home with care, not a forecast.",
- "_nguon": "Editorial draft drawing on The Three Essentials of Yang Dwellings, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labeled as such; not yet checked against the original texts.",
+ "_nguon": "Editorial draft drawing on The Three Essentials of the Home, The Book of Burial and The Classic of Moving the Dragon (general knowledge), with folk beliefs labeled as such; not yet checked against the original texts.",
  "phan_kim": {
   "nhan": {
    "vuong": "slot the book favors",
@@ -1035,7 +1035,7 @@
    "vuong": "Prosperous",
    "tuong": "Supporting",
    "co": "Solitary",
-   "sat": "Sha star",
+   "sat": "Harsh (Sha)",
    "hu": "Empty"
   },
   "tom_chac": "Sitting {son}, {lech}° off the mountain center: division {phan}/10, fen jin slot {can} {chi} ({nhan}).",

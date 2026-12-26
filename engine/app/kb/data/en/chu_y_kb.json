@@ -30,10 +30,10 @@
    "ten": "your work",
    "viec": "keep good relations with your manager and colleagues, update your skills; do not quit before a new job is lined up",
    "viec_nay": "clarify your duties with your manager and record what you have achieved; if you want to change jobs, find the new one before leaving",
-   "viec_ngan": "keep good relations at work; do not quit without a new job lined up",
+   "viec_ngan": "stay on good terms at work; do not quit without a new job lined up",
    "ranh_gioi": "This is a reminder to look after your job, not a prediction about keeping or losing it: base big decisions on your real circumstances.",
    "battu": {
-    "ly": "a {tt} year: work pressure builds and you may feel pushed hard"
+    "ly": "a {tt} year: pressure at work builds and you may feel pushed"
    },
    "thanso": {
     "so": {
@@ -53,9 +53,9 @@
    "viec": "if you have a partner, tell them clearly what you hope for and make time for just the two of you; if you are single, get clear on what you want; avoid big decisions while angry",
    "viec_nay": "if you have a partner, set a time for an honest talk about what you both hope for; if you are single, get clear on what you want; leave big matters until the anger has passed",
    "viec_ngan": "say what you hope for; leave big matters until anger passes",
-   "ranh_gioi": "No one can say in advance whether a relationship will work out or end; what helps is giving your love life more care at times like these.",
+   "ranh_gioi": "No one can say in advance whether a relationship will work out or end; what helps is a little more care at times like these.",
    "battu": {
-    "ly": "a {chi} year clashes with your day branch (the partner position)"
+    "ly": "a {chi} year rubs against your day branch (the partner position)"
    },
    "thanso": {
     "so": {
@@ -72,7 +72,7 @@
    "viec": "make time for your family and speak up early when something is wrong; discuss shared family matters with everyone",
    "viec_nay": "pick one evening a week to eat and talk with the whole family; say what bothers you early and gently",
    "viec_ngan": "make time for family, and raise anything that bothers you early",
-   "ranh_gioi": "This is a reminder to look after the mood at home, not a prediction of family quarrels.",
+   "ranh_gioi": "This is a reminder to look after the mood at home, not a prediction of arguments.",
    "battu": {
     "ly": "a {chi} year clashes with your month or hour pillar (roots, children)"
    },
@@ -82,7 +82,7 @@
     }
    },
    "de_y": "family money that is not clearly agreed, and hurts left unsaid for too long",
-   "pt_bo_tri": "keep one shared spot (dining table or living room) tidy and bright; keep the kitchen and altar clean and uncluttered",
+   "pt_bo_tri": "keep one shared spot (dining table or living room) tidy and bright; keep the kitchen (and the family altar, if you have one) clean and uncluttered",
    "sang_chung": "a regular meal or phone call together is small, but it keeps the warmth at home"
   },
   "nha_cua": {
@@ -135,7 +135,7 @@
    "ranh_gioi": "No one can say in advance whether a case will be won or lost; for legal matters, see a lawyer or the relevant authority.",
    "ranh_gioi_gon": "talk to a lawyer about legal matters",
    "battu": {
-    "ly": "a {tt} year: arguments come easily, and you may clash with rules"
+    "ly": "a {tt} year: arguments start easily, and you may run up against the rules"
    },
    "thanso": {
     "so": {
@@ -216,7 +216,7 @@
    }
   },
   "tieu_nhan": {
-   "ten": "gossip and people who play dirty",
+   "ten": "gossip and people who don't play fair",
    "viec": "confirm important matters by email or message; talk about other people as little as you can at work; politely decline when asked to sign or put your name on something for someone",
    "viec_nay": "confirm in writing the tasks you are handing over or taking on; keep talk about other people to a minimum for now",
    "viec_ngan": "confirm important matters in writing and talk less about others",

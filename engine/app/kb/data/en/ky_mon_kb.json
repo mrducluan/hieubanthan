@@ -23,7 +23,7 @@
    "tom": "Opens the way",
    "loi": "The gate of beginnings: meeting people whose word carries weight, taking on work, long trips, grand openings. Anything that needs someone else to say yes fits this side.",
    "nen": "Reach out for a meeting, send your proposal, start work you have already prepared.",
-   "tranh": "Do not use it for things that need to stay private.",
+   "tranh": "Anything that needs to stay private.",
    "sach": {
     "am": null,
     "y": "The Open Gate suits long journeys and moving forward; whichever way you head, the road is clear."
@@ -32,9 +32,9 @@
   "huu": {
    "ten": "Rest",
    "tom": "Rest and harmony",
-   "loi": "The gate of rest and goodwill: get-togethers, making peace, meeting seniors in a relaxed mood, study and practice.",
+   "loi": "The gate of rest and goodwill: get-togethers, making peace, meeting people above you in a relaxed mood, study and practice.",
    "nen": "Meet for coffee, have a talk that warms things up, review your notes, reorganize your plans.",
-   "tranh": "Not the time for work that needs speed or tough competition.",
+   "tranh": "Work that needs speed, or tough competition.",
    "sach": {
     "am": null,
     "y": "The Rest Gate suits gathering things together, putting the team in order, and practicing your craft."
@@ -45,7 +45,7 @@
    "tom": "Growth and gain",
    "loi": "The gate of growth: trade, signing deals, talking money, meeting people who can help you, breaking ground.",
    "nen": "Close a sale, negotiate a price, open for business, meet someone who can back your work.",
-   "tranh": "Do not skip reading the paperwork closely just because things feel smooth.",
+   "tranh": "Skipping the fine print just because things feel smooth.",
    "sach": {
     "am": null,
     "y": "The Life Gate suits meeting people of standing and starting any kind of building or venture."
@@ -56,7 +56,7 @@
    "tom": "Prone to friction",
    "loi": "The gate of drive and friction: good for hard exercise, collecting what you are owed, chasing unfinished work; not for things that need a gentle touch.",
    "nen": "Work out, remind people of money they still owe you, clear your backlog.",
-   "tranh": "Avoid delicate negotiations, rushed driving, and harsh words.",
+   "tranh": "Delicate negotiations, rushed driving, and harsh words.",
    "sach": {
     "am": null,
     "y": "The Harm Gate suits fishing, hunting, pursuit and armed campaigns; those who travel this way may meet thieves.",
@@ -69,7 +69,7 @@
    "tom": "Closed off, kept private",
    "loi": "The closed gate: good for quiet, private work like research, writing, repairs, or stepping away from a clash.",
    "nen": "Turn off notifications, do deep work, keep your plan to yourself a little longer.",
-   "tranh": "Things that need many people to know, publicity, or wide input will struggle.",
+   "tranh": "Publicity, announcements, and anything that needs wide input.",
    "sach": {
     "am": null,
     "y": "The Block Gate suits cutting off a road, lying in wait, hiding, and putting down rebels.",
@@ -82,7 +82,7 @@
    "tom": "Paperwork and presenting",
    "loi": "The gate of light and the written word: submitting applications, sending letters, presenting, exams, publishing. It shines on the surface, so double-check the content.",
    "nen": "Send your application or plan, pitch an idea, go to a presentation-style interview.",
-   "tranh": "Big money matters and long-term commitments are better not settled at this gate.",
+   "tranh": "Settling big money matters or long-term commitments.",
    "sach": {
     "am": null,
     "y": "The Scenery Gate suits submitting petitions, presenting matters, and sending people out on errands."
@@ -93,7 +93,7 @@
    "tom": "Closing old matters",
    "loi": "The stillest of the eight gates: good for wrapping up, clearing out, paying respects to those who have passed, dealing with old land. Not for starting anything new.",
    "nen": "Clean out a closet, get rid of what you no longer use, close a matter that has dragged on, visit a grave.",
-   "tranh": "Avoid grand openings, new contracts, first dates, and setting off on a long trip.",
+   "tranh": "Grand openings, new contracts, first dates, and setting off on a long trip.",
    "sach": {
     "am": null,
     "y": "The Death Gate suits carrying out punishments, dealing with wrongdoers, paying condolences, and funerals.",
@@ -106,7 +106,7 @@
    "tom": "Startles and arguments",
    "loi": "The gate of noise and back-and-forth: good for reviewing, questioning, saying hard things directly; it can stir worry and misunderstanding.",
    "nen": "Check for errors, review contracts, practice making counterarguments.",
-   "tranh": "Avoid sharing sensitive news, and avoid deciding while you are upset.",
+   "tranh": "Sharing sensitive news, and deciding while you are upset.",
    "sach": {
     "am": null,
     "y": "The Fear Gate suits surprise arrests, lawsuits, attacks, and striking fear into an opponent.",
@@ -224,7 +224,7 @@
   "am": {
    "ten": "Moon (Tai Yin)",
    "tom": "Quiet, with hidden help",
-   "loi": "This side suits work done quietly, with someone backing you without showing their face.",
+   "loi": "This side suits work done quietly, with someone quietly backing you.",
    "sach": {
     "am": null,
     "y": "Moon, Harmony and Earth are the three deities that help the \"wonder\"; a direction with a good gate, a wonder and one of these three gains the full benefit."
@@ -306,7 +306,7 @@
   "ky_mon_hoi_hop": {
    "ten": "Wonder meets a good gate",
    "dieu_kien": "One of the three gates Open, Rest or Life comes with a \"wonder\" (Yi, Bing or Ding).",
-   "loi": "This direction has both a good gate and a \"wonder\": the old masters saw this as meeting both conditions for action.",
+   "loi": "This direction has both a good gate and a \"wonder\": the old masters saw this as having both things you need to act.",
    "nen": "If nothing else is holding this direction back, save it for the most important task of the hour.",
    "sach": {
     "am": null,
@@ -316,7 +316,7 @@
   "thien_don": {
    "ten": "Heaven Escape",
    "dieu_kien": "Life Gate, with Bing above and Ding below.",
-   "loi": "A rare pattern (fewer than 1 in 100 hours): the book says it is shaded by moonlight. Good for work that needs a word from those above you, and for starting to build.",
+   "loi": "A rare pattern (fewer than 1 in 100 hours): the book says it is sheltered by moonlight. Good for work that needs a word from those above you, and for starting to build.",
    "nen": "If you have a big task fully prepared, this is a moment worth using.",
    "sach": {
     "am": null,
@@ -326,7 +326,7 @@
   "dia_don": {
    "ten": "Earth Escape",
    "dieu_kien": "Open Gate, with Yi above and Ji below.",
-   "loi": "A rare pattern: the book says it is shaded by sunlight. Good for work that needs firm footing: property, storing things, laying foundations.",
+   "loi": "A rare pattern: the book says it is sheltered by sunlight. Good for work that needs firm footing: property, storing things, laying foundations.",
    "nen": "Long-range work that needs a foundation is best done this hour, toward this side.",
    "sach": {
     "am": null,
@@ -336,7 +336,7 @@
   "nhan_don": {
    "ten": "Human Escape",
    "dieu_kien": "Rest Gate, with Ding above, together with the Moon deity.",
-   "loi": "A rare pattern: the book says it is shaded by the stars. Good for work that needs people: finding partners, making peace, growing closer.",
+   "loi": "A rare pattern: the book says it is sheltered by the stars. Good for work that needs people: finding partners, making peace, growing closer.",
    "nen": "If you want to invite someone to work with you or mend a relationship, this is a good time.",
    "sach": {
     "am": null,
@@ -381,14 +381,14 @@
    "sach": {
     "am": null,
     "y": "Yi above meeting Xin below is called the Green Dragon Fleeing; nothing should be started in that hour, and every kind of work goes badly.",
-    "ham_y": "Take care to keep what you already have when working toward this side.",
+    "ham_y": "Hold on to what you already have when working toward this side.",
     "viec": "Move new work to another hour; use this hour to review what you are holding (deposits, promises, documents)."
    }
   },
   "bach_ho_xuong_cuong": {
    "ten": "White Tiger Runs Wild",
    "dieu_kien": "Xin placed over Yi.",
-   "loi": "The hard pushes the soft: tempers flare easily, and clashes come easily on the road and in speech.",
+   "loi": "The hard pushes the soft: tempers flare, and clashes come easily, on the road and in conversation.",
    "nen": "Move slowly, speak slowly; shift important matters to another direction.",
    "sach": {
     "am": null,
@@ -405,7 +405,7 @@
    "sach": {
     "am": null,
     "y": "Ding above meeting Gui below is called the Phoenix Entering the River; in that hour, avoid doing anything.",
-    "ham_y": "Take care with documents and messages when working toward this side.",
+    "ham_y": "Double-check documents and messages when working toward this side.",
     "viec": "Before you send an application or important message, ask someone to read it over."
    }
   },
@@ -441,7 +441,7 @@
    "sach": {
     "am": null,
     "y": "Geng is Venus and Bing is Mars; when Venus enters Mars (Geng over Bing), facing an opponent you should guard against raiders coming.",
-    "ham_y": "Take care to guard against surprises cutting in when working toward this side.",
+    "ham_y": "Be ready for surprise interruptions when working toward this side.",
     "viec": "Reconfirm your appointments, back up the file you are working on, and lock the door before you leave."
    }
   },
@@ -631,7 +631,7 @@
    "sach": {
     "am": null,
     "y": "Geng above meeting Ji below (Geng on the heaven plate over Ji on the earth plate) is the Punishment Block; military action in that hour means broken carts, injured horses, and a halt halfway.",
-    "ham_y": "Take care with vehicle safety and check that your papers are complete before setting off.",
+    "ham_y": "Check your vehicle and make sure your papers are complete before setting off.",
     "viec": "Check tires, fuel or the state of your vehicle, and allow an extra 15 to 20 minutes for the trip."
    }
   },
@@ -721,10 +721,10 @@
  },
  "khong_vong": {
   "ten": "Empty direction",
-  "dieu_kien": "The ten hours counted from a Jia hour use only ten of the twelve branches; the two missing branches mark the empty side of the hour.",
-  "loi": "In the {gio} hour the {ds} side is \"empty\": anything that needs another person to respond there tends to fall short, and appointments tend not to hold.",
+  "dieu_kien": "Hours run in cycles of ten, each starting with a Jia hour. A cycle uses only ten of the twelve branches; the two left out mark the empty side of the hour.",
+  "loi": "\"Empty\" side of the {gio} hour: {ds}. Anything that needs another person to respond there tends to fall short, and appointments tend not to hold.",
   "nen": "For collecting money, negotiating a price or meeting someone, pick another direction or another hour; work you do on your own needs no such care.",
-  "can_cu": "The hour belongs to the {tuan} decade, which lacks the branches {chi} — matching the {ds} side.",
+  "can_cu": "This hour falls in the {tuan} cycle of ten hours, which leaves out the branches {chi}. On the chart they sit in the {ds}.",
   "sach": {
    "am": null,
    "y": "The void side is called the \"orphan\"; the side directly opposite it is called the \"hollow\".",
@@ -761,15 +761,15 @@
   "viec_binh": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but that side is caught in \"{vuong}\", so use it only for small things.",
   "viec_binh_gio": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but the whole hour is in the \"{vuong}\" pattern, so use it only for small things.",
   "viec_vua": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, a moderately good fit for this.",
-  "the_tot_vuong": "There is a good pattern on this side, but it is caught in \"{vuong}\", so much of the benefit is lost.",
-  "the_tot_gio": "There is a good pattern on this side, but the whole hour is in the \"{vuong}\" pattern, so much of the benefit is lost.",
+  "the_tot_vuong": "There is a good pattern on this side, but it is caught in \"{vuong}\", which takes away much of the benefit.",
+  "the_tot_gio": "There is a good pattern on this side, but the whole hour is in the \"{vuong}\" pattern, which takes away much of the benefit.",
   "the_tot_nen": "Use it only for small things; for something important, pick another hour or direction.",
   "the_tot_cua": "There is a good pattern on this side, but it comes with the {cua} Gate, so the direction is not yet favorable.",
   "the_tot_nen_cua": "Fine for small things; for something important, pick another direction.",
-  "viec_khong": "The {gio} hour ({khung}) has no favorable direction for this yet.",
+  "viec_khong": "The {gio} hour ({khung}) has no favorable direction for this.",
   "viec_gio_khac": "Today, the {gio} hour ({khung}) is better: head {phuong}, {cua} Gate{kem}.",
-  "kem_ky": " plus the \"wonder\" {ky}",
-  "tom_thuan": "{gio} hour: favorable directions: {ds}.",
+  "kem_ky": " plus a bonus \"wonder\" stem ({ky})",
+  "tom_thuan": "Favorable directions in the {gio} hour: {ds}.",
   "tom_khong": "The {gio} hour has no standout direction; good for everyday work.",
   "hiem": "This hour has the rare \"{cach}\" pattern to the {phuong}.",
   "viec_gio": "{gio} hour ({khung}): head {phuong}, {cua} Gate{kem}.",
@@ -777,7 +777,7 @@
   "push_muc": "{gio} {khung} toward {phuong}",
   "viec_gio_vua": "The old books name the {cua} Gate for exactly this kind of task, but it is only a moderate gate. Use it when a favorable hour does not work for you:",
   "viec_ngay_khong": "Today has no truly favorable hour for this on the Qi Men chart. If you can move it, check the next day.",
-  "hop_co": "In the {gio} hour, these directions suit your personal element and are favorable right now: {ds}. Give them priority.",
+  "hop_co": "In the {gio} hour, these directions match your personal good directions (by birth year) and are favorable right now: {ds}. Give them priority.",
   "hop_khong": "The {gio} hour has no direction that both suits you personally and is favorable. If you need to pick a direction, check another time slot today.",
   "hop_ngay_co": "The time slots below have a direction that both suits you personally and is favorable on that hour's chart.",
   "hop_ngay_khong": "Today no time slot has a direction that both suits you personally and is favorable; everyday tasks can go ahead as usual.",

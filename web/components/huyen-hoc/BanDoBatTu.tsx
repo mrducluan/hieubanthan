@@ -24,6 +24,7 @@ import {
   type BanDoBatTu as BD, type HanhBanDo, type LoaiNoi, type MaO, type NamBanDo, type OBanDo,
 } from "@/lib/battu-ban-do";
 import { ghiLa, ketQua, khoaLaSo, useCachChinh, useTraLoi, type Cach, type TraLoi } from "@/lib/cach-chinh-battu";
+import { CHI_EN, chiRoEn } from "@/lib/con-giap-en";
 import { cn } from "@/lib/utils";
 import { CauHan } from "@/components/huyen-hoc/CauHan";
 
@@ -267,7 +268,7 @@ function BanhXe({ bd, oTheoMa, namDang, setNam, chon, sang, traLoi, chonO, giam 
   bd: BD; oTheoMa: Record<MaO, OBanDo>; namDang: NamBanDo; setNam: (n: number) => void; chon: MaO | null; sang: Set<MaO>;
   traLoi: Record<string, TraLoi>; chonO: (m: MaO) => void; giam: boolean;
 }) {
-  const { c, tru } = useChuBatTu();
+  const { c, tru, en } = useChuBatTu();
   const ten = useTen();
   const nho = useNho();
   const tg = bd.thoi_gian;
@@ -356,7 +357,7 @@ function BanhXe({ bd, oTheoMa, namDang, setNam, chon, sang, traLoi, chonO, giam 
           const [cx, cy] = diemTron((r0 + r1) / 2, a);
           const [ix, iy] = diemTron((r0 + r1) / 2, a + (o.hang === "can" ? 27 : 29));
           const [nx, ny] = diemTron((r0 + r1) / 2, a - 27);
-          const chu = o.hang === "can" ? ten("can", o.can ?? "") : ten("chi", o.chi ?? "");
+          const chu = o.hang === "can" ? ten("can", o.can ?? "") : (en && CHI_EN[o.chi ?? ""]) || ten("chi", o.chi ?? "");
           const vien = duoc ? "rgb(233 196 106)" : loaiNam ? MAU_LOAI[loaiNam] : o.la_ban ? "rgb(233 196 106 / 0.7)" : "rgb(52 52 92)";
           return (
             <g key={o.ma} role="button" tabIndex={0} aria-pressed={duoc} data-testid={`bd-o-${o.ma}`}
@@ -589,9 +590,9 @@ function BieuTuong({ hanh, lop }: { hanh: string; lop: string }) {
 function BangO({ o, oTheoMa, onDong, onChon, moChuong }: {
   o: OBanDo; oTheoMa: Record<MaO, OBanDo>; onDong: () => void; onChon: (m: MaO) => void; moChuong: (ma: string) => void;
 }) {
-  const { c } = useChuBatTu();
+  const { c, en } = useChuBatTu();
   const ten = useTen();
-  const chuO = (x: OBanDo) => (x.hang === "can" ? ten("can", x.can ?? "") : ten("chi", x.chi ?? ""));
+  const chuO = (x: OBanDo) => (x.hang === "can" ? ten("can", x.can ?? "") : en ? chiRoEn(x.chi ?? "", ten("chi", x.chi ?? "")) : ten("chi", x.chi ?? ""));
   return (
     <TamBang onDong={onDong} tieuDe={
       <span className="flex items-center gap-2">

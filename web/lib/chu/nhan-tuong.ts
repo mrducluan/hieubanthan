@@ -48,7 +48,7 @@ export const CHU_NHAN_TUONG_UI = {
 
   // ---------------------------------------------------------------- bài đọc (BaoCaoNhanTuong)
   "bc.nam_nay": m(B, "Năm nay nhìn vào", "This year, look at"),
-  "bc.tuoi_mu": m(B, "(tuổi mụ {tuoi})", "(lunar age {tuoi})"),
+  "bc.tuoi_mu": m(B, "(tuổi mụ {tuoi})", "(age {tuoi} by the East Asian count)"),
   "bc.da_quan_sat": m(B, "Đã quan sát {so} nét · nhận ra {dd} điểm sách xưa có nói", "{so} features observed · {dd} the old books comment on"),
   "bc.dang_mat": m(B, "Dáng mặt:", "Face shape:"),
   "bc.pha": m(B, "Không nghiêng hẳn về một hành — đa số người là vậy; sách xưa dặn xem theo nét trội nhất.", "It does not lean clearly toward one element — most people are like this; the old books say to read by the strongest feature."),

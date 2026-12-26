@@ -10,11 +10,11 @@
   "loi_cap": {
    "thuan": {
     "cua_chu": "The entrance and the main resting room support each other: the home feels easy to settle into and daily routines hold.",
-    "cua_bep": "The stove sits well with the entrance: cooking flows easily and family meals are easier to keep regular.",
+    "cua_bep": "The stove sits well with the entrance: cooking feels easy and family meals are easier to keep regular.",
     "chu_bep": "Stove and main room suit each other: the person cooking and the person resting rarely get in each other's way."
    },
    "can_bang": {
-    "cua_chu": "Door and main room share the same direction of energy: steady, nothing added or taken away.",
+    "cua_chu": "Door and main room are on the same footing: steady, nothing added or taken away.",
     "cua_bep": "The stove is neutral relative to the door: keep the kitchen clean and airy and it works well.",
     "chu_bep": "Stove and main room are on equal terms: nothing to adjust."
    },
@@ -27,7 +27,7 @@
   "ket_luan": {
    "thuan": "Door, main room and stove all support each other — by this book, a well-balanced home.",
    "can_bang": "Some pairs suit each other, some do not — the home works fine with a few small adjustments.",
-   "can_chu_dong": "The door and main room do not support each other and the stove does not rebalance them — start with the stove position and how the main room is used."
+   "can_chu_dong": "The door and main room do not support each other and the stove does not rebalance them — start with the stove position and how the main room is used. This book compares the three spots with each other, while the Your home reading compares each side with your birth year, so the two can disagree; the free steps below help either way."
   },
   "cung_nhom": {
    "co": "All three sit in the same group (East group or West group).",
@@ -51,7 +51,7 @@
   },
   "luu_y_tham_khao": "These notes summarize classical texts named in each item and are for cultural reference only. They are not a personal prediction about your home and do not replace advice from an architect, doctor or lawyer; Hieuban (hieuban.com) accepts no legal responsibility for decisions made on the basis of this information.",
   "nhom_c_an": "The book has {n} more strongly worded notes about this layout — shown only to readers aged 16 or over.",
-  "viec_tuan_tieu_de": "The stove sits on a side the Yangzhai Sanyao advises against",
+  "viec_tuan_tieu_de": "The stove sits on a side The Three Essentials of the Home advises against",
   "nhieu_lop": {
    "tieu_de": "Multi-courtyard homes: the star on the main building",
    "loai": {
@@ -60,12 +60,12 @@
      "y": "One courtyard, one row of buildings: the book reads Door – Main room – Stove as above and does not count stars by row."
     },
     "dong": {
-     "ten": "Moving ({n} rows)",
+     "ten": "Active house ({n} rows)",
      "y": "Two to five rows: the book counts stars from the gate inwards; each row's star is produced by the element of the row before. Read the star of the row where the main (tallest) building stands."
     },
     "bien": {
      "ten": "Changing house ({n} rows)",
-     "y": "Six to ten rows: counted like a moving, but Metal, Wood and Earth may come in pairs — two stars of the same element side by side."
+     "y": "Six to ten rows: counted like an active house, but Metal, Wood and Earth may come in pairs — two stars of the same element side by side."
     },
     "hoa": {
      "ten": "Transforming house ({n} rows)",
@@ -103,9 +103,9 @@
    "cua_lech": "Gate set to one side: the first row's star is counted from the gate's side.",
    "bay_lop": "Seven-row house: the book only gives an example for row 6; the pairing at row 7 follows the book's rule (seven rows pair two elements).",
    "can_cu": {
-    "dau": "Row 1 (gate): the you nian from the {tu} side to the facing side {huong} is {du_nien}.",
+    "dau": "Row 1 (gate): the Eight Mansions relation from the {tu} side to the facing side {huong} is {du_nien}.",
     "day": "Stars by row: {ds}.",
-    "luat_dong": "Moving: each row's star is produced by the element of the row before (Earth → Metal → Water → Wood → Fire → Earth), one star per element.",
+    "luat_dong": "Active house: each row's star is produced by the element of the row before (Earth → Metal → Water → Wood → Fire → Earth), one star per element.",
     "luat_bien": "Changing house: Metal, Wood and Earth come in pairs (Fu Bi – Tan Lang, Lu Cun – Ju Men, Wu Qu – Po Jun); six rows pair one element, seven two, eight or more all three."
    }
   }
@@ -122,7 +122,7 @@
   },
   "lech": {
    "ap_dung": "Where you stood, the compass was off by {do}° from the house axis; every reading inside has been corrected by that amount.",
-   "nhieu": "Strong magnetic interference where you stood ({do}° off the house axis): step away from the fridge, induction hob or steel frame and measure the axis again, or use the scaled floor outline.",
+   "nhieu": "Strong magnetic interference where you stood ({do}° off the house axis): step away from the fridge, induction cooktop or steel frame and measure the axis again, or use the scaled floor outline.",
    "chua_truc": "The house axis has not been measured, so indoor interference is not corrected. Lay the edge of your phone along a long wall for a firmer result.",
    "chua_huong": "No front-door direction yet, so the house axis cannot be checked; readings are used as the compass gave them."
   },

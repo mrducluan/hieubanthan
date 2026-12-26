@@ -207,7 +207,10 @@ def test_sao_thang_chin_cung_cung_luat_voi_ba_thang_phia_cua():
         lm = hk.luu_nguyet(th["nam"], th["thang"])
         assert set(th["cung"]) == set(lm["cung"]) and len(th["cung"]) == 9
         for q, o in th["cung"].items():
-            assert o["sao"] == lm["cung"][q] and o["muc"] == pds._muc_thang(o["sao"]) and o["y"]
+            # EN-AUDIT: phía giữ yên của năm chứa tháng ấy không bao giờ được gọi "thuận" (như hộp tháng phía cửa)
+            yen = {pds._CUNG_QUAI.get(x["phuong"]) for x in pds.tdg_luan.han_nam_luan(th["nam"])["huong_tranh"]}
+            assert o["sao"] == lm["cung"][q] and o["y"]
+            assert o["muc"] == ("can_chu_dong" if q in yen else pds._muc_thang(o["sao"]))
     # tháng Sửu (12) rồi sang tháng Dần của NĂM SAU (năm theo Lập xuân)
     assert [(x["nam"], x["thang"]) for x in ra] == [(2026, 11), (2026, 12), (2027, 1)]
     bc = pds.luan_giai({"nam": 1990, "gioi_tinh": "nam"}, {"huong": "Nam", "nam_xay": 2008}, None, ngay)

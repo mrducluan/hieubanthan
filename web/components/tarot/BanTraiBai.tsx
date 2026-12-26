@@ -64,7 +64,7 @@ export function BanTraiBai({ tb, la, lat, onLat, boLa, pt, chon, onChon, classNa
               )}
             </div>
             {!gon && (
-              <p className="relative mt-1 w-[190%] -translate-x-[23.7%] text-center leading-tight text-fg-muted" style={{ fontSize: `clamp(9px, ${(12 / W) * 100}cqw, 12px)`, transform: t.xoay ? `translateX(-23.7%) rotate(${-t.xoay}deg)` : undefined }}>
+              <p className="relative mt-1 w-[190%] -translate-x-[23.7%] px-1 text-center leading-tight text-fg-muted" style={{ fontSize: `clamp(9px, ${(12 / W) * 100}cqw, 12px)`, transform: t.xoay ? `translateX(-23.7%) rotate(${-t.xoay}deg)` : undefined }}>
                 <span className="block truncate"><span className="font-medium text-fg">{i + 1}.</span> {v.ten}</span>
                 {/* TR-5: tranh không in tên Việt → tên lá nằm ngay dưới vị trí khi đã lật */}
                 {lr && lb && lat[i] && !t.xoay && <span className="block truncate text-fg" data-testid="ten-la-tren-ban">{lb.ten}{lr.nguoc ? <span className="text-gold">{c.nguoc_nhan}</span> : null}</span>}

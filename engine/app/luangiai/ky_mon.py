@@ -132,7 +132,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
                   L("ky_mon.can_cu_can", "Can trên {tren}{kem}, can dưới {duoi}", tren=tn.ten("can", o["thien_ban"]),
                     kem=L("ky_mon.can_cu_kem", " (kèm {can})", can=tn.ten("can", o["thien_ban_ky"])) if o.get("thien_ban_ky") else "",
                     duoi=tn.ten("can", o["dia_ban"]))]
-        if than.get("ten_khac"):
+        if than.get("ten_khac") and ban.get("am_duong") == "am":     # tên khác chỉ dùng khi âm độn
             can_cu.append(L("ky_mon.can_cu_ten_khac", "Có sách gọi thần này là {ten} khi âm độn.", ten=than["ten_khac"]))
         muc_huong = {
             "cung": k, "que": o["que"], "phuong": o["phuong"], "muc": muc, "muc_nhan": muc_kb[muc], "noi_bat": noi_bat,

@@ -3,11 +3,21 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-25 (việc mới nhất ở ngay dưới — IDX-1; MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-26 (việc mới nhất ở ngay dưới — EN-AUDIT; IDX-1; MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
+
+## EN-AUDIT (26/12/2026) — soát 10 mảng bản tiếng Anh
+
+Báo cáo: `docs/soat/2026-12-en-audit.md`.
+
+- [ ] Deploy **engine trước, rồi web**. Không migration, không env mới.
+- [ ] Nhờ một người bản xứ thật đọc ba trang: `/en/bazi`, `/en/i-ching`, `/en/tarot` (mới có agent đọc).
+- [x] Chọn ý tưởng ở mục 5 của báo cáo: thẻ "90 ngày tới" (đã làm, mã 90N).
+- [ ] Mở `/thoi-gian-toi` và `/en/year-ahead` trên điện thoại, đọc câu tóm tắt và các quãng của thẻ "90 ngày tới" với lá số của anh.
+- [ ] Bấm "Tải tệp lịch" ở thẻ ấy trên iPhone và Android, mở tệp xem có vào lịch và nhắc đúng 9 giờ sáng không (em chưa thử được trên máy thật).
 
 ## CMS-16 (25/12/2026) — sửa sau lượt soát ba PR
 

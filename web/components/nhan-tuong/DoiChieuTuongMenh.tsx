@@ -2,6 +2,7 @@
 // Chặng 3.2 — "Năm nay lá số, gương mặt và bàn tay nói gì?": ba cách nhìn đọc riêng, không gộp điểm. Có hồ sơ thì dùng
 // ngày sinh + giới tính của hồ sơ (không hỏi lại); thiếu mới hỏi, giới tính phải tự chọn (không mặc định). Chữ cố định ở
 // lib/chu/nhan-tuong.ts; tên sách + câu trích chỉ trong "Vì sao nói vậy".
+import { dinhNgay } from "@/lib/dinh-dang";
 import { useState } from "react";
 import { BookOpen, Hand, Sparkles } from "lucide-react";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
@@ -75,7 +76,7 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
     }
   }
 
-  const ngayHien = nsHoSo ? nsHoSo.split("-").reverse().join("/") : "";
+  const ngayHien = nsHoSo ? (en ? dinhNgay(nsHoSo, "en") : nsHoSo.split("-").reverse().join("/")) : "";
 
   return (
     <section className="mx-auto my-8 max-w-5xl rounded-2xl border border-line/80 bg-surface/35 p-5 sm:p-6" data-testid="doi-chieu-tuong-menh">

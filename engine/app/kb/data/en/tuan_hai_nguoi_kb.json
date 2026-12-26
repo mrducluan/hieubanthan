@@ -6,7 +6,7 @@
   "noi_bat": {
    "thuan": {
     "tieu_de": "{thu} {dm} — the smoothest day of the week",
-    "cau": "The almanac marks this as a good day{hop}. If you have something ready to go, put it on this day."
+    "cau": "The almanac marks this as a good day{hop}. If you have something ready to go, this is the day for it."
    },
    "hop_tuoi": {
     "tieu_de": "{thu} {dm} — a day in harmony with your zodiac sign",
@@ -32,7 +32,7 @@
   "tom_tat": {
    "co_dep": "Between now and Sunday there are {so} days that are both good by the almanac and free of conflict with your zodiac sign{xung}.",
    "co_dep_mot": "Between now and Sunday there is one day that is both good by the almanac and free of conflict with your zodiac sign{xung}.",
-   "khong_dep": "Between now and Sunday there is no day that is both good by the almanac and free of conflict with your zodiac sign{xung} — a week for familiar tasks.",
+   "khong_dep": "Between now and Sunday there is no day that is both good by the almanac and free of conflict with your zodiac sign{xung}, so treat it as a week for familiar tasks.",
    "xung": ", plus one day that clashes with your sign"
   },
   "luu_y": "The week's rhythm combines your Personal Days with the traditional calendar — a reference for planning, not a forecast.",
@@ -55,19 +55,19 @@
     "dep_tre": "The almanac marks a good day — a nice one to start a new activity or go out with the family.",
     "binh_tre": "Day Officer {truc}: schoolwork and play go ahead as usual.",
     "hoan": "The almanac advises moving big matters to another day; everyday tasks can go ahead as usual.",
-    "kieng": "Folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
+    "kieng": "Vietnamese folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
     "nen": "Day Officer {truc}: the almanac only recommends what is listed under Favorable for this day; other big matters can wait for another day."
    },
    "tuoi": {
     "ten": "Your zodiac sign",
-    "nhan": "{ten} · sign {can_chi}",
-    "binh_nhan": "No clash, no harmony · sign {can_chi}",
+    "nhan": "{ten} · your birth year: {can_chi}",
+    "binh_nhan": "No clash, no harmony · your birth year: {can_chi}",
     "cau": "By the traditional calendar, this is {nghia}.",
     "binh_cau": "Your zodiac sign has no conflict with this day."
    },
    "bat_tu": {
     "ten": "BaZi",
-    "nhan": "A {thap_than} day ({can_chi})"
+    "nhan": "{thap_than} day ({can_chi})"
    },
    "kinh_dich": {
     "ten": "I Ching",
@@ -80,9 +80,9 @@
    "kha": "One of the two views (calendar, zodiac sign) is favorable, the other is neutral.",
    "kha_viec": "The almanac lists it as good for {viec}; your zodiac sign has no conflict with this day.",
    "binh": "An ordinary day by both calendar and zodiac sign — good for familiar tasks.",
-   "lech": "Calendar and zodiac sign point in different directions — small tasks are fine, pick another day for big ones.",
+   "lech": "Calendar and zodiac sign point in different directions. Small tasks are fine; pick another day for big ones.",
    "cham": "A day to take it slowly: move big matters if you can, everyday tasks can go ahead as usual.",
-   "kieng": "Folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
+   "kieng": "Vietnamese folk custom avoids big matters on this day ({ky}); everyday tasks can go ahead as usual.",
    "vuong": "For your zodiac sign, this day is marked “{ten}” — everyday tasks are fine; where harmony matters, keep your words gentle."
   },
   "moc": {
@@ -102,7 +102,7 @@
    "ten": "Feng shui this month"
   },
   "viec_xung": "The almanac applies to everyone; this day clashes with your zodiac sign, so for your own big matters choose another day.",
-  "viec_kieng": "The almanac lists the activities above as favorable, but folk custom avoids big matters on this day ({ky}) — whether to follow it is up to your family's customs.",
+  "viec_kieng": "The almanac lists the activities above as favorable, but Vietnamese folk custom avoids big matters on this day ({ky}). Whether you follow that custom is up to you and your family.",
   "nhan": {
    "gioi_thieu": "Your seven days through five lenses. Tap a day to read it lens by lens.",
    "nhip": {
@@ -131,14 +131,14 @@
    "cung_ra": {
     "tieu_de": "Today you both want to act and to talk",
     "cau": "You are on day {a}, they are on day {b} — you are both turned outwards. Lots of energy, and it is easy for both of you to want to speak first.",
-    "viec_cung": "Agree beforehand: each person finishes their point before the other speaks. For shared tasks, be clear about who does which part.",
+    "viec_cung": "Agree beforehand that each person finishes their point before the other speaks. For shared tasks, be clear about who does which part.",
     "cau_tu_soi": "In today's conversation, did you hear the other person out fully?"
    },
    "cung_vao": {
     "tieu_de": "Today you both need to slow down",
     "cau": "You are on day {a}, they are on day {b} — you are both turned inwards. A good day to be together without needing to talk much.",
     "viec_cung": "A meal at home or a small task done together, no big discussions. Decisions can wait for another day.",
-    "cau_tu_soi": "What today would be enough just by sitting side by side?"
+    "cau_tu_soi": "What could the two of you enjoy today just by sitting side by side?"
    },
    "lech": {
     "tieu_de": "Today your rhythms are a little out of step",

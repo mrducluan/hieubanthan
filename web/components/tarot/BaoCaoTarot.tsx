@@ -14,7 +14,7 @@ import { useChuTarot } from "./chu-tarot";
 
 export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb: TraiBai; boLa: Record<string, LaBoBai>; ten: string; chanTrang?: React.ReactNode;
   /** Câu hỏi người dùng gõ — chỉ có trên máy (engine không trả lại); hiện lại để bài đọc đứng cạnh đúng câu hỏi. */ cau?: string | null }) {
-  const { c, la: chuLa, nguyenTo } = useChuTarot();
+  const { c, en, la: chuLa, nguyenTo } = useChuTarot();
   const vt = bc.da_tinh.vi_tri;
   // TR-5: mở sẵn lá trọng tâm (hộp cốt lõi đầu tiên engine chọn) — người đọc thấy ngay nghĩa một lá, không phải bấm mới có.
   const [chon, setChon] = useState<number | null>(bc.cot_loi[0]?.vi_tri?.so ?? 0);
@@ -54,7 +54,7 @@ export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb:
         </div>
         <YNghiaLa muc={muc} chon={chon} onChon={bam} className="mt-5 border-t border-line/50 pt-4" ghiChu={c("bai_doc.ghi_chu_la")} />
       </div>
-      <BaoCaoDoiSongView bc={bc} ten={ten} nhan={c("bai_doc.nhan")} moSan={["cau_chuyen"]}
+      <BaoCaoDoiSongView bc={bc} ten={en ? "tarot" : ten} nhan={c("bai_doc.nhan")} moSan={["cau_chuyen"]}
         hanhDong={<Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {c("bai_doc.in")}</Button>} chanTrang={chanTrang} />
     </div>
   );

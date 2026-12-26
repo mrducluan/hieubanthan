@@ -679,6 +679,8 @@ export function HomNay() {
         <div id="nhip-tuan" role="tabpanel" aria-labelledby="nhip-tab-tuan" hidden={nhip !== "tuan"} className="space-y-5" data-testid="nhip-tuan">
           {/* TUAN-V2 — tuần này: khu riêng, đứng TRƯỚC "Đọc thêm về hôm nay" (không phải chuyện của riêng hôm nay). */}
           <TuanCuaToi hoSo={hoSo} ngay={the.ngay_xem} />
+          <p className="text-sm"><Link href={d("/thoi-gian-toi")} className="inline-flex min-h-8 items-center text-gold hover:underline" data-testid="hn-90-ngay"
+            onClick={() => ghi("cross_cta_clicked", { tu: "hom_nay_90_ngay", den: "thoi_gian" })}>{h("tn.90_ngay")}</Link></p>
           <section aria-labelledby="thang-nam-td" className="space-y-3" data-testid="thang-nam-khu">
             <h2 id="thang-nam-td" className="text-xl">{h("tt.tieu_de")}</h2>
             {(the.thang_ca_nhan.chu_de || the.nam_ca_nhan.chu_de) && en && (

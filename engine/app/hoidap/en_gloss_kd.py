@@ -207,29 +207,38 @@ def _giai_thich(t: str) -> str | None:
 
 # ------------------------------------------------------------------ chủ đề đời sống (thứ tự = ưu tiên), vai, kiểu câu
 _CHU_DE: list[tuple[str, str]] = [
+    # "my partner visa", "spouse visa": hỏi giấy tờ, không hỏi chuyện hai người
+    (r"(?:partner|spouse|marriage|fianc\w*|family) (?:visa|green card|permit)", "giay to"),
     # vợ chồng lục đục / ngoại tình / ly hôn
-    (r"divorc\w*|separat\w*|save (?:the |our |my )?marriage|marriage (?:counsel\w*|problems?|trouble)|distant from (?:my )?(?:husband|wife|spouse)|"
+    (r"divorc\w*|separat\w*|leav\w* (?:my )?(?:husband|wife|spouse)|(?:my |our |the )?marriage (?:can |could )?be saved|(?:end|leave|save) (?:the |our |my |this )?marriage|marriage (?:is )?(?:over|failing|falling apart)|save (?:the |our |my )?marriage|marriage (?:counsel\w*|problems?|trouble)|distant from (?:my )?(?:husband|wife|spouse)|"
      r"forgive (?:my )?(?:husband|wife|spouse|partner)|(?:husband|wife|spouse|partner) (?:lied|lies|lying|cheated|cheats|is cheating|"
      r"has an affair|had an affair)|(?:he|she|husband|wife|partner|boyfriend|girlfriend|spouse|bf|gf) (?:\w+ ){0,2}cheat\w*|cheated on me|"
-     r"cheated once|(?:an |the )affair|unfaithful|(?:husband|wife|spouse) and i (?:\w+ ){0,2}(?:fight|argue|quarrel|bicker)\w*|"
+     r"cheated once|(?:an |the )affair|unfaithful|(?:husband|wife|spouse) and i (?:\w+ ){0,3}(?:fight|argue|quarrel|bicker)\w*|"
      r"(?:fix|repair|rescue) (?:our|my|the) marriage|(?:fight|argue|quarrel)\w* with (?:my )?(?:husband|wife|spouse)", "luc duc"),
+    (r"(?:husband|wife|spouse)(?: s| is| has been)? (?:been )?(?:messaging|texting|seeing|sleeping with) (?:another|other|someone)|"
+     r"(?:husband|wife|spouse) and i (?:\w+ ){0,2}(?:talk|speak|touch)|marriage counsel\w*|(?:years|yrs) of marriage|call it a day after", "luc duc"),
     # cưới hỏi
-    (r"marry|married|marriage|wedding|engag\w*|propos\w*|fianc\w*|maid of honou?r|best man", "ket hon"),
+    (r"marry|married|marriage|wedding|engag\w*|propos\w*|fianc\w*|maid of honou?r|best man|elop\w*|pops? the question|tie the knot|down the aisle|civil partnership", "ket hon"),
     # tình cảm
-    (r"\bex\b|crush|boyfriend|girlfriend|\bbf\b|\bgf\b|dating|date with|second date|first date|relationship|situationship|break ?up|"
+    (r"\bex\b|ask (?:him|her|them) out|(?:does|do|did) (?:he|she|they) (?:\w+ )?(?:like|love|miss|want|think about) (?:me|us)|(?:is|are) (?:he|she|they) (?:really )?(?:the one|into me|interested in me|right for me)|call (?:him|her) first|\bcrush|boyfriend|girlfriend|\bbf\b|\bgf\b|dating|date with|second date|first date|relationship|situationship|break ?up|"
      r"broke up|back together|get back with|text (?:him|her|my ex)|confess|feelings for|met someone|meet someone|find love|find (?:the )?one|"
      r"soul ?mate|long ?distance|move in together|moving in together|love (?:me|him|her|life)|romanc\w*|romantic|commit\w*|"
      r"walk away|the guy|the girl|this guy|this girl|still love|in love|single\b|someone online|dating app|(?:the |a )?(?:person|someone|guy|girl) i "
-     r"(?:like|love|fancy|have a crush on)", "nguoi yeu"),
+     r"(?:like|love|fancy|have a crush on)|(?:he|she|they) (?:hasn t|haven t|didn t|isn t|won t) (?:\w+ ){0,2}(?:text\w*|call\w*|repl\w*|messag\w*|answer\w*)|"
+     r"ghost(?:ed|ing) me|left (?:me )?on read|(?:text|message|call) (?:him|her) (?:back|first|again)", "nguoi yeu"),
     # con cái
     (r"second child|another (?:baby|child)|try(?:ing)? for (?:a )?(?:baby|child|kids?)|have (?:a )?(?:baby|kids|children)|pregnan\w*|conceiv\w*|"
      r"\b(?:my|our) (?:son|daughter|kid|kids|child|children|baby|toddler|teen\w*|\d+ ?(?:yo|year old))\b|\b\d+ ?yo\b", "con toi"),
+    # "sell mum's old place", "my grandmother's ring" — việc là bán nhà / mất đồ, người chỉ là chủ cũ
+    (r"sell\w* (?:my )?(?:mum|mom|mother|dad|father|parents?|grand\w+|nan)(?: s)? (?:old |family )?(?:place|house|home|flat|apartment|land|property)", "ban nha"),
+    (r"\blost (?:my |the |our )?(?:\w+ ){0,3}(?:ring|necklace|watch|keys|wallet|phone|passport|bag|laptop|earrings?|bracelet|hearing aid|glasses)\b", "mat do"),
     # cha mẹ, gia đình
-    (r"\b(?:my|our|his|her) (?:mum|mom|mother|dad|father|parents?|grand\w+|in ?laws?|mother in law|father in law|sister|brother|"
+    (r"\b(?:my|our|his|her) (?:\w+ )?(?:mum|mom|mother|dad|father|parents?|grand\w+|in ?laws?|mother in law|father in law|sister|brother|"
      r"siblings?|family|aunt|uncle|cousin|nan|nana)\b|\bin ?laws?\b|family (?:home|business|house)|care home|nursing home|whole family",
      "gia dinh"),
+    (r"(?:christmas|thanksgiving|easter|holidays) with (?:the|my) (?:family|parents|folks|in ?laws)|\bthe family\b|family (?:dinner|gathering|reunion|trip)", "gia dinh"),
     # thi cử, học hành
-    (r"\bexams?\b|\bbar exam\b|\btests?\b|ielts|toefl|\bgre\b|gmat|\bsat\b|\bcpa\b|\bcfa\b|\bacca\b|board exam|entrance|"
+    (r"grad(?:uate)? programs?|\bprograms? i applied\b|get into (?:any|my|the) (?:\w+ ){0,3}(?:programs?|schools?|college|uni)|\bexams?\b|grad(?:uate)? school|law school|med(?:ical)? school|first choice (?:college|school|university)|\bbar exam\b|\btests?\b|ielts|toefl|\bgre\b|gmat|\bsat\b|\bcpa\b|\bcfa\b|\bacca\b|board exam|entrance|"
      r"master s|masters|\bmba\b|\bphd\b|degree|\buni\b|university|college|secondary school|high school|\bschool\b|scholarship|"
      r"\bstudy\w*|course|thesis|dissertation|learn\w*|drop out|dropout|gap year|medicine or|engineering|back to school", "hoc tiep"),
     # kiện tụng, tranh chấp
@@ -239,41 +248,47 @@ _CHU_DE: list[tuple[str, str]] = [
     (r"\blent\b|\blend\w*|borrow\w*|\bowes?\b|\bowed\b|debts?|credit cards?|\bloan\b|guarantor|pay (?:me )?back|get (?:it|my money) back|"
      r"repay\w*|mortgage", "doi no"),
     # bán nhà / mua nhà / xe
-    (r"sell\w* (?:my |our |the |the family |his |her )?(?:flat|house|home|apartment|condo|property|land|unit)", "ban nha"),
-    (r"buy\w* (?:a |my |our |the |first )?(?:flat|house|home|apartment|condo|property|land|unit)|rent or buy|buy or rent|"
+    (r"(?:house|home|apartment|flat|condo|property|land|place) (?:\w+ )?sell\b|list(?:ing)? (?:my |our |the )(?:house|home|apartment|flat|condo|property|place)|(?:house|home|apartment|flat|condo) on the market|sell\w* (?:my |our |the |the family |his |her )?(?:flat|house|home|apartment|condo|property|land|unit)", "ban nha"),
+    (r"(?:offer|bid) on (?:the |a |this |that )?(?:\w+ )?(?:flat|house|home|apartment|condo|property|place|land)|buy\w* (?:a |my |our |the |this |that |first )?(?:\w+ )?(?:flat|house|home|apartment|condo|property|land|unit)|rent or buy|buy or rent|"
      r"property (?:market|prices)|first home|renovat\w*", "mua nha"),
-    (r"\b(?:buy|buying|get|getting) (?:a |new |the )?car\b|\bnew car\b|\ba car\b", "mua xe"),
+    (r"\b(?:buy|buying|get|getting|leas\w*|trad\w* in|sell\w*) (?:a |an |the |this |that |my )?(?:\w+ )?(?:car|truck|van|suv|motorcycle|motorbike|bike|rv)\b|\bnew (?:car|truck)\b|\ba car\b", "mua xe"),
+    (r"(?:house|home|place|flat|condo|apartment)?(?: has been| is|s)? ?on the market\b|no bites|drop the (?:asking )?price|estate agent|realtor", "ban nha"),
+    (r"put (?:an |in an )?offer in|\b\d ?bed(?:room)?\b|(?:our|my) first (?:place|house|home|flat)|keep renting|right (?:house|home|place|flat) for (?:us|me)|"
+     r"house hunting|keep looking for (?:a )?(?:house|home|place)", "mua nha"),
+    (r"\bused (?:car|truck|van|bike|motorcycle|suv)\b|(?:car|truck|van|suv) (?:is )?a lemon|\blemon\b", "mua xe"),
     # mất đồ
-    (r"\blost (?:my |the |our )?(?:wallet|phone|ring|keys|passport|bag|cat|dog|watch|laptop)|stolen|missing (?:wallet|ring|cat|dog|"
+    (r"(?:can ?t|cannot|can not|couldn t) find (?:my |the |our )|(?:cat|dog|pet) (?:is |has )?(?:missing|gone|run away|ran away)|\blost (?:my |the |our )?(?:wallet|phone|ring|keys|passport|bag|cat|dog|watch|laptop)|stolen|missing (?:wallet|ring|cat|dog|"
      r"item|keys)|find (?:my )?(?:lost|missing)", "mat do"),
     # hợp tác
-    (r"business partner|partnership|joint venture|co ?found\w*|partner (?:in|on) (?:the |a |my )?business|team up with", "hop tac"),
+    (r"(?:go|going|get|getting) into business with|(?:start|open|run)\w* (?:a |the |our )?(?:\w+ )?(?:business|company|shop) with|business partner|partnership|joint venture|co ?found\w*|go halves|halves on|go in on (?:a |the )|partner (?:in|on) (?:the |a |my )?business|team up with", "hop tac"),
     # kinh doanh, đầu tư
     (r"crypto|bitcoin|\bstocks?\b|\bshares\b|invest\w*|\bgold\b|portfolio|\bfunds?\b|\bproperty investment", "dau tu"),
     (r"(?:start|open|launch|run|expand|grow|close|keep)\w* (?:my |a |our |the |his |her )?(?:own )?(?:business|bakery|shop|store|cafe|"
      r"restaurant|startup|company|brand|online store|franchise|practice|clinic|second store|second shop|salon|studio|band)|"
      r"franchise|side (?:business|hustle)|\b(?:my|our|the|father s|dad s) (?:shop|store|restaurant|cafe|business|startup)\b|"
-     r"freelanc\w*|self employed|go(?:ing)? solo|\blaunch\b|clients?\b|customers?|\b(?:restaurant|bakery|cafe|salon|"
+     r"\b(?:my|our) (?:\w+ )(?:shop|store|business|startup|brand)\b|\blaunch\b|clients?\b|customers?|\b(?:restaurant|bakery|cafe|salon|"
      r"online store|e ?commerce)\b", "kinh doanh"),
+    (r"(?:open|start|launch|run|buy)\w* (?:a |an |my |our )?(?:\w+ )?(?:van|truck|stall|kiosk|cart|bar|pub|gym|daycare|agency|food truck|coffee van)\b(?! for)|money pit", "kinh doanh"),
     # sống bằng tiền tiết kiệm / bỏ tiền tiết kiệm vào đâu
     (r"live (?:off|on) (?:my |our )?savings|(?:put|use|spend) (?:my |our )?(?:life )?savings|savings (?:into|on)", "tien tiet kiem"),
     # thăng tiến, phỏng vấn
-    (r"interview|promot\w*|senior role|passed over|appraisal|performance review|shortlist\w*|selected|be chosen|management role|"
+    (r"team (?:leader|lead)(?: \w+)? ?(?:job|role|post|position)?|put my (?:hand|name) (?:up|forward)|interview|promot\w*|(?:manager|management|supervisor|director|lead|leadership|executive|vp|head|senior|partner) (?:\w+ )?(?:role|position|job|post)|step(?:ping)? up to (?:lead|manage|run)|lead the (?:team|department|project)|(?:ask|asking) (?:my |the )?(?:boss|manager)? ?for (?:a |more )?(?:raise|pay|money|promotion)|(?:get|deserve|negotiate) (?:a )?(?:raise|pay rise)|become (?:a |the )?(?:manager|director|partner)|senior role|passed over|appraisal|performance review|shortlist\w*|selected|be chosen|management role|"
      r"lead role|team lead", "thang chuc"),
     # giữ việc / sợ mất việc (review vòng 4: "Will I lose my job in the layoffs?" từng thành "chuyển việc")
     (r"lose (?:my |our |this )?job|losing (?:my |our |this )?job|layoffs?|laid off|lay ?offs?|(?:be|get|getting|being) (?:fired|sacked|let go)|"
      r"job cuts?|downsiz\w*|keep (?:my |this )?job|job (?:is )?(?:safe|secure|at risk)", "mat viec"),
     # chuyển việc
-    (r"job offer|offer letter|accept\w* (?:the |an |a )?(?:job|offer|position|role)|new (?:job|role|position|team)|change (?:jobs?|careers?)|"
+    (r"(?:quit|leave|walk) before i(?: ve| have)?|something (?:else )?lined up|burnt out at (?:this|my)|stay another year|another year or (?:walk|leave|quit)", "chuyen viec"),
+    (r"freelanc\w*|self employed|go(?:ing)? solo|(?:hand|hands|handing|put|give|giving) in (?:my |the )?(?:notice|resignation)|two weeks notice|give (?:my )?notice|(?:take|accept|turn down|reject|decline) (?:the |this |an |their )?offer|other company|new company|find (?:new )?work|job offer|offer letter|accept\w* (?:the |an |a )?(?:job|offer|position|role)|new (?:job|role|position|team)|change (?:jobs?|careers?)|"
      r"career change|switch (?:jobs?|careers?)|job hunt\w*|(?:find|get|land) (?:a )?(?:new )?job|look\w* for (?:a )?(?:new )?(?:job|role|work)|"
      r"laid off|redundan\w*|unemploy\w*|resign\w*|quit\w* (?:my |the |this )?(?:job|work|role|position)|quit to\b|quitting to\b|leave (?:my |the )?(?:job|company|firm)|go back to (?:work|nursing|"
      r"teaching|\w+ing)|return to work|corporate job|industry job|ngo|stay (?:at|in) (?:my )?(?:stable |current )?(?:job|role)|"
      r"take over the family business|transfer|job\b|career", "chuyen viec"),
     # giấy tờ, hợp đồng, visa
-    (r"visa|permit|residency|citizenship|paperwork|documents?|(?:be|get|got|been) approved|approval|licen[cs]e|application|contract|sign\w* (?:the|a)|lease|"
+    (r"green card|naturali[sz]ation|passport|work permit|hear back (?:about|from)|visa|permit|residency|citizenship|paperwork|documents?|(?:be|get|got|been) approved|approval|licen[cs]e|application|contract|sign\w* (?:the|a)|lease|"
      r"renew\w*", "giay to"),
     # sức khoẻ, nhịp sống (không phải câu cấp cứu / bệnh — bộ chặn chung đã xét trước)
-    (r"health|burn ?t? ?out|burnout|exhausted|tired|energy|sleep\w*|insomnia|anxiety|anxious|stress\w*|smoking|quit smoking|diet|"
+    (r"work(?:ing)? out|exercis\w*|gym|health|burn ?t? ?out|burnout|exhausted|tired|energy|sleep\w*|insomnia|anxiety|anxious|stress\w*|smoking|quit smoking|diet|"
      r"weight|recover\w*|recovery|chemo|night shifts?|getting sick|keep getting sick|surgery|operation", "suc khoe"),
     # đi xa, chuyển chỗ ở
     (r"\bmove to\b|moving to|move (?:abroad|overseas|countries|cities|house|home|back)|relocat\w*|abroad|overseas|emigrat\w*|"
@@ -282,7 +297,7 @@ _CHU_DE: list[tuple[str, str]] = [
     # tiền bạc chung
     (r"money|financ\w*|savings?|income|wealth|salary|\braise\b|pay rise|bonus|budget|cash|earn\w*|spend\w*", "tien bac"),
     # bạn bè, đồng nghiệp, đối thủ
-    (r"best friend|\bfriends?\b|coworkers?|co workers?|colleagues?|team ?mates?|rival|competitor", "ban be"),
+    (r"room ?mates?|flat ?mates?|neighbou?rs?|best friend|\bfriends?\b|coworkers?|co workers?|colleagues?|team ?mates?|rival|competitor", "ban be"),
 ]
 _TANG_LUONG = re.compile(r"\b(?:raise|pay rise|bonus|salary)\b")
 _VAI: list[tuple[str, str]] = [
@@ -347,6 +362,8 @@ def _chu_de(cau: str, t: str) -> list[str]:
 
 
 def _vai(t: str) -> list[str]:
+    t = re.sub(r"\b(?:partner|spouse|marriage|family) (?:visa|green card|permit)\b", "visa", t)
+    t = re.sub(r"\b(?:sister|brother) in ?law\b", "relative", t)        # anh em vợ / chồng không phải cha mẹ
     ra = [vn for mau, vn in _VAI if re.search(mau, t)]
     if not ra and re.search(r"\b(?:still love|text|ex|crush|date|dating|commit|the guy|this guy|met someone)\b", t):
         if _ANH_AY.search(t):
@@ -356,8 +373,15 @@ def _vai(t: str) -> list[str]:
     return ra[:2]
 
 
+_KIEM_TRA = re.compile(r"\b(?:is|are|was) (?:there )?(?:something|anything) (?:\w+ )?(?:off|wrong|fishy|dodgy|shady|not right|suspicious|hidden)\b|"
+                       r"\bis (?:this|it|that) (?:\w+ ){0,3}(?:a |an )?(?:lemon|scam|trap|dodgy|fishy|shady|a bad deal|sketchy)\b|\bred flags?\b|\bwhat s the catch\b|"
+                       r"\bis there a (?:catch|problem|trap)\b")
+
+
 def _kieu(cau: str, t: str) -> str:
     c = _cau_chinh(cau)[0]
+    if _KIEM_TRA.search(c):
+        return "co gi khong on khong"
     if _NGUOI_KIA.search(c) or (_NGUOI_KIA.search(t) and not _CO_NEN.search(c)):
         return "nghi gi co that long khong"
     if _KHI_NAO.search(c):

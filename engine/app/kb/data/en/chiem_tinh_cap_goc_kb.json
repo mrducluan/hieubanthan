@@ -15,8 +15,8 @@
   "mat_troi|mat_trang": {
    "trung": {
     "y": "What you want and what you need are almost the same thing; you live in one piece but find it hard to see yourself from outside.",
-    "viec": "Once a month, ask someone close: is there something about me lately that bothers you that I have not noticed?",
-    "nen_de_y": "Watch for: feeling naturally in the right can make you skip feedback; ask people close to you."
+    "viec": "Once a month, ask someone close: have I done anything lately that bothered you and that I didn't notice?",
+    "nen_de_y": "Watch for: you can feel so sure of yourself that you skip feedback; ask people close to you."
    },
    "thuan": {
     "y": "Your will and your feelings point the same way; you usually feel settled when you do what you chose.",
@@ -49,18 +49,18 @@
   "mat_troi|kim_tinh": {
    "trung": {
     "y": "You are charming, love beautiful things and want to be liked; people find you easy to be around.",
-    "viec": "Practise one refusal a week without over-apologising.",
+    "viec": "Practice one refusal a week without over-apologizing.",
     "nen_de_y": "Watch for: wanting to be liked can make you dodge hard talks; still say what needs saying."
    },
    "thuan": {
     "y": "You win people over easily and know how to make your work look appealing.",
     "viec": "Use this ease to open one new working relationship each quarter.",
-    "nen_de_y": "Watch for: being well liked makes saying no hard; practise turning down what is beyond you."
+    "nen_de_y": "Watch for: being well liked makes it hard to say no; practice turning down what is too much for you."
    },
    "cang": {
-    "y": "What you want for yourself and what you do to be liked often diverge; you may please people and regret it.",
+    "y": "What you want for yourself and what you do to be liked often pull apart; you may please people and regret it.",
     "viec": "Before saying yes, ask yourself: if nobody knew, would I still want to do this?",
-    "diem_sang": "The upside: knowing you tend to please, you learn to care for others while keeping your own share."
+    "diem_sang": "The upside: once you know you tend to please, you can care for others and still keep something for yourself."
    }
   },
   "mat_troi|hoa_tinh": {
@@ -77,19 +77,19 @@
    "cang": {
     "y": "You are keen but quick to anger; your wishes and your methods clash, especially when blocked.",
     "viec": "When annoyed, pause for ten minutes before replying or deciding.",
-    "diem_sang": "The upside: being blocked is exactly what builds your stamina and a smarter approach."
+    "diem_sang": "The upside: being blocked is what builds your stamina and teaches you a smarter approach."
    }
   },
   "mat_troi|moc_tinh": {
    "trung": {
     "y": "You are optimistic and generous and believe in good outcomes; people see you as having vision.",
     "viec": "For every big plan, add one line: what could go wrong.",
-    "nen_de_y": "Watch for: trusting in good outcomes can make you careless with risk; plan for the worst case before going big."
+    "nen_de_y": "Watch for: you expect things to go well and can be careless with risk; plan for the worst case before going big."
    },
    "thuan": {
     "y": "You often meet helpful people and know when to expand.",
     "viec": "Each year, learn one new skill tied to your field.",
-    "nen_de_y": "Watch for: easy luck can slow your preparation; keep a backup plan."
+    "nen_de_y": "Watch for: when luck comes easily you may prepare less; keep a backup plan."
    },
    "cang": {
     "y": "You can take on too much, promise a lot and set goals beyond your strength.",
@@ -99,65 +99,65 @@
   },
   "mat_troi|tho_tinh": {
    "trung": {
-    "y": "You are serious and responsible from an early age, building slowly but surely.",
+    "y": "You were serious and responsible from an early age, and you build slowly but surely.",
     "viec": "Take one full day off each month and leave work behind.",
-    "nen_de_y": "Watch for: early responsibility can crowd out joy; reward yourself when a task is done."
+    "nen_de_y": "Watch for: too much responsibility can crowd out joy; reward yourself when a task is done."
    },
    "thuan": {
     "y": "You are persistent and disciplined and are often trusted with reliable work.",
     "viec": "Split long goals into quarterly milestones so you can see progress.",
-    "nen_de_y": "Watch for: being trusted brings more and more work; state your limits."
+    "nen_de_y": "Watch for: people trust you, so more and more work comes your way; state your limits."
    },
    "cang": {
-    "y": "You put pressure on yourself and feel not good enough even after doing a lot.",
+    "y": "You put pressure on yourself and feel you are not good enough even after doing a lot.",
     "viec": "At the end of each week, list three things you finished and read them aloud to yourself.",
-    "diem_sang": "The upside: self-imposed pressure makes you thorough; list what you have finished to see you are good enough."
+    "diem_sang": "The upside: the pressure you put on yourself makes you thorough; list what you have finished and you will see it is enough."
    }
   },
   "mat_troi|thien_vuong": {
    "trung": {
     "y": "You are independent and unconventional and dislike being boxed in; you often invent new ways of working.",
     "viec": "Keep one steady routine as an anchor amid the changes.",
-    "nen_de_y": "Watch for: hating constraints can make you hard to work with; give notice before changing course."
+    "nen_de_y": "Watch for: you dislike limits so much that you can be hard to work with; give notice before changing course."
    },
    "thuan": {
     "y": "You innovate fairly smoothly and welcome new things without losing your rhythm.",
     "viec": "Each quarter, try one new way of working and measure whether it is better.",
-    "nen_de_y": "Watch for: welcoming the new can leave old tasks unfinished; finish one before moving on."
+    "nen_de_y": "Watch for: you like new things so much that old tasks stay unfinished; finish one before moving on."
    },
    "cang": {
     "y": "At times you want to drop everything and start over, and you can change course abruptly.",
     "viec": "Before quitting something big, run the new option alongside the old for at least a month.",
-    "diem_sang": "The upside: your breaks from routine free you to find a path that truly fits."
+    "diem_sang": "The upside: breaking from routine helps you find a path that really fits."
    }
   },
   "mat_troi|hai_vuong": {
    "trung": {
     "y": "You are imaginative and sensitive, with an artistic streak or a deep compassion.",
     "viec": "Write your goals with concrete numbers so the dream has something to hold on to.",
-    "nen_de_y": "Watch for: sensitivity tires you with others' troubles; take time alone to recharge."
+    "nen_de_y": "Watch for: other people's troubles can tire you out; take time alone to recharge."
    },
    "thuan": {
     "y": "Your intuition helps your work; you suit creative or helping professions.",
     "viec": "Set aside fixed time each week for your own creative work.",
-    "nen_de_y": "Watch for: relying on intuition can skip the numbers; check big matters on paper."
+    "nen_de_y": "Watch for: relying on intuition, you may skip the numbers; check big matters on paper."
    },
    "cang": {
-    "y": "You can be vague about your goals, trust people too easily or tell yourself all is fine.",
+    "y": "You can be vague about your goals, trust people too easily or tell yourself everything is fine.",
     "viec": "For important decisions, ask a practical person you trust for their view.",
-    "diem_sang": "The upside: belief in beauty fuels creativity and compassion; just write your goals down clearly."
+    "diem_sang": "The upside: your idealism feeds your creativity and compassion; just write your goals down clearly."
    }
   },
   "mat_troi|diem_vuong": {
    "trung": {
-    "y": "You have a strong will and magnetic presence and remake yourself several times in life.",
+    "y": "You have a strong will and a magnetic presence, and you tend to reinvent yourself several times in life.",
     "viec": "Ask your collaborators for input before deciding, to ease any sense of pressure.",
     "nen_de_y": "Watch for: strong will can become imposing; let others have a say in shared matters."
    },
    "thuan": {
     "y": "You have stamina and the ability to start again from scratch when needed.",
     "viec": "Put this strength into one worthwhile long-term goal and stay with it long enough.",
-    "nen_de_y": "Watch for: used to pushing through, you may avoid asking for help; ask when you need it."
+    "nen_de_y": "Watch for: you are used to pushing through and may avoid asking for help; ask when you need it."
    },
    "cang": {
     "y": "You can end up in tussles over who decides and find it hard to let go once set on something.",
@@ -169,34 +169,34 @@
    "trung": {
     "y": "You think through feelings and remember things by how they felt; you read people quickly.",
     "viec": "In important discussions, take notes to separate feelings from facts.",
-    "nen_de_y": "Watch for: thinking through feelings can tie decisions to mood; sleep on big ones."
+    "nen_de_y": "Watch for: your mood can make the decision for you; sleep on big ones."
    },
    "thuan": {
     "y": "You can put your feelings into words, and people find you easy to confide in.",
     "viec": "Write a few lines of journal each evening to sort out your feelings.",
-    "nen_de_y": "Watch for: opening up easily may share too much; choose who you confide in."
+    "nen_de_y": "Watch for: you may share too much too soon; choose who you confide in."
    },
    "cang": {
     "y": "Your head and your heart often argue; you go over the same matter again and again.",
     "viec": "When your thoughts loop, walk for fifteen minutes before thinking further.",
-    "diem_sang": "The upside: with head and heart pulling against each other, you weigh things and rarely decide rashly."
+    "diem_sang": "The upside: with head and heart pulling against each other, you weigh things up and rarely decide rashly."
    }
   },
   "mat_trang|kim_tinh": {
    "trung": {
     "y": "You are gentle, need warmth, know how to care for people and make a home pleasant.",
     "viec": "Keep a monthly amount to spend on yourself, alongside what you spend on others.",
-    "nen_de_y": "Watch for: needing harmony can make you avoid needed friction; raise problems early."
+    "nen_de_y": "Watch for: you like harmony so much that you may avoid a necessary argument; raise problems early."
    },
    "thuan": {
     "y": "You are easy to love, and family and romantic life tend to run smoothly.",
-    "viec": "Each week, spend one session doing something pleasant with someone close.",
-    "nen_de_y": "Watch for: smooth feelings can make you resist change; still try new things with loved ones."
+    "viec": "Each week, do one pleasant thing with someone close.",
+    "nen_de_y": "Watch for: when things feel smooth you may resist change; still try new things with loved ones."
    },
    "cang": {
     "y": "What you need and what you like in love often differ; you may give in to keep the peace.",
     "viec": "Say one thing you need in the relationship early, instead of letting it pile up.",
-    "diem_sang": "The upside: knowing you give in to keep the peace, you learn to state needs and stay gentle."
+    "diem_sang": "The upside: once you know you give in to keep the peace, you can say what you need and still be gentle."
    }
   },
   "mat_trang|hoa_tinh": {
@@ -208,12 +208,12 @@
    "thuan": {
     "y": "You act on your feelings at the right moment and have energy to look after your family.",
     "viec": "Turn a worry into one concrete action the same day.",
-    "nen_de_y": "Watch for: caring for family can mean doing their part; let them handle their own."
+    "nen_de_y": "Watch for: you may end up doing other people's share; let them handle it."
    },
    "cang": {
     "y": "You get irritated when you feel unsafe and can snap at those close to you.",
     "viec": "Agree in advance with family on a pause phrase for when both sides are heated.",
-    "diem_sang": "The upside: your alertness to danger helps you protect loved ones in time."
+    "diem_sang": "The upside: you sense trouble early and protect the people you love in time."
    }
   },
   "mat_trang|moc_tinh": {
@@ -225,11 +225,11 @@
    "thuan": {
     "y": "You often find support in hard times, and family is a good anchor.",
     "viec": "Keep a list of the people who helped you and thank them at year's end.",
-    "nen_de_y": "Watch for: used to support, you may delay self-reliance; build your own reserve."
+    "nen_de_y": "Watch for: you are used to support and may put off standing on your own feet; build your own reserve."
    },
    "cang": {
     "y": "You can indulge your feelings too much: food, shopping, promises.",
-    "viec": "When sad, have one chosen activity ready instead of shopping or eating more.",
+    "viec": "Choose one thing you can do when you are sad, so you don't reach for shopping or snacks.",
     "diem_sang": "The upside: your generosity is real; with limits it becomes a strength people value."
    }
   },
@@ -237,7 +237,7 @@
    "trung": {
     "y": "You grew up early, hold your feelings in and endure a lot.",
     "viec": "Each week, share one honest feeling with someone you trust.",
-    "nen_de_y": "Watch for: enduring well can hide fatigue; speak up when it is too much."
+    "nen_de_y": "Watch for: you hide tiredness well; speak up when it is too much."
    },
    "thuan": {
     "y": "You are steady and reliable and stay calm when others are rattled.",
@@ -247,7 +247,7 @@
    "cang": {
     "y": "You can feel lonely or blame yourself and find it hard to allow yourself rest.",
     "viec": "Schedule rest like a meeting and keep it.",
-    "diem_sang": "The upside: aware of your self-blame, you learn self-care and grow steadier."
+    "diem_sang": "The upside: once you notice the self-blame, you learn to look after yourself and grow steadier."
    }
   },
   "mat_trang|thien_vuong": {
@@ -259,7 +259,7 @@
    "thuan": {
     "y": "You adapt quickly to change and are not afraid of new places or people.",
     "viec": "When moving or changing jobs, bring one old habit along to keep your rhythm.",
-    "nen_de_y": "Watch for: adapting fast can mean shallow ties; keep a few long-standing relationships."
+    "nen_de_y": "Watch for: if you adapt fast, ties can stay shallow; keep a few long-standing relationships."
    },
    "cang": {
     "y": "You get restless and want to change place or people when you feel confined.",
@@ -276,7 +276,7 @@
    "thuan": {
     "y": "Intuition and compassion help you in caring and creative work.",
     "viec": "Note your hunches and check after a month which ones were right.",
-    "nen_de_y": "Watch for: caring for others can mean forgetting yourself; keep fixed rest times."
+    "nen_de_y": "Watch for: you may forget yourself while caring for others; keep fixed rest times."
    },
    "cang": {
     "y": "You can feel foggy and find it hard to tell your feelings from other people's.",
@@ -288,12 +288,12 @@
    "trung": {
     "y": "Your feelings run very deep; you attach strongly and do not forget easily.",
     "viec": "When you hold on to the past too long, write it down and choose one thing to let go.",
-    "nen_de_y": "Watch for: not forgetting can keep old matters alive too long; talk them through to close them."
+    "nen_de_y": "Watch for: a long memory can keep old matters alive; talk them through to close them."
    },
    "thuan": {
     "y": "You recover well after hard times and understand people's psychology.",
     "viec": "Use this understanding to listen, not to steer.",
-    "nen_de_y": "Watch for: reading people well can mean carrying their problems; keep boundaries."
+    "nen_de_y": "Watch for: you may end up carrying the problems of people you understand; keep boundaries."
    },
    "cang": {
     "y": "You may want to hold on tightly to people close to you and fear losing them.",
@@ -305,17 +305,17 @@
    "trung": {
     "y": "You speak gracefully and have a feel for words, suited to writing, sales and diplomacy.",
     "viec": "Use this grace to say difficult things, not only pleasant ones.",
-    "nen_de_y": "Watch for: smooth talk can avoid directness; in important matters say the hard part too."
+    "nen_de_y": "Watch for: smooth words can hide the point; in important matters say the hard part too."
    },
    "thuan": {
     "y": "Your words are gentle and persuasive, and you are good at making peace.",
     "viec": "Each month, write a specific thank-you to someone who helped you.",
-    "nen_de_y": "Watch for: making peace can skip the root problem; resolve it fully."
+    "nen_de_y": "Watch for: you may make peace without settling the real problem; go back and resolve it."
    },
    "cang": {
     "y": "You can say what others want to hear rather than what you think.",
     "viec": "When giving feedback, state one thing to fix along with one thing that is good.",
-    "diem_sang": "The upside: knowing you tell people what they want to hear, you can practise honesty with tact."
+    "diem_sang": "The upside: once you notice it, you can practice being honest with tact."
    }
   },
   "thuy_tinh|hoa_tinh": {
@@ -327,7 +327,7 @@
    "thuan": {
     "y": "You decide quickly and can say what you plan to do.",
     "viec": "Use this to pitch new projects, with data attached.",
-    "nen_de_y": "Watch for: fast decisions can miss details; review before sending."
+    "nen_de_y": "Watch for: you may miss details when you decide fast; review before sending."
    },
    "cang": {
     "y": "You can be argumentative and speak harshly when contradicted.",
@@ -337,14 +337,14 @@
   },
   "thuy_tinh|moc_tinh": {
    "trung": {
-    "y": "You are widely read and speak with reach, suited to teaching and writing.",
+    "y": "You are widely read and can talk about almost anything; you suit teaching and writing.",
     "viec": "Choose one topic to go deep on rather than only going wide.",
-    "nen_de_y": "Watch for: speaking broadly can lack detail; bring numbers when presenting."
+    "nen_de_y": "Watch for: broad talk can lack detail; bring numbers when presenting."
    },
    "thuan": {
     "y": "You see the big picture and explain it simply.",
     "viec": "Each quarter, share one thing you learned with your team.",
-    "nen_de_y": "Watch for: seeing the big picture can skip small tasks; pair up with someone who checks details."
+    "nen_de_y": "Watch for: you see the big picture and may skip small tasks; pair up with someone who checks details."
    },
    "cang": {
     "y": "You can overstate, skip details and promise quickly.",
@@ -356,16 +356,16 @@
    "trung": {
     "y": "You think carefully, speak little but solidly, and suit work that demands precision.",
     "viec": "Share your view sooner, even before you are fully sure.",
-    "nen_de_y": "Watch for: saying little can read as cold; share why you decided as you did."
+    "nen_de_y": "Watch for: when you say little, people may think you are cold; explain how you reached a decision."
    },
    "thuan": {
     "y": "You learn systematically, plan well and remember for a long time.",
     "viec": "Plan to learn one skill over six months, broken down by week.",
-    "nen_de_y": "Watch for: careful planning can delay the start; set a launch date."
+    "nen_de_y": "Watch for: careful planning can delay the start; set a start date."
    },
    "cang": {
     "y": "You can doubt your abilities and shy away from speaking in front of groups.",
-    "viec": "Practise short presentations to a small group once a month.",
+    "viec": "Practice short presentations to a small group once a month.",
     "diem_sang": "The upside: doubting yourself makes you prepare well, so what you say usually holds."
    }
   },
@@ -378,7 +378,7 @@
    "thuan": {
     "y": "You pick up new things fast and solve problems in your own way.",
     "viec": "Try one new tool each quarter to work faster.",
-    "nen_de_y": "Watch for: unusual solutions meet pushback; test small to prove results."
+    "nen_de_y": "Watch for: unusual solutions meet pushback; run a small test to show results."
    },
    "cang": {
     "y": "You can jump between ideas, speak in haste and struggle to follow one line through.",
@@ -395,12 +395,12 @@
    "thuan": {
     "y": "You can express things that are hard to put into words and have intuition in conversation.",
     "viec": "Write regularly, even a few lines a day.",
-    "nen_de_y": "Watch for: intuitive communication can misread people; ask to be sure."
+    "nen_de_y": "Watch for: you can misread people when you go by hunches; ask to be sure."
    },
    "cang": {
     "y": "You can be misunderstood or unclear and tend to forget details.",
     "viec": "After each meeting, confirm in writing what was agreed.",
-    "diem_sang": "The upside: knowing you forget, you learn to take notes and keep your subtlety."
+    "diem_sang": "The upside: once you get into the habit of taking notes, your feel for nuance becomes a real asset."
    }
   },
   "thuy_tinh|diem_vuong": {
@@ -429,12 +429,12 @@
    "thuan": {
     "y": "You combine affection with action, taking the lead while staying gentle.",
     "viec": "Plan a concrete date each month instead of waiting.",
-    "nen_de_y": "Watch for: always taking the lead; let the other person initiate sometimes."
+    "nen_de_y": "Watch for: always taking the lead; let the other person start things sometimes."
    },
    "cang": {
     "y": "Your wishes and your way of showing them in love often trip over each other; you can flare up and then sulk.",
     "viec": "When upset with your partner, say what you need rather than what they did wrong.",
-    "diem_sang": "The upside: knowing you flare up and sulk, you learn to state wishes clearly and love grows deeper."
+    "diem_sang": "The upside: once you notice you flare up and sulk, you can say what you want clearly, and love grows deeper."
    }
   },
   "kim_tinh|moc_tinh": {
@@ -446,7 +446,7 @@
    "thuan": {
     "y": "You are often helped through your connections and have a gift for getting on with people.",
     "viec": "Keep in touch with old acquaintances, one message a month.",
-    "nen_de_y": "Watch for: used to help, you may rely on others; return the favour."
+    "nen_de_y": "Watch for: you are used to being helped and may lean on others; return the favor."
    },
    "cang": {
     "y": "You can overspend or expect too much from others.",
@@ -458,12 +458,12 @@
    "trung": {
     "y": "You are serious in love, choosing few but lasting bonds, and value commitment.",
     "viec": "Express affection in words, not only through responsibility.",
-    "nen_de_y": "Watch for: choosing few can close you off; widen your circle a little."
+    "nen_de_y": "Watch for: being choosy can close you off; widen your circle a little."
    },
    "thuan": {
     "y": "Your relationships grow sturdier with time; you keep money and promises well.",
     "viec": "Once a year, review shared plans with your partner.",
-    "nen_de_y": "Watch for: holding money tight can mean never enjoying it; set some aside for pleasure."
+    "nen_de_y": "Watch for: you may save so well that you never enjoy it; set some aside for pleasure."
    },
    "cang": {
     "y": "You can feel unworthy of love and hesitate to open up.",
@@ -478,9 +478,9 @@
     "nen_de_y": "Watch for: loving freedom can make a partner feel unsure; say clearly what you can commit to."
    },
    "thuan": {
-    "y": "You refresh relationships skilfully and keep romance lively.",
+    "y": "You refresh relationships skillfully and keep romance lively.",
     "viec": "Try one new activity with your partner each quarter.",
-    "nen_de_y": "Watch for: loving novelty can bore you once things settle; find newness within routine."
+    "nen_de_y": "Watch for: you may get bored once things settle; look for something new inside the routine."
    },
    "cang": {
     "y": "Your love life can see sudden changes, and you dislike feeling tied.",
@@ -500,7 +500,7 @@
     "nen_de_y": "Watch for: unconditional love can be taken advantage of; keep boundaries on money and time."
    },
    "cang": {
-    "y": "You can idealise the person you love and then feel let down.",
+    "y": "You can idealize the person you love and then feel let down.",
     "viec": "Write three practical things you need to know about the other person before committing.",
     "diem_sang": "The upside: idealism keeps you kind; a more realistic view spares you disappointment."
    }
@@ -508,13 +508,13 @@
   "kim_tinh|diem_vuong": {
    "trung": {
     "y": "You love deeply, bond strongly and have an attraction that is hard to explain.",
-    "viec": "Let the person you love have a private space that needs no reporting.",
+    "viec": "Let the person you love have some privacy without having to explain it.",
     "nen_de_y": "Watch for: strong attachment can become dependence; keep your own friends and interests."
    },
    "thuan": {
-    "y": "Relationships change you for the better; you are good at renewing love.",
+    "y": "Relationships change you for the better, and you know how to bring love back to life.",
     "viec": "Each year, talk with your partner about what you both want to change.",
-    "nen_de_y": "Watch for: renewing the bond can turn into changing the other person; accept differences."
+    "nen_de_y": "Watch for: renewing the relationship can turn into trying to change the other person; accept differences."
    },
    "cang": {
     "y": "You can get jealous and want to hold tight to people or money in a relationship.",
@@ -526,12 +526,12 @@
    "trung": {
     "y": "You have plenty of energy and dare to go big, suited to starting ventures.",
     "viec": "Choose one big goal each year and put your energy into it.",
-    "nen_de_y": "Watch for: thinking big can exceed your means; count resources before expanding."
+    "nen_de_y": "Watch for: big plans can outgrow your means; count what you have before you expand."
    },
    "thuan": {
     "y": "You work with zeal and often find the right moment to act.",
     "viec": "Note which months of the year you feel strongest, and put big tasks into exactly those months.",
-    "nen_de_y": "Watch for: good timing can breed complacency; prepare for slower periods."
+    "nen_de_y": "Watch for: good timing can make you complacent; prepare for slower periods."
    },
    "cang": {
     "y": "You can overwork and take more risks than needed.",
@@ -543,12 +543,12 @@
    "trung": {
     "y": "You have stamina, tackle hard work with discipline and handle pressure.",
     "viec": "Break long workdays with short pauses, with a timer.",
-    "nen_de_y": "Watch for: handling pressure well can mean overtime; protect rest hours."
+    "nen_de_y": "Watch for: you handle pressure so well that you end up working overtime; protect your rest."
    },
    "thuan": {
     "y": "You know where to put your effort and work slowly but surely.",
     "viec": "Use this stamina on a long project with clear milestones.",
-    "nen_de_y": "Watch for: slow and steady can miss moments that need speed; know when to accelerate."
+    "nen_de_y": "Watch for: slow and steady can miss a moment that needs speed; know when to pick up the pace."
    },
    "cang": {
     "y": "You often feel blocked and bottle up frustration until you are worn out.",
@@ -559,13 +559,13 @@
   "hoa_tinh|thien_vuong": {
    "trung": {
     "y": "You act fast and independently and like doing things your own way.",
-    "viec": "Work fast, but check once before finalising.",
-    "nen_de_y": "Watch for: doing things your own way can skip coordination; keep teammates informed."
+    "viec": "Work fast, but check once before finalizing.",
+    "nen_de_y": "Watch for: doing things your own way can leave others in the dark; keep teammates informed."
    },
    "thuan": {
     "y": "You dare to try new things and react quickly when circumstances shift.",
     "viec": "Take on a project that needs fast change; you suit that role.",
-    "nen_de_y": "Watch for: fast reactions can skip safety steps; keep basic procedures."
+    "nen_de_y": "Watch for: you react fast and may skip safety steps; keep the basic procedures."
    },
    "cang": {
     "y": "You can be impatient and act on impulse, and stumble when going too fast.",
@@ -577,12 +577,12 @@
    "trung": {
     "y": "You act out of ideals, suited to helping work or the arts.",
     "viec": "Set measurable goals so your energy does not scatter.",
-    "nen_de_y": "Watch for: acting on ideals can forget your own needs; count the effort you invest."
+    "nen_de_y": "Watch for: you may forget your own needs while acting on your ideals; count the effort you put in."
    },
    "thuan": {
     "y": "You put energy into what you believe in and inspire others.",
     "viec": "Choose a volunteer or creative cause and follow it regularly.",
-    "nen_de_y": "Watch for: inspiring others can skip planning; add concrete steps."
+    "nen_de_y": "Watch for: enthusiasm can take the place of planning; add concrete steps."
    },
    "cang": {
     "y": "You can lose energy working without a clear target, or avoid conflict and then stew.",
@@ -593,13 +593,13 @@
   "hoa_tinh|diem_vuong": {
    "trung": {
     "y": "You have a very strong will, see things through and do not give up easily.",
-    "viec": "Ask others for input before applying full pressure.",
+    "viec": "Ask others for input before you go all in.",
     "nen_de_y": "Watch for: never quitting can become stubbornness; review goals stage by stage."
    },
    "thuan": {
     "y": "You have remarkable endurance when pursuing a big goal.",
     "viec": "Use this strength for the hardest task of the year.",
-    "nen_de_y": "Watch for: stamina can make you forget to rest; set stopping points."
+    "nen_de_y": "Watch for: with that much stamina you can forget to rest; set stopping points."
    },
    "cang": {
     "y": "You can get drawn into power struggles and find it hard to back down when challenged.",

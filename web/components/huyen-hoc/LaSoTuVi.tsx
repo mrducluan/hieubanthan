@@ -2,6 +2,7 @@
 // VZ-2 — Lá số Tử vi vẽ bằng SVG theo bố cục giấy truyền thống (vòng 12 cung 4×4, giữa là thông tin).
 // Chỉ VẼ dữ liệu engine: sao, độ sáng, tứ hoá, vòng Trường sinh/Bác sĩ/Thái tuế, Tuần/Triệt, lớp vận hạn.
 // Tô màu theo ngũ hành của sao; bấm một cung → nổi tam phương tứ chính (tam hợp + xung chiếu).
+import { dinhNgay, ngayAmEn } from "@/lib/dinh-dang";
 import { forwardRef, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { LaSoOutputT, VanHanOutputT } from "@/app/api/tuvi/schema";
@@ -461,8 +462,8 @@ function ThongTinGiua({ ls, vanHan, ten, gioSinh, tru, cungThan, t }: {
   const al = ls.am_lich;
   // [khoá chữ nhãn, giá trị] — dòng "Bản mệnh" và "Cục" in đậm (so theo khoá, không theo chữ).
   const dong: [string, string][] = [
-    ["ls.duong_lich", `${d}/${m}/${y}${gioSinh ? ` · ${gioSinh}` : ""}`],
-    ["ls.am_lich", `${al.ngay}/${al.thang}${al.nhuan ? t.c("ls.nhuan") : ""}/${al.nam} · ${ls.gio}`],
+    ["ls.duong_lich", `${t.en ? dinhNgay(ls.duong_lich_goc, "en", "ngan") : `${d}/${m}/${y}`}${gioSinh ? ` · ${gioSinh}` : ""}`],
+    ["ls.am_lich", `${t.en ? ngayAmEn(al) : `${al.ngay}/${al.thang}${al.nhuan ? t.c("ls.nhuan") : ""}/${al.nam}`} · ${ls.gio}`],
   ];
   if (ls.am_duong) dong.push(["ls.am_duong", t.c("ls.am_duong_ly", { nhan: ls.am_duong.nhan, ly: ls.am_duong.ly })]);
   if (ls.menh_nap_am) dong.push(["ls.ban_menh", t.ten("nap_am", ls.menh_nap_am.ten)]);

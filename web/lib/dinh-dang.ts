@@ -62,3 +62,14 @@ export function soNhieu(n: number, ma: string, mau: { one?: string; other: strin
   const loai = ma.toLowerCase().startsWith("en") ? new Intl.PluralRules("en").select(n) : "other";
   return (loai === "one" && mau.one ? mau.one : mau.other).replace(/\{n\}/g, dinhSo(n, ma));
 }
+
+/** Ngày dương ngắn từ "yyyy-mm-dd": vi "9/12" · en "Dec 9" (không bao giờ "9/12" ở bản Anh — người Mỹ đọc thành 12 tháng 9). */
+export function ngayNgan(iso: string, en: boolean): string {
+  const [, m, d] = iso.slice(0, 10).split("-");
+  return en ? dinhNgay(iso, "en", "ngay_thang_ngan") : `${Number(d)}/${Number(m)}`;
+}
+
+/** Ngày âm: vi "14/5 (nhuận)/1992" theo `nhuan` nơi gọi truyền · en "month 5, day 14, 1992" (tháng âm chỉ có số thứ tự). */
+export function ngayAmEn(am: { ngay: number; thang: number; nam: number; nhuan?: boolean | number }): string {
+  return `${am.nhuan ? "leap month" : "month"} ${am.thang}, day ${am.ngay}, ${am.nam}`;
+}

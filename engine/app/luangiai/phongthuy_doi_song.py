@@ -10,6 +10,7 @@ Khuôn `doi_song_1` (như Luận giải Tử vi đời sống) để web dùng c
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import re
 
 from app.calc import huyen_khong as hk
@@ -23,6 +24,7 @@ from app.kb import phongthuy_kb as kbp
 from app.kb import ten as _ten
 from app.kb.loi import L, danh_sach
 from app.luangiai import doi_song_khuon as kh
+from app.luangiai import lich_hien
 from app.luangiai import suc_khoe_nam as skn
 from app.luangiai import phongthuy_bo_cuc as bo_cuc
 from app.luangiai import tuoi_dan_gian as tdg_luan
@@ -223,7 +225,7 @@ def _doan_cap_sao(ch: dict) -> list[str]:
         if ny.get("thuan"):
             phan.append(L("pt.ds.cap.thuan", "năm thuận để sửa sang, mở việc ở phía này: {ds}", ds=", ".join(str(n) for n in ny["thuan"])))
         ra.append(L("pt.ds.cap.nhip", "Theo nhịp từng năm trong 10 năm tới — {phan}. Đây là nhịp gợi ý để sắp việc, không phải lời đoán.",
-                    phan="; ".join(phan)))
+                    phan=("; " if ngon_ngu.la_viet() else " and ").join(phan)))
     ra += _doan_an_toan(ch)
     return ra
 
@@ -599,7 +601,8 @@ def _chuong_tung_phong(mq, huong, b, bc_luan, bo_cuc_in, tvs=None, tuoi=None, nh
         c["doan"].append(kb.mau("can_bo_cuc"))
     if bang:
         tot = sorted([h for h in pt.HUONG if bang[h] in pt.CAT], key=lambda h: _UU_TIEN_DU_NIEN.index(bang[h]))
-        kem = sorted([h for h in pt.HUONG if bang[h] not in pt.CAT], key=lambda h: -_UU_TIEN_DU_NIEN.index(bang[h]))
+        # bỏ phía CỬA đang có: không gợi đặt bếp, nhà vệ sinh, kho ngay phía cửa chính
+        kem = sorted([h for h in pt.HUONG if bang[h] not in pt.CAT and h != huong], key=lambda h: -_UU_TIEN_DU_NIEN.index(bang[h]))
         # 6b-5: nhà đã có hướng → nói về CỬA ĐANG CÓ (không gợi "đặt cửa Tây Nam" cho nhà đang quay Đông Nam).
         if huong in bang:
             cua = (L("pt.c3.gy.cua_hop" if mq else "pt.c3.gy.cua_hop_trach", "Cửa chính: đang quay về {h} ({dn}) — đã hợp, giữ nguyên, giữ lối vào sáng và gọn", h=_h(huong), dn=_dnt(bang[huong]))
@@ -617,6 +620,11 @@ def _chuong_tung_phong(mq, huong, b, bc_luan, bo_cuc_in, tvs=None, tuoi=None, nh
                ("ban_tho", L("pt.c3.gy.tho", "Bàn thờ, bàn học: phía {h} ({dn})", h=_h(h_tho), dn=_dnt(bang[h_tho]))),
                ("ve_sinh", L("pt.c3.gy.wc", "Nhà vệ sinh, kho: phía {a} hoặc {b}", a=_h(kem[0]), b=_h(kem[1])))]
         c["goi_y_phong"] = [{"phong": p, "ten": bo_cuc.ten_phong(p) if p in _TEN_PHONG else p, "goi_y": g} for p, g in goi]
+        if mq and huong in bang and bang[huong] not in pt.CAT:
+            # Cửa khác nhóm với người ở: mọi phía hợp BẠN đều khác nhóm với CỬA → công cụ Cửa – Chủ – Bếp sẽ ghi "chưa đỡ nhau".
+            c["doan"].append(L("pt.c3.hai_goc", "Gợi ý ở đây lấy bạn làm gốc. Công cụ Cửa – Chủ – Bếp lấy cửa làm gốc, mà cửa nhà bạn "
+                               "thuộc nhóm hướng khác, nên có thể ghi hai chỗ này chưa đỡ nhau. Hai sách có hai gốc: ưu tiên chỗ bạn ngủ, "
+                               "ngồi lâu theo bạn; giữ lối vào sáng và gọn theo cửa."))
         if not c["hop"]:
             cua_ngan = (L("pt.c3.ba.cua_giu", "cửa giữ hướng {h}", h=_h(huong)) if huong in bang and bang[huong] in pt.CAT else
                         L("pt.c3.ba.loi_di", "lối đi hằng ngày phía {h}", h=_h(tot[0])) if huong in bang else
@@ -638,7 +646,7 @@ def _chuong_tung_phong(mq, huong, b, bc_luan, bo_cuc_in, tvs=None, tuoi=None, nh
 
 def sao_thang_cac_cung(ngay_xem: dt.date, so: int = 3) -> list[dict]:
     """MASTER-1c: sao tháng (lưu nguyệt) của `so` tháng tiết tới ở CẢ chín cung — cùng `hk.luu_nguyet` và cùng luật mức
-    `_muc_thang` với ba tháng phía cửa của chương "Năm nay" (một bộ tính). Chỉ là nhịp thời điểm (Q1): không đổi mức phòng."""
+    `_muc_thang` với ba tháng phía cửa của chương "Năm nay" (một bộ tính), kể cả phía giữ yên của năm chứa tháng ấy: không gọi "thuận". Chỉ là nhịp thời điểm (Q1): không đổi mức phòng."""
     thang0 = hk.luu_nguyet_tai(ngay_xem)
     y = kb.thang_sao().get("y", {})
     ra = []
@@ -648,8 +656,10 @@ def sao_thang_cac_cung(ngay_xem: dt.date, so: int = 3) -> list[dict]:
         lm = hk.luu_nguyet(n2, th2)
         kd = (315 + 30 * (th2 - 1)) % 360
         tu_ngay = (tietkhi.thoi_diem(n2 + (1 if th2 == 12 else 0), kd) + dt.timedelta(hours=7)).date().isoformat()
+        yen = {_CUNG_QUAI.get(x["phuong"]) for x in tdg_luan.han_nam_luan(n2)["huong_tranh"]}
+        muc = {q: "can_chu_dong" if q in yen else _muc_thang(sao) for q, sao in lm["cung"].items()}
         ra.append({"nam": n2, "thang": th2, "chi_thang": lm["chi_thang"], "tu_ngay": tu_ngay, "sao_tam": lm["tam"],
-                   "cung": {q: {"sao": sao, "muc": _muc_thang(sao), "nhan_muc": kb.nhan_muc(_muc_thang(sao)), "y": y.get(_muc_thang(sao), "")}
+                   "cung": {q: {"sao": sao, "muc": muc[q], "nhan_muc": kb.nhan_muc(muc[q]), "y": y.get(muc[q], "")}
                             for q, sao in lm["cung"].items()}})
     return ra
 
@@ -696,7 +706,7 @@ def _chuong_nam_nay(mq, sinh, huong, b, bc_luan, ngay_xem: dt.date) -> dict:
             if v["cung"] in pt2 and v["phong"] in ("phong_ngu_chinh", "bep")]
         c["nam_toi"] = {"nam": nam + 1, "can_chi": hn2["can_chi"], "tu_ngay": lap_xuan.isoformat(), "han_nam": ht2, "cham": cham2}
         ds2 = _ds(_h(p) for p in dict.fromkeys(x["phuong"] for x in ht2))
-        ngay2 = f"{lap_xuan.day}/{lap_xuan.month}/{lap_xuan.year}"
+        ngay2 = lich_hien.dmy(lap_xuan)
         c["hop"].append(_hop(
             "thoi_diem", L("pt.c4.nam_toi.td", "Từ Lập xuân {ngay}: phía giữ yên đổi chỗ", ngay=ngay2),
             (L("pt.c4.nam_toi.cham", "Từ ngày ấy (năm {nam} theo tiết khí), các phía nên giữ yên là {ds}; {cham} của bạn rơi vào đó.", nam=nam + 1, ds=ds2, cham=_ds(cham2))
@@ -709,13 +719,16 @@ def _chuong_nam_nay(mq, sinh, huong, b, bc_luan, ngay_xem: dt.date) -> dict:
     ln = hk.luu_nien(nam)
     q_huong = _CUNG_QUAI[huong] if huong else None
     thang0 = hk.luu_nguyet_tai(ngay_xem)
+    giu_yen_nam = functools.cache(lambda n: {x["phuong"] for x in tdg_luan.han_nam_luan(n)["huong_tranh"]})
     mucs = []
     for i in range(3):
         th = thang0["thang"] + i
         n2, th2 = (thang0["nam"], th) if th <= 12 else (thang0["nam"] + 1, th - 12)
         lm = hk.luu_nguyet(n2, th2)
         sao = lm["cung"][q_huong] if q_huong else lm["tam"]
-        muc = _muc_thang(sao)
+        # Cửa nằm ở phía giữ yên của NĂM chứa tháng ấy → không gọi tháng nào là "thuận để sửa phía cửa" (trước: hộp năm bảo
+        # không đục phá phía cửa mà hộp tháng lại bảo tháng Dần thuận để sửa đúng phía ấy).
+        muc = "can_chu_dong" if huong and huong in giu_yen_nam(n2) else _muc_thang(sao)
         mucs.append(muc)
         # KC-4: ngày dương bắt đầu tháng tiết (giờ VN) — để nhắc việc / lịch; tháng Sửu (k=12) rơi sang năm dương sau.
         kd = (315 + 30 * (th2 - 1)) % 360
@@ -804,7 +817,7 @@ def _chuong_viec_nen_lam(c1, c2, c3, c4) -> dict:
     lam, cho, tranh = [], [], []
     for h in c1.get("hop", []):
         if h["loai"] == "loi_khuyen" and len(lam) < 2:
-            lam.append(L("pt.c5.ke", "Kê đầu giường hoặc bàn làm việc về phía {x}.", x=h['tieu_de'].split(' — ')[0]))
+            lam.append(L("pt.c5.ke", "Kê bàn làm việc, chỗ ngồi hay dùng quay về phía {x}.", x=h['tieu_de'].split(' — ')[0]))
     for h in c3.get("hop", []):
         if h["loai"] == "luu_y" and h.get("huong_xu_ly") and len(lam) < 4:
             lam.append(h["huong_xu_ly"])
@@ -837,7 +850,7 @@ def _chuong_viec_nen_lam(c1, c2, c3, c4) -> dict:
         if v["kem"]:
             phan.append(L("pt.c5.tranh_kem_phia", "là phía kém với bạn: không kê đầu giường, bàn làm việc ở đây; dùng làm kho, "
                           "nhà vệ sinh hoặc chỗ ít ngồi lâu"))
-        tranh.append(L("pt.c5.tranh_phia", "Phía {p} {phan}.", p=_h(p), phan="; ".join(phan)))
+        tranh.append(L("pt.c5.tranh_phia", "Phía {p} {phan}.", p=_h(p), phan=("; " if ngon_ngu.la_viet() else " and ").join(phan)))
     mac = L("pt.c5.mac_dinh", "Dọn gọn phía cửa chính, mở sáng, thông gió.")
     c["hanh_dong"] = [{"ma": "lam_ngay", "nhan": L("pt.c5.nhan.lam_ngay", "Làm ngay (chỉ cần kê lại)"), "viec": lam[:4] or [mac]},
                       {"ma": "cho_luc", "nhan": L("pt.c5.nhan.cho_luc", "Chờ đúng lúc"), "viec": cho[:4]},

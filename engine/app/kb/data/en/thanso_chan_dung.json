@@ -9,7 +9,7 @@
  "so": {
   "1": {
    "tong_quan": {
-    "chan_dung": "Life Path 1 is the trailblazer: standing in front of an empty space, you see a place to begin rather than a risk. You learn by trying things firsthand, stumbling, and getting back up — rarely waiting around for permission.",
+    "chan_dung": "A Life Path 1 is a trailblazer: standing in front of an empty space, you see a place to begin rather than a risk. You learn by trying things firsthand, stumbling, and getting back up — rarely waiting around for permission.",
     "dong_luc": "Deciding for yourself and seeing your own mark on the work you do.",
     "diem_manh": [
      "Decide fast and own the decision",
@@ -17,9 +17,9 @@
      "Stay the course once a goal is chosen"
     ],
     "diem_mu": [
-     "Hear feedback as a challenge, so react before hearing it all",
-     "See asking for help as weakness, so carry everything until you burn out",
-     "Let the people beside you 'shrink' without noticing"
+     "Hearing feedback as a challenge and reacting before you have heard it all",
+     "Seeing a request for help as weakness, so you carry everything until you burn out",
+     "Overshadowing the people beside you without noticing"
     ],
     "khi_cang_thang": "Tightening control: doing everything yourself, deciding alone, speaking shorter and harder than usual.",
     "huong_lon": "From 'I can do it alone' to 'I can lead others to do it with me' — real strength is letting other people grow too."
@@ -30,7 +30,7 @@
     "diem_mu": "You can end up deciding for both people and treating a partner's feelings like a problem to fix rather than something to simply hear.",
     "hop_kieu_nguoi": "Someone with a clear mind of their own — steady enough to tell you 'no' and still stay close.",
     "dau_hieu_lech": "When your partner stops voicing what they want and defaults to 'whatever you prefer,' it is a clear sign you are steering too hard.",
-    "hon_nhan": "Usually takes the role of the pillar and makes most of the big decisions; needs to practice discussing before deciding, especially about money and where to live."
+    "hon_nhan": "You often become the pillar and end up making most of the big decisions. Practice discussing before deciding, especially about money and where to live."
    },
    "cong_viec": {
     "the_manh": "Initiating, leading, working independently, handling the pressure of decisions.",
@@ -54,7 +54,7 @@
   },
   "2": {
    "tong_quan": {
-    "chan_dung": "Life Path 2 senses the mood in a room before anyone speaks a word. You are the quiet glue of any group — mediating, connecting, and keeping everyone at the same table.",
+    "chan_dung": "A Life Path 2 senses the mood in a room before anyone speaks a word. You are the quiet glue of any group — mediating, connecting, and keeping everyone at the same table.",
     "dong_luc": "Being in warm, give-and-take relationships and being needed by others.",
     "diem_manh": [
      "Listen deeply, read other people's feelings",
@@ -62,20 +62,20 @@
      "Patient, comfortable with a slow pace"
     ],
     "diem_mu": [
-     "Avoid conflict until a small issue becomes a big one",
-     "Say 'yes' when you mean 'no'",
-     "Measure your own worth by other people's reactions"
+     "Avoiding conflict until a small issue becomes a big one",
+     "Saying 'yes' when you mean 'no'",
+     "Measuring your own worth by other people's reactions"
     ],
     "khi_cang_thang": "Withdrawing, going quiet, blaming yourself; holding on to hurt without saying it.",
     "huong_lon": "From 'keep the peace at any cost' to 'tell the truth kindly' — real harmony needs your voice too."
    },
    "tinh_cam": {
-    "cach_yeu": "You love through attentiveness: remembering small details, tending to feelings, and staying warmly present.",
+    "cach_yeu": "You love by paying attention: remembering small details, tending to feelings, and staying warmly present.",
     "can_duoc": "Clear reassurance that you are loved — shown through words, presence, and steady follow-through.",
     "diem_mu": "You can easily blend into a partner's agenda and lose sight of your own needs, swallowing frustration until it hurts quietly.",
     "hop_kieu_nguoi": "Someone warm who speaks plainly and checks in on how you feel without making you hint.",
-    "dau_hieu_lech": "When you start saying 'never mind' and stop sharing your own stories, quiet distance is creeping in.",
-    "hon_nhan": "Values closeness and a peaceful home; needs to practice setting boundaries with both families."
+    "dau_hieu_lech": "When you start saying 'never mind' and stop sharing your own stories, distance is quietly creeping in.",
+    "hon_nhan": "You value closeness and a peaceful home. Practice setting boundaries with relatives on both sides."
    },
    "cong_viec": {
     "the_manh": "Coordinating, supporting, soft negotiation, customer care, careful detailed work.",
@@ -88,8 +88,8 @@
      "Customer care",
      "Music or the arts where finesse matters"
     ],
-    "cai_bay": "You carry heavy work behind the scenes without speaking up for your credit, absorbing thankless tasks past your limit.",
-    "tien_bac": "Careful and drawn to safety; tends to lend money out of politeness — set a clear limit before helping anyone."
+    "cai_bay": "You carry heavy work behind the scenes without speaking up for your credit, and keep saying yes to thankless tasks past your limit.",
+    "tien_bac": "You are careful and drawn to safety, but you may lend money out of politeness. Set a clear limit before helping anyone."
    },
    "bien_co": {
     "kieu_bien_co": "Turning points often come through relationships: a break-up, a betrayal of trust, or a person arriving at the right moment who changes the direction.",
@@ -99,7 +99,7 @@
   },
   "3": {
    "tong_quan": {
-    "chan_dung": "Life Path 3 brings spark and voice into any space: quick with ideas, engaging in conversation, and able to lift the mood of a room. Beneath the upbeat exterior often sits a sensitive core prone to quiet self-doubt.",
+    "chan_dung": "A Life Path 3 brings spark and voice into any space: quick with ideas, engaging in conversation, and able to lift the mood of a room. Beneath the upbeat exterior often sits a sensitive core prone to quiet self-doubt.",
     "dong_luc": "Expressing yourself freely and seeing what you create connect with others.",
     "diem_manh": [
      "Express, persuade, inspire",
@@ -107,9 +107,9 @@
      "Upbeat, easy to connect with"
     ],
     "diem_mu": [
-     "Start many things, finish few once the excitement fades",
-     "Use a joke to dodge serious conversations",
-     "Scatter your energy across too many things"
+     "Starting many things and finishing few once the excitement fades",
+     "Using a joke to dodge serious conversations",
+     "Scattering your energy across too many things"
     ],
     "khi_cang_thang": "Talking faster and forcing cheerfulness — or swinging to the opposite extreme: going completely quiet and turning harshly self-critical.",
     "huong_lon": "From 'many ideas' to 'one finished piece of work' — discipline is what turns talent into value."
@@ -117,10 +117,10 @@
    "tinh_cam": {
     "cach_yeu": "You love through warmth, humor, words, and thoughtful surprises; you want a relationship alive with laughter.",
     "can_duoc": "Genuine appreciation, being truly heard, and space to be yourself without being dismissed as 'unserious.'",
-    "diem_mu": "Dodges hard conversations by changing the subject; gets bored when the relationship settles into routine.",
+    "diem_mu": "You can dodge hard conversations by changing the subject, and get bored when the relationship settles into routine.",
     "hop_kieu_nguoi": "Someone who delights in your humor yet stays grounded enough to anchor you when focus matters.",
     "dau_hieu_lech": "When you keep cracking jokes and stop sharing anything real or vulnerable, you are probably sidestepping something that hurts.",
-    "hon_nhan": "Brings a cheerful atmosphere into the home; needs clearly agreed responsibilities so chores and money do not drift."
+    "hon_nhan": "You bring a cheerful atmosphere into the home. Agree clearly on who does what, so chores and money do not drift."
    },
    "cong_viec": {
     "the_manh": "Communicating, writing, presenting, creating content, working with people.",
@@ -134,17 +134,17 @@
      "Consultative sales"
     ],
     "cai_bay": "Juggling too many half-finished projects and losing interest during the repetitive stretch required to cross the finish line.",
-    "tien_bac": "Spends on impulse and is generous with friends; benefits from an automatic system (save first, spend after)."
+    "tien_bac": "You spend on impulse and are generous with friends. An automatic system helps: save first, spend after."
    },
    "bien_co": {
-    "kieu_bien_co": "Turning points often arrive when you have to commit to a single lane, or after a chapter where your talent was overlooked and you stepped up to prove yourself.",
-    "bai_hoc": "Talent needs one place to pour itself into fully.",
+    "kieu_bien_co": "Turning points often arrive when you have to commit to one direction, or after a time when your talent was overlooked and you stepped up to prove yourself.",
+    "bai_hoc": "Talent needs one place to go deep.",
     "cach_di_qua": "Pick one thing, set a public deadline, and finish it before opening anything new."
    }
   },
   "4": {
    "tong_quan": {
-    "chan_dung": "Life Path 4 is the steady builder: disciplined, dependable, and committed to moving one solid brick at a time. You do not need to make noise — when you give your word, the work gets done.",
+    "chan_dung": "A Life Path 4 is a steady builder: disciplined, dependable, and happy to lay one solid brick at a time. You do not need to make noise — when you give your word, the work gets done.",
     "dong_luc": "Stability, order and the feeling of building something that lasts.",
     "diem_manh": [
      "Hard-working, persistent, keep your word",
@@ -152,20 +152,20 @@
      "Practical, aware of risks"
     ],
     "diem_mu": [
-     "Rigid when plans change",
-     "Struggle to accept ways of working different from your own",
-     "Overwork because rest feels like laziness"
+     "Going rigid when plans change",
+     "Struggling to accept ways of working different from your own",
+     "Overworking because rest feels like laziness"
     ],
     "khi_cang_thang": "Clinging tightly to rules, growing nitpicky, and piling on even more work instead of admitting you are exhausted.",
     "huong_lon": "From 'by the book' to 'flexible yet solid' — a good foundation is one that can take change."
    },
    "tinh_cam": {
     "cach_yeu": "You love through reliable presence: keeping promises, handling practical burdens, and building real shared plans.",
-    "can_duoc": "Loyalty, consistency and a sense of safety — no big surprises.",
-    "diem_mu": "Your affection can read as overly matter-of-fact — assuming that showing up and doing things says enough without putting love into words.",
+    "can_duoc": "Loyalty, consistency and a sense of safety, without big surprises.",
+    "diem_mu": "Your affection can come across as matter-of-fact: you assume that showing up and doing things says enough without putting love into words.",
     "hop_kieu_nguoi": "Someone who values stability but brings a little extra warmth and lightness.",
     "dau_hieu_lech": "When the relationship is only schedules and duties, with no time left to enjoy together.",
-    "hon_nhan": "A solid pillar in finances and household order; needs to deliberately make time for romance as a 'task to do'."
+    "hon_nhan": "You are a solid pillar in finances and household order. Put time for romance on the calendar, the way you would any other commitment."
    },
    "cong_viec": {
     "the_manh": "Organizing, operating, precise work, managing processes and numbers.",
@@ -178,7 +178,7 @@
      "Programming, data analysis",
      "Law, administration"
     ],
-    "cai_bay": "Does assigned work well but hesitates to take on new work with no clear method; can be left behind when the industry changes.",
+    "cai_bay": "You do assigned work well but hesitate to take on work with no clear method, and can be left behind when the industry changes.",
     "tien_bac": "You save and build steadily; remember to give yourself permission to spend on enriching experiences and learning."
    },
    "bien_co": {
@@ -189,7 +189,7 @@
   },
   "5": {
    "tong_quan": {
-    "chan_dung": "Life Path 5 thrives on freedom and firsthand experience: curious, restless to explore, and drawn to a life in motion. You learn fastest by living boldly across varied chapters.",
+    "chan_dung": "A Life Path 5 thrives on freedom and firsthand experience: curious, restless to explore, and drawn to a life in motion. You learn fastest by doing, and by doing many different things.",
     "dong_luc": "Freedom to choose and the sense that your life is moving forward.",
     "diem_manh": [
      "Adapt quickly to new situations",
@@ -197,24 +197,24 @@
      "Willing to try, willing to change"
     ],
     "diem_mu": [
-     "Find long-term commitment hard",
-     "Act on impulse when bored",
-     "Get drawn into things that give a strong rush"
+     "Finding long-term commitment hard",
+     "Acting on impulse when bored",
+     "Getting drawn into things that give a strong rush"
     ],
     "khi_cang_thang": "Wanting to leave, change jobs, change places — running from the feeling of being trapped.",
     "huong_lon": "From 'freedom from every tie' to 'freedom to choose what is worth committing to' — commitment in the right place is also a kind of freedom."
    },
    "tinh_cam": {
-    "cach_yeu": "You love through shared adventure: exploring new places, trying fresh things, and lively conversation.",
+    "cach_yeu": "You love through shared adventure: exploring new places, trying new things, and lively conversation.",
     "can_duoc": "Personal space, trust, and a relationship that is not monotonous.",
     "diem_mu": "You can grow restless once things settle, mistaking calm stability for boredom.",
     "hop_kieu_nguoi": "Someone independent with a rich life of their own who does not hold on too tight.",
     "dau_hieu_lech": "If you catch yourself craving novelty outside the relationship, voice your need for freshness honestly before distance builds.",
-    "hon_nhan": "You thrive in a marriage with breathing room — individual autonomy paired with regular shared adventures."
+    "hon_nhan": "You do well in a marriage or partnership with breathing room: time of your own, plus regular shared adventures."
    },
    "cong_viec": {
-    "the_manh": "Sales, communication, negotiation, handling situations, multitasking.",
-    "moi_truong": "Dynamic variety, travel, meeting fresh people, and real ownership over your own schedule.",
+    "the_manh": "Sales, communication, negotiation, thinking on your feet, multitasking.",
+    "moi_truong": "Variety, travel, new people, and real control over your own schedule.",
     "vai_tro": "Market opener, crisis handler, cross-industry connector.",
     "nghe": [
      "Travel, hospitality, aviation",
@@ -223,18 +223,18 @@
      "Events, entertainment",
      "Freelancing, online business"
     ],
-    "cai_bay": "Switching roles as soon as the excitement fades, which can keep you from compounding deep authority.",
-    "tien_bac": "You earn quickly and spend just as fast, and high-return pitches can tempt you — lock away a reserve you never touch."
+    "cai_bay": "Switching roles as soon as the excitement fades, so you never stay long enough to become really good at one thing.",
+    "tien_bac": "You earn quickly and spend just as fast, and high-return pitches can tempt you. Lock away a reserve you never touch."
    },
    "bien_co": {
-    "kieu_bien_co": "Your path tends to hold frequent pivots — relocating, switching careers, or bold leaps, sometimes chosen and sometimes sparked by shifting circumstances.",
+    "kieu_bien_co": "Your path tends to have frequent pivots: relocating, switching careers, or bold leaps, sometimes chosen and sometimes forced by circumstances.",
     "bai_hoc": "Change is only worth something when you learn from it.",
     "cach_di_qua": "Before each big change, write down: 'am I running toward something, or away from something?'."
    }
   },
   "6": {
    "tong_quan": {
-    "chan_dung": "Life Path 6 anchors responsibility and care: family, friends, and colleagues naturally turn to you when they need steadiness. You have an eye for beauty and an instinct to make the space around you warm and harmonious.",
+    "chan_dung": "A Life Path 6 is the one people lean on: family, friends, and colleagues turn to you when they need steadiness. You have an eye for beauty and an instinct to make the space around you warm and harmonious.",
     "dong_luc": "Being loved, feeling genuinely needed, and knowing that everyone you care for is okay.",
     "diem_manh": [
      "Devoted, responsible",
@@ -242,9 +242,9 @@
      "Good taste, able to create a pleasant space"
     ],
     "diem_mu": [
-     "Worry and decide on other people's behalf",
-     "Sacrifice, then expect it to be repaid",
-     "Perfectionist, struggle to accept imperfection"
+     "Worrying and deciding on other people's behalf",
+     "Making sacrifices, then expecting to be repaid",
+     "Perfectionism, and struggling with anything less"
     ],
     "khi_cang_thang": "Anxious, controlling, reminding people constantly; feeling like the only one carrying everything.",
     "huong_lon": "From 'caring for everyone' to 'caring for yourself as well' — a burnt-out person cannot care for anyone for long."
@@ -254,8 +254,8 @@
     "can_duoc": "Sincere appreciation, visible gratitude for what you give, and a warm home life.",
     "diem_mu": "Love can quietly slide into duty and micromanagement, making it harder to accept a partner whose pace or style differs from yours.",
     "hop_kieu_nguoi": "Someone who says thank you, takes responsibility and shares the housework.",
-    "dau_hieu_lech": "When you start keeping score or feeling taken for granted like the household caretaker, speak up before resentment sets in.",
-    "hon_nhan": "Family sits naturally at the center of your world — protect a corner of life that belongs solely to you beyond your family roles."
+    "dau_hieu_lech": "When you start keeping score, or feel you are treated as the household caretaker, speak up before resentment sets in.",
+    "hon_nhan": "Family sits naturally at the center of your world. Protect a corner of life that belongs only to you, outside your family roles."
    },
    "cong_viec": {
     "the_manh": "Caring, educating, advising, aesthetics, building community.",
@@ -268,7 +268,7 @@
      "Interior design, fashion, beauty",
      "Food, restaurants"
     ],
-    "cai_bay": "You absorb other people's workload, struggle to say no, and hesitate to ask for the pay or credit you have earned.",
+    "cai_bay": "You take on other people's workload, struggle to say no, and hesitate to ask for the pay or credit you have earned.",
     "tien_bac": "You spend generously on family and loved ones — build a dedicated fund for your own security and later years."
    },
    "bien_co": {
@@ -279,7 +279,7 @@
   },
   "7": {
    "tong_quan": {
-    "chan_dung": "Life Path 7 is the quiet truth-seeker: you dig beneath the surface, keep asking 'why,' and need solitude to recharge. You may look reserved on the outside while carrying a remarkably rich inner world.",
+    "chan_dung": "A Life Path 7 is a quiet truth-seeker: you dig beneath the surface, keep asking 'why,' and need solitude to recharge. You may look reserved on the outside while carrying a remarkably rich inner world.",
     "dong_luc": "Understanding things at the root and finding the real meaning behind the surface.",
     "diem_manh": [
      "Sharp analysis, independent thinking",
@@ -287,9 +287,9 @@
      "Deep focus, strong expertise"
     ],
     "diem_mu": [
-     "Closed off, find it hard to share feelings",
-     "Skeptical, slow to trust people",
-     "Think too much and do too little"
+     "Closing off and finding it hard to share feelings",
+     "Being skeptical and slow to trust people",
+     "Thinking too much and doing too little"
     ],
     "khi_cang_thang": "Pulling inward, long silences, turning sarcastic or cold.",
     "huong_lon": "From 'understanding alone' to 'sharing what you understand' — wisdom has value when someone receives it."
@@ -313,18 +313,18 @@
      "Psychology, philosophy",
      "Specialist writing, editing"
     ],
-    "cai_bay": "Deep expertise can stay under-recognized if you hesitate to share your work — and perfectionism can slow down shipping.",
-    "tien_bac": "Careful and analytical, committing money only after thorough research; just avoid undervaluing your work because knowledge matters more to you than price tags."
+    "cai_bay": "Your expertise can go unnoticed if you hesitate to share your work, and perfectionism can keep you from finishing.",
+    "tien_bac": "You are careful and analytical, and commit money only after thorough research. Watch that you do not undercharge because knowledge matters more to you than the price tag."
    },
    "bien_co": {
-    "kieu_bien_co": "Turning points often begin on the inside — questioning old beliefs or losing something that felt certain, pushing you to rebuild deeper meaning.",
+    "kieu_bien_co": "Turning points often begin on the inside: questioning old beliefs, or losing something that felt certain, which pushes you to rebuild on deeper ground.",
     "bai_hoc": "Some questions have no answer, only a way of living with them.",
     "cach_di_qua": "When things fall apart, give yourself quiet time — but set a date to come back and reconnect with people."
    }
   },
   "8": {
    "tong_quan": {
-    "chan_dung": "Life Path 8 focuses on achievement and practical command: spotting opportunity, mobilizing resources, and delivering measurable results. You carry natural executive presence, and life tends to test you right through ambition, money, and authority.",
+    "chan_dung": "A Life Path 8 is built for achievement and practical command: spotting opportunity, gathering resources, and delivering measurable results. You carry natural authority, and life tends to test you on exactly those points: ambition, money, and power.",
     "dong_luc": "Concrete success, recognition and financial independence.",
     "diem_manh": [
      "Business vision, seize opportunities",
@@ -332,9 +332,9 @@
      "Strong nerve, handle pressure well"
     ],
     "diem_mu": [
-     "Measure worth by achievement, including your own",
-     "Too hard-edged, rarely show vulnerability",
-     "Get swallowed by work and neglect relationships"
+     "Measuring worth by achievement, including your own",
+     "Being too hard-edged and rarely showing vulnerability",
+     "Getting swallowed by work and neglecting relationships"
     ],
     "khi_cang_thang": "Tight control, short temper, working even harder to regain the feeling of being in charge.",
     "huong_lon": "From 'power to have' to 'power to give' — success lasts when it lifts other people."
@@ -343,7 +343,7 @@
     "cach_yeu": "You love through protecting and providing — securing stability and building a strong future together.",
     "can_duoc": "Mutual respect, trust in your capability, and a partner who respects real ambition.",
     "diem_mu": "It is easy to lean on gifts or financial support instead of vulnerable words, or struggle to say simply, 'I need you.'",
-    "hop_kieu_nguoi": "Someone confident with a career of their own who is not overshadowed by a strong personality.",
+    "hop_kieu_nguoi": "Someone confident, with a career of their own, who holds their ground beside your strong personality.",
     "dau_hieu_lech": "When every conversation is only about work and money — or when there is a fight over who decides.",
     "hon_nhan": "You tend to build a solid material base — agree clearly on shared and personal finances right from the start."
    },
@@ -359,17 +359,17 @@
      "Senior management"
     ],
     "cai_bay": "Overextending when momentum feels high, or pushing for results so hard that people around you burn out.",
-    "tien_bac": "You have the capacity to earn and steer large sums, though big cycles can swing both ways — keep a strong reserve and someone candid enough to challenge you."
+    "tien_bac": "You can earn and manage large sums, though big swings go both ways. Keep a strong reserve and someone candid enough to challenge you."
    },
    "bien_co": {
     "kieu_bien_co": "Turning points tend to revolve around money, status and authority: a major promotion, a business failure, a dispute, or a time of starting again from zero.",
-    "bai_hoc": "A person's worth is not on the balance sheet.",
+    "bai_hoc": "Your worth is not on the balance sheet.",
     "cach_di_qua": "When you fail, separate 'the thing failed' from 'I failed' — then count what is still there: skills, relationships, health."
    }
   },
   "9": {
    "tong_quan": {
-    "chan_dung": "Life Path 9 brings wide vision and generosity: you care about causes larger than yourself, empathize quickly, and hold high ideals. Your path often involves meaningful chapters of letting go so a new season can begin.",
+    "chan_dung": "A Life Path 9 has a wide view and a generous heart: you care about causes larger than yourself, empathize quickly, and hold high ideals. Your path often includes chapters of letting go, so that something new can begin.",
     "dong_luc": "Doing something meaningful for other people and for the world.",
     "diem_manh": [
      "Generous, deeply empathetic",
@@ -377,9 +377,9 @@
      "Artistic flair and the ability to inspire"
     ],
     "diem_mu": [
-     "Idealize people, then feel let down",
-     "Give until you forget yourself",
-     "Struggle to let go of the past even while saying you have"
+     "Idealizing people, then feeling let down",
+     "Giving until you forget yourself",
+     "Struggling to let go of the past even while saying you have"
     ],
     "khi_cang_thang": "Distant, sad, feeling misunderstood; sometimes withdrawing from everything.",
     "huong_lon": "From 'saving the world' to 'serving within your limits' — kindness also needs to know when enough is enough."
@@ -389,7 +389,7 @@
     "can_duoc": "Having your ideals understood — and being loved in your vulnerable moments, not only when you are strong.",
     "diem_mu": "You can fall in love with an idealized picture rather than the real person in front of you, and carry quiet hurt without voicing it.",
     "hop_kieu_nguoi": "Someone grounded with clear values who gently anchors you back in everyday life.",
-    "dau_hieu_lech": "When you start pouring yourself out for the wider world while overlooking the person right beside you — or quietly detaching.",
+    "dau_hieu_lech": "When you pour yourself out for the wider world while overlooking the person right beside you, or quietly detach.",
     "hon_nhan": "You are a generous partner; remember to tend practical everyday details like budgets and chores rather than brushing them off as small."
    },
    "cong_viec": {
@@ -403,28 +403,28 @@
      "Healthcare, healing",
      "Diplomacy, international relations"
     ],
-    "cai_bay": "Pouring everything into a mission while neglecting your own livelihood — inviting exhaustion or sharp disillusionment.",
-    "tien_bac": "Does not put much weight on money and gives easily; needs to learn that having money means more ability to help."
+    "cai_bay": "Pouring everything into a mission while neglecting your own livelihood, until you are exhausted or disillusioned.",
+    "tien_bac": "You do not put much weight on money and give easily. Having money also means being able to help more."
    },
    "bien_co": {
-    "kieu_bien_co": "A 9's life has many closings: ending a relationship, leaving a place, closing a chapter — each one a lesson in letting go.",
+    "kieu_bien_co": "Your life may hold many closings: ending a relationship, leaving a place, finishing a chapter. Each one is a lesson in letting go.",
     "bai_hoc": "An ending is part of the cycle, not a failure.",
     "cach_di_qua": "When a chapter closes, do a small ritual to say goodbye — then look toward the new one."
    }
   },
   "11": {
    "tong_quan": {
-    "chan_dung": "Master Number 11 is an amplified 2: razor-sharp intuition and a gift for inspiring others, paired with heightened nervous sensitivity. You pick up patterns before others notice them, and life asks you to ground that intensity steadily.",
-    "dong_luc": "Bringing light, meaning or faith to other people.",
+    "chan_dung": "A Life Path 11 is an amplified 2: razor-sharp intuition and a gift for inspiring others, paired with heightened sensitivity. You pick up patterns before others notice them, and your task is to give that intensity steady ground.",
+    "dong_luc": "Bringing light, meaning or hope to other people.",
     "diem_manh": [
      "Intuitive, feel things deeply",
-     "Inspiring, a spiritual pull",
+     "Inspiring, with a quiet spiritual pull",
      "Creative mind and vision"
     ],
     "diem_mu": [
-     "Anxious, tense, easily overwhelmed by emotion",
-     "Expect very much of yourself, then torment yourself",
-     "Find it hard to bring ideas down to earth"
+     "Getting anxious, tense, and easily overwhelmed by emotion",
+     "Expecting a great deal of yourself, then beating yourself up",
+     "Finding it hard to bring ideas down to earth"
     ],
     "khi_cang_thang": "Restlessness, poor sleep, intense emotional swings, and flashes of deep self-doubt.",
     "huong_lon": "From 'feeling everything' to 'choosing what to feel' — sensitivity needs tending like a fine instrument."
@@ -432,15 +432,15 @@
    "tinh_cam": {
     "cach_yeu": "You love deeply, seeking genuine soul-level understanding and meaning beyond routine.",
     "can_duoc": "To be understood without being called 'too sensitive', and to feel emotionally safe.",
-    "diem_mu": "Idealizes the partner; easily hurt by small details and reads too much into things.",
+    "diem_mu": "You can idealize a partner, get hurt by small details, and read too much into things.",
     "hop_kieu_nguoi": "Someone calm and steady who helps keep your feet on the ground without dimming your ideals.",
     "dau_hieu_lech": "When you withdraw into long silence or your moods swing sharply, it is a clear signal you are overloaded.",
-    "hon_nhan": "A predictable home rhythm steadies your nervous system — simple shared routines that help you unwind work wonders."
+    "hon_nhan": "A predictable home rhythm steadies you. Simple shared routines that help you unwind go a long way."
    },
    "cong_viec": {
     "the_manh": "Inspiring, advising, creating, work that calls for intuition and vision.",
     "moi_truong": "Rich in meaning, free of harsh conflict, respectful of creativity.",
-    "vai_tro": "Spiritual guide, creator, healer.",
+    "vai_tro": "Mentor in questions of meaning, creator, healer.",
     "nghe": [
      "Counseling, psychotherapy",
      "Arts, music, design",
@@ -448,8 +448,8 @@
      "Mission-driven media",
      "Creative research"
     ],
-    "cai_bay": "Plenty of vision but hard to execute; burns out quickly in a fiercely competitive setting.",
-    "tien_bac": "Not good with the details of money; needs a person or a tool to manage it regularly."
+    "cai_bay": "You have plenty of vision but find it hard to execute, and burn out quickly in a fiercely competitive setting.",
+    "tien_bac": "The details of money are not your strong point. Have a person or a tool that keeps track regularly."
    },
    "bien_co": {
     "kieu_bien_co": "Turning points often feel like sudden awakenings — an experience that shifts your entire worldview, usually right after a stretch of heavy strain.",
@@ -459,7 +459,7 @@
   },
   "22": {
    "tong_quan": {
-    "chan_dung": "Master Number 22 is the Master Builder — pairing 4's grounded execution with 11's wide vision so big ideas become lasting real-world structures. The standards you set for yourself are remarkably high.",
+    "chan_dung": "A Life Path 22 is the Master Builder: 4's grounded follow-through plus 11's wide vision, so big ideas become lasting structures. The standards you set for yourself are remarkably high.",
     "dong_luc": "Building something of lasting value for many people.",
     "diem_manh": [
      "Big vision paired with a practical mind",
@@ -467,20 +467,20 @@
      "Steadfast, able to bear long-term pressure"
     ],
     "diem_mu": [
-     "The pressure to do 'something big' makes it hard to start",
-     "Controlling, taking on too much",
-     "Sacrifice personal life for work"
+     "Feeling so much pressure to do 'something big' that it is hard to start",
+     "Controlling, and taking on too much",
+     "Sacrificing your personal life for work"
     ],
     "khi_cang_thang": "Frozen by expectations that are too high, or working like a machine and growing distant from everyone.",
     "huong_lon": "From 'I must build something great' to 'lay one good brick at a time' — a great structure is the sum of ordinary days."
    },
    "tinh_cam": {
-    "cach_yeu": "You love by building: creating stability, long-horizon plans, and dependable shelter.",
+    "cach_yeu": "You love by building: stability, long-term plans, and a dependable home base.",
     "can_duoc": "A partner who understands the scale of what you are building and genuinely shares the load.",
     "diem_mu": "Work can quietly crowd out warmth, leaving you assuming your partner 'just knows' how much you care.",
-    "hop_kieu_nguoi": "Someone patient with a life of their own who can pull them back to the small moments.",
+    "hop_kieu_nguoi": "Someone patient, with a life of their own, who can pull you back to the small moments.",
     "dau_hieu_lech": "When important family occasions keep being 'put off' because of work.",
-    "hon_nhan": "A major pillar; needs to learn to rest and be fully present in family moments."
+    "hon_nhan": "You are a major pillar. Learn to rest and to be fully present in family moments."
    },
    "cong_viec": {
     "the_manh": "Managing large projects, designing systems, building organizations, strategic planning.",
@@ -493,18 +493,18 @@
      "Public policy",
      "Social enterprise"
     ],
-    "cai_bay": "Designing plans that outrun current resources, or hesitating to trust and delegate key pieces.",
-    "tien_bac": "Able to create great value; should go slow and steady and avoid putting all the capital into one project."
+    "cai_bay": "Designing plans bigger than your current resources, or hesitating to trust others with key pieces.",
+    "tien_bac": "You can create great value. Go slow and steady, and avoid putting everything into one project."
    },
    "bien_co": {
-    "kieu_bien_co": "Turning points tend to be moments of being given (or taking on) a big responsibility beyond their years, or an unfinished project that has to be rebuilt.",
+    "kieu_bien_co": "Turning points tend to be moments of being given (or taking on) a responsibility beyond your years, or an unfinished project that has to be rebuilt.",
     "bai_hoc": "A big vision needs big patience.",
     "cach_di_qua": "Break the big goal into 90-day milestones; celebrate each small one so you do not burn out."
    }
   },
   "33": {
    "tong_quan": {
-    "chan_dung": "Master Number 33 is a rare, amplified 6: deep compassion paired with a drive to uplift and steady others. You lead through care — people follow because they feel genuinely seen and supported.",
+    "chan_dung": "A Life Path 33 is a rare, amplified 6: deep compassion paired with a drive to lift and steady others. You lead through care — people follow because they feel genuinely seen and supported.",
     "dong_luc": "Watching people grow stronger and heal with your support.",
     "diem_manh": [
      "Great compassion, patience",
@@ -512,9 +512,9 @@
      "A strong sense of responsibility to the community"
     ],
     "diem_mu": [
-     "Carry other people's pain as if it were your own",
-     "Sacrifice to the point of forgetting to care for yourself",
-     "Set moral expectations too high for yourself and others"
+     "Carrying other people's pain as if it were your own",
+     "Sacrificing to the point of forgetting to care for yourself",
+     "Setting moral expectations too high for yourself and others"
     ],
     "khi_cang_thang": "Quiet exhaustion, feeling responsible for everyone's happiness.",
     "huong_lon": "From 'saving everyone' to 'helping people stand on their own' — wise service is service with limits."
@@ -525,7 +525,7 @@
     "diem_mu": "Loving in order to rescue someone, or enduring too much instead of drawing clear boundaries.",
     "hop_kieu_nguoi": "Someone mature and self-reliant who knows how to care for you just as thoughtfully.",
     "dau_hieu_lech": "When giving becomes strictly one-way and you start feeling drained by your own compassion.",
-    "hon_nhan": "The emotional anchor of the whole family; needs responsibilities shared evenly and to accept help."
+    "hon_nhan": "You are often the emotional anchor of the whole family. Share the responsibilities evenly, and let yourself accept help."
    },
    "cong_viec": {
     "the_manh": "Education, care, counseling, community leadership, healing arts.",
@@ -538,8 +538,8 @@
      "Counseling, coaching",
      "Healing arts"
     ],
-    "cai_bay": "Doing too much unpaid emotional or professional labor, burning out from kindness, and hesitating to name your price.",
-    "tien_bac": "You spend readily to lift others — protect your own safety cushion first before giving away surplus."
+    "cai_bay": "Doing too much unpaid emotional or professional work, burning out from kindness, and hesitating to name your price.",
+    "tien_bac": "You spend readily to lift others. Secure your own safety cushion before giving away the surplus."
    },
    "bien_co": {
     "kieu_bien_co": "Turning points often center on carrying heavy responsibility for loved ones — or hitting a wall of exhaustion that teaches you to accept support too.",

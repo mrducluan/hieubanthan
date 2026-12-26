@@ -56,7 +56,7 @@ export interface Hop {
   /** Hộp luu_y: hướng xử lý (thường đã nằm trong noi_dung). */
   huong_xu_ly?: string;
   /** Hộp thoi_diem: mức + khoảng thời gian (chữ) hoặc khoảng tuổi. */
-  muc?: Muc; tu?: string; den?: string; tu_tuoi?: number; den_tuoi?: number;
+  muc?: Muc; tu?: string; den?: string; loai_nhip?: string; dang_trong?: boolean | null; tu_tuoi?: number; den_tuoi?: number;
   /** VH-1 chương Vận hạn: năm của hộp (+ các năm cùng mẫu đã gộp). */
   nam?: number; nam_gop?: number[];
   /** CY-1: hộp "Năm nên chú ý {mảng} hơn" (+ SK-1 sức khoẻ) — các năm nêu trong hộp, mảng chú ý. Không mang mức. */

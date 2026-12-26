@@ -34,7 +34,7 @@
     "can": {
      "nhan": "keep your money from being split",
      "tre": {
-      "y": "Money slips out through friends: treating people, lending, being talked into big nights out.",
+      "y": "Money slips out through friends: treating people, lending, being talked into expensive nights out.",
       "tranh": "lending to friends when you are short yourself, investing because someone online told you to",
       "lam": "set a monthly limit for spending on friends, and keep a polite reason ready for saying no"
      },
@@ -102,7 +102,7 @@
       "lam": "try new opportunities only with spare money, and set your stop point in advance"
      },
      "lon": {
-      "y": "Business money moves in and out in large amounts; one rushed decision can take a whole year to repair.",
+      "y": "Business money moves in and out in large amounts; one rushed decision can take a whole year to put right.",
       "tranh": "expanding a business on borrowed money, taking investment from someone you just met",
       "lam": "plan your cash flow by quarter, and ask an outsider's view before any large sum"
      }
@@ -119,11 +119,11 @@
      "nhan": "hold on tight to your steady income",
      "tre": {
       "y": "Income is steady, but household spending or shared money with a partner can turn into a problem.",
-      "tranh": "buying something big on a long instalment plan, pooling money with a partner before talking it through",
+      "tranh": "buying something big on a long installment plan, pooling money with a partner before talking it through",
       "lam": "make a monthly spending sheet, and keep your own account separate from the shared one"
      },
      "lon": {
-      "y": "Savings get drawn down for family matters, your spouse's needs or relatives.",
+      "y": "Savings get drawn down by family matters: your partner's needs, or relatives'.",
       "tranh": "emptying your savings for something that is not urgent, lending to relatives with no date for repayment",
       "lam": "keep one savings pot you never touch, and talk to your family before every large expense"
      }
@@ -151,7 +151,7 @@
     },
     "thuan": {
      "nhan": "good for taking on hard work",
-     "y": "Hard work arrives just when you are strong enough; get through it and you earn your place.",
+     "y": "Hard work arrives just when you are strong enough for it; get through it and people will know what you can do.",
      "lam": "take on a hard task others avoid, and plan it week by week"
     }
    },
@@ -194,7 +194,7 @@
     "thuan": {
      "nhan": "good for deep study",
      "y": "Your mind is clear, new things sink in fast, and you find your own way of doing things.",
-     "lam": "study a specialized subject in depth, or get a certificate you have wanted for a long time"
+     "lam": "study one subject in depth, or get a certificate you have wanted for a long time"
     }
    },
    "Chính Ấn": {
@@ -295,23 +295,23 @@
   "co": {
    "nam_tuoi": {
     "nhan": "your zodiac year",
-    "y": "Folk custom says that in your zodiac year you should keep to your routines and not pile many big things into the same year.",
+    "y": "Vietnamese folk custom says to keep to your routines in your zodiac year and not pile many big things into it.",
     "tranh": "starting many big things at once",
     "lam": "pick the one biggest task and do it carefully, and have a routine health checkup early in the year"
    },
    "xung_tuoi": {
     "nhan": "a year that clashes with your zodiac sign",
-    "y": "Folk custom sees a year that clashes with your zodiac sign as a year of change: moving, changing jobs, traveling far.",
+    "y": "Vietnamese folk custom sees a year that clashes with your zodiac sign as a year of change: moving, changing jobs, traveling far.",
     "tranh": "changing many things at the same time",
     "lam": "change one thing at a time, and keep one familiar routine to lean on"
    },
    "va_tuoi": {
     "nhan": "a year that rubs against your zodiac sign",
-    "y": "Folk custom sees this as a year of small run-ins with the people around you."
+    "y": "Vietnamese folk custom sees this as a year of small run-ins with the people around you."
    },
    "tam_tai": {
     "nhan": "a Three Calamities (Tam Tai) year",
-    "y": "By custom, during the three Tam Tai years in a row, big plans deserve more careful thought.",
+    "y": "In Vietnam, every zodiac sign has three years in a row called Tam Tai; by custom, big plans in those years deserve more careful thought.",
     "tranh": "rushing to start building, marry or open a shop just because you found a good date, without being ready",
     "lam": "make a money plan covering all three years, and talk big plans through with your family"
    },
@@ -319,7 +319,7 @@
     "nhan": "your home and closest people may be unsettled",
     "y": "Your home or the person closest to you may go through changes.",
     "tranh": "moving house or settling big household matters in a hurry",
-    "lam": "talk every change of home through with your family first, and keep the habit of having dinner together"
+    "lam": "talk any change of home through with your family first, and keep the habit of eating together"
    },
    "hinh_ngay": {
     "nhan": "small clashes with people close to you",
@@ -391,12 +391,12 @@
    "cau_tu_soi": "Who are you keeping warm, and are you keeping some of that warmth for yourself?",
    "manh": {
     "manh": "You are enthusiastic and willing to stand up in front of a crowd.",
-    "de_vap": "You may talk loud and move fast, then run out of breath halfway.",
+    "de_vap": "You may start loud and fast, then run out of steam halfway.",
     "loi_khuyen": "Take on fewer tasks but see them through before you take on more."
    },
    "yeu": {
     "manh": "You are warm, a good listener, and you understand how others feel.",
-    "de_vap": "You tire when you have to stay cheerful and lively nonstop without rest.",
+    "de_vap": "You get tired when you have to stay cheerful and lively without a break.",
     "loi_khuyen": "Put quiet days after busy social stretches."
    },
    "can_bang": {
@@ -476,8 +476,8 @@
    },
    "yeu": {
     "manh": "You have clear principles and know what you will not accept.",
-    "de_vap": "When pushed, you may harden and then let go of both the task and the people.",
-    "loi_khuyen": "Choose a place with clear leadership to build more staying power."
+    "de_vap": "When pushed, you may harden, then walk away from both the task and the people.",
+    "loi_khuyen": "Choose a place with clear leadership, where you can build staying power."
    },
    "can_bang": {
     "manh": "You are direct but still know how to say things so others can hear them.",
@@ -492,7 +492,7 @@
    "manh": {
     "manh": "You have an eye for beauty and high standards in your work.",
     "de_vap": "You get annoyed by anything less than perfect, including in yourself.",
-    "loi_khuyen": "Set a good-enough bar for everyday tasks and keep the high bar for what matters."
+    "loi_khuyen": "Let everyday tasks be good enough, and keep your high standards for what matters."
    },
    "yeu": {
     "manh": "You are sensitive and sharp, and notice what others miss.",
@@ -500,7 +500,7 @@
     "loi_khuyen": "Separate criticism of the work from criticism of you as a person."
    },
    "can_bang": {
-    "manh": "You are tactful and know how to be discreet with people.",
+    "manh": "You are tactful and discreet with people.",
     "de_vap": "You avoid showing weak spots, so you rarely ask for help.",
     "loi_khuyen": "Ask for help early with things you are not yet good at."
    }
@@ -517,7 +517,7 @@
    "yeu": {
     "manh": "You are flexible, read people quickly and fit into new places easily.",
     "de_vap": "You get swept up in other people's business and spend energy where it does not belong.",
-    "loi_khuyen": "Keep a few fixed habits in your day as banks for your river."
+    "loi_khuyen": "Keep a few fixed habits in your day; they are the banks of your river."
    },
    "can_bang": {
     "manh": "You are clever, see far ahead and still stay on top of the task at hand.",
@@ -531,7 +531,7 @@
    "cau_tu_soi": "What are you feeling that you have not yet said out loud?",
    "manh": {
     "manh": "You are patient and work quietly toward lasting results.",
-    "de_vap": "You sink into your own thoughts and share little.",
+    "de_vap": "You get lost in your own thoughts and share little of them.",
     "loi_khuyen": "Set a weekly chat with someone close to say what is on your mind."
    },
    "yeu": {
@@ -580,7 +580,7 @@
   "Thất Sát": {
    "y": "You are bold, handle pressure well, and the harder it gets the more you want to win.",
    "de_vap": "You can be quick-tempered and push yourself and others too hard.",
-   "loi_khuyen": "Have a regular way to burn off energy, like running or badminton."
+   "loi_khuyen": "Have a regular way to burn off energy, like running or a sport."
   },
   "Chính Quan": {
    "y": "You are proper, follow the rules, and older people trust you with tasks.",
@@ -608,7 +608,7 @@
   },
   "that_sat": {
    "ten": "someone who takes on hard work",
-   "y": "Your birth month gives you the strength to handle pressure and the spirit to charge ahead when things are urgent.",
+   "y": "Your birth month gives you the strength to handle pressure and the drive to step in when things are urgent.",
    "de_vap": "You may take on more than you can carry and get impatient with people slower than you.",
    "loi_khuyen": "Pick the battles worth fighting, and leave small things for others.",
    "nghe": "Suits work with challenges and competition: field engineering, opening new markets, security, sport, incident response."
@@ -642,7 +642,7 @@
    "nghe": "Suits specialist work, unusual technical fields, psychology, design, technology, independent research."
   },
   "thuc_than": {
-   "ten": "someone talented who likes an easy pace",
+   "ten": "talented, and happiest at an easy pace",
    "y": "Your birth month gives you skillful hands, a way with words, and a knack for enjoying life.",
    "de_vap": "You may avoid pressure and stay too long in work that is well within your comfort zone.",
    "loi_khuyen": "Take on one task with a clear deadline each quarter to keep your rhythm.",
@@ -680,8 +680,8 @@
  "hanh": {
   "Kim": {
    "ten": "clarity, discipline, decisiveness",
-   "thua": "Too much Metal can make you rigid, judging right and wrong sharply even in matters of the heart.",
-   "thua_loi_khuyen": "Practice adding one caring question before each comment you make.",
+   "thua": "Too much Metal can make you rigid, quick to judge right and wrong even in matters of the heart.",
+   "thua_loi_khuyen": "Before you criticize, ask one caring question first.",
    "thieu": "With little Metal, you may lack decisiveness, find it hard to say no and hard to cut what is not needed.",
    "thieu_loi_khuyen": "Make a to-do list each morning and firmly cross out the things you will not do.",
    "mau": "white, silver, gray",
@@ -692,14 +692,14 @@
    "nhip_thua": "You tend to tense up and hold stress in your body; your neck and shoulders tire easily.",
    "nhip_thieu": "You run short of breath during long stretches of work.",
    "loi_khuyen_sk": "Practice breathing exercises, walk in fresh air, and keep your throat warm when the seasons change.",
-   "tieu_de_thua": "Lots of Metal: can be rigid",
+   "tieu_de_thua": "Lots of Metal: a rigid streak",
    "tieu_de_thieu": "Little Metal: hard to be decisive"
   },
   "Mộc": {
    "ten": "growth, flexibility, kindness",
    "thua": "Too much Wood can make you take on too many plans and cling to your own ideas.",
    "thua_loi_khuyen": "Choose three main plans for each year and put the rest on a waiting list.",
-   "thieu": "With little Wood, you may hesitate to start, avoid change and lack long-range plans.",
+   "thieu": "With little Wood, you may hesitate to start, avoid change and go without long-range plans.",
    "thieu_loi_khuyen": "Write a one-year plan on a single page and review it every month.",
    "mau": "green, moss green",
    "huong": "East, Southeast",
@@ -708,7 +708,7 @@
    "co_the": "liver, eyes, tendons and muscles",
    "nhip_thua": "You get irritable when blocked and often stay up late to get things finished.",
    "nhip_thieu": "You can feel stiff from too little stretching.",
-   "loi_khuyen_sk": "Be asleep before 23h, stretch every day, and rest your eyes after each hour of screen time.",
+   "loi_khuyen_sk": "Be asleep before 11 p.m., stretch every day, and rest your eyes after each hour of screen time.",
    "tieu_de_thua": "Lots of Wood: takes on too much",
    "tieu_de_thieu": "Little Wood: hesitant to start"
   },
@@ -750,7 +750,7 @@
    "ten": "steadiness, trustworthiness, the ability to gather and keep",
    "thua": "Too much Earth can make you sluggish, slow to change and weighed down by worries.",
    "thua_loi_khuyen": "Change one small habit each month so you do not get stuck.",
-   "thieu": "With little Earth, you may lack something to lean on, and plans tend to break off.",
+   "thieu": "With little Earth, you may feel you have nothing solid to stand on, and plans tend to break off.",
    "thieu_loi_khuyen": "Keep a fixed daily routine as the frame for everything else.",
    "mau": "yellow, brown, earth tones",
    "huong": "Northeast, Southwest",
@@ -781,8 +781,8 @@
    "loi_khuyen": "Pick one subject to study systematically instead of reading here and there."
   },
   "Hoa Cái": {
-   "tieu_de": "Works best alone",
-   "y": "You learn and work best on your own, with a gift for art or reflection.",
+   "tieu_de": "Concentrates best alone",
+   "y": "You study and concentrate best on your own, with a gift for art or reflection.",
    "loi_khuyen": "Keep a quiet corner just for work that needs focus."
   },
   "Dịch Mã": {
@@ -798,16 +798,16 @@
   "Đào Hoa": {
    "tieu_de": "Natural charm",
    "y": "You have a natural charm and people notice you when you talk with them.",
-   "loi_khuyen": "Keep a sense of measure and be clear about your boundaries once you have a partner."
+   "loi_khuyen": "Enjoy it in moderation, and be clear about your boundaries once you have a partner."
   },
   "Hồng Diễm": {
-   "tieu_de": "Graceful and emotional",
-   "y": "You are graceful and full of feeling in matters of love.",
-   "loi_khuyen": "Give a relationship time for you to understand each other instead of deciding on first feelings."
+   "tieu_de": "Graceful and full of feeling",
+   "y": "In love you are graceful, warm and quick to feel things.",
+   "loi_khuyen": "Give the two of you time to understand each other instead of deciding on first feelings."
   },
   "Vong Thần": {
    "tieu_de": "Can get caught up in gossip",
-   "y": "You can get pulled into gossip, or overthink the angles in your relationships.",
+   "y": "You can get pulled into gossip, or read too much into what people say and do.",
    "loi_khuyen": "Avoid talking about people who are not there, and speak directly when there is a misunderstanding."
   },
   "Kiếp Sát": {
@@ -869,8 +869,8 @@
     "loi_khuyen": "Keep a record of your results in numbers to use when you talk about promotion or a raise."
    },
    "quan_ro": {
-    "tieu_de": "Suited to places with clear rules and roles",
-    "y": "You suit places with rules, ranks and clear roles. Given a responsibility, you see it through.",
+    "tieu_de": "At your best where rules and roles are clear",
+    "y": "You do well in places with rules, ranks and clear roles. Given a responsibility, you see it through.",
     "loi_khuyen": "Choose an organization with clear processes, and tell your manager early what you want to achieve."
    },
    "quan_nang": {
@@ -879,7 +879,7 @@
     "loi_khuyen": "Ask about the scope of a task before you accept it, and ask for more people or time when you are overloaded."
    },
    "thuong_kien_quan": {
-    "tieu_de": "Prone to friction with your boss",
+    "tieu_de": "Friction with your boss comes easily",
     "y": "You often find your boss's way of doing things unreasonable and say so directly. You may be right, but the way you say it costs you.",
     "loi_khuyen": "Give feedback in private, in a short written note, with an alternative included."
    },
@@ -907,7 +907,7 @@
   "tien_bac": {
    "tai_ganh_duoc": {
     "tieu_de": "Able to earn and manage money",
-    "y": "You are strong enough to hold on to money: you can earn it and manage it. The more responsibility you take for money, the better you do.",
+    "y": "You have the strength to earn money and to manage it. The more responsibility you take for it, the better you do.",
     "loi_khuyen": "Set yearly goals for your assets and track them in a simple sheet."
    },
    "tai_nang_than_yeu": {
@@ -916,8 +916,8 @@
     "loi_khuyen": "Choose a few solid sources of income, and ask someone good with numbers to help manage the rest."
    },
    "tai_vua": {
-    "tieu_de": "Money comes at a manageable level",
-    "y": "Money comes to you at a manageable level: enough to take care of things, not so much that it becomes a burden.",
+    "tieu_de": "Money comes at a level you can handle",
+    "y": "Money comes to you at a level you can handle: enough to take care of things, not so much that it becomes a burden.",
     "loi_khuyen": "Keep saving at a steady pace and avoid borrowing to expand too fast."
    },
    "thuc_sinh_tai": {
@@ -926,8 +926,8 @@
     "loi_khuyen": "Price your effort fairly, and do not work for free for too long."
    },
    "kiep_tai": {
-    "tieu_de": "Money slips out through friends and siblings",
-    "y": "Your money easily goes out through friends and siblings: lending, pooling, sharing, or spending to save face.",
+    "tieu_de": "Money slips out through friends and family",
+    "y": "Your money easily goes out through friends, siblings and people your own age: lending, pooling, sharing, or spending so as not to look cheap.",
     "loi_khuyen": "Only lend what you can accept losing, and put it in writing when you pool money."
    },
    "tai_vang": {
@@ -949,7 +949,7 @@
   "tinh_cam": {
    "nam.sao_ro": {
     "tieu_de": "Suited to a practical partner who builds a home with you",
-    "y": "Partnership has a clear place in your life. You suit someone practical who looks after things and shares the running of the home with you.",
+    "y": "Partnership has a clear place in your life. You do well with someone practical who looks after things and shares the running of the home with you.",
     "loi_khuyen": "Talk openly with your partner about money and shared plans early on."
    },
    "nu.sao_ro": {
@@ -973,8 +973,8 @@
     "loi_khuyen": "Keep regular time for meeting people instead of waiting for the right occasion to open up."
    },
    "nu.sao_vang": {
-    "tieu_de": "Used to managing alone, so others hesitate to come close",
-    "y": "You are used to managing on your own and rarely wait for anyone to protect you, so others sometimes hesitate to come close.",
+    "tieu_de": "So used to managing alone that others hold back",
+    "y": "You are used to managing on your own and rarely wait for anyone to look after you, so people who like you sometimes hold back.",
     "loi_khuyen": "Let others help you with a few small things; that opens the door to love."
    },
    "nu.quan_sat_lan": {
@@ -985,17 +985,17 @@
    "nam.tranh": {
     "tieu_de": "Outsiders tend to get involved in your relationship",
     "y": "Friends and outsiders tend to get involved in the private life of the two of you, sometimes leading to comparison.",
-    "loi_khuyen": "Keep the private matters of the two of you between the two of you."
+    "loi_khuyen": "Keep what is private between the two of you."
    },
    "chi_ngay_xung": {
-    "tieu_de": "Your rhythms as a couple may drift apart",
-    "y": "Your rhythms as a couple may drift apart: one wants to go, one wants to stay, plans keep changing.",
+    "tieu_de": "You and a partner may fall out of step",
+    "y": "You and a partner may fall out of step: one wants to go, one wants to stay, plans keep changing.",
     "loi_khuyen": "Leave personal space for each of you, and give notice of big changes like moving or changing jobs."
    },
    "chi_ngay_hinh": {
-    "tieu_de": "You may make things hard for each other with words",
-    "y": "The two of you often make things hard for each other with words, especially when tired.",
-    "loi_khuyen": "Agree on one rule together: when tempers rise, pause and talk again an hour later."
+    "tieu_de": "Sharp words can wear the two of you down",
+    "y": "You and a partner can hurt each other with words, especially when tired.",
+    "loi_khuyen": "Agree on one rule: when tempers rise, pause and talk again an hour later."
    },
    "chi_ngay_hop": {
     "tieu_de": "Able to build a lasting bond",
@@ -1015,9 +1015,9 @@
     "loi_khuyen": "Thank them for their care, then say clearly which things you want to decide yourself."
    },
    "an_vang": {
-    "tieu_de": "Looking after yourself from early on",
+    "tieu_de": "You learned early to look after yourself",
     "y": "You had to look after yourself early, with less protection than many others.",
-    "loi_khuyen": "Allow yourself to accept help: being independent does not mean doing everything alone."
+    "loi_khuyen": "Let people help you: being independent does not mean doing everything alone."
    },
    "tai_pha_an": {
     "tieu_de": "Earning money eats into family time",
@@ -1035,8 +1035,8 @@
     "loi_khuyen": "Pass those family ways on to the next generation."
    },
    "anh_em_do": {
-    "tieu_de": "Your siblings are a support",
-    "y": "Your siblings and close friends are real support when you need it.",
+    "tieu_de": "Siblings and close friends have your back",
+    "y": "Siblings and close friends are real support when you need it.",
     "loi_khuyen": "Keep your word and share fairly so the bond lasts."
    },
    "anh_em_tranh": {
@@ -1051,8 +1051,8 @@
    },
    "con_ro": {
     "tieu_de": "Children are a big motivation",
-    "y": "Children have a clear place in your life; they are a big motivation for you to keep trying.",
-    "loi_khuyen": "Tell your children about the times you got through hard things, not just about your successes."
+    "y": "Children, your own or those close to you, have a clear place in your life; they are a big reason you keep trying.",
+    "loi_khuyen": "Tell them about the times you got through hard things, not just about your successes."
    },
    "con_vang": {
     "tieu_de": "Plan for children early",
@@ -1067,7 +1067,7 @@
    "gio_ngay_xung": {
     "tieu_de": "Your children may be unlike you",
     "y": "Your children, or young people you guide, may have a different temperament and want to go their own way.",
-    "loi_khuyen": "Ask what your child thinks before giving advice, and let them choose for themselves in small things."
+    "loi_khuyen": "Ask what they think before giving advice, and let them choose for themselves in small things."
    },
    "gio_ngay_hop": {
     "tieu_de": "Close to children and young people",
@@ -1089,7 +1089,7 @@
    "thuong_quan_hoc": {
     "tieu_de": "Learns fast, dislikes rote learning",
     "y": "You learn fast, ask challenging questions, and dislike learning by heart.",
-    "loi_khuyen": "Learn through projects with clear results, and teach others to check yourself."
+    "loi_khuyen": "Learn through projects with clear results, and explain things to others to test what you know."
    },
    "thien_an_hoc": {
     "tieu_de": "Understands by intuition first",
@@ -1130,7 +1130,7 @@
    },
    "ban_vua": {
     "tieu_de": "Balanced ties with peers",
-    "y": "You keep a moderate balance with peers: you have people to work with, and rarely fight anyone for a share.",
+    "y": "You have people to work with and rarely fight anyone over who gets what.",
     "loi_khuyen": "Invite someone a little more skilled than you into shared work so you both grow."
    },
    "ap_luc_ngoai": {
@@ -1143,8 +1143,8 @@
  "phoi_ngau": {
   "Tỷ Kiên": {
    "tieu_de": "Close like two equal friends",
-   "y": "You suit a relationship like two equal friends: working together, deciding together.",
-   "loi_khuyen": "Split housework and money matters clearly so nobody feels short-changed."
+   "y": "You do best in a relationship of two equal friends: working together, deciding together.",
+   "loi_khuyen": "Split housework and money matters clearly so nobody feels shortchanged."
   },
   "Kiếp Tài": {
    "tieu_de": "Prone to competing over who is ahead",
@@ -1162,9 +1162,9 @@
    "loi_khuyen": "Say what you need instead of what your partner did wrong."
   },
   "Thiên Tài": {
-   "tieu_de": "Generous, likes to surprise your partner",
+   "tieu_de": "Generous and full of surprises",
    "y": "You are generous and like to surprise your partner; the relationship has plenty of joy.",
-   "loi_khuyen": "Keep the everyday steadiness alongside the surprises."
+   "loi_khuyen": "Keep the everyday things steady alongside the surprises."
   },
   "Chính Tài": {
    "tieu_de": "Faithful, values stability",
@@ -1199,7 +1199,7 @@
     "loi_khuyen": "Rest on a schedule; do not wait until you are tired."
    },
    "yeu": {
-    "y": "You wear out when you take on many things at once; when you rest late, your strength takes longer to come back.",
+    "y": "You wear out when you take on many things at once; when you put off resting, your strength takes longer to come back.",
     "loi_khuyen": "Sleep enough, break big tasks into small parts, and take short breaks between them."
    },
    "can_bang": {
@@ -1207,60 +1207,60 @@
     "loi_khuyen": "Move gently every day and have a health checkup every year."
    }
   },
-  "can_doi": "The five elements in your chart are fairly balanced, with none clearly lopsided.",
-  "chung": "These are care suggestions based on old books, not a replacement for a doctor's advice. If you notice anything unusual, see a doctor."
+  "can_doi": "No element is missing from your chart, and none takes over.",
+  "chung": "These are self-care suggestions based on old books, not a replacement for a doctor's advice. If you notice anything unusual, see a doctor."
  },
  "van": {
   "Tỷ Kiên": {
-   "chu_de": "independence, doing things your own way, close peers",
-   "nen_thuan": "Good for stepping up on your own, starting your own work, and bringing in like-minded people.",
+   "chu_de": "independence, doing things your own way and close peers",
+   "nen_thuan": "Good for standing on your own feet, starting something of your own, and bringing in like-minded people.",
    "de_vap": "Many people may want a share, and money goes out through friends.",
    "nen_chu_dong": "Keep your own money separate and sign clear agreements when working with others."
   },
   "Kiếp Tài": {
-   "chu_de": "competition, risk-taking to win, money moving in and out fast",
+   "chu_de": "competition, taking risks to win, and money moving in and out fast",
    "nen_thuan": "Good for testing yourself in competitive settings and winning a bigger share of work.",
    "de_vap": "Money can drain away through quick decisions.",
    "nen_chu_dong": "Set spending limits and avoid pooling money until things are clear."
   },
   "Thực Thần": {
-   "chu_de": "making things, enjoying life, craft",
+   "chu_de": "making things, enjoying life and craft",
    "nen_thuan": "Good for sharpening your skills, making things, caring for your children, and living at an easier pace.",
-   "de_vap": "You may slide into fun and slow down.",
+   "de_vap": "You may get too comfortable and slow down.",
    "nen_chu_dong": "Set clear goals for each year."
   },
   "Thương Quan": {
-   "chu_de": "creativity, self-expression, breaking old molds",
+   "chu_de": "creativity, self-expression and breaking old molds",
    "nen_thuan": "Good for doing new things, launching products, and building your own voice.",
-   "de_vap": "Friction with bosses and rules comes easily.",
+   "de_vap": "Friction with rules and with people in charge comes easily.",
    "nen_chu_dong": "Give feedback tactfully and keep paperwork clear."
   },
   "Thiên Tài": {
-   "chu_de": "business chances, networking, money from many sources",
+   "chu_de": "business chances, networking and money from many sources",
    "nen_thuan": "Good for widening your business contacts and trying new income streams.",
    "de_vap": "You may spend freely and invest on a whim.",
    "nen_chu_dong": "Keep an emergency fund before starting anything new."
   },
   "Chính Tài": {
-   "chu_de": "steady income, saving, home matters, household spending",
+   "chu_de": "steady income, saving, home life and household spending",
    "nen_thuan": "Good for saving, buying assets, and settling family life.",
    "de_vap": "Money may tie you down; you work hard but keep little.",
    "nen_chu_dong": "Set a monthly budget and stick to it."
   },
   "Thất Sát": {
-   "chu_de": "pressure, challenges, big things arriving fast",
+   "chu_de": "pressure, challenges and big things arriving fast",
    "nen_thuan": "Good for taking on hard roles and moving into positions that need nerve.",
    "de_vap": "Overload and friction with people in power come easily.",
    "nen_chu_dong": "Look after your health and take on only what is truly needed."
   },
   "Chính Quan": {
-   "chu_de": "position, reputation, responsibility, rules",
+   "chu_de": "position, reputation, responsibility and rules",
    "nen_thuan": "Good for promotion, taking on a title, and building your reputation.",
    "de_vap": "Rules and expectations can tie you down.",
    "nen_chu_dong": "Be clear about what you can and cannot accept."
   },
   "Thiên Ấn": {
-   "chu_de": "unusual learning, deep expertise, time to look inward",
+   "chu_de": "unusual learning, deep expertise and time to look inward",
    "nen_thuan": "Good for learning a new trade, research, or changing your field.",
    "de_vap": "You may withdraw, doubt things and leave them unfinished.",
    "nen_chu_dong": "Find a study partner to keep your pace."
@@ -1275,62 +1275,62 @@
  "van_nho": {
   "Tỷ Kiên": {
    "chu_de": "independence, doing things your own way, friends of the same age",
-   "nen_thuan": "Good for doing things on their own and playing and learning with like-minded friends.",
-   "de_vap": "May squabble over toys or turns with friends.",
+   "nen_thuan": "Good for independence, and for playing and learning with like-minded friends.",
+   "de_vap": "The risk is squabbling with friends over toys or turns.",
    "nen_chu_dong": "Practice sharing and asking clearly before borrowing or lending."
   },
   "Kiếp Tài": {
    "chu_de": "competing with friends, wanting to come first, spending quickly",
    "nen_thuan": "Good for healthy competition: sports, school contests.",
-   "de_vap": "May act in a rush or buy things to keep up with friends.",
+   "de_vap": "The risk is acting in a rush or buying things to keep up with friends.",
    "nen_chu_dong": "Practice saving pocket money and asking parents before buying."
   },
   "Thực Thần": {
    "chu_de": "play, food, handiwork, natural talents",
    "nen_thuan": "Good for play, building skills and talents, and regular meals and sleep.",
-   "de_vap": "May play too much and neglect schoolwork.",
+   "de_vap": "The risk is playing too much and neglecting schoolwork.",
    "nen_chu_dong": "Keep clear play time and study time each day."
   },
   "Thương Quan": {
    "chu_de": "creativity, showing off, asking lots of questions, disliking rules",
    "nen_thuan": "Good for drawing, writing, storytelling and trying new things.",
-   "de_vap": "May talk back to teachers or parents.",
+   "de_vap": "The risk is talking back to teachers or parents.",
    "nen_chu_dong": "Explain the reason behind rules and practice sharing ideas politely."
   },
   "Thiên Tài": {
    "chu_de": "new hobbies, making friends, curiosity",
    "nen_thuan": "Good for trying new hobbies, making friends, and family outings.",
-   "de_vap": "May chase many things at once and lose interest quickly.",
+   "de_vap": "The risk is chasing many things at once and losing interest quickly.",
    "nen_chu_dong": "Pick one or two hobbies and stick with them."
   },
   "Chính Tài": {
    "chu_de": "routine, taking care of belongings, life at home",
    "nen_thuan": "Good for building routines, caring for belongings, and helping at home.",
-   "de_vap": "May feel boxed in by routine, with little room for own interests.",
+   "de_vap": "The risk is feeling boxed in by routine, with little room for personal interests.",
    "nen_chu_dong": "Give one small, regular household task, with praise when it's done."
   },
   "Thất Sát": {
    "chu_de": "pressure, challenges, hard things arriving fast",
    "nen_thuan": "Good for building stamina: sports, challenges that fit their age.",
-   "de_vap": "May get stressed when schoolwork piles up.",
+   "de_vap": "The risk is stress when schoolwork piles up.",
    "nen_chu_dong": "Break study into small parts and get enough sleep."
   },
   "Chính Quan": {
    "chu_de": "routine, discipline, school",
    "nen_thuan": "Good for keeping routines, steady homework, and earning teachers' trust.",
-   "de_vap": "May feel pressure to please adults.",
+   "de_vap": "The risk is feeling pressure to please adults.",
    "nen_chu_dong": "Set a few clear house rules and keep them consistently."
   },
   "Thiên Ấn": {
    "chu_de": "unusual learning, exploring alone, quieter time",
    "nen_thuan": "Good for reading and exploring topics they enjoy.",
-   "de_vap": "May withdraw and share less with family.",
+   "de_vap": "The risk is withdrawing and sharing less with family.",
    "nen_chu_dong": "Have an adult read or do things alongside them to keep a rhythm."
   },
   "Chính Ấn": {
    "chu_de": "study, support from teachers and parents",
    "nen_thuan": "Good for extra study and guidance from teachers and parents.",
-   "de_vap": "May lean too much on adults.",
+   "de_vap": "The risk is leaning too much on adults.",
    "nen_chu_dong": "Practice doing one small task from start to finish."
   }
  },
@@ -1339,7 +1339,7 @@
   "Kiếp Tài": "good for friendly competition, but keep a tight hold on your wallet",
   "Thực Thần": "good for making things, resting, and looking after your children",
   "Thương Quan": "good for presenting new ideas; be careful how you speak to those above you",
-  "Thiên Tài": "good for meeting partners and trying new sources of income",
+  "Thiên Tài": "good for meeting business contacts and trying new sources of income",
   "Chính Tài": "good for sorting out your finances, paying off debt, and saving",
   "Thất Sát": "urgent work piles up; do the most important thing first",
   "Chính Quan": "good for submitting applications, asking for approval, and working with your boss",
@@ -1365,7 +1365,7 @@
    "cuoc_doi_sau": "The next stage",
    "nam_nay_tieu_de": "These ten years: {chu_de}",
    "nam_nay_hop": "These ten years revolve around {chu_de}; this year is year {so_nam} of the stage.",
-   "nam_nay_muc": "For you, this full decade reads as {muc}.",
+   "nam_nay_muc": "Overall level for these ten years: {muc}.",
    "nam_nay_tom": "These ten years revolve around {chu_de}"
   },
   "chua_khoi": {
@@ -1374,7 +1374,7 @@
    "cuoc_doi_sau": "The next stage",
    "nam_nay_tieu_de": "The first ten years, from {nam_tu}",
    "nam_nay_hop": "Your first ten-year stage has not begun yet: it starts in {nam_tu} and revolves around {chu_de}. Until then, read your rhythm year by year and month by month below.",
-   "nam_nay_muc": "For you, that decade reads as {muc}.",
+   "nam_nay_muc": "Overall level for that decade: {muc}.",
    "nam_nay_tom": "Your first ten-year stage opens in {nam_tu} and revolves around {chu_de}"
   },
   "da_qua_van_cuoi": {
@@ -1412,13 +1412,13 @@
  },
  "tom_tat": {
   "tong_quan": {
-   "thuan": "You have plenty of inner support already; know where you are strong and you move fast.",
+   "thuan": "You already have plenty to draw on; once you know where you are strong, you move fast.",
    "can_bang": "You have clear strengths and a few weak spots; understand both and choosing your path gets easier.",
    "can_chu_dong": "You need to rebalance yourself more than most; in return, you get to know yourself early and well."
   },
   "ngu_hanh": {
    "thuan": "Your energy is fairly balanced; what you need more of is already in your chart.",
-   "can_bang": "Your energy leans to one side; adding the right missing part makes life easier.",
+   "can_bang": "Your energy leans to one side; adding the part that is missing makes life easier.",
    "can_chu_dong": "Your energy is clearly lopsided; make up for what is missing through your daily routines."
   },
   "su_nghiep": {
@@ -1438,7 +1438,7 @@
   },
   "gia_dinh": {
    "thuan": "Family is your support; you receive a lot and give a lot back.",
-   "can_bang": "Family has close parts and distant parts; everyone has their own ways, so a little tact keeps things calm.",
+   "can_bang": "Some of your family is close and some is distant; everyone has their own ways, so a little tact keeps things calm.",
    "can_chu_dong": "Family matters ask you to look after yourself early and keep clear boundaries."
   },
   "hoc_tap": {
@@ -1453,14 +1453,14 @@
   },
   "quan_he": {
    "thuan": "People around you often help; you go further by working with others.",
-   "can_bang": "Out in the world, some people help and some get in the way; choosing your people is worth the effort.",
-   "can_chu_dong": "Your outside environment can wear you out; choose the people you work with carefully and keep boundaries."
+   "can_bang": "Out in the world, some people help and some get in the way; it pays to choose your people.",
+   "can_chu_dong": "The world outside home can wear you out; choose the people you work with carefully and keep boundaries."
   }
  },
  "tom_tat_nho": {
   "tong_quan": {
-   "thuan": "Your child has a bright, adaptable foundation; a steady daily routine lets their natural strengths blossom.",
-   "can_bang": "Your child blends clear strengths with areas still growing; patient, consistent guidance helps them thrive.",
+   "thuan": "Your child has a bright, adaptable foundation; a steady daily routine helps their natural strengths show.",
+   "can_bang": "Your child has clear strengths and some areas still growing; patient, consistent guidance helps most.",
    "can_chu_dong": "Your child is sensitive or strong-willed; calm listening and predictable routines help them settle in smoothly."
   },
   "ngu_hanh": {
@@ -1479,7 +1479,7 @@
    "can_chu_dong": "Introduce simple budgeting and caring for belongings early instead of saying yes to every instant wish."
   },
   "gia_dinh": {
-   "thuan": "Your child bonds warmly with family; a supportive home atmosphere is their strongest anchor.",
+   "thuan": "Your child bonds warmly with family; a warm home is what steadies them most.",
    "can_bang": "Your child cares deeply yet may keep feelings inside; gentle check-ins help them open up.",
    "can_chu_dong": "Your child has a distinct will and may withdraw under harsh scolding; calm conversation builds lasting trust."
   },
@@ -1519,15 +1519,15 @@
   },
   "cach_2": {
    "ten": "The birth-month method",
-   "mo_ta": "Looks at the character pattern your birth month creates, then picks the element that feeds it: more {hanh} suits you."
+   "mo_ta": "Looks at the structure your birth month sets, then picks the element that helps it: more {hanh} suits you."
   },
-  "hoi_nam": "Looking back at {nam} (when you were {tuoi}), overall it was a year that felt…",
-  "hoi_van": "Looking back at ages {tu_tuoi}–{den_tuoi} (from {tu} to {den}), overall that stretch felt…",
+  "hoi_nam": "Looking back at {nam} (when you were {tuoi}), how did the year feel overall?",
+  "hoi_van": "Looking back at ages {tu_tuoi}–{den_tuoi} (from {tu} to {den}), how did that stretch feel overall?",
   "lua_chon": {
    "thuan": "Fairly smooth",
    "can_bang": "Ordinary",
    "can_chu_dong": "Fairly hard",
-   "khong_nho": "I do not remember"
+   "khong_nho": "I don't remember"
   },
   "ket_luan": {
    "cach_1": "The years you described match the balance method more clearly. When the two readings differ, you can lean on this one more.",
@@ -1546,14 +1546,14 @@
    "tien_bac": "This is not financial advice; for any loan, investment or purchase, work it out with real numbers.",
    "cong_viec": "Whether you get promoted also depends on your workplace; the Four Pillars only show when you are more likely to be noticed.",
    "tinh_cam": "The Four Pillars do not count marriages or say who leaves whom; they only show where the two of you tend to clash.",
-   "con_cai": "Whether you have children, how many, boys or girls, is a matter for your body and your doctor; the Four Pillars cannot tell.",
+   "con_cai": "Whether you have children, how many, and whether boys or girls, is a matter for you and your doctor; the Four Pillars cannot tell.",
    "di_lai": "The Four Pillars do not say whether anything will happen on the road; nobody can tell that from a birth date. They only show when to slow down. Follow road safety rules.",
    "giay_to": "Winning or losing, right or wrong, depends on the documents and your lawyer; talk to a qualified professional before you sign or sue.",
    "suc_khoe": "This part is about your daily rhythm and does not replace a doctor's advice; regular checkups are still worth doing."
   },
   "tien_bac": {
    "thuan": {
-    "luu_y": "Money comes in fairly steadily; the weak spot is spending on momentum while things go well.",
+    "luu_y": "Money comes in fairly steadily; the weak spot is overspending while things go well.",
     "viec": "Set aside a sum you will not touch before spending the rest."
    },
    "can_bang": {
@@ -1561,8 +1561,8 @@
     "viec": "Write down every expense for one month to see where money leaks."
    },
    "can_chu_dong": {
-    "luu_y": "Money drains through haste or through not wanting to say no; surprise expenses tend to come right after you have spent a lot.",
-    "viec": "Money matters with other people always go on paper, even with people you know; wait three days before deciding on a large sum."
+    "luu_y": "Money drains away through haste or because it is hard to say no; surprise expenses tend to come right after you have spent a lot.",
+    "viec": "Put money matters with other people in writing, even with people you know; wait three days before deciding on a large sum."
    }
   },
   "cong_viec": {
@@ -1590,7 +1590,7 @@
    },
    "can_chu_dong": {
     "luu_y": "You may misunderstand each other over things left unsaid, or over who decides the big things.",
-    "viec": "State one specific wish instead of waiting for the other person to guess."
+    "viec": "Say one specific thing you would like instead of waiting for the other person to guess."
    }
   },
   "con_cai": {
@@ -1632,7 +1632,7 @@
    },
    "can_chu_dong": {
     "luu_y": "Papers, contracts and dealings with outsiders may get stuck more than usual.",
-    "viec": "Every loan and every agreement goes on paper; do not put things in your name for others, and do not sign on anyone's behalf."
+    "viec": "Put every loan and every agreement in writing; do not put things in your name for others, and do not sign on anyone's behalf."
    }
   },
   "suc_khoe": {
@@ -1642,7 +1642,7 @@
    },
    "can_bang": {
     "luu_y": "Your energy rises and falls with your work rhythm; lack of sleep drains you fastest.",
-    "viec": "Be asleep before 23h on at least five nights a week."
+    "viec": "Be asleep before 11 p.m. at least five nights a week."
    },
    "can_chu_dong": {
     "luu_y": "You tire more easily than you think and tend to keep worries inside.",
@@ -1651,7 +1651,7 @@
   }
  },
  "ngoai_cach": {
-  "duoi": "This reading may point the opposite way from the two above. The system does not choose for you: look back over the past few years and see which one fits you better.",
+  "duoi": "This reading may point the opposite way from the two above. We do not choose for you: look back over the past few years and see which one fits you better.",
   "chuyen_vuong": {
    "tieu_de": "Another reading: go with your {hanh} strength",
    "y": "Your chart leans almost entirely one way: {hanh}, which is also your own element. For a chart like this the classic text offers one more reading: do not try to trim what is abundant, go with that strength. Read this way, {hy} suit you; the part to be careful with is {ky}."

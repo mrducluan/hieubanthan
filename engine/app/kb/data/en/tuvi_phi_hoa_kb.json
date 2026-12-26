@@ -24,7 +24,7 @@
     },
     "dinh_gio": {
       "ten": "Checking your birth hour",
-      "giai_thich": "When a birth time sits close to the border between two double-hours, the chart can look completely different. You pick a few years you remember well, read the questions for each candidate hour, and see which hour fits your experience better. The system does not choose the hour for you."
+      "giai_thich": "When a birth time sits close to the border between two double-hours, the chart can look completely different. You pick a few years you remember well, read the questions for each candidate hour, and see which hour fits your experience better. We do not choose the hour for you."
     },
     "nhip_3_thang": {
       "ten": "The next three months",
@@ -65,7 +65,7 @@
         "viec_nen_lam": "Set aside part of what {chu_tu} brings for your children or for a personal project you care about."
       },
       "Tài Bạch": {
-        "y": "{Chu_tu} easily becomes a source of income: your money often comes from that very side.",
+        "y": "{Chu_tu} often turns into income: a good part of your money comes through it.",
         "viec_nen_lam": "Track the income that comes from {chu_tu} separately in your budget, so you know what it is worth to you."
       },
       "Tật Ách": {
@@ -123,7 +123,7 @@
         "viec_nen_lam": "When {chu_tu} piles up, break it into stages and keep one fixed hour of rest each day."
       },
       "Thiên Di": {
-        "y": "{Chu_tu} gives you standing when you are out in the world: you are easily trusted with tasks and respected in new places.",
+        "y": "{Chu_tu} gives you standing when you are out in the world: people readily trust you with tasks and respect you in new places.",
         "viec_nen_lam": "When {chu_tu} takes you into a new environment, listen first and speak later for the first few weeks."
       },
       "Nô Bộc": {
@@ -131,11 +131,11 @@
         "viec_nen_lam": "When working as a team around {chu_tu}, agree on everyone's role from the start."
       },
       "Quan Lộc": {
-        "y": "{Chu_tu} adds push at work: you are easily given roles and authority.",
+        "y": "{Chu_tu} adds push at work: roles and authority come your way fairly easily.",
         "viec_nen_lam": "When work from {chu_tu} keeps coming in, hand some of it to others instead of doing it all yourself."
       },
       "Điền Trạch": {
-        "y": "{Chu_tu} hands the decisions about home and property to you; you suit being the one who repairs and organizes.",
+        "y": "{Chu_tu} hands the decisions about home and property to you; being the one who repairs and organizes suits you.",
         "viec_nen_lam": "Before changing anything big at home because of {chu_tu}, talk it over with the people you live with."
       },
       "Phúc Đức": {
@@ -376,7 +376,7 @@
         },
         "Điền Trạch": {
           "tieu_de": "Clear property papers",
-          "nghia": "Your home matters usually come with clear papers; parents and elders in the family readily help with the procedures.",
+          "nghia": "Home matters usually come with clear papers; parents and elders in the family readily help with the procedures.",
           "viec_nen_lam": "Check your title deed, lease and home papers, and ask the elders in the family when something is unclear.",
           "cau_tu_soi": "Which of your home papers is still out of date?"
         },
@@ -549,7 +549,7 @@
     }
   ],
   "tuan_triet_ghi_chu": {
-    "y": "Southern school: wherever Xun or Jie sits, it weakens or delays the effect of the stars and transformations in that palace, but does not erase it. A flight path into a palace with Xun or Jie should be read as present but slower or lighter, often needing a second attempt to complete."
+    "y": "In the Southern (Vietnamese) school, Xun and Jie are two \"empty\" markers: they weaken or delay the stars and transformations in the palace where they sit, but don't erase them. So a link into such a palace still counts; it is just slower or lighter, and may take a second try."
   },
   "nhip_3_thang": {
     "muc": {
@@ -590,7 +590,7 @@
             "nen_lam": "Set one small goal of your own and start on it in the first week. People listen to you more than usual."
           },
           "binh": {
-            "ket_luan": "An even month, good for looking after yourself",
+            "ket_luan": "A steady month, good for looking after yourself",
             "viec": "Reset your routine",
             "nen_lam": "Sleep enough, eat on time, reorganize your weekly schedule. No big change is needed this month, just keep it steady."
           },
@@ -616,7 +616,7 @@
             "nen_lam": "Invite a sibling or close friend to do something small together: a shared trip, a side project. Their opinions are worth hearing this month."
           },
           "binh": {
-            "ket_luan": "An even month, good for keeping in touch with loved ones",
+            "ket_luan": "A steady month, good for keeping in touch with loved ones",
             "viec": "Check in and stay in touch",
             "nen_lam": "Make a phone call or arrange a meal with a sibling or close friend. A small thing, but it keeps the bond."
           },
@@ -646,7 +646,7 @@
             "nen_lam": "Set aside an evening just for the two of you, or speak up if you have your eye on someone. Words are well received this month."
           },
           "binh": {
-            "ket_luan": "An even month, good for tending the relationship",
+            "ket_luan": "A steady month, good for tending the relationship",
             "viec": "Keep up small daily kindnesses",
             "nen_lam": "Small gestures of care every day, remember the dates that matter to you both; if you are single, keep meeting people at your usual pace. No big decisions needed yet."
           },
@@ -661,7 +661,7 @@
         "nhan": "children and what you create",
         "nhan_ngan": "Children",
         "nhan_ngan_nho": "Younger kids",
-        "chu_de": "This month you focus on your children, your students or something you made with your own hands.",
+        "chu_de": "This month your attention goes to children, students or something you are making yourself.",
         "tu_soi": [
           "What are you making that you would like others to see this month?",
           "What does a child or younger person near you need to hear from you?"
@@ -670,12 +670,12 @@
           "thuan": {
             "ket_luan": "A happy month for children and what you create",
             "viec": "Make time for your children and your creative work",
-            "nen_lam": "Take your children out, find a course that suits them, or carry on with the piece, writing or product you have been nurturing."
+            "nen_lam": "If you have children, take them out or find a class that suits them. If not, carry on with the piece, writing or product you have been working on."
           },
           "binh": {
-            "ket_luan": "An even month, good for guiding children and continuing unfinished work",
+            "ket_luan": "A steady month, good for guiding children and continuing unfinished work",
             "viec": "Guide steadily, keep going with unfinished work",
-            "nen_lam": "Spend a little time each day listening to your child, or carry on with your own handiwork bit by bit."
+            "nen_lam": "If you have children, spend a little time each day just listening to them; if not, carry on with your own creative work bit by bit."
           },
           "can_than": {
             "ket_luan": "A month that needs patience with your children and your work",
@@ -705,11 +705,11 @@
             }
           },
           "binh": {
-            "ket_luan": "An even month, good for sorting out your spending",
+            "ket_luan": "A steady month, good for sorting out your spending",
             "viec": "Track and reorganize spending",
             "nen_lam": "Record your spending this month and cut one thing you do not need. No need to put money into anything new yet.",
             "nho": {
-              "ket_luan": "An even month, good for practicing planned spending",
+              "ket_luan": "A steady month, good for practicing planned spending",
               "viec": "Write down what you have spent",
               "nen_lam": "Write down what you spend each week, and skip one snack or toy you do not need yet. No need to buy anything big."
             }
@@ -741,7 +741,7 @@
             "nen_lam": "Take up a gentle form of exercise, book a regular checkup, make your meals a bit healthier. What you start this month is easy to keep."
           },
           "binh": {
-            "ket_luan": "An even month, good for keeping regular meal and sleep times",
+            "ket_luan": "A steady month, good for keeping regular meal and sleep times",
             "viec": "Keep regular meal and sleep times",
             "nen_lam": "Go to bed before 11 pm, walk every day, drink enough water. A steady rhythm matters more than hard workouts."
           },
@@ -770,7 +770,7 @@
             }
           },
           "binh": {
-            "ket_luan": "An even month, with a moderate amount of travel",
+            "ket_luan": "A steady month, with a moderate amount of travel",
             "viec": "Travel in moderation, keep existing ties",
             "nen_lam": "Plan ahead wherever you go, and stay in touch with people you know elsewhere. No need to change jobs or relocate yet.",
             "nho": {
@@ -802,7 +802,7 @@
             "nen_lam": "Do not be shy to ask for help, invite people to work together, introduce people to each other. Connections made this month are likely to be useful."
           },
           "binh": {
-            "ket_luan": "An even month, good for keeping up the ties around you",
+            "ket_luan": "A steady month, good for keeping up the ties around you",
             "viec": "Keep up your ties steadily",
             "nen_lam": "Thank the people who helped you, reply to messages you left hanging. No need to widen your circle yet."
           },
@@ -837,11 +837,11 @@
             }
           },
           "binh": {
-            "ket_luan": "An even month, good for consolidating the work you have",
+            "ket_luan": "A steady month, good for consolidating the work you have",
             "viec": "Consolidate the work you have",
             "nen_lam": "Finish outstanding tasks, rework your methods, learn one small new skill. No need to switch jobs yet.",
             "nho": {
-              "ket_luan": "An even month, good for firming up what you are learning",
+              "ket_luan": "A steady month, good for firming up what you are learning",
               "viec": "Review the lessons you are on",
               "nen_lam": "Finish leftover homework, tidy your study corner and plan the week's study time. No need to change tutoring classes or study methods yet."
             }
@@ -878,11 +878,11 @@
             }
           },
           "binh": {
-            "ket_luan": "An even month, good for tidying up and keeping house routines",
+            "ket_luan": "A steady month, good for tidying up and keeping house routines",
             "viec": "Tidy up, keep the household routine",
             "nen_lam": "Tidy one corner of the house and have dinner with your family. No hurry to buy or sell property.",
             "nho": {
-              "ket_luan": "An even month, good for keeping home routines",
+              "ket_luan": "A steady month, good for keeping home routines",
               "viec": "Keep your daily routine at home",
               "nen_lam": "Tidy one corner of the house, eat dinner with the family, and keep a regular bedtime. No big changes needed this month."
             }
@@ -911,12 +911,12 @@
           "thuan": {
             "ket_luan": "A light-hearted month, good for doing what you love",
             "viec": "Do what makes you happy",
-            "nen_lam": "Make time for your hobbies, visit a temple, see relatives, do a small good deed. A good mood helps other things go well."
+            "nen_lam": "Make time for your hobbies, visit a temple or any quiet place you love, see relatives, do someone a small kindness. A good mood helps other things go well."
           },
           "binh": {
-            "ket_luan": "An even month, good for making time to rest",
+            "ket_luan": "A steady month, good for making time to rest",
             "viec": "Keep time for yourself to rest",
-            "nen_lam": "One phone-free evening a week, reading or walking. Resting well is also something that needs doing."
+            "nen_lam": "One phone-free evening a week, reading or walking. Resting well counts as getting something done."
           },
           "can_than": {
             "ket_luan": "A month to worry less and look after your mood",
@@ -944,7 +944,7 @@
             }
           },
           "binh": {
-            "ket_luan": "An even month, good for visiting parents and sorting papers",
+            "ket_luan": "A steady month, good for visiting parents and sorting papers",
             "viec": "Visit your parents, sort your papers",
             "nen_lam": "Call home, organize your files, renew documents that are about to expire."
           },
@@ -1184,7 +1184,7 @@
     },
     "loi_dan": "Pick years you remember clearly. For each candidate hour, read the question for each year and mark which ones match your experience. The hour with more matches is worth a closer look.",
     "luu_y": [
-      "The questions only ask about what you can observe yourself; the system does not choose your birth hour for you.",
+      "The questions only ask about what you can observe yourself; we do not choose your birth hour for you.",
       "There are no health questions: the Health Palace part only asks about your daily rhythm.",
       "The years you choose and your answers are not stored.",
       "If you are still unsure, your birth certificate or what your family remembers is still the best guide."
@@ -1399,22 +1399,22 @@
   ],
   "chuoi_chuyen_ky": {
     "ky_chuyen_ky": {
-      "tieu_de": "A chain of concern moving from {ngan_a} through {ngan_b} into {ngan_c}",
-      "nghia": "Worry starting in {ma_a} tends to spill into {ma_b}, with the real-world fallout settling in {ma_c}.",
-      "viec_nen_lam": "When friction pops up in {ngan_a}, resist rushing to patch it by pulling from {ngan_c}; untangle the bottleneck right at {ngan_b}.",
-      "tieu_de_quay_ve": "A loop of concern from {ngan_a} to {ngan_b} and back to {ngan_a}",
-      "nghia_quay_ve": "Worry starting in {ma_a} tends to spill into {ma_b}, then circle back to {ma_a}: the two areas easily feed each other in a loop.",
+      "tieu_de": "Worry that spreads from {ngan_a} to {ngan_b}, then to {ngan_c}",
+      "nghia": "Worry that starts in {ma_a} tends to spill into {ma_b}, and you end up feeling it in {ma_c}.",
+      "viec_nen_lam": "When something goes wrong in {ngan_a}, don't rush to fix it by drawing on {ngan_c}; sort out the snag in {ngan_b} first.",
+      "tieu_de_quay_ve": "Worry that circles from {ngan_a} to {ngan_b} and back",
+      "nghia_quay_ve": "Worry starting in {ma_a} tends to spill into {ma_b}, then circle back to {ma_a}: the two keep feeding each other.",
       "viec_nen_lam_quay_ve": "When you notice yourself circling between {ngan_a} and {ngan_b}, fix one concrete thing in {ngan_b} first; that is where the loop breaks.",
-      "can_cu": "Hua Ji Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Ji ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung} (opposing {xung_cung})"
+      "can_cu": "Hua Ji Transferring to Hua Ji (Liang Ruoyu flying-star school — our summary): {tu_cung} ({can_dau}) sends Hua Ji ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung} (opposing {xung_cung})"
     },
     "loc_chuyen_ky": {
-      "tieu_de": "Momentum from {ngan_a} to {ngan_b} calls for steady guardrails on {ngan_c}",
-      "nghia": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results then gather in {ma_c}: that is where you collect, and also what you need to look after.",
-      "viec_nen_lam": "Welcome the upside in {ngan_b}, while setting clear time and budget caps on {ngan_c} so your gains stay intact.",
-      "tieu_de_quay_ve": "Momentum from {ngan_a} to {ngan_b} that lands back on {ngan_a}",
-      "nghia_quay_ve": "An opening sparked by {ma_a} brings opportunity to {ma_b}, and the results come back to {ma_a}: the more you gain, the more {ma_a} has to carry.",
-      "viec_nen_lam_quay_ve": "Welcome the upside in {ngan_b}, but set time and energy limits for {ngan_a} in advance so the extra work does not take everything.",
-      "can_cu": "Hua Lu Transferring to Hua Ji (Liang Ruoyu Flying Star lineage — editorial summary): {tu_cung} ({can_dau}) sends Hua Lu ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung}"
+      "tieu_de": "A good run from {ngan_a} to {ngan_b}: set limits on {ngan_c}",
+      "nghia": "A chance that starts in {ma_a} brings opportunity to {ma_b}, and the results then gather in {ma_c}: that is where you collect, and also what you need to look after.",
+      "viec_nen_lam": "Enjoy what comes in through {ngan_b}, and set clear limits on time and money for {ngan_c} so you keep what you gain.",
+      "tieu_de_quay_ve": "A good run from {ngan_a} to {ngan_b} that comes back to {ngan_a}",
+      "nghia_quay_ve": "A chance that starts in {ma_a} brings opportunity to {ma_b}, and the results come back to {ma_a}: the more you gain, the more {ma_a} has to carry.",
+      "viec_nen_lam_quay_ve": "Enjoy what comes in through {ngan_b}, but decide in advance how much time and energy goes to {ngan_a}, so the extra work doesn't take over.",
+      "can_cu": "Hua Lu Transferring to Hua Ji (Liang Ruoyu flying-star school — our summary): {tu_cung} ({can_dau}) sends Hua Lu ({sao_dau}) to {qua_cung} ({can_chuyen}), which transfers Hua Ji ({sao_chuyen}) to {den_cung}"
     }
   },
   "source": {

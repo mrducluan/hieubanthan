@@ -59,11 +59,11 @@
   {
    "ten": "Four-seasons pattern",
    "y": "The book says: spring suits a blue-green hue, summer red, autumn white, and among the four seasons black suits winter; red in autumn, yellow in winter, white in spring, or black in summer is unfavorable. If the color of your hand changes oddly for a long time, see a doctor.",
-   "ham_y": "Take care when your palm stays an unusual color for a long time. That is a question for a doctor, not for fortune-telling.",
+   "ham_y": "If your palm stays an unusual color for a long time, that is a question for a doctor, not for palm reading.",
    "viec": "If your palm stays yellow, bluish, or pale for several weeks, get a general checkup."
   },
   {
-   "ten": "Ranking-scholar pattern",
+   "ten": "Prime-minister pattern",
    "y": "A line rising from the Qian mount (the base of the palm on the little-finger side), shaped like a jade lute pinched at the waist. The book praises a kind, gentle person, good with words, trusted by those above."
   },
   {
@@ -137,8 +137,8 @@
    "y": "Lines like layered brush strokes. The book praises someone of outstanding writing and virtue who succeeds when the time is right and has deep good fortune."
   },
   {
-   "ten": "Self-making pattern",
-   "y": "A self-making line together with a seal-shaped mark. The book reads it as someone with a dignified bearing and strong presence who later rises to prominence."
+   "ten": "Self-made pattern",
+   "y": "A self-made line together with a seal-shaped mark. The book reads it as someone with a dignified bearing and strong presence who later rises to prominence."
   },
   {
    "ten": "Jade-well pattern",
@@ -180,7 +180,7 @@
   },
   {
    "ten": "Heavenly-joy pattern",
-   "y": "A self-making line together with a heavenly-joy pattern. The book reads it as someone with many joys all their life, whose affairs turn out well."
+   "y": "A self-made line together with a heavenly-joy pattern. The book reads it as someone with many joys all their life, whose affairs turn out well."
   },
   {
    "ten": "River-character pattern",
@@ -195,7 +195,7 @@
   {
    "ten": "Three-powers pattern",
    "y": "The book says: when the three main lines are clear, fortune stays steady all life, and both life and wealth have strength; a single line cutting across them is enough to lose that advantage.",
-   "ham_y": "The book notes that when another line cuts across these three, things run less smoothly. Pay attention to keeping a steady rhythm, and don't let one big event throw everything off.",
+   "ham_y": "The book notes that when another line cuts across these three, things run less smoothly. Keep a steady rhythm, and don't let one big event throw everything off.",
    "viec": "When a big decision is coming, write down the gains and losses, then wait a day before deciding."
   },
   {
@@ -205,7 +205,7 @@
   {
    "ten": "Pattern in the Li palace",
    "y": "The book says: tangled, crossing lines on the Li mount mean much hardship and running about; a full Kan mount means a good old age; if all eight mounts are too full, it is the sign of a lonely, humble life; the three mounts need to be thick for honor and office.",
-   "ham_y": "Take care when things get tangled: reset your priorities before taking on more.",
+   "ham_y": "When things get tangled, reset your priorities before taking on more.",
    "viec": "Each morning, pick three main tasks for the day. Take on new work only after those three are done."
   },
   {
@@ -216,7 +216,7 @@
   },
   {
    "ten": "Milky Way pattern",
-   "y": "The book says: when the Milky Way pattern breaks into pieces across the heaven line, it clashes with the wife and points to a second marriage. The book advises paying more attention to the wife's health and caring for it. When the Zhen and Kan mounts have tangled, broken lines, it is not suited to keeping the family trade; better to build your own.",
+   "y": "The book says: when the Milky Way pattern breaks into pieces across the heaven line, it clashes with the wife and points to a second marriage. The takeaway: look after your partner's health. When the Zhen and Kan mounts have tangled, broken lines, it is not suited to keeping the family trade; better to build your own.",
    "ham_y": "Set aside regular time for your partner, and talk openly when something comes up.",
    "viec": "Once a week, spend an evening just the two of you, phones away."
   },
@@ -247,7 +247,7 @@
   {
    "ten": "Mountain-dweller pattern",
    "y": "The book says: a slanted line standing in the body area is called the mountain-dweller pattern; the person loves both quiet and fun, and in old age the heart is still restless, most regretting a love debt not yet settled.",
-   "ham_y": "Take care to bring unfinished matters of the heart to a clear close.",
+   "ham_y": "Bring unfinished matters of the heart to a clear close.",
    "viec": "Write down one old matter that still weighs on you, and decide how to close it."
   },
   {
@@ -266,9 +266,9 @@
   },
   {
    "ten": "Tangled-flower pattern",
-   "y": "The book says: when a tangled flower pattern grows by the body area, the person likes luxury, is easily drawn to passing romances, and chases beauty while neglecting family.",
+   "y": "The book says: when a tangled flower pattern grows by the body area, the person likes luxury, is easily drawn to passing romances, and chases good looks while neglecting family.",
    "ham_y": "Spend most of your free time with your family.",
-   "viec": "Set one fixed evening each week to eat together as a family."
+   "viec": "Set one fixed evening each week to eat with your family, or the people you call family."
   },
   {
    "ten": "Willow-leaf pattern",
@@ -279,7 +279,7 @@
   {
    "ten": "Flower-and-wine pattern",
    "y": "The book says: when the flower-and-wine pattern grows toward the center of the palm, the person spends life drunk in pleasure spots, free-living, spending without saving, all for the sake of young lovers.",
-   "ham_y": "Pay attention to drinking and keep some savings.",
+   "ham_y": "Keep an eye on your drinking, and keep some savings.",
    "viec": "Set up an automatic transfer of part of your pay to a savings account on payday."
   },
   {
@@ -291,7 +291,7 @@
   {
    "ten": "Flower-and-willow pattern",
    "y": "The book says: with the flower-and-willow pattern, the person does not worry, lives a carefree life, loves fine things and pleasure, and gets up only when the sun is high.",
-   "ham_y": "Pay attention to keeping regular hours, especially in the morning.",
+   "ham_y": "Try to keep regular hours, especially in the morning.",
    "viec": "This week, set a fixed bedtime and get up at the same time every day."
   },
   {
@@ -309,7 +309,7 @@
   {
    "ten": "Midlife peach-blossom pattern",
    "y": "The book says: with the peach-blossom pattern, feelings go astray and pleasure spots feel like home; when middle age reaches this stage, the heart still longs for a flower in dreams.",
-   "ham_y": "Take care to look after your family in middle age.",
+   "ham_y": "In middle age, look after your family life.",
    "viec": "Set one shared family goal for this year and work on it together."
   },
   {
@@ -322,42 +322,42 @@
    "ten": "Single-layer pattern",
    "y": "The book says: when the spouse palace has only one layer of lines, there is little support from spouse, children, or siblings; with two lines and four strokes, the descendants do well later on.",
    "ham_y": "Take the first step in nurturing family relationships.",
-   "viec": "Call your siblings and close relatives once a month to check in."
+   "viec": "Call your siblings or close relatives once a month to check in."
   },
   {
    "ten": "Leading-heart pattern",
-   "y": "The book says: when the heaven line branches and turns toward the middle finger, it is called the leading-heart pattern, a happy sign; if a line also cuts between two fingers, it clashes with the father in childhood, leaving no one to lean on. The book advises paying more attention to the father's health and caring for it.",
+   "y": "The book says: when the heaven line branches and turns toward the middle finger, it is called the leading-heart pattern, a happy sign; if a line also cuts between two fingers, it clashes with the father in childhood, leaving no one to lean on. The takeaway: look after your father's health.",
    "ham_y": "Make time for your father and ask after his health.",
-   "viec": "If your father is well, take him for a checkup this year."
+   "viec": "If your father is living, take him for a checkup this year."
   },
   {
    "ten": "Pattern about the mother",
-   "y": "The book says: a breaking line in the Great Yin area is linked to the birth mother; if the child is adopted into another family it is milder, but living with the birth mother it cannot be avoided. The book advises paying more attention to the mother's health and caring for it.",
+   "y": "The book says: a breaking line in the Great Yin area is linked to the birth mother; if the child is adopted into another family it is milder, but living with the birth mother it cannot be avoided. The takeaway: look after your mother's health.",
    "ham_y": "Stay close to your mother and look after her more.",
-   "viec": "Take your mother for regular checkups and call her often."
+   "viec": "If your mother is living, encourage regular checkups and call her often."
   },
   {
    "ten": "Following-along pattern",
-   "y": "The book says: this pattern is called following along; losing the father's support early without feeling sorrow, then following the mother when she remarries and taking another man as foster father. The book advises paying more attention to the father's health and caring for it.",
+   "y": "The book says: this pattern is called following along; losing the father's support early without feeling sorrow, then following the mother when she remarries and taking another man as foster father. The takeaway: look after your father's health.",
    "ham_y": "Value and stay in touch with the people who raised you.",
    "viec": "Send a thank-you or pay a visit to someone who once cared for you."
   },
   {
    "ten": "Grasping-heart pattern",
    "y": "The book says: when the heaven line scatters, the person is greedy, likes small gains, plans shallowly, is hard to read face to face, and tends to cheat in other people's affairs.",
-   "ham_y": "Pay attention to keeping your word, especially in money matters with others.",
+   "ham_y": "Keep your word, especially in money matters with others.",
    "viec": "For every money agreement, write it down clearly and do exactly what you promised."
   },
   {
    "ten": "Moon-corner pattern",
    "y": "The book says: a yin line in the moon corner growing from the Dui mount means often receiving money from women all life; even good things need restraint, so you don't get caught in lawsuits over romance.",
    "ham_y": "The book advises keeping relationships within limits to stay clear of legal disputes.",
-   "viec": "In money matters with someone of the opposite sex, put everything in writing."
+   "viec": "When money and a relationship mix, put everything in writing."
   },
   {
    "ten": "Crisscross pattern",
    "y": "The book says: crisscross lines in the hand are called the ruin mark, scattering family wealth, harming relatives, always lacking wherever one goes; one must also guard against danger. The book advises care when traveling and when doing dangerous work.",
-   "ham_y": "Take care to hold on to money, keep peace with relatives, and be careful in dangerous places.",
+   "ham_y": "Hold on to your money, keep the peace with relatives, and be careful in dangerous places.",
    "viec": "Build an emergency fund and avoid unnecessary risks."
   },
   {
@@ -368,14 +368,14 @@
   },
   {
    "ten": "Pattern encroaching on spouse and children",
-   "y": "The book says: when the three-harm pattern encroaches on the spouse-and-children palace, harm later comes to wife and children, leaving only tears. The book advises paying more attention to the health of wife and children and caring for it; if the clash is seen, it eases later and one need not sleep alone in middle age.",
+   "y": "The book says: when the three-harm pattern encroaches on the spouse-and-children palace, harm later comes to wife and children, leaving only tears. The takeaway: look after the health of your partner and children; if the clash is seen, it eases later and one need not sleep alone in middle age.",
    "ham_y": "Nurture your family and look after your loved ones' health.",
    "viec": "Spend one evening a week with the whole family, and take loved ones for regular checkups."
   },
   {
    "ten": "Vermilion-bird pattern",
    "y": "The book says: when the vermilion-bird pattern grows toward the center of the palm, the person is often caught up in legal disputes all life; with a righteousness pattern alongside it is milder, and worst of all is when both ends of the line open like a mouth.",
-   "ham_y": "Pay attention to what you say and to your paperwork; for disputes, consult a lawyer.",
+   "ham_y": "Mind what you say and what you sign; for disputes, consult a lawyer.",
    "viec": "Read everything carefully before you sign, keep copies, and avoid arguing online."
   },
   {
@@ -400,7 +400,7 @@
     "ten": "Fingers"
    }
   ],
-  "cau_khung": "These are records from old times, to read for reference, not a personal prediction for you.",
+  "cau_khung": "These are old records, shared for reference, not a personal prediction for you.",
   "diem": [
    {
     "ten": "Mount below the middle finger (Li palace)",
@@ -584,7 +584,7 @@
   "ngon_ngan": [
    {
     "y": "The book says: a long palm with short fingers quietly makes others dislike you without your noticing.",
-    "ham_y": "Pay attention to how you speak and how you ask others for help.",
+    "ham_y": "Notice how you come across when you speak and when you ask others for help.",
     "viec": "Before asking someone for help, explain clearly why you need it, and thank them when it's done."
    }
   ],
@@ -611,7 +611,7 @@
   "ap_ut_dai": [
    {
     "y": "The book says: a long fourth finger marks someone petty, not very generous, with little patience for hassle.",
-    "ham_y": "Pay attention to keeping a patient pace with work that takes a long time.",
+    "ham_y": "Keep a patient pace with work that takes a long time.",
     "viec": "Break long tasks into small stages and set a weekly checkpoint instead of cramming and then dropping them."
    }
   ]
@@ -647,14 +647,14 @@
     "trung": [
      {
       "y": "The book says: when the Li mount is broken or hollow, honor and success do not last.",
-      "ham_y": "Pay attention to making your work results last rather than chasing short-lived fame.",
+      "ham_y": "Build results that last rather than chasing short-lived fame.",
       "viec": "Each quarter, write down what you accomplished and one skill to learn next."
      }
     ],
     "van_cat": [
      {
       "y": "The book says: when the Li mount is broken or hollow, honor and success do not last.",
-      "ham_y": "Pay attention to making your work results last rather than chasing short-lived fame.",
+      "ham_y": "Build results that last rather than chasing short-lived fame.",
       "viec": "Each quarter, write down what you accomplished and one skill to learn next."
      }
     ]
@@ -683,9 +683,9 @@
    "sach": {
     "van_cat": [
      {
-      "y": "The old book mentions: tangled lines on the Kun mount point to harm coming to sons, worry for the mother, and separation. Its implication, per old records: pay more attention to the health of your mother and children and care for it.",
+      "y": "The old book mentions: tangled lines on the Kun mount point to harm coming to sons, worry for the mother, and separation. What the old record implies: look after the health of your mother and children.",
       "ham_y": "What the old writers wanted to say: look after your mother's health and your children's.",
-      "viec": "Take your mother for regular checkups, and spend time talking with your children every day."
+      "viec": "If these people are in your life: encourage your mother to have regular checkups, and talk with your children every day."
      }
     ]
    }
@@ -718,16 +718,16 @@
     ],
     "trung": [
      {
-      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. Its implication, per old records: pay more attention to the health of your children and the people who work with you, and care for children closely while they are small.",
+      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. What the old record implies: look after the health of your children and the people who work with you, and keep a close eye on children while they are small.",
       "ham_y": "What the old writers wanted to say: look after the health and safety of your children and the people who work with you.",
-      "viec": "Take your children for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
+      "viec": "If you have children, take them for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
      }
     ],
     "van_cat": [
      {
-      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. Its implication, per old records: pay more attention to the health of your children and the people who work with you, and care for children closely while they are small.",
+      "y": "The old book mentions: a low, hollow Dui mount with broken-looking lines means children and helpers are hard to keep. What the old record implies: look after the health of your children and the people who work with you, and keep a close eye on children while they are small.",
       "ham_y": "What the old writers wanted to say: look after the health and safety of your children and the people who work with you.",
-      "viec": "Take your children for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
+      "viec": "If you have children, take them for regular checkups; if your workplace involves heavy work, make sure everyone has proper safety gear."
      }
     ]
    }
@@ -789,14 +789,14 @@
     "trung": [
      {
       "y": "The old book notes: a hollow Kan mount with scattered crossing lines points to rough times; it advises care when traveling and doing dangerous work, especially near water.",
-      "ham_y": "Pay attention to safety on and near water, and keep your finances steady in case of upheaval.",
+      "ham_y": "Be careful on and near water, and keep your finances steady in case of upheaval.",
       "viec": "Wear a life jacket on boats and when swimming; set aside an emergency fund that covers three months of living costs."
      }
     ],
     "van_cat": [
      {
-      "y": "The old book mentions: a hollow Kan mount with scattered crossing lines points to rough times and mishaps on the water. Its implication, per old records: take care when traveling and when doing dangerous work, especially near water.",
-      "ham_y": "Pay attention to safety on and near water, and keep your finances steady in case of upheaval.",
+      "y": "The old book mentions: a hollow Kan mount with scattered crossing lines points to rough times and mishaps on the water. What the old record implies: be careful when traveling and doing dangerous work, especially near water.",
+      "ham_y": "Be careful on and near water, and keep your finances steady in case of upheaval.",
       "viec": "Wear a life jacket on boats and when swimming; set aside an emergency fund that covers three months of living costs."
      }
     ]
@@ -826,13 +826,13 @@
     "van_cat": [
      {
       "y": "The book says: a checkerboard pattern on the Gen mount means sorrow in many directions even when nothing is actually wrong.",
-      "ham_y": "Pay attention to the times you worry more than you need to.",
+      "ham_y": "Notice the times you worry more than you need to.",
       "viec": "When worry comes, write down three things you can do today, then do the first one."
      },
      {
       "y": "The book says: lines like flying needles on the Gen mount mean few siblings; even with many, they end up living apart in different places.",
-      "ham_y": "What the old writers wanted to say: ties between siblings need to be kept in touch.",
-      "viec": "Schedule a call or a visit with your siblings once a month."
+      "ham_y": "What the old writers wanted to say: ties between siblings need tending.",
+      "viec": "If you have siblings, schedule a call or a visit with them once a month."
      }
     ]
    }
@@ -865,7 +865,7 @@
     ],
     "trung": [
      {
-      "y": "The old book mentions: a low, hollow Zhen mount clashes with the wife. Its implication, per old records: pay more attention to the wife's health and care for it.",
+      "y": "The old book mentions: a low, hollow Zhen mount clashes with the wife (the old books were written for men). What the old record implies: look after your partner's health.",
       "ham_y": "What the old writers wanted to say: look after your partner's health and feelings.",
       "viec": "Each week, set aside an evening just for the two of you and ask about each other's week."
      }
@@ -901,14 +901,14 @@
     "trung": [
      {
       "y": "The book says: a low, hollow Xun mount with broken lines means that even with wealth and status, life is turned upside down, unsteady, and hard to keep calm in.",
-      "ham_y": "Pay attention to keeping steady when money goes up and down.",
+      "ham_y": "Try to stay steady when money goes up and down.",
       "viec": "Before any large expense, sleep on it before deciding."
      }
     ],
     "van_cat": [
      {
       "y": "The book says: a low, hollow Xun mount with broken lines means that even with wealth and status, life is turned upside down, unsteady, and hard to keep calm in.",
-      "ham_y": "Pay attention to keeping steady when money goes up and down.",
+      "ham_y": "Try to stay steady when money goes up and down.",
       "viec": "Before any large expense, sleep on it before deciding."
      }
     ]
@@ -943,7 +943,7 @@
     "phang": [
      {
       "y": "The book says: thin flesh on all four sides of the palm with a flat center means poverty.",
-      "ham_y": "Pay attention to holding on to money: spend according to a plan.",
+      "ham_y": "Hold on to your money: spend according to a plan.",
       "viec": "Each month, move part of your income into a savings account as soon as you get paid."
      }
     ],
@@ -978,7 +978,7 @@
      "dut": [
       {
        "y": "The book says: however fine the lines, if they have long been broken, it is a sign of shortfall, and work does not get finished.",
-       "ham_y": "Pay attention to seeing things through: split big tasks into small steps and follow each one to the end.",
+       "ham_y": "See things through: split big tasks into small steps and follow each one to the end.",
        "viec": "Pick one unfinished task, write down the three remaining steps, and do the first one this week."
       }
      ]
@@ -1003,7 +1003,7 @@
      "nong": [
       {
        "y": "The book says: coarse, shallow lines are a humble sign, and such a person is easily taken lightly.",
-       "ham_y": "Pay attention to building steady work habits. Your lines don't change, but your habits can.",
+       "ham_y": "Build steady work habits. You cannot redraw your lines, but you can change your habits.",
        "viec": "Keep one small daily habit (read 10 pages, walk 20 minutes) for 30 days."
       }
      ]
@@ -1031,7 +1031,7 @@
      "tan_ke_ngon": [
       {
        "y": "The book says: tangled lines spreading into the gaps between fingers mean everything gets scattered.",
-       "ham_y": "Pay attention to putting your energy into fewer things, and finish one before starting another.",
+       "ham_y": "Put your energy into fewer things, and finish one before starting another.",
        "viec": "List everything you're juggling and pick the two most important for this month."
       }
      ]
@@ -1070,7 +1070,7 @@
       },
       {
        "y": "The book says: tangled lines like chop marks mean a life of poverty and hardship.",
-       "ham_y": "Pay attention to keeping your finances steady: the two sections of the book contradict each other, and what you can control is how you spend.",
+       "ham_y": "The two sections of the book contradict each other here. What you can control is how you spend, so keep your finances steady.",
        "viec": "Track your spending for 30 days and cut one unnecessary expense."
       }
      ]

@@ -221,7 +221,7 @@ export function loiSolarReturn(
   if (Number.isNaN(t.getTime())) return "";
   const vnMay = !tz || tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon";
   const fmtEn = (d: Date) => {
-    const o = (z: string) => new Intl.DateTimeFormat("en-GB", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
+    const o = (z: string) => new Intl.DateTimeFormat("en-US", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
     return tz ? `${o(tz)} (your local time; ${o("UTC")} UTC)` : `${o("UTC")} UTC`;
   };
   const fmtViTz = (d: Date, z: string) => {
@@ -313,6 +313,9 @@ export function KhungChiemTinh() {
   const [vaoSyn, setVaoSyn] = useState<{ a: NguoiThe; b: NguoiThe } | null>(null);
 
   useEffect(() => { if (window.location.hash === "#hop-doi") setTab("hop_doi"); }, []);
+  // Máy chậm: gõ ngày / giờ trước khi trang chạy xong thì giá trị bị xoá im lặng, nút "Lập bản đồ" tắt mãi → khoá ô tới lúc sẵn sàng.
+  const [sanSang, setSanSang] = useState(false);
+  useEffect(() => setSanSang(true), []);
   // Gate 1: bắt đầu đọc khi bản đồ sao hiện; "đọc xong" + góp ý + lối đi tiếp ở cuối khung (CuoiBaiDoc).
   useBatDauDoc("chiem_tinh", Boolean(kq?.hanh_tinh));
 
@@ -519,6 +522,7 @@ export function KhungChiemTinh() {
               id="ct-ngay-sinh"
               data-testid="ct-ngay-sinh"
               type="date"
+              disabled={!sanSang}
               value={ngaySinh}
               onChange={(e) => setNgaySinh(e.target.value)}
               required
@@ -531,6 +535,7 @@ export function KhungChiemTinh() {
               id="ct-gio-sinh"
               data-testid="ct-gio-sinh"
               type="time"
+              disabled={!sanSang}
               value={gioSinh}
               onChange={(e) => setGioSinh(e.target.value)}
               aria-describedby="ct-gio-goi-y"
@@ -977,7 +982,7 @@ export function KhungChiemTinh() {
                           <div>
                             <p className="font-medium text-fg">{t.doc.tieu_de}</p>
                             <p className="mt-1 leading-relaxed text-fg-muted">{t.doc.tom_tat}</p>
-                            <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
+                            <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} ten={`${t.ten_transit} ${t.ten_loai} ${t.ten_natal}`} viec={t.doc.viec_ung_dung} />
                           </div>
                           <div>
                             <HaiVe sang={t.doc.diem_sang} y={t.doc.nen_de_y} en={en} />
@@ -987,7 +992,7 @@ export function KhungChiemTinh() {
                       ) : (
                         <>
                           <p className="mt-1 leading-relaxed text-fg-muted">{t.cach_doc}</p>
-                          <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} />
+                          <ThoiDiemTransit khung={t.khung} giaiDoan={t.giai_doan} noiDienRa={t.noi_dien_ra} en={en} ten={`${t.ten_transit} ${t.ten_loai} ${t.ten_natal}`} viec={t.cach_doc} />
                         </>
                       )}
                     </li>

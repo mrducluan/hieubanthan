@@ -75,13 +75,14 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
   const c = useChuChung();
   const baoLuu = useBaoLuu();
   const { c: t, qh } = useTenNT();
+  const en = useNgonNgu().ngonNgu === "en";
   const [ten, setTen] = useState("");
   const [quanHe, setQuanHe] = useState<MaQuanHe>("gia_dinh");
   const [lich, setLich] = useState<"duong" | "am">("duong");
   const [ngay, setNgay] = useState(""); const [thang, setThang] = useState(""); const [nam, setNam] = useState("");
   const [nhuan, setNhuan] = useState(false);
   const [gio, setGio] = useState(""); const [khongBietGio, setKhongBietGio] = useState(false);
-  const [gioiTinh, setGioiTinh] = useState(""); const [noiSinh, setNoiSinh] = useState(""); const [vung, setVung] = useState("");
+  const [gioiTinh, setGioiTinh] = useState(""); const [noiSinh, setNoiSinh] = useState(en ? NUOC_NGOAI : ""); const [vung, setVung] = useState("");
   const [muiGio, setMuiGio] = useState("");
   const [dongY, setDongY] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
@@ -93,6 +94,7 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
     if (!dongY) return setLoi(c("nguoi_than.chua_dong_y"));
     if (!khongBietGio && !gio) return setLoi(t("nt.loi_gio"));
     if (!gioiTinh || !noiSinh) return setLoi(t("nt.loi_gioi"));
+    if (en && noiSinh === NUOC_NGOAI && !muiGio) return setLoi(t("nt.loi_thanh_pho"));
     const vao: NguoiThanVao = {
       ten_goi: ten, quan_he: quanHe, lich_nhap: lich, ngay: Number(ngay), thang: Number(thang), nam: Number(nam),
       ...(lich === "am" && nhuan ? { am_nhuan: true } : {}),

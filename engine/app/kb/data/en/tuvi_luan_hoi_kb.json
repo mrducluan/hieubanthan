@@ -2,13 +2,13 @@
   "_trang_thai": "bien_tap",
   "_duyet_en": "Biên tập viên bản xứ (AI agent) đọc, sửa, duyệt thay chủ dự án 2026-12-09 — đối chiếu từng khoá với bản Việt",
   "_nguon": "LH-1 (2026-11-17): the 'Questions answered' layer of the Zi Wei life reading (English overlay). Rewritten by the editors from how the Zi Wei Dou Shu Quan Shu (book 3) and the Vietnamese Southern school read the Spouse, Parents, Children, Siblings, Friends, Travel, Career and Wealth palaces; folk customs follow Vietnamese oral tradition. Draft, awaiting expert review.",
-  "ghi_chu_dan_gian": "These are folk customs, not part of the chart calculation. Whether to follow them is up to your family. You don't need to buy anything, and they don't replace the practical steps above.",
-  "ghi_chu_thang": "This is the pattern of your chart as the old masters read it, not something already decided. People with the same pattern who see it coming and change their habits often end up on a different road.",
+  "ghi_chu_dan_gian": "These are Vietnamese folk customs, shared here for interest. They are not part of the chart calculation and there is no need to follow them or buy anything; the practical steps above are what count.",
+  "ghi_chu_thang": "This is a pattern as the old masters read it, not something already decided. People with the same pattern who see it coming and change their habits often end up on a different road.",
   "vai": {
     "phoi_ngau": {
-      "ten": "Your spouse",
-      "ten_nam": "Your wife",
-      "ten_nu": "Your husband",
+      "ten": "Your partner",
+      "ten_nam": "Your partner",
+      "ten_nu": "Your partner",
       "goi": "your partner"
     },
     "cha_me": {
@@ -378,7 +378,7 @@
       },
       "sat": {
         "y": "sudden flare-ups and harsh words come between you",
-        "lam": "Make it a rule: no big decisions and no final words while you're angry; sleep on it first."
+        "lam": "Make it a rule: no big decisions and no last words while you're angry; sleep on it first."
       },
       "ham": {
         "y": "your partner can go off course under pressure",
@@ -386,14 +386,14 @@
       },
       "cham": {
         "y": "love comes late, and the early stretch is often rocky",
-        "lam": "Don't marry just because of your age. Date long enough to see how your partner handles one real fight and one tight money stretch."
+        "lam": "Don't rush into marriage because of your age. Give it long enough to see how your partner handles one real argument and one tight stretch with money."
       },
       "co_qua": {
         "y": "you can feel lonely even when you're with someone",
         "lam": "Keep one thing you do together regularly, even something small like dinner; don't let each of you drift into your own world."
       },
       "dao": {
-        "y": "you're attractive, and many people notice you",
+        "y": "you have charm, and many people notice you",
         "lam": "Set clear boundaries with others from the start: if you couldn't tell your partner about it, don't do it."
       }
     },
@@ -602,85 +602,85 @@
     "nam": "In {nam}, go slow on {mang}. {viec}",
     "nam_thuan": "In {nam}, the timing favors {mang}. {viec}",
     "hai_lan_do": "Your marriage pattern is prone to falling apart the first time: avoid marrying young, marrying in a hurry, or marrying because of family pressure.",
-    "muon_moi_ben": "With this chart, avoid marrying before the two of you have been through one hard time together.",
-    "phia_ban": "You attract the opposite sex: times when the two of you are apart or angry with each other are when you're most likely to slip.",
-    "phia_nguoi_ay": "Your partner attracts the opposite sex: avoid long stretches apart, living separate lives in separate places.",
-    "ca_hai": "You both attract outsiders: this marriage needs clear agreements on boundaries from the very start.",
+    "muon_moi_ben": "With this chart, it is better not to marry until the two of you have come through one hard time together.",
+    "phia_ban": "You draw romantic attention easily: be most careful when the two of you are apart or angry with each other.",
+    "phia_nguoi_ay": "Your partner draws romantic attention easily: avoid long stretches apart, living separate lives in separate places.",
+    "ca_hai": "You both draw romantic attention easily: agree clearly on boundaries from the very start.",
     "giu_kem": "Your money tends to go out faster than it comes in: avoid borrowing in your name for others, co-signing loans, and anything promising high returns.",
     "can_giay_to": "Doing business with others without paperwork is where you can easily lose both the money and the friendship.",
-    "thi_phi": "Out in the world you easily run into gossip: avoid talking about people who aren't there, and never sign on someone else's behalf.",
+    "thi_phi": "Out in the world you run into gossip easily: avoid talking about people who aren't there, and never sign on someone else's behalf.",
     "nen_o_gan": "Building a life far from home is harder for you than staying close: if you do go, have emergency savings and a way back.",
-    "it_duyen_gan": "Living with your parents long-term tends to cause friction: living nearby but in your own home usually goes more smoothly."
+    "it_duyen_gan": "Sharing a home with parents long-term tends to cause friction: living nearby but in your own place usually goes more smoothly."
   },
   "dan_gian": {
     "tinh_cam": [
       {
         "ma": "truoc_cuoi",
-        "loi": "Before a wedding, many families compare the couple's ages, choose an auspicious date, and avoid the bride's Kim Lau year."
+        "loi": "Before a wedding, many Vietnamese families compare the couple's ages, choose an auspicious date, and avoid the bride's \"Kim Lau\" year (ages that custom considers awkward for marrying)."
       },
       {
         "ma": "cuoi_muon",
-        "loi": "For people whose love comes late, grandparents often advise marrying after 28 or 30 so the marriage lasts."
+        "loi": "In Vietnam, when love comes late, grandparents often advise marrying after 28 or 30 so the marriage lasts."
       },
       {
         "ma": "hai_le",
-        "loi": "Some places keep a custom of holding the wedding twice with the same person, a small ceremony first and the main one later, so the 'two marriages' pattern is fulfilled."
+        "loi": "Some places in Vietnam keep a custom of holding the wedding twice with the same person, a small ceremony first and the main one later, so the 'two marriages' pattern is fulfilled."
       },
       {
         "ma": "cau_duyen",
-        "loi": "Many people visit a temple or pagoda early in the year to pray for a good match; treat it as a chance to remind yourself to stay open."
+        "loi": "Many people in Vietnam visit a temple or pagoda early in the year to pray for a good match; treat it as a chance to remind yourself to stay open."
       }
     ],
     "gia_dinh": [
       {
         "ma": "gio_chap",
-        "loi": "Death anniversaries and Lunar New Year bring the whole family together; many families take turns hosting the anniversaries each year so no one carries it alone."
+        "loi": "In Vietnam, Lunar New Year and the yearly memorial meals for grandparents and ancestors bring the whole family together; many families take turns hosting so no one carries it alone."
       },
       {
         "ma": "ban_khoan",
-        "loi": "When a child is hard to raise and often sick, many families hold a ceremony to 'entrust' the child to a pagoda until age twelve, or ask someone with a 'lucky touch' to be the child's godparent."
+        "loi": "In Vietnam, when a small child is often sick or hard to settle, many families hold a ceremony to 'entrust' the child to a pagoda until age twelve, or ask someone with a 'lucky touch' to be the child's godparent."
       },
       {
         "ma": "cha_me_nuoi",
-        "loi": "When a child doesn't do well living close to the parents, folk custom has the child take adoptive godparents, or call the parents 'uncle' and 'aunt' instead."
+        "loi": "Vietnamese custom has an old remedy for children and parents who clash: the child is given godparents, or calls the parents 'uncle' and 'aunt' instead."
       }
     ],
     "su_nghiep": [
       {
         "ma": "ngay_tot",
-        "loi": "For starting a new job, opening a business, or signing a big deal, many people choose an auspicious day and a good hour."
+        "loi": "In Vietnam, many people choose an auspicious day and hour to start a new job, open a business or sign a big deal."
       },
       {
         "ma": "ban_lam_viec",
-        "loi": "Set your desk facing one of the four directions that suit your birth year."
+        "loi": "Another custom is to set your desk facing one of the four directions that suit your birth year."
       },
       {
         "ma": "gio_to",
-        "loi": "People who stay in one trade for many years often mark the yearly day honoring the trade's founder, as a time to look back on their skills."
+        "loi": "In Vietnam, many trades keep a yearly day honoring the founder of the craft, a time to look back on one's skills."
       }
     ],
     "tien_bac": [
       {
         "ma": "than_tai",
-        "loi": "Shopkeepers keep the custom of honoring the God of Wealth on the 10th day of the first lunar month and burning incense on the 1st and 15th of each lunar month."
+        "loi": "Vietnamese shopkeepers honor the God of Wealth on the 10th day of the first lunar month and light incense on the 1st and 15th of each lunar month."
       },
       {
         "ma": "xong_dat",
-        "loi": "At the start of the year, choose someone whose age suits the household to be the first visitor (xong dat) and the first customer."
+        "loi": "At Vietnamese New Year, families choose someone whose birth year suits the household to be the first visitor through the door (xong dat); shops do the same with the first customer."
       },
       {
         "ma": "dang_sao",
-        "loi": "In your own zodiac year or a difficult year, folk custom avoids lending money and starting big ventures; many families hold a star-offering ceremony (dang sao) early in the year."
+        "loi": "In a zodiac year or a difficult year, Vietnamese custom avoids lending money and starting big ventures; many families hold a star-offering ceremony (dang sao) early in the year."
       }
     ],
     "quan_he": [
       {
         "ma": "xuat_hanh",
-        "loi": "Before a long trip, many people choose a day and hour to set out; on the first outing of the new year, they head toward the directions of the Joy God and the Wealth God."
+        "loi": "In Vietnam, many people choose a day and hour to set out on a long trip; on the first outing of the new year, they head toward the directions of the Joy God and the Wealth God."
       },
       {
         "ma": "cau_an",
-        "loi": "When gossip comes up, the old saying goes that one moment of patience brings nine of peace, and many people visit a temple early in the year to pray for peace of mind."
+        "loi": "When gossip comes up, a Vietnamese saying goes that one act of patience brings nine good things, and many people there visit a temple early in the year to pray for peace of mind."
       }
     ]
   },
@@ -692,15 +692,15 @@
       },
       {
         "ma": "nguoi_ay",
-        "cau": "What is my spouse like?"
+        "cau": "What is my partner like?"
       },
       {
         "ma": "ben",
-        "cau": "Will I have one marriage for life, or is it likely to fall apart in divorce?"
+        "cau": "Will I marry once and for life, or could the marriage break down?"
       },
       {
         "ma": "nguoi_thu_ba",
-        "cau": "Is there a risk of an affair or a third person?"
+        "cau": "Could a third person come between us?"
       },
       {
         "ma": "som_muon",
@@ -740,7 +740,7 @@
       },
       {
         "ma": "hoc_hanh",
-        "cau": "How will I do with school and degrees?"
+        "cau": "How will I do with studies and qualifications?"
       },
       {
         "ma": "sep",
@@ -766,11 +766,11 @@
       },
       {
         "ma": "giu_tien",
-        "cau": "Can I hold on to money?"
+        "cau": "Am I good at keeping money?"
       },
       {
         "ma": "cong_danh",
-        "cau": "How will I do with status and position?"
+        "cau": "Will I rise to a title or position?"
       },
       {
         "ma": "kinh_doanh",
@@ -792,7 +792,7 @@
       },
       {
         "ma": "quy_nhan",
-        "cau": "Will I have people who help me, a benefactor?"
+        "cau": "Will there be people who help me along?"
       },
       {
         "ma": "lam_an_chung",
@@ -800,7 +800,7 @@
       },
       {
         "ma": "thi_phi",
-        "cau": "Do I tend to run into gossip or people who play dirty?"
+        "cau": "Do I tend to run into gossip or people who don't play fair?"
       }
     ]
   },
@@ -813,16 +813,16 @@
       },
       "can_bang": {
         "tl": "Moderately happy: some stretches are calm, others take real effort. Whether it works comes down to how you two live together.",
-        "gt": "Your chart doesn't hand you a smooth marriage; what decides it is how the two of you talk to each other day to day."
+        "gt": "The chart doesn't hand you a smooth marriage or a rough one; what decides it is how the two of you talk to each other day to day."
       },
       "can_chu_dong": {
         "tl": "To be blunt: this is a hard area of your chart. Your marriage takes more work than most to stay settled.",
-        "gt": "Hard doesn't mean it will fail. People who know where the trouble spots are tend to choose a spouse more carefully and live together more wisely."
+        "gt": "Hard doesn't mean it will fail. People who know where the trouble spots are tend to choose a partner more carefully and live together more wisely."
       }
     },
     "ben": {
       "mot_moi_ben": {
-        "tl": "Your chart belongs to the 'one lasting marriage' group: few signs of a breakup, and once married you usually stay together for life.",
+        "tl": "Your chart belongs to the 'one lasting marriage' group: few signs of a breakup, and people with this pattern usually stay together.",
         "gt": "What to watch is getting complacent; a marriage lasts because of how you live together, and the chart only gives you a good foundation."
       },
       "ben_neu_vun": {
@@ -830,12 +830,12 @@
         "gt": "There aren't many signs of a breakup; the thing to watch is long silences."
       },
       "muon_moi_ben": {
-        "tl": "To be blunt: your chart has the 'settles only when late' pattern. Marry early or in a rush and it can easily fall apart; marry once you've matured and it tends to last.",
-        "gt": "A first relationship can easily fall short if you move ahead while you're still young and unready; the person who comes along once you've matured is usually the one who stays for the long haul."
+        "tl": "To be blunt: your chart has the 'settles only when late' pattern. Marry early or in a rush and it can easily fall apart; marry once you feel settled in yourself and it tends to last.",
+        "gt": "A first serious relationship may not last if you commit before you are ready; the person who comes along once you know yourself better is usually the one who stays."
       },
       "hai_lan_do": {
         "tl": "To be blunt, the way the old masters read it: your chart belongs to the 'two marriages' group. The first marriage is hard to carry all the way through, especially if you marry young or in a hurry.",
-        "gt": "People with this same pattern who marry later, choose a partner with a clear age gap, and keep talking to each other still stay together into old age."
+        "gt": "People with this same pattern who marry later, choose a partner with a clear age gap, and keep talking to each other often do stay together into old age."
       }
     },
     "nguoi_thu_ba": {
@@ -844,16 +844,16 @@
         "gt": "If anything outside the marriage does happen, it usually comes from long periods apart, not from either person's nature."
       },
       "phia_ban": {
-        "tl": "Yes, and it leans toward your side: you have 'peach blossom' luck, draw attention from the opposite sex, and give in easily. An affair is where this chart is most likely to trip.",
-        "gt": "This helps you socially, but inside a marriage it's something you have to guard against yourself. This is the pattern of your chart, not something already decided."
+        "tl": "There are signs, and they lean toward your side: your chart carries 'Peach Blossom' (charm that draws romantic attention), and you can be easily swayed. This is where the chart asks for the most care.",
+        "gt": "This helps you socially, but inside a marriage it's up to you to keep the boundary. This is a pattern in the chart, not something already decided."
       },
       "phia_nguoi_ay": {
-        "tl": "Yes, and it leans toward your partner's side: your spouse is attractive, gets a lot of attention, and someone can easily come between you.",
+        "tl": "There are signs, and they lean toward your partner's side: they are attractive and get a lot of attention, and someone could come between you.",
         "gt": "It doesn't mean your partner will stray, and it isn't something already decided; it means you two shouldn't spend long periods apart, and you need to be clear about boundaries."
       },
       "ca_hai": {
-        "tl": "Yes, on both sides: you and your partner both attract outsiders. This is the most likely source of trouble in your marriage.",
-        "gt": "Two people with 'peach blossom' luck click well while dating, but once you live together you need clear ground rules. This is the pattern of your chart, not something already decided."
+        "tl": "There are signs on both sides: you and your partner both attract attention. This is the most likely source of trouble in your marriage.",
+        "gt": "Two people with 'Peach Blossom' charm click well while dating, but once you live together you need clear ground rules. This is a pattern in the chart, not something already decided."
       }
     },
     "som_muon": {
@@ -862,11 +862,11 @@
         "gt": "You don't need to wait; when you meet the right person and both families agree, go ahead."
       },
       "muon_thi_ben": {
-        "tl": "A bit rocky at first. You're better off marrying later than your friends, once your work and character have settled.",
-        "gt": "The first one or two relationships are usually how you learn to love; don't count them as failures."
+        "tl": "A bit rocky at first. You do better marrying later than your friends, once your work and your sense of yourself have settled.",
+        "gt": "The first one or two relationships are usually where you learn how you love; don't count them as failures."
       },
       "lan_dan": {
-        "tl": "Yes, it's rocky. Your love life has many twists and usually takes several relationships before it settles; you should marry late.",
+        "tl": "Somewhat rocky. Your love life has its twists and usually takes several relationships before it settles; marrying later suits you.",
         "gt": "It's rocky not because you lack luck in love, but because you and the right person tend to meet at the wrong time."
       }
     },
@@ -877,10 +877,10 @@
       },
       "can_bang": {
         "tl": "You love each other but often disagree. Living close helps, but each side needs some space.",
-        "gt": "You and your parents agree on what to do but often clash over how things are said."
+        "gt": "You and your parents usually agree on what to do but clash over how things are said."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: you're not meant to stay close to your parents. You may leave home early, or if you live near each other, you often clash.",
+        "tl": "To be frank: you and your parents do better with some distance. You may leave home early, or if you live near each other, you often clash.",
         "gt": "Loving from a distance is usually smoother than clashing up close; care for your parents with regular help rather than living under one roof."
       }
     },
@@ -890,12 +890,12 @@
         "gt": "Your children suit you; what they need is room to grow up on their own."
       },
       "can_bang": {
-        "tl": "Children are a middle area: raising them is hard at times and takes patience, but they grow up to be good people.",
+        "tl": "Children are a middling area of your chart: raising them is hard at times and takes patience, but it turns out well.",
         "gt": "You and your children take time to understand each other; the older they get, the closer they come to you."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: children are harder for you than for most. They often come late, or raising them takes a lot of effort and worry.",
-        "gt": "Having children is a matter for doctors and for the two of you; the chart only says this area will need a lot of effort from you."
+        "tl": "To be frank: this area asks more of you than of most people. Children often come late, or raising them takes a lot of effort and worry.",
+        "gt": "Whether to have children is for you and your doctor, not a chart; all the chart says is that this area takes effort."
       }
     },
     "anh_em": {
@@ -904,11 +904,11 @@
         "gt": "Keep money matters fair and square so the bond stays strong."
       },
       "can_bang": {
-        "tl": "Each of you has your own life: you care about each other but rarely lean on each other fully.",
+        "tl": "To a point. You care about each other, but each of you has your own life and you rarely lean on each other fully.",
         "gt": "When something big happens, you're there for each other; day to day, everyone handles their own affairs."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: you can't count on them much. Siblings tend to drift apart or live very different lives, and you usually have to fend for yourself.",
+        "tl": "To be frank: not very much. Siblings tend to drift apart or live very different lives, and you usually look after yourself.",
         "gt": "Don't count on siblings for money; keep the relationship to visits and checking in, and it stays peaceful."
       }
     },
@@ -942,11 +942,11 @@
         "gt": "Whatever you do, keep a share of {viec} in your work; that's where you have the edge over others."
       },
       "can_bang": {
-        "tl": "Outside your field you can make a living, but it's harder to rise far. You need at least part of your work to match your strengths.",
+        "tl": "You can make a living outside your field, but it's harder to rise far. At least part of your work needs to match your strengths.",
         "gt": "No need to quit your current job; ask for, or add yourself, a share of {viec} in what you do now."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: with this chart, working outside your field is the hardest road. Your strength on the career side is limited, so choosing the right work matters even more.",
+        "tl": "With this chart, working outside your field is the hardest road. Your strength on the career side is limited, so choosing the right work matters even more.",
         "gt": "If you're outside your field now, don't switch abruptly: keep learning and move gradually toward {viec}."
       }
     },
@@ -956,12 +956,12 @@
         "gt": "It's worth investing in advanced study or professional certificates; for you, credentials turn into positions."
       },
       "vua": {
-        "tl": "You can do well if you stick with it: you're not the type who learns one thing and knows ten, but what you learn stays with you.",
+        "tl": "You can do well if you stick with it: you may not pick things up in a flash, but what you learn stays with you.",
         "gt": "Choose fewer subjects and learn them thoroughly; one degree or certificate in your field is enough."
       },
       "it": {
         "tl": "You learn more by doing than in a classroom: degrees aren't your strong suit, but your practical skills can go far.",
-        "gt": "Don't feel small about degrees; trade school, learning on the job, and learning from people who've done it before are your path."
+        "gt": "Don't feel bad about not having a degree; trade school, learning on the job, and learning from people who've done it before are your path."
       }
     },
     "sep": {
@@ -974,7 +974,7 @@
         "gt": "You move up through results more than through your relationship with your superiors."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: you don't get along easily with superiors. You tend to get difficult bosses or often disagree with whoever manages you.",
+        "tl": "You don't get along easily with superiors. You tend to get difficult bosses or often disagree with whoever manages you.",
         "gt": "When choosing a job, choose the boss first and the salary second; and always pair disagreement with a proposed solution."
       }
     },
@@ -984,11 +984,11 @@
         "gt": "Do big jobs as a team; alone you're slow, with a team you're fast."
       },
       "can_bang": {
-        "tl": "Coworkers are a middle area: you can work together, but few will stick with you to the end.",
+        "tl": "Coworkers are a middling area: you can work together, but few will stick with you for the long run.",
         "gt": "Keep working relationships fair and clear; don't rely on personal closeness at work."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: this is where you tend to get the short end of the stick. You may run into coworkers or staff who don't give their all, or talk behind your back.",
+        "tl": "To be frank: this is where you tend to lose out. You may run into coworkers or staff who don't pull their weight, or who talk behind your back.",
         "gt": "On important work, keep the main part in your own hands and get things acknowledged in writing; test people on small tasks first."
       }
     },
@@ -998,11 +998,11 @@
         "gt": "In a new place you tend to find people who help; don't shy away from business trips far away or moving to another region."
       },
       "o_gan_di_duoc": {
-        "tl": "Going or staying both work: near or far isn't what decides whether you do well.",
-        "gt": "Choose based on the actual job; the chart neither pushes you away nor holds you back."
+        "tl": "Either works: near or far isn't what decides whether you do well.",
+        "gt": "Choose by the job itself; the chart neither pushes you to go nor holds you back."
       },
       "nen_o_gan": {
-        "tl": "To be blunt: you do better staying closer. Going far out into the world tends to be harder for you and brings clashes.",
+        "tl": "You do better staying closer. Going far out into the world tends to be harder for you and brings clashes.",
         "gt": "If you have to go, choose a place where you know people, and prepare your paperwork and emergency savings carefully."
       }
     },
@@ -1012,25 +1012,25 @@
         "gt": "The pace is fairly steady; what's needed is to keep your good habits and not get complacent."
       },
       "co": {
-        "tl": "Yes. Where you're likely to trip: {y}.",
+        "tl": "There are some. Where you're likely to trip: {y}.",
         "gt": ""
       },
       "it_nam": {
-        "tl": "Little trouble; only {ds} calls for going slow.",
+        "tl": "Little trouble shows up; the time to go slow is {ds}.",
         "gt": "{viec}"
       }
     },
     "giu_tien": {
       "giu_tot": {
-        "tl": "Yes, you can. You're set up to accumulate: the money you earn tends to stay and build into real assets.",
+        "tl": "Yes. You're set up to accumulate: the money you earn tends to stay and build into real assets.",
         "gt": "Gradually turn spare cash into things you hold for the long term, such as property or long-term savings. This is not investment advice."
       },
       "giu_vua": {
-        "tl": "You can hold on to some of it: you won't go short, but it's hard to build up much extra without a plan.",
+        "tl": "Fairly good: you won't go short, but without a plan it's hard to build up much extra.",
         "gt": "Set aside a share of your income automatically the moment it arrives; if you wait to save what's left at the end of the month, there's usually nothing left."
       },
       "giu_kem": {
-        "tl": "To be blunt: you can earn, but you're poor at keeping it. Money slips away through doing favors, haste, or surprise expenses.",
+        "tl": "Earning is fine; keeping it is the hard part. Money slips away through doing favors, haste, or surprise expenses.",
         "gt": "You need someone or something to hold the money for you: a locked term deposit, or a trusted person who signs off on big expenses with you."
       }
     },
@@ -1041,10 +1041,10 @@
       },
       "co_tieng": {
         "tl": "You're more likely to be known in your field than to hold a title: people know you because you're good at what you do.",
-        "gt": "Build your professional name; if titles come, they'll follow your skill."
+        "gt": "Build your professional name; if titles come, they will follow from your skill."
       },
       "thuc_luc": {
-        "tl": "To be blunt: status isn't a strong suit of your chart. You're better off living by your real ability and income than by titles.",
+        "tl": "Titles are not where this chart is strong. You're better off living by your real ability and income.",
         "gt": "Don't spend your energy on titles; put it into work that gets results and brings in money."
       }
     },
@@ -1058,7 +1058,7 @@
         "gt": "Don't quit your salary for a business while the side income is still less than half your pay. This is not investment advice."
       },
       "luong_on_dinh": {
-        "tl": "To be blunt: a steady salary suits you better. Running a business or making big investments is where you're likely to lose.",
+        "tl": "A steady salary suits you better. Running a business or making big investments is where you're likely to lose.",
         "gt": "If you want your money to grow, choose the slow and sure route. This is not investment advice; talk to a qualified professional before putting money in."
       }
     },
@@ -1076,7 +1076,7 @@
         "gt": "Until then the main job is steady saving; things you need, like a home or training, can go ahead whenever you can afford them, so don't sit and wait."
       },
       "ve_sau": {
-        "tl": "Money weighs lightest on you at {ds}, later in life.",
+        "tl": "Money is easiest for you at {ds}, later in life.",
         "gt": "So from now on, protect what you have and settle the large expenses before retirement age."
       }
     },
@@ -1090,7 +1090,7 @@
         "gt": "Share private matters and money matters only with the one or two who've been tested."
       },
       "can_chu_dong": {
-        "tl": "To be blunt: friends can easily take advantage of you or cause you trouble. This is an area to be careful in.",
+        "tl": "Be careful here: friends can easily take advantage of you or cause you trouble.",
         "gt": "Help people within your means; don't put things in your name for others, and don't lend what you can't afford to lose."
       }
     },
@@ -1104,7 +1104,7 @@
         "gt": "The people who help you are few but real; keep those ties by helping them in return."
       },
       "tu_luc": {
-        "tl": "To be blunt: you're the self-made type. Few people lift you up; most of what you have, you make yourself.",
+        "tl": "Not many. You're the self-made type: most of what you have, you make yourself.",
         "gt": "On the plus side, what you have is truly yours and you owe no one; go out and find a mentor instead of waiting for one."
       }
     },
@@ -1118,7 +1118,7 @@
         "gt": "Verbal promises are where things break for you. For legal matters, ask a lawyer."
       },
       "nen_tu_lam": {
-        "tl": "To be blunt: you should work on your own rather than pool money with others. Money put into a shared pot is where you can easily lose both the money and the friendship.",
+        "tl": "Better not: you do best working on your own rather than pooling money with others. Money put into a shared pot is where you can easily lose both the money and the friendship.",
         "gt": "If you need people, hire them or work together job by job; don't share long-term capital."
       }
     },
@@ -1137,7 +1137,7 @@
     "do": "What helps",
     "vuong": "What gets in the way"
   },
-  "nam_hy": "Years with chances to meet someone or marry in the next ten years: {ds}.",
+  "nam_hy": "Good years to meet someone or marry, within the next ten: {ds}.",
   "nam_cham": "Years to go slow: {ds}.",
   "nam_thuan": "Favorable years: {ds}.",
   "quy_nhan_ai": {
@@ -1152,7 +1152,7 @@
     "hy": "chances to meet someone or marry",
     "quyen": "you get to make the calls",
     "khoa": "a good name, things go clearly",
-    "noi": "this area comes to the fore this year",
+    "noi": "this area stands out this year",
     "hai_chieu": "this area has some support, yet it is also a year to watch: go ahead, just slowly"
   },
   "net_them": {
@@ -1222,8 +1222,8 @@
   },
   "hai_mat": [
     {
-      "tl": "You do best as the expert inside an organisation with clear procedures: the task is set, the method is yours.",
-      "gt": "The organisation's structure helps you finish things; when it comes to the craft, keep the final say."
+      "tl": "You do best as the expert inside an organization with clear procedures: the task is set, the method is yours.",
+      "gt": "The organization's structure helps you finish things; when it comes to the craft, keep the final say."
     },
     {
       "tl": "Your skill is the root; money grows fast when you sell that skill to many clients, not when you turn to trading.",
@@ -1238,7 +1238,7 @@
       "gt": "What is yours alone you hold on to well. Set a yearly limit for lending, chipping in and helping out, and stop when you reach it."
     },
     {
-      "tl": "You do best with the final say over your own work, on a small scale or inside an organisation with clear procedures.",
+      "tl": "You do best with the final say over your own work, either on a small scale or inside an organization with clear procedures.",
       "gt": "Running a large team isn't where you're comfortable. Look for a lead role, an expert role with full authority, or your own business with someone else handling management."
     },
     {
@@ -1246,7 +1246,7 @@
       "gt": "Skill comes first and authority follows. A title that takes away all your time for the work itself will wear you down."
     },
     {
-      "tl": "You do well inside an organisation, on specialised work you run yourself with little need to ask permission.",
+      "tl": "You do well inside an organization, on specialized work you run yourself with little need to ask permission.",
       "gt": "With a salary and clear procedures behind you, your skill shows; carrying all the risk and the management yourself costs more than it returns."
     },
     {
@@ -1327,11 +1327,11 @@
     "Liêm Trinh": "work with rules and competition: administration, engineering, design, tenders",
     "Thiên Phủ": "keeping and running things: accounts, stock, property, operations; your money grows by being kept, not by risk",
     "Thái Âm": "careful work that builds up slowly: homes, care, beauty, bookkeeping",
-    "Tham Lang": "socialising, sales, entertainment and beauty; one contact leads to the next",
+    "Tham Lang": "socializing, sales, entertainment and beauty; one contact leads to the next",
     "Cự Môn": "your words: advising, teaching, law, sales, media",
     "Thiên Tướng": "assisting, mediating, paperwork and services; people pay you because they trust you",
     "Thiên Lương": "long experience: health, education, advising, insurance; slow money, but solid",
-    "Thất Sát": "hard, competitive or travelling work; money arrives in large bursts more than monthly",
+    "Thất Sát": "hard, competitive or traveling work; money arrives in large bursts more than monthly",
     "Phá Quân": "new ventures, fixing what is old, opening routes, transport; money moves in and out fast",
     "_mau": "What suits you best is money from {viec}.",
     "_mau_muon": "How you earn changes with each stage of life; the closest fit is money from {viec}.",
