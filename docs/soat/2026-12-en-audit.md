@@ -70,7 +70,5 @@ Tổng: 7.396 chuỗi tiếng Anh đổi trong 90+ tệp kho.
 3. Lá bài lặp lại: lá, bộ hay con số cứ quay lại qua các lần rút đã lưu trên máy. **Đã làm** 26/12/2026 (mã LAP), vi + en.
 4. Lá nào làm đổi câu trả lời: câu trả lời vững hay đang treo ở lá nào, kèm nút đối chiếu với đời thật. **Đã làm** 26/12/2026
    (mã DOI), vi + en.
-
-Chưa làm:
-
-5. Nhìn lại một năm đã qua ở Tử vi như Bát tự đang có ("năm ấy với bạn thế nào?").
+5. Nhìn lại những năm đã qua ở Tử vi (trước chỉ Bát tự có): người xem kể trước, lá số nói sau, so khớp thật thà, lệch nhiều thì gợi
+   xem lại giờ sinh. **Đã làm** 27/12/2026 (mã NLTV), vi + en.
