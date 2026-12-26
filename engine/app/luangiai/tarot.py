@@ -791,6 +791,17 @@ def _hop_phia_ban(hop0: dict, V: list[dict], vt: list[dict], lv: str | None, vie
     return h, cau_dau
 
 
+def nghieng_tra_loi(V: list[dict], vai: dict, hai: list[int] | None) -> dict:
+    """MỘT công thức nghiêng của câu trả lời (chương "Câu trả lời" và khối "Lá nào làm đổi câu trả lời" cùng gọi)."""
+    if hai:
+        return _so_hai_duong(V, hai)
+    return calc.nghieng_tong([(calc.nghieng_la(V[i]["id"], V[i]["nguoc"]), w, V[i]["suc"]["suc"]) for i, w in vai["chinh"]])
+
+
+def khoa_tieu_de(yd: str) -> str:
+    return "tieu_de_lua_chon" if yd == "lua_chon" else "tieu_de_ket_qua" if yd in ("ket_qua", "thoi_diem", "tong_quat", "hieu_minh") else "tieu_de"
+
+
 def tra_loi_cau(pt: dict, tb: dict, hc: dict, ngay_xem: dt.date) -> dict:
     """Nghiêng + các hộp trả lời (không gồm lời chặn). Dùng chung cho chương 'Câu trả lời' và hỏi đáp."""
     M = kb.mau("tra_loi")
@@ -810,12 +821,9 @@ def tra_loi_cau(pt: dict, tb: dict, hc: dict, ngay_xem: dt.date) -> dict:
         viec = _cykb.ten(hc["_mg"])
     vt = tb["vi_tri"]
     V = pt["vi_tri"]
-    if yd == "lua_chon":
-        ng = _so_hai_duong(V, hai)
-    else:
-        ng = calc.nghieng_tong([(calc.nghieng_la(V[i]["id"], V[i]["nguoc"]), w, V[i]["suc"]["suc"]) for i, w in vai["chinh"]])
+    ng = nghieng_tra_loi(V, vai, hai if yd == "lua_chon" else None)
     n = ng["nghieng"]
-    tieu_de = (M["tieu_de_lua_chon"] if yd == "lua_chon" else M["tieu_de_ket_qua"] if yd in ("ket_qua", "thoi_diem", "tong_quat", "hieu_minh") else M["tieu_de"])[n]
+    tieu_de = M[khoa_tieu_de(yd)][n]
     cau_dau = str(M["nghieng"][yd][n]).format(viec=viec)
     # lá chính = lá nặng nhất trong các vị trí trả lời; hoà thì lá đứng sau (kết cục)
     i_chinh = max(vai["chinh"], key=lambda x: (x[1], x[0]))[0] if yd != "lua_chon" else (hai[1] if n == "tien" else hai[0] if n == "cho" else vai["khuyen"])
@@ -1180,6 +1188,9 @@ def bao_cao(trai_bai: str, la: list[dict], *, cau_hoi: str | None = None, chu_de
           "da_tinh": {"trai_bai": trai_bai, "ten_trai_bai": tb["ten"], "vi_tri": [{**v, "ten_la": _la(v["id"])["ten"]} for v in pt["vi_tri"]],
                       "ke_can": pt["ke_can"], "nguyen_to": pt["nguyen_to"], "an_chinh": pt["an_chinh"], "so_hoc": pt["so_hoc"], "huong_nhin": pt["huong_nhin"],
                       "ngay_xem": ngay_xem.isoformat()}}
+    if not chan:
+        from app.luangiai import tarot_la_doi  # noqa: PLC0415
+        bc["la_doi"] = tarot_la_doi.doc(pt, tb, hc, tra_loi_cau(pt, tb, hc, ngay_xem))
     kh.ap_hoc(bc, trong_so, ca_nhan)
     return bc
 
