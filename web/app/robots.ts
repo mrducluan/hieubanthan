@@ -6,6 +6,7 @@
 // Applebot-Extended tương tự (Applebot vẫn index cho Siri/Spotlight).
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
+import { duocIndexZh } from "@/lib/zh/goc";
 import { dongChanThamSo } from "@/lib/robots-tham-so";
 
 const CHAN = ["/api/", "/md/", "/quan-tri", "/tai-khoan", "/dang-nhap", "/auth/", "/chia-se", "/hop-doi/", "/quan-ly-nhan-su/moi", "/the/", "/qua/", "/li-xi/", "/khung/",
@@ -41,7 +42,8 @@ export default function robots(): MetadataRoute.Robots {
     ],
     // SEO-K: sitemap riêng cho trang ngày tốt (≈ 400 URL, đổi hằng ngày).
     // SEO-M: chỉ mục sitemap theo cụm kiến thức — Search Console báo chỉ mục theo từng cụm.
-    sitemap: [`${siteUrl()}/sitemap.xml`, `${siteUrl()}/sitemap-ngay.xml`, `${siteUrl()}/sitemap-cum.xml`, `${siteUrl()}/sitemap-en.xml`, `${siteUrl()}/sitemap-blog.xml`],
+    sitemap: [`${siteUrl()}/sitemap.xml`, `${siteUrl()}/sitemap-ngay.xml`, `${siteUrl()}/sitemap-cum.xml`, `${siteUrl()}/sitemap-en.xml`, `${siteUrl()}/sitemap-blog.xml`,
+      ...(duocIndexZh() ? [`${siteUrl()}/sitemap-zh-hant.xml`] : [])],
     host: siteUrl(),
   };
 }

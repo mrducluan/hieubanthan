@@ -1,0 +1,11 @@
+/* ZH-1 — chữ phồn thể dùng phông có sẵn trên máy (không tải phông: một bộ chữ Hán nặng vài MB). Tệp này chỉ trang /zh-hant tải. */
+.khung { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; line-height: 1.85; letter-spacing: .01em; }
+.khung :is(h1, h2, h3) { font-family: inherit; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-wrap: balance; }
+.sach { font-family: "Noto Serif TC", "Songti TC", "Source Han Serif TC", serif; }
+/* Mệnh bàn 12 cung: bốn cột, ô theo địa chi (vị trí cố định của Tử vi). */
+.ban { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(6.6rem, auto)); gap: 3px; }
+.giua { grid-area: 2 / 2 / 4 / 4; }
+.o[data-chi="Tỵ"] { grid-area: 1 / 1; } .o[data-chi="Ngọ"] { grid-area: 1 / 2; } .o[data-chi="Mùi"] { grid-area: 1 / 3; } .o[data-chi="Thân"] { grid-area: 1 / 4; }
+.o[data-chi="Thìn"] { grid-area: 2 / 1; } .o[data-chi="Dậu"] { grid-area: 2 / 4; }
+.o[data-chi="Mão"] { grid-area: 3 / 1; } .o[data-chi="Tuất"] { grid-area: 3 / 4; }
+.o[data-chi="Dần"] { grid-area: 4 / 1; } .o[data-chi="Sửu"] { grid-area: 4 / 2; } .o[data-chi="Tý"] { grid-area: 4 / 3; } .o[data-chi="Hợi"] { grid-area: 4 / 4; }
