@@ -15,7 +15,8 @@ Báo cáo: `docs/soat/2026-12-en-audit.md`.
 
 - [ ] Deploy **engine trước, rồi web**. Không migration, không env mới.
 - [ ] Nhờ một người bản xứ thật đọc ba trang: `/en/bazi`, `/en/i-ching`, `/en/tarot` (mới có agent đọc).
-- [ ] Chọn ý tưởng ở mục 5 của báo cáo muốn làm trước.
+- [x] Chọn ý tưởng ở mục 5 của báo cáo: thẻ "90 ngày tới" (đã làm, mã 90N).
+- [ ] Mở `/thoi-gian-toi` và `/en/year-ahead` trên điện thoại, đọc câu tóm tắt và các quãng của thẻ "90 ngày tới" với lá số của anh.
 
 ## CMS-16 (25/12/2026) — sửa sau lượt soát ba PR
 

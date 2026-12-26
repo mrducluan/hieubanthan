@@ -12,6 +12,7 @@ import { kemTinhTrang, laSoTuHoSo, ngaySinhIso, tenGoi, useHoSo } from "@/lib/ho
 import { ghi } from "@/lib/do-luong";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { Dam } from "@/components/nhan-tuong/chu-nhan-tuong";
+import { ChinMuoiNgay } from "@/components/thoi-gian/ChinMuoiNgay";
 import { KeHoachThang } from "@/components/thoi-gian/KeHoachThang";
 
 // EN-ALL GĐ 8: /en/year-ahead là rewrite của trang này — chữ ở lib/chu/chan-dung.ts (CHU_THOI_GIAN_UI), chương do engine trả.
@@ -55,6 +56,8 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
             : <button type="button" onClick={() => setBoSung(true)} className="mt-2 text-gold underline underline-offset-4">{t("tg.bo_sung_nut")}</button>}
         </div>
       )}
+      {/* 90N: ba cách xem trên một trục ngày — miễn phí, cả hai ngôn ngữ. */}
+      {laSo && <ChinMuoiNgay key={JSON.stringify(laSo)} ten={tenGoi(hs)} ngaySinh={ngaySinhIso(hs)} laSo={laSo} />}
       {/* KH-1: câu người ta mang tới nhất — "việc tôi định làm thì tháng nào hợp?" — trả lời ngay, miễn phí, trước bài đọc. */}
       {!en && <KeHoachThang ten={tenGoi(hs)} than={than} />}
       <div id="bai-doc-thoi-gian" className="scroll-mt-24" />

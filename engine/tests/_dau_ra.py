@@ -289,6 +289,8 @@ def luot_goi(client=None) -> list[Luot]:
         ngay_sinh = _sinh(h)["birth_date"]
         p(f"thoi_gian_toi.{k}", "/v1/thoi-gian-toi", {"ngay_sinh": ngay_sinh, "gioi_tinh": ls["gender"], "nam": 2027, "ngay_xem": XEM,
                                                       **({"la_so": ls} if gio_co and i % 2 == 0 else {})})
+        if i % 2 == 0:
+            p(f"thoi_gian_toi.90_ngay.{k}", "/v1/thoi-gian-toi/90-ngay", {"ngay_sinh": ngay_sinh, "ngay_xem": XEM, "la_so": ls})
         # Gợi ý chéo + bản đồ
         hs = {**d, "gio": ls["birth_time"], "do_tin_gio": ls.get("do_tin_gio", "exact"), "gioi_tinh": ls["gender"], "ho_ten": h["ten"],
               "noi_sinh": ls.get("noi_sinh") if ls.get("vung") != "abroad" else None, "vung": ls.get("vung") if ls.get("vung") in ("north", "south") else None,

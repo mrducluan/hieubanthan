@@ -62,9 +62,11 @@ Tổng: 7.396 chuỗi tiếng Anh đổi trong 90+ tệp kho.
 - Bát tự: tháng theo tiết khí in ngày theo giờ Việt Nam.
 - Chưa có người bản xứ thật đọc; mọi lượt đọc là agent.
 
-## 5. Ý tưởng từ dữ kiện engine đã có (chưa làm)
+## 5. Ý tưởng từ dữ kiện engine đã có 
 
-1. Thẻ "90 ngày tới" gộp Tử vi, Bát tự, Chiêm tinh: chỉ ngày và mức đã tính.
+1. Thẻ "90 ngày tới" gộp Tử vi, Bát tự, Chiêm tinh: chỉ ngày và mức đã tính. **Đã làm** 26/12/2026 (mã 90N), có cả bản Việt.
+Chưa làm:
+
 2. "Set a reminder": tệp lịch `.ics` cho cửa sổ ngày của Tarot, Kỳ Môn, Chiêm tinh (bản Việt đã có cho mốc nhà).
 3. Lá bài lặp lại: lá, bộ hay con số cứ quay lại qua các lần rút đã lưu trên máy.
 4. "Lá nào làm đổi câu trả lời": chỉ ra một lá mà nếu ngược lại thì kết luận đổi.

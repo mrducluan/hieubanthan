@@ -108,3 +108,35 @@ def api_ke_hoach(inp: KeHoachInput) -> dict:
     except ValueError as e:
         raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
     return {"engine_version": ENGINE_VERSION, **kq}
+
+
+# ---- 90N (2026-12-26): thẻ "90 ngày tới" — Tử vi · Bát tự · Chiêm tinh trên một trục ngày; chỉ mức và ngày đã tính, không lưu.
+class ChinMuoiNgayInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ngay_sinh: _dt.date = Field(ge=_dt.date(1900, 1, 1), le=_dt.date(2100, 12, 31))
+    gioi_tinh: Literal["nam", "nu"] | None = None
+    la_so: TuanTrietInput | None = None
+    ngay_xem: _dt.date | None = Field(default=None, ge=_dt.date(1926, 1, 1), le=_dt.date(2049, 9, 1))
+
+
+@router.post("/v1/thoi-gian-toi/90-ngay")
+def api_chin_muoi_ngay(inp: ChinMuoiNgayInput) -> dict:
+    from app.kb.loi import L  # noqa: PLC0415
+    from app.luangiai import chin_muoi_ngay as CMN  # noqa: PLC0415
+    hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
+    if inp.ngay_sinh > hom_nay:
+        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
+    ls = inp.la_so
+    if ls is None:
+        raise HTTPException(422, detail=L("cmn.can_la_so", "Thêm giờ sinh, giới tính và nơi sinh để xem 90 ngày tới."))
+    noi = {"gio_sinh": None if ls.do_tin_gio is HourConfidence.UNKNOWN else ls.birth_time,
+           "noi_sinh": ls.mui_gio if ls.noi_sinh == "nuoc_ngoai" else ls.noi_sinh,
+           **({"vung_vn": ls.vung.value} if ls.vung and ls.vung.value in ("north", "south") else {})}
+    try:
+        kq = CMN.lap(inp.ngay_sinh, hom_nay, **KH.sinh_tu_la_so(ls), noi=noi if noi["noi_sinh"] else None)
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
+    except ValueError as e:
+        raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
+    return {"engine_version": ENGINE_VERSION, **kq}

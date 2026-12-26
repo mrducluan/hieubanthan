@@ -113,6 +113,7 @@ export const CHU_HOM_NAY_UI = {
   "tn.so": m(D, "số {so}", "number {so}"),
   "tn.hop": m(D, "Hợp để:", "Good for:"),
   "tn.de_y": m(D, "Để ý:", "Watch for:"),
+  "tn.90_ngay": m(D, "Xem 90 ngày tới: quãng nào thuận, quãng nào nên đi chậm →", "See your next 90 days: when to push and when to slow down →"),
   "ch.tieu_de": m(D, "Ngày chung và phái Chaldea", "The universal day and Chaldean numerology"),
   "ch.phu": m(D, "ngày chung số {so} · Chaldea số {ch}{kep}", "universal day {so} · Chaldean {ch}{kep}"),
   "ch.kep": m(D, " (kép {kep})", " (compound {kep})"),
