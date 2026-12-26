@@ -52,8 +52,14 @@ export interface HieuCau {
   nghieng?: { nghieng: NghiengTraLoi; diem: number } | null;
 }
 export interface ChuongTarot extends ChuongDoiSongMo { hop?: HopTarot[]; thieu?: string | null; nghieng?: NghiengTraLoi; chan?: string }
+/** DOI — "Lá nào làm đổi câu trả lời" (engine `tarot_la_doi`): web chỉ tra `thu`, không tính. */
+export interface LaDoi {
+  muc: "vung" | "treo" | "mong"; so_doi: number; ket_luan: "tien" | "dieu_kien" | "cho"; ten_ket_luan: Record<"tien" | "dieu_kien" | "cho", string>;
+  loi: string; cach_tinh: string; /** khoá = chuỗi 0/1 theo thứ tự `la` (1 = lá đã đảo chiều) */ thu: Record<string, "tien" | "dieu_kien" | "cho">;
+  la: { so: number; vi_tri: string; la: { id: string; ten: string; nguoc?: boolean }; doi: boolean; dang: string[]; khi_khac: string; loi: string; nen?: string }[];
+}
 export interface BaoCaoTarot extends BaoCaoDoiSong {
-  ten: string; thieu: string[]; chuong: ChuongTarot[]; /** hộp cốt lõi đầu tiên = hộp của vị trí trọng tâm (engine chọn theo KB) */ cot_loi: HopTarot[]; cau_hoi: null; chu_de: string | null; linh_vuc: string | null; hieu_cau?: HieuCau;
+  ten: string; thieu: string[]; chuong: ChuongTarot[]; /** hộp cốt lõi đầu tiên = hộp của vị trí trọng tâm (engine chọn theo KB) */ cot_loi: HopTarot[]; cau_hoi: null; chu_de: string | null; linh_vuc: string | null; hieu_cau?: HieuCau; la_doi?: LaDoi | null;
   da_tinh: {
     trai_bai: MaTraiBai; ten_trai_bai: string;
     vi_tri: { vi_tri: number; ma: string; ten: string; id: string; nguoc: boolean; nguyen_to: NguyenTo; loai: LoaiLa; so: number; ten_la: string; suc: { suc: SucLa; diem: number; triet_tieu: boolean }; ke: number[] }[];

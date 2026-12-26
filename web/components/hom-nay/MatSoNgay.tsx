@@ -60,9 +60,9 @@ export function MatSoNgay({ so, nhan, vien, aria, cacSo = [], className = "" }: 
             initial={giam ? false : { scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.9 + i * 0.12, duration: 0.35, ease: "backOut" }} />;
         })}
       </svg>
-      {/* Kim: lớp phủ vuông quay quanh tâm — quay từ đỉnh (số 9) tới số hôm nay. */}
+      {/* Kim: dải dọc bề ngang 0 quay quanh tâm (lớp vuông thì quay chéo thò góc ra ngoài màn hình điện thoại) — quay từ đỉnh (số 9) tới số hôm nay. */}
       {coKim && (
-        <motion.div className="pointer-events-none absolute inset-0" aria-hidden data-testid="mat-so-kim" data-goc={goc}
+        <motion.div className="pointer-events-none absolute inset-y-0 left-1/2 w-0" aria-hidden data-testid="mat-so-kim" data-goc={goc}
           initial={giam ? false : { rotate: 0 }} animate={{ rotate: goc }} transition={{ duration: 1.5, ease: [0.2, 0.8, 0.2, 1] }}>
           <span className="absolute left-1/2 top-[13.5%] -translate-x-1/2 border-x-[5px] border-b-[10px] border-x-transparent border-b-[rgb(var(--gold-vien))]" />
         </motion.div>
