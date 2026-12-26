@@ -1,0 +1,44 @@
+{
+ "source_id": "f7ccc1d9f7ccc1",
+ "school_id": "a899e736a899e7",
+ "ranh_gioi": {
+  "dong_y": "2f527fe4da0860",
+  "khong_cham_diem": "c879535d736e4a"
+ },
+ "chieu_tuong_tac": {
+  "mat_troi_mat_trang": {
+   "ten": "55b51d5ee69828",
+   "goi_y": "7f776249054a6f"
+  },
+  "kim_tinh_hoa_tinh": {
+   "ten": "045bc8f4766652",
+   "goi_y": "55b2488df4e7b7"
+  },
+  "thuy_tinh_giao_tiep": {
+   "ten": "6d7f148dea28bd",
+   "goi_y": "b9f6bb85a73715"
+  },
+  "tho_tinh_cam_ket": {
+   "ten": "ce0db3acc32e42",
+   "goi_y": "617820c82c3645"
+  },
+  "asc_an_tuong_dau": {
+   "ten": "aea84b56f05aa6",
+   "goi_y": "8aca02cd5b5a47"
+  }
+ },
+ "composite": {
+  "gioi_thieu": "3ce5e9a43fcc23",
+  "luu_y_khuyet_gio": "db4f94a0a1f3cf",
+  "theo_nguyen_to_mat_troi": {
+   "lua": "53146cfbd81fd6",
+   "dat": "6adc9046b42af4",
+   "khi": "1e8d7747d61870",
+   "nuoc": "c0868cb978957b"
+  },
+  "hai_cung": "ba309823b10059",
+  "mat_trang_hai_cung": "01f8272abe0650",
+  "gan_doi_xung": "887e8cc91278f2",
+  "quy_uoc_nha": "13e27e2ef41788"
+ }
+}

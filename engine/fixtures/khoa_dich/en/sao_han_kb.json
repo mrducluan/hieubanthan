@@ -1,0 +1,182 @@
+{
+ "source": {
+  "ten": "fb7aa741055d88"
+ },
+ "cach_tinh": "ce6e6e6de01493",
+ "hoi_dap": [
+  {
+   "hoi": "4770adab4f6e5f",
+   "dap": "6fb7e81ade704d"
+  },
+  {
+   "hoi": "f058f70cf422f0",
+   "dap": "7efc7cf76901f2"
+  },
+  {
+   "hoi": "df485467e6b2b6",
+   "dap": "246d56ad282e40"
+  },
+  {
+   "hoi": "f86328eddb3eeb",
+   "dap": "2b731db3a48807"
+  }
+ ],
+ "cau_co_dinh": "3bf49d57cb829b",
+ "sao": {
+  "La Hầu": {
+   "nghia": "2c728afc27e14f",
+   "viec": [
+    "55a7ab192fe8eb",
+    "fbca5b94057b20",
+    "c444470af2c4b1"
+   ],
+   "tu_soi": "b3c45d0a63bf44"
+  },
+  "Thổ Tú": {
+   "nghia": "e2d2d41f99f8de",
+   "viec": [
+    "56aa0afe78938b",
+    "fcabd85916bf55",
+    "bba9265b8172d0"
+   ],
+   "tu_soi": "359c2dcd864e04"
+  },
+  "Thuỷ Diệu": {
+   "nghia": "345be44cb8c4ee",
+   "viec": [
+    "abff2d13e1e18d",
+    "9defd286fb6e9f",
+    "a14fe0acf5f139"
+   ],
+   "tu_soi": "fbce587a0f90a5"
+  },
+  "Thái Bạch": {
+   "nghia": "cd84668ac598a4",
+   "viec": [
+    "288f2712764ed9",
+    "b36ce52ce7867a",
+    "18baf8c3419888"
+   ],
+   "tu_soi": "8eb169446bb2b6"
+  },
+  "Thái Dương": {
+   "nghia": "7d9867bf39ef8b",
+   "viec": [
+    "549701eaab7032",
+    "174bd890696785",
+    "b430b6ec4e6643"
+   ],
+   "tu_soi": "979db32ff26a41"
+  },
+  "Vân Hán": {
+   "nghia": "16b16db3016d7e",
+   "viec": [
+    "b569823365ed84",
+    "f9092832ec1c47",
+    "10c19dda0529a9"
+   ],
+   "tu_soi": "3de0096dec7959"
+  },
+  "Kế Đô": {
+   "nghia": "4f73410d900c55",
+   "viec": [
+    "d714f99e962dc2",
+    "ff01689706d7ae",
+    "ea63992c04d862"
+   ],
+   "tu_soi": "17d128bf27cab7"
+  },
+  "Thái Âm": {
+   "nghia": "9b3d6f6cf1e905",
+   "viec": [
+    "785fb31bdbf8ae",
+    "f11424d59519ea",
+    "69f5dd1d60fc72"
+   ],
+   "tu_soi": "9b3ec5cc3e9372"
+  },
+  "Mộc Đức": {
+   "nghia": "9d19c78b46ce78",
+   "viec": [
+    "c07161065ceec1",
+    "b84ccbd551cf93",
+    "7c86c6db8b7338"
+   ],
+   "tu_soi": "f27ccd0d3a761e"
+  }
+ },
+ "han": {
+  "Huỳnh Tuyền": {
+   "nghia": "4f3f305b86481d",
+   "viec": [
+    "2de9adbbd7ed95",
+    "3f809641f7a58f",
+    "0c88019b3a1765"
+   ],
+   "tu_soi": "6692228b844b18"
+  },
+  "Tam Kheo": {
+   "nghia": "a836d00fdaa1ed",
+   "viec": [
+    "a595eb7a1e276f",
+    "d95a23d1d404d5",
+    "149b2ab6bccea5"
+   ],
+   "tu_soi": "f3056d3cfe0100"
+  },
+  "Ngũ Mộ": {
+   "nghia": "8ccb102a521b0d",
+   "viec": [
+    "71d464f0e5f561",
+    "9517fef5249d47",
+    "48935fa732c5e0"
+   ],
+   "tu_soi": "f72a2a3d32d9f7"
+  },
+  "Thiên Tinh": {
+   "nghia": "a7ece2047c3a87",
+   "viec": [
+    "fbb7ee099e785f",
+    "c5303d254f6e18",
+    "7e32c614851015"
+   ],
+   "tu_soi": "f065c26ed9bb71"
+  },
+  "Toán Tận": {
+   "nghia": "15c777c7fb4dac",
+   "viec": [
+    "5e6f6dae0d475a",
+    "2caa599ce62c03",
+    "1f926f0b9bd03c"
+   ],
+   "tu_soi": "3a6656c8a290ff"
+  },
+  "Thiên La": {
+   "nghia": "47b89f7a47a7c6",
+   "viec": [
+    "d683881f6764a1",
+    "ede0a46266cb90",
+    "33da473fda7ba5"
+   ],
+   "tu_soi": "8bb104b3ad62a6"
+  },
+  "Địa Võng": {
+   "nghia": "2c34e8ee3f3d18",
+   "viec": [
+    "7f96e59e2ad099",
+    "730c68dfe0c518",
+    "a071807fed6630"
+   ],
+   "tu_soi": "9301eaa5f65b4f"
+  },
+  "Diêm Vương": {
+   "nghia": "21a35d31c5ea78",
+   "viec": [
+    "d92ab2e25d154f",
+    "4e22be7759c636",
+    "2425acf029b64b"
+   ],
+   "tu_soi": "060b98eb12a4d2"
+  }
+ }
+}

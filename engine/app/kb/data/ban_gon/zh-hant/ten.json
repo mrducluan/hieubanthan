@@ -1,0 +1,121 @@
+{
+ "_ghi_chu": "Tên hiển thị phồn thể ← tên Việt engine dùng làm mã. Chữ Hán lấy từ bảng tên riêng ten_en.json; tên cung và độ sáng theo cách gọi quen ở Đài Loan.",
+ "can": {
+  "Giáp": "甲",
+  "Ất": "乙",
+  "Bính": "丙",
+  "Đinh": "丁",
+  "Mậu": "戊",
+  "Kỷ": "己",
+  "Canh": "庚",
+  "Tân": "辛",
+  "Nhâm": "壬",
+  "Quý": "癸"
+ },
+ "chi": {
+  "Tý": "子",
+  "Sửu": "丑",
+  "Dần": "寅",
+  "Mão": "卯",
+  "Thìn": "辰",
+  "Tỵ": "巳",
+  "Ngọ": "午",
+  "Mùi": "未",
+  "Thân": "申",
+  "Dậu": "酉",
+  "Tuất": "戌",
+  "Hợi": "亥"
+ },
+ "hanh": {
+  "Kim": "金",
+  "Thủy": "水",
+  "Mộc": "木",
+  "Hỏa": "火",
+  "Thổ": "土"
+ },
+ "thap_than": {
+  "Tỷ Kiên": "比肩",
+  "Kiếp Tài": "劫財",
+  "Thực Thần": "食神",
+  "Thương Quan": "傷官",
+  "Thiên Tài": "偏財",
+  "Chính Tài": "正財",
+  "Thất Sát": "七殺",
+  "Chính Quan": "正官",
+  "Thiên Ấn": "偏印",
+  "Chính Ấn": "正印",
+  "Nhật chủ": "日主"
+ },
+ "chinh_tinh": {
+  "Tử Vi": "紫微",
+  "Thiên Cơ": "天機",
+  "Thái Dương": "太陽",
+  "Vũ Khúc": "武曲",
+  "Thiên Đồng": "天同",
+  "Liêm Trinh": "廉貞",
+  "Thiên Phủ": "天府",
+  "Thái Âm": "太陰",
+  "Tham Lang": "貪狼",
+  "Cự Môn": "巨門",
+  "Thiên Tướng": "天相",
+  "Thiên Lương": "天梁",
+  "Thất Sát": "七殺",
+  "Phá Quân": "破軍"
+ },
+ "phu_tinh": {
+  "Văn Xương": "文昌",
+  "Văn Khúc": "文曲",
+  "Tả Phù": "左輔",
+  "Hữu Bật": "右弼",
+  "Thiên Khôi": "天魁",
+  "Thiên Việt": "天鉞",
+  "Lộc Tồn": "祿存",
+  "Thiên Mã": "天馬",
+  "Kình Dương": "擎羊",
+  "Đà La": "陀羅",
+  "Hỏa Tinh": "火星",
+  "Linh Tinh": "鈴星",
+  "Địa Không": "地空",
+  "Địa Kiếp": "地劫"
+ },
+ "hoa": {
+  "Lộc": "化祿",
+  "Quyền": "化權",
+  "Khoa": "化科",
+  "Kỵ": "化忌"
+ },
+ "cuc": {
+  "Thủy Nhị Cục": "水二局",
+  "Mộc Tam Cục": "木三局",
+  "Kim Tứ Cục": "金四局",
+  "Thổ Ngũ Cục": "土五局",
+  "Hỏa Lục Cục": "火六局"
+ },
+ "cung": {
+  "Mệnh": "命宮",
+  "Phụ Mẫu": "父母宮",
+  "Phúc Đức": "福德宮",
+  "Điền Trạch": "田宅宮",
+  "Quan Lộc": "官祿宮",
+  "Nô Bộc": "僕役宮",
+  "Thiên Di": "遷移宮",
+  "Tật Ách": "疾厄宮",
+  "Tài Bạch": "財帛宮",
+  "Tử Nữ": "子女宮",
+  "Phu Thê": "夫妻宮",
+  "Huynh Đệ": "兄弟宮"
+ },
+ "do_sang": {
+  "Miếu": "廟",
+  "Vượng": "旺",
+  "Đắc": "得地",
+  "Lợi": "利益",
+  "Bình": "平和",
+  "Bất": "不得地",
+  "Hạn": "陷"
+ },
+ "gioi_tinh": {
+  "nam": "男",
+  "nu": "女"
+ }
+}

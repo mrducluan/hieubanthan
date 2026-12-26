@@ -1,0 +1,84 @@
+{
+ "school_id": "8c0d80c38c0d80",
+ "source_id": "5521a59e5521a5",
+ "trang_thai": "392d18a3392d18",
+ "can_cu_sach": "190b6f83efef91",
+ "cap": {
+  "ta_huu": {
+   "ten": "5762e6c748c6ac",
+   "nhan_doi_song": "7830e6d6172310",
+   "du_doi": "33380a83743dda",
+   "giap": "7614e5a81bc824",
+   "don_tinh": "2c8d0b195bc51f",
+   "canh_bao_sat": "0ad1a8011a0dec"
+  },
+  "khoi_viet": {
+   "ten": "ecc140149cc9d1",
+   "nhan_doi_song": "ea152015ddd75b",
+   "du_doi": "df74c147a82c08",
+   "giap": "d94f7038499328",
+   "don_tinh": "a05cc3d515540a",
+   "canh_bao_sat": "82bcff1c7a15e9"
+  },
+  "xuong_khuc": {
+   "ten": "ece023464a29b5",
+   "nhan_doi_song": "24e12f0a200a1f",
+   "du_doi": "65373723253c05",
+   "giap": "165d45a34f1bd4",
+   "don_tinh": "c47b248f086a99",
+   "canh_bao_sat": "fc1dc2c03f0d44"
+  },
+  "loc_ma": {
+   "ten": "ebd0264a7fd114",
+   "nhan_doi_song": "7cc713420e03a8",
+   "du_doi": "4c02020a29ff49",
+   "giap": "a0c8126a3823d8",
+   "don_tinh": "afb3ae493eea4d",
+   "canh_bao_sat": "36e921c3e32735"
+  },
+  "thai_toa": {
+   "ten": "b3a4660442d494",
+   "nhan_doi_song": "e2c2dfbff12424",
+   "du_doi": "db108cf1d4b5f1",
+   "giap": "eb6c6cd1b3df84",
+   "don_tinh": "badac1126a5f99",
+   "canh_bao_sat": "aeb569b0d78ee5"
+  },
+  "long_phuong": {
+   "ten": "7dbcbd4ca66f55",
+   "nhan_doi_song": "796c637bfc3ea1",
+   "du_doi": "a91779ad996dec",
+   "giap": "c9b3b85256bb5e",
+   "don_tinh": "0b009c3a556325",
+   "canh_bao_sat": "7b9908690c7b58"
+  },
+  "dai_cao": {
+   "ten": "c6e94adf0597ac",
+   "nhan_doi_song": "4f9b102d561eec",
+   "du_doi": "21d8130bb6bc0e",
+   "giap": "b29b3c53b4d3a1",
+   "don_tinh": "1d2a49698ea3ac",
+   "canh_bao_sat": "80656d6a9de253"
+  },
+  "quang_quy": {
+   "ten": "e9895aef2a827b",
+   "nhan_doi_song": "199cea46558d40",
+   "du_doi": "83cae80dcd8b79",
+   "giap": "682af9c234c61c",
+   "don_tinh": "7e41d212f185c1",
+   "canh_bao_sat": "44e4bba22fea4c"
+  }
+ },
+ "kich_hoat_nam": {
+  "loc_ma": "89378a9dc2cb3e",
+  "khoi_viet": "fe3c153a45bad4",
+  "xuong_khuc": "f0816958d0f357"
+ },
+ "tong_hop": {
+  "noi_bat": "78f0b04a67d331",
+  "can_bang": "5432500b1824f5",
+  "tu_ganh": "00f13ec26bfebf",
+  "yen_tinh": "5b40c573d76c19"
+ },
+ "duoi_16": "1941e541b93381"
+}

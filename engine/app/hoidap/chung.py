@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from app import ngon_ngu as _nn
+from app.kb import dinh_dang
 from app.kb.loi import L
 from app.luangiai import hoi as _h
 
@@ -568,12 +569,9 @@ def them_cua_so(goi: dict, pl: dict, mo_dun: str, sinh: dict, ngay_xem, ls: dict
     ket(goi)
 
 
-_THANG_EN = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
 def ngay_ngan(d: int, m: int) -> str:
     """Ngày ngắn theo ngôn ngữ: "7/11" (Việt) · "Nov 7" (Anh chuẩn Mỹ)."""
-    return f"{d}/{m}" if _nn.la_viet() else f"{_THANG_EN[m]} {d}"
+    return dinh_dang.ngay_thang(d, m)
 
 
 def _ten_thang_cs(x: dict) -> str:

@@ -201,5 +201,11 @@
  "pyd.Mỗi chỗ cần đúng một cách ghi: đo bằng la bàn hoặc chạm trên sơ đồ.": "Each item needs either a compass reading or a point on the floor plan, not both.",
  "pyd.Kích thước nhà và hướng cửa chỉ dùng khi chạm trên sơ đồ.": "Room size and door direction only go with a point on the floor plan.",
  "http.ky_mon_khong_lap": "A Qi Men chart can't be built for this moment. Charts cover the years 1890–2140, and directions must be one of the eight compass points.",
- "lh.nam_van_han": "The year-by-year advice for {ds} also falls in this area."
+ "lh.nam_van_han": "The year-by-year advice for {ds} also falls in this area.",
+ "http.khong_co_thuc_the": "Entity not found.",
+ "http.khong_co_trang_nuoc": "No page available for this country.",
+ "http.ngay_sinh_truoc_hom_nay": "Birth date must be before today.",
+ "http.khong_co_y_dinh": "Intent not found.",
+ "http.sai_khoa_agent": "Missing or wrong agent key.",
+ "http.qua_han_muc_agent": "Agent rate limit reached."
 }

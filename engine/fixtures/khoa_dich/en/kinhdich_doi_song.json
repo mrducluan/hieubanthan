@@ -1,0 +1,783 @@
+{
+ "trang_thai": {
+  "tuan_khong": "d037be5e8657b6",
+  "nguyet_pha": "c9e7369cfa1b3f",
+  "am_dong": "33a8b2f2487f54",
+  "nhat_pha": "422bf08283ec6d",
+  "nhap_mo": "bb23ae6d5606c4",
+  "nhat_hop": "5610e75b40caef"
+ },
+ "muc": {
+  "thuan": {
+   "nhan": "00f61d3b1b984d",
+   "mo_ta": "d56a799dfc7341",
+   "ket_luan": "30227952e0f4c5"
+  },
+  "can_bang": {
+   "nhan": "41b3b12a5386ea",
+   "mo_ta": "94c20ffb1b5eeb",
+   "ket_luan": "95f23e4c6acbaa"
+  },
+  "can_chu_dong": {
+   "nhan": "d7be935ff630d4",
+   "mo_ta": "dd448cd60dddb9",
+   "ket_luan": "7385e2cf3b7788"
+  }
+ },
+ "nhom_hanh_dong": {
+  "thuan": "05b353a81f6cc5",
+  "can_bang": "07bc852a038494",
+  "can_chu_dong": "6f9149197a89e3"
+ },
+ "chu_de": {
+  "chuyen_viec": {
+   "ten": "21d712cddaf96b",
+   "hanh_dong": {
+    "thuan": [
+     "67983127c2b4d7",
+     "81b9e4f8dea6a2",
+     "9602e1f7e83e81"
+    ],
+    "can_bang": [
+     "e4e0d560d6e316",
+     "f54b0a305daf31",
+     "3c2bc6f71e67fb"
+    ],
+    "can_chu_dong": [
+     "e8eeca1bd9ef23",
+     "ed510b52b3b311",
+     "1a12df05134fde"
+    ]
+   },
+   "cau_tiep": [
+    "b551d6ee4cc201",
+    "539a9c77670a44"
+   ]
+  },
+  "thang_tien": {
+   "ten": "ea7d0fa7b17117",
+   "hanh_dong": {
+    "thuan": [
+     "b9751b8741dbd2",
+     "96520c24edfbc1",
+     "65ff5fc29f0e6b"
+    ],
+    "can_bang": [
+     "4a166fe5d7b4a2",
+     "18c7a40f7da60b",
+     "e17d3fd40a5906"
+    ],
+    "can_chu_dong": [
+     "c0422b07f822b0",
+     "c58918e97c633c",
+     "386ad71e0d9994"
+    ]
+   },
+   "cau_tiep": [
+    "dcc0bd46bb7271",
+    "0a2aa1a5c13afb"
+   ]
+  },
+  "kinh_doanh": {
+   "ten": "ebb7644e983604",
+   "hanh_dong": {
+    "thuan": [
+     "e71ebf416c7273",
+     "39a4de025c5388",
+     "b2a29a15eeb916"
+    ],
+    "can_bang": [
+     "029488cb070cf8",
+     "c2a8f39818f780",
+     "0c9ffc398c7459"
+    ],
+    "can_chu_dong": [
+     "4d651813946c30",
+     "54a0e1a5dedad8",
+     "a34f1baceb0012"
+    ]
+   },
+   "cau_tiep": [
+    "52579f749ae8c6",
+    "8f8cb343b2115e"
+   ]
+  },
+  "hop_tac": {
+   "ten": "0f2b7108424108",
+   "hanh_dong": {
+    "thuan": [
+     "af67426f5a949d",
+     "badf82c8c8a72f",
+     "8af6e978f0404b"
+    ],
+    "can_bang": [
+     "5c1c6fa298ad56",
+     "e760a8cbd69640",
+     "a6b05a1596a83e"
+    ],
+    "can_chu_dong": [
+     "b8e90b563a3605",
+     "b10052277b7ce4",
+     "be8af2afe24893"
+    ]
+   },
+   "cau_tiep": [
+    "d826d603301df7",
+    "d0367a75064bff"
+   ]
+  },
+  "tien_no": {
+   "ten": "f1e0209b5bba92",
+   "hanh_dong": {
+    "thuan": [
+     "e8d2ccd9d1aca7",
+     "b7fe71ec8f5ca5",
+     "f944c9cfb5ef56"
+    ],
+    "can_bang": [
+     "69fcec96940c96",
+     "07ad09325c44f3",
+     "e98c9b4607ad5e"
+    ],
+    "can_chu_dong": [
+     "c2e1995c8a45be",
+     "79eb8213b9b845",
+     "567ba18a80525d"
+    ]
+   },
+   "cau_tiep": [
+    "a11a59926d6051",
+    "befdd29cfa30b5"
+   ]
+  },
+  "mua_nha": {
+   "ten": "ce2c5616b0cd7b",
+   "hanh_dong": {
+    "thuan": [
+     "9e9ba088274539",
+     "b96768ce607461",
+     "7e728b537b7458"
+    ],
+    "can_bang": [
+     "1ce9b2e1f52fa5",
+     "d17dfbf0b75ef6",
+     "4b51b2d632a119"
+    ],
+    "can_chu_dong": [
+     "0a1a6bee5266ef",
+     "b41e95440930c4",
+     "f81c4d732a2636"
+    ]
+   },
+   "cau_tiep": [
+    "ce799d639f718c",
+    "df338cb175cd49"
+   ]
+  },
+  "ban_nha": {
+   "ten": "75cd334ae6cf45",
+   "hanh_dong": {
+    "thuan": [
+     "9c93e06ece28b0",
+     "b4620aab91dfea",
+     "c9559fae651bd1"
+    ],
+    "can_bang": [
+     "5ac89769e06c31",
+     "1328e65d168d30",
+     "132ae62ae9ea4b"
+    ],
+    "can_chu_dong": [
+     "521c350acf8f1f",
+     "9fa674460f98d5",
+     "47d4a23e9f5546"
+    ]
+   },
+   "cau_tiep": [
+    "fe69075816d862",
+    "1592bb96cbb4a2"
+   ]
+  },
+  "xe_co": {
+   "ten": "5606ec9dae0fa2",
+   "hanh_dong": {
+    "thuan": [
+     "ffc3873d894695",
+     "33a2ac2c2dafcc",
+     "6f9d74232b32a5"
+    ],
+    "can_bang": [
+     "248ed223712bbe",
+     "0ee2211c15cef1",
+     "cbc1c3cb65dcb7"
+    ],
+    "can_chu_dong": [
+     "b8d166dc28acfc",
+     "8fd60b2d8bdd78",
+     "1ef46afffd6a99"
+    ]
+   },
+   "cau_tiep": [
+    "a39ac46436fe27",
+    "20c8de9ba8db7a"
+   ]
+  },
+  "thi_cu": {
+   "ten": "b5245497f833e6",
+   "hanh_dong": {
+    "thuan": [
+     "ee3583c33eeecf",
+     "d57100008e1523",
+     "4c6d480061fc2d"
+    ],
+    "can_bang": [
+     "f3354aa5e7030a",
+     "d454e2e07fa7f8",
+     "c323a23351698b"
+    ],
+    "can_chu_dong": [
+     "8d1ca77bb32b6d",
+     "1acf6788908d3d",
+     "7429a1962174eb"
+    ]
+   },
+   "cau_tiep": [
+    "54dc91fac5e7c8",
+    "3abd9673fe1e9e"
+   ]
+  },
+  "giay_to": {
+   "ten": "716644fe1098fd",
+   "hanh_dong": {
+    "thuan": [
+     "39143506d64c75",
+     "1d866eaf0ba9ff",
+     "81736fdc63a266"
+    ],
+    "can_bang": [
+     "aea7dc1b47e6f1",
+     "702094bee20509",
+     "c8ef954fa915b8"
+    ],
+    "can_chu_dong": [
+     "1850f27567e8dc",
+     "c1bce3ecfd3abd",
+     "209771f8ddb221"
+    ]
+   },
+   "cau_tiep": [
+    "44c55253bbc31f",
+    "93dc63a860ed7d"
+   ]
+  },
+  "tinh_cam": {
+   "ten": "a4473b28d53f8b",
+   "hanh_dong": {
+    "thuan": [
+     "33db3235210d6b",
+     "b6c40bd696b256",
+     "618e925120dc16"
+    ],
+    "can_bang": [
+     "084d3724aab57c",
+     "92f2699cd022c9",
+     "d41d6f21cc2499"
+    ],
+    "can_chu_dong": [
+     "4225610a6e9eb3",
+     "98e5e23bf40068",
+     "258c5fa3ee2f58"
+    ]
+   },
+   "cau_tiep": [
+    "3e2014cb2c002c",
+    "2d2e8943d1d0d9"
+   ]
+  },
+  "hon_nhan": {
+   "ten": "05ec6d8fea5cf4",
+   "hanh_dong": {
+    "thuan": [
+     "b2a8d67b5729f0",
+     "624e7f9ab34fba",
+     "776098c4573bce"
+    ],
+    "can_bang": [
+     "baf062ae00cf85",
+     "5b6bccd4b0b19d",
+     "88b77d805f1aa6"
+    ],
+    "can_chu_dong": [
+     "d34c97d5fe6dc7",
+     "8c0684d05fa07f",
+     "decb327cd1b569"
+    ]
+   },
+   "cau_tiep": [
+    "60b5e1cb133a31",
+    "6eee68c9f63c07"
+   ]
+  },
+  "hon_nhan_tt": {
+   "ten": "01b2b0f70f3ae5",
+   "hanh_dong": {
+    "thuan": [
+     "594e9cb14aec7b",
+     "f3bab58c8e2032",
+     "030479763b4310"
+    ],
+    "can_bang": [
+     "8ef8d9d7d73e4d",
+     "9848307afae651",
+     "03587cbb452ac5"
+    ],
+    "can_chu_dong": [
+     "d7684a1d100d82",
+     "6739346c71810f",
+     "7bf906367be28a"
+    ]
+   },
+   "cau_tiep": [
+    "c92fa6f7bca6f5",
+    "d4a011b81c280c"
+   ]
+  },
+  "gia_dinh": {
+   "ten": "ec3a6cca67d0a1",
+   "hanh_dong": {
+    "thuan": [
+     "d9b8345d365655",
+     "8a69b122c4f162",
+     "983f54b7b8a293"
+    ],
+    "can_bang": [
+     "a7327957a2ccf2",
+     "befdd7c49aeff6",
+     "446dcd2035080d"
+    ],
+    "can_chu_dong": [
+     "afc06ca9428568",
+     "d6276fae817a2f",
+     "9cd37a0c1aae10"
+    ]
+   },
+   "cau_tiep": [
+    "9a370bc0e4efac",
+    "f25b70351aab25"
+   ]
+  },
+  "con_cai": {
+   "ten": "c5cc56963583a3",
+   "hanh_dong": {
+    "thuan": [
+     "6adbe16275b79f",
+     "3f727bebea830f",
+     "e8ee7dadc917d3"
+    ],
+    "can_bang": [
+     "0b3fbcfb8d6045",
+     "24e38f497267e9",
+     "e165708f6e39e7"
+    ],
+    "can_chu_dong": [
+     "370b345f71e305",
+     "410f419df41e37",
+     "056ebc90697aca"
+    ]
+   },
+   "cau_tiep": [
+    "599f6f3c8f4980",
+    "9a1574de8708ff"
+   ]
+  },
+  "suc_khoe": {
+   "ten": "e3fd50b7136692",
+   "hanh_dong": {
+    "thuan": [
+     "a4787ea303342f",
+     "8d6955b083f83e",
+     "c0f80f2c11fe00"
+    ],
+    "can_bang": [
+     "5f751588e1e575",
+     "75c30cbb3f19b2",
+     "68a403be9d9809"
+    ],
+    "can_chu_dong": [
+     "310481fdb4ef8b",
+     "36c7c8848907ab",
+     "07a6b70c5c9c84"
+    ]
+   },
+   "cau_tiep": [
+    "b2829c70a9f9aa",
+    "fb9aa7f9be31df"
+   ]
+  },
+  "di_xa": {
+   "ten": "01fa7db408270d",
+   "hanh_dong": {
+    "thuan": [
+     "ee4ed6a98ffc84",
+     "d68ef98c07abf9",
+     "82d9d156ddc68d"
+    ],
+    "can_bang": [
+     "8b2956741c59ee",
+     "e809382e59470b",
+     "23f73772f48ebc"
+    ],
+    "can_chu_dong": [
+     "4f096d8248264a",
+     "af28be3796dc8b",
+     "2a499c67893724"
+    ]
+   },
+   "cau_tiep": [
+    "8c05bc44d3b822",
+    "ed3ec12197af9a"
+   ]
+  },
+  "mat_do": {
+   "ten": "366b19058367b3",
+   "hanh_dong": {
+    "thuan": [
+     "9c79e359626453",
+     "b29947baebeefe",
+     "bfa9742d600216"
+    ],
+    "can_bang": [
+     "cd6da512162264",
+     "d92aa03379a170",
+     "e22c4954a2be4e"
+    ],
+    "can_chu_dong": [
+     "79d5c4793e6bd7",
+     "f0f17829f98a0d",
+     "6826a0b5a8448a"
+    ]
+   },
+   "cau_tiep": [
+    "6919fe4fd3dbc5",
+    "d93c6f90d4d518"
+   ]
+  },
+  "tranh_chap": {
+   "ten": "118dfbc969f451",
+   "hanh_dong": {
+    "thuan": [
+     "2c1daabd06511a",
+     "00bc58aeffd3ef",
+     "7c2cedea4602d6"
+    ],
+    "can_bang": [
+     "88284e865c4ae9",
+     "1b624e2684920a",
+     "5da0c38fd715e7"
+    ],
+    "can_chu_dong": [
+     "2c908a7e766af1",
+     "999e2d58a4eaca",
+     "c8626512975a9c"
+    ]
+   },
+   "cau_tiep": [
+    "ea686f5fa09035",
+    "023f7ecfcf473a"
+   ]
+  },
+  "ban_be": {
+   "ten": "b4afdc7471e63d",
+   "hanh_dong": {
+    "thuan": [
+     "399dfe5a71f832",
+     "4bb9f83962e056",
+     "53ac49c4374c57"
+    ],
+    "can_bang": [
+     "672ddebaf88b2f",
+     "6d8744d7c6d5a3",
+     "d4361235392cd5"
+    ],
+    "can_chu_dong": [
+     "e25c825f84a73c",
+     "2e3be100d6ed3f",
+     "ed4aa6df493a6f"
+    ]
+   },
+   "cau_tiep": [
+    "02db46ede6c084",
+    "4dbeef399ec90b"
+   ]
+  },
+  "khac": {
+   "ten": "4d022d64cc7284",
+   "hanh_dong": {
+    "thuan": [
+     "8654a1c162a436",
+     "9d273818cf2d9a",
+     "a1b8de5ded8492"
+    ],
+    "can_bang": [
+     "9dd1b352a722ad",
+     "192628a349eb11",
+     "bdde862ebaf5fb"
+    ],
+    "can_chu_dong": [
+     "60c861ee6a72ee",
+     "89fd1cb855d4bd",
+     "a1c7808296b300"
+    ]
+   },
+   "cau_tiep": [
+    "35f4d5b10e5492",
+    "824612f81d23a4"
+   ]
+  },
+  "tinh_cam_nu": {
+   "ten": "5de5b3e9e1dc94",
+   "hanh_dong": {
+    "thuan": [
+     "33db3235210d6b",
+     "b6c40bd696b256",
+     "618e925120dc16"
+    ],
+    "can_bang": [
+     "084d3724aab57c",
+     "92f2699cd022c9",
+     "d41d6f21cc2499"
+    ],
+    "can_chu_dong": [
+     "4225610a6e9eb3",
+     "98e5e23bf40068",
+     "258c5fa3ee2f58"
+    ]
+   },
+   "cau_tiep": [
+    "3e2014cb2c002c",
+    "2d2e8943d1d0d9"
+   ]
+  },
+  "tinh_cam_nam": {
+   "ten": "7b8a3cf626b176",
+   "hanh_dong": {
+    "thuan": [
+     "33db3235210d6b",
+     "b6c40bd696b256",
+     "618e925120dc16"
+    ],
+    "can_bang": [
+     "084d3724aab57c",
+     "92f2699cd022c9",
+     "d41d6f21cc2499"
+    ],
+    "can_chu_dong": [
+     "4225610a6e9eb3",
+     "98e5e23bf40068",
+     "258c5fa3ee2f58"
+    ]
+   },
+   "cau_tiep": [
+    "3e2014cb2c002c",
+    "2d2e8943d1d0d9"
+   ]
+  },
+  "hon_nhan_nu": {
+   "ten": "78f9edf0f09bd6",
+   "hanh_dong": {
+    "thuan": [
+     "b2a8d67b5729f0",
+     "624e7f9ab34fba",
+     "776098c4573bce"
+    ],
+    "can_bang": [
+     "baf062ae00cf85",
+     "5b6bccd4b0b19d",
+     "88b77d805f1aa6"
+    ],
+    "can_chu_dong": [
+     "d34c97d5fe6dc7",
+     "8c0684d05fa07f",
+     "decb327cd1b569"
+    ]
+   },
+   "cau_tiep": [
+    "60b5e1cb133a31",
+    "6eee68c9f63c07"
+   ]
+  },
+  "hon_nhan_nam": {
+   "ten": "c2f9f64660aa0f",
+   "hanh_dong": {
+    "thuan": [
+     "b2a8d67b5729f0",
+     "624e7f9ab34fba",
+     "776098c4573bce"
+    ],
+    "can_bang": [
+     "baf062ae00cf85",
+     "5b6bccd4b0b19d",
+     "88b77d805f1aa6"
+    ],
+    "can_chu_dong": [
+     "d34c97d5fe6dc7",
+     "8c0684d05fa07f",
+     "decb327cd1b569"
+    ]
+   },
+   "cau_tiep": [
+    "60b5e1cb133a31",
+    "6eee68c9f63c07"
+   ]
+  },
+  "hon_nhan_tt_nu": {
+   "ten": "a47ca244bb72b7",
+   "hanh_dong": {
+    "thuan": [
+     "594e9cb14aec7b",
+     "f3bab58c8e2032",
+     "030479763b4310"
+    ],
+    "can_bang": [
+     "8ef8d9d7d73e4d",
+     "9848307afae651",
+     "03587cbb452ac5"
+    ],
+    "can_chu_dong": [
+     "d7684a1d100d82",
+     "6739346c71810f",
+     "7bf906367be28a"
+    ]
+   },
+   "cau_tiep": [
+    "c92fa6f7bca6f5",
+    "d4a011b81c280c"
+   ]
+  },
+  "hon_nhan_tt_nam": {
+   "ten": "06763bfa19a607",
+   "hanh_dong": {
+    "thuan": [
+     "594e9cb14aec7b",
+     "f3bab58c8e2032",
+     "030479763b4310"
+    ],
+    "can_bang": [
+     "8ef8d9d7d73e4d",
+     "9848307afae651",
+     "03587cbb452ac5"
+    ],
+    "can_chu_dong": [
+     "d7684a1d100d82",
+     "6739346c71810f",
+     "7bf906367be28a"
+    ]
+   },
+   "cau_tiep": [
+    "c92fa6f7bca6f5",
+    "d4a011b81c280c"
+   ]
+  }
+ },
+ "luc_thu": {
+  "Thanh Long": {
+   "y": "5f51610d83b2b2",
+   "doi_thuong": "2cd49657e40a91"
+  },
+  "Chu Tước": {
+   "y": "75e410e6260c32",
+   "doi_thuong": "d5e0e4ba16a989"
+  },
+  "Câu Trần": {
+   "y": "7d33781128597f",
+   "doi_thuong": "99427be4ac5a1e"
+  },
+  "Đằng Xà": {
+   "y": "acc570a6ed2dbe",
+   "doi_thuong": "7f3c9138842c23"
+  },
+  "Bạch Hổ": {
+   "y": "fe028210930648",
+   "doi_thuong": "ee75a30ee709c6"
+  },
+  "Huyền Vũ": {
+   "y": "982e34690809e8",
+   "doi_thuong": "9eafa99970e33f"
+  }
+ },
+ "hoa": {
+  "tiến thần": {
+   "doi_thuong": "5172daf7bbd901"
+  },
+  "thoái thần": {
+   "doi_thuong": "9ba7c270ad2339"
+  },
+  "hồi đầu sinh": {
+   "doi_thuong": "e025b8e93b7654"
+  },
+  "hồi đầu khắc": {
+   "doi_thuong": "d633e952bce895"
+  },
+  "hoá tiết": {
+   "doi_thuong": "781807565e9db2"
+  },
+  "hoá khắc xuất": {
+   "doi_thuong": "9de364f18d50cb"
+  },
+  "hoá tỷ": {
+   "doi_thuong": "9324f84b2538ab"
+  },
+  "phục ngâm": {
+   "doi_thuong": "0e11483f2f4ef2"
+  },
+  "phản ngâm": {
+   "doi_thuong": "4961772ed07900"
+  }
+ },
+ "vi_tri_hao": {
+  "1": "9814868a6f1b52",
+  "2": "59873ca8a59fe3",
+  "3": "5f17981ef06b6a",
+  "4": "426a7d8f820d56",
+  "5": "57c4ea4c3a300c",
+  "6": "8b83f4ecedda9e"
+ },
+ "the_ung": "2a5451f47acbcd",
+ "lam_ro": {
+  "mua_ban": {
+   "cau_hoi": "336acd95125f84",
+   "lua_chon": [
+    {
+     "nhan": "fb9ab3b4c088b9"
+    },
+    {
+     "nhan": "0451aca8abaed3"
+    }
+   ]
+  },
+  "tinh_cam": {
+   "cau_hoi": "370a97e0868bf0",
+   "lua_chon": [
+    {
+     "nhan": "654c1cf64a60fb"
+    },
+    {
+     "nhan": "da764ab392a997"
+    },
+    {
+     "nhan": "d7119adbb2d3d6"
+    }
+   ]
+  },
+  "hai_viec": {
+   "cau_hoi": "fcee853d6d238d"
+  }
+ },
+ "mau": {
+  "phuc_than": "b676d6aed9844b",
+  "khong_hao_dong": "f052ba49eecda5",
+  "suc_khoe": "3f13964717854b",
+  "luc_do": "6898f738adfb19",
+  "mot_que_mot_viec": "0e1f65f3e8b1df"
+ }
+}

@@ -19,3 +19,17 @@ test("paypal.me/tên → liên kết PayPal.Me", () => {
 test("giá trị lạ / rỗng / có ký tự chèn → null (không bao giờ dựng liên kết)", () => {
   for (const v of [undefined, "", "abc", "a@b", "x@y.com&return=evil", "javascript:alert(1)", "https://evil.com/paypal.me/ab", "paypal.me/ab", "a b@c.com"]) assert.equal(paypalUngHo(v), null, String(v));
 });
+
+test("bản Anh có cách ủng hộ khi có PayPal hoặc ví; tài khoản ngân hàng Việt Nam không tính", async () => {
+  const { coUngHoEn } = await import("./ung-ho.ts");
+  const giu = { ...process.env };
+  for (const k of ["UNG_HO_PAYPAL", "UNG_HO_VI", "UNG_HO_NGAN_HANG"]) delete process.env[k];
+  assert.equal(coUngHoEn(), false);
+  process.env.UNG_HO_NGAN_HANG = "VCB|0123456789|NGUYEN VAN A";
+  assert.equal(coUngHoEn(), false);
+  process.env.UNG_HO_PAYPAL = "paypal.me/hieuban";
+  assert.equal(coUngHoEn(), true);
+  Object.assign(process.env, giu);
+  if (!("UNG_HO_PAYPAL" in giu)) delete process.env.UNG_HO_PAYPAL;
+  if (!("UNG_HO_NGAN_HANG" in giu)) delete process.env.UNG_HO_NGAN_HANG;
+});

@@ -10,7 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import loi_http, ngon_ngu
+from app import loi_http
 from app.calc import tuvi_an_sao
 from app.config import ENGINE_VERSION, HourConfidence
 from app.luangiai import thoi_gian_toi as T
@@ -38,7 +38,7 @@ class ThoiGianToiInput(BaseModel):
 def api_thoi_gian_toi(inp: ThoiGianToiInput) -> dict:
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     if inp.ngay_sinh > hom_nay:
-        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
+        raise loi_http.loi(422, "ngay_sinh_truoc_hom_nay", "Ngày sinh phải trước hôm nay")
     tv_sinh = bt_sinh = None
     gioi_tinh = inp.gioi_tinh
     flags: list = []
@@ -99,7 +99,7 @@ def api_ke_hoach_danh_muc() -> dict:
 def api_ke_hoach(inp: KeHoachInput) -> dict:
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     if inp.ngay_sinh > hom_nay:
-        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
+        raise loi_http.loi(422, "ngay_sinh_truoc_hom_nay", "Ngày sinh phải trước hôm nay")
     gioi_tinh = inp.gioi_tinh or (inp.la_so.gender if inp.la_so else None)
     try:
         kq = KH.lap(inp.ke_hoach, inp.ngay_sinh, hom_nay, gioi_tinh, **KH.sinh_tu_la_so(inp.la_so))
@@ -126,7 +126,7 @@ def api_chin_muoi_ngay(inp: ChinMuoiNgayInput) -> dict:
     from app.luangiai import chin_muoi_ngay as CMN  # noqa: PLC0415
     hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
     if inp.ngay_sinh > hom_nay:
-        raise HTTPException(422, detail="Ngày sinh phải trước hôm nay" if ngon_ngu.la_viet() else "Birth date must be before today.")
+        raise loi_http.loi(422, "ngay_sinh_truoc_hom_nay", "Ngày sinh phải trước hôm nay")
     ls = inp.la_so
     if ls is None:
         raise HTTPException(422, detail=L("cmn.can_la_so", "Thêm giờ sinh, giới tính và nơi sinh để xem 90 ngày tới."))

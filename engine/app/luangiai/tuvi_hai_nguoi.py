@@ -27,6 +27,7 @@ from app.calc import lunar
 from app.calc import phongthuy as pt
 from app.calc import tuoi_dan_gian as tdg
 from app.calc.battu_mo_rong import CAN_XUNG
+from app.kb import dinh_dang
 from app.kb import ten as _ten
 from app.kb import tuvi_hai_nguoi_kb as kb
 from app.kb.loi import L
@@ -94,7 +95,7 @@ def _nap_am(ten_: str) -> str:
 
 def _so(x: float) -> str:
     """0.6 → '0,6' (dấu phẩy thập phân kiểu Việt; tiếng Anh giữ dấu chấm)."""
-    return f"{x:g}".replace(".", ",") if la_viet() else f"{x:g}"
+    return dinh_dang.so(x)
 
 
 def _chi_t(chi: str) -> str:

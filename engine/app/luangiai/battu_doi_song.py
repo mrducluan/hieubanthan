@@ -65,6 +65,7 @@ from app.calc.lunar import CAN, CHI
 from app import ngon_ngu
 from app.kb import battu_doi_song_kb as kb
 from app.kb import battu_kb
+from app.kb import dinh_dang
 from app.kb import ten as _ten
 from app.kb.loi import L, danh_sach
 from app.luangiai import battu_hien
@@ -1210,12 +1211,12 @@ _VAN_TC_MAC_DINH = {
 
 def _ngay_vn(iso: str) -> str:
     d = dt.date.fromisoformat(iso)
-    return f"{d.day}/{d.month}/{d.year}" if ngon_ngu.la_viet() else _d_en(d, nam=True)
+    return dinh_dang.ngay(d.day, d.month, d.year)
 
 
 def _thang_nam(iso: str) -> str:
     d = dt.date.fromisoformat(iso)
-    return f"{d.month}/{d.year}" if ngon_ngu.la_viet() else f"{_THANG_EN[d.month - 1]} {d.year}"
+    return dinh_dang.thang_nam(d.month, d.year)
 
 
 def _khoang_ngay(g: dict) -> str:

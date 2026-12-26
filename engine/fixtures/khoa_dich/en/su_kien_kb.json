@@ -1,0 +1,75 @@
+{
+ "source": {
+  "tuvi_vi_tri_v1": "c0e4dc8646ec38"
+ },
+ "sao_cung_menh": {
+  "tieu_de": "cd708172611ec3",
+  "luon_co": "fe64edec3f3689",
+  "khong_co": "5b4c8c888aa64a",
+  "vo_chinh_dieu": "821a6309825826",
+  "cot": [
+   "10f94be52f5371",
+   "e082f73d9d626d"
+  ],
+  "dong_vcd": "dbbb54e82561e4"
+ },
+ "sao_toa_menh": {
+  "tieu_de": "50a1bb02aa7b71",
+  "doan": "a0924ff9bb463c",
+  "cot": [
+   "8620701f940d74",
+   "1d51b919a75c32",
+   "9f9e9f22cf3584"
+  ],
+  "khong_co": "83f504380c93ab",
+  "cung": [
+   [
+    "31550fa90c9121"
+   ],
+   [
+    "a5625c6db3f7b9"
+   ],
+   [
+    "7dab77b93f0bc6"
+   ]
+  ]
+ },
+ "que_cau_truc": {
+  "tieu_de": "d09e613d44374c",
+  "doan": "5a0c1b11ac6106",
+  "cot": [
+   "2335ba24d7852c",
+   "81ec99306a1bdc",
+   "aae4592306ab9d",
+   "853934474e5b54",
+   "64cc4ed157ff2e",
+   "c1ee85878f828c",
+   "f2e0d17afabc4d"
+  ],
+  "hao": [
+   "b5f2c96dbca20a",
+   "c3c7e9f73e1123",
+   "71d0f60a196911",
+   "f1c378354b58da",
+   "4c22d1adeb443f",
+   "b89895da0b3557"
+  ],
+  "tra_loi": "93cbf1ff976141",
+  "chu_giai": [
+   "8ddffe9fa62fa2",
+   "fdaeca24e2a260",
+   "aaf7e9f5a8dfc3",
+   "0c12cce0c595ec"
+  ]
+ },
+ "ten_tuong": {
+  "Càn": "2a15a45c410fff",
+  "Đoài": "25b72f77520827",
+  "Ly": "d0d6c6a8c141fa",
+  "Chấn": "2b3466cd519bce",
+  "Tốn": "ec5b0ff6d15134",
+  "Khảm": "b4c1caa77ca7de",
+  "Cấn": "a79646b3156193",
+  "Khôn": "337b0268b7c9b5"
+ }
+}

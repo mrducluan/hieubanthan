@@ -16,6 +16,7 @@ from app.calc import phongthuy as pt
 from app.calc import thanso
 from app.calc import thanso_mo_rong as tsmr
 from app.config import hom_nay_vn
+from app.kb import dinh_dang
 from app.kb import ten as ten_kb
 from app.kb.nap import doc, nho
 from app.luangiai import battu_doi_song as bt
@@ -44,11 +45,8 @@ def _thang_tu(tu: dt.date) -> list[tuple[int, int]]:
     return ra
 
 
-_THANG_NGAN_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
 def _nhan(y: int, m: int) -> str:
-    return f"T{m}/{y}" if ngon_ngu.la_viet() else f"{_THANG_NGAN_EN[m - 1]} {y}"
+    return dinh_dang.thang_nam_ngan(m, y)
 
 
 def lich_quyet_dinh_12_thang(ngay: int, thang: int, nam: int, gioi_tinh: str = "nam", gio: str | None = None,

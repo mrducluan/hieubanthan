@@ -9,6 +9,25 @@
 ---
 
 
+## ZH-1 (27/12/2026) — bản thử phồn thể `/zh-hant` (55 trang, miễn phí)
+- Deploy **engine trước web**. Lên production rồi trang vẫn **ẩn với Google** (noindex), chỉ ai có link mới vào.
+- [ ] **ZH-1a.** Nhờ một người Đài Loan rành tử vi, bát tự đọc duyệt (46 trang chính + lời hai công cụ, khoảng 100.000 chữ Hán). Đưa họ link `hieuban.com/zh-hant`; họ ghi chỗ sai, em sửa.
+- [ ] **ZH-1b.** Đọc duyệt xong: đặt env `ZH_HANT_INDEX=1` cho web trên Vercel rồi **Redeploy** → mở cho Google, có `sitemap-zh-hant.xml`. Khai sitemap này ở Search Console.
+- [ ] **ZH-1c.** Google Ads → Keyword Planner, vị trí Đài Loan + Hồng Kông, tiếng Hoa phồn thể: 紫微斗數, 八字, 紫微斗數排盤, 八字排盤, 夫妻宮, 日主, 塔羅. Xuất CSV gửi em.
+- Sau 8–12 tuần mở index: xem lượt hiện, lượt bấm, `reading_completed` có `nguon = zh-hant` rồi quyết mở rộng hay dừng.
+
+## NN-1 (26/12/2026) — nền nhiều ngôn ngữ, ủng hộ bản Anh, app Rust
+
+- [ ] Deploy engine và web (thứ tự nào cũng được, không migration).
+- [ ] Nhận ủng hộ từ khách nước ngoài: đặt env `UNG_HO_PAYPAL` ở dự án web trên Vercel (`paypal.me/tên` hoặc email PayPal) rồi Redeploy. Chưa đặt thì thẻ ủng hộ ở bản Anh chỉ hiện khi có ví `UNG_HO_VI`.
+- [ ] Sau deploy mở `/en/bazi`, kéo xuống cuối bài: có thẻ "Support us", bấm ra `/en/support`.
+- [ ] Trả lời hai câu còn lại ở `docs/NGHIEN-CUU-NGON-NGU-TIEP-THEO.md` mục 8: ưu tiên phồn thể, Brazil hay Hàn; ngân sách người bản xứ.
+- [ ] Trước khi mở bản phồn thể: gửi giấy phép dịch + bán bằng văn bản của bốn cuốn Tử vi Đài Loan / Hồng Kông (mua sách chưa phải là có quyền này).
+- [ ] Lấy số từ Google Keyword Planner gửi em: Đài Loan + Hồng Kông `紫微斗數`, `八字`, `紫微命盤`, `八字命盤`; Hàn `사주`, `궁합`, `무료 사주` (thêm số Naver); Brazil `mapa astral`, `bazi`, `horóscopo chinês`.
+- [ ] Tìm một người Đài Loan rành tử vi / bát tự để đọc duyệt, hỏi giá theo từ.
+
+---
+
 ## EN-AUDIT (26/12/2026) — soát 10 mảng bản tiếng Anh
 
 Báo cáo: `docs/soat/2026-12-en-audit.md`.
