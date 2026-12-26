@@ -68,8 +68,9 @@ Tổng: 7.396 chuỗi tiếng Anh đổi trong 90+ tệp kho.
 2. Tệp lịch `.ics`. **Đã làm** 26/12/2026, vi + en: thẻ "90 ngày tới" (chọn nhóm, một tệp nhiều sự kiện), khoảng ngày gợi ý của Tarot,
    giờ hợp việc của Kỳ Môn, ngày hành tinh chạm đúng của Chiêm tinh (bản Anh thêm vòng tuổi mới và mốc chu kỳ).
 3. Lá bài lặp lại: lá, bộ hay con số cứ quay lại qua các lần rút đã lưu trên máy. **Đã làm** 26/12/2026 (mã LAP), vi + en.
+4. Lá nào làm đổi câu trả lời: câu trả lời vững hay đang treo ở lá nào, kèm nút đối chiếu với đời thật. **Đã làm** 26/12/2026
+   (mã DOI), vi + en.
 
 Chưa làm:
 
-4. "Lá nào làm đổi câu trả lời": chỉ ra một lá mà nếu ngược lại thì kết luận đổi.
 5. Nhìn lại một năm đã qua ở Tử vi như Bát tự đang có ("năm ấy với bạn thế nào?").

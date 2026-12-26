@@ -9,7 +9,7 @@
 // Trục 1 "Bài đọc dài dễ đi" (2026-10-26): chương 1 mở, chương sau GẬP sẵn (tiêu đề + chip mức + câu tóm tắt, bấm để mở);
 // mục lục dính (MucLucChuong: thanh mảnh trên điện thoại, cột bên trên máy tính); hộp đã ở "Điều quan trọng nhất" thì
 // trong chương chỉ còn một dòng tham chiếu; cuối chương có nút "Chương tiếp". Gập chỉ là hiển thị.
-import { useContext, useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
+import { Fragment, useContext, useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, LockKeyhole, MapPin, Star } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { datChanDocXong } from "@/lib/doc-xong-cho";
@@ -51,7 +51,7 @@ export function ChipMuc({ muc, nhan, className }: { muc?: Muc; nhan?: string; cl
   );
 }
 
-export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false, chuong1Truoc = false }: {
+export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanKhoa, chanTrang, kiemChung = true, nhan: nhanVao, chuongQua, moSan, moKhoaNgay, khaiHoanCanh = false, chuong1Truoc = false, sauChuong }: {
   bc: BaoCaoDoiSong; ten: string; /** hiện bản dữ liệu gốc thay bản diễn đạt AI */ goc?: boolean;
   hanhDong?: ReactNode; phanKhoa?: ReactNode; chanTrang?: ReactNode; /** tắt dòng kiểm chứng (vd bài đã lưu cũ) */ kiemChung?: boolean;
   /** Nhãn nhỏ trên tiêu đề (KC-1: mỗi mảng một tên gói). */ nhan?: string;
@@ -63,6 +63,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
   /** TR-4: chương mở sẵn ngoài chương 1 (vd Tarot "Câu chuyện các lá kể" — đọc liền với câu trả lời). */ moSan?: string[];
   /** UD-2: thẻ mở khoá (có ưu đãi) đặt ngay chỗ gặp chương khoá; trả null = giữ link "Xem các chương còn lại". */
   moKhoaNgay?: (nguon: string) => ReactNode;
+  /** DOI: khối riêng của một mảng đặt ngay SAU một chương (mã chương → khối). */ sauChuong?: Record<string, ReactNode>;
 }) {
   // RS-5 PR 3: chương mang MÃ thuật ngữ, mục đầy đủ ở `thuat_ngu_bai` → mở rộng một lần (bài đã lưu dạng cũ giữ nguyên).
   const bc = useMemo(() => moRongBaoCao(bcVao), [bcVao]);
@@ -173,13 +174,14 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
     const k = doc.indexOf(c);
     const tiep = doc[k + 1];
     return (
-                  <Chuong key={c.ma} c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
+                  <Fragment key={c.ma}><Chuong c={c} so={i + 1} goc={goc} moDun={bc.mo_dun} khai={khaiHoanCanh} thoiGian={c.ma === "cuoc_doi" ? bc.thoi_gian_bieu : undefined}
                     qua={c.ma === chuongQua} mo={mo.has(c.ma) || doc.length === 1} doiMo={() => doiChuong(c.ma)}
                     thamChieu={thamChieu} soChuong={soChuong} tenChuong={tenChuong} moDich={(ma) => moChuong(ma, true)}
                     tiep={tiep ? { ma: tiep.ma, so: soChuong(tiep.ma), tieu_de: tiep.tieu_de } : null}
                     conKhoa={!tiep && doc.length < bc.chuong.length}
                     moKhoa={!tiep && doc.length < bc.chuong.length ? moKhoaNgay?.("cuoi_chuong") : null}
                     onCuoi={c.ma === cuoi ? () => setDaCuoi(true) : undefined} />
+                  {sauChuong?.[c.ma]}</Fragment>
     );
   };
   const denKhoa = () => document.querySelector('[data-testid="lg-phan-khoa"]')

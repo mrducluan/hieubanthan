@@ -181,4 +181,16 @@ export const CHU_TAROT_UI = {
     "For the reversed number and court cards in your spread, the old books add one more short reversed meaning. Read it as a prompt to reflect on, not an omen."),
   "cs.nguoc": m(D, "ngược", "reversed"),
   "cs.loi": m(D, "Chưa tải được phần này.", "Could not load this part."),
+  // DOI — lá nào làm đổi câu trả lời
+  "doi.tieu_de": m(D, "Lá nào làm đổi câu trả lời?", "Which card could change the answer?"),
+  "doi.dang": m(D, "Lá đang nói", "The card says"),
+  "doi.khac": m(D, "Khi lá ở chiều kia", "The other way up"),
+  "doi.nut": m(D, "Ngoài đời đã khác", "This has shifted in real life"),
+  "doi.nut_aria": m(D, "{ten}: ngoài đời đã khác", "{ten}: this has shifted in real life"),
+  "doi.nhan_doi": m(D, "Đổi được câu trả lời", "Could change the answer"),
+  "doi.thu": m(D, "Đối chiếu với đời thật: điều nào ngoài đời đã khác lá nói thì bấm vào.", "Check it against real life: tap any card whose message no longer fits."),
+  "doi.giu": m(D, "Theo điều bạn vừa chọn, câu trả lời vẫn là “{b}”.", "With what you picked, the answer is still “{b}.”"),
+  "doi.thanh": m(D, "Theo điều bạn vừa chọn, hãy đọc câu trả lời như “{b}” thay vì “{a}”.", "With what you picked, read the answer as “{b}” rather than “{a}.”"),
+  "doi.ranh_gioi": m(D, "Lá đã rút không đổi. Đây là cách soi xem câu trả lời còn khớp với chuyện của bạn không.", "The cards you drew don't change. This is a way to see whether the answer still fits your situation."),
+  "doi.cach_tinh": m(D, "Cách tính", "How this works"),
 } satisfies BangChu;
