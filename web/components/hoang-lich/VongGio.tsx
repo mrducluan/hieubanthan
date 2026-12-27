@@ -6,7 +6,8 @@
 // `tamGioHienTai`: lõi giữa ghi giờ đang đi (chi · thần · hoàng/hắc đạo) thay cho tiêu đề — dữ liệu vẫn của engine.
 import { useEffect, useId, useState } from "react";
 import type { GioNgay } from "@/lib/hoang-lich";
-import { boChuGiai, tenTheo } from "@/lib/ten-hien";
+import { boChuGiai } from "@/lib/ten-hien";
+import { useTenTu } from "@/components/khung/TenHien";
 import { useChuLich } from "./chu-lich";
 import { homNayMay } from "@/lib/mui-gio-may";
 
@@ -42,7 +43,7 @@ export function VongGio({ gio, laHomNay, ngay, tieuDe, phuDe, tamGioHienTai = fa
   tenChi?: (ma: string) => string;
 }) {
   const { c, en } = useChuLich();
-  const docChi = tenTheo(null, en);
+  const docChi = useTenTu();
   const ten = (ma: string) => (tenChi ? tenChi(ma) : docChi("chi", ma));
   const id = useId().replace(/:/g, "");
   const [bay, setBay] = useState<number | null>(null);

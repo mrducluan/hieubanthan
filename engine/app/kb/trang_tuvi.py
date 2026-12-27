@@ -21,6 +21,7 @@ from app.calc.tuvi_luu_nguyet import TU_HOA
 from app.kb import nap
 from app.kb import ten as _tn
 from app.kb.loi import L
+from app.kb.loi import bang as _bang_loi
 from app.kb.loi import danh_sach as _ds_en
 
 _HOA = ("Lộc", "Quyền", "Khoa", "Kỵ")
@@ -60,7 +61,8 @@ def th(h: str) -> str:
     """Tên hoá hiển thị: bản Việt "Lộc" (khuôn câu Việt tự viết "Hoá {h}"), bản Anh "Hua Lu"."""
     if ngon_ngu.la_viet():
         return h
-    return "Hua " + _tn.ten("hoa", h).split(" (")[0].strip()
+    ten = _tn.ten("hoa", h).split(" (")[0].strip()
+    return "Hua " + ten if ngon_ngu.hien_tai() == "en" else ten       # tên ở ngôn ngữ khác đã đủ chữ (化祿, 화록)
 
 
 def can_hien(can: str) -> str:
@@ -284,6 +286,8 @@ def _khi(dk: dict) -> str:
     """Điều kiện tĩnh viết bằng lời theo ngôn ngữ lượt gọi (bản Việt: `_khi_vi`, không đổi; bản Anh: `_khi_en`)."""
     if ngon_ngu.la_viet():
         return _khi_vi(dk)
+    if ngon_ngu.hien_tai().split("-")[0] != "en":
+        return _khi_bang(dk) or L("khi.chung", "Nói chung")
     en = _khi_en(dk)
     return "With " + en if en else "In general"
 
@@ -475,6 +479,59 @@ def _khi_en(dk: dict) -> str:
     if isinstance(dk.get("hoac"), dict):
         cau += "; or with " + _khi_en(dk["hoac"])
     return cau
+
+
+def _khi_bang(dk: dict) -> str:
+    """UI-6: điều kiện ghép theo khuôn `kb/data/<ngôn ngữ>/loi/khi.json` (mỗi mẩu một câu ngắn, nối nhau) — ngôn ngữ mới chỉ thêm tệp."""
+    K = {k[4:]: v for k, v in _bang_loi().items() if k.startswith("khi.")}
+    S = lambda x: K["ngan"].join(ts(y) for y in x)  # noqa: E731
+    H = lambda x: K["hoac"].join(x)  # noqa: E731
+    sao, vt = _l(dk.get("sao")), _l(dk.get("vi_tri") or "toa")
+    tren, hoa = _l(dk.get("hoa_tren_sao")) + _l(dk.get("hoa_tren_sao_mot_trong")), _l(dk.get("hoa"))
+    cung, ds = [c for c in _l(dk.get("cung")) if c != "bat_ky"], dk.get("do_sang")
+    sang = (lambda x: x) if ds is None else (lambda x: K["sang_ham" if isinstance(ds, list) else "sang" if ds == "sang" else "ham"].format(x=x))
+    ra = [K["cap"].format(ds=H(S(c) for c in dk["sao_cap_mot_trong"]))] if dk.get("sao_cap_mot_trong") else []
+    if sao:
+        dong = len(sao) > 1 and "ghi_chu" not in dk
+        ra.append(K["dong_cung" if dong and vt == ["toa"] else "tam_hop" if dong and not cung and "tam_phuong" in vt else "sao"].format(ds=sang(S(sao))))
+    if mot := _l(dk.get("sao_mot_trong")):
+        ra.append(K["gap" if ra else "sao"].format(ds=H(ts(x) for x in mot) if sao or tren else sang(H(ts(x) for x in mot))))
+    xung = dk.get("vi_tri_hoa") == "xung_chieu"
+    if tren and hoa:
+        ra.append(K["mang"].format(sao=H(ts(x) for x in tren) if sao else sang(H(ts(x) for x in tren)), hoa=th(hoa[0])))
+    elif (hoa or dk.get("hoa_tat_ca")) and not xung:
+        ra.append(K["gap" if ra else "sao"].format(ds=K["ngan"].join(th(h) for h in hoa or _l(dk.get("hoa_tat_ca")))))
+    ten = H(tc(c) for c in cung)
+    if isinstance(dk.get("cung_than"), str):
+        ra.append(K["than_tai"].format(cung=tc(dk["cung_than"])))
+    elif cung:
+        them = [K[f"ten_{x}"] for x in ("tam_phuong", "xung_chieu") if x in vt]
+        ra.append(K["cung"].format(cung=ten) if not ra else K["giap"].format(cung=ten) if "giap" in vt
+                  else K["tam_phuong"].format(cung=ten) if "toa" not in vt and "tam_phuong" in vt
+                  else K["o"].format(cung=ten) + (K["them"].format(ds=K["ngan"].join(them)) if them else ""))
+    if dk.get("chi"):
+        ra.append(K["chi"].format(ds=H(chi_hien(c) for c in _l(dk["chi"]))))
+    if dk.get("cung_than") is True:
+        ra.append(K["than"])
+    if xung:
+        ra.append(K["xung"].format(hoa=H(th(h) for h in hoa)))
+    if dk.get("khong_chinh_tinh"):
+        ra.append(K["khong_chinh"])
+    if dk.get("gap") in ("sat_tinh", "cat_tinh", "nhieu_sat_hoac_ky"):
+        ra.append(K[dk["gap"]])
+    vang = [ts(s_) for s_ in _l(dk.get("khong_co")) if "_" not in s_] + [th(h) for h in _l(dk.get("khong_co_hoa"))]
+    if vang:
+        ra.append(K["vang"].format(ds=K["ngan"].join(vang)))
+    if dk.get("khong_co_cat_tinh"):
+        ra.append(K["khong_cat"])
+    if dk.get("gioi_tinh") in ("nam", "nu"):
+        ra.append(K[dk["gioi_tinh"]])
+    if lop := [K[x] for x in _l(dk.get("lop")) if x in ("dai_han", "luu_nien", "tieu_han")]:
+        ra.append(K["lop"].format(lop=H(lop)))
+    if dk.get("tuoi") in ("dai_han_dau", "dai_han_dau_hoac_hai"):
+        ra.append(K[dk["tuoi"]])
+    cau = K["noi"].join(ra)
+    return cau + (K["hay_la"] + _khi_bang(dk["hoac"]) if isinstance(dk.get("hoac"), dict) else "")
 
 
 def muc_y_bo_sung(loai: str, k) -> list[dict]:

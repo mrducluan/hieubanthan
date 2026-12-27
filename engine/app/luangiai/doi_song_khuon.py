@@ -235,7 +235,7 @@ def tach_tieu_de(tieu_de: str, noi_dung: str) -> tuple[str, str]:
 
 
 def _cau_cua(s: str) -> list[str]:
-    return [c.strip() for c in re.split(r"(?<=[.!?])\s+", s or "") if c.strip()]
+    return [c.strip() for c in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", s or "") if c.strip()]
 
 
 def _thuong_khong_dau_cau(s: str) -> str:
@@ -267,7 +267,7 @@ def _mo_rong_tieu_de(tieu_de: str, noi_dung: str, toi_da: int | None = None) -> 
     if toi_da is None:
         toi_da = 60 if ngon_ngu.la_viet() else 105
     t = (tieu_de or "").strip().rstrip(".!?…:; ")
-    cau = re.split(r"(?<=[.!?…])\s", " ".join((noi_dung or "").split()), maxsplit=1)[0].rstrip(".!?… ")
+    cau = re.split(r"(?<=[.!?…])\s|(?<=[。！？])\s*", " ".join((noi_dung or "").split()), maxsplit=1)[0].rstrip(".!?… ")
     if len(t) < 4 or not cau.lower().startswith(t.lower()):
         return None
     m = re.match(r"\s*[,;:—–]\s*[^,;:—–(]+", cau[len(t):])

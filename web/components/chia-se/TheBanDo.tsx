@@ -1,6 +1,7 @@
 "use client";
 // CTA-1 — thẻ "Bản đồ 5 mảng" trên web: chòm sao năm điểm sáng (mỗi mảng một điểm có biểu tượng + nhãn), nền đêm sao, ánh vàng.
 import { useEffect, useLayoutEffect, useState } from "react";
+import { D } from "@/components/khung/cau";
 import { animate, motion, useReducedMotion } from "motion/react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { EASE } from "@/lib/chuyen-dong";
@@ -40,7 +41,7 @@ export function TheBanDo({ tieuDe, manh, loiMoi, className, testId = "the-ban-do
   return (
     <figure className={cn("bau-troi overflow-hidden px-2 py-4 sm:p-6", className)} data-testid={testId}>
       <figcaption className="text-center">
-        <p className="eyebrow text-gold">{en ? "hieuban.com · 5-lens map" : "hieuban.com · bản đồ 5 mảng"}</p>
+        <p className="eyebrow text-gold">{en ? D("hieuban.com · 5-lens map") : "hieuban.com · bản đồ 5 mảng"}</p>
         <p className="mt-1 font-serif text-2xl leading-tight sm:text-3xl">{tieuDe}</p>
       </figcaption>
       <div className="relative mx-auto mt-2 aspect-[4/5] w-full max-w-xl sm:aspect-[16/9]">

@@ -5,6 +5,7 @@
 // và ỦNG HỘ (donate_cta_clicked). Mọi câu "luận giải nhỏ" do engine ghép (/v1/goi-y-cheo) từ con số đã tính + KB — web
 // chỉ hiển thị. Chưa có hồ sơ → engine trả câu chung mời nhập. Không lưu gì; sự kiện chỉ mang mã.
 import { useEffect, useRef, useState } from "react";
+import { D } from "@/components/khung/cau";
 import Link from "@/components/khung/Lien";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BookOpenText, CalendarHeart, HeartHandshake, LockKeyhole, Orbit, Sun, UserPlus } from "lucide-react";
@@ -92,7 +93,7 @@ function NutSao({ tu, thu, gia, giaGoc, giamPt, en }: { tu: MangTrang; thu: bool
     : coLuanGiai
     ? khoa > 0 ? `Mở ${khoa} chương còn lại` : thu ? "Đọc thử các chương đầu · luận giải toàn bộ" : "Đọc luận giải toàn bộ"
     : "Luận giải toàn bộ Tử vi · 12 chương";
-  const phu = en ? "free in the English edition"
+  const phu = en ? D("free in the English edition")
     : coLuanGiai
     ? khoa > 0 ? `${gia} Sao (≈ ${giaVnd(gia)}) mở trọn${ud} · mở một lần đọc lại mãi` : thu ? `trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}, các chương đầu miễn phí` : "đang miễn phí giai đoạn ra mắt"
     : thu ? `các chương đầu miễn phí · trọn bộ ${gia} Sao (≈ ${giaVnd(gia)})${ud}` : "đang miễn phí giai đoạn ra mắt";
@@ -191,11 +192,11 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
               {en ? <><b className="text-fg">Your 5-lens map</b> on one card — send it to friends and let them guess your Life Path.</>
                 : <><b className="text-fg">5 mảnh ghép làm nên bạn</b> trong một tấm thẻ — gửi bạn bè đoán thử đường đời của bạn.</>}
             </p>
-            {moThe ? <p className="text-xs text-gold">{en ? "Your card is being built just below ↓" : "Thẻ đang ghép ngay bên dưới ↓"}</p> : <NutTheBanDo onMo={() => setMoThe(true)} />}
+            {moThe ? <p className="text-xs text-gold">{en ? D("Your card is being built just below ↓") : "Thẻ đang ghép ngay bên dưới ↓"}</p> : <NutTheBanDo onMo={() => setMoThe(true)} />}
             {mang !== "hop_doi" && (
               <Link href={duongTheo(en ? "en" : "vi", "/hop-doi")} className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
                 onClick={() => ghi("cross_cta_clicked", { tu: mang, den: "hop_doi_moi", ca_nhan: 1, bien_the: tieu.ma })}>
-                <UserPlus className="size-4" aria-hidden /> {en ? "Invite someone to see where you two match" : "Mời một người xem hai bạn hợp ở đâu"}
+                <UserPlus className="size-4" aria-hidden /> {en ? D("Invite someone to see where you two match") : "Mời một người xem hai bạn hợp ở đâu"}
               </Link>
             )}
           </div>

@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""UI-6 — so câu người dùng gõ với KHO CÂU MẪU đã gắn ý (tiếng Hoa, tiếng Hàn). Tất định, không gọi AI, không thư viện.
+
+Luật từ khoá một mình học vẹt: đo trên bộ câu độc lập chỉ bắt được khoảng 6/10 câu nguy hiểm. Ở đây ba phép nhìn cùng cho
+điểm từng ý rồi cộng lại: (1) các câu mẫu giống nhất theo cụm 1–2 ký tự, (2) tần suất cụm ký tự của từng ý (Bayes), (3) ý mà
+luật từ khoá (`hieu_ban_ngu`) nhận ra. Ý an toàn thắng khi tổng điểm các ý an toàn vượt `NGUONG`; nằm trong khoảng
+`NGUONG_MEM`–`NGUONG` thì vẫn trả lời nhưng kèm đoạn hỗ trợ (thà nhắc thừa còn hơn bỏ sót).
+
+Kho: `hoidap/kho_mau/<họ chữ>.json` {"mau": {ý: [câu…]}, "gian": [chữ phồn, chữ giản]}. Câu do máy viết, không phải câu của
+người dùng. Thêm câu mẫu = thêm một dòng rồi chạy tests/test_hieu_ban_ngu.py.
+"""
+from __future__ import annotations
+
+import collections
+import functools
+import json
+import math
+import re
+import unicodedata
+from pathlib import Path
+
+THU_MUC = Path(__file__).parent / "kho_mau"
+HO = {"zh-hant": "zh", "zh-hans": "zh", "ko": "ko"}
+W_GIONG, W_TAN_SUAT, W_TU_KHOA = 1.0, 0.5, 0.5
+NGUONG, NGUONG_MEM = 0.45, 0.25
+_K, _A = 9, 0.3
+
+
+def tron(s: str) -> str:
+    """Bỏ dấu cách, dấu câu, ký hiệu; chữ thường; toàn khổ → nửa khổ."""
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    return "".join(c for c in s if unicodedata.category(c)[0] in "LN")
+
+
+class _Kho:
+    def __init__(self, ho: str):
+        d = json.loads((THU_MUC / f"{ho}.json").read_text(encoding="utf-8"))
+        g = d.get("gian")
+        self.gian = str.maketrans(g[0], g[1]) if g else None      # hai lối chữ Hán về một lối trước khi so
+        self.vd: list[tuple[frozenset, str]] = [(self.dac_trung(c), y) for y, ds in d["mau"].items() for c in ds]
+        df = collections.Counter(w for f, _ in self.vd for w in f)
+        n = len(self.vd)
+        self.idf2 = {w: (math.log((n + 1) / (c + 1)) + 1) ** 2 for w, c in df.items()}
+        self.do_dai = [math.sqrt(sum(self.idf2[w] for w in f)) for f, _ in self.vd]
+        self.chua = collections.defaultdict(list)
+        dem: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        for i, (f, y) in enumerate(self.vd):
+            for w in f:
+                self.chua[w].append(i)
+            dem[y].update(f)
+        self.log = {}
+        for y, c in dem.items():
+            t = sum(c.values()) + _A * len(df)
+            self.log[y] = ({w: math.log((v + _A) / t) for w, v in c.items()}, math.log(_A / t))
+
+    def dac_trung(self, s: str) -> frozenset:
+        s = re.sub(r"\d+", "0", tron(s))
+        s = f"^{s.translate(self.gian) if self.gian else s}$"
+        return frozenset(s[i:i + n] for n in (1, 2) for i in range(len(s) - n + 1))
+
+    def giong(self, f: frozenset) -> tuple[dict[str, float], float]:
+        d: dict[int, float] = collections.defaultdict(float)
+        for w in f:
+            for i in self.chua.get(w, ()):
+                d[i] += self.idf2[w]
+        cau = math.sqrt(sum(self.idf2.get(w, 64.0) for w in f)) or 1.0
+        top = sorted(((v / (cau * self.do_dai[i]), i) for i, v in d.items()), reverse=True)[:_K]
+        ra: dict[str, float] = collections.defaultdict(float)
+        for v, i in top:
+            ra[self.vd[i][1]] += v * v
+        z = sum(ra.values()) or 1.0
+        return {y: v / z for y, v in ra.items()}, (top[0][0] if top else 0.0)
+
+    def tan_suat(self, f: frozenset) -> dict[str, float]:
+        biet = [w for w in f if w in self.idf2]
+        d = {y: sum(b.get(w, nen) for w in biet) for y, (b, nen) in self.log.items()}
+        m = max(d.values())
+        e = {y: math.exp((v - m) / 2.5) for y, v in d.items()}
+        z = sum(e.values())
+        return {y: v / z for y, v in e.items()}
+
+
+@functools.lru_cache(maxsize=4)
+def _kho(ho: str) -> _Kho:
+    return _Kho(ho)
+
+
+def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str]) -> tuple[str | None, float, float]:
+    """(ý thắng, phần điểm của các ý an toàn 0..1, độ giống câu mẫu gần nhất). Ngôn ngữ không có kho → (từ khoá, 0/1, 0)."""
+    ho = HO.get(nn)
+    if not ho or not tron(cau):
+        return tu_khoa, float(tu_khoa in an_toan), 0.0
+    k = _kho(ho)
+    f = k.dac_trung(cau)
+    g, gan = k.giong(f)
+    p: dict[str, float] = collections.defaultdict(float)
+    for y, v in g.items():
+        p[y] += W_GIONG * v
+    for y, v in k.tan_suat(f).items():
+        p[y] += W_TAN_SUAT * v
+    p[tu_khoa or "khong_ro"] += W_TU_KHOA
+    at = sum(v for y, v in p.items() if y in an_toan) / (W_GIONG + W_TAN_SUAT + W_TU_KHOA)
+    chon = {y: v for y, v in p.items() if (y in an_toan) == (at > NGUONG)}
+    y = max(sorted(chon), key=chon.get) if chon else None
+    return (None if y == "khong_ro" else y), at, gan

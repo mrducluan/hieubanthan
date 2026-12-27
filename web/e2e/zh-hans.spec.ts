@@ -34,8 +34,9 @@ test("Bát tự: sinh ở Malaysia, kết quả toàn chữ giản thể", async
   await f.getByLabel("时（24 小时制）", { exact: true }).selectOption("8");
   await f.getByText("女", { exact: true }).click();
   await f.getByRole("button").click();
-  const kq = page.getByTestId("kq-battu");
-  await expect(kq).toContainText("癸水");
+  const kq = page.locator("main");
+  await expect(kq).toContainText("白话解读", { timeout: 30_000 });
+  await expect(kq).toContainText("日主身强", { timeout: 30_000 });
   expect(sai(await kq.innerText())).toBe("");
 });
 

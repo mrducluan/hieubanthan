@@ -11,6 +11,7 @@
  "co.lich_viet_trung_trung": "Your birth date falls in a stretch where the Vietnamese lunar calendar (UTC+7) and the Chinese one (UTC+8) differ: the chart is shown on the Chinese calendar, as you chose — switching calendars gives a different lunar month or day, so the Life palace, the Bureau and the reading can change.",
  "co.lich_viet_trung_viet": "Your birth date falls in a stretch where the Vietnamese lunar calendar (UTC+7) and the Chinese one (UTC+8) differ: the chart is shown on the Vietnamese calendar — switching calendars gives a different lunar month or day, so the Life palace, the Bureau and the reading can change.",
  "co.lich_am_mien_nam": "The lunar date follows the calendar used in southern Vietnam in 1960–1975 (UTC+8): it corresponds to {ngay} in the Western calendar.",
+ "co.gio_kinh_do": "Birth time adjusted for the longitude of {noi}: {lech} minutes, giving {gio}.",
  "co.gio_sinh_mat_troi": "The chart uses TRUE SOLAR TIME in {noi} (your choice): {gio} ({lech} minutes against standard time {gio_chuan}, from longitude and the equation of time), the {chi} hour. Most books use clock time — switch back in the School settings.",
  "co.gio_mat_troi": "By true solar time in {noi} ({gio}) you fall in the {chi_mt} hour rather than the {chi} hour. The chart still uses clock time, as most books do; if it does not fit, look at the other hour's chart too (choose \"True solar time\" in the School settings).",
  "co.tz_adjusted": "Clocks at your birthplace ran on UTC+{utc}; converted to the calendar meridian UTC+7: {gio} on {ngay}.",

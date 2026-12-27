@@ -7,6 +7,7 @@
 //  Tầng 5: Lưu nguyệt 12 tháng + Sub-tab 4 công cụ chuyên sâu + Cách cục & Sách xưa
 //  Tầng 6: Hỏi đáp chuyên sâu chiếm trọn chiều ngang ở cuối trang.
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
+import { D } from "@/components/khung/cau";
 import { caoDinhTren } from "@/lib/thanh-mang";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
@@ -58,14 +59,14 @@ import { usePost } from "@/lib/goi-api";
 import { hoiMang, type HoiMangRes } from "@/lib/hoi-mang";
 import { useGoiYDau } from "@/lib/goi-y-dau";
 import { useChuHoiDap } from "@/components/luan-giai/chu-bao-cao";
-import { gioHienThi, kemTinhTrang, laSoTuHoSo, useHoSo } from "@/lib/hoso";
+import { gioHienThi, kemTinhTrang, laSoTuHoSo, tenThat, useHoSo } from "@/lib/hoso";
 import { laSoNguoiThan, tenHien, useNguoiThan, type NguoiThan } from "@/lib/nguoi-than";
 import { taiAnhSvg } from "@/lib/tai-anh-svg";
 import type { BanDoTuVi as BanDoTuViT } from "@/lib/tuvi-ban-do";
 import { cn } from "@/lib/utils";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
 import { TenHienProvider } from "@/components/khung/TenHien";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { gopTenHien, tenTheo } from "@/lib/ten-hien";
 import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
@@ -89,11 +90,14 @@ export function TuVi() {
   const c = useChu();
   const { c: ct, en, ten: tenTv } = useChuTuVi();
   const d = useDuong();
+  // Bản tiếng Hoa / Hàn: người đọc quen phái Trung (âm lịch Trung Quốc, bảng độ sáng và Hoả – Linh lối Trung Châu) → mặc định của bản ấy.
+  const { ban } = useNgonNgu();
+  const macDinh = ban ? { lich: "trung", sang: "trung", hoaLinh: "trung" } as const : { lich: "viet", sang: "nam", hoaLinh: "viet" } as const;
   const GOI_Y = useGoiYDau("tuvi", en, GOI_Y_KHOA.map((g) => ({ nhom: ct(g.nhom), cau: g.cau.map((k) => ct(k)) })), useChuHoiDap().c("goi_y"));
-  const [hoaLinh, setHoaLinh] = useState<"viet" | "trung">("viet");
+  const [hoaLinh, setHoaLinh] = useState<"viet" | "trung">(macDinh.hoaLinh);
   const [gioSinh, setGioSinh] = useState<"dong_ho" | "mat_troi">("dong_ho");
   const [thangNhuan, setThangNhuan] = useState<ThangNhuan>("thang_sau");
-  const [lich, setLich] = useState<"viet" | "trung">("viet");
+  const [lich, setLich] = useState<"viet" | "trung">(macDinh.lich);
   const [moPhai, setMoPhai] = useState(false);
   useEffect(() => { if (location.hash === "#truong-phai") setMoPhai(true); }, []);
   const nutHienThi = useRef<HTMLButtonElement>(null);
@@ -121,7 +125,7 @@ export function TuVi() {
   const dangDi = oDangDi && typeof bd?.thoi_gian?.nam_xem === "number" ? { chi: oDangDi.chi, nam: bd.thoi_gian.nam_xem } : null;
   const [lop, setLop] = useState({ dai_han: false, luu_nien: true });
   const [giaoDien, doiGiaoDien] = useGiaoDien("tuvi");
-  const [phaiDoSang, setPhaiDoSang] = useState<PhaiDoSang>("nam");
+  const [phaiDoSang, setPhaiDoSang] = useState<PhaiDoSang>(macDinh.sang);
   const [chon, setChon] = useState<string | null>(null);
   const [chonThangNgoai, setChonThangNgoai] = useState<{ chiSo: number; lan: number } | null>(null);
   const [cheDo, setCheDo] = useState<"tham_khao" | "chi_tiet">("tham_khao");
@@ -137,7 +141,7 @@ export function TuVi() {
   void laSoGoc;
 
   const chiMenh = ls?.cung.find((c) => c.la_menh)?.chi ?? ls?.chi_cung_menh ?? "Dần";
-  const phaiKhac = lich !== "viet" || phaiDoSang !== "nam" || hoaLinh !== "viet" || luuNguyet !== "dau_quan_thai_tue" || thangNhuan !== "thang_sau" || gioSinh !== "dong_ho";
+  const phaiKhac = lich !== macDinh.lich || phaiDoSang !== macDinh.sang || hoaLinh !== macDinh.hoaLinh || luuNguyet !== "dau_quan_thai_tue" || thangNhuan !== "thang_sau" || gioSinh !== "dong_ho";
   const coNhuan = !!ls?.phai?.co_the_doi_thang_nhuan || !!ls?.phai?.sinh_thang_nhuan || thangNhuan !== "thang_sau";
   const nhacPhai = [
     ls?.phai?.lich_khac && ct("nhac.lich_khac"),
@@ -220,7 +224,7 @@ export function TuVi() {
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
-  const dau = <DauMang Icon={Orbit} hinh="tu-vi" gon={Boolean(ls)} ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
+  const dau = ban ? null : <DauMang Icon={Orbit} hinh="tu-vi" gon={Boolean(ls)} ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
@@ -262,10 +266,10 @@ export function TuVi() {
         {dau}
         <XemNguoiThanCtx.Provider value={Boolean(nt)}>
         <div className="space-y-4">
-          {(laSoBan || (dsNguoiThan?.length ?? 0) > 0) && <ChonNguoiXem dangXem={nt} onChon={chonNguoi} coBan={Boolean(laSoBan)} />}
+          {!ban && (laSoBan || (dsNguoiThan?.length ?? 0) > 0) && <ChonNguoiXem dangXem={nt} onChon={chonNguoi} coBan={Boolean(laSoBan)} />}
           {!laSo && <MoiLapLaSo moDun="tuvi" hoSo={hoSo} />}
           {/* Đã có lá số: điện thoại ẩn dòng mời xem lá số mẫu (lối này có ở thanh mảng) để Gương soi + lối tắt mảng vào màn đầu. */}
-          {laSo && <p className={cn("text-sm text-fg-faint", ls && "max-sm:hidden")}>
+          {laSo && !ban && <p className={cn("text-sm text-fg-faint", ls && "max-sm:hidden")}>
             {ct("la_so_mau.moi")} <Link href={d("/tu-vi/la-so-mau")} className="text-gold underline">{ct("la_so_mau.link")}</Link>{ct("la_so_mau.sau")}
           </p>}
           {laSo && !ls && !loi && <KhungTai dong={6} />}
@@ -297,7 +301,7 @@ export function TuVi() {
                     <div className={cn(to && "overflow-x-auto overscroll-x-contain")}>
                       <div className={cn("overflow-hidden rounded-2xl", to && "min-w-[760px] sm:min-w-0")}>
                         <LaSoTuVi ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")}
-                          ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten}
+                          ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : tenThat(hoSo)}
                           gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)} chon={chiChon} phaiDoSang={phaiDoSang}
                           onChon={(c) => { setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung", noi: 1 }); }} />
                       </div>
@@ -425,7 +429,7 @@ export function TuVi() {
 
                 <KhungLaSo chon={chiChon}>
                   <NapPhongHan />
-                  <LaSoTuVi ref={svgRef} ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")} ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : hoSo?.ho_ten} gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)}
+                  <LaSoTuVi ref={svgRef} ls={ls} vanHan={vh} lop={lop} giaoDien={giaoDien} qrDuong={d("/tu-vi")} ten={nt ? (en ? nt.ten_goi || `${ct(`qh.${nt.quan_he}`)} · ${nt.nam}` : tenHien(nt)) : tenThat(hoSo)} gioSinh={nt ? gioHienThi(nt) : gioHienThi(hoSo)}
                     chon={chiChon} phaiDoSang={phaiDoSang} onChon={(c) => {
                       setChon(c); ghi("chart_interacted", { mo_dun: "tuvi", kind: "chon_cung" });
                       if (window.matchMedia("(max-width: 639px)").matches) requestAnimationFrame(() => chiTietRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -501,7 +505,7 @@ export function TuVi() {
           )}
 
           {ls && !nt && (ls.sach_xua?.length || ls.sach_ghi) ? (
-            <section id="sach-xua" aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-8 scroll-mt-24 space-y-4">
+            <section id="sach-xua" aria-label={en ? D("Classical texts") : "Sách xưa"} className="mt-8 scroll-mt-24 space-y-4">
               <SachXuaNoi ds={ls.sach_xua} moDun="tuvi" />
               <SachXuaGhi khoi={ls.sach_ghi} moDun="tuvi" tieuDe="Sách xưa ghi gì về từng cung của bạn" />
             </section>

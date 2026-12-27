@@ -1,39 +1,38 @@
 "use client";
 // UI-5 — công cụ Tử vi / Bát tự của bản dùng kho lời riêng: khối mời + form (cùng bố cục MoiLapLaSo của bản Việt / Anh) → kết quả.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Check, Clock, MessageCircleQuestion, RotateCcw } from "lucide-react";
 import Lien from "@/components/khung/Lien";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { FormBan } from "@/components/ban/FormBan";
-import { KetQuaBatTu, type KqBatTu } from "@/components/ban/KetQuaBatTu";
-import { KetQuaTuVi, type KqTuVi } from "@/components/ban/KetQuaTuVi";
 import { MinhHoaBatTu, MinhHoaTuVi } from "@/components/huyen-hoc/MinhHoaMoi";
-import { NgonNguProvider, useNgonNgu } from "@/components/khung/NgonNgu";
-import type { BanGoc, BanPhu, ChuCongCu, ChuForm, ChuKetQua, NoiSinh } from "@/lib/ban/kieu";
-import { goiBan, layCho, type VaoSinh } from "@/lib/ban/cho";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import type { LopPhu } from "@/components/ban/BaiThat";
+import type { BanGoc, ChuCongCu, ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
+import { layCho, type VaoSinh } from "@/lib/ban/cho";
 import { dinhNgay } from "@/lib/dinh-dang";
-import { batDauDoc } from "@/lib/do-luong";
+import { datHoSoTam } from "@/lib/hoso";
 
 type Cc = Pick<ChuCongCu, "mon" | "duong" | "ten" | "moi" | "nut">;
-type P = { cc: Cc; form: ChuForm; chu: ChuKetQua; goc: BanGoc; noiSinh: NoiSinh[]; phu: BanPhu["phu"] };
+type P = { cc: Cc; form: ChuForm; doiNgay: string; goc: BanGoc; noiSinh: NoiSinh[] };
+const napBai = () => import("@/components/ban/BaiThat");
 
-export function CongCuBan(p: P) {
-  const { ngonNgu, ma, ban } = useNgonNgu();
-  const them = useMemo(() => ban && { ...ban, phu: { ...ban.phu, ...p.phu } }, [ban, p.phu]);
-  return <NgonNguProvider ngonNgu={ngonNgu} ma={ma} ban={them}><Trong {...p} /></NgonNguProvider>;
-}
-
-function Trong({ cc, form, chu, goc, noiSinh }: P) {
+export function CongCuBan({ cc, form, doiNgay, goc, noiSinh }: P) {
   const { ma } = useNgonNgu();
-  const [ra, setRa] = useState<{ vao: VaoSinh; kq: KqBatTu | KqTuVi; lan: number } | null>(null);
+  const [ra, setRa] = useState<{ vao: VaoSinh; phu: LopPhu; Bai: ComponentType<{ mon: MaMon; phu: LopPhu }>; lan: number } | null>(null);
   const [dang, setDang] = useState(false);
   const dau = useRef<HTMLDivElement>(null);
   const chay = useRef(async (vao: VaoSinh): Promise<string | null> => {
-    const r = await goiBan<KqBatTu | KqTuVi>(goc.ma, cc.mon, vao, form.loiChung);
-    if ("loi" in r) return r.loi;
-    batDauDoc(cc.mon === "tu-vi" ? "tuvi" : "battu", { nguon: goc.ma });
-    setRa((c) => ({ vao, kq: r.kq, lan: (c?.lan ?? 0) + 1 }));
-    return null;
+    try {
+      const { default: Bai, TAI_PHU } = await napBai();
+      const { default: phu } = await TAI_PHU[goc.ma]!();
+      const [nam, thang, ngay] = vao.ngay_sinh.split("-").map(Number);
+      // Hồ sơ CHỈ trong bộ nhớ của trang (không ghi xuống máy): mọi khối của trang thật đọc như hồ sơ thường.
+      datHoSoTam({ ho_ten: "-", ngay: ngay!, thang: thang!, nam: nam!, gio: vao.gio_sinh, gioi_tinh: vao.gioi_tinh, noi_sinh: "nuoc_ngoai", mui_gio: vao.noi_sinh, lich_am: "trung",
+        ...(vao.gio === "noi_sinh" ? { chinh_kinh_do: true } : {}) });
+      setRa((c) => ({ vao, phu, Bai, lan: (c?.lan ?? 0) + 1 }));
+      return null;
+    } catch { return form.loiChung; }
   });
   // Dữ kiện vừa gõ ở trang chủ (bộ nhớ của trang, không lưu) → tự lập lá số.
   useEffect(() => {
@@ -42,14 +41,15 @@ function Trong({ cc, form, chu, goc, noiSinh }: P) {
     setDang(true);
     void chay.current(v).finally(() => setDang(false));
   }, [cc.mon]);
+  useEffect(() => () => datHoSoTam(null), []);          // rời trang là quên ngày sinh
   const lan = ra?.lan;
   useEffect(() => { if (lan) dau.current?.scrollIntoView({ block: "start" }); }, [lan]);
   const m = cc.moi;
   if (ra) return (
     <div ref={dau} className="scroll-mt-28 space-y-4">
-      <button type="button" onClick={() => setRa(null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:border-gold/60 hover:text-fg"><RotateCcw className="size-4" aria-hidden />{chu.doiNgay}</button>
+      <button type="button" onClick={() => { datHoSoTam(null); setRa(null); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:border-gold/60 hover:text-fg"><RotateCcw className="size-4" aria-hidden />{doiNgay}</button>
       <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {noiSinh.find((n) => n.ma === ra.vao.noi_sinh)?.ten}</span>
-      {cc.mon === "tu-vi" ? <KetQuaTuVi key={ra.lan} kq={ra.kq as KqTuVi} vao={ra.vao} chu={chu} goc={goc} duong={cc.duong} /> : <KetQuaBatTu key={ra.lan} kq={ra.kq as KqBatTu} vao={ra.vao} chu={chu} goc={goc} />}
+      <ra.Bai key={ra.lan} mon={cc.mon} phu={ra.phu} />
     </div>
   );
   return (

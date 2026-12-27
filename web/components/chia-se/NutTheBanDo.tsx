@@ -1,6 +1,7 @@
 "use client";
 // CTA-1 — "Tạo thẻ Bản đồ 5 mảng": máy chủ xin engine năm nhãn đã tính rồi ký mã.
 import { useState } from "react";
+import { D } from "@/components/khung/cau";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,7 +29,7 @@ export function NutTheBanDo({ onMo }: { onMo: () => void }) {
   return (
     <button type="button" onClick={onMo} data-testid="mo-the-ban-do"
       className="vien-chay group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-fg">
-      <Sparkles className="size-4 text-gold" aria-hidden /> {en ? "Create my “5-lens map” card" : "Tạo thẻ “5 mảnh ghép làm nên tôi”"}
+      <Sparkles className="size-4 text-gold" aria-hidden /> {en ? D("Create my “5-lens map” card") : "Tạo thẻ “5 mảnh ghép làm nên tôi”"}
     </button>
   );
 }
@@ -59,7 +60,7 @@ export function KhungTheBanDo({ hoSo, tu }: { hoSo: HoSo; tu: string }) {
       setKq({ ...d, link: u.toString() });
       ghi("share_created", { kind: "ban_do", ma_moi: d.tu, bien_the: d.bien_the, tu, co_ma: Boolean(maCuaToi) });
     } catch (e) {
-      setLoi(e instanceof Error ? e.message : (en ? "Could not create the card." : "Chưa tạo được thẻ."));
+      setLoi(e instanceof Error ? e.message : (en ? D("Could not create the card.") : "Chưa tạo được thẻ."));
     } finally {
       setDang(false);
     }
@@ -69,21 +70,21 @@ export function KhungTheBanDo({ hoSo, tu }: { hoSo: HoSo; tu: string }) {
   const langParam = en ? "&lang=en" : "";
   return (
     <section className="w-full space-y-4 rounded-2xl border border-gold/30 bg-gold/[0.04] p-4" aria-labelledby="tao-ban-do" data-testid="khung-the-ban-do">
-      <h3 id="tao-ban-do" className="font-sans text-[1.02rem] font-semibold text-fg">{en ? "Your 5-lens map card" : "Thẻ Bản đồ 5 mảng của bạn"}</h3>
+      <h3 id="tao-ban-do" className="font-sans text-[1.02rem] font-semibold text-fg">{en ? D("Your 5-lens map card") : "Thẻ Bản đồ 5 mảng của bạn"}</h3>
       {!kq || !bt ? (
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <Label htmlFor="ban-do-ten">{en ? "Name on card (nickname is fine)" : "Tên trên thẻ (có thể là biệt danh)"}</Label>
+            <Label htmlFor="ban-do-ten">{en ? D("Name on card (nickname is fine)") : "Tên trên thẻ (có thể là biệt danh)"}</Label>
             <Input id="ban-do-ten" value={ten} maxLength={24} onChange={(e) => setTen(e.target.value)} />
           </div>
           <p className="text-xs text-fg-faint">
             {en
-              ? "Shows only the name you enter and 5 labels: Life Path, Day Master, Life Star, best direction, and today's hexagram — never your birth date or time. Friends guess your Life Path before revealing. Expires in 90 days."
+              ? D("Shows only the name you enter and 5 labels: Life Path, Day Master, Life Star, best direction, and today's hexagram — never your birth date or time. Friends guess your Life Path before revealing. Expires in 90 days.")
               : "Thẻ chỉ có tên bạn gõ và 5 nhãn: đường đời, bản chất, sao chủ mệnh, hướng hợp, quẻ hôm nay — không có ngày giờ sinh. Người nhận được đoán đường đời của bạn trước khi xem. Hết hạn sau 90 ngày."}
           </p>
           {loi && <p role="alert" className="text-sm text-cinnabar">{loi}</p>}
           <Button onClick={() => void tao()} disabled={dang} data-testid="tao-the-ban-do">
-            <Sparkles aria-hidden /> {dang ? (en ? "Building…" : "Đang ghép…") : (en ? "Build card" : "Ghép thẻ")}
+            <Sparkles aria-hidden /> {dang ? (en ? D("Building…") : "Đang ghép…") : (en ? D("Build card") : "Ghép thẻ")}
           </Button>
           <DongThuongMoi dangNhap={nguoiDung === undefined ? undefined : Boolean(nguoiDung)} />
         </div>

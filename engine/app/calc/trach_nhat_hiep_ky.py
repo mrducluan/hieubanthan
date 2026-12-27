@@ -82,20 +82,20 @@ def la_tu_ly_theo_sach(d: dt.date) -> bool:
     return hl.la_tu_ly(d)
 
 
-def _cuoi_ngay_utc(d: dt.date) -> dt.datetime:
+def _cuoi_ngay_utc(d: dt.date, tz: float = CALENDAR_MERIDIAN_TZ) -> dt.datetime:
     """Cùng quy ước `hoang_lich.gz_thang`: xét ở cuối ngày địa phương (tháng, năm đổi TỪ NGÀY giao tiết)."""
-    return dt.datetime(d.year, d.month, d.day, 23, 59, 59) - dt.timedelta(hours=CALENDAR_MERIDIAN_TZ)
+    return dt.datetime(d.year, d.month, d.day, 23, 59, 59) - dt.timedelta(hours=tz)
 
 
-def nam_lap_xuan(d: dt.date) -> int:
+def nam_lap_xuan(d: dt.date, tz: float = CALENDAR_MERIDIAN_TZ) -> int:
     """Năm can chi theo Lập xuân (cùng mốc với chi tháng của thẻ ngày)."""
-    return huyen_khong.nam_theo_lap_xuan(_cuoi_ngay_utc(d))
+    return huyen_khong.nam_theo_lap_xuan(_cuoi_ngay_utc(d, tz))
 
 
-def chi_thai_duong(d: dt.date) -> str:
+def chi_thai_duong(d: dt.date, tz: float = CALENDAR_MERIDIAN_TZ) -> str:
     """Thái Dương (nguyệt tướng) = cung địa chi Mặt Trời đang ở: từ Vũ thủy (330°) ở Hợi, Xuân phân (0°) ở Tuất…
     đi nghịch mỗi trung khí một cung. Kinh độ Mặt Trời đọc từ `tietkhi` (cùng bộ tính tiết khí)."""
-    kinh_do = tietkhi.kinh_do_mat_troi(_cuoi_ngay_utc(d))
+    kinh_do = tietkhi.kinh_do_mat_troi(_cuoi_ngay_utc(d, tz))
     s = int(((kinh_do - 330.0) % 360.0) // 30)          # 0 = từ Vũ thủy
     return lunar.CHI[(11 - s) % 12]
 
@@ -104,20 +104,20 @@ def _viet_chi(chi_han: str) -> str:
     return lunar.CHI[hl.ZHI.index(chi_han)]
 
 
-def phan_tich_ngay_hiep_ky(d: dt.date, huong_tu_tao: str | None = None, duong_cong: str = "lich_viet") -> dict:
+def phan_tich_ngay_hiep_ky(d: dt.date, huong_tu_tao: str | None = None, duong_cong: str = "lich_viet", tz: float = CALENDAR_MERIDIAN_TZ) -> dict:
     """Chẩn đoán Hiệp Kỷ Biện Phương Thư cho một ngày dương lịch `d` (`huong_tu_tao`: tên Việt trong `HUONG_MA`)."""
-    the = hl.ngay(d, duong_cong=duong_cong)             # đúng giá trị thẻ ngày của trang đang hiện (cùng phái)
+    the = hl.ngay(d, tz=tz, duong_cong=duong_cong)             # đúng giá trị thẻ ngày của trang đang hiện (cùng phái)
     can_n = lunar.CAN[hl.GAN.index(the["ngay_gz"][0])]
     chi_n = _viet_chi(the["ngay_gz"][1])
     chi_thang = _viet_chi(the["thang_gz"][1])
-    nam_lx = nam_lap_xuan(d)
+    nam_lx = nam_lap_xuan(d, tz)
     chi_nam = lunar.can_chi_nam(nam_lx)[1]
     am = the["am"]
 
     thap_ac = None
     loc_khong = THAP_AC_LOC_KHONG.get((can_n, chi_n))
     if loc_khong is not None:
-        thai_duong = chi_thai_duong(d)
+        thai_duong = chi_thai_duong(d, tz)
         dien = [ma for ma, chi in (("thai_tue", chi_nam), ("nguyet_kien", chi_thang), ("thai_duong", thai_duong))
                 if chi == loc_khong]
         thap_ac = {"co": True, "chi_loc": loc_khong, "chi_thai_duong": thai_duong,
@@ -136,8 +136,8 @@ def phan_tich_ngay_hiep_ky(d: dt.date, huong_tu_tao: str | None = None, duong_co
         "chi_thang": chi_thang,
         "ngu_loai_ma": ngu_loai_nhat(can_n, chi_n),
         "tu_ly": "四离" in the["hung_sat"],
-        "tu_ly_theo_sach": la_tu_ly_theo_sach(d),
-        "tu_tuyet": la_tu_tuyet(d),
+        "tu_ly_theo_sach": hl.la_tu_ly(d, tz),
+        "tu_tuyet": hl.la_tu_tuyet(d, tz),
         "thap_ac_dai_bai": thap_ac,
         "duong_cong_ky": "duong_cong" in the["ky_dan_gian"],
         "tam_sat_nam": {

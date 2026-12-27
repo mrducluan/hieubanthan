@@ -15,7 +15,7 @@ import datetime as dt
 import re
 
 from app import ngon_ngu
-from app.kb import nap
+from app.kb import dinh_dang, nap
 from app.kb import ten as _ten
 from app.kb.loi import L
 
@@ -127,13 +127,15 @@ def dm(d: dt.date) -> str:
     """Ngày-tháng ngắn: "17/11" (Việt) · "Nov 17" (Anh chuẩn Mỹ)."""
     if la_viet():
         return f"{d.day}/{d.month}"
+    if ngon_ngu.hien_tai() != "en":
+        return dinh_dang.ngay_thang(d.day, d.month)
     th = L(f"pt.thang_ten.{d.month}", str(d.month))
     return f"{th} {d.day}"
 
 
 def dmy(d: dt.date) -> str:
     """Ngày đủ năm: "4/2/2027" (Việt) · "Feb 4, 2027" (Anh chuẩn Mỹ — "4/2/2027" sẽ bị đọc thành 2 tháng 4)."""
-    return f"{d.day}/{d.month}/{d.year}" if la_viet() else f"{dm(d)}, {d.year}"
+    return f"{dm(d)}, {d.year}" if ngon_ngu.hien_tai() == "en" else dinh_dang.ngay(d.day, d.month, d.year)
 
 
 def am_chu(s: str | None, *, co_tien_to: bool = True) -> str:
@@ -149,6 +151,8 @@ def am_chu(s: str | None, *, co_tien_to: bool = True) -> str:
     ngay, thang, nhuan = int(m.group(1)), int(m.group(2)), bool(m.group(3))
     if not (1 <= thang <= 12):
         return s
+    if (rieng := dinh_dang.ngay_am(ngay, thang, nhuan, tien_to=co_tien_to)) is not None:
+        return rieng
     th = L(f"pt.thang_ten.{thang}", str(thang))
     goc = f"Lunar {th} {ngay}" if co_tien_to else f"{th} {ngay}"
     return goc + (" (leap)" if nhuan else "")

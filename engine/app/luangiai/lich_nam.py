@@ -6,13 +6,13 @@ from __future__ import annotations
 import datetime as dt
 
 from app.calc import lunar
-from app.config import CALENDAR_MERIDIAN_TZ as TZ
 from app.kb.loi import L
+from app.ngon_ngu import gio_lich
 from app.luangiai import lich_hien as lh
 
 
 def _duong(d: int, m: int, y: int, nhuan: int) -> dt.date:
-    dd, mm, yy = lunar.lunar_to_solar(d, m, y, nhuan, TZ)
+    dd, mm, yy = lunar.lunar_to_solar(d, m, y, nhuan, gio_lich())
     return dt.date(yy, mm, dd)
 
 
@@ -49,9 +49,18 @@ def _dmy(d: dt.date) -> str:
     return lth.ngay_dai(d)
 
 
+def _le_rieng() -> dict:
+    from app.kb import nap  # noqa: PLC0415
+    return nap.rieng("lich_rieng.json").get("le") or {}
+
+
 def _le(nam: int, tet_sau: dt.date) -> list[dict]:
-    ds = [{"ma": ma, "ten": L(f"lich.le.{ma}", ten), "am": f"{d}/{m}", "duong": (n := _duong(d, m, nam, 0)).isoformat(),
-           "thu": _thu(n.weekday())} for ma, ten, d, m in LE_AM]
+    # Kho của ngôn ngữ có danh sách lễ riêng (`lich_rieng.json`: lễ âm + dương quen với người đọc ấy) thì dùng danh sách ấy.
+    rieng = _le_rieng().get("am")
+    ma_le = {(d, m): ma for ma, _, d, m in LE_AM}
+    ds_le = [(ma_le.get((x[0], x[1]), f"r{i}"), x[2], x[0], x[1]) for i, x in enumerate(rieng)] if rieng else LE_AM
+    ds = [{"ma": ma, "ten": ten if rieng else L(f"lich.le.{ma}", ten), "am": f"{d}/{m}", "duong": (n := _duong(d, m, nam, 0)).isoformat(),
+           "thu": _thu(n.weekday())} for ma, ten, d, m in ds_le]
     gt = tet_sau - dt.timedelta(days=1)
     ds.append({"ma": "giao_thua", "ten": L("lich.le.giao_thua", "Giao thừa (ngày cuối tháng Chạp)"),
                "am": f"{(gt - _duong(1, 12, nam, 0)).days + 1}/12", "duong": gt.isoformat(), "thu": _thu(gt.weekday())})
@@ -65,17 +74,17 @@ def cac_nam(tu: int, den: int) -> list[dict]:
         can, chi = lunar.can_chi_nam(n)
         tet, sau = _duong(1, 1, n, 0), _duong(1, 1, n + 1, 0)
         kq.append({"nam": n, "can_chi": _cc(can, chi), "con_giap": chi, "tet": tet.isoformat(),
-                   "thang_nhuan": lunar.thang_nhuan(n, TZ), "so_ngay": (sau - tet).days})
+                   "thang_nhuan": lunar.thang_nhuan(n, gio_lich()), "so_ngay": (sau - tet).days})
     return kq
 
 
 def lich_nam(nam: int) -> dict:
-    nhuan = lunar.thang_nhuan(nam, TZ)
+    nhuan = lunar.thang_nhuan(nam, gio_lich())
     thang = []
     for m in range(1, 13):
         for ln in ((0, 1) if m == nhuan else (0,)):
             mot = _duong(1, m, nam, ln)
-            so = lunar.so_ngay_thang(m, nam, ln, TZ)
+            so = lunar.so_ngay_thang(m, nam, ln, gio_lich())
             can, chi = lunar.can_chi_thang(m, nam)
             thang.append({"thang": m, "nhuan": bool(ln), "mung_mot": mot.isoformat(), "so_ngay": so,
                           "cuoi": (mot + dt.timedelta(days=so - 1)).isoformat(), "can_chi": _cc(can, chi),
@@ -108,7 +117,9 @@ def lich_nam(nam: int) -> dict:
                     ("vu_lan", L("lich.nam.h_vu_lan", "Rằm tháng Bảy {nam} là ngày nào?", nam=nam)),
                     ("trung_thu", L("lich.nam.h_trung_thu", "Tết Trung thu {nam} (15/8 âm) là ngày nào?", nam=nam)),
                     ("ong_tao", L("lich.nam.h_ong_tao", "Cúng ông Công ông Táo năm {cc} là ngày nào?", cc=cc))):
-        x = ld[ma]
+        x = ld.get(ma)
+        if not x:
+            continue            # lịch của ngôn ngữ khác không có lễ này
         hd.append({"hoi": hoi, "dap": L("lich.nam.d_le", "{thu}, ngày {ngay} dương lịch (ngày {am} âm lịch).", thu=x["thu"],
                                         ngay=dmy(dt.date.fromisoformat(x["duong"])), am=x["am"])})
     return {"nam": nam, "can_chi": cc, "tet": tet.isoformat(), "tet_sau": tet_sau.isoformat(),
@@ -132,7 +143,7 @@ def _tiet_khi(tu: dt.date, den: dt.date) -> dict[dt.date, dict]:
     ra: dict[dt.date, dict] = {}
     for nam in range(tu.year, den.year + 1):
         for kd in range(0, 360, 15):
-            t = tietkhi.thoi_diem(nam, kd) + dt.timedelta(hours=TZ)
+            t = tietkhi.thoi_diem(nam, kd) + dt.timedelta(hours=gio_lich())
             if tu <= t.date() <= den:
                 ra[t.date()] = {"kd": kd, "ten": kb[str(kd)]["ten"], "nghia": kb[str(kd)]["nghia"],
                                 "loai": kb[str(kd)]["loai"], "gio": f"{t.hour:02d}:{t.minute:02d}"}
@@ -162,7 +173,7 @@ def lich_ngay(nam: int) -> dict:
         nguon_le = hl.KB["le_duong"]
     else:
         from app.kb import nap  # noqa: PLC0415
-        nguon_le = nap.doc(lh.TEP).get("le_duong") or hl.KB["le_duong"]
+        nguon_le = _le_rieng().get("duong") or nap.doc(lh.TEP).get("le_duong") or hl.KB["le_duong"]
     le_duong = {k: v for k, v in nguon_le.items() if not k.startswith("_")}
     thang = []
     for g in goc["thang"]:

@@ -1,6 +1,7 @@
 "use client";
 // HCS-1 — nút chia sẻ cho TRANG công khai (kiến thức, blog, ngày tốt, lịch âm, năm, tuổi…).
 import { useState } from "react";
+import { D } from "@/components/khung/cau";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { NutRuBan } from "@/components/chia-se/NutRuBan";
@@ -44,7 +45,7 @@ export function NutChiaSeTrang({ tieuDe, traLoi, className = "" }: { tieuDe?: st
   return (
     <div className={className} data-nosnippet>
       <NutRuBan nhan={en ? CTA_CHIA_SE_EN.trang.nhan : CTA_CHIA_SE.trang.nhan} nho onClick={chiaSe} testId="chia-se-trang" />
-      {gui && <HopGui mo={mo} onMoChange={setMo} tieuDeHop={en ? "Share this page" : "Gửi trang này"}
+      {gui && <HopGui mo={mo} onMoChange={setMo} tieuDeHop={en ? D("Share this page") : "Gửi trang này"}
         gui={gui && {
           kind: "trang", url: gui.url, tu: gui.tu, tieuDe: gui.tieuDe, anh: gui.anh, tenTep: en ? "hieuban.png" : "hieu-ban-than.png",
           loiNhan: en ? loiNhanTrangEn(gui.tieuDe, traLoi) : loiNhanTrang(duong, gui.tieuDe, traLoi),

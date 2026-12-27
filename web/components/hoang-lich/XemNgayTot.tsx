@@ -13,17 +13,17 @@ import { ghi } from "@/lib/do-luong";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import {
-  congNgay, duongNgay, duongThang, homNayVN, thangIndex, type ChonNgayKq, type NgayTot, type ThangLich, type TomTatNgay,
+  congNgay, homNayVN, thangIndex, type ChonNgayKq, type NgayTot, type ThangLich, type TomTatNgay,
 } from "@/lib/hoang-lich";
-import { useChuLich } from "./chu-lich";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useChuLich, useLinkLich } from "./chu-lich";
+import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
 import { LichAmNam } from "@/components/lich-am/LichAmNam";
 import type { LichNgay } from "@/lib/lich-am";
 import { useDuongCong } from "@/lib/truong-phai";
 import { DongDiemKhac, KhungDuongCong } from "@/components/truong-phai/TruongPhaiLich";
 
 export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
-  const { c, en, ma, thangNam } = useChuLich();
+  const { c, en, ma, thangNam } = useChuLich(), lk = useLinkLich();
   const THU = c("lich.thu").split(",");
   const homNay = homNayVN();
   const dau = (new Date(Date.UTC(t.nam, t.thang - 1, 1)).getUTCDay() + 6) % 7;   // thứ Hai = 0
@@ -34,9 +34,9 @@ export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
   return (
     <section aria-labelledby="lich-thang" className="glass rounded-2xl p-4 sm:p-5" data-testid="lich-thang">
       <div className="flex items-center justify-between">
-        {truoc.nam >= 1901 ? <Link href={duongThang(truoc.nam, truoc.thang, en)} rel={rel(truoc)} aria-label={c("lich.truoc")} className="vung-cham rounded-lg p-1.5 hover:bg-surface"><ChevronLeft className="size-5" /></Link> : <span />}
+        {truoc.nam >= 1901 ? <Link href={lk.thang(truoc.nam, truoc.thang)} rel={rel(truoc)} aria-label={c("lich.truoc")} className="vung-cham rounded-lg p-1.5 hover:bg-surface"><ChevronLeft className="size-5" /></Link> : <span />}
         <h2 id="lich-thang" className="text-lg">{en ? c("lich.tieu_de", { thang_nam: thangNam(t.nam, t.thang) }) : <>Lịch âm dương tháng {t.thang}/{t.nam}</>}</h2>
-        {sau.nam <= 2099 ? <Link href={duongThang(sau.nam, sau.thang, en)} rel={rel(sau)} aria-label={c("lich.sau")} className="vung-cham rounded-lg p-1.5 hover:bg-surface"><ChevronRight className="size-5" /></Link> : <span />}
+        {sau.nam <= 2099 ? <Link href={lk.thang(sau.nam, sau.thang)} rel={rel(sau)} aria-label={c("lich.sau")} className="vung-cham rounded-lg p-1.5 hover:bg-surface"><ChevronRight className="size-5" /></Link> : <span />}
       </div>
       <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-fg-faint">{THU.map((x) => <span key={x}>{x}</span>)}</div>
       <ol className="mt-1 grid grid-cols-7 gap-1">
@@ -46,7 +46,7 @@ export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
           const dangChon = n.ngay === chon, laHomNay = n.ngay === homNay;
           return (
             <li key={n.ngay}>
-              <Link href={duongNgay(n.ngay, en)} aria-current={dangChon ? "date" : undefined}
+              <Link href={lk.ngay(n.ngay)} aria-current={dangChon ? "date" : undefined}
                 aria-label={en ? c("lich.o", { ngay: dinhNgay(n.ngay, ma, "ngay_thang"), am: n.am, dao: n.hoang_dao ? c("the.hoang_dao_ngan") : c("the.hac_dao_ngan"), than: n.than, truc: n.truc,
                   dep: n.dep ? c("lich.dep") : "", ky: n.ky_dan_gian.length ? ", " + n.ky_dan_gian.join(", ") : "", hom_nay: laHomNay ? c("lich.hom_nay") : "" })
                   : `${so}/${t.thang}, âm ${n.am}, ${n.hoang_dao ? "Hoàng đạo" : "Hắc đạo"} ${n.than}, trực ${n.truc}${n.dep ? ", ngày đẹp" : ""}${n.ky_dan_gian.length ? ", " + n.ky_dan_gian.join(", ") : ""}${laHomNay ? ", hôm nay" : ""}`}
@@ -75,7 +75,7 @@ export function LichThang({ t, chon }: { t: ThangLich; chon?: string }) {
 function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[]; tu: string;
   tuoi: { nam_sinh: number; thang_sinh: number; ngay_sinh: number } | null }) {
   const { c, en, ngay: hienNgay } = useChuLich();
-  const d = useDuong();
+  const d = useDuong(), coTrang = useCoTrang(), lk = useLinkLich();
   const [viec, setViec] = useState(dsViec[0]?.ma ?? "");
   const [soThang, setSoThang] = useState(1);
   const [kq, setKq] = useState<ChonNgayKq | null>(null);
@@ -116,7 +116,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
         </select>
         <Button size="sm" onClick={() => void tim()} disabled={dang || !viec}><Search aria-hidden />{dang ? c("tim.dang") : c("tim.nut")}</Button>
       </div>
-      {!tuoi && <p className="text-xs text-fg-muted">{`${c("tim.ho_so")} `}<Link href={d("/than-so")} className="text-gold hover:underline">{c("tim.tao_ho_so")}</Link></p>}
+      {!tuoi && coTrang("/than-so") && <p className="text-xs text-fg-muted">{`${c("tim.ho_so")} `}<Link href={d("/than-so")} className="text-gold hover:underline">{c("tim.tao_ho_so")}</Link></p>}
       {loi && <p role="alert" className="text-sm text-cinnabar">{loi}</p>}
       {kq && (
         <div data-testid="ket-qua-chon-ngay" aria-live="polite" ref={(el) => { el?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }}>
@@ -125,7 +125,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
             <ol className="space-y-2">
               {kq.ngay.slice(0, 8).map((n: TomTatNgay) => (
                 <li key={n.ngay}>
-                  <Link href={duongNgay(n.ngay, en)} className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-line/70 px-3 py-2 hover:border-gold/50">
+                  <Link href={lk.ngay(n.ngay)} className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-line/70 px-3 py-2 hover:border-gold/50">
                     {en ? <span><b>{hienNgay(n.ngay)}</b> <span className="text-sm text-fg-muted">{c("tim.am", { am: n.am, can_chi: n.can_chi })}</span></span>
                       : <span><b>{n.ngay.split("-").reverse().join("/")}</b> <span className="text-sm text-fg-muted">({n.am} âm · {n.can_chi})</span></span>}
                     <span className="text-xs font-semibold text-[rgb(var(--tot-chu))]">{n.diem_cong?.length ? n.diem_cong.join(" · ") : en ? c("tim.truc", { truc: n.truc }) : `trực ${n.truc}`}</span>
@@ -142,7 +142,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
 }
 
 /** `lichAm` (bản Việt): lịch năm âm mới (LA-UI) thay lưới tháng cũ; không có (bản Anh / engine cũ) → giữ `LichThang`. */
-export function XemNgayTot({ banDau, thang, lichAm }: { banDau: NgayTot; thang: ThangLich | null; lichAm?: LichNgay | null }) {
+export function XemNgayTot({ banDau, thang, lichAm, homNay = homNayVN() }: { banDau: NgayTot; thang: ThangLich | null; lichAm?: LichNgay | null; /** Hôm nay theo múi giờ của bản (mặc định giờ Việt Nam). */ homNay?: string }) {
   const { c, en } = useChuLich();
   const hoSo = useHoSo();
   const [d, setD] = useState<NgayTot>(banDau);
@@ -162,7 +162,6 @@ export function XemNgayTot({ banDau, thang, lichAm }: { banDau: NgayTot; thang: 
   }, [tuoi, banDau, dc]);
 
   useBatDauDoc("xem_ngay", true);
-  const homNay = homNayVN();
   return (
     <div className="space-y-5">
       <KhungDuongCong diemKhac={d.diem_khac} />

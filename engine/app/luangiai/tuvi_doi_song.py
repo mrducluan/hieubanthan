@@ -28,7 +28,7 @@ from app.calc import tuvi_phi_hoa as phi_calc
 from app.kb import tuvi_doi_song_kb as kb
 from app.kb import tuvi_kb
 from app.kb import ten as _tk
-from app.kb.loi import L, danh_sach
+from app.kb.loi import L, cau as _cau_en, danh_sach
 from app.luangiai import tuvi_nhip_3_thang as nhip3
 from app.luangiai import tuvi_phi_hoa as phl
 from app.luangiai import loi_cao_tuoi, loi_tre, tuvi_sao_luu as tvsl
@@ -314,7 +314,7 @@ def _hop_cung(ch: str, ten: str, cc: dict, ghep: bool) -> list[dict]:
             lk = kb.sat_loi_khuyen(ten, sao) or lk
         ve = list(dict.fromkeys(v for v in (kb.nhom_sao_chi_tiet(x) for x in sao) if v))[:2]
         if ve:
-            y = f"{y.rstrip('. ')}; {', '.join(ve)}."
+            y = f"{y.rstrip('. ')}; {_cau_en(', ').join(ve)}."
         # Lộc Tồn chấm cùng nhóm nhưng không thuộc "lục cát" (từ điển kể đúng sáu sao) → gọi chung "sao tốt".
         loc = nhom == "cat" and "Lộc Tồn" in sao
         cu = L("tvds.cu.nhom_cat_loc" if loc else f"tvds.cu.nhom_{nhom}",

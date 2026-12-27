@@ -160,7 +160,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 @app.middleware("http")
 async def require_engine_key(request: Request, call_next):
     expected = os.environ.get("ENGINE_API_KEY")
-    _nn_tho = ngon_ngu.tu_yeu_cau(request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu"))
+    _nn_tho = ngon_ngu.tu_yeu_cau(request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu"), request.url.path)
     try:
         dai = int(request.headers.get("content-length") or 0)
     except ValueError:
@@ -370,7 +370,9 @@ def api_hoi_dac_biet(inp: DacBietInput) -> dict:
     """SAO-2: 'an_toan' (khủng hoảng) | 'tu_choi_nhe' | None — web gọi trước khi chặn vì hết lượt hỏi miễn phí, để câu
     khủng hoảng / ngoài phạm vi luôn được trả lời miễn phí. RULES thuần (cùng danh sách với hỏi đáp), không LLM."""
     from app.hoidap import chung
-    return {"loai": chung.dac_biet(chung.chuan_hoa(inp.cau_hoi), inp.cau_hoi)}
+    from app.hoidap import hieu_ban_ngu
+    cau, _ = hieu_ban_ngu.doi(inp.cau_hoi, "battu")     # UI-6: câu tiếng Hoa / Hàn → câu chuẩn cùng ý
+    return {"loai": chung.dac_biet(chung.chuan_hoa(cau), cau)}
 
 
 @app.post("/v1/thanso/luan-giai")

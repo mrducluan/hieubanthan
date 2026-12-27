@@ -3,6 +3,8 @@
 // truc_quan.py) từ chính gói bằng chứng của câu trả lời; ở đây CHỈ vẽ theo `kieu`, không tính gì. Kiểu lạ → bỏ qua
 // (engine mới hơn web không làm vỡ trang). Bấm một cột / ô / hướng → hiện câu giải thích ngay dưới hình.
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { D } from "@/components/khung/cau";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChieuSang } from "@/components/hoi/ChieuSang";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "@/components/khung/Lien";
@@ -257,7 +259,7 @@ function ChuKy({ k }: { k: Extract<KhoiTrucQuan, { kieu: "chu_ky" }> }) {
   return (
     <>
       <ol className="grid gap-1" style={{ gridTemplateColumns: `repeat(${k.so_nac}, minmax(0, 1fr))` }}
-        aria-label={en ? `Year ${k.hien_tai} of a ${k.so_nac}-year cycle` : `Đang ở năm số ${k.hien_tai} của vòng ${k.so_nac} năm`}>
+        aria-label={en ? D("Year {0} of a {1}-year cycle", k.hien_tai, k.so_nac) : `Đang ở năm số ${k.hien_tai} của vòng ${k.so_nac} năm`}>
         {Array.from({ length: k.so_nac }, (_, i) => i + 1).map((s) => {
           const nay = s === k.hien_tai;
           return (
@@ -359,6 +361,7 @@ function BanCung({ k }: { k: Extract<KhoiTrucQuan, { kieu: "cung" }> }) {
   const giam = useGiamChuyenDong();
   const [chon, setChon] = useChon();
   const { c, en } = useChuHoiDap();
+  const noi = D(", ");
   const tenHoa = (h: string) => (en ? boChuGiai(tenTheo(k.ten_hien, true)("hoa", h)) : h);
   const hoi = k.muc.find((m) => m.vai === "hoi");
   const m = chon === null ? null : k.muc[chon];
@@ -383,7 +386,7 @@ function BanCung({ k }: { k: Extract<KhoiTrucQuan, { kieu: "cung" }> }) {
                 initial={{ opacity: 0.9 }} animate={{ opacity: 0 }} transition={{ duration: 1.6, repeat: 2 }} />}
               <span className={cn("font-semibold", x.vai ? CHU[s] : "text-fg-muted")}>{x.nhan}</span>
               {tuHoa.get(x.chi) && <span className="text-[0.58rem] font-medium text-jade">{c("tq.tu_hoa", { ds: tuHoa.get(x.chi)! })}</span>}
-              <span className="truncate text-fg-faint">{x.sao?.join(", ") || "\u00a0"}</span>
+              <span className="truncate text-fg-faint">{x.sao?.join(noi) || "\u00a0"}</span>
             </button>
           );
         })}
@@ -458,10 +461,11 @@ function KhoiMinhHoa({ k }: { k: Extract<KhoiTrucQuan, { kieu: "minh_hoa" }> }) 
   const { c, en } = useChuHoiDap();
   // EN-ALL: link sang trang kiến thức bản Anh (URL Việt trong cụm đã mở — proxy 308 sang slug Anh); cụm chưa mở → không link.
   const duongVi = k.trang ? duongTrangKb(k.trang.loai, k.trang.slug) : null;
-  const duong = duongVi && en ? banAnh(duongVi) : duongVi;
+  const { ban } = useNgonNgu();
+  const duong = !duongVi ? null : ban ? ban.duong[duongVi] ?? null : en ? banAnh(duongVi) : duongVi;
   return (
     <>
-      <div className="mx-auto max-w-sm"><MinhHoa mh={k.hinh} gon en={en} ten={tenTheo(k.ten_hien, en)} /></div>
+      <div className="mx-auto max-w-sm"><MinhHoa mh={k.hinh} gon en={en} ten={tenTheo(k.ten_hien, en)} chu={ban?.phu.mh} /></div>
       {duong && k.trang && (
         <Link href={duong} className="mt-3 inline-flex min-h-10 items-center gap-1 text-sm font-medium text-gold underline-offset-4 hover:underline"
           onClick={() => ghi("chart_interacted", { kind: "hoi_minh_hoa_trang", loai: k.trang!.loai })}>

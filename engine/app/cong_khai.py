@@ -18,7 +18,7 @@ import re
 from fastapi.responses import JSONResponse
 
 from app import ngon_ngu
-from app.kb import chu_di_the
+from app.kb import chu_di_the, dinh_dang, gian_phon
 
 _TS = "Thần số học Pythagoras — Hiểu Bản Thân biên soạn từ các sách thần số phổ biến"
 _TUVI_KHUNG = ("An sao theo khung Tử Vi Đẩu Số; chính tinh và tứ hoá đã đối chiếu nhiều nguồn, "
@@ -129,7 +129,8 @@ QUY_TAC_EN: list[tuple[re.Pattern[str], str]] = [(re.compile(m), t) for m, t in 
     # Lưới an toàn bản Anh: tên thư viện / bộ đối chiếu nội bộ → chữ tiếng Anh
     (r"(?<![\w\"])(?:library |software |thư viện |phần mềm )?iztro(?: \(MIT\))?(?![\w\"])", "chart engine"),
     (r"(?<![\w\"])(?:lasotuvi|TuViMCP|anko-ki-maya|aov\.cc)(?: \(MIT\))?(?![\w\"])", "reference source"),
-]] + [
+]]
+_SACH_EN = [
     # Tên cổ thư chỉ ghi chữ Hán → thêm phiên âm tiếng Anh (chỉ khi là NGUYÊN giá trị chuỗi).
     (re.compile(f'"{han}"'), f'"{en} ({han})"') for han, en in [
         ("淵海子平", "Yuan Hai Zi Ping"), ("子平真詮", "Zi Ping Zhen Quan"), ("滴天髓", "Di Tian Sui"),
@@ -157,6 +158,54 @@ def _ngay_en(m: re.Match[str]) -> str:
     return f"{_THANG_EN[thang - 1]} {ngay}, {m.group(3)}" if 1 <= thang <= 12 and 1 <= ngay <= 31 else m.group(0)
 
 
+# UI-6 — tiếng Hoa: RULES ghép câu bằng dấu cách và dấu câu Latin (", ", ": ", " · "); giữa hai chữ Hán đổi về lối viết của tiếng Hoa.
+_H = r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]"
+_ZH = tuple((re.compile(rf"(?<={_H}){a}(?={_H}|\d)"), b) for a, b in ((" +", ""), (", ?", "，"), (": ", "："), ("; ?", "；"), (r"\? ?", "？"), (r"\. ", "。"))) + ((re.compile(rf"(?<=\d), (?={_H})"), "、"), (re.compile(rf"(?<=\d) +(?={_H})"), ""),
+        (re.compile(r"(?<=[木火土金水])，(?=[木火土金水](?![\u3400-\u9fff]))"), "、"), (re.compile(r"(?<=\d), (?=(?:19|20)\d\d)"), "、"), (re.compile(r"(?<=[）)]), (?=\d)"), "、"))
+_ZH_CHAM = re.compile(r"([。！？；，]|(?<=[。！？])[）」』])\s*[.。]+(?!\d)")        # RULES cộng thêm dấu chấm Latin sau câu đã có dấu chấm Hán
+_ZH_CUOI = re.compile(r"(?<=[\u3400-\u9fff」）])\.(?=[\"\s」）\\\u3400-\u9fff]) *")        # câu Hoa kết bằng dấu chấm Latin
+_ZH_NGOAC = re.compile(r"(?<=[\u3400-\u9fff」\d]) ?\(([^()\"\\]*[\u3400-\u9fff][^()\"\\]*)\)")
+# Tiếng Hàn: trợ từ viết hai dạng "(이/가)" trong lời → chọn theo âm cuối của chữ đứng trước.
+# Chú thích trong ngoặc không tính: "미(양)" đọc là "미" → "미(양)는".
+_JOSA = re.compile(r"(?:([^\s()]) ?\([^()\"\\]{1,24}\)|(.)(?:\)|”|’|\")?)\((이/가|을/를|은/는|와/과|과/와|으로/로|이/|아/야|이에요/예요)\)")
+
+
+_CAN_CHI_KO = re.compile(r"(?<![가-힣])([갑을병정무기경신임계]) (?=[자축인묘진사오미신유술해](?:[년월일시]|(?![가-힣])))")
+_NGOAC_KO = re.compile(r"(?<=[가-힣]) \((?=[가-힣\u4e00-\u9fff])")        # tiếng Hàn viết ngoặc liền chữ: "자(쥐)"
+_NAM_KO = re.compile(r"(?<![\d–-])((?:19|20)\d\d) \((?=[가-힣])")            # "2028 (사랑)" → "2028년(사랑)"
+_PHAY_KO = ((re.compile(r"(?<=[요다죠까])\.\.(?!\.)"), "."), (re.compile(r"(?<=[요다죠까])\.?; (?=[^\s])"), ". "), (re.compile(r"(?<=[가-힣)\d%]); (?=[^\s])"), " / "))   # tiếng Hàn gần như không dùng dấu chấm phẩy
+
+
+def _josa(m: re.Match[str]) -> str:
+    c, dang = m.group(1) or m.group(2), m.group(3)
+    a, _, b = dang.partition("/")
+    if dang == "와/과":
+        a, b = "과", "와"
+    o = ord(c)
+    if 0xAC00 <= o <= 0xD7A3:
+        cuoi = (o - 0xAC00) % 28
+        co = cuoi not in (0, 8) if dang == "으로/로" else cuoi != 0
+    else:
+        co = c in "013678" and not (dang == "으로/로" and c in "178")
+    return m.group(0)[:m.group(0).index("(" + dang)] + (a if co else b)
+
+
+def _theo_loi_viet(van_ban: str) -> str:
+    nn = ngon_ngu.hien_tai()
+    if nn.startswith("zh"):
+        for mau, thay in _ZH:
+            van_ban = mau.sub(thay, van_ban)
+        if nn == "zh-hant":
+            van_ban = gian_phon.doi(van_ban)
+        van_ban = _ZH_NGOAC.sub(r"（\1）", van_ban).replace("） ", "）")
+        van_ban = _ZH_CUOI.sub("。", _ZH_CHAM.sub(r"\1", van_ban)).replace("：。", "：").replace("。；", "。").replace("；。", "。")
+    elif nn == "ko":
+        van_ban = _NGOAC_KO.sub("(", _NAM_KO.sub(r"\1년(", _CAN_CHI_KO.sub(r"\1", van_ban)))
+        for mau, thay in _PHAY_KO:
+            van_ban = mau.sub(thay, van_ban)
+    return _NGAY_DU.sub(lambda m: dinh_dang.ngay(int(m.group(1)), int(m.group(2)), int(m.group(3))) if 1 <= int(m.group(2)) <= 12 else m.group(0), van_ban)
+
+
 def _gon_ngoac(van_ban: str) -> str:
     for _ in range(3):
         moi = _NGOAC_LONG.sub(lambda m: f"({m.group(1)}, {m.group(2)}{m.group(3)})", van_ban)
@@ -172,10 +221,13 @@ def loc(van_ban: str) -> str:
         for mau, thay in QUY_TAC:
             van_ban = mau.sub(thay, van_ban)
     else:
-        for mau, thay in QUY_TAC_EN:
+        for mau, thay in (QUY_TAC_EN + _SACH_EN if ngon_ngu.hien_tai() == "en" else QUY_TAC_EN):
             van_ban = mau.sub(thay, van_ban)
-        van_ban = _gon_ngoac(van_ban)
-        van_ban = _NGAY_DU.sub(_ngay_en, van_ban)
+        if ngon_ngu.hien_tai() == "ko":
+            van_ban = _JOSA.sub(_josa, van_ban)        # trước khi gộp ngoặc: "(이/가)" không phải lời trong ngoặc
+        if ngon_ngu.hien_tai() != "ko":        # tiếng Hàn: "건(建)" là một chữ, giữ ngoặc trong ngoặc
+            van_ban = _gon_ngoac(van_ban)
+        van_ban = _NGAY_DU.sub(_ngay_en, van_ban) if ngon_ngu.hien_tai() == "en" else _theo_loi_viet(van_ban)
     # DT-1: chữ dị thể / kiêng huý của bản Tứ khố (khối mở rộng B+, phông không có) → chữ chuẩn khi trả ra người đọc.
     return chu_di_the.hien(van_ban)
 

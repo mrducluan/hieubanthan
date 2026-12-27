@@ -10,12 +10,3 @@ export function layCho(mon: MaMon): VaoSinh | null {
   if (v) cho = null;
   return v;
 }
-
-/** Gọi máy tính lá số. Lời lỗi chung của web là chữ Việt → chỉ nhận câu lỗi khi không có chữ Latin (máy tính trả đúng tiếng của bản). */
-export async function goiBan<T>(ma: string, duong: string, vao: VaoSinh, loiChung: string): Promise<{ kq: T } | { loi: string }> {
-  try {
-    const r = await fetch(`/api/ban-gon/${ma}/${duong}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(vao) });
-    const b = (await r.json().catch(() => null)) as (T & { error?: string }) | null;
-    return r.ok && b ? { kq: b } : { loi: b?.error && !/[A-Za-zÀ-ỹ]/.test(b.error) ? b.error : loiChung };
-  } catch { return { loi: loiChung }; }
-}

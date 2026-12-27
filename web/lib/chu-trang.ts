@@ -57,7 +57,9 @@ export function locChuEn(bang: BangChu, cms: unknown): Record<string, string> {
   for (const [k, v] of Object.entries(cms as Record<string, unknown>)) {
     const muc = bang[k];
     if (!muc || muc.lua_chon || !KHOA.test(k) || typeof v !== "string") continue;
-    const s = boThe(v).replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim().slice(0, muc.toi_da ?? TOI_DA_CHU).trim();
+    const gon = boThe(v).replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim().slice(0, muc.toi_da ?? TOI_DA_CHU).trim();
+    // UI-6: câu ghép ("이 궁은 " + tên cung) cần dấu cách ở mép — giữ khi cả chữ mặc định lẫn chữ phủ đều có
+    const s = gon && (/^ /.test(muc.en ?? "") && /^ /.test(v) ? " " : "") + gon + (/ $/.test(muc.en ?? "") && / $/.test(v) ? " " : "");
     if (s && s !== muc.en) ra[k] = s;
   }
   return ra;

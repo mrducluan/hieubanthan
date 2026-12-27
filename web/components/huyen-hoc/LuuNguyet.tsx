@@ -1,6 +1,7 @@
 "use client";
 // TV-LN — lưu nguyệt (hạn từng tháng) theo phái người dùng chọn. Engine tính hết (cung tháng, sao, tứ hoá tháng,
 // quan hệ với đại hạn/lưu niên/tiểu hạn, cung tháng theo cả 5 phái); web chỉ hiển thị và cho chọn tháng.
+import { D } from "@/components/khung/cau";
 import { useEffect, useState } from "react";
 import { CalendarRange, MessageCircleQuestion, MousePointerClick } from "lucide-react";
 import type { LuuNguyetOutputT } from "@/app/api/tuvi/schema";
@@ -79,7 +80,7 @@ export function LuuNguyet({ d, onChonCung, onHoi, chonNgoai }: {
           <p className="font-serif text-lg text-fg">
             {tenThang(t, c)} · {t.can_chi} <span className="text-sm text-fg-faint">({tv.en ? tv.khoangNgay(t.tu, t.den, true) : <>{ngan(t.tu)}–{ngan(t.den)}/{t.den.slice(0, 4)}</>})</span>
           </p>
-          <p>{c("ln.menh_thang_1")}<b className="text-gold">{tc(t.cung_goc)}</b> ({ten("chi", t.chi)}). {t.chu_de}</p>
+          <p>{c("ln.menh_thang_1")}<b className="text-gold">{tc(t.cung_goc)}</b> ({ten("chi", t.chi)}){D(".")} {t.chu_de}</p>
           <p className="text-fg-muted">
             {c("ln.chinh_tinh")}{t.chinh_tinh.length ? t.chinh_tinh.map((s) => `${ts(s.ten)}${s.do_sang ? ` (${ten("do_sang", s.do_sang)})` : ""}`).join(", ") : c("ls.vo_chinh_dieu")}
             {t.tuan_triet.length > 0 && <>{c("ln.co", { ds: t.tuan_triet.map(ts).join(", ") })}</>}

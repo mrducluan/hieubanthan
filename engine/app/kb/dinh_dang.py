@@ -59,6 +59,15 @@ def iso(s: str, *, nam: bool = True, hai_so: bool = False) -> str:
     return ngay(d, m, y, hai_so=hai_so) if nam else ngay_thang(d, m)
 
 
+def ngay_am(d: int, m: int, nhuan: bool = False, *, tien_to: bool = True) -> str | None:
+    """Ngày âm lịch theo lối viết của ngôn ngữ ("農曆十月初二" · "음력 10월 2일"); ngôn ngữ chưa khai `am` trong sổ → None (nơi gọi giữ khuôn cũ)."""
+    a = ngon_ngu.so().get("am")
+    if not a:
+        return None
+    t = a["mau"].format(nhuan=a["nhuan"] if nhuan else "", thang=a["thang"][m - 1] if a["thang"] else m, ngay=a["ngay"][d - 1] if a["ngay"] else d)
+    return (a["tien_to"] if tien_to else "") + t
+
+
 def noi_ve(ve: list[str]) -> str:
     """Nối các VẾ câu đã có dấu phẩy bên trong: "A; B" · "A and B"."""
     return ngon_ngu.so()["noi_ve"].join(ve)

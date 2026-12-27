@@ -1,0 +1,108 @@
+{
+ "source": {
+  "ten": "fb7aa741a65e04"
+ },
+ "cach_tinh": "ce6e6e6dbf79a8",
+ "hoi_dap": [
+  {
+   "hoi": "4770adabce6e1b",
+   "dap": "6fb7e81a7da9bd"
+  },
+  {
+   "hoi": "f058f70cd1fa77",
+   "dap": "7efc7cf7f42f6f"
+  },
+  {
+   "hoi": "df4854672d30f8",
+   "dap": "246d56adbf47b2"
+  },
+  {
+   "hoi": "f86328ed3654e8",
+   "dap": "2b731db36d7c82"
+  }
+ ],
+ "cau_co_dinh": "3bf49d57e07219",
+ "sao": {
+  "La Hầu": {
+   "nghia": "2c728afc00742d",
+   "viec": [
+    "55a7ab192516a7",
+    "fbca5b9405cf04",
+    "c444470a1b694f"
+   ],
+   "tu_soi": "b3c45d0ab8a08c"
+  },
+  "Thổ Tú": {
+   "nghia": "e2d2d41fceaae3",
+   "viec": [
+    "56aa0afef41b7f",
+    "fcabd859bba4b2",
+    "bba9265bb4ee25"
+   ],
+   "tu_soi": "359c2dcdc5ed5b"
+  },
+  "Thuỷ Diệu": {
+   "nghia": "345be44c4fedcd",
+   "viec": [
+    "abff2d13b77182",
+    "9defd2869af25a",
+    "a14fe0acd6bfce"
+   ],
+   "tu_soi": "fbce587a36abc4"
+  },
+  "Thái Bạch": {
+   "nghia": "cd84668a66424c",
+   "viec": [
+    "288f271249353d",
+    "b36ce52cff3d24",
+    "18baf8c34a74e4"
+   ],
+   "tu_soi": "8eb169440fa86b"
+  },
+  "Thái Dương": {
+   "nghia": "7d9867bffaf01a",
+   "viec": [
+    "549701ea064ba3",
+    "174bd890677e22",
+    "b430b6ec92f720"
+   ],
+   "tu_soi": "979db32f3e63cc"
+  },
+  "Vân Hán": {
+   "nghia": "16b16db37943b6",
+   "viec": [
+    "b5698233bded60",
+    "f9092832e1bef5",
+    "10c19ddaf751ff"
+   ],
+   "tu_soi": "3de0096dc8a626"
+  },
+  "Kế Đô": {
+   "nghia": "4f73410d65840d",
+   "viec": [
+    "d714f99e4f15ee",
+    "ff01689788cd6e",
+    "ea63992c9619c0"
+   ],
+   "tu_soi": "17d128bf00e026"
+  },
+  "Thái Âm": {
+   "nghia": "9b3d6f6cfca5b2",
+   "viec": [
+    "785fb31b0e32a3",
+    "f11424d5c3bdfb",
+    "69f5dd1db88482"
+   ],
+   "tu_soi": "9b3ec5cc392b48"
+  },
+  "Mộc Đức": {
+   "nghia": "9d19c78bdc629a",
+   "viec": [
+    "c071610661261a",
+    "b84ccbd545614d",
+    "7c86c6db148a21"
+   ],
+   "tu_soi": "f27ccd0da2cf4d"
+  }
+ }
+}

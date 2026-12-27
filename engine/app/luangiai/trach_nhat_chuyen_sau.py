@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from app import config, truong_phai
+from app import config, ngon_ngu, truong_phai
 from app.calc import trach_nhat_hiep_ky as hk_calc
 from app.kb import nap, ten as _tn
 
@@ -58,7 +58,7 @@ def doi_chieu_hiep_ky(
     for i in range(so_ngay):
         d = bat_dau + dt.timedelta(days=i)
         dc = truong_phai.hien_tai("duong_cong")
-        raw = {**hk_calc.phan_tich_ngay_hiep_ky(d, huong_tu_tao=huong_tu_tao, duong_cong=dc), "_huong": huong_tu_tao,
+        raw = {**hk_calc.phan_tich_ngay_hiep_ky(d, huong_tu_tao=huong_tu_tao, duong_cong=dc, tz=ngon_ngu.gio_lich()), "_huong": huong_tu_tao,
                "_duong_cong": dc}
         nl = kb["ngu_loai_nhat"][raw["ngu_loai_ma"]]
         am = raw["am"]

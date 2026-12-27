@@ -30,7 +30,7 @@ def chuan_hoa(s: str) -> str:
     for a in "đðɖ":
         s = s.replace(a, "d")
     s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
-    s = s.lower()
+    s = unicodedata.normalize("NFC", s).lower()          # chữ Hàn bị NFD tách rời → ghép lại
     s = re.sub(r"(?<=[a-z])/(?=[a-z])", " ", s)          # vợ/chồng → vo chong
     s = re.sub(r"[^\w/\-\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()

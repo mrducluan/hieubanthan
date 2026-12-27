@@ -14,8 +14,8 @@ import copy
 import datetime as dt
 
 from app.calc import lunar
-from app.config import CALENDAR_MERIDIAN_TZ
-from app.kb import nap
+from app import ngon_ngu as _nn
+from app.kb import dinh_dang, nap
 from app.kb import ten as _ten
 from app.kb.loi import L, danh_sach
 from app.luangiai import hoang_lich as hl
@@ -37,14 +37,14 @@ def thang_ten(m: int) -> str:
 
 def ngay_dai(d: dt.date) -> str:
     """"November 10, 2026" (EN US) / "10/11/2026" (VI)."""
-    if not la_viet():
+    if _nn.hien_tai() == "en":
         return f"{thang_ten(d.month)} {d.day}, {d.year}"
     return L("lich.ngay_dai", "{d}/{m}/{y}", d=d.day, m=thang_ten(d.month), y=d.year)
 
 
 def ngay_thu(d: dt.date) -> str:
     """"Tuesday, November 10, 2026" (EN US)."""
-    if not la_viet():
+    if _nn.hien_tai() == "en":
         return f"{lh.thu(d.weekday())}, {ngay_dai(d)}"
     return L("lich.ngay_thu", "{thu}, {ngay}", thu=lh.thu(d.weekday()), ngay=ngay_dai(d))
 
@@ -56,6 +56,8 @@ def _iso(s: str) -> dt.date:
 def am(ngay: int, thang: int, nhuan: bool = False, *, co_tien_to: bool = False) -> str:
     """Ngày âm "2/10" (VI) / "Oct 2" hoặc "Lunar Oct 2" (+ " (leap)") (EN)."""
     if not la_viet():
+        if (rieng := dinh_dang.ngay_am(ngay, thang, nhuan, tien_to=co_tien_to)) is not None:
+            return rieng
         th = L(f"pt.thang_ten.{thang}", str(thang))
         goc = f"Lunar {th} {ngay}" if co_tien_to else f"{th} {ngay}"
         return goc + (L("lich.nhuan", " nhuận") if nhuan else "")
@@ -70,8 +72,8 @@ def thang_nam(thang: int, nam: int) -> str:
 def thang_am_hien(nam: int, thang_: int) -> str:
     """Tháng dương ứng với khoảng âm lịch nào (cùng phép tính `hoang_lich._thang_am`)."""
     den = dt.date(nam + (thang_ == 12), thang_ % 12 + 1, 1) - dt.timedelta(days=1)
-    l0 = lunar.solar_to_lunar(1, thang_, nam, CALENDAR_MERIDIAN_TZ)
-    l1 = lunar.solar_to_lunar(den.day, thang_, nam, CALENDAR_MERIDIAN_TZ)
+    l0 = lunar.solar_to_lunar(1, thang_, nam, _nn.gio_lich())
+    l1 = lunar.solar_to_lunar(den.day, thang_, nam, _nn.gio_lich())
     return L("lich.thang_am", "từ {a} đến {b} âm lịch", a=am(l0[0], l0[1], bool(l0[3])), b=am(l1[0], l1[1], bool(l1[3])))
 
 
@@ -260,6 +262,10 @@ def ngay_xem(kq: dict) -> dict:
     kq["ghi_chu_gio_ty"] = L("lich.ghi_chu_gio_ty", hl.GHI_CHU_GIO_TY)
     kq["ky_dan_gian"] = [_muc("ky_dan_gian", x) for x in kq["ky_dan_gian"]]
     kq["nhan_tap_quan"] = [_muc("nhan_tap_quan", x, ("ten", "nghia", "nguon", "luu_y")) for x in kq["nhan_tap_quan"]]
+    # UI-6: tập quán riêng của một nơi (vd "손 없는 날" ở Hàn Quốc: ngày âm đuôi 9 và 0) — kho của ngôn ngữ nào có mục này thì hiện, không có thì thôi.
+    ks = nap.rieng("lich_rieng.json").get("khong_son")
+    if ks and kq["am"]["ngay"] % 10 in (9, 0):
+        kq["nhan_tap_quan"].insert(0, {"ma": "khong_son", **ks})
     kq["tuoi"] = _tuoi(kq["tuoi"])
     if kq.get("viec"):
         v = kq["viec"]

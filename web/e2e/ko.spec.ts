@@ -35,25 +35,24 @@ test("사주: chỉnh giờ theo Seoul đổi trụ giờ, tắt chỉnh thì th
   await page.getByTestId("form-ban").getByRole("button").click();
   await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("생년월일");
   await lap(page);
-  const tru = page.getByTestId("tru-ban");
-  await expect(tru).toContainText("병진");                    // 09:20 → 08:48 ở Seoul: giờ Thìn
-  await expect(page.getByTestId("kq-battu")).toContainText("내 일간은 계수");
+  const tru = page.getByTestId("battu-tu-tru-tom");
+  await expect(tru).toContainText(/병\s?진/);                    // 09:20 → 08:48 ở Seoul: giờ Thìn
   expect(await tran(page)).toBeLessThanOrEqual(0);
-  expect(await page.getByTestId("kq-battu").innerText()).not.toMatch(/[ăâđêôơưạ-ỹ{}]|\((이|은|을|으로)\//);
+  expect(await page.locator("main").innerText()).not.toMatch(/[ăâđêôơưạ-ỹ{}]|\((이|은|을|으로)\//);
   await page.getByRole("button", { name: "다른 생년월일로 보기" }).click();
   await page.getByRole("checkbox").uncheck();
   await lap(page);
-  await expect(tru).toContainText("정사");
+  await expect(tru).toContainText(/정\s?사/);
 });
 
-test("trang tương đương: hreflang có tiếng Hàn ở Bát tự, không có ở Tử vi; nút ngôn ngữ tới đúng trang", async ({ page, request }) => {
+test("trang tương đương: hreflang có tiếng Hàn ở Bát tự và Tử vi; nút ngôn ngữ tới đúng trang", async ({ page, request }) => {
   const ko = "/ko/saju/ten-gods/jeong-jae";
   for (const d of ["/bat-tu/thap-than/chinh-tai", "/en/bazi/ten-gods/direct-wealth", "/zh-hant/bazi/ten-gods/zheng-cai", ko]) {
     const r = await request.get(d);
     if (r.status() === 404) continue;                            // slug bản khác do engine đặt: chỉ xét trang có thật
     expect(await r.text(), d).toMatch(new RegExp(`hreflang="ko" href="[^"]*${ko}"`, "i"));
   }
-  expect(await (await request.get("/tu-vi")).text()).not.toMatch(/rel="alternate" hreflang="ko"/i);
+  expect(await (await request.get("/tu-vi")).text()).toMatch(/hreflang="ko" href="[^"]*\/ko\/jamidusu"/i);
   await page.goto("/zh-hant/bazi/ten-gods/zheng-cai");
   await page.getByTestId("nut-ngon-ngu").click();
   await page.getByTestId("chon-ngon-ngu").getByTestId("doi-tieng-han").click();
@@ -65,6 +64,6 @@ test("trang lạ → 404 tiếng Hàn; sitemap riêng khai trong robots", async 
   expect((await page.goto("/ko/khong-co"))?.status()).toBe(404);
   await expect(page.getByTestId("khong-tim-thay-ko")).toBeVisible();
   const sm = await (await request.get("/sitemap-ko.xml")).text();
-  expect(sm.match(/<loc>/g)).toHaveLength(25);
+  expect(sm.match(/<loc>/g)).toHaveLength(27);
   expect(await (await request.get("/robots.txt")).text()).toContain("sitemap-ko.xml");
 });

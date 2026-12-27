@@ -2,6 +2,7 @@
 // BT-DC — "Cách nào đúng với mình?" (Bát tự). Engine đã chấm mức của HAI cách lấy dụng thần cho từng năm đã qua; ở đây
 // chỉ ghi câu trả lời người dùng và SO MÃ (trả lời trùng mức của cách nào → cách ấy được một điểm) theo `luat` engine
 // trả. Lưu TRÊN MÁY (localStorage) theo từng lá số; không gửi câu trả lời, không gửi năm lên máy chủ hay PostHog.
+import { laHoSoTam } from "./ho-so-tam";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type Cach = "cach_1" | "cach_2";
@@ -48,7 +49,9 @@ export function khoaLaSo(laSo: { birth_date?: string; birth_time?: string | null
   return laSo?.birth_date ? `${laSo.birth_date}|${laSo.birth_time ?? ""}|${laSo.gender ?? ""}` : null;
 }
 
+const tamGiu: Record<string, MotLa> = {};
 function docTat(): Record<string, MotLa> {
+  if (laHoSoTam()) return tamGiu;
   try {
     const v = JSON.parse(localStorage.getItem(KHOA) ?? "null");
     return v && typeof v === "object" ? v : {};
@@ -61,6 +64,7 @@ export function docLa(khoa: string | null): MotLa {
 }
 
 export function ghiLa(khoa: string, moi: MotLa) {
+  if (laHoSoTam()) { tamGiu[khoa] = moi; return; }     // khoá mang ngày sinh: hồ sơ tạm chỉ nhớ trong trang
   const tat = { ...docTat(), [khoa]: moi };
   const ds = Object.keys(tat);
   if (ds.length > 8 && ds[0] !== khoa) delete tat[ds[0]!];   // giữ tối đa 8 lá số trên máy

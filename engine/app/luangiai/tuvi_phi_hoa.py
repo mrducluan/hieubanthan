@@ -23,6 +23,7 @@ from app.kb import ten as _ten
 from app.kb import tuvi_doi_song_kb as kb_ds
 from app.kb import tuvi_phi_hoa_kb as kb
 from app.kb.loi import L
+from app.kb.loi import cau as _cau
 
 CUNG_CHINH = ("Mệnh", "Tài Bạch", "Quan Lộc")
 CUNG_LOC = ("Mệnh", "Tài Bạch", "Quan Lộc", "Điền Trạch")
@@ -339,9 +340,9 @@ def _noi_bat(loai: str, d: dict, mau: dict | None = None) -> dict:
         else:
             ra["luong_phai_672"] = {
                 "sach_ghi": {"trang": (lp.get("trang") or "").replace("tr. ", "p. ")},
-                "mat_tich_cuc": "Flying Four-Transformations highlight a clear strength and favorable channel in this palace pair.",
-                "mat_tieu_cuc_can_chu_y": "Watch for overextension or friction along the opposite palace axis when this transformation activates.",
-                "nguon": "Liang Ruoyu — Flying Star Zi Wei Dou Shu (672 Images)",
+                "mat_tich_cuc": _cau("Flying Four-Transformations highlight a clear strength and favorable channel in this palace pair."),
+                "mat_tieu_cuc_can_chu_y": _cau("Watch for overextension or friction along the opposite palace axis when this transformation activates."),
+                "nguon": _cau("Liang Ruoyu — Flying Star Zi Wei Dou Shu (672 Images)"),
             }
     return ra
 

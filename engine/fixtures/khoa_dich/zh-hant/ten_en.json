@@ -1,0 +1,1592 @@
+{
+ "tuvi": {
+  "chinh_tinh": {
+   "Tử Vi": {
+    "en": "96ba55984eaf95",
+    "han": "4eaf956c4eaf95",
+    "nghia": "a73c71344eaf95"
+   },
+   "Thiên Cơ": {
+    "en": "b959df44f59708",
+    "han": "f5970801f59708",
+    "nghia": "83c2fed1f59708"
+   },
+   "Thái Dương": {
+    "en": "3da4b596c11aab",
+    "han": "c11aab85c11aab",
+    "nghia": "c15630efc11aab"
+   },
+   "Vũ Khúc": {
+    "en": "df50f125419304",
+    "han": "41930465419304",
+    "nghia": "4f8fd4ee419304"
+   },
+   "Thiên Đồng": {
+    "en": "e3f26ac3abfd09",
+    "han": "abfd0956abfd09",
+    "nghia": "4846fa7babfd09"
+   },
+   "Liêm Trinh": {
+    "en": "4e8bcec20a4e3a",
+    "han": "0a4e3a330a4e3a",
+    "nghia": "ba96c5420a4e3a"
+   },
+   "Thiên Phủ": {
+    "en": "b5a106de82bb5b",
+    "han": "82bb5b9e82bb5b",
+    "nghia": "e0f7a08882bb5b"
+   },
+   "Thái Âm": {
+    "en": "97a9d9bb05c057",
+    "han": "05c0579f05c057",
+    "nghia": "021381b005c057"
+   },
+   "Tham Lang": {
+    "en": "0ffd10aa111fd2",
+    "han": "111fd2cd111fd2",
+    "nghia": "0fcd88aa111fd2"
+   },
+   "Cự Môn": {
+    "en": "07872a7fbabdde",
+    "han": "babdde5ebabdde",
+    "nghia": "af36c5d0babdde"
+   },
+   "Thiên Tướng": {
+    "en": "8890c7735f9074",
+    "han": "5f9074685f9074",
+    "nghia": "898cb4a85f9074"
+   },
+   "Thiên Lương": {
+    "en": "14ffbc4adf15e0",
+    "han": "df15e079df15e0",
+    "nghia": "ab0738d3df15e0"
+   },
+   "Thất Sát": {
+    "en": "738728e85b2523",
+    "han": "5b25233b5b2523",
+    "nghia": "dffb79b45b2523"
+   },
+   "Phá Quân": {
+    "en": "1688f71818caae",
+    "han": "18caae7018caae",
+    "nghia": "214441cc18caae"
+   }
+  },
+  "phu_tinh": {
+   "Văn Xương": {
+    "en": "cc22f35cdf4e4d",
+    "han": "df4e4d8adf4e4d",
+    "nghia": "bb89234fdf4e4d"
+   },
+   "Văn Khúc": {
+    "en": "a8ef02bab1a3b3",
+    "han": "b1a3b3c2b1a3b3",
+    "nghia": "11c9ba18b1a3b3"
+   },
+   "Tả Phù": {
+    "en": "3ae6ebdf4486da",
+    "han": "4486da534486da",
+    "nghia": "8d0cbb384486da"
+   },
+   "Hữu Bật": {
+    "en": "a0b1fce10a3635",
+    "han": "0a3635100a3635",
+    "nghia": "56eef3070a3635"
+   },
+   "Thiên Khôi": {
+    "en": "6501921559548d",
+    "han": "59548dcd59548d",
+    "nghia": "7c9c562d59548d"
+   },
+   "Thiên Việt": {
+    "en": "64b2b36aa513eb",
+    "han": "a513ebd5a513eb",
+    "nghia": "a39c96c2a513eb"
+   },
+   "Lộc Tồn": {
+    "en": "d9927da539546d",
+    "han": "39546dc139546d",
+    "nghia": "b8dc56ac39546d"
+   },
+   "Thiên Mã": {
+    "en": "cbf3e2572d5965",
+    "han": "2d5965cd2d5965",
+    "nghia": "31e3bd582d5965"
+   },
+   "Kình Dương": {
+    "en": "6f9de278d2b49c",
+    "han": "d2b49c5bd2b49c",
+    "nghia": "076164c4d2b49c"
+   },
+   "Đà La": {
+    "en": "c7632b6c526457",
+    "han": "526457ed526457",
+    "nghia": "a13f9956526457"
+   },
+   "Hỏa Tinh": {
+    "en": "14043e69dfbd8b",
+    "han": "dfbd8b22dfbd8b",
+    "nghia": "668753b4dfbd8b"
+   },
+   "Linh Tinh": {
+    "en": "3d482a086133da",
+    "han": "6133daf86133da",
+    "nghia": "56281ad36133da"
+   },
+   "Địa Không": {
+    "en": "90c44108ea29e8",
+    "han": "ea29e8c0ea29e8",
+    "nghia": "b3412da3ea29e8"
+   },
+   "Địa Kiếp": {
+    "en": "292d48966d07fa",
+    "han": "6d07fad06d07fa",
+    "nghia": "36bd1a196d07fa"
+   }
+  },
+  "tap_dieu": {
+   "Hồng Loan": {
+    "en": "36a45a1e980cd7",
+    "han": "980cd737980cd7",
+    "nghia": "3c04cec4980cd7"
+   },
+   "Thiên Hỷ": {
+    "en": "78bb96ab24796c",
+    "han": "24796c8f24796c",
+    "nghia": "e3dd61ab24796c"
+   },
+   "Thiên Hình": {
+    "en": "61f5fb01afdb72",
+    "han": "afdb7297afdb72",
+    "nghia": "a87c3544afdb72"
+   },
+   "Thiên Diêu": {
+    "en": "c75638b7634f56",
+    "han": "634f5678634f56",
+    "nghia": "5b9ca35f634f56"
+   },
+   "Thiên Khốc": {
+    "en": "24488ee6035eff",
+    "han": "035effdc035eff",
+    "nghia": "94b90cc6035eff"
+   },
+   "Thiên Hư": {
+    "en": "b61a16d35d077d",
+    "han": "5d077d7b5d077d",
+    "nghia": "b3412da35d077d"
+   },
+   "Cô Thần": {
+    "en": "96458a8649b262",
+    "han": "49b2623949b262",
+    "nghia": "0151f16549b262"
+   },
+   "Quả Tú": {
+    "en": "e4067f139e4124",
+    "han": "9e4124679e4124",
+    "nghia": "f385a98f9e4124"
+   },
+   "Long Trì": {
+    "en": "7e3ce5ea80c584",
+    "han": "80c5841f80c584",
+    "nghia": "a3dcbf2b80c584"
+   },
+   "Phụng Các": {
+    "en": "f316638c6f00f2",
+    "han": "6f00f2e56f00f2",
+    "nghia": "9c06e4d56f00f2"
+   },
+   "Tam Thai": {
+    "en": "4a7a30cfc99afb",
+    "han": "c99afba1c99afb",
+    "nghia": "6dba085bc99afb"
+   },
+   "Bát Tọa": {
+    "en": "039bbd34eb3377",
+    "han": "eb3377dbeb3377",
+    "nghia": "68898d48eb3377"
+   },
+   "Ân Quang": {
+    "en": "fac3d0abce1e6a",
+    "han": "ce1e6a0bce1e6a",
+    "nghia": "a7a4f2b7ce1e6a"
+   },
+   "Thiên Quý": {
+    "en": "71a5ce226f9371",
+    "han": "6f9371296f9371",
+    "nghia": "52e5ab296f9371"
+   },
+   "Đài Phụ": {
+    "en": "f65471ce1434bb",
+    "han": "1434bbdc1434bb",
+    "nghia": "1d5beb3b1434bb"
+   },
+   "Phong Cáo": {
+    "en": "84a1fd3973211f",
+    "han": "73211ffd73211f",
+    "nghia": "5ecc99de73211f"
+   },
+   "Thiên Quan": {
+    "en": "a5b20276a4014e",
+    "han": "a4014eeba4014e",
+    "nghia": "b4eaef4aa4014e"
+   },
+   "Thiên Phúc": {
+    "en": "4949a6bbb3c1a2",
+    "han": "b3c1a237b3c1a2",
+    "nghia": "7aca90d6b3c1a2"
+   },
+   "Thiên Trù": {
+    "en": "86a93b122fdb64",
+    "han": "2fdb64fc2fdb64",
+    "nghia": "4ac846012fdb64"
+   },
+   "Thiên Tài": {
+    "en": "6777c1c59fa8ca",
+    "han": "9fa8ca8b9fa8ca",
+    "nghia": "580249079fa8ca"
+   },
+   "Thiên Thọ": {
+    "en": "e42ad1ea079d62",
+    "han": "079d6239079d62",
+    "nghia": "dcc4ef5f079d62"
+   },
+   "Thiên Không": {
+    "en": "d7e6d2826c8c7a",
+    "han": "6c8c7a776c8c7a",
+    "nghia": "96e3bcf66c8c7a"
+   },
+   "Thiên Thương": {
+    "en": "476eb5a8afc4b4",
+    "han": "afc4b4bdafc4b4",
+    "nghia": "4240caafafc4b4"
+   },
+   "Thiên Sứ": {
+    "en": "2dda6752970d69",
+    "han": "970d69ad970d69",
+    "nghia": "37f5b6a0970d69"
+   },
+   "Thiên Vu": {
+    "en": "360b563ab5fb62",
+    "han": "b5fb620cb5fb62",
+    "nghia": "203924cfb5fb62"
+   },
+   "Thiên Nguyệt": {
+    "en": "a192499f96013b",
+    "han": "96013b5a96013b",
+    "nghia": "155b985096013b"
+   },
+   "Âm Sát": {
+    "en": "d5f818b7a1f251",
+    "han": "a1f25127a1f251",
+    "nghia": "b0afb518a1f251"
+   },
+   "Giải Thần": {
+    "en": "8fc15e9c8dc8f1",
+    "han": "8dc8f1988dc8f1",
+    "nghia": "a927ec258dc8f1"
+   },
+   "Niên Giải": {
+    "en": "ef7cedd7c89618",
+    "han": "c89618f5c89618",
+    "nghia": "2d5ff815c89618"
+   },
+   "Hàm Trì": {
+    "en": "3b424881e1ce39",
+    "han": "e1ce3994e1ce39",
+    "nghia": "50f36e7ae1ce39"
+   },
+   "Hoa Cái": {
+    "en": "6704b1294ba620",
+    "han": "4ba620b74ba620",
+    "nghia": "021d4d1a4ba620"
+   },
+   "Phi Liêm": {
+    "en": "33eacddc8747a6",
+    "han": "8747a6618747a6",
+    "nghia": "299b9c1e8747a6"
+   },
+   "Phá Toái": {
+    "en": "0f7b5de44222a5",
+    "han": "4222a5474222a5",
+    "nghia": "c780f8464222a5"
+   },
+   "Thiên Đức": {
+    "en": "40e1379d6a6a3f",
+    "han": "6a6a3f346a6a3f",
+    "nghia": "0f5df25e6a6a3f"
+   },
+   "Nguyệt Đức": {
+    "en": "33a3c2bc30c381",
+    "han": "30c381a530c381",
+    "nghia": "16a9b2d130c381"
+   },
+   "Tuần Không": {
+    "en": "d4d31ad79a07de",
+    "han": "9a07de909a07de",
+    "nghia": "76358ef79a07de"
+   },
+   "Triệt Lộ": {
+    "en": "948aea58103931",
+    "han": "10393126103931",
+    "nghia": "7a4efaa0103931"
+   },
+   "Không Vong": {
+    "en": "15433741d30af9",
+    "han": "d30af930d30af9",
+    "nghia": "445be54dd30af9"
+   }
+  },
+  "truong_sinh": {
+   "Trường Sinh": {
+    "en": "66b06e99556b9b",
+    "han": "556b9b2b556b9b"
+   },
+   "Mục Dục": {
+    "en": "1b4e390d2a6614",
+    "han": "2a66145e2a6614"
+   },
+   "Quan Đới": {
+    "en": "ca14b7c03e32b8",
+    "han": "3e32b80a3e32b8"
+   },
+   "Lâm Quan": {
+    "en": "dd844485c6043f",
+    "han": "c6043f80c6043f"
+   },
+   "Đế Vượng": {
+    "en": "a57feec748f165",
+    "han": "48f1652748f165"
+   },
+   "Suy": {
+    "en": "a2d285b3672d3c",
+    "han": "672d3c78672d3c"
+   },
+   "Bệnh": {
+    "en": "373a5989bd0fd6",
+    "han": "bd0fd6c0bd0fd6"
+   },
+   "Tử": {
+    "en": "fcd6fea7586af0",
+    "han": "586af0c5586af0"
+   },
+   "Mộ": {
+    "en": "72fddc2b3e6d73",
+    "han": "3e6d73463e6d73"
+   },
+   "Tuyệt": {
+    "en": "a3070afa9ff71b",
+    "han": "9ff71b229ff71b"
+   },
+   "Thai": {
+    "en": "f85b66465b95cb",
+    "han": "5b95cb1c5b95cb"
+   },
+   "Dưỡng": {
+    "en": "cd1f50b053ac12",
+    "han": "53ac120453ac12"
+   }
+  },
+  "bac_si": {
+   "Bác Sỹ": {
+    "en": "ba1889a076be2e",
+    "han": "76be2ede76be2e"
+   },
+   "Lực Sỹ": {
+    "en": "b4b1e7099de940",
+    "han": "9de940e99de940"
+   },
+   "Thanh Long": {
+    "en": "c88cfdcdf09fcb",
+    "han": "f09fcb38f09fcb"
+   },
+   "Tiểu Hao": {
+    "en": "785e0436d128d0",
+    "han": "d128d008d128d0"
+   },
+   "Tướng Quân": {
+    "en": "a3d0335a8ed860",
+    "han": "8ed8607b8ed860"
+   },
+   "Tấu Thư": {
+    "en": "1f62e415b0d7bc",
+    "han": "b0d7bcbfb0d7bc"
+   },
+   "Phi Liêm": {
+    "en": "33eacddc5b6a5e",
+    "han": "5b6a5e9c5b6a5e"
+   },
+   "Hỷ Thần": {
+    "en": "41b1473d31776d",
+    "han": "31776d3b31776d"
+   },
+   "Bệnh Phù": {
+    "en": "08451760b0d506",
+    "han": "b0d506afb0d506"
+   },
+   "Đại Hao": {
+    "en": "f5a0154d99ed78",
+    "han": "99ed787699ed78"
+   },
+   "Phục Binh": {
+    "en": "b0c76d350f80c1",
+    "han": "0f80c1e70f80c1"
+   },
+   "Quan Phủ": {
+    "en": "8e09f343b5b7ef",
+    "han": "b5b7ef7eb5b7ef"
+   }
+  },
+  "tuong_tien": {
+   "Tướng Tinh": {
+    "en": "95d3dc20dd6f18",
+    "han": "dd6f18b6dd6f18"
+   },
+   "Phan Án": {
+    "en": "cb4e56ba693fbc",
+    "han": "693fbcf1693fbc"
+   },
+   "Tuế Dịch": {
+    "en": "87044833b2fb12",
+    "han": "b2fb1242b2fb12"
+   },
+   "Tức Thần": {
+    "en": "6af6cba19740bc",
+    "han": "9740bc809740bc"
+   },
+   "Hoa Cái": {
+    "en": "6704b1294ba620",
+    "han": "4ba620b74ba620"
+   },
+   "Kiếp Sát": {
+    "en": "691f870d403325",
+    "han": "40332556403325"
+   },
+   "Tai Sát": {
+    "en": "4395f1cb441d84",
+    "han": "441d8480441d84"
+   },
+   "Thiên Sát": {
+    "en": "2502b671e8b699",
+    "han": "e8b69957e8b699"
+   },
+   "Chỉ Bối": {
+    "en": "741053ca0e92f6",
+    "han": "0e92f6b90e92f6"
+   },
+   "Hàm Trì": {
+    "en": "3b424881e1ce39",
+    "han": "e1ce3994e1ce39"
+   },
+   "Nguyệt Sát": {
+    "en": "2e5a07ced5e5bf",
+    "han": "d5e5bf36d5e5bf"
+   },
+   "Vong Thần": {
+    "en": "36e20361db8912",
+    "han": "db8912dddb8912"
+   }
+  },
+  "tue_tien": {
+   "Tuế Kiện": {
+    "en": "a8735a76af8b5c",
+    "han": "af8b5c98af8b5c"
+   },
+   "Hối Khí": {
+    "en": "eadff287b410b4",
+    "han": "b410b448b410b4"
+   },
+   "Tang Môn": {
+    "en": "77cc868af136e9",
+    "han": "f136e9ebf136e9"
+   },
+   "Quán Tác": {
+    "en": "39be4257bfff3a",
+    "han": "bfff3a2abfff3a"
+   },
+   "Quan Phù": {
+    "en": "724b896beeed59",
+    "han": "eeed596beeed59"
+   },
+   "Tiểu Hao": {
+    "en": "785e0436d128d0",
+    "han": "d128d008d128d0"
+   },
+   "Đại Hao": {
+    "en": "f5a0154d99ed78",
+    "han": "99ed787699ed78"
+   },
+   "Long Đức": {
+    "en": "08f95205928cd2",
+    "han": "928cd2d2928cd2"
+   },
+   "Bạch Hổ": {
+    "en": "37340e2f6c64bc",
+    "han": "6c64bced6c64bc"
+   },
+   "Thiên Đức": {
+    "en": "40e1379d6a6a3f",
+    "han": "6a6a3f346a6a3f"
+   },
+   "Điếu Khách": {
+    "en": "cf166f6fdb6a3f",
+    "han": "db6a3fb1db6a3f"
+   },
+   "Bệnh Phù": {
+    "en": "08451760b0d506",
+    "han": "b0d506afb0d506"
+   }
+  },
+  "sao_luu_tien_to": {
+   "Lưu": "2c5e817119ec8a",
+   "Vận": "b8b2121cfb74c9"
+  },
+  "thai_tue_vn": {
+   "Thái Tuế": {
+    "en": "7c936441851b71",
+    "han": "851b7130851b71"
+   },
+   "Thiếu Dương": {
+    "en": "eba8b2371dcc7f",
+    "han": "1dcc7f1c1dcc7f"
+   },
+   "Tang Môn": {
+    "en": "77cc868af136e9",
+    "han": "f136e9ebf136e9"
+   },
+   "Thiếu Âm": {
+    "en": "963b9c4f0f0dfb",
+    "han": "0f0dfb6e0f0dfb"
+   },
+   "Quan Phù": {
+    "en": "724b896beeed59",
+    "han": "eeed596beeed59"
+   },
+   "Tử Phù": {
+    "en": "cb210d62369fd9",
+    "han": "369fd97c369fd9"
+   },
+   "Tuế Phá": {
+    "en": "4d1feca5d66c73",
+    "han": "d66c73ecd66c73"
+   },
+   "Long Đức": {
+    "en": "08f95205928cd2",
+    "han": "928cd2d2928cd2"
+   },
+   "Bạch Hổ": {
+    "en": "37340e2f6c64bc",
+    "han": "6c64bced6c64bc"
+   },
+   "Phúc Đức": {
+    "en": "4dd3021dbb1aaf",
+    "han": "bb1aaf8fbb1aaf"
+   },
+   "Điếu Khách": {
+    "en": "cf166f6fdb6a3f",
+    "han": "db6a3fb1db6a3f"
+   },
+   "Trực Phù": {
+    "en": "47c4fbdc09e7c6",
+    "han": "09e7c63809e7c6"
+   }
+  },
+  "sao_luu": {
+   "Lưu Lộc": {
+    "en": "3efe7f883307cb",
+    "han": "3307cb843307cb"
+   },
+   "Lưu Mã": {
+    "en": "0af2c24f043b56",
+    "han": "043b5614043b56"
+   },
+   "Lưu Dương": {
+    "en": "299a187aa60329",
+    "han": "a6032951a60329"
+   },
+   "Lưu Đà": {
+    "en": "3c93f5732a7439",
+    "han": "2a74392a2a7439"
+   },
+   "Lưu Xương": {
+    "en": "8854757a0c36e1",
+    "han": "0c36e1a10c36e1"
+   },
+   "Lưu Khúc": {
+    "en": "c12f2384fc2db9",
+    "han": "fc2db958fc2db9"
+   },
+   "Lưu Khôi": {
+    "en": "05449fefba9405",
+    "han": "ba94058aba9405"
+   },
+   "Lưu Việt": {
+    "en": "2c289337b9367d",
+    "han": "b9367dd3b9367d"
+   },
+   "Lưu Loan": {
+    "en": "c7e8383af42f82",
+    "han": "f42f8295f42f82"
+   },
+   "Lưu Hỷ": {
+    "en": "949d58d5f01fd5",
+    "han": "f01fd5dbf01fd5"
+   },
+   "Vận Lộc": {
+    "en": "692b92f33e76ac",
+    "han": "3e76aced3e76ac"
+   },
+   "Vận Mã": {
+    "en": "3ab9bde361faec",
+    "han": "61faec6a61faec"
+   },
+   "Vận Dương": {
+    "en": "cc13952768c07d",
+    "han": "68c07d4068c07d"
+   },
+   "Vận Đà": {
+    "en": "e508023078b28d",
+    "han": "78b28d9178b28d"
+   },
+   "Vận Xương": {
+    "en": "dbda29d36078f5",
+    "han": "6078f5bf6078f5"
+   },
+   "Vận Khúc": {
+    "en": "f500ff97623462",
+    "han": "62346289623462"
+   },
+   "Vận Khôi": {
+    "en": "3c5f5ef00d91f5",
+    "han": "0d91f5a40d91f5"
+   },
+   "Vận Việt": {
+    "en": "9cf39af4e04806",
+    "han": "e0480663e04806"
+   },
+   "Vận Loan": {
+    "en": "649301bef17a3d",
+    "han": "f17a3d61f17a3d"
+   },
+   "Vận Hỷ": {
+    "en": "5423b3f6ae07f0",
+    "han": "ae07f006ae07f0"
+   }
+  },
+  "hoa_sao": {
+   "Hóa Kỵ": {
+    "en": "63fdb57945738a",
+    "han": "45738a8845738a"
+   }
+  },
+  "tuan_triet": {
+   "Tuần": {
+    "en": "baf2f1b068a49e",
+    "han": "68a49e9868a49e"
+   },
+   "Triệt": {
+    "en": "2ade5e804a8bf6",
+    "han": "4a8bf6614a8bf6"
+   }
+  },
+  "tuan_triet_kieu": {
+   "đóng trực tiếp": {
+    "en": "df4291d02ce4db"
+   },
+   "lan qua tam hợp": {
+    "en": "1bc248ca64dc6a"
+   }
+  },
+  "xu_huong": {
+   "thuận hơn": {
+    "en": "61c16fe023918a"
+   },
+   "cân bằng": {
+    "en": "c0905088654750"
+   },
+   "nhiều thử thách hơn": {
+    "en": "ab3a5f5fd4970b"
+   }
+  },
+  "cung": {
+   "Mệnh": {
+    "en": "9eb8255c29d234",
+    "han": "29d2345929d234"
+   },
+   "Phụ Mẫu": {
+    "en": "e122b0b5efc5ff",
+    "han": "efc5ff9cefc5ff"
+   },
+   "Phúc Đức": {
+    "en": "e35641b203b1e8",
+    "han": "03b1e83603b1e8"
+   },
+   "Điền Trạch": {
+    "en": "b90c944daa6cf7",
+    "han": "aa6cf777aa6cf7"
+   },
+   "Quan Lộc": {
+    "en": "b3f7b9066c8ce2",
+    "han": "6c8ce2bf6c8ce2"
+   },
+   "Nô Bộc": {
+    "en": "f415f1951437c2",
+    "han": "1437c2581437c2"
+   },
+   "Thiên Di": {
+    "en": "3f0bc613cc7356",
+    "han": "cc735690cc7356"
+   },
+   "Tật Ách": {
+    "en": "7807979506f69c",
+    "han": "06f69cac06f69c"
+   },
+   "Tài Bạch": {
+    "en": "0c912100a139ae",
+    "han": "a139ae2ca139ae"
+   },
+   "Tử Nữ": {
+    "en": "8a1c0e96f1800f",
+    "han": "f1800f89f1800f"
+   },
+   "Phu Thê": {
+    "en": "94cfd4023ce0a2",
+    "han": "3ce0a2613ce0a2"
+   },
+   "Huynh Đệ": {
+    "en": "7e372cb7eea396",
+    "han": "eea396f7eea396"
+   },
+   "Thân": {
+    "en": "2f415cd1658956",
+    "han": "65895640658956"
+   }
+  },
+  "do_sang": {
+   "Miếu": {
+    "en": "bf929f58e6afbb",
+    "han": "e6afbb47e6afbb"
+   },
+   "Vượng": {
+    "en": "2caf1b4bf8eff1",
+    "han": "f8eff12bf8eff1"
+   },
+   "Đắc": {
+    "en": "1b984db171b1ed",
+    "han": "71b1ed1171b1ed"
+   },
+   "Lợi": {
+    "en": "d0554797ad9f42",
+    "han": "ad9f424aad9f42"
+   },
+   "Bình": {
+    "en": "1c6ac69f2527ec",
+    "han": "2527ecf92527ec"
+   },
+   "Bất": {
+    "en": "81d18858b02dfe",
+    "han": "b02dfe21b02dfe"
+   },
+   "Hạn": {
+    "en": "c07b94a997ca75",
+    "han": "97ca75b497ca75"
+   }
+  },
+  "do_sang_nam_phai": {
+   "Hãm": {
+    "en": "c07b94a997ca75",
+    "han": "97ca75b497ca75"
+   }
+  },
+  "hoa": {
+   "Lộc": {
+    "en": "726f2dbc2070ca",
+    "han": "2070ca332070ca"
+   },
+   "Quyền": {
+    "en": "977da0819b2468",
+    "han": "9b2468669b2468"
+   },
+   "Khoa": {
+    "en": "1755e2744cd270",
+    "han": "4cd2706c4cd270"
+   },
+   "Kỵ": {
+    "en": "e5acf04045738a",
+    "han": "45738a8845738a"
+   }
+  },
+  "cuc": {
+   "Thủy Nhị Cục": {
+    "en": "2aa2af38b9c377",
+    "han": "b9c377c1b9c377"
+   },
+   "Mộc Tam Cục": {
+    "en": "123abb148216e8",
+    "han": "8216e83d8216e8"
+   },
+   "Kim Tứ Cục": {
+    "en": "1dc913f87f8034",
+    "han": "7f80349a7f8034"
+   },
+   "Thổ Ngũ Cục": {
+    "en": "ddebe19d282331",
+    "han": "28233163282331"
+   },
+   "Hỏa Lục Cục": {
+    "en": "557bc269530066",
+    "han": "5300663f530066"
+   }
+  }
+ },
+ "can_chi": {
+  "can": {
+   "Giáp": {
+    "en": "13f537f233e358",
+    "han": "33e3580c33e358",
+    "nghia": "273d3ff00d5366"
+   },
+   "Ất": {
+    "en": "caf1928d71530d",
+    "han": "71530d4c71530d",
+    "nghia": "655b5df0545149"
+   },
+   "Bính": {
+    "en": "7bd52326c680a6",
+    "han": "c680a614c680a6",
+    "nghia": "c3567c7e5dcc04"
+   },
+   "Đinh": {
+    "en": "df786320a52347",
+    "han": "a5234771a52347",
+    "nghia": "85e3e93a93f280"
+   },
+   "Mậu": {
+    "en": "00c1e468154e30",
+    "han": "154e3006154e30",
+    "nghia": "80cc419388cfd4"
+   },
+   "Kỷ": {
+    "en": "d6e635849a9b9d",
+    "han": "9a9b9d3b9a9b9d",
+    "nghia": "59de7a02e4dc4d"
+   },
+   "Canh": {
+    "en": "374cf45a7b48f8",
+    "han": "7b48f82c7b48f8",
+    "nghia": "d643eba93be93c"
+   },
+   "Tân": {
+    "en": "1a7d8341180c4d",
+    "han": "180c4d78180c4d",
+    "nghia": "f28dd678addbe5"
+   },
+   "Nhâm": {
+    "en": "2c826edf793e54",
+    "han": "793e5441793e54",
+    "nghia": "27a2907ffdf666"
+   },
+   "Quý": {
+    "en": "fb05fbb48f6f53",
+    "han": "8f6f53fa8f6f53",
+    "nghia": "881542c09ffe42"
+   }
+  },
+  "chi": {
+   "Tý": {
+    "en": "c718cb75a6b71d",
+    "han": "a6b71daea6b71d",
+    "nghia": "d606ae3e15a35b"
+   },
+   "Sửu": {
+    "en": "1d33480f025de7",
+    "han": "025de7b3025de7",
+    "nghia": "0cd7b8caa7bee3"
+   },
+   "Dần": {
+    "en": "a0c4f3f6e6fff2",
+    "han": "e6fff25ee6fff2",
+    "nghia": "410f76d0438341"
+   },
+   "Mão": {
+    "en": "7610c7692f1952",
+    "han": "2f19526c2f1952",
+    "nghia": "4ea93dfb4eda55"
+   },
+   "Thìn": {
+    "en": "4b248d1d2dafa1",
+    "han": "2dafa1782dafa1",
+    "nghia": "bbe963c64834c8"
+   },
+   "Tỵ": {
+    "en": "243a7b770a1595",
+    "han": "0a15957b0a1595",
+    "nghia": "aaa73ac7e49587"
+   },
+   "Ngọ": {
+    "en": "00c1e468577e4b",
+    "han": "577e4b04577e4b",
+    "nghia": "edc513409113e4"
+   },
+   "Mùi": {
+    "en": "2dcb4a7b084700",
+    "han": "084700c8084700",
+    "nghia": "ac68bd9358f776"
+   },
+   "Thân": {
+    "en": "fd96a8e07de774",
+    "han": "7de7745e7de774",
+    "nghia": "bfbd4b7b0ca5d3"
+   },
+   "Dậu": {
+    "en": "7d5a8de71989fd",
+    "han": "1989fd711989fd",
+    "nghia": "6ee0bf796f355d"
+   },
+   "Tuất": {
+    "en": "4e297fe205e3f0",
+    "han": "05e3f00605e3f0",
+    "nghia": "0eb129bfcecd67"
+   },
+   "Hợi": {
+    "en": "81a8afcab8b4d9",
+    "han": "b8b4d9a7b8b4d9",
+    "nghia": "69243f2ea8044a"
+   }
+  },
+  "hanh": {
+   "Kim": {
+    "en": "ecf783a53c1e31",
+    "han": "3c1e31a13c1e31"
+   },
+   "Thủy": {
+    "en": "7ca7dea9327b54",
+    "han": "327b54d0327b54"
+   },
+   "Mộc": {
+    "en": "731140289213ab",
+    "han": "9213ab059213ab"
+   },
+   "Hỏa": {
+    "en": "c141faa8d4cfe8",
+    "han": "d4cfe8c8d4cfe8"
+   },
+   "Thổ": {
+    "en": "b7c9b5cc7c18db",
+    "han": "7c18dba37c18db"
+   },
+   "Thuỷ/Mộc": {
+    "en": "a8bad7cd3ce702",
+    "han": "3ce702a93ce702"
+   }
+  },
+  "am_duong": {
+   "Âm": {
+    "en": "a0c4f3f6e374bd",
+    "han": "e374bdf9e374bd"
+   },
+   "Dương": {
+    "en": "fef1114fc2e187",
+    "han": "c2e1872fc2e187"
+   }
+  }
+ },
+ "battu": {
+  "thap_than": {
+   "Tỷ Kiên": {
+    "en": "acd8f66459175a",
+    "han": "59175aa859175a",
+    "nghia": "9db8d63259175a"
+   },
+   "Kiếp Tài": {
+    "en": "a57df8b25703f1",
+    "han": "5703f1a25703f1"
+   },
+   "Thực Thần": {
+    "en": "2de3f537d82821",
+    "han": "d828216ed82821"
+   },
+   "Thương Quan": {
+    "en": "6fdb46b51cb318",
+    "han": "1cb318651cb318"
+   },
+   "Thiên Tài": {
+    "en": "d1eaaaf5c2d6ef",
+    "han": "c2d6effbc2d6ef"
+   },
+   "Chính Tài": {
+    "en": "52c6be55afa558",
+    "han": "afa55874afa558"
+   },
+   "Thất Sát": {
+    "en": "31766f425b2523",
+    "han": "5b25233b5b2523"
+   },
+   "Chính Quan": {
+    "en": "1fe38f806a79be",
+    "han": "6a79be9b6a79be"
+   },
+   "Thiên Ấn": {
+    "en": "356a08e818d075",
+    "han": "18d075f618d075"
+   },
+   "Chính Ấn": {
+    "en": "44a6463035c637",
+    "han": "35c637c335c637"
+   },
+   "Nhật chủ": {
+    "en": "c475c356fe520a",
+    "han": "fe520ad4fe520a"
+   }
+  },
+  "tru": {
+   "năm": {
+    "en": "aaddd228a414cd"
+   },
+   "tháng": {
+    "en": "94a1f526d52437"
+   },
+   "ngày": {
+    "en": "fa7dc85bc8b508"
+   },
+   "giờ": {
+    "en": "e7e735718a7b50"
+   }
+  },
+  "than_sat": {
+   "Thiên Ất Quý Nhân": {
+    "en": "6139f09e73b875"
+   },
+   "Thái Cực Quý Nhân": {
+    "en": "930ff5c5bb581f"
+   },
+   "Văn Xương": {
+    "en": "4e4f2b06df4e4d"
+   },
+   "Lộc Thần": {
+    "en": "27fafb384e89d9"
+   },
+   "Dương Nhận": {
+    "en": "851292c174accd"
+   },
+   "Kim Dư": {
+    "en": "4fafe43c53eb53"
+   },
+   "Hồng Diễm": {
+    "en": "124195480e2489"
+   },
+   "Thiên Đức": {
+    "en": "3e92d51a6a6a3f"
+   },
+   "Nguyệt Đức": {
+    "en": "6a39be2530c381"
+   },
+   "Đào Hoa": {
+    "en": "b6b6c544f5c627"
+   },
+   "Dịch Mã": {
+    "en": "d3b5430a74c25e"
+   },
+   "Hoa Cái": {
+    "en": "112be5c14ba620"
+   },
+   "Tướng Tinh": {
+    "en": "dc44bc80dd6f18"
+   },
+   "Kiếp Sát": {
+    "en": "6ba082ef403325"
+   },
+   "Vong Thần": {
+    "en": "9c2b32f0db8912"
+   },
+   "Cô Thần": {
+    "en": "fbe816bc49b262"
+   },
+   "Quả Tú": {
+    "en": "7abed13d9e4124"
+   },
+   "Khôi Cương": {
+    "en": "8d5438ab6c714c"
+   },
+   "Thiên Y": {
+    "en": "078fc7a8e14123"
+   },
+   "Học Đường": {
+    "en": "985a5f873d3d48"
+   },
+   "Thiên La": {
+    "en": "8dd58b3d33ee4b"
+   },
+   "Địa Võng": {
+    "en": "0bfc2b633cf53f"
+   },
+   "Thiên La Địa Võng": {
+    "en": "e9a053e08c7a42"
+   },
+   "Kim Thần": {
+    "en": "cf0835a40b6f4b"
+   }
+  },
+  "cat_hung": {
+   "cát": {
+    "en": "e06906f42148f6"
+   },
+   "hung": {
+    "en": "3208c4b1c0dacd"
+   },
+   "trung": {
+    "en": "3f8fee62574ce3"
+   }
+  },
+  "quan_he": {
+   "lục hợp": {
+    "en": "2d084a9ec86c8c"
+   },
+   "lục xung": {
+    "en": "15aec0273df094"
+   },
+   "lục hại": {
+    "en": "9698ca7abcd707"
+   },
+   "tương phá": {
+    "en": "9507b2dab83b82"
+   },
+   "tương hình": {
+    "en": "6fb778f01fd697"
+   },
+   "tự hình": {
+    "en": "1659f646c4a0b2"
+   },
+   "tam hợp": {
+    "en": "5ddf94bfe9de93"
+   },
+   "bán hợp": {
+    "en": "5b096f5594cd69"
+   },
+   "tam hội": {
+    "en": "fa638d4c86edcc"
+   },
+   "can ngũ hợp": {
+    "en": "af4b1779ec2409"
+   },
+   "can tương xung": {
+    "en": "ed1ce5f72a60c8"
+   },
+   "ngũ hợp": {
+    "en": "12dc9636637be2"
+   },
+   "tương xung": {
+    "en": "dbcc36cb7e32b8"
+   }
+  },
+  "than_vuong": {
+   "vượng": {
+    "en": "eda15ce46a723b"
+   },
+   "nhược": {
+    "en": "481ba4018143bb"
+   },
+   "trung hoà": {
+    "en": "c0905088fb3f25"
+   }
+  },
+  "cach_cuc": {
+   "Chính Quan cách": {
+    "en": "e29fb315c2e2af"
+   },
+   "Thất Sát cách": {
+    "en": "d55d102ddf15d3"
+   },
+   "Chính Tài cách": {
+    "en": "3019fd2a475e32"
+   },
+   "Thiên Tài cách": {
+    "en": "d14c804ae5a054"
+   },
+   "Chính Ấn cách": {
+    "en": "6ec842603823cf"
+   },
+   "Thiên Ấn cách": {
+    "en": "f0cce974e1ddc5"
+   },
+   "Thực Thần cách": {
+    "en": "52194fcd8e3b57"
+   },
+   "Thương Quan cách": {
+    "en": "a432367f0f643f"
+   },
+   "Kiến Lộc cách": {
+    "en": "79c81c691a86f7"
+   },
+   "Dương Nhận cách": {
+    "en": "300336d87ba7c4"
+   },
+   "Nguyệt Kiếp cách": {
+    "en": "a4075f052dbebb"
+   }
+  },
+  "nhom_thap_than": {
+   "Quan Sát": {
+    "en": "fe61945fe2e091"
+   },
+   "Ấn": {
+    "en": "eb7a842f9ce516"
+   },
+   "Tỷ Kiếp": {
+    "en": "146197d50de8b0"
+   },
+   "Tài": {
+    "en": "35466d70857c66"
+   },
+   "Thực Thương": {
+    "en": "c17c6dca92363b"
+   }
+  },
+  "sach": {
+   "Tam Mệnh Thông Hội": {
+    "en": "dea4e1c414ef59",
+    "han": "14ef599a14ef59"
+   }
+  },
+  "nap_am": {
+   "Hải Trung Kim": {
+    "en": "c2c4a9ec90a66c",
+    "han": "90a66ca790a66c"
+   },
+   "Lô Trung Hỏa": {
+    "en": "f12b3fdd995dbf",
+    "han": "49391cd5995dbf"
+   },
+   "Đại Lâm Mộc": {
+    "en": "bb9293604a0452",
+    "han": "4a0452084a0452"
+   },
+   "Lộ Bàng Thổ": {
+    "en": "ea15634a780478",
+    "han": "780478f6780478"
+   },
+   "Kiếm Phong Kim": {
+    "en": "467326cbb7b9dd",
+    "han": "34979665b7b9dd"
+   },
+   "Sơn Đầu Hỏa": {
+    "en": "320eb159721552",
+    "han": "8f4ecfb5721552"
+   },
+   "Giản Hạ Thủy": {
+    "en": "f9b6489717d17a",
+    "han": "2171295b17d17a"
+   },
+   "Thành Đầu Thổ": {
+    "en": "98971c7f6edc46",
+    "han": "1a33c82b6edc46"
+   },
+   "Bạch Lạp Kim": {
+    "en": "5b0109449d7e0d",
+    "han": "e6a7c8ea9d7e0d"
+   },
+   "Dương Liễu Mộc": {
+    "en": "f360693db1fb03",
+    "han": "0ed540e7b1fb03"
+   },
+   "Tuyền Trung Thủy": {
+    "en": "a0f3fd5ce91056",
+    "han": "e91056cee91056"
+   },
+   "Ốc Thượng Thổ": {
+    "en": "0b1c643d775330",
+    "han": "775330fc775330"
+   },
+   "Tích Lịch Hỏa": {
+    "en": "602bef4b360d25",
+    "han": "ba7a2e26360d25"
+   },
+   "Tùng Bách Mộc": {
+    "en": "9aa3ac655478d4",
+    "han": "5478d48d5478d4"
+   },
+   "Trường Lưu Thủy": {
+    "en": "c744ebc0eb7ff1",
+    "han": "accfc7bbeb7ff1"
+   },
+   "Sa Trung Kim": {
+    "en": "0bf977435eecaa",
+    "han": "5eecaa855eecaa"
+   },
+   "Sơn Hạ Hỏa": {
+    "en": "4f7b6e74d02e55",
+    "han": "d02e55b8d02e55"
+   },
+   "Bình Địa Mộc": {
+    "en": "6c5f9b5685915b",
+    "han": "85915bc485915b"
+   },
+   "Bích Thượng Thổ": {
+    "en": "4f53a5696ffdd7",
+    "han": "6ffdd72b6ffdd7"
+   },
+   "Kim Bạch Kim": {
+    "en": "7952b7f60bede5",
+    "han": "0bede58e0bede5"
+   },
+   "Phú Đăng Hỏa": {
+    "en": "5626d2e9e54cad",
+    "han": "5078b09ce54cad"
+   },
+   "Thiên Hà Thủy": {
+    "en": "cd3668ed0b9797",
+    "han": "0b9797e80b9797"
+   },
+   "Đại Dịch Thổ": {
+    "en": "2295635447318b",
+    "han": "f891047b47318b"
+   },
+   "Thoa Xuyến Kim": {
+    "en": "a91170e5ce55cd",
+    "han": "2ff8468ace55cd"
+   },
+   "Tang Đố Mộc": {
+    "en": "3b1de68132585e",
+    "han": "32585e9b32585e"
+   },
+   "Đại Khê Thủy": {
+    "en": "cb7b40fe7d0667",
+    "han": "7d0667a17d0667"
+   },
+   "Sa Trung Thổ": {
+    "en": "1c353fc5889ae0",
+    "han": "889ae089889ae0"
+   },
+   "Thiên Thượng Hỏa": {
+    "en": "a78e5a7c78c5fc",
+    "han": "78c5fce978c5fc"
+   },
+   "Thạch Lựu Mộc": {
+    "en": "f40f4b45df4c2d",
+    "han": "df4c2debdf4c2d"
+   },
+   "Đại Hải Thủy": {
+    "en": "1a2bf74a93d918",
+    "han": "93d9187b93d918"
+   }
+  },
+  "khai_niem": {
+   "nhật chủ": {
+    "en": "c475c356fe520a",
+    "han": "fe520ad4fe520a"
+   },
+   "dụng thần": {
+    "en": "74c3d22e73d985",
+    "han": "73d9851173d985"
+   },
+   "hỷ thần": {
+    "en": "d2345e3c31776d",
+    "han": "31776d3b31776d"
+   },
+   "kỵ thần": {
+    "en": "fbb8e509d3cbe1",
+    "han": "d3cbe166d3cbe1"
+   },
+   "đại vận": {
+    "en": "e75a1766f9a3db",
+    "han": "f9a3db6af9a3db"
+   },
+   "lưu niên": {
+    "en": "c4e3ed2219ec8a",
+    "han": "19ec8a4419ec8a"
+   },
+   "lưu nguyệt": {
+    "en": "0c6a0477ba762b",
+    "han": "ba762b32ba762b"
+   },
+   "tàng can": {
+    "en": "6e7c8632da17b1",
+    "han": "da17b1ceda17b1"
+   },
+   "thân vượng": {
+    "en": "3e2978f4e8e1ea",
+    "han": "e8e1ea2be8e1ea"
+   },
+   "thân nhược": {
+    "en": "8b6b4f1e8143bb",
+    "han": "8143bbf98143bb"
+   },
+   "nạp âm": {
+    "en": "e6c04fd9fcb2c5",
+    "han": "fcb2c598fcb2c5"
+   }
+  },
+  "truong_sinh": {
+   "Trường Sinh": {
+    "en": "66b06e99556b9b",
+    "han": "556b9b2b556b9b"
+   },
+   "Mộc Dục": {
+    "en": "1b4e390d2a6614",
+    "han": "2a66145e2a6614"
+   },
+   "Quan Đới": {
+    "en": "ca14b7c03e32b8",
+    "han": "3e32b80a3e32b8"
+   },
+   "Lâm Quan": {
+    "en": "dd844485c6043f",
+    "han": "c6043f80c6043f"
+   },
+   "Đế Vượng": {
+    "en": "a57feec748f165",
+    "han": "48f1652748f165"
+   },
+   "Suy": {
+    "en": "a2d285b3672d3c",
+    "han": "672d3c78672d3c"
+   },
+   "Bệnh": {
+    "en": "373a5989bd0fd6",
+    "han": "bd0fd6c0bd0fd6"
+   },
+   "Tử": {
+    "en": "fcd6fea7586af0",
+    "han": "586af0c5586af0"
+   },
+   "Mộ": {
+    "en": "72fddc2b3e6d73",
+    "han": "3e6d73463e6d73"
+   },
+   "Tuyệt": {
+    "en": "a3070afa9ff71b",
+    "han": "9ff71b229ff71b"
+   },
+   "Thai": {
+    "en": "f85b66465b95cb",
+    "han": "5b95cb1c5b95cb"
+   },
+   "Dưỡng": {
+    "en": "cd1f50b053ac12",
+    "han": "53ac120453ac12"
+   }
+  }
+ },
+ "lich": {
+  "hoang_dao": {
+   "hoàng đạo": {
+    "en": "6e87eea78ac207"
+   },
+   "hắc đạo": {
+    "en": "47444c0af176df"
+   }
+  }
+ },
+ "phongthuy": {
+  "quai": {
+   "Khảm": {
+    "en": "280e734ab0e039",
+    "han": "b0e0390db0e039"
+   },
+   "Khôn": {
+    "en": "d330032436f578",
+    "han": "36f5782536f578"
+   },
+   "Chấn": {
+    "en": "aac32c12f226b7",
+    "han": "f226b7dcf226b7"
+   },
+   "Tốn": {
+    "en": "cf9e8d50c09d56",
+    "han": "c09d5659c09d56"
+   },
+   "Càn": {
+    "en": "755f31e3105e63",
+    "han": "105e631b105e63"
+   },
+   "Đoài": {
+    "en": "0b166feccc5642",
+    "han": "cc564251cc5642"
+   },
+   "Cấn": {
+    "en": "ca0aad04617bdd",
+    "han": "617bdd54617bdd"
+   },
+   "Ly": {
+    "en": "3d368a0bbaf5e9",
+    "han": "baf5e917baf5e9"
+   }
+  },
+  "du_nien": {
+   "Sinh Khí": {
+    "en": "b8fc5cf0eb5d6b",
+    "han": "eb5d6b09eb5d6b"
+   },
+   "Thiên Y": {
+    "en": "b3f3774ee14123",
+    "han": "e141238ee14123"
+   },
+   "Diên Niên": {
+    "en": "337f2ef91056a5",
+    "han": "1056a5cf1056a5"
+   },
+   "Phục Vị": {
+    "en": "3485f630c6d7e0",
+    "han": "c6d7e00cc6d7e0"
+   },
+   "Hoạ Hại": {
+    "en": "86bf549d9d93a7",
+    "han": "9d93a7249d93a7"
+   },
+   "Lục Sát": {
+    "en": "f6dfbc7ad368fe",
+    "han": "d368fe4ad368fe"
+   },
+   "Ngũ Quỷ": {
+    "en": "c731196d8f622f",
+    "han": "8f622fff8f622f"
+   },
+   "Tuyệt Mệnh": {
+    "en": "9d6d83f1c20117",
+    "han": "c201177cc20117"
+   }
+  },
+  "huong": {
+   "Bắc": {
+    "en": "43f853bb01bc01"
+   },
+   "Đông Bắc": {
+    "en": "c8b2d1cc73445f"
+   },
+   "Đông": {
+    "en": "4e2cd851469e00"
+   },
+   "Đông Nam": {
+    "en": "1d7b8d4e27a4fe"
+   },
+   "Nam": {
+    "en": "0dd2dae4b2f94b"
+   },
+   "Tây Nam": {
+    "en": "8913535734d888"
+   },
+   "Tây": {
+    "en": "41a6741eb9f0c8"
+   },
+   "Tây Bắc": {
+    "en": "83d9632233cb2d"
+   },
+   "Trung tâm": {
+    "en": "d9460674b864a6"
+   }
+  },
+  "nhom": {
+   "Đông tứ mệnh": {
+    "en": "b5fa7ea2c9ff13"
+   },
+   "Tây tứ mệnh": {
+    "en": "e559b17edc4fc9"
+   },
+   "Đông tứ trạch": {
+    "en": "51c1794a6c8b02"
+   },
+   "Tây tứ trạch": {
+    "en": "4b3f98f74f97e1"
+   }
+  }
+ }
+}

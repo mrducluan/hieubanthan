@@ -18,6 +18,7 @@ from app.calc import lunar
 from app.calc import tuvi_phi_hoa as phi_calc
 from app.kb import tuong_hoc_dot4_kb as d4
 from app.kb import tuvi_phai_kb
+from app.kb.loi import cau as _cau
 
 NHAN_TU_VAN = "Theo cách đọc của Tử Vân (Đẩu Số Luận Mệnh) — ban biên tập tóm ý"
 NHAN_THIEN_LY = "Theo Thiên Lý Mệnh Cảo (Vi Thiên Lý) — ban biên tập tóm ý"
@@ -83,7 +84,7 @@ def _tl_rieng() -> list[dict]:
 def _dong(nhan: str, nhan_en: str, ma: str, muc: dict, su_kien: str, mat: tuple[str, ...]) -> str:
     """Một dòng căn cứ. `mat` ⊂ {"tich_cuc", "tieu_cuc"} — mặt nào đúng với dữ kiện thì nêu mặt đó."""
     if not ngon_ngu.la_viet():
-        return f"{nhan_en} — {_TEN_EN[ma]}"
+        return f"{_cau(nhan_en)} — {_cau(_TEN_EN[ma])}"
     loi = [muc["nghia_doi_thuong"].strip()]
     if "tich_cuc" in mat:
         loi.append(muc["mat_tich_cuc"].strip())
