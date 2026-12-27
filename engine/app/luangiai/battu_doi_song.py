@@ -147,7 +147,6 @@ def _mm(chuong: str, *phan: str) -> str:
 # ------------------------------------------------------------------ EN-ALL: tên hiển thị theo ngôn ngữ + quyết định theo bản Việt
 # Chuỗi hiển thị đi qua `L()` (bản Việt trả nguyên chữ cũ); tên riêng trong slot đi qua `kb.ten` (bản Việt = chữ Việt).
 # Giá trị dùng làm mã (slug, `ma_mau`, khoá so sánh) luôn là tên Việt — không bao giờ đưa tên đã dịch vào `_mm` / `slug`.
-_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _hanh(h: str) -> str:
@@ -192,10 +191,6 @@ def _y_ts(ten: str, y: str) -> str:
 
 def _ten_mang(ma: str) -> str:
     return L(f"bt_ds.ten_mang.{ma}", TEN_MANG.get(ma, ma))
-
-
-def _d_en(d: dt.date, nam: bool = False) -> str:
-    return f"{_THANG_EN[d.month - 1]} {d.day}" + (f", {d.year}" if nam else "")
 
 
 def _khu_trung(khoa: tuple, ds: list) -> list:
@@ -715,7 +710,7 @@ KHUNG_HAI_CACH = ("Bát tự có hai cách đọc phần cần thêm, cần bớ
 
 def _hai_phan(co_the: str) -> str:
     """EN-2 (P1-10, review #13): nêu TỐI ĐA hai phần cơ thể (như Tử vi) — liệt kê dài gây lo, không thêm giá trị."""
-    tach = r",| và " if ngon_ngu.la_viet() else r",| and "
+    tach = "|".join(re.escape(x) for x in {",", *(n.rstrip(" ") if n.startswith(",") else n for n in ngon_ngu.so()["noi"])})
     phan = [p.strip() for p in re.split(tach, co_the or "") if p.strip()]
     return danh_sach(phan[:2]) if phan else co_the
 
@@ -1506,7 +1501,7 @@ def _chuong_nam_nay(pt: dict, tgb: list[dict], ngay_xem: dt.date, hoc: tuple, vt
                  chu_de=_van_kb(t["thap_than"], pt.get("tuoi"))["chu_de"]) if t["thap_than"] == ln["thap_than"]
                else _thang_kb(t["thap_than"], pt.get("tuoi")) or L("bt_ds.nn.thang_md", "hợp làm việc chính, giữ nhịp đều"))
         ten = L("bt_ds.nn.thang_ten", f"Từ {t['tu'].day}/{t['tu'].month} đến {t['den'].day}/{t['den'].month}",
-                tu=_d_en(t["tu"]), den=_d_en(t["den"]))
+                tu=dinh_dang.iso(t["tu"].isoformat(), nam=False), den=dinh_dang.iso(t["den"].isoformat(), nam=False))
         cu_t = L("bt_ds.nn.cu_thang", f"Lưu nguyệt (tháng theo tiết) {t['can']} {t['chi']} ({t['thap_than']}), từ {t['tu'].isoformat()}",
                  cc=_cc(t["can"], t["chi"]), tt=_tt(t["thap_than"]), tu=t["tu"].isoformat())
         can_cu.append(cu_t)
@@ -1701,15 +1696,14 @@ def muoi_hai_thang(pt: dict, ngay_xem: dt.date) -> list[dict]:
                    "_cu": L("bt_ds.vh.cu_thang", f"Tháng tiết {t['can']} {t['chi']} ({t['thap_than']}) từ {t['tu'].isoformat()}: cách 1 "
                             f"{kb.nhan_muc(a).lower()}, cách 2 {kb.nhan_muc(b).lower()}", cc=_cc(t["can"], t["chi"]),
                             tt=_tt(t["thap_than"]),
-                            tu=t["tu"].isoformat() if ngon_ngu.la_viet() else _d_en(t["tu"], True),
+                            tu=t["tu"].isoformat() if ngon_ngu.la_viet() else dinh_dang.iso(t["tu"].isoformat()),
                             muc_1=kb.nhan_muc(a).lower(),
                             muc_2=kb.nhan_muc(b).lower())})
     return ra
 
 
 def _ngay(iso: str) -> str:
-    d = dt.date.fromisoformat(iso)
-    return f"{d.day}/{d.month}" if ngon_ngu.la_viet() else _d_en(d)
+    return dinh_dang.iso(iso, nam=False)
 
 
 def _hop_du_phong(dong: list[dict], hop: list[dict]) -> list[dict]:

@@ -1,15 +1,18 @@
 // ZH-1 — bản thử phồn thể (/zh-hant): đường dẫn, metadata, gọi engine. Tách hẳn khỏi khung Việt / Anh — bỏ bản thử = xoá app/zh-hant,
-// components/zh, lib/zh. Kho lời ở engine `kb/data/ban_gon/zh-hant` (máy soạn, chờ người bản xứ duyệt).
+// components/zh, lib/zh. Kho lời ở engine `kb/data/ban_gon/zh-hant` (máy soạn, máy đọc như người Đài Loan và duyệt theo uỷ quyền của chủ dự án — ZH-2).
 //
-// CÔNG TẮC INDEX: env máy chủ ZH_HANT_INDEX=1 → cho Google index + khai sitemap. Chưa đặt = mọi trang noindex (mở bằng link vẫn xem được).
+// CÔNG TẮC INDEX (ZH-2): mặc định cho Google index + khai sitemap + hreflang. Đặt env máy chủ ZH_HANT_INDEX=0 rồi Redeploy → mọi trang
+// noindex, sitemap 404 (mở bằng link vẫn xem được).
 import type { Metadata } from "next";
 import { siteUrl, urlDayDu } from "@/lib/seo";
+import { nhomHoa } from "@/lib/zh/cong-tac";
+import { duocIndexZhHant as duocIndexZh } from "@/lib/zh/cong-tac";
 
 export const LANG_ZH = "zh-Hant";
 export const GOC_ZH = "/zh-hant";
 export const TEN_SITE_ZH = "Hieuban";
 export const MO_TA_SITE_ZH = "免費紫微斗數與八字排盤，用白話說明每顆星、每個宮位與十神，並附上推算方式與古籍出處。";
-export const duocIndexZh = () => process.env.ZH_HANT_INDEX === "1";
+export { duocIndexZh };
 
 export type MaCum = "sao" | "cung" | "thap_than" | "nhat_chu";
 export const CUM_ZH: Record<MaCum, { mang: "ziwei" | "bazi"; doan: string; ten: string; tieuDe: string; h1: string; moTa: string; dan: string }> = {
@@ -34,9 +37,10 @@ export const cumTu = (mang: string, doan: string): MaCum | null =>
 export function metaZh({ title, description, path, noindex = false }: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   const day = `${title}｜${TEN_SITE_ZH}`;
   const anh = "/thuong-hieu/avatar-512.png";
+  const nhom = nhomHoa(path);
   return {
     metadataBase: new URL(siteUrl()), title: { absolute: day }, description, applicationName: TEN_SITE_ZH,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(nhom && duocIndexZh() && !noindex ? { languages: nhom } : {}) },
     openGraph: { type: "website", locale: "zh_TW", siteName: TEN_SITE_ZH, url: path, title: day, description, images: [{ url: anh, width: 512, height: 512, alt: TEN_SITE_ZH }] },
     twitter: { card: "summary", title: day, description, images: [anh] },
     robots: noindex || !duocIndexZh() ? { index: false, follow: true } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } },

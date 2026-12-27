@@ -1,0 +1,121 @@
+{
+ "_ghi_chu": "SINH TỰ ĐỘNG từ ban_gon/zh-hant bằng scripts/sinh_gian_the.py — không sửa tay.",
+ "can": {
+  "Giáp": "甲",
+  "Ất": "乙",
+  "Bính": "丙",
+  "Đinh": "丁",
+  "Mậu": "戊",
+  "Kỷ": "己",
+  "Canh": "庚",
+  "Tân": "辛",
+  "Nhâm": "壬",
+  "Quý": "癸"
+ },
+ "chi": {
+  "Tý": "子",
+  "Sửu": "丑",
+  "Dần": "寅",
+  "Mão": "卯",
+  "Thìn": "辰",
+  "Tỵ": "巳",
+  "Ngọ": "午",
+  "Mùi": "未",
+  "Thân": "申",
+  "Dậu": "酉",
+  "Tuất": "戌",
+  "Hợi": "亥"
+ },
+ "hanh": {
+  "Kim": "金",
+  "Thủy": "水",
+  "Mộc": "木",
+  "Hỏa": "火",
+  "Thổ": "土"
+ },
+ "thap_than": {
+  "Tỷ Kiên": "比肩",
+  "Kiếp Tài": "劫财",
+  "Thực Thần": "食神",
+  "Thương Quan": "伤官",
+  "Thiên Tài": "偏财",
+  "Chính Tài": "正财",
+  "Thất Sát": "七杀",
+  "Chính Quan": "正官",
+  "Thiên Ấn": "偏印",
+  "Chính Ấn": "正印",
+  "Nhật chủ": "日主"
+ },
+ "chinh_tinh": {
+  "Tử Vi": "紫微",
+  "Thiên Cơ": "天机",
+  "Thái Dương": "太阳",
+  "Vũ Khúc": "武曲",
+  "Thiên Đồng": "天同",
+  "Liêm Trinh": "廉贞",
+  "Thiên Phủ": "天府",
+  "Thái Âm": "太阴",
+  "Tham Lang": "贪狼",
+  "Cự Môn": "巨门",
+  "Thiên Tướng": "天相",
+  "Thiên Lương": "天梁",
+  "Thất Sát": "七杀",
+  "Phá Quân": "破军"
+ },
+ "phu_tinh": {
+  "Văn Xương": "文昌",
+  "Văn Khúc": "文曲",
+  "Tả Phù": "左辅",
+  "Hữu Bật": "右弼",
+  "Thiên Khôi": "天魁",
+  "Thiên Việt": "天钺",
+  "Lộc Tồn": "禄存",
+  "Thiên Mã": "天马",
+  "Kình Dương": "擎羊",
+  "Đà La": "陀罗",
+  "Hỏa Tinh": "火星",
+  "Linh Tinh": "铃星",
+  "Địa Không": "地空",
+  "Địa Kiếp": "地劫"
+ },
+ "hoa": {
+  "Lộc": "化禄",
+  "Quyền": "化权",
+  "Khoa": "化科",
+  "Kỵ": "化忌"
+ },
+ "cuc": {
+  "Thủy Nhị Cục": "水二局",
+  "Mộc Tam Cục": "木三局",
+  "Kim Tứ Cục": "金四局",
+  "Thổ Ngũ Cục": "土五局",
+  "Hỏa Lục Cục": "火六局"
+ },
+ "cung": {
+  "Mệnh": "命宫",
+  "Phụ Mẫu": "父母宫",
+  "Phúc Đức": "福德宫",
+  "Điền Trạch": "田宅宫",
+  "Quan Lộc": "官禄宫",
+  "Nô Bộc": "仆役宫",
+  "Thiên Di": "迁移宫",
+  "Tật Ách": "疾厄宫",
+  "Tài Bạch": "财帛宫",
+  "Tử Nữ": "子女宫",
+  "Phu Thê": "夫妻宫",
+  "Huynh Đệ": "兄弟宫"
+ },
+ "do_sang": {
+  "Miếu": "庙",
+  "Vượng": "旺",
+  "Đắc": "得地",
+  "Lợi": "利益",
+  "Bình": "平和",
+  "Bất": "不得地",
+  "Hạn": "陷"
+ },
+ "gioi_tinh": {
+  "nam": "男",
+  "nu": "女"
+ }
+}

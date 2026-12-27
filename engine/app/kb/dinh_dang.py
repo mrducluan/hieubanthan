@@ -36,6 +36,34 @@ def thang_nam_ngan(m: int, y: int) -> str:
     return _viet("thang_nam_ngan", None, int(m), int(y))
 
 
+def thang_nam_dai(m: int, y: int) -> str:
+    """Trong câu văn: "tháng 11/2026" · "November 2026"."""
+    s = ngon_ngu.so()
+    return s["thang_nam_dai"].format(m=int(m), y=int(y), thang=s["thang_dai"][int(m) - 1] if s["thang_dai"] else m)
+
+
+def khoang_thang(m1: int, y1: int, m2: int, y2: int) -> str:
+    """Khoảng tháng, nhãn hẹp: "T8–T9/2027" · "Aug–Sep 2027"; khác năm thì viết đủ hai đầu."""
+    if (m1, y1) == (m2, y2):
+        return thang_nam_ngan(m1, y1)
+    if y1 != y2:
+        return f"{thang_nam_ngan(m1, y1)}–{thang_nam_ngan(m2, y2)}"
+    s = ngon_ngu.so()
+    t = s["thang"]
+    return s["khoang_thang"].format(m=m1, m2=m2, y=y1, thang=t[m1 - 1] if t else m1, thang2=t[m2 - 1] if t else m2)
+
+
+def iso(s: str, *, nam: bool = True, hai_so: bool = False) -> str:
+    """"2026-11-07…" (ISO) → ngày theo ngôn ngữ; `nam=False` bỏ năm."""
+    y, m, d = (int(x) for x in s[:10].split("-"))
+    return ngay(d, m, y, hai_so=hai_so) if nam else ngay_thang(d, m)
+
+
+def noi_ve(ve: list[str]) -> str:
+    """Nối các VẾ câu đã có dấu phẩy bên trong: "A; B" · "A and B"."""
+    return ngon_ngu.so()["noi_ve"].join(ve)
+
+
 def so(x: float, mau: str = "g") -> str:
     """Số theo dấu thập phân / hàng nghìn của ngôn ngữ; `mau` là khuôn định dạng của Python ("g", ".1f", ",")."""
     s = ngon_ngu.so()

@@ -9,12 +9,12 @@ import { BaDong } from "@/components/zh/TuViZh";
 
 export interface KqBatTu {
   tru: { vi_tri: string; can: string; chi: string; hanh_can: string; thap_than: string; tang: { can: string; thap_than: string }[] }[];
-  nhat_chu: { ten: string; slug: string; net: string; manh: string; luu_y: string; viec: string };
-  suc: { ten: string; loi: string; rieng: string | null; can_cu: string }; hanh: { ma: string; ten: string; pt: number }[];
-  can_bu: { ten: string; loi: string }[]; can_bu_chung: string; viec: { hanh: string; loi: string }[];
+  nhat_chu: { ten: string; slug: string; net?: string; manh?: string; luu_y?: string; viec?: string };
+  suc: { ten: string; loi: string; rieng?: string | null; can_cu: string }; hanh: { ma: string; ten: string; pt: number }[];
+  can_bu: { ten: string; loi: string }[]; can_bu_chung: string; viec: { hanh: string; loi: string; tu: string }[];
   noi_bat: { tieu_de: string; loi: string; slug: string; ten: string }[];
   van: { ds: { can_chi: string; thap_than: string; tu: number; den: number; tuoi: number; dang: boolean }[]; cau?: string; loi?: string | null; slug?: string };
-  nam: { nam: number; tieu_de: string; loi: string; slug: string }[]; nguoi: { ma: string; loi: string | null }; ghi_chu: string[];
+  nam: { nam: number; tieu_de: string; loi: string | null; slug: string }[]; nguoi: { ma: string; loi: string | null }; ghi_chu: string[];
 }
 const MAU: Record<string, string> = { Mộc: "var(--hanh-moc)", Hỏa: "var(--hanh-hoa)", Thổ: "var(--hanh-tho)", Kim: "var(--hanh-kim)", Thủy: "var(--hanh-thuy)" };
 
@@ -24,7 +24,7 @@ export function KetQuaBatTu({ kq }: { kq: KqBatTu }) {
     <div className="mt-8 space-y-8" data-testid="kq-battu-zh">
       {kq.nguoi.loi && <p className="rounded-2xl border border-line bg-surface p-4">{kq.nguoi.loi}</p>}
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="glass rounded-2xl p-5"><h2 className="text-2xl">你的日主是{nc.ten}</h2><p className="mt-2">{nc.net}</p><BaDong hay={nc.manh} luu={nc.luu_y} viec={nc.viec} />
+        <article className="glass rounded-2xl p-5"><h2 className="text-2xl">{kq.nguoi.ma === "cha_me" ? "孩子" : "你"}的日主是{nc.ten}</h2>{nc.net && <p className="mt-2">{nc.net}</p>}<BaDong hay={nc.manh} luu={nc.luu_y} viec={nc.viec} />
           <p className="mt-3"><Lien className="inline-flex min-h-9 items-center underline" href={duongMuc("nhat_chu", nc.slug)}>{nc.ten}日主的完整說明</Lien></p></article>
         <div className="glass rounded-2xl p-5"><h2 className="text-lg">四柱</h2>
           {/* 日柱標示：這一欄的天干就是日主 */}
@@ -41,7 +41,7 @@ export function KetQuaBatTu({ kq }: { kq: KqBatTu }) {
               <span className="h-2.5 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full" style={{ width: `${h.pt}%`, background: MAU[h.ma] }} /></span><span className="text-right text-sm">{h.pt}%</span></li>)}</ul></div>
           <div className="glass rounded-2xl p-5"><h3 className="text-lg">可以多補哪一行</h3>
             {kq.can_bu.map((x) => <p key={x.ten} className="mt-2"><b>{x.ten}：</b>{x.loi}</p>)}<p className="mt-2 text-sm text-fg-muted">{kq.can_bu_chung}</p>
-            <ul className="mt-3 space-y-1">{kq.viec.map((v) => <li key={v.hanh}><b>{v.hanh}</b>　{v.loi}</li>)}</ul></div></div>
+            <ul className="mt-3 space-y-1">{kq.viec.map((v) => <li key={v.hanh}><b>{v.hanh}</b>（{v.tu}）　{v.loi}</li>)}</ul></div></div>
       </section>
       {kq.noi_bat.length > 0 && <section><h2 className="text-2xl">你最明顯的十神</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2">{kq.noi_bat.map((x) => <article key={x.tieu_de} className="glass rounded-2xl p-5"><h3 className="text-lg">{x.tieu_de}</h3><p className="mt-2">{x.loi}</p>
@@ -50,7 +50,7 @@ export function KetQuaBatTu({ kq }: { kq: KqBatTu }) {
         {kq.van.cau && <div className="glass mt-3 rounded-2xl p-5"><h3 className="text-lg">{kq.van.cau}</h3>{kq.van.loi && <p className="mt-2">{kq.van.loi}</p>}</div>}
         <ol className="mt-3 flex gap-2 overflow-x-auto pb-2" tabIndex={0} aria-label="各步大運">{kq.van.ds.map((v) => <li key={v.tu} aria-current={v.dang || undefined} className={`min-w-[5.5rem] shrink-0 rounded-xl border p-2 text-center ${v.dang ? "border-gold bg-gold/10" : "border-line bg-surface"}`}>
           <p className="text-lg font-semibold">{v.can_chi}</p><p className="text-xs">{v.thap_than}</p><p className="text-xs text-fg-muted">{v.tu}–{v.den}</p></li>)}</ol>
-        {kq.nam.length > 0 && <div className="mt-3 grid gap-4 md:grid-cols-2">{kq.nam.map((n) => <article key={n.nam} className="glass rounded-2xl p-5"><h3 className="text-lg">{n.tieu_de}</h3><p className="mt-2">{n.loi}</p></article>)}</div>}
+        {kq.nam.length > 0 && <div className="mt-3 grid gap-4 md:grid-cols-2">{kq.nam.map((n) => <article key={n.nam} className="glass rounded-2xl p-5"><h3 className="text-lg">{n.tieu_de}</h3>{n.loi && <p className="mt-2">{n.loi}</p>}</article>)}</div>}
       </section>
       <MocDocXongZh moDun="battu" />
       <details className="text-sm text-fg-muted"><summary className="flex min-h-11 cursor-pointer items-center">這張命盤怎麼算的</summary>

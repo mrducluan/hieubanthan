@@ -14,6 +14,7 @@ import re
 
 from app import ngon_ngu
 from app.calc import doanh_chu as dc
+from app.kb.loi import danh_sach
 from app.kb.nap import doc, nho
 
 TROI_MO_RONG = ("Mộc", "Hỏa")
@@ -46,12 +47,7 @@ def _dien(s: str, **kw) -> str:
 
 
 def _noi(ten: list[str]) -> str:
-    if not ten:
-        return ""
-    if len(ten) == 1:
-        return ten[0]
-    va = " và " if ngon_ngu.la_viet() else " and "
-    return ", ".join(ten[:-1]) + va + ten[-1]
+    return danh_sach(ten)
 
 
 def _vai_tro(h: str) -> str:

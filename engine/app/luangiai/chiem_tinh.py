@@ -22,7 +22,7 @@ from app.calc import (
     chiem_tinh_transit as ctt,
     tuvi_an_sao as az,
 )
-from app.kb import nap, ten as _tn
+from app.kb import dinh_dang, nap, ten as _tn
 from app.luangiai import chiem_tinh_cap_goc, chiem_tinh_noi_bat
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
@@ -224,10 +224,7 @@ def _qua_nha(natal: dict, transit: dict) -> list[dict]:
 
 
 def _ngay_hien(iso: str) -> str:
-    d = dt.date.fromisoformat(iso[:10])
-    if ngon_ngu.la_viet():
-        return f"{d.day:02d}/{d.month:02d}/{d.year}"
-    return f"{d.strftime('%b')} {d.day}, {d.year}"
+    return dinh_dang.iso(iso, hai_so=True)
 
 
 def _giai_doan(khung: dict | None, hn: dt.date) -> dict | None:

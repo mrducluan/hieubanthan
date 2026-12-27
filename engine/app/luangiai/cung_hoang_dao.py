@@ -9,6 +9,7 @@ import datetime as dt
 
 from app import ngon_ngu
 from app.calc import cung_hoang_dao as chd
+from app.kb import dinh_dang
 from app.kb import trang_chiem_tinh as tch
 from app.kb.loi import L
 
@@ -54,7 +55,7 @@ def tra_cuu(ngay: dt.date, gio: str | None = None, vung: str = "north") -> dict:
     ngoài trường `ngay` của chính câu trả lời."""
     kq = chd.tra_ngay(ngay, gio, vung)
     off = kq["utc_lech"]
-    d = f"{ngay.day}/{ngay.month}/{ngay.year}" if ngon_ngu.la_viet() else ngay.strftime("%b %-d, %Y")
+    d = dinh_dang.iso(ngay.isoformat())
     ra = {**kq, "cung": _o(kq["cung"]) if kq["cung"] else None,
           "cung_truoc": _o(kq["cung_truoc"]), "cung_sau": _o(kq["cung_sau"])}
     if not kq["giap_ranh"]:

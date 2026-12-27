@@ -19,7 +19,7 @@ test("lá số mẫu Tử vi vẫn vẽ chữ Hán bằng Noto Serif TC", async 
   await page.goto("/tu-vi/la-so-mau/tu-phu-dong-cung");
   await page.waitForLoadState("networkidle");
   expect(await soQuyNoto(page)).toBeGreaterThan(50);
-  const han = page.locator('[lang="zh-Hant"]').first();
+  const han = page.locator('main [lang="zh-Hant"]').first();
   await expect(han).toBeVisible();
   expect(await han.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Noto Serif TC");
   // Lát phông của chữ đang hiện phải tải xong (không rơi âm thầm về phông hệ thống).
@@ -35,7 +35,7 @@ for (const duong of ["/tu-vi", "/bat-tu"]) {
     await napHoSo(page);
     await page.goto(duong);
     // Chữ Hán có thể nằm trong khối gập (lá số chi tiết) — chỉ cần component đã vẽ.
-    await page.locator('[lang="zh-Hant"]').first().waitFor({ state: "attached", timeout: 30_000 });
+    await page.locator('main [lang="zh-Hant"]').first().waitFor({ state: "attached", timeout: 30_000 });
     await expect.poll(() => soQuyNoto(page), { timeout: 15_000 }).toBeGreaterThan(50);
   });
 }

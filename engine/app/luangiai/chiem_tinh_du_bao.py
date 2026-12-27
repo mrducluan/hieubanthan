@@ -21,9 +21,9 @@ from __future__ import annotations
 
 import datetime as dt
 
-from app import config, ngon_ngu
+from app import config
 from app.calc import chiem_tinh_du_bao as cdb, chiem_tinh_natal as ctn
-from app.kb import nap
+from app.kb import dinh_dang, nap
 
 THU_TU_CHU_DE = ("tien_bac", "cong_viec", "tinh_cam", "gia_dinh", "hoc_xa", "suc_khoe")
 # Hành tinh nhanh đi qua nhà của mảng → (mã tín hiệu, loại). Kim tinh là "mở", Hoả tinh là "nên chú ý"; Mặt Trời và
@@ -66,22 +66,20 @@ def _diem_chu_de(ma_cd: str, natal: dict, cdm: dict) -> list[str]:
 
 
 def _ngay(iso: str) -> str:
-    d = dt.date.fromisoformat(iso)
-    return f"{d.day}/{d.month}/{d.year}" if ngon_ngu.la_viet() else d.strftime("%b %-d, %Y")
+    return dinh_dang.iso(iso)
 
 
 def _so(x: float) -> str:
-    return str(x).replace(".", ",") if ngon_ngu.la_viet() else str(x)
+    return dinh_dang.so(x, "")
 
 
 def _ngay_ngan(iso: str) -> str:
-    d = dt.date.fromisoformat(iso)
-    return f"{d.day}/{d.month}" if ngon_ngu.la_viet() else d.strftime("%b %-d")
+    return dinh_dang.iso(iso, nam=False)
 
 
 def _thang_nhan(ym: str) -> str:
-    d = dt.date.fromisoformat(ym + "-01")
-    return f"{d.month}/{d.year}" if ngon_ngu.la_viet() else d.strftime("%b %Y")
+    y, m = ym.split("-")
+    return dinh_dang.thang_nam(int(m), int(y))
 
 
 def _nhip(mo: bool, siet: bool, tieu_diem: bool = False) -> str:
