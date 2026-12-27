@@ -36,7 +36,7 @@ export function locChu(bang: BangChu, cms: unknown): Record<string, string> {
       if (v !== muc.mac_dinh && muc.lua_chon.some((o) => o.gia_tri === v)) ra[k] = v;
       continue;
     }
-    const s = v.replace(/<[^>]*>/g, "").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim().slice(0, muc.toi_da ?? TOI_DA_CHU).trim();
+    const s = boThe(v).replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim().slice(0, muc.toi_da ?? TOI_DA_CHU).trim();
     if (s && s !== muc.mac_dinh) ra[k] = s;
   }
   return ra;
