@@ -41,7 +41,7 @@ function chuongCua(kq: KqTuVi, chu: ChuKetQua, goc: BanGoc): ChuongBan[] {
   const ds: ChuongBan[] = v.ch.map((h) => {
     const cc = h.cung.map(cung).filter((c) => !c.an);
     const muc = cc.flatMap((c): MucBan[] => c.la_menh   // cung Mệnh: chân dung của sao chính (lời riêng của sao ở cung Mệnh nằm ở chi tiết cung)
-      ? kq.chinh.map((s) => ({ ten: s.ten, hop: baHop(s.manh, s.luu_y, s.viec), lien: { href: `${goc.cum.sao!.duong}/${s.slug}`, ten: `${s.ten} · ${chu.docThem}` } })) : mucCung(c, kq, chu, goc));
+      ? kq.chinh.map((s) => ({ ten: s.ten, phu: [`${c.ten} ${c.can_chi}`, ...c.sao.filter((x) => x.slug === s.slug).flatMap((x) => [x.sang, x.hoa])].filter(Boolean).join(" · "), hop: baHop(s.manh, s.luu_y, s.viec), lien: { href: `${goc.cum.sao!.duong}/${s.slug}`, ten: `${s.ten} · ${chu.docThem}` } })) : mucCung(c, kq, chu, goc));
     return { ma: h.ma, ten: h.ten, muc, nhac: cc.map((c) => c.nhac).find(Boolean) };
   });
   const han = [...kq.han, ...kq.nam];
