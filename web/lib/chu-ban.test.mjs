@@ -16,3 +16,14 @@ test("chữ giao diện của ba bản đủ và đúng biến", async () => {
 test("không tệp sinh nào mang tên undefined / null", () => {
   assert.deepEqual(readdirSync(THU).filter((t) => /undefined|null/.test(t)), []);
 });
+
+test("D() chỉ được gọi từ tệp \"use client\" (máy chủ gọi thì trang 500 ở bản build)", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const goc = new URL("..", import.meta.url).pathname, sai = [];
+  const di = (d) => { for (const t of readdirSync(d)) { const p = join(d, t); if (t === "node_modules" || t.startsWith(".")) continue;
+    if (statSync(p).isDirectory()) di(p); else if (/\.tsx?$/.test(t)) { const s = readFileSync(p, "utf8");
+      if (/from "@\/components\/khung\/cau"|from "\.\/cau"/.test(s) && !/^\s*"use client"/.test(s) && !p.endsWith("khung/cau.ts")) sai.push(p.slice(goc.length)); } } };
+  for (const d of ["app", "components", "lib"]) di(join(goc, d));
+  assert.deepEqual(sai, []);
+});

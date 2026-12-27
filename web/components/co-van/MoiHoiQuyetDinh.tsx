@@ -1,3 +1,4 @@
+"use client";
 // CV-4 — khối mời nhỏ cuối trang công cụ: người đang tính ngày / thời gian thường đang cân nhắc một việc cụ thể. Máy chủ dựng,
 // chỉ link (câu gợi ý cố định đi bằng ?cau=); đo lường theo trang nguồn `tu`.
 import { ArrowRight, Target } from "lucide-react";
