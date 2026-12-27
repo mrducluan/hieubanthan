@@ -18,7 +18,7 @@ import { Logo } from "./Logo";
 import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
 import { useDuongKhung } from "./DuongKhung";
-import { DoiNgonNgu, NutChonNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
+import { NutChonNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
 import { CHU_KHUNG } from "@/lib/khung-en";
 import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
@@ -90,7 +90,7 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
   );
 }
 
-function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string }) {
+function MenuDiDong({ muc }: { muc: MucMenu[] }) {
   const [mo, setMo] = useState(false);
   const path = usePathname();
   const so = useDuongSo();
@@ -105,12 +105,8 @@ function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string 
       </button>
       <Sheet open={mo} onOpenChange={setMo}>
         <SheetContent title={k.menu}>
-          {/* Ngôn ngữ + giao diện: tiện ích ít đổi nên nằm đầu bảng menu, thanh trên điện thoại chỉ còn logo · tên · ngôn ngữ · menu. */}
+          {/* Giao diện: tiện ích ít đổi nên nằm đầu bảng menu (ngôn ngữ đã có nút ở thanh trên), thanh trên điện thoại chỉ còn logo · tên · ngôn ngữ · menu. */}
           <div className="mb-3 border-b border-line pb-2" data-testid="menu-tien-ich">
-            <div className="flex min-h-12 items-center justify-between gap-3">
-              <span className="text-sm text-fg-muted">{k.menu_ngon_ngu}</span>
-              <DoiNgonNgu ngonNgu={ngonNgu} href={hrefNgonNgu} />
-            </div>
             <div className="flex min-h-12 items-center justify-between gap-3">
               <span className="text-sm text-fg-muted">{k.menu_giao_dien}</span>
               <NutDoiChuDe en={ngonNgu === "en"} />
@@ -185,10 +181,10 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {/* ZH-2: một nút biểu tượng ngôn ngữ, bấm mở bảng chọn; đích = trang tương đương. */}
-          <NutChonNgonNgu dang={ngonNgu} {...(ngonNgu === "en" ? { hrefVi: hrefNgonNgu } : { hrefEn: hrefNgonNgu })} />
+          <NutChonNgonNgu dang={ngonNgu} href={hrefNgonNgu} />
           {/* Sáng/tối: từ lg ở thanh trên; hẹp hơn thì nằm trong bảng menu. */}
           <NutDoiChuDe en={ngonNgu === "en"} className="max-lg:hidden" />
-          <MenuDiDong muc={muc} hrefNgonNgu={hrefNgonNgu} />
+          <MenuDiDong muc={muc} />
         </div>
       </div>
     </header>

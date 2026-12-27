@@ -136,7 +136,7 @@ test.describe("trên trình duyệt", () => {
     const sang = page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]");
     await expect(sang).toHaveAttribute("href", "/en/tarot");
     await expect(sang.locator("svg")).toHaveCount(1);
-    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(2);   // cờ + dấu chọn
+    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(1);
     await expect(page.locator("[data-testid=chan-trang] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot");
     await page.goto("/tarot/la-bai/chang-kho");
     await mot();

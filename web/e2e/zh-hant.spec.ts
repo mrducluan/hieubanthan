@@ -88,7 +88,7 @@ test("nút ngôn ngữ: vùng chạm đủ lớn, bảng không tràn màn hình
     const nut = page.getByTestId("nut-ngon-ngu");
     const o = (await nut.boundingBox())!;
     expect(Math.min(o.width, o.height), d).toBeGreaterThanOrEqual(44);
-    await expect(async () => { if ((await nut.getAttribute("aria-expanded")) !== "true") await nut.click(); await expect(page.getByTestId("bang-ngon-ngu")).toBeVisible({ timeout: 500 }); }).toPass();
+    await expect(async () => { if (!(await page.getByTestId("bang-ngon-ngu").isVisible())) await nut.click(); await expect(page.getByTestId("bang-ngon-ngu")).toBeVisible({ timeout: 500 }); }).toPass();
     const b = (await page.getByTestId("bang-ngon-ngu").boundingBox())!;
     expect(b.x, d).toBeGreaterThanOrEqual(0);
     expect(b.x + b.width, d).toBeLessThanOrEqual(360);

@@ -28,7 +28,7 @@ function banDichCuaTrang(sang: NgonNguDich): string | null {
   return null;
 }
 
-export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: NgonNguDich; children: React.ReactNode; className?: string; tieuDe?: string }) {
+export function NutDoiNgonNgu({ href, sang, children, className }: { href: string; sang: NgonNguDich; children: React.ReactNode; className?: string }) {
   const [dich, setDich] = useState(href);
   const duong = usePathname();
   useEffect(() => {
@@ -47,5 +47,5 @@ export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { hre
   }, [href, sang, duong]);
   // <a> thường (không next/link): đổi ngôn ngữ là tải lại cả khung trang (html lang, khung, catalog đều đổi).
   const nho = () => { try { localStorage.setItem(KHOA_NGON_NGU, sang.toLowerCase()); sessionStorage.removeItem("hbt.goi_y_ngon_ngu.an"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
-  return <a href={dich} onClick={nho} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={TESTID[sang]}>{children}</a>;
+  return <a href={dich} onClick={nho} lang={sang} hrefLang={sang} className={className} data-testid={TESTID[sang]}>{children}</a>;
 }
