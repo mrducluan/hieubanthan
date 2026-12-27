@@ -52,13 +52,13 @@ export function khoaLaSo(laSo: { birth_date?: string; birth_time?: string | null
 
 const tamGiu: Record<string, MotLa> = {};
 /** Tên ngăn trong localStorage: mã băm, để ngày sinh không nằm lại dạng đọc được (tối đa 8 ngăn nên 32 bit là đủ tách). */
-const ngan = (khoa: string) => (khoa.includes("|") ? `h${bam(khoa).toString(36)}` : khoa);
+const ngan = (khoa: string) => `h${bam(khoa).toString(36)}`;
 function docTat(): Record<string, MotLa> {
   if (laHoSoTam()) return tamGiu;
   try {
     const v = JSON.parse(localStorage.getItem(KHOA) ?? "null");
     // Máy lưu trước 2026-12-27 dùng thẳng ngày sinh làm tên ngăn → đổi sang mã băm lúc đọc, lần ghi sau là hết.
-    return v && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, MotLa>).map(([k, x]) => [ngan(k), x])) : {};
+    return v && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, MotLa>).map(([k, x]) => [k.includes("|") ? ngan(k) : k, x])) : {};
   } catch { return {}; }
 }
 
