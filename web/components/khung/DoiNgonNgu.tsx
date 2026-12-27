@@ -6,10 +6,10 @@
 // ZH-2: thanh đầu trang gom vào MỘT nút biểu tượng ngôn ngữ mở bảng chọn (`NutChonNgonNgu`); hàng chip còn ở chân trang + bảng menu.
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, Languages } from "lucide-react";
-import { KHOA_NGON_NGU, NutDoiNgonNgu } from "./NutDoiNgonNgu";
+import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
 import { useDuongKhung } from "./DuongKhung";
 import { capCuaVi, type NgonNgu } from "@/lib/duong-en";
-import { capGan } from "@/lib/zh/cap";
+import { capGan } from "@/lib/zh/cap-gan";
 import { cn } from "@/lib/utils";
 
 const LANG_ZH = "zh-Hant";
@@ -56,9 +56,6 @@ export function DauPhon({ className }: { className?: string }) {
   return <span aria-hidden className={cn("grid h-3.5 w-[1.3125rem] shrink-0 place-items-center rounded-[3px] bg-fg/10 text-[10px] font-bold leading-none", className)}>繁</span>;
 }
 
-const LINK_ZH = "doi-tieng-hoa";
-const nhoZh = () => { try { localStorage.setItem(KHOA_NGON_NGU, "zh-hant"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
-
 /** Hàng chip (chân trang + bảng menu điện thoại): [VI | EN | 繁體]. */
 export function DoiNgonNgu({ ngonNgu, href, className }: {
   /** Ngôn ngữ đang xem. */ ngonNgu: NgonNgu; /** Trang tương đương ở ngôn ngữ kia. */ href: string; className?: string;
@@ -84,8 +81,7 @@ export function DoiNgonNgu({ ngonNgu, href, className }: {
     <div role="group" aria-label={NHAN[ngonNgu]} data-testid="doi-ngon-ngu"
       className={cn("inline-flex items-center gap-0.5 rounded-full border border-line bg-surface-2/60 p-0.5", className)}>
       {o("vi")}{o("en")}
-      <a href={zh} hrefLang={LANG_ZH} lang={LANG_ZH} onClick={nhoZh} data-testid={LINK_ZH} title="繁體中文"
-        className={cn(O, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>繁體</a>
+      <NutDoiNgonNgu href={zh} sang={LANG_ZH} tieuDe="繁體中文" className={cn(O, "text-fg-muted transition-colors hover:bg-surface-2/70 hover:text-fg")}>繁體</NutDoiNgonNgu>
     </div>
   );
 }
@@ -114,8 +110,7 @@ export function NutChonNgonNgu({ dang, hrefVi, hrefEn }: { dang: "vi" | "en" | "
   const link = cn(dong, "text-fg transition-colors hover:bg-surface-2/70 focus-visible:bg-surface-2/70");
   const chon = (ma: "vi" | "en" | "zh", ten: string, Dau: typeof CoViet, lang: string, href: string) => {
     if (ma === dang) return <span lang={lang} aria-current="true" data-testid={`ngon-ngu-dang-xem-${ma}`} className={cn(dong, "bg-jade/15 text-jade")}><Dau />{ten}<Check className="ml-auto size-4" aria-hidden /></span>;
-    if (ma === "zh") return <a href={href} hrefLang={lang} lang={lang} onClick={nhoZh} data-testid={LINK_ZH} className={link}><Dau />{ten}</a>;
-    return <NutDoiNgonNgu href={href} sang={ma} className={link}><Dau />{ten}{ma === "en" && dang === "vi" && href !== "/en" && <ChamCoBan />}</NutDoiNgonNgu>;
+    return <NutDoiNgonNgu href={href} sang={ma === "zh" ? LANG_ZH : ma} className={link}><Dau />{ten}{ma === "en" && dang === "vi" && href !== "/en" && <ChamCoBan />}</NutDoiNgonNgu>;
   };
   return (
     <div ref={goc} className="relative" data-testid="chon-ngon-ngu" onBlur={(e) => { if (e.relatedTarget && !goc.current?.contains(e.relatedTarget as Node)) setMo(false); }}>

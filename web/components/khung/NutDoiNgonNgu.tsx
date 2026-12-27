@@ -9,15 +9,18 @@ const QUERY_GIU = ["cach", "so"];
 /** Lựa chọn ngôn ngữ được nhớ TRÊN MÁY (localStorage, không cookie → không đụng cache CDN của trang công khai). */
 export const KHOA_NGON_NGU = "hbt.ngon_ngu";
 
+export type NgonNguDich = "vi" | "en" | "zh-Hant";
+const TESTID = { vi: "doi-tieng-viet", en: "doi-tieng-anh", "zh-Hant": "doi-tieng-hoa" } as const;
+
 /** Trang tương đương ở ngôn ngữ `sang` theo hreflang của ĐÚNG trang đang mở. Bấm link trước khi trang hydrate xong thì thẻ hreflang
  *  của trang cũ còn sót trong <head>, đứng TRƯỚC thẻ của trang mới → tìm thẻ tự trỏ về URL đang mở rồi lấy thẻ `sang` cùng nhóm
  *  (mọi trang khai liền nhau: chính nó, bản kia, x-default). Trang không khai hreflang → null (dùng href theo bảng). */
-function banDichCuaTrang(sang: "vi" | "en"): string | null {
+function banDichCuaTrang(sang: NgonNguDich): string | null {
   const ds = [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')];
   const duong = (l: HTMLLinkElement) => { try { return new URL(l.href).pathname; } catch { return ""; } };
-  const day = sang === "en" ? "vi" : "en";
-  const i = ds.findIndex((l) => l.hreflang === day && duong(l) === location.pathname);
+  const i = ds.findIndex((l) => l.hreflang !== sang && l.hreflang !== "x-default" && duong(l) === location.pathname);
   if (i < 0) return null;
+  const day = ds[i]!.hreflang;
   for (const l of ds.slice(i + 1)) {
     if (l.hreflang === sang) return duong(l) || null;
     if (l.hreflang === day) break;   // sang nhóm của trang khác
@@ -25,7 +28,7 @@ function banDichCuaTrang(sang: "vi" | "en"): string | null {
   return null;
 }
 
-export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: "vi" | "en"; children: React.ReactNode; className?: string; tieuDe?: string }) {
+export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { href: string; sang: NgonNguDich; children: React.ReactNode; className?: string; tieuDe?: string }) {
   const [dich, setDich] = useState(href);
   const duong = usePathname();
   useEffect(() => {
@@ -43,6 +46,6 @@ export function NutDoiNgonNgu({ href, sang, children, className, tieuDe }: { hre
     return () => theo.disconnect();
   }, [href, sang, duong]);
   // <a> thường (không next/link): đổi ngôn ngữ là tải lại cả khung trang (html lang, khung, catalog đều đổi).
-  const nho = () => { try { localStorage.setItem(KHOA_NGON_NGU, sang); sessionStorage.removeItem("hbt.goi_y_ngon_ngu.an"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
-  return <a href={dich} onClick={nho} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={sang === "vi" ? "doi-tieng-viet" : "doi-tieng-anh"}>{children}</a>;
+  const nho = () => { try { localStorage.setItem(KHOA_NGON_NGU, sang.toLowerCase()); sessionStorage.removeItem("hbt.goi_y_ngon_ngu.an"); } catch { /* trình duyệt chặn lưu trữ: bỏ qua */ } };
+  return <a href={dich} onClick={nho} lang={sang} hrefLang={sang} className={className} title={tieuDe} aria-label={tieuDe} data-testid={TESTID[sang]}>{children}</a>;
 }
