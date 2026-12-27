@@ -2,7 +2,7 @@
 // LANG-1 + ZH-2 — đổi ngôn ngữ: thanh đầu trang có MỘT nút biểu tượng mở bảng chọn (`NutChonNgonNgu`), chân trang là hàng chip. Mọi link
 // tới TRANG TƯƠNG ĐƯƠNG (NutDoiNgonNgu đọc hreflang của trang nên trang có slug riêng cũng tới đúng). Tệp này nằm trong JS của MỌI trang — giữ gọn.
 import { useEffect, useRef } from "react";
-import { Languages } from "lucide-react";
+import { Globe, Languages } from "lucide-react";
 import { NutDoiNgonNgu } from "./NutDoiNgonNgu";
 import { useDuongKhung } from "./DuongKhung";
 import { capCuaVi, type NgonNgu } from "@/lib/duong-en";
@@ -10,8 +10,9 @@ import { capGan } from "@/lib/zh/cap-gan";
 import { cn } from "@/lib/utils";
 
 // Cờ là tệp SVG tĩnh (public/co/<mã>.svg), chỉ tải khi hiện → thêm ngôn ngữ không làm nặng JS của mọi trang. Cờ chỉ là dấu nhận mặt quen thuộc,
-// luôn có tên ngôn ngữ đi kèm: 繁體中文 dùng cờ Đài Loan, 简体中文 dùng cờ Trung Quốc, 한국어 cờ Hàn Quốc.
-export const Co = ({ ma }: { ma: string }) => (
+// luôn có tên ngôn ngữ đi kèm. 繁體中文 dùng quả địa cầu, KHÔNG dùng cờ (chủ dự án chốt 2026-12-27): chữ phồn thể dùng ở Đài Loan,
+// Hồng Kông, Macau và cộng đồng người Hoa nhiều nước, gắn cờ một nơi vừa sai vừa dính chuyện chính trị. 简体中文 giữ cờ Trung Quốc.
+export const Co = ({ ma }: { ma: string }) => ma === "zh" ? <Globe className="h-4 w-[1.3125rem] shrink-0" data-testid="dia-cau-zh" aria-hidden /> : (
   // eslint-disable-next-line @next/next/no-img-element -- SVG tĩnh vài trăm byte
   <img src={`/co/${ma}.svg`} alt="" width={21} height={14} loading="lazy" decoding="async" className="h-3.5 w-[1.3125rem] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.12)]" />
 );
@@ -19,7 +20,7 @@ export const Co = ({ ma }: { ma: string }) => (
 // Chữ mô tả viết bằng NGÔN NGỮ ĐANG XEM (trang Anh không mang thuộc tính chữ Việt — e2e/en-visual-gate).
 const NHAN = { vi: "Ngôn ngữ", en: "Language", zh: "語言", hans: "语言", ko: "언어" } as const;
 type Ma = keyof typeof NHAN;
-/** Thêm ngôn ngữ mới = thêm một dòng ở đây: mã · tên đầy đủ (bảng chọn) · nhãn ngắn (chân trang) · mã hreflang; cờ ở public/co/<mã>.svg. */
+/** Thêm ngôn ngữ mới = thêm một dòng ở đây: mã · tên đầy đủ (bảng chọn) · nhãn ngắn (chân trang) · mã hreflang; cờ ở public/co/<mã>.svg (chữ dùng ở nhiều nơi → quả địa cầu, xem `Co`). */
 const DS = [["vi", "Tiếng Việt", "VI", "vi"], ["en", "English", "EN", "en"], ["zh", "繁體中文", "繁體", "zh-Hant"],
   ["hans", "简体中文", "简体", "zh-Hans"], ["ko", "한국어", "한국어", "ko"]] as const;
 
