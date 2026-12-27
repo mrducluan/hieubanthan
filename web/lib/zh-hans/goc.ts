@@ -6,7 +6,7 @@
 // noindex, sitemap 404 (mở bằng link vẫn xem được).
 import type { Metadata } from "next";
 import { siteUrl, urlDayDu } from "@/lib/seo";
-import { nhomHoa } from "@/lib/zh/cong-tac";
+import { nhomBanGon } from "@/lib/zh/cong-tac";
 import { duocIndexZhHans as duocIndexZh } from "@/lib/zh/cong-tac";
 
 export const LANG_ZH = "zh-Hans";
@@ -38,7 +38,7 @@ export const cumTu = (mang: string, doan: string): MaCum | null =>
 export function metaZh({ title, description, path, noindex = false }: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   const day = `${title}｜${TEN_SITE_ZH}`;
   const anh = "/thuong-hieu/avatar-512.png";
-  const nhom = nhomHoa(path);
+  const nhom = nhomBanGon(path);
   return {
     metadataBase: new URL(siteUrl()), title: { absolute: day }, description, applicationName: TEN_SITE_ZH,
     alternates: { canonical: path, ...(nhom && duocIndexZh() && !noindex ? { languages: nhom } : {}) },

@@ -1,8 +1,8 @@
 /* SINH TỰ ĐỘNG từ bản phồn thể (engine/scripts/sinh_gian_the.py) — không sửa tay. */
 /* ZH-1 — chữ giản thể dùng phông có sẵn trên máy (không tải phông: một bộ chữ Hán nặng vài MB). Tệp này chỉ trang /zh-hans tải. */
-.khung { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; line-height: 1.85; letter-spacing: .01em; }
+.khung { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", system-ui, sans-serif; line-height: 1.85; letter-spacing: .01em; }
 .khung :is(h1, h2, h3) { font-family: inherit; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-wrap: balance; }
-.sach { font-family: "Noto Serif TC", "Songti TC", "Source Han Serif TC", serif; }
+.sach { font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif; }
 /* Mệnh bàn 12 cung: bốn cột, ô theo địa chi (vị trí cố định của Tử vi). */
 .ban { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(6.6rem, auto)); gap: 3px; }
 .giua { grid-area: 2 / 2 / 4 / 4; }

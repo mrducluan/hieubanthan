@@ -9,8 +9,8 @@ const QUERY_GIU = ["cach", "so"];
 /** Lựa chọn ngôn ngữ được nhớ TRÊN MÁY (localStorage, không cookie → không đụng cache CDN của trang công khai). */
 export const KHOA_NGON_NGU = "hbt.ngon_ngu";
 
-export type NgonNguDich = "vi" | "en" | "zh-Hant" | "zh-Hans";
-const TESTID = { vi: "doi-tieng-viet", en: "doi-tieng-anh", "zh-Hant": "doi-tieng-hoa", "zh-Hans": "doi-gian-the" } as const;
+export type NgonNguDich = "vi" | "en" | "zh-Hant" | "zh-Hans" | "ko";
+const TESTID = { vi: "doi-tieng-viet", en: "doi-tieng-anh", "zh-Hant": "doi-tieng-hoa", "zh-Hans": "doi-gian-the", ko: "doi-tieng-han" } as const;
 
 /** Trang tương đương ở ngôn ngữ `sang` theo hreflang của ĐÚNG trang đang mở. Bấm link trước khi trang hydrate xong thì thẻ hreflang
  *  của trang cũ còn sót trong <head>, đứng TRƯỚC thẻ của trang mới → tìm thẻ tự trỏ về URL đang mở rồi lấy thẻ `sang` cùng nhóm

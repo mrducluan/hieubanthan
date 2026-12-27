@@ -26,6 +26,8 @@ class SinhVao(BaseModel):
     gio_sinh: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     gioi_tinh: Literal["nam", "nu"]
     noi_sinh: str = Field(min_length=2, max_length=40)
+    # Chỉ có tác dụng ở bản khai `gio_dia_phuong` (tiếng Hàn): chỉnh giờ theo kinh độ nơi sinh hay giữ giờ đồng hồ.
+    gio: Literal["noi_sinh", "dong_ho"] = "noi_sinh"
 
 
 def _ma(ma: str) -> str:
@@ -47,14 +49,14 @@ def api_muc_luc(ma: str) -> dict:
     """Mục lục bốn cụm + danh sách nơi sinh của hai công cụ."""
     _ma(ma)
     return {"cum": {k: [{"slug": v["slug"], "ten": v["ten"], "h1": v["h1"], "net": v["tom"].get("net") or v["tom"].get("noi")}
-                        for v in kho.muc(ma, k).values()] for k in kho.CUM},
+                        for v in kho.muc(ma, k).values()] for k in kho.cum(ma)},
             "noi_sinh": kho.doc(ma, "chung")["noi_sinh"]}
 
 
 @router.get("/{ma}/trang/{cum}/{slug}")
 def api_trang(ma: str, cum: str, slug: str) -> dict:
     _ma(ma)
-    ds = list(kho.muc(ma, cum).items()) if cum in kho.CUM else []
+    ds = list(kho.muc(ma, cum).items()) if cum in kho.cum(ma) else []
     i = next((i for i, (_, v) in enumerate(ds) if v["slug"] == slug), None)
     if i is None:
         raise HTTPException(404, detail="Not Found")
@@ -67,7 +69,7 @@ def api_trang(ma: str, cum: str, slug: str) -> dict:
         SC, kia = kho.doc(ma, "sao_cung"), "cung" if cum == "sao" else "sao"
         ra["bang"] = [{"ten": o["ten"], "slug": o["slug"], **SC[f"{vi}|{k}" if cum == "sao" else f"{k}|{vi}"]} for k, o in kho.muc(ma, kia).items()]
     # Trang sao nào cũng có dòng 疾厄 trong bảng, trang cung Tật Ách nói thẳng về sức khoẻ → luôn kèm câu không thay bác sĩ (SK-1).
-    ra["nhac"] = kho.doc(ma, "chung")["tuvi"]["suc_khoe"] if cum == "sao" or vi == "Tật Ách" else None
+    ra["nhac"] = kho.doc(ma, "chung")["tuvi"]["suc_khoe"] if cum == "sao" or cum == "cung" and vi == "Tật Ách" else None
     ra["ke"] = [{"slug": ds[j % len(ds)][1]["slug"], "ten": ds[j % len(ds)][1]["ten"]} for j in (i - 1, i + 1)]
     return ra
 
@@ -77,11 +79,13 @@ def api_bat_tu(ma: str, inp: SinhVao) -> dict:
     vao = _vao(_ma(ma), inp)
     with ngon_ngu.dung(ngon_ngu.MAC_DINH):   # tên Việt = mã; lời lấy ở kho bản gọn
         sinh, _ = battu_api._sinh(vao)
-        return ban_gon.bat_tu(ma, sinh, _DauVao(vao), inp.ngay_sinh)
+        return ban_gon.bat_tu(ma, sinh, _DauVao(vao), inp.ngay_sinh, chinh_gio=inp.gio == "noi_sinh")
 
 
 @router.post("/{ma}/tu-vi")
 def api_tu_vi(ma: str, inp: SinhVao) -> dict:
-    vao = _vao(_ma(ma), inp)
+    if "sao" not in kho.cum(_ma(ma)):
+        raise HTTPException(404, detail="Not Found")
+    vao = _vao(ma, inp)
     with ngon_ngu.dung(ngon_ngu.MAC_DINH):
         return ban_gon.tu_vi(ma, tuvi_api.api_an_sao(vao), _DauVao(vao), inp.ngay_sinh)

@@ -43,13 +43,15 @@ def _chu(x, khoa=""):
 
 @pytest.mark.parametrize("ma", MA)
 def test_kho_du_muc(ma):
-    s = set(kho.doc(ma, "ten")["chinh_tinh"])
-    assert len(s) == 14 and set(kho.muc(ma, "sao")) == s and set(kho.muc(ma, "cung")) == set(CUNG)
-    assert set(kho.muc(ma, "sao_cung")) == {f"{a}|{b}" for a in s for b in CUNG}
-    assert set(kho.muc(ma, "hoa_cung")) == {f"{h}|{b}" for h in ("Lộc", "Quyền", "Khoa", "Kỵ") for b in CUNG}
+    assert {"thap_than", "nhat_chu"} <= set(kho.cum(ma)) and ("sao" in kho.cum(ma)) == ("cung" in kho.cum(ma))
+    if "sao" in kho.cum(ma):
+        s = set(kho.doc(ma, "ten")["chinh_tinh"])
+        assert len(s) == 14 and set(kho.muc(ma, "sao")) == s and set(kho.muc(ma, "cung")) == set(CUNG)
+        assert set(kho.muc(ma, "sao_cung")) == {f"{a}|{b}" for a in s for b in CUNG}
+        assert set(kho.muc(ma, "hoa_cung")) == {f"{h}|{b}" for h in ("Lộc", "Quyền", "Khoa", "Kỵ") for b in CUNG}
     assert set(kho.muc(ma, "thap_than")) == set(kho.doc(ma, "ten")["thap_than"]) - {"Nhật chủ"}
     assert set(kho.muc(ma, "nhat_chu")) == set(kho.doc(ma, "ten")["can"])
-    for cum in kho.CUM:
+    for cum in kho.cum(ma):
         slug = [v["slug"] for v in kho.muc(ma, cum).values()]
         assert len(set(slug)) == len(slug) and all(re.fullmatch(r"[a-z-]+", x) for x in slug)
 
@@ -57,7 +59,7 @@ def test_kho_du_muc(ma):
 def test_ban_thu_khong_qua_60_trang():
     for ma in MA:
         # trang đầu, 2 công cụ, 4 cụm, giới thiệu, riêng tư + trang con
-        assert 9 + sum(len(kho.muc(ma, c)) for c in kho.CUM) <= 60
+        assert 9 + sum(len(kho.muc(ma, c)) for c in kho.cum(ma)) <= 60
 
 
 @pytest.mark.parametrize("tep", [t for t in kho.TEP if t not in ("ten", "chung")])
@@ -195,12 +197,16 @@ def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
     from app.kb import slug_en, trang
     cum = {"thap_than": ("bat-tu/thap-than", "bazi/ten-gods", "bazi/ten-gods"), "nhat_chu": ("bat-tu/nhat-chu", "bazi/day-masters", "bazi/day-masters"),
            "sao": ("tu-vi/chinh-tinh", "zi-wei-dou-shu/stars", "ziwei/stars"), "cung": ("tu-vi/cung", "zi-wei-dou-shu/palaces", "ziwei/palaces")}
-    dung = {("/", "/en", "/zh-hant"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi")}
+    # Cột thứ tư (tiếng Hàn) chỉ có ở trang chủ + Bát tự.
+    dung = {("/", "/en", "/zh-hant", "/ko"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi", "/ko/saju")}
     for loai, (v, e, z) in cum.items():
-        dung.add((f"/{v}", f"/en/{e}", f"/zh-hant/{z}"))
+        han = loai in kho.cum("ko")
+        k_ = "ko/saju/" + z.split("/")[1]
+        dung.add((f"/{v}", f"/en/{e}", f"/zh-hant/{z}", *([f"/{k_}"] if han else [])))
         viet = dict(getattr(trang, f"_ds_{loai}")())
         for ten, o in kho.muc("zh-hant", loai).items():
-            dung.add((f"/{v}/{viet[ten]}", f"/en/{e}/{slug_en.cua(loai, viet[ten])}", f"/zh-hant/{z}/{o['slug']}"))
+            dung.add((f"/{v}/{viet[ten]}", f"/en/{e}/{slug_en.cua(loai, viet[ten])}", f"/zh-hant/{z}/{o['slug']}",
+                      *([f"/{k_}/{kho.muc('ko', loai)[ten]['slug']}"] if han else [])))
     tep = Path(__file__).resolve().parents[2] / "web/lib/zh/cap.json"
     assert {tuple(x) for x in json.loads(tep.read_text(encoding="utf-8"))} == dung
 
@@ -273,7 +279,7 @@ def test_loc_theo_tuoi_khong_lam_khuyet_o_sao():
 def test_cau_noi_lai_theo_tuoi_con_khop_nguon(ma):
     """ZH-3 — mỗi câu nói lại theo tuổi phải khớp một câu đang có (sửa câu gốc mà quên câu nói lại → đỏ), và câu mới không bị lọc mất."""
     c = kho.doc(ma, "chung")
-    nguon = "\n".join(s for t in kho.TEP if t != "ten" for k, v in kho.muc(ma, t).items() if k != "noi_lai" for _, s in kho.chuoi(v))
+    nguon = "\n".join(s for t in kho.TEP if t != "ten" and (kho.GOC / ma / f"{t}.json").is_file() for k, v in kho.muc(ma, t).items() if k != "noi_lai" for _, s in kho.chuoi(v))
     for ai, chu in (("cha_me", c["nguoi_lon"]), ("cao_tuoi", c["viec_lam"])):
         assert len(c["noi_lai"][ai]) >= 10
         for cu, moi in c["noi_lai"][ai]:

@@ -1,0 +1,3 @@
+/* KO-1 — phông hệ thống có chữ Hàn (không tải thêm phông), ngắt dòng theo từ như sách báo Hàn. */
+.khung { font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.75; }
+.khung :is(h1, h2, h3) { font-family: inherit; font-weight: 700; line-height: 1.35; }
