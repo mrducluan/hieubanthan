@@ -40,7 +40,6 @@ import { ChuChung } from "@/components/cms/ChuChung";
 import { chuChungCms } from "@/lib/cms";
 import { banTiengAnh, dangXemNhap, duongXemNhap } from "@/lib/noi-dung-trang";
 import { LA_MA_EN, langHtml } from "@/lib/ngon-ngu";
-import { LANG_ZH } from "@/lib/zh/goc";
 import { NgonNguProvider } from "@/components/khung/NgonNgu";
 import { DuongKhungProvider } from "@/components/khung/DuongKhung";
 
@@ -145,13 +144,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // tiếng Anh (lib/khung-en.ts) và chỉ các mục đã có bản Anh. Chưa có ở bản Anh: chữ CMS (dải thông báo, menu CMS — chờ
   // localization ở GĐ 10), Sao / ví / hộp nạp (mục 6.1: chưa có cổng thanh toán quốc tế), mời cài app (manifest bản Việt).
   const maNn = hd.get("x-ngon-ngu") ?? "vi";
-  // ZH-1: bản thử phồn thể có đầu trang / chân trang riêng ở app/zh-hant/layout.tsx; ở đây chỉ dựng <html> + đo lường (không Meta Pixel).
-  if (maNn === "zh-hant") {
+  // ZH-1: bản phồn thể / giản thể có đầu trang, chân trang riêng ở app/zh-hant, app/zh-hans; ở đây chỉ dựng <html> + đo lường (không Meta Pixel).
+  if (maNn === "zh-hant" || maNn === "zh-hans") {
+    const gian = maNn === "zh-hans";
     return (
-      <html lang={LANG_ZH} suppressHydrationWarning>
+      <html lang={gian ? "zh-Hans" : "zh-Hant"} suppressHydrationWarning>
         <DauXacMinh nonce={nonce} />
         <body>
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">跳到內容</a>
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">{gian ? "跳到内容" : "跳到內容"}</a>
           {children}
           <GiamSat />
           <GhiVaoTrang />

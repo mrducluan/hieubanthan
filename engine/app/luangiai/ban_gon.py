@@ -37,11 +37,23 @@ def _noi(ma: str, ds: list[str]) -> str:
     return ds[0] if len(ds) == 1 else dau.join(ds[:-1]) + cuoi + ds[-1] if ds else ""
 
 
+class _Bo(list):
+    """Chữ của những câu phải bỏ theo tuổi, kèm các câu nói lại cho đúng tuổi (`chung.noi_lai`: [câu người lớn, câu thay])."""
+    thay: tuple = ()
+
+
+def _noi_lai(loi: str, chu: list[str]) -> str:
+    for a, b in getattr(chu, "thay", ()):
+        loi = loi.replace(a, b)
+    return loi
+
+
 def _tach(loi: str | None, chu: list[str]) -> str | None:
-    """Bỏ những câu có chữ trong `chu`; câu khác giữ nguyên. Không còn câu nào → None."""
+    """Nói lại câu có trong `chu.thay`, rồi bỏ những câu có chữ trong `chu`; câu khác giữ nguyên. Không còn câu nào → None."""
     if not loi or not chu:
         return loi
-    return "".join(x for x in re.findall(r"[^。！？]*[。！？][」）]?|[^。！？]+$", loi) if not any(w in x for w in chu)) or None
+    loi = _noi_lai(loi, chu)
+    return "".join(x for x in re.findall(r"[^。！？]*[。！？][」）”]?|[^。！？]+$", loi) if not any(w in x for w in chu)) or None
 
 
 def _loc(o: dict, khoa: tuple[str, ...], chu: list[str]) -> dict:
@@ -51,7 +63,9 @@ def _loc(o: dict, khoa: tuple[str, ...], chu: list[str]) -> dict:
 
 
 def _chu_bo(c: dict, ai: str) -> list[str]:
-    return c["nguoi_lon"] if ai == "cha_me" else c["viec_lam"] if ai == "cao_tuoi" else []
+    bo = _Bo(c["nguoi_lon"] if ai == "cha_me" else c["viec_lam"] if ai == "cao_tuoi" else [])
+    bo.thay = c["noi_lai"].get(ai, ())
+    return bo
 
 
 def _luu_y(c: dict, dv) -> list[str]:
@@ -98,25 +112,26 @@ def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = No
     hanh = [{"ma": h, "ten": T["hanh"][h], "pt": round(d * 100 / tong)} for h, d in ls["ngu_hanh"]["diem"].items()]
 
     def _hanh(ds: list[str]) -> str:
-        return _noi(ma, [f"「{T['hanh'][h]}」" for h in ds])
+        return _noi(ma, [c["trich"].format(x=T["hanh"][h]) for h in ds])
     pu, dh = ls["dung_than"]["phu_uc"]["hanh"], ls["dung_than"]["dieu_hau"]["hanh"]
     can_bu = [{"ten": c["can"]["phu_uc"]["ten"], "loi": c["can"]["phu_uc"][kl if pu else "trung hoà"].format(hanh=_hanh(pu))},
               {"ten": c["can"]["dieu_hau"]["ten"], "loi": c["can"]["dieu_hau"]["co"].format(hanh=_hanh(dh), khi=c["can"]["dieu_hau"]["khi"][dh[0]]) if dh else c["can"]["dieu_hau"]["khong"]}]
+    bo = _chu_bo(c, ai)
     # Mỗi cách nêu hành đầu của mình (tối đa hai việc), ghi rõ việc đến từ cách nào.
-    viec = [{"hanh": T["hanh"][h], "loi": c["hanh_viec"][h],
+    viec = [{"hanh": T["hanh"][h], "loi": _noi_lai(c["hanh_viec"][h], bo),
              "tu": c["viec_tu"]["ca_hai" if h in dh and h in pu else "dieu_hau" if h in dh else "phu_uc"]} for h in dict.fromkeys(list(dh[:1]) + list(pu[:1]))]
 
     thang = ls["thap_than_chi"][1][0]
     dem = Counter(x for x in ls["thap_than_can"] if x in TT) + Counter(x for ds in ls["thap_than_chi"] for x in ds)
-    nhieu, so = min(dem.items(), key=lambda kv: (-kv[1], list(TT).index(kv[0])))
-    noi_bat = [{"tieu_de": c["noi_bat"]["thang"].format(ten=TT[thang]["ten"]), "loi": TT[thang]["tom"]["thang"], "slug": TT[thang]["slug"], "ten": TT[thang]["ten"]}]
-    if so >= 3 and nhieu == thang:
-        noi_bat[0]["tieu_de"] = c["noi_bat"]["gop"].format(ten=TT[thang]["ten"], so=so)
-    elif so >= 3:
-        noi_bat.append({"tieu_de": c["noi_bat"]["nhieu"].format(ten=TT[nhieu]["ten"], so=so), "loi": TT[nhieu]["tom"]["nhieu"],
-                        "slug": TT[nhieu]["slug"], "ten": TT[nhieu]["ten"]})
+    so = max(dem.values())
+    dau = [k for k in TT if dem[k] == so] if so >= 3 else []        # nhiều nhất; đồng hạng thì nêu đủ, không chọn thay
+    hoa = "_hoa" if len(dau) > 1 else ""
+
+    def _the(khoa: str, k: str) -> dict:
+        return {"tieu_de": c["noi_bat"][khoa].format(ten=TT[k]["ten"], so=so), "loi": TT[k]["tom"]["nhieu" if khoa.startswith("nhieu") else "thang"],
+                "slug": TT[k]["slug"], "ten": TT[k]["ten"]}
+    noi_bat = [_the("gop" + hoa if thang in dau else "thang", thang)] + [_the("nhieu" + hoa, k) for k in dau if k != thang]
     nc_tom = {k: nc["tom"][k] for k in ("net", "manh", "luu_y", "viec")}
-    bo = _chu_bo(c, ai)
     nc_tom, suc = _loc(nc_tom, tuple(nc_tom), bo), _loc(suc, ("rieng",), bo)
     noi_bat = [] if ai == "cha_me" else [x for x in (_loc(o, ("loi",), bo) for o in noi_bat) if "loi" in x]
 
@@ -180,7 +195,7 @@ def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None)
         o = {"ma": x["ten"], "ten": cn["ten"], "slug": cn["slug"], "can_chi": T["can"][x["can"]] + T["chi"][x["chi"]], "chi": x["chi"],
              "la_menh": x["la_menh"], "la_than": x["la_than"], "noi": None if ai == "cha_me" and x["ten"] in bo else cn["tom"]["noi"],
              "an": x["ten"] in bo, "than": V["than"] if x["la_than"] and ai != "cha_me" and x["ten"] not in bo else None, "muon": None, "nhac": V["suc_khoe"] if x["ten"] == "Tật Ách" else None,
-             "phu_tinh": [{"ten": T["phu_tinh"][s["ten"]], "hoa": T["hoa"].get(s["tu_hoa"]), "loi": None if x["ten"] in bo else V["phu"][s["ten"]]} for s in x["phu_tinh"] if s["ten"] in T["phu_tinh"]],
+             "phu_tinh": [{"ten": T["phu_tinh"][s["ten"]], "hoa": T["hoa"].get(s["tu_hoa"]), "loi": None if x["ten"] in bo else _noi_lai(V["phu"][s["ten"]], chu)} for s in x["phu_tinh"] if s["ten"] in T["phu_tinh"]],
              "han": [x["dai_han"]["tu_tuoi"], x["dai_han"]["den_tuoi"]], "sao": _ds_sao(x), "hoa": []}
         if not o["sao"]:
             d = _doi(x["chi"])

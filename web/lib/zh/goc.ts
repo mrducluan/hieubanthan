@@ -5,13 +5,14 @@
 // noindex, sitemap 404 (mở bằng link vẫn xem được).
 import type { Metadata } from "next";
 import { siteUrl, urlDayDu } from "@/lib/seo";
-import { capBa } from "./cap";
+import { nhomHoa } from "@/lib/zh/cong-tac";
+import { duocIndexZhHant as duocIndexZh } from "@/lib/zh/cong-tac";
 
 export const LANG_ZH = "zh-Hant";
 export const GOC_ZH = "/zh-hant";
 export const TEN_SITE_ZH = "Hieuban";
 export const MO_TA_SITE_ZH = "免費紫微斗數與八字排盤，用白話說明每顆星、每個宮位與十神，並附上推算方式與古籍出處。";
-export const duocIndexZh = () => process.env.ZH_HANT_INDEX !== "0";
+export { duocIndexZh };
 
 export type MaCum = "sao" | "cung" | "thap_than" | "nhat_chu";
 export const CUM_ZH: Record<MaCum, { mang: "ziwei" | "bazi"; doan: string; ten: string; tieuDe: string; h1: string; moTa: string; dan: string }> = {
@@ -36,10 +37,10 @@ export const cumTu = (mang: string, doan: string): MaCum | null =>
 export function metaZh({ title, description, path, noindex = false }: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   const day = `${title}｜${TEN_SITE_ZH}`;
   const anh = "/thuong-hieu/avatar-512.png";
-  const cap = capBa(path);
+  const nhom = nhomHoa(path);
   return {
     metadataBase: new URL(siteUrl()), title: { absolute: day }, description, applicationName: TEN_SITE_ZH,
-    alternates: { canonical: path, ...(cap && duocIndexZh() && !noindex ? { languages: { [LANG_ZH]: path, vi: cap.vi, en: cap.en, "x-default": cap.vi } } : {}) },
+    alternates: { canonical: path, ...(nhom && duocIndexZh() && !noindex ? { languages: nhom } : {}) },
     openGraph: { type: "website", locale: "zh_TW", siteName: TEN_SITE_ZH, url: path, title: day, description, images: [{ url: anh, width: 512, height: 512, alt: TEN_SITE_ZH }] },
     twitter: { card: "summary", title: day, description, images: [anh] },
     robots: noindex || !duocIndexZh() ? { index: false, follow: true } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } },

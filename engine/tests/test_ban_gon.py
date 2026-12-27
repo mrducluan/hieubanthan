@@ -267,3 +267,25 @@ def test_loc_theo_tuoi_khong_lam_khuyet_o_sao():
             if k.split("|")[1] not in bo and not ban_gon._tach(o["y"], ban_gon._chu_bo(c, ai)):
                 khuyet.append((ai, k, "y"))
     assert not khuyet
+
+
+@pytest.mark.parametrize("ma", MA)
+def test_cau_noi_lai_theo_tuoi_con_khop_nguon(ma):
+    """ZH-3 — mỗi câu nói lại theo tuổi phải khớp một câu đang có (sửa câu gốc mà quên câu nói lại → đỏ), và câu mới không bị lọc mất."""
+    c = kho.doc(ma, "chung")
+    nguon = "\n".join(s for t in kho.TEP if t != "ten" for k, v in kho.muc(ma, t).items() if k != "noi_lai" for _, s in kho.chuoi(v))
+    for ai, chu in (("cha_me", c["nguoi_lon"]), ("cao_tuoi", c["viec_lam"])):
+        assert len(c["noi_lai"][ai]) >= 10
+        for cu, moi in c["noi_lai"][ai]:
+            assert cu in nguon and not [w for w in chu if w in moi], (ma, ai, cu, moi)
+
+
+def test_thap_than_dong_hang_neu_du():
+    # Quý Hợi · Quý Sửu · Nhâm Tuất · Canh Tý (dạ Tý): Kiếp Tài và Chính Ấn cùng 3 lần.
+    b = C.post("/v1/ban-gon/zh-hant/bat-tu", json=_lam("1983-02-03", "23:20", "nam", "my-kuala_lumpur")).json()
+    dem: dict[str, int] = {}
+    for t in b["tru"]:
+        for x in ([t["thap_than"]] if t["thap_than"] != "日主" else []) + [y["thap_than"] for y in t["tang"]]:
+            dem[x] = dem.get(x, 0) + 1
+    dau = {k for k, n in dem.items() if n == max(dem.values())}
+    assert len(dau) > 1 and dau <= {x["ten"] for x in b["noi_bat"]} and all("並列" in x["tieu_de"] for x in b["noi_bat"] if x["ten"] in dau)

@@ -29,7 +29,7 @@ BIEN_THE: ContextVar[str | None] = ContextVar("ngon_ngu_bien_the", default=None)
 
 
 def chuan(gia_tri: str | None) -> str:
-    """Chuẩn hoá mã ngôn ngữ người gọi gửi: `en`, `EN`, `en-US`, `en_GB` → "en"; `zh-Hant`, `zh-TW`, `zh-HK` → "zh-hant";
+    """Chuẩn hoá mã ngôn ngữ người gọi gửi: `en`, `EN`, `en-US`, `en_GB` → "en"; `zh-Hant`, `zh-TW`, `zh-HK` → "zh-hant"; `zh-CN`, `zh-SG`, `zh-MY` → "zh-hans";
     rỗng / lạ → "vi" (không bao giờ ném lỗi — ngôn ngữ sai không được làm hỏng lượt gọi)."""
     if not gia_tri:
         return MAC_DINH
@@ -38,8 +38,7 @@ def chuan(gia_tri: str | None) -> str:
         return s
     goc = s.split("-")[0]
     if goc == "zh":
-        # Giản thể không hỗ trợ (QTE-1 mục 2) → rơi về mặc định; mọi mã Hoa khác coi là phồn thể.
-        return "zh-hant" if s not in ("zh-cn", "zh-hans", "zh-sg") else MAC_DINH
+        return "zh-hans" if s.startswith("zh-hans") or s in ("zh-cn", "zh-sg", "zh-my") else "zh-hant"
     return goc if goc in HO_TRO else MAC_DINH
 
 

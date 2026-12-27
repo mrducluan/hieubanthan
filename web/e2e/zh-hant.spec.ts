@@ -61,17 +61,17 @@ test("trang lạ → 404 chữ Hán; có sitemap riêng khai trong robots", asyn
 });
 
 // ZH-2 — nút biểu tượng ngôn ngữ trên thanh đầu trang của cả ba bản: đi đúng trang tương đương, khép kín ba chiều.
-const BA = { vi: "/tu-vi/chinh-tinh/sao-tu-vi", en: "/en/zi-wei-dou-shu/stars/zi-wei", zh: "/zh-hant/ziwei/stars/zi-wei" };
-test("ba trang tương đương: hreflang trỏ đủ ba ngôn ngữ, nút ngôn ngữ dẫn đúng trang", async ({ page, request }) => {
+const BA = { vi: "/tu-vi/chinh-tinh/sao-tu-vi", en: "/en/zi-wei-dou-shu/stars/zi-wei", zh: "/zh-hant/ziwei/stars/zi-wei", hans: "/zh-hans/ziwei/stars/zi-wei" };
+test("trang tương đương: hreflang trỏ đủ bốn bản, nút ngôn ngữ dẫn đúng trang", async ({ page, request }) => {
   for (const d of Object.values(BA)) {
     const html = await (await request.get(d)).text();
-    for (const [hl, h] of [["vi", BA.vi], ["en", BA.en], ["zh-Hant", BA.zh], ["x-default", BA.vi]] as const)
+    for (const [hl, h] of [["vi", BA.vi], ["en", BA.en], ["zh-Hant", BA.zh], ["zh-Hans", BA.hans], ["x-default", BA.vi]] as const)
       expect(html, `${d} ${hl}`).toMatch(new RegExp(`hreflang="${hl}" href="[^"]*${h}"`, "i"));
   }
   await page.goto(BA.vi);
   const bang = page.getByTestId("chon-ngon-ngu");
   await expect(bang).toHaveCount(1);
-  for (const [id, h] of [["doi-tieng-hoa", BA.zh], ["doi-tieng-anh", BA.en], ["doi-tieng-viet", BA.vi]] as const) {
+  for (const [id, h] of [["doi-tieng-hoa", BA.zh], ["doi-gian-the", BA.hans], ["doi-tieng-anh", BA.en], ["doi-tieng-viet", BA.vi]] as const) {
     await bang.getByTestId("nut-ngon-ngu").click();
     await expect(bang.getByTestId(id)).toHaveAttribute("href", h);
     await bang.getByTestId(id).click();
@@ -82,7 +82,7 @@ test("ba trang tương đương: hreflang trỏ đủ ba ngôn ngữ, nút ngôn
 
 test("nút ngôn ngữ: vùng chạm đủ lớn, bảng không tràn màn hình 360px, Esc đóng và trả con trỏ về nút", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const d of ["/", "/en", "/zh-hant"]) {
+  for (const d of ["/", "/en", "/zh-hant", "/zh-hans"]) {
     await page.goto(d);
     await expect(page.getByTestId("chon-ngon-ngu")).toHaveCount(1);
     const nut = page.getByTestId("nut-ngon-ngu");

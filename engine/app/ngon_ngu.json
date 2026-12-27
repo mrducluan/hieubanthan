@@ -21,6 +21,12 @@
       "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
       "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月"
+    },
+    "zh-hans": {
+      "ten": "简体中文", "html": "zh-Hans", "mo": false,
+      "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
+      "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
+      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月"
     }
   }
 }

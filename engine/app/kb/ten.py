@@ -87,7 +87,7 @@ def ten(nhom: str, vi: str | int, ngon_ngu_: str | None = None) -> str:
     m = muc(nhom, vi)
     if not m:
         return str(vi)
-    if nn == "zh-hant":
+    if nn.startswith("zh"):
         return m.get("han") or m.get("pinyin") or m.get("en") or str(vi)
     return m.get("en") or m.get("pinyin") or str(vi)
 

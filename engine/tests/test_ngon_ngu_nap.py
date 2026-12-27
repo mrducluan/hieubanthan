@@ -24,7 +24,7 @@ KB = Path(__file__).resolve().parents[1] / "app" / "kb"
 # ---------------------------------------------------------------- ngôn ngữ ---------------------------------------
 @pytest.mark.parametrize("vao,ra", [
     (None, "vi"), ("", "vi"), ("vi", "vi"), ("vi-VN", "vi"), ("EN", "en"), ("en-US", "en"), ("en_GB", "en"),
-    ("zh-Hant", "zh-hant"), ("zh-TW", "zh-hant"), ("zh-HK", "zh-hant"), ("zh-CN", "vi"), ("zh-Hans", "vi"),
+    ("zh-Hant", "zh-hant"), ("zh-TW", "zh-hant"), ("zh-HK", "zh-hant"), ("zh-CN", "zh-hans"), ("zh-Hans", "zh-hans"),
     ("fr", "vi"), ("xx-yy-zz", "vi"), ("'; drop", "vi"),
 ])
 def test_chuan_ma_ngon_ngu(vao, ra):

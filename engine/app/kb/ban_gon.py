@@ -52,8 +52,8 @@ _CHO_LATIN = {"Hieuban", "hieuban", "com", "UTC", "Google", "FAQ", "Hieu", "Ban"
 
 
 def kiem_chu(s: str, kiem: dict, nguyen_van: bool = False) -> list[str]:
-    """Lỗi của một câu phồn thể; câu trích nguyên văn chỉ kiểm chữ giản thể."""
-    loi = [f"chữ giản thể «{c}»" for c in sorted(set(s) & set(kiem["gian"]))]
+    """Lỗi của một câu chữ Hán; câu trích nguyên văn chỉ kiểm lối viết (`gian` = chữ của lối viết kia)."""
+    loi = [f"chữ sai lối viết «{c}»" for c in sorted(set(s) & set(kiem["gian"]))]
     if nguyen_van:
         return loi
     for nhom in ("cam", "luc_dia", "giong_may"):

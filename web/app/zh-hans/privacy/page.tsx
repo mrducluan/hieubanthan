@@ -1,0 +1,31 @@
+/* SINH TỰ ĐỘNG từ bản phồn thể (engine/scripts/sinh_gian_the.py) — không sửa tay. */
+import type { Metadata } from "next";
+import Lien from "@/components/khung/Lien";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DuongDanZh } from "@/components/zh-hans/Chung";
+import { GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh-hans/goc";
+import { vanHanh } from "@/lib/van-hanh";
+
+const D = `${GOC_ZH}/privacy`;
+export const metadata: Metadata = metaZh({ title: "隐私说明", description: "中文版排盘会用到哪些资料、怎么使用、会不会保存，以及网站统计使用的工具。出生资料只用来计算当次结果，不会保存。", path: D });
+
+export default function Page() {
+  const { emailDuLieu } = vanHanh();
+  return (
+    <article className="mx-auto max-w-3xl space-y-4">
+      <JsonLd data={ldDuongDanZh([{ ten: "隐私说明", duong: D }])} />
+      <DuongDanZh cap={[{ ten: "隐私说明", duong: D }]} />
+      <h1 className="text-3xl">隐私说明</h1>
+      <h2 className="pt-2 text-xl">排盘用到的资料</h2>
+      <p>出生日期、出生时间、性别、出生地。这些资料送到我们的服务器计算命盘，算完就丢弃，不写入数据库，也不留在你的设备上。刷新页面后，需要再输入一次。</p>
+      <h2 className="pt-2 text-xl">网站统计</h2>
+      <p>我们用 Google Analytics 与 PostHog 了解哪些页面有人看、有没有读完。统计资料不包含你的出生资料。Google Analytics 会使用 Cookie，你可以在浏览器设置里禁用，网站功能不受影响。</p>
+      <h2 className="pt-2 text-xl">服务器与第三方</h2>
+      <p>网站与计算服务器由云服务商托管，资料会传送到你所在国家以外的地方处理。我们不出售任何资料。</p>
+      <h2 className="pt-2 text-xl">你的权利</h2>
+      <p>因为我们不保存出生资料，也就没有档案可以查阅或删除。对统计资料有疑问，或想了解更多，请来信。</p>
+      {emailDuLieu && <p><a className="underline" href={`mailto:${emailDuLieu}`}>{emailDuLieu}</a></p>}
+      <p className="text-sm text-fg-muted">这一页说明中文版的情形。完整政策请见<Lien href="/en/privacy" hrefLang="en" className="underline">英文版隐私政策</Lien>。</p>
+    </article>
+  );
+}

@@ -14,6 +14,8 @@
 - [x] **ZH-1a.** Đọc duyệt: anh uỷ quyền cho máy đọc như người Đài Loan (27/12/2026). Ba vòng, báo cáo `docs/soat/2026-12-zh-hant.md`. Chưa có người thật đọc.
 - [ ] **ZH-1b.** Search Console → Sơ đồ trang web → thêm `https://hieuban.com/sitemap-zh-hant.xml`.
 - [ ] **ZH-1c.** Google Ads → Keyword Planner, vị trí Đài Loan + Hồng Kông, tiếng Hoa phồn thể: 紫微斗數, 八字, 紫微斗數排盤, 八字排盤, 夫妻宮, 日主, 塔羅. Xuất CSV gửi em.
+- [ ] **ZH-3a.** Bản giản thể `/zh-hans` (Malaysia, Singapore, hải ngoại): Search Console → Sơ đồ trang web → thêm `https://hieuban.com/sitemap-zh-hans.xml`. Muốn ẩn khỏi Google: env web `ZH_HANS_INDEX=0` rồi Redeploy.
+- [ ] **ZH-3b.** Keyword Planner, vị trí Malaysia + Singapore, tiếng Hoa giản thể: 紫微斗数, 八字, 八字排盘, 紫微斗数排盘, 夫妻宫. Xuất CSV gửi em.
 - Muốn ẩn lại khỏi Google: đặt env web `ZH_HANT_INDEX=0` rồi **Redeploy**.
 - Sau 8–12 tuần: xem lượt hiện, lượt bấm, `reading_completed` có `nguon = zh-hant` rồi quyết mở rộng hay dừng.
 
