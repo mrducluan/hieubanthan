@@ -17,5 +17,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page(p: { searchParams: Promise<{ kw?: string }> }) {
   const [{ kw }, { ngonNgu }] = await Promise.all([p.searchParams, ngonNguMayChu()]);
   const en = ngonNgu === "en";
-  return <TrangCongCu duong={DUONG} mang="bat_tu" kw={en ? undefined : kw} gia={en ? undefined : { moDun: "battu", mienPhi: "tứ trụ, năm hành và chương đầu" }}><BatTu /></TrangCongCu>;
+  return <TrangCongCu duong={DUONG} mang="bat_tu" kw={en ? undefined : kw} gia={en ? undefined : { moDun: "battu", mienPhi: "tứ trụ, năm hành và ba chương đầu" }}><BatTu /></TrangCongCu>;
 }

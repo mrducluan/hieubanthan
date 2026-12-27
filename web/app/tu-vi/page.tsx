@@ -19,6 +19,6 @@ export default async function Page(p: { searchParams: Promise<{ kw?: string }> }
   // Ảnh lá số mẫu có chữ Việt in sẵn → bản Anh không hiện (EN-ALL).
   const [{ kw }, { ngonNgu }] = await Promise.all([p.searchParams, ngonNguMayChu()]);
   const en = ngonNgu === "en";
-  return <TrangCongCu duong={DUONG} mang="tu_vi" kw={en ? undefined : kw} gia={en ? undefined : { moDun: "tuvi", mienPhi: "lá số 12 cung và chương đầu" }}
+  return <TrangCongCu duong={DUONG} mang="tu_vi" kw={en ? undefined : kw} gia={en ? undefined : { moDun: "tuvi", mienPhi: "lá số 12 cung và ba chương đầu" }}
     sau={en ? undefined : <AnhLaSoMau />}><TuVi /></TrangCongCu>;
 }

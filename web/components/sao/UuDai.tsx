@@ -123,7 +123,7 @@ function DemGon({ hetLuc, khiHet }: { hetLuc: string; khiHet: () => void }) {
 /** UD-3 — thẻ ưu đãi NỔI: trượt xuống từ trên (dưới thanh đầu trang + thanh chương) khi người đọc tới mốc `MocUuDai`,
  *  dính theo khi cuộn đọc, tự thu thành viên nhỏ sau khi cuộn tiếp ~một màn hình (không che bài), bấm viên để mở lại.
  *  Ẩn khi hộp mở khoá cuối báo cáo (`lg-hop-mo`) đã hiện trong màn hình (không nói hai lần) hoặc khi cuộn ngược lên trên
- *  mốc. Nút "Mở" là cùng hàm mở khoá của báo cáo. Gắn vào body (cha có backdrop-filter làm lệch `position: fixed`). */
+ *  mốc, hoặc khi khối mang `data-ne-uu-dai` (vd "Nhìn lại những năm đã qua") đang ở đúng chỗ thẻ. Nút "Mở" là cùng hàm mở khoá của báo cáo. Gắn vào body (cha có backdrop-filter làm lệch `position: fixed`). */
 export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
   u: UuDai; khoa: number; dang?: boolean; moKhoa: (nguon: string) => void; lamMoi?: () => void;
 }) {
@@ -132,6 +132,7 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
   const [gon, setGon] = useState(false);
   const [nguon, setNguon] = useState("cuoi_chuong");
   const [goc, setGoc] = useState<HTMLElement | null>(null);
+  const [ne, setNe] = useState(false);   // khối đánh dấu `data-ne-uu-dai` đang nằm ở chỗ thẻ nổi → thẻ lùi đi, không đè lên lời
   const moc = useRef<number | null>(null);
   useEffect(() => { setGoc(document.body); }, []);
   useEffect(() => {
@@ -144,6 +145,8 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
       const hop = document.querySelector<HTMLElement>('[data-testid="lg-hop-mo"]')?.getBoundingClientRect();
       const hopHien = hop ? hop.top < h && hop.bottom > 0 : false;
       const co = toi.length > 0 && !hopHien;
+      setNe(Array.from(document.querySelectorAll<HTMLElement>("[data-ne-uu-dai]"))
+        .some((el) => { const r = el.getBoundingClientRect(); return r.top < h * 0.5 && r.bottom > 64; }));
       if (co && toi.length) setNguon(toi[toi.length - 1]!.dataset.udMoc ?? "cuoi_chuong");
       setHien((cu) => {
         if (co && !cu) { moc.current = window.scrollY; setGon(false); }
@@ -158,15 +161,16 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
     return () => { window.removeEventListener("scroll", len); window.removeEventListener("resize", len); if (khung) cancelAnimationFrame(khung); };
   }, []);
   if (het || !goc) return null;
+  const thay = hien && !ne;
   const bat = () => { setGon(false); moc.current = window.scrollY; };
   return createPortal(
-    <div data-testid="ud-troi" data-hien={hien ? "1" : "0"} data-gon={gon ? "1" : "0"} data-nguon={nguon}
+    <div data-testid="ud-troi" data-hien={thay ? "1" : "0"} data-gon={gon ? "1" : "0"} data-nguon={nguon}
       className={cn("ud-troi pointer-events-none fixed inset-x-0 z-[25] flex justify-center px-3 md:justify-end md:px-6 print:hidden",
         "transition-[transform,opacity] duration-500 motion-reduce:transition-none",
-        hien ? "translate-y-0 opacity-100" : "-translate-y-[140%] opacity-0")}
-      aria-hidden={!hien}>
+        thay ? "translate-y-0 opacity-100" : "-translate-y-[140%] opacity-0")}
+      aria-hidden={!thay}>
       {gon ? (
-        <button type="button" onClick={bat} tabIndex={hien ? 0 : -1} data-testid="ud-troi-vien"
+        <button type="button" onClick={bat} tabIndex={thay ? 0 : -1} data-testid="ud-troi-vien"
           aria-label={`${u.ten}: mở ${khoa} chương còn ${u.gia} Sao, giá thường ${u.gia_goc} Sao. Bấm để xem`}
           className="hop-sao pointer-events-auto ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/60 bg-surface/95 px-3.5 text-sm shadow-lg backdrop-blur-md">
           <Sparkles className="size-4 text-amber-500" aria-hidden />
@@ -181,7 +185,7 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-cinnabar">{u.ten}</span>
             <span className="ml-auto"><DemGon hetLuc={u.het_luc} khiHet={() => { setHet(true); lamMoi?.(); }} /></span>
-            <button type="button" onClick={() => setGon(true)} tabIndex={hien ? 0 : -1} data-testid="ud-troi-thu"
+            <button type="button" onClick={() => setGon(true)} tabIndex={thay ? 0 : -1} data-testid="ud-troi-thu"
               aria-label="Thu gọn ưu đãi" className="-mr-1 inline-flex size-8 items-center justify-center rounded-full text-fg-faint hover:bg-fg/5 hover:text-fg">
               <ChevronUp className="size-4" aria-hidden />
             </button>
@@ -198,7 +202,7 @@ export function UuDaiTroi({ u, khoa, dang = false, moKhoa, lamMoi }: {
                 <span className="ud-nhan rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 text-[11px] font-semibold text-[rgb(var(--chuy-chu))]">−{u.giam_pt}%</span>
               </p>
             </div>
-            <button type="button" onClick={() => moKhoa(nguon)} disabled={dang} tabIndex={hien ? 0 : -1} data-testid="ud-mo-khoa-nut"
+            <button type="button" onClick={() => moKhoa(nguon)} disabled={dang} tabIndex={thay ? 0 : -1} data-testid="ud-mo-khoa-nut"
               className="nut-sang inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-gold px-4 text-sm font-semibold text-bg hover:opacity-90 disabled:opacity-60">
               <Sparkles className="size-4" aria-hidden /> {dang ? "Đang mở…" : "Mở ngay"}
             </button>

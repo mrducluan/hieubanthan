@@ -96,10 +96,14 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
     setDaCuoi(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ khi đổi bài
   }, [khoaBai]);
+  // Chương còn khoá → tới đúng THẺ của chương ấy trong phần mời mở khoá (`lg-<mã>`), không dừng ở thẻ khoá đầu tiên.
+  const toiThe = (ma: string) => (document.getElementById(`lg-${ma}`) ?? document.querySelector('[data-testid="lg-phan-khoa"]'))
+    ?.scrollIntoView({ behavior: giamChuyenDong() ? "auto" : "smooth", block: "start" });
   // Link có #lg-<chương> (chép từ thanh địa chỉ, quay lại trang) → mở đúng chương đó.
   useEffect(() => {
     const h = window.location.hash.replace(/^#lg-/, "");
     if (h && doc.some((c) => c.ma === h)) moChuong(h, true);
+    else if (h && bc.chuong.some((c) => c.ma === h)) requestAnimationFrame(() => requestAnimationFrame(() => toiThe(h)));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- một lần khi bài hiện
   }, [khoaBai]);
   // BD-1: khối khác trên trang (Bản đồ lá số Bát tự) xin mở một chương: sự kiện `hbt:mo-chuong` {mo_dun, ma}.
@@ -112,10 +116,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
       const thieu = !bc.chuong.some((c) => c.ma === goc.ma) && bc.chuong.some((c) => c.ma === "an_nhan");
       const d = thieu ? { ...goc, ma: "an_nhan" } : goc;
       if (doc.some((c) => c.ma === d.ma)) moChuong(d.ma, true);
-      else if (bc.chuong.some((c) => c.ma === d.ma)) {   // chương còn khoá → tới phần mời mở khoá
-        (document.getElementById(`lg-${d.ma}`) ?? document.querySelector('[data-testid="lg-phan-khoa"]'))
-          ?.scrollIntoView({ behavior: giamChuyenDong() ? "auto" : "smooth", block: "start" });
-      }
+      else if (bc.chuong.some((c) => c.ma === d.ma)) toiThe(d.ma);
     };
     window.addEventListener("hbt:mo-chuong", nghe);
     return () => window.removeEventListener("hbt:mo-chuong", nghe);
