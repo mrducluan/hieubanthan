@@ -193,7 +193,7 @@ def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None)
     for x in ls["cung"]:
         cn = CUNG[x["ten"]]
         o = {"ma": x["ten"], "ten": cn["ten"], "slug": cn["slug"], "can_chi": T["can"][x["can"]] + T["chi"][x["chi"]], "chi": x["chi"],
-             "la_menh": x["la_menh"], "la_than": x["la_than"], "noi": None if ai == "cha_me" and x["ten"] in bo else cn["tom"]["noi"],
+             "la_menh": x["la_menh"], "la_than": x["la_than"], "noi": None if ai == "cha_me" and x["ten"] in bo else _noi_lai(cn["tom"]["noi"], chu),
              "an": x["ten"] in bo, "than": V["than"] if x["la_than"] and ai != "cha_me" and x["ten"] not in bo else None, "muon": None, "nhac": V["suc_khoe"] if x["ten"] == "Tật Ách" else None,
              "phu_tinh": [{"ten": T["phu_tinh"][s["ten"]], "hoa": T["hoa"].get(s["tu_hoa"]), "loi": None if x["ten"] in bo else _noi_lai(V["phu"][s["ten"]], chu)} for s in x["phu_tinh"] if s["ten"] in T["phu_tinh"]],
              "han": [x["dai_han"]["tu_tuoi"], x["dai_han"]["den_tuoi"]], "sao": _ds_sao(x), "hoa": []}

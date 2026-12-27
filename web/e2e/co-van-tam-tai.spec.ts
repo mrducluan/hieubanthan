@@ -239,7 +239,7 @@ test("CV-4: /co-van mở cho tìm kiếm (không noindex), có hỏi đáp + sch
   await expect(page).toHaveTitle(/Có nên mở shop, mua nhà, nghỉ việc/);
   const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
   for (const k of ["FAQPage", "Service", "BreadcrumbList"]) expect(ld).toContain(k);
-  await expect(page.getByTestId("tra-loi-nhanh").or(page.locator("details").first())).toBeVisible();
+  await expect(page.getByTestId("tra-loi-nhanh").or(page.locator("main details").first()).first()).toBeVisible();
   const sm = await (await request.get("/sitemap.xml")).text();
   expect(sm).toContain("/co-van</loc>");
 
