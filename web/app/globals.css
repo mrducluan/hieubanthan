@@ -199,6 +199,13 @@
     html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) { --ml-h: 0px; }
     html:has([data-testid="lg-thanh-chuong"][data-hien="1"]) .muc-luc-nhanh[data-muc-luc-dinh="1"] { transform: translateY(-120%); opacity: 0; pointer-events: none; visibility: hidden; }
   }
+  /* NEO-2: cuộn tới một chương → chừa đủ cho MỌI thanh dính trang có thể hiện, không theo thanh nào đang hiện lúc bắt đầu cuộn
+     (thanh mảng tự hiện lại khi cuộn ngược, thanh mục lục chỉ dính sau khi rời đầu trang). Trừ --tm-h vì scroll-padding đã cộng. */
+  :root { --tm-du: 0px; --ml-du: 0px; }
+  html:has([data-thanh-mang]) { --tm-du: 2.75rem; }
+  html:has([data-muc-luc-dinh]) { --ml-du: 3rem; }
+  .neo-chuong { scroll-margin-top: calc(5.25rem + var(--tm-du) + var(--ml-du) - var(--tm-h)); }
+  @media (max-width: 1023px) { .neo-chuong { scroll-margin-top: calc(7.75rem + var(--tm-du) - var(--tm-h)); } }
   .ud-troi { top: calc(4rem + var(--tm-h) + var(--tc-h) + var(--ml-h) + 0.5rem); transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   body {
     @apply bg-bg text-fg font-sans antialiased;

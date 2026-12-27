@@ -360,7 +360,7 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           // RS-5 PR 3: chương mang mã thuật ngữ → mở rộng theo từ điển của bài (`thuat_ngu_bai`).
           const c = { ...c0, thuat_ngu: moRongThuatNgu(c0.thuat_ngu, (bc as { thuat_ngu_bai?: Record<string, ThuatNgu> }).thuat_ngu_bai) };
           return (
-          <section key={c.ma} id={`lg-${c.ma}`} className="scroll-mt-24">
+          <section key={c.ma} id={`lg-${c.ma}`} className="neo-chuong">
             <h3 className="font-serif text-2xl"><span className="text-gold">{i + 1}.</span> {c.tieu_de}</h3>
             {c.ma === chuongQua && <ChuQua />}
             <div className="prose-vn mt-3 space-y-3 text-[0.97rem] leading-relaxed text-fg-muted">
@@ -410,7 +410,7 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien, en = false }: { en?:
       </p>
       <ol className="mt-5 space-y-3">
         {khoa.map((c) => (
-          <li key={c.ma} id={`lg-${c.ma}`} className="relative scroll-mt-32 overflow-hidden rounded-2xl border border-line/70 p-4 lg:scroll-mt-[calc(6rem+var(--ml-h,0px))] sm:p-5" data-testid="lg-chuong-khoa">
+          <li key={c.ma} id={`lg-${c.ma}`} className="neo-chuong relative overflow-hidden rounded-2xl border border-line/70 p-4 sm:p-5" data-testid="lg-chuong-khoa">
             <div className="flex items-center gap-2 text-xs text-fg-faint">
               <LockKeyhole className="size-3.5 text-gold" aria-hidden /> {en ? `Chapter ${bc.chuong.indexOf(c) + 1}` : `Chương ${bc.chuong.indexOf(c) + 1}`}
               <span className="ml-auto inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />~{c.moi_xem.phut_doc} {en ? "min" : "phút"}</span>
