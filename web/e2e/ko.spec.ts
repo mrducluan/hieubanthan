@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const VIET = /[À-ỹĐđ]/;
 const tran = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 async function lap(page: Page, gio = "9", phut = "20") {
-  const f = page.getByTestId("form-ko");
+  const f = page.getByTestId("form-ban");
   await f.getByLabel("년", { exact: true }).fill("1992");
   await f.getByLabel("월", { exact: true }).selectOption("9");
   await f.getByLabel("일", { exact: true }).selectOption("14");
@@ -24,7 +24,7 @@ test("mọi loại trang: tiếng Hàn, cho index, một H1, không tràn ngang 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index/);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await tran(page), d).toBeLessThanOrEqual(0);
-    expect((await page.title()) + (await page.locator("main").innerText()) + (await page.locator("footer").innerText()), d).not.toMatch(VIET);
+    expect((await page.title()) + (await page.locator("main").innerText()) + (await page.locator("footer").innerText()).replace("Tiếng Việt", ""), d).not.toMatch(VIET);
     expect(await page.locator("h1").innerText()).toMatch(/[가-힣]/);
   }
 });
@@ -32,16 +32,17 @@ test("mọi loại trang: tiếng Hàn, cho index, một H1, không tràn ngang 
 test("사주: chỉnh giờ theo Seoul đổi trụ giờ, tắt chỉnh thì theo đồng hồ; thiếu dữ kiện báo bằng tiếng Hàn", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ko/saju");
-  await page.getByTestId("form-ko").getByRole("button").click();
-  await expect(page.getByTestId("form-ko").getByRole("alert")).toContainText("생년월일");
+  await page.getByTestId("form-ban").getByRole("button").click();
+  await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("생년월일");
   await lap(page);
-  const tru = page.getByTestId("tru-ko");
+  const tru = page.getByTestId("tru-ban");
   await expect(tru).toContainText("병진");                    // 09:20 → 08:48 ở Seoul: giờ Thìn
-  await expect(page.getByTestId("kq-ko")).toContainText("내 일간은 계수");
+  await expect(page.getByTestId("kq-battu")).toContainText("내 일간은 계수");
   expect(await tran(page)).toBeLessThanOrEqual(0);
-  expect(await page.getByTestId("kq-ko").innerText()).not.toMatch(/[ăâđêôơưạ-ỹ{}]|\((이|은|을|으로)\//);
+  expect(await page.getByTestId("kq-battu").innerText()).not.toMatch(/[ăâđêôơưạ-ỹ{}]|\((이|은|을|으로)\//);
+  await page.getByRole("button", { name: "다른 생년월일로 보기" }).click();
   await page.getByRole("checkbox").uncheck();
-  await page.getByTestId("form-ko").getByRole("button").click();
+  await lap(page);
   await expect(tru).toContainText("정사");
 });
 

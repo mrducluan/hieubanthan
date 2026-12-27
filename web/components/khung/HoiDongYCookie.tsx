@@ -5,14 +5,14 @@ import { useEffect, useState } from "react";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
-import { CHU_KHUNG } from "@/lib/khung-en";
+import { useChuKhung } from "./chu-khung";
 import { coGoogle, docLuaChon, ghiLuaChon, hoiLai, HOI_DONG_Y, SU_KIEN, type LuaChon } from "@/lib/dong-y";
 
 export function HoiDongYCookie() {
   const [hien, setHien] = useState(false);
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const k = CHU_KHUNG[ngonNgu];
+  const k = useChuKhung();
   const d = useDuong();
   useEffect(() => {
     if (!coGoogle()) return;
@@ -43,7 +43,7 @@ export function HoiDongYCookie() {
 /** Link ở chân trang để mở lại hộp hỏi. */
 export function NutTuyChonCookie() {
   const [co, setCo] = useState(false);
-  const k = CHU_KHUNG[useNgonNgu().ngonNgu];
+  const k = useChuKhung();
   useEffect(() => setCo(coGoogle()), []);
   if (!co) return null;
   return <button type="button" onClick={hoiLai} className="vung-cham underline underline-offset-2 hover:text-fg">{k.tuy_chon_cookie}</button>;

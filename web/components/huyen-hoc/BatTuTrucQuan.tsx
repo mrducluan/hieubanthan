@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { useTen } from "@/components/khung/TenHien";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { PHONG_HAN } from "@/lib/phong-han";
 import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
@@ -23,7 +24,8 @@ const mau = (h?: string) => (h ? VAR_HANH[h] ?? "var(--ls-chu)" : "var(--ls-chu)
 const MAU_TS: Record<string, string> = { "cát": "var(--ls-cat)", "hung": "var(--ls-sat)", "trung": "var(--ls-luu)" };
 
 // --------------------------------------------------------------------------- bảng tứ trụ
-export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
+/** `phuChu`: chữ nhỏ cạnh can / chi (bản tiếng Hàn: chữ Hán bên cạnh chữ Hangul). `dao`: xếp giờ → năm từ trái sang như sách Hàn. */
+export function BangTuTru({ ls, phuChu, dao = false }: { ls: LaSoBatTu; phuChu?: Record<string, string>; dao?: boolean }) {
   const m = ls.mo_rong;
   const { c, tru, en } = useChuBatTu();
   const ten = useTen();
@@ -36,35 +38,35 @@ export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
       <div role="row" className={cn(dong, "pb-2")}>
         {/* Ô trống thật giữ chỗ cột nhãn — sr-only trực tiếp bị đẩy ra khỏi lưới làm tiêu đề lệch một cột. */}
         <span role="columnheader"><span className="sr-only">{c("bang.muc")}</span></span>
-        {MA_TRU.map((t, i) => (
-          <div key={t} role="columnheader" className="text-center">
+        {(dao ? [3, 2, 1, 0] : [0, 1, 2, 3]).map((i) => (
+          <div key={i} role="columnheader" className="text-center">
             <p className={cn("font-semibold", i === 2 ? "text-[var(--ls-nhan)]" : "")}>{tru(i, "tru")}</p>
-            <p className="hidden text-[0.7rem] text-[var(--ls-mo)] sm:block">{c(`y_tru.${t}`)}</p>
+            <p className="hidden text-[0.7rem] text-[var(--ls-mo)] sm:block">{c(`y_tru.${MA_TRU[i]}`)}</p>
           </div>
         ))}
       </div>
-      <Hang ten={c("hang.thap_than")} lop={dong} nhan={nhan}>
+      <Hang dao={dao} ten={c("hang.thap_than")} lop={dong} nhan={nhan}>
         {ls.thap_than_can.map((t, i) => <span key={i} className={cn("text-sm", i === 2 ? "font-semibold text-[var(--ls-nhan)]" : "")}>{i === 2 ? c("nhat_chu") : ten("thap_than", t)}</span>)}
       </Hang>
-      <Hang ten={c("hang.thien_can")} lop={dong} nhan={nhan} dam>
+      <Hang dao={dao} ten={c("hang.thien_can")} lop={dong} nhan={nhan} dam>
         {ls.tru.map((t, i) => (
           <span key={i} className="flex flex-col items-center">
-            <span className={cn("font-serif text-4xl leading-none sm:text-5xl", i === 2 && "underline decoration-[var(--ls-nhan)] decoration-2 underline-offset-8")} style={{ color: mau(hc(t.can)) }}>{ten("can", t.can)}</span>
+            <span className={cn("font-serif text-4xl leading-none sm:text-5xl", i === 2 && "underline decoration-[var(--ls-nhan)] decoration-2 underline-offset-8")} style={{ color: mau(hc(t.can)) }}>{ten("can", t.can)}{phuChu?.[t.can] && <span className="ml-1 text-lg opacity-80 max-sm:ml-0 max-sm:mt-1 max-sm:block sm:text-xl"><ChuHan>{phuChu[t.can]}</ChuHan></span>}</span>
             {hc(t.can) && <span className="mt-1.5 text-[0.7rem] text-[var(--ls-mo)]">{ten("hanh", hc(t.can))}</span>}
           </span>
         ))}
       </Hang>
-      <Hang ten={c("hang.dia_chi")} lop={dong} nhan={nhan} dam>
+      <Hang dao={dao} ten={c("hang.dia_chi")} lop={dong} nhan={nhan} dam>
         {ls.tru.map((t, i) => (
           <span key={i} className="relative flex flex-col items-center">
-            <span className="font-serif text-4xl leading-none sm:text-5xl" style={{ color: mau(hz(t.chi)) }}>{ten("chi", t.chi)}</span>
+            <span className="font-serif text-4xl leading-none sm:text-5xl" style={{ color: mau(hz(t.chi)) }}>{ten("chi", t.chi)}{phuChu?.[t.chi] && <span className="ml-1 text-lg opacity-80 max-sm:ml-0 max-sm:mt-1 max-sm:block sm:text-xl"><ChuHan>{phuChu[t.chi]}</ChuHan></span>}</span>
             <span className="mt-1.5 text-[0.7rem] text-[var(--ls-mo)]">
               {en && CHI_EN[t.chi] ? `${CHI_EN[t.chi]} · ` : ""}{ten("hanh", hz(t.chi))}{m?.khong_vong.ngay.includes(t.chi) && i !== 2 ? <b className="ml-1 rounded bg-[var(--ls-tt-nen)] px-1 text-[var(--ls-tt-chu)]" title={c("kv.title")}>{c("kv")}</b> : null}
             </span>
           </span>
         ))}
       </Hang>
-      <Hang ten={c("hang.tang_can")} lop={dong} nhan={nhan}>
+      <Hang dao={dao} ten={c("hang.tang_can")} lop={dong} nhan={nhan}>
         {ls.tang_can.map((x, i) => (
           <span key={i} className="flex flex-col items-center gap-0.5">
             {x.map((c, k) => (
@@ -77,16 +79,16 @@ export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
       </Hang>
       {m && (
         <>
-          <Hang ten={c("hang.nap_am")} lop={dong} nhan={nhan}>
+          <Hang dao={dao} ten={c("hang.nap_am")} lop={dong} nhan={nhan}>
             {m.nap_am.map((n, i) => <span key={i} className="text-xs sm:text-sm" style={{ color: mau(n.hanh) }}>{ten("nap_am", n.ten)}</span>)}
           </Hang>
-          <Hang ten={c("hang.tinh_van")} goiY={c("hang.tinh_van_goi_y")} lop={dong} nhan={nhan}>
+          <Hang dao={dao} ten={c("hang.tinh_van")} goiY={c("hang.tinh_van_goi_y")} lop={dong} nhan={nhan}>
             {m.truong_sinh.map((s, i) => <span key={i} className="text-xs sm:text-sm">{ten("truong_sinh", s)}</span>)}
           </Hang>
-          <Hang ten={c("hang.tu_toa")} goiY={c("hang.tu_toa_goi_y")} lop={dong} nhan={nhan}>
+          <Hang dao={dao} ten={c("hang.tu_toa")} goiY={c("hang.tu_toa_goi_y")} lop={dong} nhan={nhan}>
             {m.tu_toa.map((s, i) => <span key={i} className="text-xs text-[var(--ls-mo)] sm:text-sm">{ten("truong_sinh", s)}</span>)}
           </Hang>
-          <Hang ten={c("hang.than_sat")} lop={dong} nhan={nhan} canTren>
+          <Hang dao={dao} ten={c("hang.than_sat")} lop={dong} nhan={nhan} canTren>
             {[0, 1, 2, 3].map((i) => (
               <span key={i} className="flex flex-wrap justify-center gap-1">
                 {m.than_sat.filter((t) => t.tru.includes(i)).map((t) => (
@@ -102,13 +104,13 @@ export function BangTuTru({ ls }: { ls: LaSoBatTu }) {
   );
 }
 
-function Hang({ ten, goiY, children, lop, nhan, dam, canTren }: {
-  ten: string; goiY?: string; children: React.ReactNode; lop: string; nhan: string; dam?: boolean; canTren?: boolean;
+function Hang({ ten, goiY, children, lop, nhan, dam, canTren, dao }: {
+  dao: boolean; ten: string; goiY?: string; children: React.ReactNode; lop: string; nhan: string; dam?: boolean; canTren?: boolean;
 }) {
   return (
     <div role="row" className={cn(lop, "border-t border-[var(--ls-vien)] text-center", dam ? "py-3" : "py-2", canTren && "items-start")}>
       <span role="rowheader" className={cn(nhan, "text-left")} title={goiY}>{ten}</span>
-      {Array.isArray(children) ? children.map((c, i) => <span key={i} role="cell" className="min-w-0">{c}</span>) : children}
+      {Array.isArray(children) ? (dao ? [...children].reverse() : children).map((c, i) => <span key={i} role="cell" className="min-w-0">{c}</span>) : children}
     </div>
   );
 }
@@ -353,7 +355,7 @@ export function DaiVanLuuNien({ ls, ln, namXem, setNamXem }: {
             <ol className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
               {ln.luu_nguyet.map((t) => (
                 <li key={t.thang} className="rounded-xl border border-[var(--ls-vien)] bg-[var(--ls-o)] px-2 py-1.5 text-center">
-                  <p className="text-[0.65rem] text-[var(--ls-mo)]">{cb("ln.thang", { so: String(t.thang) })}</p>
+                  <p className="text-[0.65rem] text-[var(--ls-mo)]">{cb("ln.thang", { so: String(t.thang), chi: ten("chi", t.chi) })}</p>
                   <p className="font-serif text-lg leading-tight"><span style={{ color: mau(hc(t.can)) }}>{ten("can", t.can)}</span> <span style={{ color: mau(hz(t.chi)) }}>{ten("chi", t.chi)}</span></p>
                   <p className="text-[0.65rem] text-[var(--ls-chu)]">{ten("thap_than", t.thap_than)}</p>
                 </li>

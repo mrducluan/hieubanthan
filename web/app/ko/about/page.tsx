@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DuongDanKo } from "@/components/ko/Chung";
-import { GOC_KO, ldDuongDanKo, metaKo } from "@/lib/ko/goc";
+import { DuongDanBan } from "@/components/ban/Chung";
+import { TD } from "@/lib/ban/ko";
+import { BAN, GOC_KO, ldDuongDanKo, metaKo } from "@/lib/ko/goc";
 import { vanHanh } from "@/lib/van-hanh";
 
 const D = `${GOC_KO}/about`, CAP = [{ ten: "소개", duong: D }];
@@ -12,7 +13,7 @@ export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <JsonLd data={ldDuongDanKo(CAP)} />
-      <DuongDanKo cap={CAP} />
+      <DuongDanBan td={TD} goc={BAN} cap={CAP} />
       <h1 className="text-3xl">Hieuban을 소개해요</h1>
       <p>Hieuban은 베트남에서 만든 사이트로, 명리로 나를 알아보는 곳이에요. 한국어판은 아직 시험 단계라 사주만 볼 수 있고, 읽는 분들의 의견을 들으며 조금씩 채워 갈 생각이에요.</p>
       <h2 className="pt-4 text-xl">사주는 이렇게 계산해요</h2>

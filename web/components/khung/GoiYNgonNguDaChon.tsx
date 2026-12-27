@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
 import { KHOA_NGON_NGU } from "./NutDoiNgonNgu";
-import { CoAnh } from "./DoiNgonNgu";
+import { Co } from "./DoiNgonNgu";
 
 const KHOA_AN = "hbt.goi_y_ngon_ngu.an";
 
@@ -28,7 +28,7 @@ export function GoiYNgonNguDaChon({ href }: { href: string }) {
   return (
     <div role="region" aria-label="English edition" lang="en" data-testid="goi-y-ngon-ngu-nho"
       className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full border border-gold/40 bg-surface/95 py-1.5 pl-3 pr-1.5 text-sm text-fg shadow-lg backdrop-blur lg:bottom-6">
-      <CoAnh />
+      <Co ma="en" />
       <a href={href} hrefLang="en" className="font-medium text-gold underline-offset-4 hover:underline"
         onClick={() => { try { localStorage.setItem(KHOA_NGON_NGU, "en"); } catch { /* bỏ qua */ } ghi("chart_interacted", { kind: "goi_y_ngon_ngu_nho_bam" }); }}>Continue in English →</a>
       <button type="button" onClick={dong} aria-label="Dismiss" className="grid size-8 shrink-0 place-items-center rounded-full text-fg-muted hover:bg-bg-2 hover:text-fg">

@@ -71,7 +71,7 @@ function dongSaoCot(c: CungT, phai: PhaiDoSang, tc: ChuLS): { trai: DongSao[]; p
     (g === "sat" ? phaiCot : trai).push(d);
   }
   const daCo = new Set(c.phu_tinh.map((s) => s.ten));
-  const phu = [c.bac_si, c.tue_tien, ...c.tap_dieu.filter((t) => !AN_TAP_DIEU.has(t))];
+  const phu = [c.bac_si, c.tue_tien, ...c.tap_dieu.filter((t) => tc.ban || !AN_TAP_DIEU.has(t))];
   for (const t of phu) {
     if (daCo.has(t)) continue;   // iztro có sao trùng tên giữa vòng Thái tuế và tạp diệu (vd Thiên Đức)
     daCo.add(t);
@@ -94,8 +94,10 @@ const GON = "ls-gon max-sm:group-data-[gon=1]/ls:inline group-data-[noi=1]/ls:in
 const CO_GON = 27;          // cỡ chữ lớp gọn (đơn vị viewBox) — 1000 đơn vị ≈ 343px ở màn 375px → ~9.3px (390px: 9.7px)
 const RONG_GON = 226;       // bề rộng tối đa một dòng trong ô (W − lề)
 /** Ép dòng gọn không tràn ô: ước bề rộng theo số ký tự; dài quá thì textLength co lại vừa RONG_GON. */
+/** Số "ký tự Latin" tương đương để ước bề rộng: chữ Hán / Hangul rộng gần gấp đôi. */
+const dai = (s: string) => { let n = 0; for (const k of s) n += k >= "\u2e80" ? 1.8 : 1; return n; };
 function vuaO(chu: string, co: number, rong = RONG_GON): { textLength?: number; lengthAdjust?: "spacingAndGlyphs" } {
-  return chu.length * co * 0.56 > rong ? { textLength: rong, lengthAdjust: "spacingAndGlyphs" } : {};
+  return dai(chu) * co * 0.56 > rong ? { textLength: rong, lengthAdjust: "spacingAndGlyphs" } : {};
 }
 
 // TV-HOA-HAN — huy hiệu tứ hoá của lớp hạn (đại hạn "ĐH" / năm xem "Năm"): khung VIỀN ĐỨT, chữ màu theo hoá — khác hẳn
@@ -110,7 +112,7 @@ const nhanLop = (b: HoaHan, t: ChuLS) => t.c(b.lop === "dh" ? "ls.huy_dh" : "ls.
 const chuHuy = (b: HoaHan, coSao: boolean, t: ChuLS) => `${t.hoa(TEN_HOA_MA[b.hoa])}${coSao ? ` · ${t.ten("sao", b.sao)}` : ""}`;
 /** Bề rộng ước của một huy hiệu (đơn vị viewBox) — như vuaO: theo số ký tự. */
 function rongHuy(b: HoaHan, co: number, coSao: boolean, t: ChuLS): number {
-  return (nhanLop(b, t).length + 1 + chuHuy(b, coSao, t).length) * co * 0.58 + co;
+  return (dai(nhanLop(b, t)) + 1 + dai(chuHuy(b, coSao, t))) * co * 0.58 + co;
 }
 function HuyHan({ b, x, y, co = CO_HUY, coSao = false, t }: { b: HoaHan; x: number; y: number; co?: number; coSao?: boolean; t: ChuLS }) {
   const w = rongHuy(b, co, coSao, t);
@@ -197,7 +199,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
         <rect x={W + 6} y={H + 6} width={2 * W - 12} height={2 * H - 12} rx={12} fill="var(--ls-giua)" stroke="var(--ls-vien)" />
         <BatQuai cx={2 * W} cy={2 * H + 18} r={205} />
         <text x={3 * W - 20} y={H + 200} fill="var(--ls-han)" fontSize={30}
-          lang="zh-Hant" style={{ fontFamily: PHONG_HAN, writingMode: "vertical-rl", letterSpacing: "0.3em" }}>紫微斗數</text>
+          lang="zh-Hant" style={{ fontFamily: PHONG_HAN, writingMode: "vertical-rl", letterSpacing: "0.3em" }}>{t.c("ls.trang_tri")}</text>
         {/* Tam phương tứ chính */}
         <motion.polygon key={`th-${dangXem}`} points={duongTamHop.map((p) => p.join(",")).join(" ")}
           fill="var(--ls-nhan-nen)" stroke="var(--ls-nhan)" strokeOpacity={0.55} strokeWidth={1.4} strokeLinejoin="round"
@@ -205,7 +207,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
         <motion.line key={`x-${dangXem}`} x1={x0} y1={y0} x2={xx} y2={yx} stroke="var(--ls-sat)" strokeOpacity={0.6} strokeWidth={1.3}
           strokeDasharray="6 6" initial={giam ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45 }} />
       </g>
-      <ThongTinGiua ls={ls} vanHan={vanHan} ten={ten} gioSinh={gioSinh} tru={tru} cungThan={cungThan} t={t} />
+      <ThongTinGiua coQr={Boolean(qrDuong)} ls={ls} vanHan={vanHan} ten={ten} gioSinh={gioSinh} tru={tru} cungThan={cungThan} t={t} />
       {qrDuong && <GocQr duong={qrDuong} />}
 
       {/* ---------- 12 cung ---------- */}
@@ -226,7 +228,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
           const d = doSang(s, phaiDoSang, true);
           const tat = t.tat(d);
           const huy = hhCung.filter((b) => b.chinh_tinh && b.sao === s.ten);
-          const rongSao = t.ten("sao", s.ten).length * 19 * 0.56 + (tat ? 4 * 14 * 0.56 : 0);
+          const rongSao = dai(t.ten("sao", s.ten)) * 19 * 0.56 + (tat ? (3 + dai(tat)) * 14 * 0.56 : 0);
           // Hai huy hiệu (ĐH + Năm) không vừa cạnh tên sao ở cỡ thường → thử cỡ nhỏ trước khi xuống dòng.
           const rongDs = (co: number) => huy.reduce((a, b) => a + rongHuy(b, co, false, t) + 5, 0);
           const coHuy = huy.length && rongSao + 6 + rongDs(CO_HUY) > RONG_GON ? CO_HUY_NHO : CO_HUY;
@@ -257,7 +259,7 @@ export const LaSoTuVi = forwardRef<SVGSVGElement, Props>(function LaSoTuVi(
         const tsHien = t.ten("truong_sinh", c.truong_sinh);
         // Đáy ô: "ĐH.<cung>" trái · vòng Trường sinh giữa · "L.<cung>" phải. Ước bề rộng (như vuaO); không vừa một hàng thì
         // Trường sinh dời sang khoảng trống còn lại, vẫn không vừa → lên một dòng riêng ngay trên (sao lưu lên thêm một dòng).
-        const rongChu = (t: string, co: number) => t.length * co * 0.6;
+        const rongChu = (t: string, co: number) => dai(t) * co * 0.6;
         const bienTrai = tenDh ? 16 + rongChu(`${tienDh}${tenDh}`, 11.5) + 8 : 16;
         const bienPhai = tenLn ? W - 16 - rongChu(`${tienLn}${tenLn}`, 11.5) - 8 : W - 16;
         const rongTs = rongChu(tsHien, 14);
@@ -455,15 +457,17 @@ function TuanTriet({ tt, chiSo, t }: { tt: { tuan: string[]; triet: string[] }; 
   );
 }
 
-function ThongTinGiua({ ls, vanHan, ten, gioSinh, tru, cungThan, t }: {
+function ThongTinGiua({ ls, vanHan, ten, gioSinh, tru, cungThan, t, coQr }: {
+  coQr: boolean;
   ls: LaSoOutputT; vanHan?: VanHanOutputT | null; ten?: string | null; gioSinh?: string | null; tru: string[]; cungThan?: string; t: ChuLS;
 }) {
   const [y, m, d] = ls.duong_lich_goc.split("-");
   const al = ls.am_lich;
   // [khoá chữ nhãn, giá trị] — dòng "Bản mệnh" và "Cục" in đậm (so theo khoá, không theo chữ).
   const dong: [string, string][] = [
-    ["ls.duong_lich", `${t.en ? dinhNgay(ls.duong_lich_goc, "en", "ngan") : `${d}/${m}/${y}`}${gioSinh ? ` · ${gioSinh}` : ""}`],
-    ["ls.am_lich", `${t.en ? ngayAmEn(al) : `${al.ngay}/${al.thang}${al.nhuan ? t.c("ls.nhuan") : ""}/${al.nam}`} · ${ls.gio}`],
+    ["ls.duong_lich", `${t.en ? dinhNgay(ls.duong_lich_goc, t.ban ? t.ma : "en", "ngan") : `${d}/${m}/${y}`}${gioSinh ? ` · ${gioSinh}` : ""}`],
+    ["ls.am_lich", t.ban ? t.c("ls.am_lich_chu", { nam: String(al.nam), nhuan: al.nhuan ? t.c("ls.nhuan") : "", thang: String(al.thang), ngay: String(al.ngay), gio: ls.gio })
+      : `${t.en ? ngayAmEn(al) : `${al.ngay}/${al.thang}${al.nhuan ? t.c("ls.nhuan") : ""}/${al.nam}`} · ${ls.gio}`],
   ];
   if (ls.am_duong) dong.push(["ls.am_duong", t.c("ls.am_duong_ly", { nhan: ls.am_duong.nhan, ly: ls.am_duong.ly })]);
   if (ls.menh_nap_am) dong.push(["ls.ban_menh", t.ten("nap_am", ls.menh_nap_am.ten)]);
@@ -504,9 +508,9 @@ function ThongTinGiua({ ls, vanHan, ten, gioSinh, tru, cungThan, t }: {
         </g>
       ))}
       {/* EN-ALL: chú giải chữ viết tắt độ sáng (bản Anh dùng chữ đầu pinyin, người đọc chưa quen) — cả hai giao diện. */}
-      {t.en && <g data-testid="chu-giai-do-sang" fontSize={12.5} fill="var(--ls-mo)" textAnchor="middle">
-        <text x={2 * W} y={3 * H - 40} {...vuaO(t.c("ls.chu_giai_ds_1"), 12.5, 2 * W - 40)}>{t.c("ls.chu_giai_ds_1")}</text>
-        <text x={2 * W} y={3 * H - 22} {...vuaO(t.c("ls.chu_giai_ds_2"), 12.5, 2 * W - 40)}>{t.c("ls.chu_giai_ds_2")}</text>
+      {t.en && <g data-testid="chu-giai-do-sang" fontSize={12.5} fill="var(--ls-mo)" textAnchor={coQr ? "start" : "middle"}>
+        {/* Có mã QR ở đáy (cạnh phải) + tên miền (bên trái) → chú giải nằm ngay trên tên miền, chỉ rộng tới mép mã QR. */}
+        {[1, 2].map((k) => <text key={k} x={coQr ? x0 : 2 * W} y={coQr ? 3 * H - 99 + k * 15 : 3 * H - 58 + k * 18} {...vuaO(t.c(`ls.chu_giai_ds_${k}`), 12.5, coQr ? 2 * W - 80 - QR_CANH : 2 * W - 40)}>{t.c(`ls.chu_giai_ds_${k}`)}</text>)}
       </g>}
       </g>
     </g>

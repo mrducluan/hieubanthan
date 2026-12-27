@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CHU_KHUNG } from "@/lib/khung-en";
+import { useChuKhung } from "./chu-khung";
 
 export type CheDoChuDe = "system" | "light" | "dark";
 export type ChuDeThuc = "light" | "dark";
@@ -51,7 +51,7 @@ function apDungChuDe(cheDo: CheDoChuDe): ChuDeThuc {
   return thuc;
 }
 
-export function NutDoiChuDe({ className, en = false }: { className?: string; en?: boolean }) {
+export function NutDoiChuDe({ className }: { className?: string }) {
   const [thuc, setThuc] = useState<ChuDeThuc>("dark");
   const [daGan, setDaGan] = useState(false);
 
@@ -82,7 +82,7 @@ export function NutDoiChuDe({ className, en = false }: { className?: string; en?
     setThuc(apDungChuDe(tiep));
   };
 
-  const k = CHU_KHUNG[en ? "en" : "vi"];
+  const k = useChuKhung();
   const nhan = thuc === "dark" ? k.sang_nen_sang : k.sang_nen_toi;
 
   return (

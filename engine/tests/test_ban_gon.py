@@ -129,7 +129,9 @@ def test_hai_cong_cu_khong_lot_chu_viet_tren_nhieu_la():
         for mon in ("tu-vi", "bat-tu"):
             r = C.post(f"/v1/ban-gon/zh-hant/{mon}", json=v)
             assert r.status_code == 200, (v, r.text)
-            for k, s in _chu(r.json()):
+            b = r.json()
+            b.pop("la_so"), b.pop("luu_nien", None)          # mã Việt có chủ đích: test_la_so_day_du_moi_ma_co_ten
+            for k, s in _chu(b):
                 assert k in KHOA_MA or k == "chi" and mon == "tu-vi" or not re.search(r"[A-Za-zÀ-ỹ{}]", s), (v, k, s)
 
 
@@ -157,7 +159,7 @@ def test_bat_tu_khop_tay():
 def test_gio_mua_he_dai_loan_duoc_tru():
     # Đài Loan có giờ mùa hè năm 1975 (tháng 4 → 9): 07:20 theo đồng hồ là 06:20 → giờ Mão, không phải giờ Thìn.
     b = C.post("/v1/ban-gon/zh-hant/bat-tu", json=_lam("1975-07-01", "07:20")).json()
-    assert b["tru"][3]["chi"] == "卯" and any("夏令" in g for g in b["ghi_chu"])
+    assert b["tru"][3]["chi"] == "卯" and any("日光節約時間" in g for g in b["ghi_chu"])
 
 
 def test_loi_theo_nam_khong_noi_nam_nay():
@@ -252,12 +254,16 @@ def test_cach_ghep_bai_khong_lo_khuon():
         assert "偏寒或偏熱" not in s and "{" not in "".join(y for y in re.findall(r'"([^"]*)"', s)), vao
         assert len({x["slug"] for x in b["noi_bat"]}) == len(b["noi_bat"]) and len(b["viec"]) <= 2
         for c in t["cung"]:
-            assert bool(c["hai_sao"]) == (len(c["sao"]) == 2 and not c["an"]) or b["nguoi"]["ma"] != "ban_than"
+            assert not c["hai_sao"] or (len(c["sao"]) == 2 and not c["an"])
             for x in c["sao"]:
                 assert not (c["muon"] and x["sang_loi"])
                 if x["sang_loi"]:
                     assert (x["sang"] in ("廟", "旺")) == ("比較容易發揮" in x["sang_loi"])
             assert all(p["loi"] for p in c["phu_tinh"])
+        # UI-5: câu giải thích chung (hai sao, độ sáng) nói MỘT lần cả lá số, không lặp ở từng cung.
+        hs, sl = [c["hai_sao"] for c in t["cung"] if c["hai_sao"]], [x["sang_loi"] for c in t["cung"] for x in c["sao"] if x["sang_loi"]]
+        assert len(hs) == len(set(hs)) and len(sl) <= 2 and len({"比較容易發揮" in x for x in sl}) == len(sl), vao
+        assert b["nguoi"]["ma"] != "ban_than" or bool([1 for c in t["cung"] if len(c["sao"]) == 2 and not c["an"]]) == bool(hs)
         thay |= {k for k in ("偏寒，", "偏熱，") if k in s} | {"trung" for n in t["nam"] if n["trung"]}
     assert thay == {"偏寒，", "偏熱，", "trung"}
 
@@ -295,3 +301,45 @@ def test_thap_than_dong_hang_neu_du():
             dem[x] = dem.get(x, 0) + 1
     dau = {k for k, n in dem.items() if n == max(dem.values())}
     assert len(dau) > 1 and dau <= {x["ten"] for x in b["noi_bat"]} and all("並列" in x["tieu_de"] for x in b["noi_bat"] if x["ten"] in dau)
+
+
+_KHONG_TEN = {"mo_ta", "tu_tru", "gio", "nhan", "ly", "y", "can_chi_nam_xem", "duong_lich_goc", "gioi_tinh", "loai", "hoa"}
+
+
+@pytest.mark.parametrize("ma", MA)
+def test_la_so_day_du_moi_ma_co_ten(ma):
+    """UI-5 — web vẽ lá số bằng component của bản Việt / Anh: mọi mã Việt trong `la_so` phải có tên ở `ten_hien`; chuỗi còn lại sạch chữ Việt."""
+    rd = random.Random(5)
+    noi = [n["ma"] for n in kho.doc(ma, "chung")["noi_sinh"]]
+    viet = re.compile(r"[A-Za-zÀ-ỹĐđ]")
+    ten = kho.muc(ma, "la_so")
+    assert not [v for b in ten.values() for v in b.values() if viet.search(v)]
+    co = {k for b in ten.values() for k in b}
+
+    def _soat(x: dict) -> None:
+        x = {k: v for k, v in x.items() if k != "ten_hien"}
+        for k, s in _chu(x):
+            if k in _KHONG_TEN:
+                assert k in {"loai", "hoa", "gioi_tinh"} or not viet.search(s), (k, s)
+            else:
+                assert s in co, (k, s)
+        for d in (x.get("ngu_hanh", {}).get("diem", {}), x.get("mo_rong", {}).get("vai_tro_hanh", {})):
+            assert set(d) <= co
+    for _ in range(60):
+        d = dt.date(1925, 1, 1) + dt.timedelta(days=rd.randrange(36_900))
+        v = _lam(d.isoformat(), f"{rd.randrange(24):02d}:{rd.randrange(60):02d}", rd.choice(["nam", "nu"]), rd.choice(noi))
+        b = C.post(f"/v1/ban-gon/{ma}/bat-tu", json=v).json()
+        _soat(b["la_so"]), _soat(b["luu_nien"])
+        nam = d.year + rd.randrange(80)
+        if nam <= 2100:
+            _soat(C.post(f"/v1/ban-gon/{ma}/bat-tu/nam/{nam}", json=v).json())
+        if "sao" in kho.cum(ma):
+            _soat(C.post(f"/v1/ban-gon/{ma}/tu-vi", json=v).json()["la_so"])
+            if nam <= 2100:
+                _soat(C.post(f"/v1/ban-gon/{ma}/tu-vi/nam/{nam}", json=v).json())
+
+
+def test_theo_nam_ngoai_khoang_bao_loi():
+    for mon in ("bat-tu", "tu-vi"):
+        assert C.post(f"/v1/ban-gon/zh-hant/{mon}/nam/1980", json=_lam()).status_code == 422
+    assert C.post("/v1/ban-gon/ko/tu-vi/nam/2030", json=_lam(noi="kr-seoul")).status_code == 404

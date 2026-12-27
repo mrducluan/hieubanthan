@@ -1,9 +1,10 @@
 // ZH-1 — bản thử phồn thể (/zh-hant): đường dẫn, metadata, gọi engine. Tách hẳn khỏi khung Việt / Anh — bỏ bản thử = xoá app/zh-hant,
-// components/zh, lib/zh. Kho lời ở engine `kb/data/ban_gon/zh-hant` (máy soạn, máy đọc như người Đài Loan và duyệt theo uỷ quyền của chủ dự án — ZH-2).
+// lib/zh, lib/ban/zh-hant.ts. Kho lời ở engine `kb/data/ban_gon/zh-hant` (máy soạn, máy đọc như người Đài Loan và duyệt theo uỷ quyền của chủ dự án — ZH-2).
 //
 // CÔNG TẮC INDEX (ZH-2): mặc định cho Google index + khai sitemap + hreflang. Đặt env máy chủ ZH_HANT_INDEX=0 rồi Redeploy → mọi trang
 // noindex, sitemap 404 (mở bằng link vẫn xem được).
 import type { Metadata } from "next";
+import type { BanGoc, ChuCongCu } from "@/lib/ban/kieu";
 import { siteUrl, urlDayDu } from "@/lib/seo";
 import { nhomBanGon } from "@/lib/zh/cong-tac";
 import { duocIndexZhHant as duocIndexZh } from "@/lib/zh/cong-tac";
@@ -24,7 +25,7 @@ export const CUM_ZH: Record<MaCum, { mang: "ziwei" | "bazi"; doan: string; ten: 
     dan: "同一顆星，落在不同宮位，說的是生活裡不同的事。從你最想知道的那個宮開始看。" },
   thap_than: { mang: "bazi", doan: "ten-gods", ten: "十神", tieuDe: "八字十神是什麼？正財偏財、正官七殺一次看懂",
     h1: "八字的十神怎麼看？", moTa: "比肩、劫財、食神、傷官、偏財、正財、七殺、正官、偏印、正印：十神怎麼推算、代表什麼，太多或沒有時怎麼看。",
-    dan: "十神是其他天干地支與日主之間的關係，說的是你怎麼跟人、錢、規矩和學問相處。" },
+    dan: "十神是其他天干地支與日主之間的關係，說的是你跟人相處、用錢、面對規矩和學習的方式。" },
   nhat_chu: { mang: "bazi", doan: "day-masters", ten: "十天干日主", tieuDe: "八字日主個性：甲木到癸水十種日主",
     h1: "你的日主是哪一個天干？", moTa: "日主就是出生那天的天干。甲木、乙木、丙火到癸水，十種日主的個性、工作方式、相處模式與四季出生的差別。",
     dan: "日主代表你自己。先用排盤查出日主，再回來看對應的那一頁。" },
@@ -53,3 +54,8 @@ export function ldDuongDanZh(cap: { ten: string; duong: string }[]) {
 }
 export const ldHoiDap = (ds: { hoi: string; dap: string }[]) => ({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "zh-Hant",
   mainEntity: ds.map((x) => ({ "@type": "Question", name: x.hoi, acceptedAnswer: { "@type": "Answer", text: x.dap } })) });
+
+/** UI-5 — đường dẫn dạng dữ liệu cho các component dùng chung của ba bản (components/ban). */
+export const BAN: BanGoc = { ma: "zh-hant", goc: GOC_ZH, cum: Object.fromEntries((Object.keys(CUM_ZH) as MaCum[]).map((k) => [k, { ten: CUM_ZH[k].ten, dan: CUM_ZH[k].dan, duong: duongCum(k) }])) };
+/** JSON-LD dịch vụ của trang công cụ. */
+export const ldDichVu = (c: Pick<ChuCongCu, "dichVu" | "duong" | "moTa">) => ({ "@context": "https://schema.org", "@type": "Service", name: c.dichVu, serviceType: c.dichVu, inLanguage: "zh-Hant", url: urlDayDu(c.duong), description: c.moTa, isAccessibleForFree: true, provider: { "@type": "Organization", name: "Hieuban", url: urlDayDu("/") } });

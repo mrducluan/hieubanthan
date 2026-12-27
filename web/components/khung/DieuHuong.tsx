@@ -19,15 +19,15 @@ import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
 import { useDuongKhung } from "./DuongKhung";
 import { NutChonNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
-import { CHU_KHUNG } from "@/lib/khung-en";
+import { useChuKhung } from "./chu-khung";
 import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
 /** Đường dẫn đang mở để so khớp mục menu: bản Việt nguyên đường dẫn (`useDuongKhung()`); bản Anh đổi về URL Anh (mục menu bản Anh đã là
  *  URL Anh; trang Việt được rewrite cũng về đúng URL Anh của nó). */
 export function useDuongSo(): string {
   const path = useDuongKhung();
-  const { ngonNgu } = useNgonNgu();
-  return ngonNgu === "en" ? duongEnDeSo(path) : path;
+  const { ngonNgu, ban } = useNgonNgu();
+  return ngonNgu === "en" && !ban ? duongEnDeSo(path) : path;
 }
 
 export const ICON_MENU: Record<BieuTuong, LucideIcon> = {
@@ -58,7 +58,7 @@ function MucCoCon({ m, on, i }: { m: MucMenu; on: boolean; i: number }) {
     return () => { document.removeEventListener("pointerdown", ngoai); document.removeEventListener("keydown", esc); };
   }, [mo]);
   const id = `menu-con-${i}`;
-  const k = CHU_KHUNG[useNgonNgu().ngonNgu];
+  const k = useChuKhung();
   return (
     <div ref={goc} className="relative" onMouseEnter={() => setRe(true)} onMouseLeave={() => setRe(false)}
       onBlur={(e) => { if (!goc.current?.contains(e.relatedTarget as Node | null)) setMo(false); }}>
@@ -94,8 +94,7 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
   const [mo, setMo] = useState(false);
   const path = usePathname();
   const so = useDuongSo();
-  const { ngonNgu } = useNgonNgu();
-  const k = CHU_KHUNG[ngonNgu];
+  const k = useChuKhung();
   useEffect(() => setMo(false), [path]);
   return (
     <>
@@ -109,7 +108,7 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
           <div className="mb-3 border-b border-line pb-2" data-testid="menu-tien-ich">
             <div className="flex min-h-12 items-center justify-between gap-3">
               <span className="text-sm text-fg-muted">{k.menu_giao_dien}</span>
-              <NutDoiChuDe en={ngonNgu === "en"} />
+              <NutDoiChuDe />
             </div>
           </div>
           <nav aria-label={k.menu_day_du} data-testid="menu-di-dong">
@@ -150,14 +149,14 @@ function MenuDiDong({ muc }: { muc: MucMenu[] }) {
 export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[]; banViet?: { cho: string; ve: string } }) {
   const so = useDuongSo();
   const hien = useDuongKhung();
-  const { ngonNgu } = useNgonNgu();
-  const k = CHU_KHUNG[ngonNgu];
+  const { ngonNgu, ban } = useNgonNgu();
+  const k = useChuKhung();
   const sang = mucDangO(so, muc);
   const hrefNgonNgu = ngonNgu === "en" ? (banViet?.cho === hien ? banViet.ve : laDuongEn(hien) ? banVietCuaTrang(hien) : hien) : banAnhAnToan(hien);
   return (
     <header data-thanh-dau className="glass-chrome vach-sang sticky top-0 z-40 border-b">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6">
-        <Link href={ngonNgu === "en" ? "/en" : "/"} className="group flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5 lg:shrink-0" aria-label={k.ve_trang_chu}>
+        <Link href={ban?.goc ?? (ngonNgu === "en" ? "/en" : "/")} className="group flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5 lg:shrink-0" aria-label={k.ve_trang_chu}>
           <Logo className="h-7 w-auto transition-transform duration-500 group-hover:scale-105" />
           <span className="whitespace-nowrap font-serif text-xl tracking-tight">{k.ten_site}</span>
         </Link>
@@ -181,9 +180,9 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {/* ZH-2: một nút biểu tượng ngôn ngữ, bấm mở bảng chọn; đích = trang tương đương. */}
-          <NutChonNgonNgu dang={ngonNgu} href={hrefNgonNgu} />
+          <NutChonNgonNgu dang={ban?.ma ?? ngonNgu} href={ban ? undefined : hrefNgonNgu} />
           {/* Sáng/tối: từ lg ở thanh trên; hẹp hơn thì nằm trong bảng menu. */}
-          <NutDoiChuDe en={ngonNgu === "en"} className="max-lg:hidden" />
+          <NutDoiChuDe className="max-lg:hidden" />
           <MenuDiDong muc={muc} />
         </div>
       </div>
@@ -193,7 +192,7 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
 
 export function TabDuoi({ muc = MENU_DAU_DU_PHONG }: { muc?: MucMenu[] }) {
   const path = useDuongSo();
-  const k = CHU_KHUNG[useNgonNgu().ngonNgu];
+  const k = useChuKhung();
   const tab = muc.filter((m) => m.di_dong).slice(0, 5);
   const sang = mucDangO(path, tab);
   if (!tab.length) return null;

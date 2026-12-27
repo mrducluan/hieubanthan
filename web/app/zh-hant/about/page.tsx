@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DuongDanZh } from "@/components/zh/Chung";
-import { GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh/goc";
+import { DuongDanBan } from "@/components/ban/Chung";
+import { TD } from "@/lib/ban/zh-hant";
+import { BAN, GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh/goc";
 import { vanHanh } from "@/lib/van-hanh";
 
 const D = `${GOC_ZH}/about`;
@@ -12,11 +13,11 @@ export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <JsonLd data={ldDuongDanZh([{ ten: "關於我們", duong: D }])} />
-      <DuongDanZh cap={[{ ten: "關於我們", duong: D }]} />
+      <DuongDanBan td={TD} goc={BAN} cap={[{ ten: "關於我們", duong: D }]} />
       <h1 className="text-3xl">關於 Hieuban</h1>
       <p>Hieuban 是一個來自越南的命理與自我認識網站。中文版目前是試用版，只有紫微斗數和八字，內容會依讀者的意見慢慢補上。</p>
       <h2 className="pt-4 text-xl">命盤怎麼推算</h2>
-      <p>排盤由程式依固定規則計算，同樣的資料每次都得到同樣的結果。紫微斗數依農曆排星，四化照年干；八字以節氣交接的時刻換月，以立春換年，並依出生地的時區與夏令時間調整。</p>
+      <p>排盤由程式依固定規則計算，同樣的資料每次都得到同樣的結果。紫微斗數依農曆排星，四化照年干；八字以節氣交接的時刻換月，以立春換年，並依出生地的時區與日光節約時間調整。</p>
       <p>派別之間有不同排法的地方，例如子時換日、火星鈴星、閏月，結果頁會寫明我們用的是哪一種。</p>
       <h2 className="pt-4 text-xl">解說從哪裡來</h2>
       <p>解說由編輯部依傳統理論撰寫，初稿有電腦輔助，古籍原文取自《斗數骨髓賦》《三命通會》《滴天髓》等公版書。中文版還沒有請台灣的命理老師逐頁審訂，看到不對的地方，歡迎告訴我們。</p>

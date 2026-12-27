@@ -4,12 +4,14 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useDuongKhung } from "./DuongKhung";
 import { duongTheo, duongViDeSo, type NgonNgu } from "@/lib/duong-en";
+import type { BanPhu } from "@/lib/ban/kieu";
 
-interface GiaTri { ngonNgu: NgonNgu; ma: string }
+/** `ban`: bản dùng kho lời riêng (/zh-hant, /zh-hans, /ko — UI-5): `ngonNgu` = "en" (nhánh "không phải bản Việt"), `ma` = mã thật, chữ lấy ở lớp phủ. */
+interface GiaTri { ngonNgu: NgonNgu; ma: string; ban?: BanPhu }
 const NguCanh = createContext<GiaTri>({ ngonNgu: "vi", ma: "vi" });
 
-export function NgonNguProvider({ ngonNgu, ma, children }: GiaTri & { children: ReactNode }) {
-  const v = useMemo(() => ({ ngonNgu, ma }), [ngonNgu, ma]);
+export function NgonNguProvider({ ngonNgu, ma, ban, children }: GiaTri & { children: ReactNode }) {
+  const v = useMemo(() => ({ ngonNgu, ma, ban }), [ngonNgu, ma, ban]);
   return <NguCanh.Provider value={v}>{children}</NguCanh.Provider>;
 }
 
@@ -18,8 +20,8 @@ export const useNgonNgu = (): GiaTri => useContext(NguCanh);
 
 /** Hàm dựng link nội bộ theo ngôn ngữ trang: `const d = useDuong(); <Lien href={d("/bat-tu")}>`. */
 export function useDuong(): (duongVi: string, duoi?: string) => string {
-  const { ngonNgu } = useContext(NguCanh);
-  return (duongVi, duoi) => duongTheo(ngonNgu, duongVi, duoi);
+  const { ngonNgu, ban } = useContext(NguCanh);
+  return (duongVi, duoi) => ban ? ban.duong[duongVi] ?? ban.goc : duongTheo(ngonNgu, duongVi, duoi);
 }
 
 /** Đường dẫn Việt tương đương của trang đang mở — để so khớp menu / thanh mảng (bản Anh: URL "/en/…" hoặc trang Việt được

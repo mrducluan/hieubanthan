@@ -106,6 +106,7 @@ export const CHU_TU_VI_UI = {
   // ---------------------------------------------------------------- lá số SVG (LaSoTuVi.tsx)
   "ls.tieu_de": m(LS, "Lá số Tử vi {cua} — 12 cung", "Zi Wei Dou Shu chart {cua} — 12 palaces"),
   "ls.cua": m(LS, "của {ten}", "of {ten}"),
+  "ls.trang_tri": m(LS, "紫微斗數", "紫微斗數"),
   "ls.nhan_giua": m(LS, "LÁ SỐ TỬ VI", "ZI WEI DOU SHU"),
   "ls.than": m(LS, "THÂN", "BODY"),
   "ls.than_gon": m(LS, " · Thân", " · Body"),
@@ -132,6 +133,7 @@ export const CHU_TU_VI_UI = {
   "ls.aria_ln": m(LS, "năm xem", "year shown"),
   "ls.duong_lich": m(LS, "Dương lịch", "Solar date"),
   "ls.am_lich": m(LS, "Âm lịch", "Lunar date"),
+  "ls.am_lich_chu": m(LS, "{ngay}/{thang}{nhuan}/{nam} · {gio}", "{ngay}/{thang}{nhuan}/{nam} · {gio}"),
   "ls.nhuan": m(LS, " (nhuận)", " (leap)"),
   "ls.am_duong": m(LS, "Âm dương", "Yin-yang"),
   "ls.am_duong_ly": m(LS, "{nhan} · âm dương {ly} lý", "{nhan} · {ly}"),

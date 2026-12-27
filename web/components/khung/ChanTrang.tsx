@@ -21,6 +21,8 @@ import { Logo } from "./Logo";
 import { DoiNgonNguChan } from "./DoiNgonNgu";
 import { CAM_KET_CHAN_TRANG_EN, CHU_KHUNG, GIOI_THIEU_CHAN_TRANG_EN, MIEN_TRU_CHAN_TRANG_EN, cotChanTrangEn } from "@/lib/khung-en";
 import type { NgonNgu } from "@/lib/duong-en";
+import { chuKhungBan } from "@/lib/ban/chu-khung";
+import type { KhungBan } from "@/lib/ban/kieu";
 
 const BIEU_TUONG: Record<BieuTuongCamKet, LucideIcon> = {
   khien: ShieldCheck, may_chu: Server, lap_lanh: Sparkles, khoa: Lock, bat_tay: HeartHandshake, sach: BookOpen, can: Scale, la_ban: Compass,
@@ -40,17 +42,24 @@ export function ChanTrangEn({ banViet }: { banViet: string }) {
     chu={{ gioiThieu: GIOI_THIEU_CHAN_TRANG_EN, camKet: [...CAM_KET_CHAN_TRANG_EN], mienTru: MIEN_TRU_CHAN_TRANG_EN, nhanUngHo: null }} />;
 }
 
-export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: readonly CotChanTrang[]; chu?: ChuChanTrangCms | null; ngonNgu?: NgonNgu; banViet?: string }) {
+/** UI-5: chân trang của bản dùng kho lời riêng — cùng khung, chữ + link của bản. */
+export function ChanTrangBan({ kh }: { kh: KhungBan }) {
+  const c = kh.chanTrang, bt = ["khien", "may_chu", "lap_lanh"] as const;
+  return <KhungChanTrang cot={c.cot} ngonNgu="en" kh={kh}
+    chu={{ gioiThieu: c.gioiThieu, camKet: c.camKet.map((chu, i) => ({ chu, bieu_tuong: bt[i % 3]! })), mienTru: c.mienTru, nhanUngHo: null }} />;
+}
+
+export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet, kh }: { cot: readonly CotChanTrang[]; chu?: ChuChanTrangCms | null; ngonNgu?: NgonNgu; banViet?: string; kh?: KhungBan }) {
   const vh = vanHanh();
   const en = ngonNgu === "en";
-  const k = CHU_KHUNG[ngonNgu];
+  const k = kh ? chuKhungBan(kh.phu.k) : CHU_KHUNG[ngonNgu];
   const camKet = chu?.camKet ?? CAM_KET_CHAN_TRANG;
   const nam = new Date().getFullYear();
   return (
     <footer className="vach-sang mt-10 border-t border-line/60 bg-surface/55 pb-[calc(5.5rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:pb-10" data-testid="chan-trang">
       <div className="container grid gap-10 pt-10 lg:grid-cols-[1.2fr_2fr]">
         <div>
-          <Link href={en ? "/en" : "/"} className="inline-flex items-center gap-2.5" aria-label={k.ve_trang_chu}>
+          <Link href={kh?.phu.goc ?? (en ? "/en" : "/")} className="inline-flex items-center gap-2.5" aria-label={k.ve_trang_chu}>
             <Logo /><span className="font-serif text-xl tracking-tight">{k.ten_site}</span>
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-fg-muted" data-testid="chan-trang-gioi-thieu">
@@ -123,11 +132,11 @@ export function KhungChanTrang({ cot, chu, ngonNgu = "vi", banViet }: { cot: rea
           {en && coPaypal() && (
             <Link href="/en/support" data-testid="chan-trang-ung-ho"
               className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-3 py-1.5 text-[12px] font-medium text-gold hover:bg-gold/10">
-              <HeartHandshake className="size-3.5" aria-hidden /> Support Hieuban
+              <HeartHandshake className="size-3.5" aria-hidden /> {kh?.chanTrang.ungHo ?? "Support Hieuban"}
             </Link>
           )}
           {en ? <p>{k.ban_quyen(nam)} <NutTuyChonCookie /></p> : <p>© {nam} Hiểu Bản Thân (hieuban.com). Bảo lưu mọi quyền. <NutTuyChonCookie /></p>}
-          <DoiNgonNguChan ngonNgu={ngonNgu} banViet={banViet} />
+          <DoiNgonNguChan ngonNgu={ngonNgu} banViet={banViet} ban={kh?.phu.ma} />
         </div>
       </div>
       </div>

@@ -1,7 +1,7 @@
 // EN-ALL mục 3.1 — định dạng ngày, giờ, số, tiền, danh sách, số thứ tự, số nhiều theo ngôn ngữ bằng `Intl.*` có sẵn (không
 // thư viện). Bản Anh KHÔNG ghép "ngày/tháng/năm" thủ công: mọi ngày hiển thị đi qua đây. Thuần hàm (máy chủ + trình duyệt).
 // `ma` = mã ngôn ngữ trang ("vi", "en", "en-us", "en-gb"): "en" / "en-us" = Mỹ (November 10, 2026, 12 giờ), "en-gb" = Anh (10 November 2026, 24 giờ).
-const LOCALE: Record<string, string> = { vi: "vi-VN", en: "en-US", "en-us": "en-US", "en-gb": "en-GB" };
+const LOCALE: Record<string, string> = { vi: "vi-VN", en: "en-US", "en-us": "en-US", "en-gb": "en-GB", ko: "ko-KR", "zh-hant": "zh-TW", "zh-hans": "zh-SG" };
 export const localeCua = (ma: string) => LOCALE[ma.toLowerCase()] ?? (ma.toLowerCase().startsWith("en") ? "en-US" : "vi-VN");
 
 /** Ngày lịch (không múi giờ) từ "yyyy-mm-dd" | Date | {nam, thang, ngay} — dựng ở UTC để không lệch ngày theo máy. */

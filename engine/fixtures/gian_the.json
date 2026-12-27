@@ -1,6 +1,10 @@
 {
  "_ghi_chu": "ZH-3 — bảng sinh bản GIẢN THỂ từ bản phồn thể (scripts/sinh_gian_the.py). `cum` = cụm khác cách dùng (dài trước, ngắn sau), viết cho người Hoa ở Malaysia, Singapore, hải ngoại; `chu_tu` / `chu_den` = từng chữ (cùng vị trí); `sau` = sửa trên câu ĐÃ là giản thể theo năm lượt đọc của máy đóng vai người Malaysia, Singapore (dài trước); `cam_phon` = chữ không được còn trong bản giản thể. Bảng chữ rút từ OpenCC (Apache-2.0). Gặp chữ mới, script báo để thêm vào đây.",
  "cum": {
+  "鎖定個人的廣告": "针对个人的广告",
+  "收合": "收起",
+  "英文介面": "英文界面",
+  "心理師": "心理咨询师",
   "計畫": "计划",
   "企畫": "企划",
   "著名": "著名",
@@ -38,7 +42,7 @@
   "很機車": "很难搞",
   "主管": "上司",
   "日光節約時間（夏令時間）": "夏令时",
-  "夏令時間": "夏令时",
+  "夏令時間": "夏令时", "日光節約時間": "夏令时",
   "醫師": "医生",
   "健康檢查": "身体检查",
   "掛號": "看诊",

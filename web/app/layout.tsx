@@ -1,7 +1,7 @@
 import { DinhNghiaKim } from "@/components/minh-hoa/TrangTri";
 import { cache, Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cookies, headers } from "next/headers";
 import { GoiYTiengAnh } from "@/components/khung/GoiYTiengAnh";
 import { GoiYNgonNguDaChon } from "@/components/khung/GoiYNgonNguDaChon";
@@ -13,7 +13,9 @@ import { DangKyApp } from "@/components/khung/DangKyApp";
 import { CapNhatApp } from "@/components/khung/CapNhatApp";
 import { ThongBaoTrongApp } from "@/components/khung/ThongBaoTrongApp";
 import { GhiVaoTrang } from "@/components/khung/GhiVaoTrang";
-import { ChanTrang, ChanTrangEn } from "@/components/khung/ChanTrang";
+import { ChanTrang, ChanTrangBan, ChanTrangEn } from "@/components/khung/ChanTrang";
+import { RoiBan } from "@/components/ban/RoiBan";
+import { BAN } from "@/lib/ban";
 import { menuEn, tabDuoiEn } from "@/lib/khung-en";
 import { MENU_DAU_TRANG } from "@/lib/menu-dau-trang";
 import { namThoiGianToi } from "@/lib/nam";
@@ -135,11 +137,6 @@ async function TabDuoiEn() {
   return <TabDuoi muc={tabDuoiEn(await menuEnCoNam())} />;
 }
 
-/** Bản thử có khung riêng: mã ngôn ngữ của <html> và câu "tới nội dung". */
-const BAN_THU: Record<string, { lang: string; nhay: string }> = {
-  "zh-hant": { lang: "zh-Hant", nhay: "跳到內容" }, "zh-hans": { lang: "zh-Hans", nhay: "跳到内容" }, ko: { lang: "ko", nhay: "본문으로 가기" },
-};
-
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // CSP-2: nonce của lượt tải (proxy.ts) — đọc header cũng khiến mọi trang render động, bắt buộc để nonce khớp từng lượt.
   const hd = await headers();
@@ -149,19 +146,35 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // tiếng Anh (lib/khung-en.ts) và chỉ các mục đã có bản Anh. Chưa có ở bản Anh: chữ CMS (dải thông báo, menu CMS — chờ
   // localization ở GĐ 10), Sao / ví / hộp nạp (mục 6.1: chưa có cổng thanh toán quốc tế), mời cài app (manifest bản Việt).
   const maNn = hd.get("x-ngon-ngu") ?? "vi";
-  // ZH-1: bản phồn thể / giản thể có đầu trang, chân trang riêng ở app/zh-hant, app/zh-hans, app/ko; ở đây chỉ dựng <html> + đo lường (không Meta Pixel).
-  const thu = BAN_THU[maNn];
-  if (thu) {
+  // UI-5: bản dùng kho lời riêng (/zh-hant, /zh-hans, /ko) → CÙNG khung với bản Việt / Anh, chữ + mục lấy ở lib/ban/<bản>.ts. Phông: chữ Latin
+  // và số giữ phông của site, chữ Hán / Hàn dùng phông có sẵn trên máy (một bộ phông Hán nặng vài MB). Không Meta Pixel.
+  const kh = BAN[maNn]?.kh;
+  if (kh) {
+    const phong = { "--font-display": `${display.style.fontFamily}, ${kh.phong.tieuDe}`, "--font-body": `${body.style.fontFamily}, ${kh.phong.than}`, ...(kh.lang === "ko" ? { wordBreak: "keep-all" } : {}) } as CSSProperties;
     return (
-      <html lang={thu.lang} suppressHydrationWarning>
+      <html lang={kh.lang} suppressHydrationWarning className={`${display.variable} ${body.variable}`} style={phong}>
         <DauXacMinh nonce={nonce} />
-        <body>
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">{thu.nhay}</a>
-          {children}
+        <body><DuongKhungProvider>
+          {!nhap && <GtmNoScript />}
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">{kh.nhay}</a>
+          <NgonNguProvider ngonNgu="en" ma={maNn} ban={kh.phu}>
+            <RoiBan goc={kh.phu.goc} />
+            <ThanhTren muc={kh.menu} />
+            <div className="mx-auto flex w-full max-w-[1440px]">
+              <ThanhBenTrai /><DinhNghiaKim />
+              <div className="min-w-0 flex-1">
+                <ThanhMang />
+                <main id="noi-dung" className="container pb-12 pt-6 md:pb-16 md:pt-10">{children}</main>
+                <ChanTrangBan kh={kh} />
+              </div>
+            </div>
+            <TabDuoi muc={kh.tab} />
+            <HoiDongYCookie />
+          </NgonNguProvider>
           <GiamSat />
           <GhiVaoTrang />
           <DoLuongGoogle nonce={nonce} />
-        </body>
+        </DuongKhungProvider></body>
       </html>
     );
   }
