@@ -1,0 +1,41 @@
+{
+ "source_id": "f7ccc1d9f7ccc1",
+ "school_id": "a899e736a899e7",
+ "loai_goc": {
+  "trung_hop": {
+   "ten": "64881863b093e0",
+   "tinh_chat": "87fd68be87fd68",
+   "cach_doc": "4d2c8b35f26da6",
+   "diem_sang": "07bccb0613db13",
+   "nen_de_y": "470e0026958942"
+  },
+  "luc_hop": {
+   "ten": "f51df371c30d1f",
+   "tinh_chat": "2d4c8f792d4c8f",
+   "cach_doc": "3fecf55adcffcb",
+   "diem_sang": "1fd6cbdc9a8806",
+   "nen_de_y": "94ab2bdbba8afe"
+  },
+  "vuong_goc": {
+   "ten": "8676096a937983",
+   "tinh_chat": "03527c2403527c",
+   "cach_doc": "d6f4a3430e8ada",
+   "diem_sang": "d7e9e0c6150dad",
+   "nen_de_y": "3ecf4d5daf550c"
+  },
+  "tam_hop": {
+   "ten": "ebbd1929fb57eb",
+   "tinh_chat": "2d4c8f792d4c8f",
+   "cach_doc": "3c1c72750dbbd4",
+   "diem_sang": "bae70a8a23e2a8",
+   "nen_de_y": "cf6b9fc2f518ca"
+  },
+  "doi_xung": {
+   "ten": "68e100f0cfdc3d",
+   "tinh_chat": "03527c2403527c",
+   "cach_doc": "85009099ccc2d0",
+   "diem_sang": "b7a043ed07779c",
+   "nen_de_y": "13ad83b4d4580c"
+  }
+ }
+}

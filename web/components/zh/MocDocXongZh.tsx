@@ -1,0 +1,15 @@
+"use client";
+// ZH-1 — cuộn tới đây = đọc xong (reading_completed, nguồn zh-hant).
+import { useEffect, useRef } from "react";
+import { docXong } from "@/lib/do-luong";
+
+export function MocDocXongZh({ moDun }: { moDun: string }) {
+  const r = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!r.current) return;
+    const io = new IntersectionObserver((ds) => { if (ds.some((d) => d.isIntersecting)) { docXong(moDun, { nguon: "zh-hant" }); io.disconnect(); } });
+    io.observe(r.current);
+    return () => io.disconnect();
+  }, [moDun]);
+  return <span ref={r} aria-hidden className="block h-px" />;
+}

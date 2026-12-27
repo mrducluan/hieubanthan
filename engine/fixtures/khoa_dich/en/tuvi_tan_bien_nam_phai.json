@@ -1,0 +1,32 @@
+{
+ "ten_sach": {
+  "day_du": "44fcc83b3b7e79",
+  "ngan": "9d0d29dbdab2fa"
+ },
+ "quy_tac_nam_phai": {
+  "tai_am_giap_an_phu_cuc": {
+   "ten": "1583a45bdba2bd",
+   "nghia_doi_thuong": "9573221975eef0",
+   "mat_tich_cuc": "c4dcff7ece4aba",
+   "mat_tieu_cuc_can_chu_y": "93fd4f837ea31b"
+  },
+  "kim_san_quang_huy_ngo": {
+   "ten": "000c765879a001",
+   "nghia_doi_thuong": "1dc6d8d6f8cc79",
+   "mat_tich_cuc": "371efbbc8bc803",
+   "mat_tieu_cuc_can_chu_y": "9be3ec0379ae27"
+  },
+  "cu_co_mao_dau": {
+   "ten": "c80b58b54fbd23",
+   "nghia_doi_thuong": "1e3be58d6f6eb1",
+   "mat_tich_cuc": "e457a628f32cb8",
+   "mat_tieu_cuc_can_chu_y": "d17153b99d4fb2"
+  },
+  "tham_hoa_tuong_phung_tu_mo": {
+   "ten": "1502a2276788ca",
+   "nghia_doi_thuong": "b1fe02692f0cf2",
+   "mat_tich_cuc": "2edd0a2864d8ab",
+   "mat_tieu_cuc_can_chu_y": "c29f776ee6cc74"
+  }
+ }
+}

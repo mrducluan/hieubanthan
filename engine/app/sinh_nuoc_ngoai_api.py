@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi import APIRouter, Path, Query
 
-from app import ngon_ngu
+from app import loi_http
 from app.luangiai import sinh_nuoc_ngoai as S
 
 router = APIRouter(tags=["sinh-nuoc-ngoai"])
@@ -22,5 +22,5 @@ def api_muc_luc(nam: _Nam = None) -> dict:
 def api_nuoc(ma: Annotated[str, Path(pattern=r"^[a-z]{2}$")], nam: _Nam = None) -> dict:
     kq = S.nuoc(ma, nam)
     if not kq:
-        raise HTTPException(404, detail="Không có trang cho nước này" if ngon_ngu.la_viet() else "No page available for this country.")
+        raise loi_http.loi(404, "khong_co_trang_nuoc", "Không có trang cho nước này")
     return kq

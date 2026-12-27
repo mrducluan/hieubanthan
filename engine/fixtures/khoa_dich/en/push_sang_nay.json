@@ -1,0 +1,93 @@
+{
+ "tiet": {
+  "315": {
+   "ten": "7dc5683e5bddd9",
+   "chi": "30714fdba0c4f3"
+  },
+  "345": {
+   "ten": "b3b057e6e80d8e",
+   "chi": "4588cb287610c7"
+  },
+  "15": {
+   "ten": "2d0bf5a29ca6f8",
+   "chi": "a99d5c9a4b248d"
+  },
+  "45": {
+   "ten": "d4217dbcaa1af8",
+   "chi": "21884286243a7b"
+  },
+  "75": {
+   "ten": "7097bf55bbf66c",
+   "chi": "c9a5c64700c1e4"
+  },
+  "105": {
+   "ten": "2f68edbafb7c4c",
+   "chi": "4dd5a2f32dcb4a"
+  },
+  "135": {
+   "ten": "7ecd2779a968d5",
+   "chi": "e3a969fbfd96a8"
+  },
+  "165": {
+   "ten": "2ed3cb72e16485",
+   "chi": "1d39508708b041"
+  },
+  "195": {
+   "ten": "e3866ffb519479",
+   "chi": "38549e184e297f"
+  },
+  "225": {
+   "ten": "514dff3f880bbc",
+   "chi": "604f0e4a81a8af"
+  },
+  "255": {
+   "ten": "dffe93d76abbc1",
+   "chi": "6fd9eed1c718cb"
+  },
+  "285": {
+   "ten": "960e3eaec61d6c",
+   "chi": "4727ee861d3348"
+  }
+ },
+ "mau": {
+  "sang_nay_tieu_de": "a1adea1a825393",
+  "sang_nay_du_phong": "2e1583e04b74c4",
+  "thang_moi_tieu_de": "6d1d7db8e12d84",
+  "thang_moi_noi_dung": "50b73b1f50b73b",
+  "giao_tiet_tieu_de": "ae69cbc751a90e",
+  "giao_tiet_noi_dung": "86fb070bac093d",
+  "giao_tiet_duong": "5ec459f85ec459",
+  "nha_tiet": "cc3b14872b3238",
+  "lap_xuan_tieu_de": "fdb063ca7de5ac",
+  "lap_xuan_noi_dung": "b7ceda33f1ddbe",
+  "lap_xuan_duong": "3d3d2f843d3d2f",
+  "tet_tieu_de": "16df5145ff10b7",
+  "tet_noi_dung": "21cc7a5f468278",
+  "tet_duong": "4c2ee6d04c2ee6",
+  "thang_hai_cung_tieu_de": "32e9a2ddec65f5",
+  "thang_hai_cung_noi_dung": "ca5c3a6eca5c3a",
+  "thang_hai_cung_tom": {
+   "thuan": "6f18900f15716d",
+   "can_bang": "57d756b5c50d89",
+   "can_chu_dong": "b82d5b9cbed036"
+  },
+  "thang_hai_khac_tieu_de": "bc4821404b41bf",
+  "thang_hai_khac_noi_dung": "c97de46f01dbcf",
+  "thang_hai_viec_mac_dinh": {
+   "can_chu_dong": "0b41dea17be49d",
+   "can_bang": "2f6639c0a0052f",
+   "thuan": "ffe3248148fab7"
+  }
+ },
+ "hoi_hom_qua": {
+  "cau": "22c5c837df6b08",
+  "cau_rieng": "65726572d4976a",
+  "nhip": {
+   "thuan": "451efa2165160b",
+   "trung_tinh": "236e21aec25fc2",
+   "can_nhac": "5c2887c3d70688"
+  },
+  "dung": "b65e90fc771b12",
+  "chua_dung": "b8420fa5fd682c"
+ }
+}

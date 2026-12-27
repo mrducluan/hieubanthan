@@ -20,6 +20,7 @@ from pathlib import Path
 from app import ngon_ngu
 from app.calc import thanso_mo_rong as mr
 from app.calc import tuoi_dan_gian as t
+from app.kb import dinh_dang
 from app.kb import nap, ten as _ten, thanso_v2 as kbts
 from app.kb.loi import L as _L
 from app.luangiai import hoang_lich as hl
@@ -59,7 +60,7 @@ def sinh_tu_la_so(la_so) -> dict:
 
 def _dm(iso: str) -> str:
     _, m, d = iso.split("-")
-    return f"{int(d)}/{int(m)}" if ngon_ngu.la_viet() else f"{_THANG_EN[int(m) - 1]} {int(d)}"
+    return dinh_dang.ngay_thang(int(d), int(m))
 
 
 def _thang_en(ym: str) -> str:

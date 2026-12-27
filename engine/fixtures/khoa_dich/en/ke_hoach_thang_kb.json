@@ -1,0 +1,185 @@
+{
+ "source": {
+  "id": "9ca489479ca489",
+  "ten": "4b63ff607c6b6c"
+ },
+ "source_id": "9ca489479ca489",
+ "school_id": "a3a4c0eaa3a4c0",
+ "trang_thai": "2a7802f7392d18",
+ "nguon": "e7c694179b191f",
+ "nhip": {
+  "thuan": "44bee1c054879d",
+  "duoc": "bf4d55a792d3da",
+  "binh": "a29bff8cf46f36",
+  "can_nhac": "0672a2a61379df",
+  "cham": "c8f001bb01b66b"
+ },
+ "dau": {
+  "thanso": "63af476b30e84a",
+  "con_giap": "382ee42de3c306",
+  "tuvi": "7781055260ebff",
+  "battu": "bc3d172a1e6e09"
+ },
+ "cham": {
+  "con_giap": "0a89ab2518dd7c",
+  "tuvi": "f725b1015431eb",
+  "battu": "77bb02469114cb",
+  "khong_ngay": "2b5e40e6e31ae8",
+  "khong_con": "f152e5e08b51db"
+ },
+ "cau": {
+  "tra_loi": "ed225c779e56b1",
+  "tra_loi_duoc": "0cc1c8f15b0f95",
+  "tra_loi_khong": "5b122a12562d85",
+  "ngay": "dcc4c9c14e14ba",
+  "lui": "a766680cbf5db5",
+  "cach_xep": "43d7e4e05cd0e1",
+  "thieu_gio": "ea2506fa0d45a7",
+  "tre": "d605074ee073c2",
+  "ket": "d8cdec624fdc2b"
+ },
+ "viec": {
+  "doi_viec": {
+   "ten": "559b166b8ac442",
+   "cau_hoi": "2883c82c210c54",
+   "so_hop": {
+    "5": "e2bfe278501d79",
+    "1": "72ee07e6455822"
+   },
+   "viec_lich": "5c403f975c403f",
+   "viec_lam": [
+    "5e04529dd30a34",
+    "d6d702333b5787",
+    "16f37a70e00036"
+   ]
+  },
+  "khoi_su": {
+   "ten": "0bcae3f6a66168",
+   "cau_hoi": "e429d2a88dc55d",
+   "so_hop": {
+    "1": "72ee07e6455822",
+    "3": "67691245a3b4ca"
+   },
+   "viec_lich": "489fb0a7489fb0",
+   "viec_lam": [
+    "aacddb23ea5d92",
+    "ef4bb082ca7040",
+    "f3358da62122c9"
+   ],
+   "ranh_gioi": "5252f436b678d0"
+  },
+  "ky_ket": {
+   "ten": "f52bb43ba84ebd",
+   "cau_hoi": "d841298c7f37ba",
+   "so_hop": {
+    "8": "5c1a065ddad56b",
+    "2": "0321747b5861ba"
+   },
+   "viec_lich": "5c403f975c403f",
+   "viec_lam": [
+    "e4c3c5c28bd001",
+    "4ad88258402e76",
+    "8d1121340cf87c"
+   ],
+   "ranh_gioi": "a8f1fb1c1bb5c5"
+  },
+  "mua_nha": {
+   "ten": "f2413301722105",
+   "cau_hoi": "ebb37ac01206c8",
+   "so_hop": {
+    "4": "c49ffd0db50eba",
+    "6": "bdfb017db81819"
+   },
+   "viec_lich": "e81d25fee81d25",
+   "viec_lam": [
+    "9dfa412dcfd4c8",
+    "bb022e6f8abd2f",
+    "ddac28c868b13a"
+   ],
+   "ranh_gioi": "13c4b0e2fa42ce"
+  },
+  "xay_nha": {
+   "ten": "24c75c6f397c81",
+   "cau_hoi": "bce9cc76f0e251",
+   "so_hop": {
+    "4": "146b4a66122a6c",
+    "6": "bdfb017db81819"
+   },
+   "viec_lich": "30ef564a30ef56",
+   "kiem_nam": "9ce76d629ce76d",
+   "viec_lam": [
+    "1c9e19055704f4",
+    "61dd175cbd37e3",
+    "4dd63150e00ccb"
+   ],
+   "ranh_gioi": "74b395f031f756"
+  },
+  "cuoi_hoi": {
+   "ten": "5a25e80fea1112",
+   "cau_hoi": "57c86242c29575",
+   "so_hop": {
+    "6": "093991f5d5bd05",
+    "2": "5bc9a88700275c"
+   },
+   "viec_lich": "fbe0ee8ffbe0ee",
+   "kiem_nam": "f409c4d2f409c4",
+   "viec_lam": [
+    "c162f99ceb8247",
+    "253a4caec17c14",
+    "cf044c2902a91e"
+   ]
+  },
+  "di_xa": {
+   "ten": "2ff62d12629e9e",
+   "cau_hoi": "4201e618c11bab",
+   "so_hop": {
+    "5": "c6317d3846a5b8"
+   },
+   "viec_lich": "d87e4d57d87e4d",
+   "viec_lam": [
+    "b2a5d3a1cf9f30",
+    "df43678a7571af",
+    "5364084cc8643b"
+   ]
+  },
+  "hoc_thi": {
+   "ten": "23778e891fca60",
+   "cau_hoi": "11ec1a43d53b5f",
+   "so_hop": {
+    "7": "d55e7a313f0359",
+    "4": "e6e0f1d0c42492"
+   },
+   "viec_lich": "77c6337977c633",
+   "viec_lam": [
+    "a5842f8be23667",
+    "5660764c927e8d",
+    "af2a33e2271c61"
+   ],
+   "ranh_gioi": "0f6965f0758760"
+  },
+  "mua_xe": {
+   "ten": "b13cf4b5724c96",
+   "cau_hoi": "793c38e793197a",
+   "so_hop": {
+    "4": "c49ffd0db50eba",
+    "8": "aebd829d135d01"
+   },
+   "viec_lich": "08779900087799",
+   "viec_lam": [
+    "22d10ffe9d6f8f",
+    "f25812b03751fe",
+    "a99fe522177205"
+   ],
+   "ranh_gioi": "5252f436b678d0"
+  }
+ },
+ "nam": {
+  "kim_lau_nu": "223e677592245b",
+  "kim_lau_nu_khong": "0d0c7d1d383ef6",
+  "kim_lau_nam": "a9d617cfac33da",
+  "kim_lau_thieu": "d7f425b74f0446",
+  "lam_nha_xau": "1a4bb5fe5b95a4",
+  "lam_nha_tot": "df3987b0541d25",
+  "tap_quan": "23d5ccccda07b5"
+ }
+}

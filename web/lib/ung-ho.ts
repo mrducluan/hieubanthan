@@ -33,3 +33,5 @@ export function paypalUngHo(env = process.env.UNG_HO_PAYPAL): string | null {
   return `https://www.paypal.com/donate/?${q.toString()}`;
 }
 export const coPaypal = () => paypalUngHo() !== null;
+/** Bản Anh có cách ủng hộ chưa: PayPal hoặc ví (không tính tài khoản ngân hàng Việt Nam). */
+export const coUngHoEn = () => coPaypal() || dsViUngHo().length > 0;

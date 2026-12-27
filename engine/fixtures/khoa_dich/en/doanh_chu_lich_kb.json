@@ -1,0 +1,66 @@
+{
+ "muc_tieu": {
+  "tang_truong": {
+   "ten": "319a6e9d7bc9a3",
+   "mo_ta": "31d6fadf664f68"
+  },
+  "ky_ket": {
+   "ten": "cc1f3c3405d645",
+   "mo_ta": "7fe1f078cce19d"
+  },
+  "giu_tien": {
+   "ten": "f657217d547f5b",
+   "mo_ta": "86e1494978745a"
+  },
+  "ra_mat": {
+   "ten": "c312ac0c3ad1d3",
+   "mo_ta": "1f8d427ef5f140"
+  }
+ },
+ "thang_ca_nhan": {
+  "1": "eebcb1e527b218",
+  "2": "6c8d0d4bf66362",
+  "3": "67f6791f0ed93b",
+  "4": "2ee5ddc2b4f123",
+  "5": "7ad911a464a71f",
+  "6": "e2179d473d92f6",
+  "7": "550de6d7dda49f",
+  "8": "12002a055807e4",
+  "9": "3d958ce8ea051d"
+ },
+ "nhip": {
+  "day_manh": "5ee6620ec7cb0e",
+  "can_bang": "4bf8f0bf62bcef",
+  "phong_thu": "3fa3e076d43078"
+ },
+ "nen_lam": {
+  "day_manh": {
+   "tang_truong": "ab2f84901261ba",
+   "ky_ket": "2612f1fa5b221d",
+   "giu_tien": "a7d61e52a523ae",
+   "ra_mat": "8d2ea80fe56c07"
+  }
+ },
+ "chu_y": {
+  "day_manh": "8bdeb70426f119",
+  "can_bang": "5649c0f1d9f787",
+  "phong_thu": "ed29fe4f6b20bb"
+ },
+ "cap": {
+  "giam_doc": "3312ec48582866",
+  "truong_nhom": "46fcbe5860e528"
+ },
+ "thieu_gio": "bbb7c6e237cc55",
+ "lop_thanso": "a4905c024ca0f0",
+ "lop_battu": "08891d6ee22bdf",
+ "bt_muc": {
+  "thuan": "3eb9c71fb12f9b",
+  "can_bang": "b9cc05dc38efc9",
+  "can_chu_dong": "3b7cb54e1cc9ef"
+ },
+ "tong_quan": "b1ee8e973f548f",
+ "khong_co_dm": "a92598c88c2a52",
+ "khong_co_pt": "aaebd7467d6a08",
+ "canh_bao_chung": "c554088c5712ae",
+ "ranh_gioi": "c6e0ac31e51243"
+}

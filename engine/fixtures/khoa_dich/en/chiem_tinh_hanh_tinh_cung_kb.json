@@ -1,0 +1,1012 @@
+{
+ "source_id": "f7ccc1d9f7ccc1",
+ "school_id": "a899e736a899e7",
+ "cung_hoang_dao": {
+  "bach_duong": {
+   "ten": "41ddc7f6611aa4",
+   "ky_hieu": "130ab0c8130ab0",
+   "nguyen_to": "dc436b32dc436b",
+   "pham_chat": "239f8e11239f8e",
+   "chu_tinh": "467a19ff467a19",
+   "tom_tat": "cd44c19fdaa6b6"
+  },
+  "kim_nguu": {
+   "ten": "1d5f45879ccc52",
+   "ky_hieu": "edc01839edc018",
+   "nguyen_to": "947d5a35947d5a",
+   "pham_chat": "b607937cb60793",
+   "chu_tinh": "2e6c736c2e6c73",
+   "tom_tat": "ec64334c2a0446"
+  },
+  "song_tu": {
+   "ten": "929f0910f6ece8",
+   "ky_hieu": "5242f76d5242f7",
+   "nguyen_to": "48914793489147",
+   "pham_chat": "9d5249f99d5249",
+   "chu_tinh": "20b63be020b63b",
+   "tom_tat": "7bf0d5fd65cc92"
+  },
+  "cu_giai": {
+   "ten": "5960e193f2c28b",
+   "ky_hieu": "0287a8bd0287a8",
+   "nguyen_to": "02746b3d02746b",
+   "pham_chat": "239f8e11239f8e",
+   "chu_tinh": "2075be632075be",
+   "tom_tat": "0ca51d9a9a2703"
+  },
+  "su_tu": {
+   "ten": "dff5bc2d5bc426",
+   "ky_hieu": "5ab7bced5ab7bc",
+   "nguyen_to": "dc436b32dc436b",
+   "pham_chat": "b607937cb60793",
+   "chu_tinh": "561afb2d561afb",
+   "tom_tat": "7ad2de9dd5ac82"
+  },
+  "xu_nu": {
+   "ten": "aa874b25a17905",
+   "ky_hieu": "8c93a6958c93a6",
+   "nguyen_to": "947d5a35947d5a",
+   "pham_chat": "9d5249f99d5249",
+   "chu_tinh": "20b63be020b63b",
+   "tom_tat": "1168374a66d219"
+  },
+  "thien_binh": {
+   "ten": "acb13f4f28fb1f",
+   "ky_hieu": "79175158791751",
+   "nguyen_to": "48914793489147",
+   "pham_chat": "239f8e11239f8e",
+   "chu_tinh": "2e6c736c2e6c73",
+   "tom_tat": "1dd3a73a0e92cb"
+  },
+  "bo_cap": {
+   "ten": "f983fa9c1dc262",
+   "ky_hieu": "1c7055e11c7055",
+   "nguyen_to": "02746b3d02746b",
+   "pham_chat": "b607937cb60793",
+   "chu_tinh": "467a19ff467a19",
+   "tom_tat": "cafacd11422cf5"
+  },
+  "nhan_ma": {
+   "ten": "093d1ddb96c3ee",
+   "ky_hieu": "9ffc18c09ffc18",
+   "nguyen_to": "dc436b32dc436b",
+   "pham_chat": "9d5249f99d5249",
+   "chu_tinh": "5e2a6b995e2a6b",
+   "tom_tat": "c189d8a86a610e"
+  },
+  "ma_ket": {
+   "ten": "e18af2aad15a32",
+   "ky_hieu": "4e8fc08e4e8fc0",
+   "nguyen_to": "947d5a35947d5a",
+   "pham_chat": "239f8e11239f8e",
+   "chu_tinh": "f03fc13ef03fc1",
+   "tom_tat": "b7d5fadc620ecb"
+  },
+  "bao_binh": {
+   "ten": "056c703e192d78",
+   "ky_hieu": "c43cf30bc43cf3",
+   "nguyen_to": "48914793489147",
+   "pham_chat": "b607937cb60793",
+   "chu_tinh": "f03fc13ef03fc1",
+   "tom_tat": "d557266fdc7fb6"
+  },
+  "song_ngu": {
+   "ten": "c0ca069130961c",
+   "ky_hieu": "2e1013782e1013",
+   "nguyen_to": "02746b3d02746b",
+   "pham_chat": "9d5249f99d5249",
+   "chu_tinh": "5e2a6b995e2a6b",
+   "tom_tat": "20f1519b103d80"
+  }
+ },
+ "hanh_tinh": {
+  "mat_troi": {
+   "ten": "2d89a2c9db18f1",
+   "ky_hieu": "9f9c7a2e9f9c7a",
+   "vai_tro": "274cf462c70b39",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "6fed5f03a95af2",
+     "nen_de_y": "61e7821fc1b250",
+     "viec_ung_dung": "1c3955cc2d3814"
+    },
+    "kim_nguu": {
+     "diem_sang": "d741c87e0f236e",
+     "nen_de_y": "90379587a7947a",
+     "viec_ung_dung": "8ddbadca191b1d"
+    },
+    "song_tu": {
+     "diem_sang": "c2458da10a30c7",
+     "nen_de_y": "b067e2428144a3",
+     "viec_ung_dung": "6968c28eacf39b"
+    },
+    "cu_giai": {
+     "diem_sang": "b040d6880f00b3",
+     "nen_de_y": "66b8696a09f26c",
+     "viec_ung_dung": "4d1ac796d562b8"
+    },
+    "su_tu": {
+     "diem_sang": "bc41c371e9b516",
+     "nen_de_y": "15e59ac62b03a9",
+     "viec_ung_dung": "e3dd2870a2531e"
+    },
+    "xu_nu": {
+     "diem_sang": "ced0d124fd0b64",
+     "nen_de_y": "8194f9e6e13d52",
+     "viec_ung_dung": "a045af8949b938"
+    },
+    "thien_binh": {
+     "diem_sang": "fddd88376b4a8d",
+     "nen_de_y": "2bc6d6b963f654",
+     "viec_ung_dung": "a7347aad4bd53c"
+    },
+    "bo_cap": {
+     "diem_sang": "14e736367a6d4b",
+     "nen_de_y": "30398ff3b195f5",
+     "viec_ung_dung": "7ce4108ed0b948"
+    },
+    "nhan_ma": {
+     "diem_sang": "690cbb8e1482f1",
+     "nen_de_y": "8e79a9e78482ef",
+     "viec_ung_dung": "79a6de5e090807"
+    },
+    "ma_ket": {
+     "diem_sang": "6f5ae27a890c02",
+     "nen_de_y": "17158ff32eb602",
+     "viec_ung_dung": "66beb016e02c40"
+    },
+    "bao_binh": {
+     "diem_sang": "de0e6c7bad413a",
+     "nen_de_y": "d33416c22a1383",
+     "viec_ung_dung": "8f8832466bf7fe"
+    },
+    "song_ngu": {
+     "diem_sang": "e69678f53d9c8c",
+     "nen_de_y": "18f915dffbe8a1",
+     "viec_ung_dung": "1257f07370a031"
+    }
+   }
+  },
+  "mat_trang": {
+   "ten": "747d33365fc165",
+   "ky_hieu": "c04c334cc04c33",
+   "vai_tro": "a2521fc48186ce",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "78d6a5cb573915",
+     "nen_de_y": "0759c55cd052d3",
+     "viec_ung_dung": "3c902dd46b16dc"
+    },
+    "kim_nguu": {
+     "diem_sang": "169d2b0a2fc71a",
+     "nen_de_y": "ee548bc2a637cc",
+     "viec_ung_dung": "da68a0d76a6422"
+    },
+    "song_tu": {
+     "diem_sang": "f901fbea318d26",
+     "nen_de_y": "a585247f400ae2",
+     "viec_ung_dung": "a465cde8a6016c"
+    },
+    "cu_giai": {
+     "diem_sang": "f0da706f1eaaec",
+     "nen_de_y": "4705a88228fd6c",
+     "viec_ung_dung": "0d7e22f1593e9b"
+    },
+    "su_tu": {
+     "diem_sang": "e855b8c44761d6",
+     "nen_de_y": "c53958edb51f69",
+     "viec_ung_dung": "ff7c2844336b86"
+    },
+    "xu_nu": {
+     "diem_sang": "490bed43cb8079",
+     "nen_de_y": "78e04f051981b7",
+     "viec_ung_dung": "0f6dd7bf4b02c6"
+    },
+    "thien_binh": {
+     "diem_sang": "096f86d3e7faad",
+     "nen_de_y": "3580f1536d47da",
+     "viec_ung_dung": "3f58e85f8ea14b"
+    },
+    "bo_cap": {
+     "diem_sang": "ad4224d8589856",
+     "nen_de_y": "3bb09c78f39e68",
+     "viec_ung_dung": "787e731fcddc7a"
+    },
+    "nhan_ma": {
+     "diem_sang": "d80d37a68b266b",
+     "nen_de_y": "84908efc110fa4",
+     "viec_ung_dung": "7f916b772f235f"
+    },
+    "ma_ket": {
+     "diem_sang": "bbc01aa7b981e3",
+     "nen_de_y": "b648f8d26a5889",
+     "viec_ung_dung": "dce3fbddfc8777"
+    },
+    "bao_binh": {
+     "diem_sang": "0f3f0ba8c42469",
+     "nen_de_y": "7db2170caaf934",
+     "viec_ung_dung": "df30a8fca7d2dd"
+    },
+    "song_ngu": {
+     "diem_sang": "13a6e303453ed7",
+     "nen_de_y": "1d13e3c92d91fb",
+     "viec_ung_dung": "cbb03355404cd1"
+    }
+   }
+  },
+  "thuy_tinh": {
+   "ten": "ab8775d16a7367",
+   "ky_hieu": "aecc3186aecc31",
+   "vai_tro": "a36fbe88f5d66c",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "ab24bd375041ac",
+     "nen_de_y": "8515696c2ffea6",
+     "viec_ung_dung": "2b3bb07e0c3c26"
+    },
+    "kim_nguu": {
+     "diem_sang": "c477dc7e9c51ca",
+     "nen_de_y": "911e1ff9ea478b",
+     "viec_ung_dung": "9cab277e77e6c3"
+    },
+    "song_tu": {
+     "diem_sang": "e84640baa7792c",
+     "nen_de_y": "e33499663cf144",
+     "viec_ung_dung": "b37a3a2520156c"
+    },
+    "cu_giai": {
+     "diem_sang": "664220a33054f9",
+     "nen_de_y": "943d2d964d5aa4",
+     "viec_ung_dung": "a8cbb61bedb696"
+    },
+    "su_tu": {
+     "diem_sang": "6e7b62d0b3642b",
+     "nen_de_y": "715b0cc39dc827",
+     "viec_ung_dung": "c9586ba71df6a2"
+    },
+    "xu_nu": {
+     "diem_sang": "0d2145f1958256",
+     "nen_de_y": "1e7f57a684e0a8",
+     "viec_ung_dung": "032b5e3b17cc52"
+    },
+    "thien_binh": {
+     "diem_sang": "faae0b906cdac5",
+     "nen_de_y": "a531cbcb7ed0a7",
+     "viec_ung_dung": "aa77be6457f771"
+    },
+    "bo_cap": {
+     "diem_sang": "0fb4a88e391ecb",
+     "nen_de_y": "2cba587ca8825b",
+     "viec_ung_dung": "cbe80a4c963431"
+    },
+    "nhan_ma": {
+     "diem_sang": "ac06a6108184d6",
+     "nen_de_y": "9a85bb38acd51c",
+     "viec_ung_dung": "11bd76ccb40d54"
+    },
+    "ma_ket": {
+     "diem_sang": "c635f7b7fe8064",
+     "nen_de_y": "31f3476ac592e4",
+     "viec_ung_dung": "45374b9b5bb47f"
+    },
+    "bao_binh": {
+     "diem_sang": "3658103a9d647c",
+     "nen_de_y": "778810ec44ed7b",
+     "viec_ung_dung": "f7ae0e16a953f0"
+    },
+    "song_ngu": {
+     "diem_sang": "e1c91e5671b274",
+     "nen_de_y": "09b2d6673d948e",
+     "viec_ung_dung": "a52ed9889d72d8"
+    }
+   }
+  },
+  "kim_tinh": {
+   "ten": "0869c79c4f1c63",
+   "ky_hieu": "fd136f6efd136f",
+   "vai_tro": "5f9d5b4fb061f7",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "19bf5e2bc46d12",
+     "nen_de_y": "8e4e129b7a2843",
+     "viec_ung_dung": "3a2e3fa67a4995"
+    },
+    "kim_nguu": {
+     "diem_sang": "0620be71875c4d",
+     "nen_de_y": "12ed1c5a181099",
+     "viec_ung_dung": "c04420b7c56935"
+    },
+    "song_tu": {
+     "diem_sang": "2921e5ab615791",
+     "nen_de_y": "dbe9f9959e89a5",
+     "viec_ung_dung": "4d0d9546bb0573"
+    },
+    "cu_giai": {
+     "diem_sang": "f5914686e525ca",
+     "nen_de_y": "04eaf580290ded",
+     "viec_ung_dung": "48a59f3b2efd9e"
+    },
+    "su_tu": {
+     "diem_sang": "fbcdc712cba92b",
+     "nen_de_y": "554e64db95f16b",
+     "viec_ung_dung": "6bcee1a810ea58"
+    },
+    "xu_nu": {
+     "diem_sang": "ecc80238b836ca",
+     "nen_de_y": "fb3c9c2b288b45",
+     "viec_ung_dung": "b332e938031bc5"
+    },
+    "thien_binh": {
+     "diem_sang": "c1229739527ccb",
+     "nen_de_y": "826987b3a5abad",
+     "viec_ung_dung": "f3969150f52d7d"
+    },
+    "bo_cap": {
+     "diem_sang": "7b6a7ea0c1148e",
+     "nen_de_y": "b2b123a7569a87",
+     "viec_ung_dung": "f36d3ce3932eea"
+    },
+    "nhan_ma": {
+     "diem_sang": "3c375da52410b7",
+     "nen_de_y": "a5704cf515285c",
+     "viec_ung_dung": "0d04f94b06ca41"
+    },
+    "ma_ket": {
+     "diem_sang": "86961585511b1d",
+     "nen_de_y": "9474f5d9d3f19c",
+     "viec_ung_dung": "bcbb67575a1c4a"
+    },
+    "bao_binh": {
+     "diem_sang": "adcaa914fcdff9",
+     "nen_de_y": "7f3666aa40bf36",
+     "viec_ung_dung": "efd72c706b36d2"
+    },
+    "song_ngu": {
+     "diem_sang": "170486a1dac252",
+     "nen_de_y": "f96d75dc27aa46",
+     "viec_ung_dung": "faad1cd919d8f2"
+    }
+   }
+  },
+  "hoa_tinh": {
+   "ten": "65651a12a0a6ca",
+   "ky_hieu": "f8d48a61f8d48a",
+   "vai_tro": "515238e4b22f4a",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "11747db79f8627",
+     "nen_de_y": "44304d5cd4b24d",
+     "viec_ung_dung": "1de9afbba9ecfc"
+    },
+    "kim_nguu": {
+     "diem_sang": "6b1a9bf073f9f3",
+     "nen_de_y": "858b25a7640950",
+     "viec_ung_dung": "d66d5846a10846"
+    },
+    "song_tu": {
+     "diem_sang": "ae229cada4c3b2",
+     "nen_de_y": "d992d821e5dd6c",
+     "viec_ung_dung": "20336d2ebf8f8b"
+    },
+    "cu_giai": {
+     "diem_sang": "79ba56ce704c39",
+     "nen_de_y": "cdb7f56b8ddfb3",
+     "viec_ung_dung": "22267333f75629"
+    },
+    "su_tu": {
+     "diem_sang": "f09c65657c9bac",
+     "nen_de_y": "67295640ea39d0",
+     "viec_ung_dung": "b8f890fed1a297"
+    },
+    "xu_nu": {
+     "diem_sang": "6137059257cd01",
+     "nen_de_y": "2ac52c1861af7e",
+     "viec_ung_dung": "1f3286f9f3b9de"
+    },
+    "thien_binh": {
+     "diem_sang": "347ab34237a770",
+     "nen_de_y": "85691d9c20a5ae",
+     "viec_ung_dung": "38c6c91d6aed9f"
+    },
+    "bo_cap": {
+     "diem_sang": "ddc0e6f3d19da7",
+     "nen_de_y": "e16104318e4932",
+     "viec_ung_dung": "db17b8e66dbfef"
+    },
+    "nhan_ma": {
+     "diem_sang": "9c2d517faaa099",
+     "nen_de_y": "0235f5a5d7254a",
+     "viec_ung_dung": "a73ac68d2376e5"
+    },
+    "ma_ket": {
+     "diem_sang": "c225b8b640f99f",
+     "nen_de_y": "69ce3063fa0d95",
+     "viec_ung_dung": "a00d90a9bd0d66"
+    },
+    "bao_binh": {
+     "diem_sang": "3a8a5fcdfa2d06",
+     "nen_de_y": "a729617ad25d09",
+     "viec_ung_dung": "f18b2b8d5baa4b"
+    },
+    "song_ngu": {
+     "diem_sang": "482e83835de7b4",
+     "nen_de_y": "461ddb5056e5b0",
+     "viec_ung_dung": "8cc872111932eb"
+    }
+   }
+  },
+  "moc_tinh": {
+   "ten": "dfe7e39127ce2d",
+   "ky_hieu": "745ae086745ae0",
+   "vai_tro": "828a164c8b2933",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "1230a0ff7d3d64",
+     "nen_de_y": "f9c5eb271b4378",
+     "viec_ung_dung": "ed7195a7684623"
+    },
+    "kim_nguu": {
+     "diem_sang": "2fe9354639cc36",
+     "nen_de_y": "27dc6e902799a8",
+     "viec_ung_dung": "c5de5046fa4846"
+    },
+    "song_tu": {
+     "diem_sang": "09becc8825920e",
+     "nen_de_y": "9d94fc73b143c9",
+     "viec_ung_dung": "d2115dd3549570"
+    },
+    "cu_giai": {
+     "diem_sang": "aa80dc29eb3bb9",
+     "nen_de_y": "c23b92f1561f60",
+     "viec_ung_dung": "5bf9f89871d87b"
+    },
+    "su_tu": {
+     "diem_sang": "6b3a57002d1a92",
+     "nen_de_y": "530acd529dae19",
+     "viec_ung_dung": "5e47ae56db9708"
+    },
+    "xu_nu": {
+     "diem_sang": "4aca9ee0427e5d",
+     "nen_de_y": "6bcf90d5e24e9c",
+     "viec_ung_dung": "26eb7351340514"
+    },
+    "thien_binh": {
+     "diem_sang": "61076075a4ce5a",
+     "nen_de_y": "0400957e9be60c",
+     "viec_ung_dung": "18e3191cb3acdb"
+    },
+    "bo_cap": {
+     "diem_sang": "197b5c1f5ee669",
+     "nen_de_y": "b6bd1d6058e043",
+     "viec_ung_dung": "2acd021d5ebd09"
+    },
+    "nhan_ma": {
+     "diem_sang": "babc5f7c17807d",
+     "nen_de_y": "de0f85f2dc7499",
+     "viec_ung_dung": "df4d7fa5f5da40"
+    },
+    "ma_ket": {
+     "diem_sang": "6e55a1ba79884f",
+     "nen_de_y": "0135966df99d97",
+     "viec_ung_dung": "bf75bc301e89d6"
+    },
+    "bao_binh": {
+     "diem_sang": "afb0b5b5ac333c",
+     "nen_de_y": "61d1948a534485",
+     "viec_ung_dung": "7b9a4abfad09e7"
+    },
+    "song_ngu": {
+     "diem_sang": "f421874f7c62ad",
+     "nen_de_y": "4eb6342832b707",
+     "viec_ung_dung": "d0d5a9c804d92f"
+    }
+   }
+  },
+  "tho_tinh": {
+   "ten": "f11665aae6e970",
+   "ky_hieu": "6c590cf06c590c",
+   "vai_tro": "e6b8475156ede0",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "f99334530fa201",
+     "nen_de_y": "6c4e56302c46f9",
+     "viec_ung_dung": "49289f538d954b"
+    },
+    "kim_nguu": {
+     "diem_sang": "449fc56b491adf",
+     "nen_de_y": "116aad57ba10cc",
+     "viec_ung_dung": "17b867ec1bb0fb"
+    },
+    "song_tu": {
+     "diem_sang": "3173267069a557",
+     "nen_de_y": "516f0d337ddb17",
+     "viec_ung_dung": "7c81d19cfd4a5b"
+    },
+    "cu_giai": {
+     "diem_sang": "4314394e5302c0",
+     "nen_de_y": "3267e42b925bf7",
+     "viec_ung_dung": "26dd8281b63bbb"
+    },
+    "su_tu": {
+     "diem_sang": "02824b9c01efa7",
+     "nen_de_y": "dbf47f5f1f64b7",
+     "viec_ung_dung": "3ed3f101b0a295"
+    },
+    "xu_nu": {
+     "diem_sang": "cf1a63e957caeb",
+     "nen_de_y": "164011730eb54a",
+     "viec_ung_dung": "b510be8b2062b6"
+    },
+    "thien_binh": {
+     "diem_sang": "967534e1b3b179",
+     "nen_de_y": "c15e11be3fc037",
+     "viec_ung_dung": "a01ae20359ba07"
+    },
+    "bo_cap": {
+     "diem_sang": "8ab6f7beb6fd2c",
+     "nen_de_y": "fcba1b3667f403",
+     "viec_ung_dung": "225d6fb50348cb"
+    },
+    "nhan_ma": {
+     "diem_sang": "49f601e43d8e40",
+     "nen_de_y": "4380fdb2079ff0",
+     "viec_ung_dung": "ab7e8440e3dfce"
+    },
+    "ma_ket": {
+     "diem_sang": "088a0b811d1fb8",
+     "nen_de_y": "4a0fc5a847fd65",
+     "viec_ung_dung": "7e9acf027fef60"
+    },
+    "bao_binh": {
+     "diem_sang": "f27855102b196f",
+     "nen_de_y": "67c4e6b1a60c21",
+     "viec_ung_dung": "be6624339e8d3c"
+    },
+    "song_ngu": {
+     "diem_sang": "268480ce1a0ade",
+     "nen_de_y": "0ceada407d9d88",
+     "viec_ung_dung": "81d308f371ffa0"
+    }
+   }
+  },
+  "thien_vuong": {
+   "ten": "639e7bfbe6b021",
+   "ky_hieu": "b5f73ce3b5f73c",
+   "vai_tro": "1569f3765ec7be",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "4b37fb831f1c03",
+     "nen_de_y": "6414a0adb8b104",
+     "viec_ung_dung": "c91fe2565942ad"
+    },
+    "kim_nguu": {
+     "diem_sang": "41e17826fea70a",
+     "nen_de_y": "984db2b9e54be2",
+     "viec_ung_dung": "a990171635aade"
+    },
+    "song_tu": {
+     "diem_sang": "7a2149c0a690be",
+     "nen_de_y": "647e699e1c2426",
+     "viec_ung_dung": "b3322a068d6269"
+    },
+    "cu_giai": {
+     "diem_sang": "2f689ec20fc9fd",
+     "nen_de_y": "5b3b4996875f34",
+     "viec_ung_dung": "0a674f0ebacfd3"
+    },
+    "su_tu": {
+     "diem_sang": "0d08df46812d2f",
+     "nen_de_y": "fb3c45cbecdb2c",
+     "viec_ung_dung": "564afcf6da2bc2"
+    },
+    "xu_nu": {
+     "diem_sang": "af0b0f1ff3bbc0",
+     "nen_de_y": "158d8b42249761",
+     "viec_ung_dung": "dd27c2a508d981"
+    },
+    "thien_binh": {
+     "diem_sang": "a9095b8212936e",
+     "nen_de_y": "e5ca8c93922494",
+     "viec_ung_dung": "d2257de6b294e0"
+    },
+    "bo_cap": {
+     "diem_sang": "48da5a8fe1ecac",
+     "nen_de_y": "1f8f4ee21ae09a",
+     "viec_ung_dung": "20584c5a9fc86f"
+    },
+    "nhan_ma": {
+     "diem_sang": "09540fdca5f6d8",
+     "nen_de_y": "18ccab1f3c0317",
+     "viec_ung_dung": "c0dd9ac166d0a8"
+    },
+    "ma_ket": {
+     "diem_sang": "ee5ecb02597c72",
+     "nen_de_y": "e8cd10a218e3d8",
+     "viec_ung_dung": "510cf8be98fde8"
+    },
+    "bao_binh": {
+     "diem_sang": "3d4efc0b1d3803",
+     "nen_de_y": "a2545058379132",
+     "viec_ung_dung": "612e349518f8f1"
+    },
+    "song_ngu": {
+     "diem_sang": "fd433ce688acb7",
+     "nen_de_y": "d255c41d16795c",
+     "viec_ung_dung": "15da10322f470d"
+    }
+   }
+  },
+  "hai_vuong": {
+   "ten": "9a4e319ad98d07",
+   "ky_hieu": "6688a7cd6688a7",
+   "vai_tro": "34d56587c8a2ea",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "30a6394e470421",
+     "nen_de_y": "f3ab486330a7fc",
+     "viec_ung_dung": "946183520cc98a"
+    },
+    "kim_nguu": {
+     "diem_sang": "80a91c43c5f3f5",
+     "nen_de_y": "c27644a9bed2ec",
+     "viec_ung_dung": "bc6a1a7df92979"
+    },
+    "song_tu": {
+     "diem_sang": "927fe4285b741e",
+     "nen_de_y": "de5b5ec3eb4f3e",
+     "viec_ung_dung": "c10b74ae0f7d89"
+    },
+    "cu_giai": {
+     "diem_sang": "6451bcd2745982",
+     "nen_de_y": "491427fde66f79",
+     "viec_ung_dung": "efbc9cf0748b15"
+    },
+    "su_tu": {
+     "diem_sang": "303027d06ec24f",
+     "nen_de_y": "047bb6b3b67a50",
+     "viec_ung_dung": "e1c5f6e47d8f07"
+    },
+    "xu_nu": {
+     "diem_sang": "9fcf5db41b4438",
+     "nen_de_y": "ca3d4c1644cb99",
+     "viec_ung_dung": "339466e1410921"
+    },
+    "thien_binh": {
+     "diem_sang": "fa0e3db27ee308",
+     "nen_de_y": "d1d20c1ad08a70",
+     "viec_ung_dung": "ac891aca26beba"
+    },
+    "bo_cap": {
+     "diem_sang": "1a56611e53e2b3",
+     "nen_de_y": "cc411ab644b24f",
+     "viec_ung_dung": "54450cffa6934b"
+    },
+    "nhan_ma": {
+     "diem_sang": "8723482de10cc5",
+     "nen_de_y": "86c13c95dc5323",
+     "viec_ung_dung": "4b6b0d29a4987c"
+    },
+    "ma_ket": {
+     "diem_sang": "4dd06eec065ab6",
+     "nen_de_y": "d61d9aa1be9991",
+     "viec_ung_dung": "638e3c05ce6f5f"
+    },
+    "bao_binh": {
+     "diem_sang": "651bb321bd816d",
+     "nen_de_y": "1a8daa6977bb7b",
+     "viec_ung_dung": "e1c6dcfc666f10"
+    },
+    "song_ngu": {
+     "diem_sang": "7dcc411d3fdaf6",
+     "nen_de_y": "b7289e73c35055",
+     "viec_ung_dung": "d18d3f52fd71cb"
+    }
+   }
+  },
+  "diem_vuong": {
+   "ten": "a70de4eb8dad5f",
+   "ky_hieu": "eb7ab2c0eb7ab2",
+   "vai_tro": "eb84a0789a6177",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "3ee36e9398dd60",
+     "nen_de_y": "c94d4ae4f94b74",
+     "viec_ung_dung": "263bdfdf6cd449"
+    },
+    "kim_nguu": {
+     "diem_sang": "253c02c207479c",
+     "nen_de_y": "1e2dd4e6577690",
+     "viec_ung_dung": "763c2304d52eba"
+    },
+    "song_tu": {
+     "diem_sang": "876357d06c5ea7",
+     "nen_de_y": "114cfbe32f93df",
+     "viec_ung_dung": "fa76005cb7bbbf"
+    },
+    "cu_giai": {
+     "diem_sang": "bce314ecb7cdf4",
+     "nen_de_y": "b3c488205b0e65",
+     "viec_ung_dung": "b0122e15c4f27c"
+    },
+    "su_tu": {
+     "diem_sang": "0c3d913092c884",
+     "nen_de_y": "1c9f52f42cc6c2",
+     "viec_ung_dung": "0e71b923de1d57"
+    },
+    "xu_nu": {
+     "diem_sang": "c86f2ae4c0635d",
+     "nen_de_y": "0b92754302015c",
+     "viec_ung_dung": "8072e4aba324a9"
+    },
+    "thien_binh": {
+     "diem_sang": "4573a4a4b3fefb",
+     "nen_de_y": "c1bb698614193c",
+     "viec_ung_dung": "fe8621892455ba"
+    },
+    "bo_cap": {
+     "diem_sang": "4f69f0bae944d4",
+     "nen_de_y": "4d370f51c15fe4",
+     "viec_ung_dung": "71962f40a954a5"
+    },
+    "nhan_ma": {
+     "diem_sang": "bab4235ba26c6a",
+     "nen_de_y": "a966758c68ad30",
+     "viec_ung_dung": "a5ff24b35d1ad7"
+    },
+    "ma_ket": {
+     "diem_sang": "a1cfd3afaa0d55",
+     "nen_de_y": "6fdf72a1bed1a5",
+     "viec_ung_dung": "01c8ed93d750a7"
+    },
+    "bao_binh": {
+     "diem_sang": "8bda7b22e2a8b1",
+     "nen_de_y": "a1144f483c12bf",
+     "viec_ung_dung": "aaefd4a8c75f49"
+    },
+    "song_ngu": {
+     "diem_sang": "93b41e3a324e39",
+     "nen_de_y": "db2cce2c370cb3",
+     "viec_ung_dung": "ecfe7f4f69324a"
+    }
+   }
+  },
+  "la_hau": {
+   "ten": "732a8826a3500c",
+   "ky_hieu": "9e6953b29e6953",
+   "vai_tro": "6c7178a0ae1784",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "ab7773f7cbd34e",
+     "nen_de_y": "deda7ea96aed94",
+     "viec_ung_dung": "079dc8a46c121a"
+    },
+    "kim_nguu": {
+     "diem_sang": "08e39fa3fd9d9c",
+     "nen_de_y": "646a51ebab4e8b",
+     "viec_ung_dung": "ca53ec2911ce2b"
+    },
+    "song_tu": {
+     "diem_sang": "bf127938c13f1a",
+     "nen_de_y": "892e18c44b23a1",
+     "viec_ung_dung": "43d0fd7e75c988"
+    },
+    "cu_giai": {
+     "diem_sang": "f57a40112863a8",
+     "nen_de_y": "750b591a6de64c",
+     "viec_ung_dung": "4c3dab98ace23e"
+    },
+    "su_tu": {
+     "diem_sang": "4e71c78bb210f0",
+     "nen_de_y": "5ffd4cd36d5090",
+     "viec_ung_dung": "34adba2b0e2b47"
+    },
+    "xu_nu": {
+     "diem_sang": "5444998a596ce9",
+     "nen_de_y": "f2f673e0709e3a",
+     "viec_ung_dung": "c48db6331c8403"
+    },
+    "thien_binh": {
+     "diem_sang": "8e30a469b1b256",
+     "nen_de_y": "b7cf91b55d8d48",
+     "viec_ung_dung": "63418ce607c0c8"
+    },
+    "bo_cap": {
+     "diem_sang": "d45083e864e6cf",
+     "nen_de_y": "c162935019ee7d",
+     "viec_ung_dung": "c8cb6fd419a0cd"
+    },
+    "nhan_ma": {
+     "diem_sang": "019705a0b100cf",
+     "nen_de_y": "ff49d6b266c0a9",
+     "viec_ung_dung": "33a5c4652dbb58"
+    },
+    "ma_ket": {
+     "diem_sang": "6b6caff5ef77d9",
+     "nen_de_y": "a23139469d8f9c",
+     "viec_ung_dung": "346e0ffd0320b8"
+    },
+    "bao_binh": {
+     "diem_sang": "2eb3b5854accd0",
+     "nen_de_y": "aaaa26c5f2ebf4",
+     "viec_ung_dung": "a4bb9faff4d7ff"
+    },
+    "song_ngu": {
+     "diem_sang": "117149272c0ec4",
+     "nen_de_y": "a6974bb424dece",
+     "viec_ung_dung": "ec12d0ff309c4a"
+    }
+   }
+  },
+  "ke_do": {
+   "ten": "73f18b35e84f8a",
+   "ky_hieu": "9cab36629cab36",
+   "vai_tro": "dd88adf2dbf320",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "5a92d4c4e0c9c8",
+     "nen_de_y": "3603959b7d3bfc",
+     "viec_ung_dung": "40fb56072c5e17"
+    },
+    "kim_nguu": {
+     "diem_sang": "4f02888e51fa5f",
+     "nen_de_y": "f08f99c3c29e49",
+     "viec_ung_dung": "f633e2f06c8019"
+    },
+    "song_tu": {
+     "diem_sang": "60dec2258ff4a4",
+     "nen_de_y": "2e24428b0f11a2",
+     "viec_ung_dung": "9c860b42c563bb"
+    },
+    "cu_giai": {
+     "diem_sang": "2253ae2ffcc22d",
+     "nen_de_y": "b334072e61a6ca",
+     "viec_ung_dung": "83b73f8b7c2576"
+    },
+    "su_tu": {
+     "diem_sang": "79b333c741d533",
+     "nen_de_y": "933d7fcaa81013",
+     "viec_ung_dung": "68933cc8d53a8f"
+    },
+    "xu_nu": {
+     "diem_sang": "c1482cd322caa3",
+     "nen_de_y": "65f0083ead547d",
+     "viec_ung_dung": "33ab587bb49e17"
+    },
+    "thien_binh": {
+     "diem_sang": "4f3f706517aef8",
+     "nen_de_y": "752fe117d6532c",
+     "viec_ung_dung": "7320e5ee244c8c"
+    },
+    "bo_cap": {
+     "diem_sang": "8850c1544e6c34",
+     "nen_de_y": "46443d7ff103c8",
+     "viec_ung_dung": "c4747a540f565b"
+    },
+    "nhan_ma": {
+     "diem_sang": "e12bbd6af77f3b",
+     "nen_de_y": "e7638f047f78ed",
+     "viec_ung_dung": "f6dde6c9d32871"
+    },
+    "ma_ket": {
+     "diem_sang": "aa2542bd71901c",
+     "nen_de_y": "aae6a7562b6f64",
+     "viec_ung_dung": "9da65a87fdfb74"
+    },
+    "bao_binh": {
+     "diem_sang": "78ee1f4d1714df",
+     "nen_de_y": "08c7ac53ee682c",
+     "viec_ung_dung": "f82f701e8d1690"
+    },
+    "song_ngu": {
+     "diem_sang": "90526c1fcb6a00",
+     "nen_de_y": "f97fec66027d40",
+     "viec_ung_dung": "43e18e6efeee64"
+    }
+   }
+  },
+  "chiron": {
+   "ten": "c85bf88bc85bf8",
+   "ky_hieu": "cace48e0cace48",
+   "vai_tro": "085d5fb02be72b",
+   "theo_cung": {
+    "bach_duong": {
+     "diem_sang": "45bf8da201786a",
+     "nen_de_y": "1db826fb92e415",
+     "viec_ung_dung": "e6f60bc311c7dc"
+    },
+    "kim_nguu": {
+     "diem_sang": "ad20b41e24a28a",
+     "nen_de_y": "25dc8f32c72490",
+     "viec_ung_dung": "dd613376b424b9"
+    },
+    "song_tu": {
+     "diem_sang": "887cee2d6bb034",
+     "nen_de_y": "d32257b4d97b49",
+     "viec_ung_dung": "95ff3fa5ee6301"
+    },
+    "cu_giai": {
+     "diem_sang": "ed4d8abfed3873",
+     "nen_de_y": "da3d32afad5348",
+     "viec_ung_dung": "32120b47453f19"
+    },
+    "su_tu": {
+     "diem_sang": "8b3d22be411339",
+     "nen_de_y": "701b5efd59ab6d",
+     "viec_ung_dung": "7c1d17014975e8"
+    },
+    "xu_nu": {
+     "diem_sang": "d81795164e8534",
+     "nen_de_y": "7ae26ef70be9bd",
+     "viec_ung_dung": "885d5554641834"
+    },
+    "thien_binh": {
+     "diem_sang": "8bf4fc8fce78fc",
+     "nen_de_y": "1032e8954d65d6",
+     "viec_ung_dung": "949546e77ea8a5"
+    },
+    "bo_cap": {
+     "diem_sang": "c77f946bbe6383",
+     "nen_de_y": "b678a44f1302b1",
+     "viec_ung_dung": "5c01fb8dcbc5ef"
+    },
+    "nhan_ma": {
+     "diem_sang": "15279327bf0520",
+     "nen_de_y": "d063a7ca3b342a",
+     "viec_ung_dung": "070e1bac52ec43"
+    },
+    "ma_ket": {
+     "diem_sang": "70c9779dfe2e5e",
+     "nen_de_y": "b2f8a877f6979c",
+     "viec_ung_dung": "ef654c895508c0"
+    },
+    "bao_binh": {
+     "diem_sang": "41c56c51eda778",
+     "nen_de_y": "90216a0e742e7e",
+     "viec_ung_dung": "e838151e596f8e"
+    },
+    "song_ngu": {
+     "diem_sang": "aa701e3ebd7944",
+     "nen_de_y": "c2f49051b1c6c0",
+     "viec_ung_dung": "831209ff5161da"
+    }
+   }
+  }
+ },
+ "loi": {
+  "ten_asc": "f418ccf289a6cf",
+  "ten_mc": "a5bbf77aeffeb1",
+  "tuoi_chua_du": "8f544e8cf12962",
+  "mat_trang_doi_cung": "2725a825a27df6",
+  "mat_trang_mot_cung": "8626dccf56f259",
+  "phuong_phap_lich": "8be26f8dbcfc28"
+ },
+ "pham_gia_ptolemy": {
+  "nguon_tham_chieu": "07801ce27f18a7",
+  "muc": {
+   "vuong_dia": {
+    "ten": "a91c08a4f49178",
+    "giai_thich": "300714e83dae7e"
+   },
+   "vuong_ton": {
+    "ten": "772b75ffd7c7fb",
+    "giai_thich": "36461e29f4d8ca"
+   },
+   "vuong_dia_kiem_vuong_ton": {
+    "ten": "14b9dec826f6bb",
+    "giai_thich": "1d5fab58831cb1"
+   },
+   "tu_dia": {
+    "ten": "8daf2dd1b2ea3b",
+    "giai_thich": "fc44f9d89244d3"
+   },
+   "suy_dia": {
+    "ten": "abaf04e0e85a64",
+    "giai_thich": "a363768f2dd64d"
+   },
+   "tu_dia_kiem_suy_dia": {
+    "ten": "57487379bf820e",
+    "giai_thich": "2db59f6160a8e9"
+   }
+  }
+ }
+}

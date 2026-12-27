@@ -1405,7 +1405,7 @@
    },
    "Tài Bạch": {
     "sang": {
-     "manh": "Your money comes in steadily, rarely with big shortfalls, and you know how to spend on pleasures that are worth it.",
+     "manh": "Your money is usually built from scratch with your own hands: slow but solid, and better as the years go on.",
      "de_vap": "You tend to spend on small daily pleasures — coffee, eating out, cute things — which add up to a large sum.",
      "loi_khuyen": "Set a weekly pocket-money limit, move it into a separate wallet in advance, and stop when it's gone."
     },
@@ -1442,7 +1442,7 @@
    "Nô Bộc": {
     "sang": {
      "manh": "You have many cheerful friends and easy-going colleagues; everyone wants to work alongside you.",
-     "de_vap": "You have many friends but few to take on big projects with, so when you need to join forces you lack hard workers.",
+     "de_vap": "You have capable helpers, so it's easy to hand everything over, rarely check it yourself, and only find out when something has gone wrong.",
      "loi_khuyen": "When you've handed a task to someone, set a halfway checkpoint to review it together instead of waiting until the deadline to check."
     },
     "ham": {
@@ -1611,7 +1611,7 @@
    },
    "Điền Trạch": {
     "sang": {
-     "manh": "You look after your home and property carefully, with clear paperwork, so your assets last.",
+     "manh": "You look after your home carefully, with clear paperwork, so the property you've built up yourself is well protected.",
      "de_vap": "You can get tense with housemates over small household rules.",
      "loi_khuyen": "Hold a short family meeting to agree on five shared house rules, and leave everyone free beyond those five."
     },
@@ -1649,7 +1649,7 @@
   "Thiên Phủ": {
    "Mệnh": {
     "sang": {
-     "manh": "You're calm, trustworthy and careful with what you have, so people feel safe trusting you with tasks or money.",
+     "manh": "You're even-tempered, bright, broadly informed and resourceful, so people feel safe trusting you with tasks or money.",
      "de_vap": "You tend to stay in the safe zone too long, passing up opportunities because you dislike change.",
      "loi_khuyen": "Each quarter, try one small new thing at work or in life, at a level of risk you can accept."
     },
@@ -1733,7 +1733,7 @@
    },
    "Nô Bộc": {
     "sang": {
-     "manh": "You have trustworthy friends — few but lasting, and there when you need them.",
+     "manh": "The people who work with you are capable: say the word and someone follows through to the end.",
      "de_vap": "You tend to stick to your familiar circle and rarely branch out, so when you need a new opportunity there's no one to introduce you.",
      "loi_khuyen": "Each month, accept one get-together with people outside your usual circle."
     },
@@ -1879,7 +1879,7 @@
    },
    "Nô Bộc": {
     "sang": {
-     "manh": "You have few friends, but each one is close, and many people come to you to confide when they're in a muddle.",
+     "manh": "The people who help you and work with you are capable and plentiful, and they often come to you to talk when they're in a muddle.",
      "de_vap": "You listen to others' troubles so much that you get exhausted, yet rarely share your own.",
      "loi_khuyen": "When a friend calls to confide while you're already tired, say honestly: I'll call you tomorrow so I can hear you out properly."
     },
@@ -1891,7 +1891,7 @@
    },
    "Quan Lộc": {
     "sang": {
-     "manh": "At work you're meticulous with an eye for beauty, suited to jobs needing care, like design, customer care or bookkeeping.",
+     "manh": "At work you're meticulous with an eye for beauty, and people above you tend to respect you and give you a position with real standing.",
      "de_vap": "You do good work but rarely talk about it, so you can easily get overlooked for raises or big assignments.",
      "loi_khuyen": "At the end of each month, send your boss a few lines summarizing what you finished and the concrete results."
     },
@@ -2354,7 +2354,7 @@
    "Phúc Đức": {
     "sang": {
      "manh": "You feel at peace when you live by what's right, and rarely have to agonize over what you've done.",
-     "de_vap": "You tend to carry responsibility for the whole family or group, so you rarely let yourself truly rest.",
+     "de_vap": "Life is fairly easygoing for you, so at times you're reluctant to start something new even when you know you should.",
      "loi_khuyen": "Pick one new thing you've long meant to do, and this week spend fifteen minutes on the first step."
     },
     "ham": {
@@ -2457,7 +2457,7 @@
     },
     "ham": {
      "manh": "You like traveling and learn a lot from faraway places.",
-     "de_vap": "Far from home you can easily feel isolated, keep to yourself and have few people to confide in.",
+     "de_vap": "Away from home you're often shy about asking for help, so you can miss more experienced people who would gladly show you the way.",
      "loi_khuyen": "In a new place, join a regular group activity, such as a book club or a running group."
     }
    },
@@ -2526,7 +2526,7 @@
    "Mệnh": {
     "sang": {
      "manh": "You're decisive; faced with a hard task, you roll up your sleeves right away and can handle pressure that many avoid.",
-     "de_vap": "You tend to decide quickly before you have enough information, then have to redo things, costing more than waiting another day.",
+     "de_vap": "You're quick-tempered and your moods shift fast; yet on big matters you go back and forth, which makes you hard for others to read.",
      "loi_khuyen": "For big decisions, set yourself a rule: ask someone who knows the field and sleep on it before settling."
     },
     "ham": {
@@ -2610,7 +2610,7 @@
    "Nô Bộc": {
     "sang": {
      "manh": "You can lead a team; colleagues and team members often follow you because you dare to take on hard tasks.",
-     "de_vap": "You tend to expect others to work as fast and hard as you, then get annoyed when they can't keep up.",
+     "de_vap": "People who work with or under you can be stubborn and hard to persuade, and shared money slips away if you don't keep clear books.",
      "loi_khuyen": "When assigning work, ask how long the person needs and agree on a deadline you can both live with."
     },
     "ham": {

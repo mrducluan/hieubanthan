@@ -204,7 +204,7 @@ export function CuoiPhanXem({ mang }: { mang: MangTrang }) {
 
       {hs && moThe && <KhungTheBanDo hoSo={hs} tu={mang} />}
 
-      {d.ung_ho && !en && <UngHoThe tu={mang} />}
+      {d.ung_ho && <UngHoThe tu={mang} />}
     </section>
   );
 }

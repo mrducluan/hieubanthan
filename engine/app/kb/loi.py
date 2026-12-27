@@ -79,8 +79,7 @@ def xoa_nho() -> None:
 
 # ------------------------------------------------------------------ HTT-1: bộ hiện thực bề mặt (surface realizer) nhẹ
 # Ý lấy từ "MorphologicalASTAssembler" của tài liệu Drive: chỗ RULES ghép danh sách / mạo từ / viết hoa phải theo ngôn
-# ngữ, không nối chuỗi cứng " và ". Chỉ tiếng Việt + Anh (lộ trình QTE-1); ngôn ngữ khác rơi về cách nối tiếng Anh.
-_NOI = {"vi": (", ", " và "), "en": (", ", " and ")}
+# ngữ, không nối chuỗi cứng " và ". Chữ nối lấy từ sổ ngôn ngữ (`app/ngon_ngu.json`).
 
 
 def danh_sach(muc: list[str] | tuple[str, ...], *, ngon_ngu_: str | None = None) -> str:
@@ -90,7 +89,7 @@ def danh_sach(muc: list[str] | tuple[str, ...], *, ngon_ngu_: str | None = None)
         return ""
     if len(ds) == 1:
         return ds[0]
-    phay, va = _NOI.get(ngon_ngu_ or ngon_ngu.hien_tai(), _NOI["en"])
+    phay, va = ngon_ngu.SO[ngon_ngu_ or ngon_ngu.hien_tai()]["noi"]
     return phay.join(ds[:-1]) + va + ds[-1]
 
 

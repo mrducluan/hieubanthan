@@ -8,12 +8,18 @@ nên giá trị đi theo đúng lượt gọi (cùng cơ chế `ngan_sach.NGUOI_
 """
 from __future__ import annotations
 
+import json
+import os
 from contextlib import contextmanager
 from contextvars import ContextVar
+from pathlib import Path
 
-MAC_DINH = "vi"
-# Thứ tự = thứ tự mở theo kế hoạch QTE-1: tiếng Việt → tiếng Anh → phồn thể (mã BCP-47 chữ thường).
-HO_TRO: tuple[str, ...] = ("vi", "en", "zh-hant")
+# NN-1: sổ ngôn ngữ `ngon_ngu.json` là MỘT nguồn (mã BCP-47 chữ thường, thứ tự = thứ tự mở). Mã trong sổ mà `mo: false`
+# thì engine hiểu được (test, script soạn bản dịch) nhưng KHÔNG phục vụ người ngoài: thiếu bản dịch sẽ rơi về chữ Việt.
+_SO = json.loads((Path(__file__).parent / "ngon_ngu.json").read_text(encoding="utf-8"))
+MAC_DINH: str = _SO["mac_dinh"]
+SO: dict[str, dict] = _SO["ngon_ngu"]
+HO_TRO: tuple[str, ...] = tuple(SO)
 
 HIEN_TAI: ContextVar[str] = ContextVar("ngon_ngu", default=MAC_DINH)
 # Ý7 (HTT-2 mục 8, 2026-11-09): biến thể theo thị trường của cùng một ngôn ngữ ("en-us", "en-au"…) — chỉ là LỚP PHỦ MỎNG
@@ -37,12 +43,26 @@ def chuan(gia_tri: str | None) -> str:
     return goc if goc in HO_TRO else MAC_DINH
 
 
+def dang_mo(ma: str) -> bool:
+    """Ngôn ngữ đã mở cho người dùng chưa. Máy thử bật thêm bằng env NGON_NGU_THU="zh-hant" (không đặt ở production)."""
+    return bool(SO.get(ma, {}).get("mo")) or ma in {chuan(x) for x in os.environ.get("NGON_NGU_THU", "").split(",") if x.strip()}
+
+
+def tu_yeu_cau(gia_tri: str | None) -> str | None:
+    """Mã ngôn ngữ do NGƯỜI NGOÀI gửi (header / query): ngôn ngữ chưa mở coi như không gửi gì."""
+    return gia_tri if dang_mo(chuan(gia_tri)) else None
+
+
 def hien_tai() -> str:
     return HIEN_TAI.get()
 
 
+def so() -> dict:
+    """Mục của ngôn ngữ hiện tại trong sổ (cách viết ngày, số, nối danh sách)."""
+    return SO[HIEN_TAI.get()]
+
+
 def _co_thu_muc(ma: str) -> bool:
-    from pathlib import Path  # noqa: PLC0415
     return (Path(__file__).parent / "kb" / "data" / ma).is_dir()
 
 

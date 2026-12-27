@@ -2,9 +2,9 @@
 """ĐO-5 — /v1/thuc-the: sổ thực thể (môn:loại:mã → tên, nghĩa ngắn, độ tin tệp nguồn, đường dẫn trang). Chỉ đọc KB."""
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Query
 
-from app import ngon_ngu
+from app import loi_http
 from app.config import ENGINE_VERSION
 from app.kb import so_thuc_the as so
 
@@ -22,5 +22,5 @@ def api_tim(q: str = Query(min_length=1, max_length=60), mon: str | None = Query
 def api_lay(tid: str) -> dict:
     t = so.lay(tid)
     if not t:
-        raise HTTPException(404, detail="Không có thực thể này" if ngon_ngu.la_viet() else "Entity not found.")
+        raise loi_http.loi(404, "khong_co_thuc_the", "Không có thực thể này")
     return {"engine_version": ENGINE_VERSION, **t}

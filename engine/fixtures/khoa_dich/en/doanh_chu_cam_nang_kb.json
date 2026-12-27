@@ -1,0 +1,181 @@
+{
+ "mui_nhon_kinh_doanh": {
+  "thuc_thuong": {
+   "ten": "936ebd85eed973",
+   "chien_luoc": "a58b5fa57964ae",
+   "rui_ro_can_giu": "0433ceefc401aa"
+  },
+  "tai_tinh": {
+   "ten": "ab6ed148d10813",
+   "chien_luoc": "a84013bfcf1efb",
+   "rui_ro_can_giu": "588a51e428afdd"
+  },
+  "quan_an": {
+   "ten": "d06f2febf94ab4",
+   "chien_luoc": "4b171ec63653d7",
+   "rui_ro_can_giu": "ffe1cbc3fffd16"
+  },
+  "ty_kiep": {
+   "ten": "c120884e13ccb1",
+   "chien_luoc": "f72ebde48fd791",
+   "rui_ro_can_giu": "10367678540bdd"
+  }
+ },
+ "phuong_vi_thi_truong": {
+  "Kim": {
+   "nganh_bo_tro": "734c5c083d6412"
+  },
+  "Mộc": {
+   "nganh_bo_tro": "245a1a56d5b6f9"
+  },
+  "Thủy": {
+   "nganh_bo_tro": "cd601b39a6b756"
+  },
+  "Hỏa": {
+   "nganh_bo_tro": "7e0de2229e6ddc"
+  },
+  "Thổ": {
+   "nganh_bo_tro": "9129d52e06aa0e"
+  }
+ },
+ "thien_di_thi_truong": {
+  "danh_xa_thuan": "eeafd189b11a66",
+  "giu_cu_diem": "2ea35370f911f0",
+  "chua_co_gio": "f1773b2e77f54a",
+  "can_bang": "91e9407a7ab6fc"
+ },
+ "thanh_mon": {
+  "co": "b94a85cce15859",
+  "khong": "d484bacc48446a",
+  "vai": {
+   "chinh": "d0762b5fb81405",
+   "phu": "04203eb9ded64f"
+  },
+  "van_xay_khac": "cb30406921afc5",
+  "van_xay_khac_khong": "e0c8afda4947a0",
+  "trung_sao_nam": "89376340f3dcd0"
+ },
+ "checklist_loan_dau_cua_hang": [
+  "ce1976d7714887",
+  "70a620d03ee675",
+  "0f89c507a7d636",
+  "124c21a3249032",
+  "e3658d57668cc5",
+  "eacc9692d31fac"
+ ],
+ "nhan_su_cot_can": {
+  "ranh_gioi_lao_dong": "c79fc342749dbb",
+  "vai_can_bu": {
+   "Kim": "d1a3901161caab",
+   "Mộc": "74bc9acb89401a",
+   "Thủy": "a31bc2a68cb391",
+   "Hỏa": "cdf4be50c1461c",
+   "Thổ": "51e9a6d322c2f5"
+  },
+  "no_boc_giao_quyen": {
+   "thuan": "2b23c9ee17198b",
+   "can_chu_dong": "28edb304453451",
+   "can_bang": "b37fc89552d72d",
+   "chua_co_gio": "145f17ae9e10a0"
+  }
+ },
+ "bo_tri_van_phong_chu": {
+  "nguyen_tac_4_diem": [
+   "41315a6aa55105",
+   "c56d7eb3d36a67",
+   "81bba8ee58141e",
+   "319865f48050ca"
+  ]
+ },
+ "bo_tri_cua_hang_buon_ban": {
+  "nguyen_tac_quay_thu_ngan": [
+   "cb1feb6aa5ca6f",
+   "8642f2225361ca",
+   "99c27d1b735a4c",
+   "f7976c5950c282"
+  ],
+  "dien_trach_tich_san": {
+   "thuan": "36508d32a9ab22",
+   "can_chu_dong": "872b8412ae84b7",
+   "can_bang": "e189107bb0aaf4",
+   "chua_co_gio": "65c618b3711615"
+  }
+ },
+ "phuong_vi_thi_truong_nhan": "f3e75fef837831",
+ "loan_dau": [
+  {
+   "ma": "6a36842f6a3684",
+   "cau": "ce1976d7714887",
+   "vi_sao": "01c7f06c64a655"
+  },
+  {
+   "ma": "b3e6d309b3e6d3",
+   "cau": "70a620d03ee675",
+   "vi_sao": "36abdf5c9a0348"
+  },
+  {
+   "ma": "4a7cbc774a7cbc",
+   "cau": "0f89c507a7d636",
+   "vi_sao": "bc96c433135e69"
+  },
+  {
+   "ma": "5111846f511184",
+   "cau": "124c21a3249032",
+   "vi_sao": "548313c6608967"
+  },
+  {
+   "ma": "8d77c63a8d77c6",
+   "cau": "e3658d57668cc5",
+   "vi_sao": "2b566c6c761d42"
+  },
+  {
+   "ma": "f3e43d35f3e43d",
+   "cau": "eacc9692d31fac",
+   "vi_sao": "d382cc62586ed8"
+  }
+ ],
+ "so_sanh": {
+  "tieu_chi": {
+   "cua_menh": "80982bb270a820",
+   "sao_cua": "8aa156db4f190e",
+   "sao_nam": "5b2cf2603cc8fd",
+   "thanh_mon": "49fd7996500072",
+   "do_chac": "7077d8f77683ba"
+  },
+  "sao_cua": "28f0f22dbb5b90",
+  "sao_nam": "6a457fd0e206cb",
+  "chua_lap": "73bce039f03ead",
+  "khong_co": "9d60432d9e2c58",
+  "trang_thai": {
+   "vuong": "d98fa296c377ec",
+   "sinh": "1af29163824d42",
+   "thoai": "a3a73f946f190c",
+   "suy": "2def520c481ba4",
+   "tu": "2def520c481ba4"
+  },
+  "do": {
+   "chac": "0e54af30c69f8b",
+   "kiem_huong": "fcc1c1309f8e32",
+   "khong_vong": "2d3b7811f4462a"
+  },
+  "ghi_chu": "27714c559182e0"
+ },
+ "mat_phu": {
+  "doan": [
+   "fa000a46bc2403",
+   "fa3e5b4f5af911",
+   "a1b31a050de9fa"
+  ],
+  "doan_m": "f09faea2e2b9d1",
+  "thanh_mon": "3c69fb1224ac7f",
+  "nen_mo": "c423db9c82c453",
+  "giu_kin": "cc19c3b233a3cc",
+  "huong": "65273c22be991f",
+  "hop": "2fc6bf0f454df9",
+  "chua_hop": "acadc7079fead5",
+  "chua_cua": "4856d0c7ab26d4",
+  "goc_pho": "efcb52ef41671b",
+  "chung_o": "2c29d641e79406",
+  "tam_hoan": "4668a6f382c272"
+ }
+}

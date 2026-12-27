@@ -10,6 +10,7 @@ import datetime as _dt
 from app import ngon_ngu
 from app.calc import thanso, thanso_mo_rong, thanso_phillips as calc
 from app.kb import nap
+from app.kb import dinh_dang
 from app.kb.loi import L
 
 
@@ -68,8 +69,7 @@ def luan_phillips(
         for p, ct in zip(ktt["dinh"], ct_hien)
     ]
 
-    _THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-    ngay_sinh_hien = f"{d:02d}/{m:02d}/{y}" if ngon_ngu.la_viet() else f"{_THANG_EN[m - 1]} {d}, {y}"
+    ngay_sinh_hien = dinh_dang.ngay(d, m, y, hai_so=True)
     if not ngon_ngu.la_viet():
         from app.kb import thanso_v2 as _kb2  # noqa: PLC0415
 

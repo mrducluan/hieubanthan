@@ -6,6 +6,9 @@
 //                    Miễn: chính CauHan.tsx; thẻ SVG <text>/<tspan>/<title> (ChuHan là <span>, không nằm được trong SVG).
 //   effect_su_kien — useEffect / useLayoutEffect gắn sự kiện / hẹn giờ / bộ quan sát mà KHÔNG có mảng phụ thuộc
 //                    → gỡ rồi gắn lại sau MỌI lần vẽ (lỗi effect la bàn ở PR #449).
+//   nhanh_hai_ngon_ngu — `en ? "Read" : "Đọc"`: hai câu viết cứng ngay chỗ hiển thị, chỉ biết hai ngôn ngữ (NN-1).
+//                    Thay bằng bảng chữ lib/chu (khoá có `en`) hoặc `Record<NgonNgu, …>` — thêm ngôn ngữ là TypeScript báo
+//                    chỗ thiếu. Chỉ tính khi CẢ HAI vế là chữ có khoảng trắng hoặc dấu tiếng Việt (không tính mã, lớp CSS).
 // Nợ cũ ghi theo từng tệp trong scripts/luat-web-no.json. Luật "bánh cóc": số lỗi của một tệp chỉ được giữ hoặc giảm;
 // tệp mới không được có lỗi; giảm mà chưa hạ sổ nợ cũng đỏ (để sổ không bao giờ rộng hơn thực tế).
 //   node scripts/kiem-luat-web.mjs              kiểm
@@ -24,6 +27,7 @@ const GAN = /\b(addEventListener|setInterval|setTimeout|requestAnimationFrame|Re
 
 export const LUAT = {
   han_thu_cong: "Chữ Hán phải đi qua ChuHan / VanTron / CauHan (components/huyen-hoc/CauHan.tsx), không tự viết lang=\"zh-Hant\".",
+  nhanh_hai_ngon_ngu: "Đừng thêm cặp chữ Việt / Anh viết cứng: đưa vào lib/chu hoặc Record<NgonNgu, …>.",
   effect_su_kien: "useEffect gắn sự kiện / hẹn giờ / bộ quan sát phải có mảng phụ thuộc (thường là [] hoặc các biến nó đọc).",
 };
 
@@ -34,6 +38,16 @@ function duyet(dir, out = []) {
     else if (/\.tsx?$/.test(t.name) && !/\.d\.ts$/.test(t.name)) out.push(p);
   }
   return out;
+}
+
+const LA_NGON_NGU = /^!?(en|vi|laEn|isEn|laViet)$|\b(ngonNgu|lang|nn)\s*[!=]==?\s*["'](en|vi)["']/;
+const LA_CHU = /[\u00C0-\u1EF9]|\p{L}\s+\p{L}/u;
+/** Chữ của một vế nếu vế là chuỗi viết thẳng (kể cả `mẫu ${x}`), không thì null. */
+function chuVe(e) {
+  while (ts.isParenthesizedExpression(e)) e = e.expression;
+  if (ts.isStringLiteralLike(e)) return e.text;
+  if (ts.isTemplateExpression(e)) return e.head.text + e.templateSpans.map((s) => s.literal.text).join("x");
+  return null;
 }
 
 /** Trả về [{luat, dong}] của một tệp (hàm thuần trên chữ nguồn — dùng lại trong test). */
@@ -49,6 +63,10 @@ export function kiemNguon(tenTep, nguon) {
       const the = n.parent.parent; // JsxAttributes → JsxOpeningElement | JsxSelfClosingElement
       const tenThe = (ts.isJsxOpeningElement(the) || ts.isJsxSelfClosingElement(the)) ? the.tagName.getText(sf) : "";
       if (giaTri && /^zh/i.test(giaTri) && !THE_SVG.has(tenThe)) loi.push({ luat: "han_thu_cong", dong: dong(n) });
+    }
+    if (ts.isConditionalExpression(n) && LA_NGON_NGU.test(n.condition.getText(sf).trim())) {
+      const a = chuVe(n.whenTrue), b = chuVe(n.whenFalse);
+      if (a !== null && b !== null && LA_CHU.test(b) && LA_CHU.test(a + " " + b)) loi.push({ luat: "nhanh_hai_ngon_ngu", dong: dong(n) });
     }
     if (ts.isCallExpression(n)) {
       const ten = n.expression.getText(sf);
@@ -82,6 +100,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (process.argv.includes("--ha-no")) {
     const moi = {};
     for (const luat of Object.keys(LUAT)) {
+      // Luật mới chưa có trong sổ: ghi hiện trạng làm mốc (một lần duy nhất).
+      if (!(luat in no) && ket[luat]) { moi[luat] = Object.fromEntries(Object.entries(ket[luat]).sort().map(([t, d]) => [t, d.length])); continue; }
       for (const [tep, n] of Object.entries(no[luat] ?? {})) {
         const hien = ket[luat]?.[tep]?.length ?? 0;
         if (hien > 0) (moi[luat] ??= {})[tep] = Math.min(n, hien);

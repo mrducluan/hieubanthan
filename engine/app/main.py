@@ -160,7 +160,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 @app.middleware("http")
 async def require_engine_key(request: Request, call_next):
     expected = os.environ.get("ENGINE_API_KEY")
-    _nn_tho = request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu")
+    _nn_tho = ngon_ngu.tu_yeu_cau(request.headers.get("x-ngon-ngu") or request.query_params.get("ngon_ngu"))
     try:
         dai = int(request.headers.get("content-length") or 0)
     except ValueError:
@@ -259,6 +259,8 @@ from app.chiem_tinh_api import router as chiem_tinh_router  # noqa: E402 — Ch�
 app.include_router(chiem_tinh_router)
 from app.cung_hoang_dao_api import router as cung_hoang_dao_router  # noqa: E402 — CHT-1: 12 cung hoàng đạo
 app.include_router(cung_hoang_dao_router)
+from app.ban_gon_api import router as ban_gon_router  # noqa: E402 — ZH-1: bản thử một ngôn ngữ (kho lời riêng)
+app.include_router(ban_gon_router)
 
 
 # --------------------------------------------------------------------------- #

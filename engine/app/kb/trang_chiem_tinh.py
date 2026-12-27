@@ -16,6 +16,7 @@ from collections import Counter
 from app import ngon_ngu
 from app.calc import cung_hoang_dao as chd
 from app.kb import nap
+from app.kb import dinh_dang
 from app.kb.loi import L, danh_sach as _noi
 
 DUONG_CONG_CU = "/chiem-tinh"
@@ -61,12 +62,9 @@ def _slug_cua(ma: str) -> str:
     return dict(ds_cung())[ma]
 
 
-_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
 def _dm(md: tuple[int, int]) -> str:
     """(tháng, ngày) → "20/3" (bản Việt) / "Mar 20" (bản Anh)."""
-    return f"{md[1]}/{md[0]}" if ngon_ngu.la_viet() else f"{_THANG_EN[md[0] - 1]} {md[1]}"
+    return dinh_dang.ngay_thang(md[1], md[0])
 
 
 @nap.nho

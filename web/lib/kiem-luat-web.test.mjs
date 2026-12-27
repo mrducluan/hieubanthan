@@ -22,3 +22,11 @@ test("useEffect gắn sự kiện thiếu mảng phụ thuộc bị bắt; có m
   assert.deepEqual(luat("components/a.tsx", khongGan), []);
   assert.deepEqual(luat("components/a.tsx", `useLayoutEffect(() => { const t = setInterval(g, 9); return () => clearInterval(t); });`), ["effect_su_kien"]);
 });
+
+test("cặp chữ Việt / Anh viết cứng bị bắt; mã, lớp CSS và bảng chữ thì qua", () => {
+  assert.deepEqual(luat("components/a.tsx", `const a = en ? "Read the full reading" : "Đọc trọn bài";`), ["nhanh_hai_ngon_ngu"]);
+  assert.deepEqual(luat("components/a.tsx", "const a = ngonNgu === \"en\" ? `Open ${n} chapters` : `Mở ${n} chương`;"), ["nhanh_hai_ngon_ngu"]);
+  assert.deepEqual(luat("components/a.tsx", `const a = en ? "en" : "vi"; const b = en ? "/en/today" : "/hom-nay";`), []);
+  assert.deepEqual(luat("components/a.tsx", `const a = mo ? "Đang mở" : "Đang đóng";`), []);
+  assert.deepEqual(luat("components/a.tsx", `const a = CHU[ngonNgu].doc;`), []);
+});

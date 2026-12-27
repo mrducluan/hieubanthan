@@ -1,0 +1,22 @@
+{
+  "_ghi_chu": "SỔ NGÔN NGỮ — một nguồn cho mọi điều khác nhau giữa các ngôn ngữ mà KHÔNG phải lời luận: đã mở chưa, cách viết ngày, số, nối danh sách. Thêm ngôn ngữ = thêm một mục ở đây + thư mục kb/data/<mã>/ + khoá dịch (scripts/khoa_dich.py); không thêm nhánh `if` trong mã. `mo`: false = người ngoài gửi mã này vẫn nhận bản mặc định (chỉ test / script nội bộ dùng được, hoặc env NGON_NGU_THU trên máy thử).",
+  "mac_dinh": "vi",
+  "ngon_ngu": {
+    "vi": {
+      "ten": "Tiếng Việt", "html": "vi", "mo": true,
+      "noi": [", ", " và "], "thap_phan": ",", "nghin": ".", "thang": null,
+      "ngay_thang": "{d}/{m}", "ngay": "{d}/{m}/{y}", "thang_nam": "{m}/{y}", "thang_nam_ngan": "T{m}/{y}", "hai_so": true
+    },
+    "en": {
+      "ten": "English", "html": "en", "mo": true,
+      "noi": [", ", " and "], "thap_phan": ".", "nghin": ",",
+      "thang": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "ngay_thang": "{thang} {d}", "ngay": "{thang} {d}, {y}", "thang_nam": "{thang} {y}", "thang_nam_ngan": "{thang} {y}"
+    },
+    "zh-hant": {
+      "ten": "繁體中文", "html": "zh-Hant", "mo": false,
+      "noi": ["、", "和"], "thap_phan": ".", "nghin": ",", "thang": null,
+      "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月"
+    }
+  }
+}

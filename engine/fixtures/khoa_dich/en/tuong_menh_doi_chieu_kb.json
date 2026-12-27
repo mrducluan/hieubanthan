@@ -1,0 +1,54 @@
+{
+ "source_id": "f5c3d8dcf5c3d8",
+ "school_id": "2cdf030b2cdf03",
+ "khung": {
+  "tieu_de": "07e95843918e06",
+  "phu_de": "c62af393fd770a",
+  "ranh_gioi": "cc364b0e806963",
+  "tuoi_nho": "ae33931c906799"
+ },
+ "saint_germain_1897": {
+  "sach": "993528b2f06cb0",
+  "muc": {
+   "ngon_cai": {
+    "ten": "eee4a013fcd443",
+    "nguyen_van_en": "b2138e85b2138e",
+    "y_ung_dung": "09af179ba66325"
+   },
+   "duong_tri_dao": {
+    "ten": "20a2ed04d3b55d",
+    "nguyen_van_en": "77ad290477ad29",
+    "y_ung_dung": "a2efa009dc0a8c"
+   },
+   "duong_su_nghiep": {
+    "ten": "c2c7d9882d71d3",
+    "nguyen_van_en": "f91949a7f91949",
+    "y_ung_dung": "540d7179187e0e"
+   },
+   "duong_thai_duong": {
+    "ten": "e5e22a3f406060",
+    "nguyen_van_en": "5a2243f75a2243",
+    "y_ung_dung": "77858848028338"
+   },
+   "tam_giac_tu_giac": {
+    "ten": "8ce66ffe9fa358",
+    "nguyen_van_en": "461367cc461367",
+    "y_ung_dung": "fc351773c9c520"
+   }
+  },
+  "source_id": "828d0de2828d0d",
+  "school_id": "a368b292a368b2"
+ },
+ "nhip_hanh_nam": {
+  "Kim": "34adb262c7c6bb",
+  "Mộc": "7bfc5d1a6a1fac",
+  "Thủy": "83350e72e42994",
+  "Hỏa": "485a9d6c1c4f46",
+  "Thổ": "c3d4753679ad4a"
+ },
+ "hai_tay": {
+  "thuan_troi": "080cb442404031",
+  "khong_thuan_troi": "0483a6cf7391d5",
+  "can_doi": "df433f1c0588e7"
+ }
+}

@@ -17,7 +17,7 @@ from __future__ import annotations
 import datetime as dt
 
 from app.calc import thanso as tinh, thanso_dong_doi as dd_calc, thanso_mo_rong as mr, thanso_ty_le as tl
-from app import ngon_ngu
+from app.kb import dinh_dang
 from app.kb import store
 from app.kb.loi import L
 from app.kb import thanso_v2 as kb
@@ -60,11 +60,11 @@ def _cau_noi(a: str, b: str) -> dict:
 
 
 def _so_vn(n: int) -> str:
-    return f"{n:,}".replace(",", ".") if ngon_ngu.la_viet() else f"{n:,}"
+    return dinh_dang.so(n, ",")
 
 
 def _pt(x: float) -> str:
-    return (f"{x * 100:.1f}".replace(".", ",") if ngon_ngu.la_viet() else f"{x * 100:.1f}") + "%"
+    return dinh_dang.so(x * 100, ".1f") + "%"
 
 
 def _cai(so: int) -> str:

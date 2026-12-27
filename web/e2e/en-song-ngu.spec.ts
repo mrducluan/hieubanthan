@@ -13,7 +13,7 @@ const ORIGIN = `http://localhost:${Number(process.env.E2E_WEB_PORT) || 3000}`;
 
 type Muc = { ma: string; ly_do: string };
 type So = Record<string, { chi_vi?: Muc[]; chi_en?: Muc[] }>;
-// Khối chỉ hiện khi máy chủ báo có ví / tài khoản ủng hộ (env) và chỉ ở bản Việt theo thiết kế — có hay không tuỳ môi trường
+// Khối chỉ hiện khi máy chủ báo có ví / tài khoản ủng hộ (env) (bản Anh: PayPal hoặc ví — NN-1) — có hay không tuỳ môi trường
 // và thời điểm nạp xong, nên không đưa vào so sánh (CI có UNG_HO_VI, đọc xong sau lượt đọc ổn định → lúc hiện lúc không).
 const BO_QUA_THEO_MOI_TRUONG = new Set(["ung-ho-nho"]);
 const khop = (ma: string, mau: string) => (mau.endsWith("*") ? ma.startsWith(mau.slice(0, -1)) : ma === mau);

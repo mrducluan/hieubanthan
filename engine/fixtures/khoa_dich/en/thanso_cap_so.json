@@ -1,0 +1,233 @@
+{
+ "source": {
+  "ten": "62804f26877acc",
+  "luu_y": "f138d8c562c539"
+ },
+ "cap": {
+  "1-1": {
+   "hoa": "1d1b68b7e69380",
+   "va": "14563eb230f240",
+   "cung_lam": "0c0592ec540009"
+  },
+  "1-2": {
+   "hoa": "76da78943dd0f3",
+   "va": "ce9b2fc315eedf",
+   "cung_lam": "d9960a0c45a1ce"
+  },
+  "1-3": {
+   "hoa": "6691219d682698",
+   "va": "9530ac28f4538e",
+   "cung_lam": "53d609978ec137"
+  },
+  "1-4": {
+   "hoa": "95f347c67ed496",
+   "va": "b4dc8be84b6f98",
+   "cung_lam": "81a1252d7dbdb0"
+  },
+  "1-5": {
+   "hoa": "acd9119375de72",
+   "va": "54922a20d6e5a4",
+   "cung_lam": "656ad7d96bd6ff"
+  },
+  "1-6": {
+   "hoa": "13415cbc503a18",
+   "va": "960826fc9d80a0",
+   "cung_lam": "22726381f31493"
+  },
+  "1-7": {
+   "hoa": "e74cf5cdeabcb5",
+   "va": "4cf46e1b1e8f5d",
+   "cung_lam": "c38f87c345d19d"
+  },
+  "1-8": {
+   "hoa": "27eb2efbc4a530",
+   "va": "aefacf01e52a7a",
+   "cung_lam": "d4f98e15a0e893"
+  },
+  "1-9": {
+   "hoa": "07a5c3e9b768b4",
+   "va": "a0d62c8cc36564",
+   "cung_lam": "856f93da1e76f3"
+  },
+  "2-2": {
+   "hoa": "56c459a8de790d",
+   "va": "dc21d6a8bf922d",
+   "cung_lam": "2063de801de47d"
+  },
+  "2-3": {
+   "hoa": "a68ec03a6aabdd",
+   "va": "b12921992bbfff",
+   "cung_lam": "799d3c26d920de"
+  },
+  "2-4": {
+   "hoa": "b943c763215e99",
+   "va": "e6160dfa9d5a7f",
+   "cung_lam": "e1b32cb20ac71e"
+  },
+  "2-5": {
+   "hoa": "512bc94f72a8b0",
+   "va": "6c192c0d9fd41c",
+   "cung_lam": "d8b0d59b0d97c7"
+  },
+  "2-6": {
+   "hoa": "271e5b3b81312e",
+   "va": "528fb393ba8579",
+   "cung_lam": "2e686d4d08d69a"
+  },
+  "2-7": {
+   "hoa": "ef509ee97e647d",
+   "va": "2e90a917b6f7c2",
+   "cung_lam": "138cdbabedf5ee"
+  },
+  "2-8": {
+   "hoa": "0ed2ffc3b562e3",
+   "va": "a61f7c2bebeda2",
+   "cung_lam": "f4f2640b6106c1"
+  },
+  "2-9": {
+   "hoa": "47f6af6f0a10ec",
+   "va": "8f6954588e512d",
+   "cung_lam": "b473d95a8c0520"
+  },
+  "3-3": {
+   "hoa": "a2c224d6a27307",
+   "va": "53390446430283",
+   "cung_lam": "067f92dcc0af8e"
+  },
+  "3-4": {
+   "hoa": "8b6aa3636a33e0",
+   "va": "2939dec1ba31fe",
+   "cung_lam": "c4b7e910b5b717"
+  },
+  "3-5": {
+   "hoa": "4f2468dfc49d42",
+   "va": "43979351c3cb44",
+   "cung_lam": "9ea61538e5141c"
+  },
+  "3-6": {
+   "hoa": "f26ae3c7749337",
+   "va": "494ca2bb72479b",
+   "cung_lam": "20a4b80be238ab"
+  },
+  "3-7": {
+   "hoa": "b423dd3ae45132",
+   "va": "d1df4ff80ee57a",
+   "cung_lam": "be2ede17a6535e"
+  },
+  "3-8": {
+   "hoa": "a110588e6ac8d5",
+   "va": "ad534f81ee34fd",
+   "cung_lam": "64b9033d8491f3"
+  },
+  "3-9": {
+   "hoa": "1820bc13f890e4",
+   "va": "b72f6dc8f14ed0",
+   "cung_lam": "3c03b96121592a"
+  },
+  "4-4": {
+   "hoa": "cecdba24d90f8f",
+   "va": "09cea8b2dbda69",
+   "cung_lam": "16ae531d188004"
+  },
+  "4-5": {
+   "hoa": "fda3e30c324cb5",
+   "va": "452988b81733b4",
+   "cung_lam": "85c5dcc70b38b3"
+  },
+  "4-6": {
+   "hoa": "1d96e2abf996a8",
+   "va": "fb0ac0d744bbc2",
+   "cung_lam": "681bbfddbeb07c"
+  },
+  "4-7": {
+   "hoa": "d6f91c43504f37",
+   "va": "bfbdc396fa2702",
+   "cung_lam": "b5bd95ebfdcc0d"
+  },
+  "4-8": {
+   "hoa": "b236476a617c75",
+   "va": "cfafbffda381cc",
+   "cung_lam": "3391db18d5540c"
+  },
+  "4-9": {
+   "hoa": "0a1cd5db378aa9",
+   "va": "699571573502b3",
+   "cung_lam": "b1071a73f9c96e"
+  },
+  "5-5": {
+   "hoa": "867d4bb8471e33",
+   "va": "b0777a8bd7d28c",
+   "cung_lam": "f8bc277d2cccc4"
+  },
+  "5-6": {
+   "hoa": "ffac61408c828f",
+   "va": "98b185d0cdbefd",
+   "cung_lam": "fb7edf9e02a9d6"
+  },
+  "5-7": {
+   "hoa": "c1e01c78583232",
+   "va": "ce63cd6ea048ce",
+   "cung_lam": "4fc80364fa96c2"
+  },
+  "5-8": {
+   "hoa": "e70ac974506978",
+   "va": "04ac23ca552267",
+   "cung_lam": "bc3d2f64e13eb2"
+  },
+  "5-9": {
+   "hoa": "218ac9594a1fe2",
+   "va": "cc431b444b7183",
+   "cung_lam": "b4521ea0cacee6"
+  },
+  "6-6": {
+   "hoa": "572c058226393d",
+   "va": "80407131451aaf",
+   "cung_lam": "058ef2b394e3e1"
+  },
+  "6-7": {
+   "hoa": "8bd9f1cfcd31af",
+   "va": "aa511736091a00",
+   "cung_lam": "35948d75265e55"
+  },
+  "6-8": {
+   "hoa": "a3ba98ca7966c6",
+   "va": "23e5eb072d75b6",
+   "cung_lam": "60dc7c7df6ba3c"
+  },
+  "6-9": {
+   "hoa": "3116a178fc151d",
+   "va": "652c7a60316f5f",
+   "cung_lam": "2d5927e8987ac0"
+  },
+  "7-7": {
+   "hoa": "c6a2c5a8c75026",
+   "va": "6383c0ede4ebfd",
+   "cung_lam": "005eedfd685139"
+  },
+  "7-8": {
+   "hoa": "29f97527ffd813",
+   "va": "e7a95f4efa2894",
+   "cung_lam": "7bfdd21cb293cc"
+  },
+  "7-9": {
+   "hoa": "7d3a1e8cc61179",
+   "va": "d78aade2d7c09a",
+   "cung_lam": "b6318425d6567c"
+  },
+  "8-8": {
+   "hoa": "9fcf312808bdca",
+   "va": "f073c7f1a6db3a",
+   "cung_lam": "5bc3cbaff39efe"
+  },
+  "8-9": {
+   "hoa": "bd8af7dfdd01e2",
+   "va": "89e64938b9bd1a",
+   "cung_lam": "ffb667d70024d3"
+  },
+  "9-9": {
+   "hoa": "08db11e1431d04",
+   "va": "21a460c04ce729",
+   "cung_lam": "566d3462571d12"
+  }
+ }
+}

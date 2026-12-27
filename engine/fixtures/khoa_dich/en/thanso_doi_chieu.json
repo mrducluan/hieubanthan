@@ -1,0 +1,32 @@
+{
+ "source": {
+  "ten": "cd08f076801c2a",
+  "luu_y": "40b04dd1bf153c"
+ },
+ "so": {
+  "13": {
+   "pitago": "d168659f3c3c0f",
+   "chaldea": "2a25787a68e554",
+   "cach_dung": "7761e503cb77fe",
+   "tu_soi": "db0aeb928bd7e6"
+  },
+  "14": {
+   "pitago": "acabd1696e092a",
+   "chaldea": "493c3c49a8a6c2",
+   "cach_dung": "73904de271fb37",
+   "tu_soi": "204353d939bba9"
+  },
+  "16": {
+   "pitago": "abd5bcc346f6c4",
+   "chaldea": "6915972bbb05ea",
+   "cach_dung": "37bb0e735ec0bd",
+   "tu_soi": "94cef45dbd567b"
+  },
+  "19": {
+   "pitago": "3f350521f123f2",
+   "chaldea": "9985c8b85f6163",
+   "cach_dung": "bbd38f00111f92",
+   "tu_soi": "2526bca2647de5"
+  }
+ }
+}

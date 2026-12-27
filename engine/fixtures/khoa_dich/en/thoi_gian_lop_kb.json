@@ -1,0 +1,70 @@
+{
+ "con_giap": {
+  "tam_hop": {
+   "nhan": "0af0c15c2b0b04",
+   "loi": "2222a8037cd157"
+  },
+  "luc_hop": {
+   "nhan": "ea87d008c90203",
+   "loi": "8043fd0725cf5e"
+  },
+  "trung": {
+   "nhan": "f6f18769a26ae6",
+   "loi": "fce08cafa826ea"
+  },
+  "xung": {
+   "nhan": "e5eb0a1e018aec",
+   "loi": "1fa205d658e342"
+  },
+  "hinh": {
+   "nhan": "f48ac6bd47feee",
+   "loi": "debc76c4132735"
+  },
+  "hai": {
+   "nhan": "aa905a79ca3160",
+   "loi": "ad3e533cd82b08"
+  },
+  "binh": {
+   "nhan": "1318df8299efa0",
+   "loi": "95101e91d66e71"
+  }
+ },
+ "phong_thuy": {
+  "sao_tot": {
+   "9": "99c6be9ca4d6b4",
+   "1": "45b9f4bea3843a",
+   "8": "24531ea472852c"
+  },
+  "goc_hop": "be4d6ffeb836ce",
+  "goc_tot": "e64af9d2938b3c",
+  "goc_hop_ngan": "6956044281cf2e",
+  "goc_tot_ngan": "cf9fea6ddf3364",
+  "goc_yen": "adc1907640358e",
+  "goc_yen_hai": "7205eb0def59bc",
+  "thieu_gioi": "b9801106b874b3",
+  "nam_goc_hop": "bdca77929dfa93",
+  "nam_goc_tot": "021e9d0b24ad41",
+  "nam_can_cu": "baae8ebda8fdcd"
+ },
+ "ngay_dep": {
+  "loi": "86a9af7c666d73",
+  "khong_co": "e9c09f45b713b3",
+  "khong_con": "35dc4da5828025",
+  "can_cu": "a1dc800123fe25"
+ },
+ "noi_bat": {
+  "tieu_de": "098fb5e1e5680b",
+  "loi": "0775d0194b55cf",
+  "di_cham_tieu_de": "bcd2169ec7e15a",
+  "di_cham_loi": "792e38f0f25d82",
+  "can_cu": "595322ebf85b02"
+ },
+ "ten_lop": {
+  "thanso": "a4905c024ca0f0",
+  "con_giap": "7273ce206ebcd2",
+  "phong_thuy": "1be3d2f41a2c78",
+  "ngay_dep": "4eb07067f2f617",
+  "tuvi": "2c918bc1801ef3",
+  "battu": "08891d6ee22bdf"
+ }
+}

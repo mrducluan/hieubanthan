@@ -8,7 +8,7 @@ import { MANG_TRANG, TRANG_BAN_THAN, type MangTrang } from "@/lib/goi-y-cheo";
 import { dangThuSao, giaLuanGiaiSao } from "@/lib/luan-giai-sao";
 import { uuDaiCho } from "@/lib/uu-dai-may-chu";
 import { mangLuanGiai } from "@/lib/luan-giai-mang";
-import { coUngHo } from "@/lib/ung-ho";
+import { coUngHo, coUngHoEn } from "@/lib/ung-ho";
 
 const Input = z.object({
   // BT-UI: "ban_than" = trang Bản thân xin thẻ của mọi mảng (thứ tự cố định).
@@ -39,9 +39,9 @@ export async function POST(req: Request): Promise<NextResponse> {
     giaLuanGiaiSao(moDun).catch(() => 10),
   ]);
   if (!kq.ok) return kq.res;
-  // CT-EN mục 2: bản Anh đọc báo cáo miễn phí (MO_DUN_MIEN_PHI_EN) và không có ủng hộ (tài khoản ngân hàng Việt Nam) →
-  // nút không bày giá Sao, không thẻ ủng hộ.
-  if (mienPhiBanAnh(req, "luan_giai", moDun)) return NextResponse.json({ ...(kq.body as object), thu_sao: false, gia_sao: gia, ung_ho: false });
+  // CT-EN mục 2: bản Anh đọc báo cáo miễn phí (MO_DUN_MIEN_PHI_EN) → nút không bày giá Sao. NN-1 (chủ dự án 26/12/2026: chưa có
+  // pháp nhân quốc tế, tạm dùng ủng hộ tự nguyện) → thẻ ủng hộ hiện khi có PayPal hoặc ví, dẫn sang /en/support.
+  if (mienPhiBanAnh(req, "luan_giai", moDun)) return NextResponse.json({ ...(kq.body as object), thu_sao: false, gia_sao: gia, ung_ho: coUngHoEn() });
   // UD-2: đợt ưu đãi có hạn → nút Sao nói giá ưu đãi + giá thường.
   const ud = thu ? await uuDaiCho(gia) : null;
   return NextResponse.json({ ...(kq.body as object), thu_sao: thu, gia_sao: ud?.gia ?? gia, ung_ho: coUngHo(),

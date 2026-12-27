@@ -1,0 +1,106 @@
+{
+ "loai_hinh": {
+  "van_phong": "ead8081703ec3e",
+  "cua_hang": "3559ac8ebce203",
+  "quan_ca_phe": "cf3a42be40823c",
+  "xuong_kho": "2af8ed00ebf938"
+ },
+ "khu": {
+  "thu_ngan": {
+   "ten": "9e236b8cc4361e",
+   "thuan_loi": "3fd59f1c43c2d2",
+   "thuan_loi_bt": "f6a093f3c88e20",
+   "nen_chu_y": "811c8d1d74393b"
+  },
+  "giam_doc": {
+   "ten": "197436d87a81f4",
+   "thuan_loi": "c084c2daef648d",
+   "thuan_loi_bt": "c092c4a8e439f2",
+   "nen_chu_y": "bcd6f3f0abb679"
+  },
+  "phong_hop": {
+   "ten": "6688f48fbb4f90",
+   "thuan_loi": "4bd63acb41a555",
+   "thuan_loi_bt": "d7ce3fa77b6ba4",
+   "nen_chu_y": "e69890ec47b7a5"
+  },
+  "khu_tinh": {
+   "ten": "0617d5cb6ccec6",
+   "thuan_loi": "f0aebaf02b28a4",
+   "nen_chu_y": "0e328b2d4b16d0",
+   "giua": "04d3f5a2d450c1"
+  }
+ },
+ "cua": {
+  "ten": "5ffaabf267b7f4",
+  "tot": "a0d05b4a226d97",
+  "xau": "1e53f532ac07e7",
+  "xau_bu": "54ada139d63b04",
+  "sao_tinh": "4ff8349f6bf27c",
+  "sao_thuong": "d33d3f4f282183",
+  "bu_thuan": "ac65db7a23c510"
+ },
+ "khu_trung_tinh": "9450b93a47eeef",
+ "khu_tinh_sao": {
+  "mot": "a14c824ad9e7a4",
+  "noi": "d03502c4d03502"
+ },
+ "van_ten": "051845733a5ee9",
+ "can_cu": {
+  "phi_tinh": "596aafcbccc0f0",
+  "bat_trach": "9ba7de22b163de",
+  "cua": "bd5e39e324fc15",
+  "khu_tinh": "cd085d224fa6ee"
+ },
+ "phep": {
+  "ha_quai": "4f98092bef6691",
+  "the_quai": "7761140aef527f"
+ },
+ "khong_ro_nam_xay": "a4ec92626b1ce0",
+ "canh_bao": {
+  "khong_vong": "3da02566af2e71",
+  "kiem_huong": "00a4a3d95a52dc"
+ },
+ "tong_quan": "c2946152d0a760",
+ "phan_nha": {
+  "co": "31e494dd0847a7",
+  "khong": "2ab7fce43b9ec4"
+ },
+ "ngay": {
+  "cach_chon": "3039d9bfd6cdff",
+  "khong_co": "367a9f82c7127d",
+  "gio_kem": "e029bf2df36880"
+ },
+ "ranh_gioi": "36e925b0bffe8c",
+ "van_doi": {
+  "mau": "74f076df58ced6",
+  "vuong_khac": "e607c2e56ee5aa",
+  "vuong_cua": "b029f854efdf3a",
+  "vuong_giua": "612378664da893",
+  "trang_thai": {
+   "vượng": "d98fa296cb1f8c",
+   "sinh": "1af29163b0b8fd",
+   "thoái": "a3a73f949405e9",
+   "suy": "2def520c5a7fb6",
+   "tử": "2def520c5a7fb6"
+  }
+ },
+ "so_do": {
+  "giua": "824a80d5d94606"
+ },
+ "vi_tri_m": {
+  "mau": "fcfe6fb8db9842",
+  "ben": [
+   "8457c59698cabf",
+   "932f8eef453962",
+   "8aa536bf6cf859"
+  ],
+  "noi": "41b805ea41b805"
+ },
+ "doi_nam": {
+  "loi": "95a87c6dcee5e9",
+  "giua": "01e432cce71d77",
+  "giua_toi": "a8d53421619f3e",
+  "cua": "690b136e852514"
+ }
+}
