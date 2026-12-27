@@ -24,7 +24,7 @@ import datetime as dt
 from app import config
 from app.calc import chiem_tinh_du_bao as ctdb, tuvi_an_sao as az
 from app.calc.chiem_tinh_noi_bat import PHAM_GIA_TOT, chu_tinh_ban_do
-from app.kb import ten as _tn
+from app.kb import dinh_dang, ten as _tn
 from app.luangiai import doi_song_khuon as kh
 
 TRUC = ("ban_nga", "cong_viec", "tien_bac", "tinh_cam", "nam_nay")
@@ -205,9 +205,7 @@ def _loi_dau_hieu(x: dict, k: dict, kb_ht: dict) -> str:
 
 
 def _ngay(iso: str) -> str:
-    d = dt.date.fromisoformat(iso)
-    from app import ngon_ngu  # noqa: PLC0415
-    return f"{d.day}/{d.month}/{d.year}" if ngon_ngu.la_viet() else d.strftime("%b %d, %Y").replace(" 0", " ")
+    return dinh_dang.iso(iso)
 
 
 def _theo_ban_do(dh: list[dict] | None, mt: str | None, k: dict, kb_ht: dict) -> str | None:

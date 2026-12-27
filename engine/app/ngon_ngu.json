@@ -4,19 +4,23 @@
   "ngon_ngu": {
     "vi": {
       "ten": "Tiếng Việt", "html": "vi", "mo": true,
-      "noi": [", ", " và "], "thap_phan": ",", "nghin": ".", "thang": null,
-      "ngay_thang": "{d}/{m}", "ngay": "{d}/{m}/{y}", "thang_nam": "{m}/{y}", "thang_nam_ngan": "T{m}/{y}", "hai_so": true
+      "noi": [", ", " và "], "noi_ve": "; ", "thap_phan": ",", "nghin": ".", "thang": null, "thang_dai": null,
+      "ngay_thang": "{d}/{m}", "ngay": "{d}/{m}/{y}", "thang_nam": "{m}/{y}", "thang_nam_ngan": "T{m}/{y}", "hai_so": true,
+      "thang_nam_dai": "tháng {m}/{y}", "khoang_thang": "T{m}–T{m2}/{y}"
     },
     "en": {
       "ten": "English", "html": "en", "mo": true,
-      "noi": [", ", " and "], "thap_phan": ".", "nghin": ",",
+      "noi": [", ", " and "], "noi_ve": " and ", "thap_phan": ".", "nghin": ",",
       "thang": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      "ngay_thang": "{thang} {d}", "ngay": "{thang} {d}, {y}", "thang_nam": "{thang} {y}", "thang_nam_ngan": "{thang} {y}"
+      "thang_dai": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      "ngay_thang": "{thang} {d}", "ngay": "{thang} {d}, {y}", "thang_nam": "{thang} {y}", "thang_nam_ngan": "{thang} {y}",
+      "thang_nam_dai": "{thang} {y}", "khoang_thang": "{thang}–{thang2} {y}"
     },
     "zh-hant": {
       "ten": "繁體中文", "html": "zh-Hant", "mo": false,
-      "noi": ["、", "和"], "thap_phan": ".", "nghin": ",", "thang": null,
-      "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月"
+      "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
+      "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
+      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月"
     }
   }
 }

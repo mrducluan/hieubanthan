@@ -28,7 +28,6 @@ from app.luangiai import thoi_gian_lop as L
 from app.luangiai import tuoi_dan_gian as tdg
 
 KB = json.loads((Path(__file__).parents[1] / "kb" / "data" / "ke_hoach_thang_kb.json").read_text(encoding="utf-8"))
-_THANG_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _kb() -> dict:
@@ -65,7 +64,7 @@ def _dm(iso: str) -> str:
 
 def _thang_en(ym: str) -> str:
     m, y = ym.split("/")
-    return f"{_THANG_EN[int(m) - 1]} {y}"
+    return dinh_dang.thang_nam(int(m), int(y))
 
 
 def _hai_la_so(tv_sinh: dict | None, bt_sinh: dict | None, tu: dt.date) -> tuple[list[dict], list[dict]]:

@@ -18,6 +18,7 @@ from app.calc import phongthuy as pt
 from app.calc import tietkhi
 from app.calc import tuoi_dan_gian as tdg
 from app import ngon_ngu
+from app.kb import dinh_dang
 from app.kb import phongthuy_do_thi as do_thi
 from app.kb import phongthuy_doi_song_kb as kb
 from app.kb import phongthuy_kb as kbp
@@ -225,7 +226,7 @@ def _doan_cap_sao(ch: dict) -> list[str]:
         if ny.get("thuan"):
             phan.append(L("pt.ds.cap.thuan", "năm thuận để sửa sang, mở việc ở phía này: {ds}", ds=", ".join(str(n) for n in ny["thuan"])))
         ra.append(L("pt.ds.cap.nhip", "Theo nhịp từng năm trong 10 năm tới — {phan}. Đây là nhịp gợi ý để sắp việc, không phải lời đoán.",
-                    phan=("; " if ngon_ngu.la_viet() else " and ").join(phan)))
+                    phan=dinh_dang.noi_ve(phan)))
     ra += _doan_an_toan(ch)
     return ra
 
@@ -850,7 +851,7 @@ def _chuong_viec_nen_lam(c1, c2, c3, c4) -> dict:
         if v["kem"]:
             phan.append(L("pt.c5.tranh_kem_phia", "là phía kém với bạn: không kê đầu giường, bàn làm việc ở đây; dùng làm kho, "
                           "nhà vệ sinh hoặc chỗ ít ngồi lâu"))
-        tranh.append(L("pt.c5.tranh_phia", "Phía {p} {phan}.", p=_h(p), phan=("; " if ngon_ngu.la_viet() else " and ").join(phan)))
+        tranh.append(L("pt.c5.tranh_phia", "Phía {p} {phan}.", p=_h(p), phan=dinh_dang.noi_ve(phan)))
     mac = L("pt.c5.mac_dinh", "Dọn gọn phía cửa chính, mở sáng, thông gió.")
     c["hanh_dong"] = [{"ma": "lam_ngay", "nhan": L("pt.c5.nhan.lam_ngay", "Làm ngay (chỉ cần kê lại)"), "viec": lam[:4] or [mac]},
                       {"ma": "cho_luc", "nhan": L("pt.c5.nhan.cho_luc", "Chờ đúng lúc"), "viec": cho[:4]},

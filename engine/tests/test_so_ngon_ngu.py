@@ -66,3 +66,23 @@ def test_ngon_ngu_chua_mo_khong_phuc_vu_nguoi_ngoai(monkeypatch):
     assert ngon_ngu.tu_yeu_cau("zh-TW") is None and ngon_ngu.tu_yeu_cau("en-US") == "en-US"
     monkeypatch.setenv("NGON_NGU_THU", "zh-Hant")
     assert ngon_ngu.tu_yeu_cau("zh-TW") == "zh-TW"
+
+
+@pytest.mark.parametrize("nn,ra", [
+    ("vi", ("tháng 11/2026", "T8–T9/2027", "T12/2026–T1/2027", "T8/2027", "7/2/2027", "07/02/2027", "7/2", "A; B")),
+    ("en", ("November 2026", "Aug–Sep 2027", "Dec 2026–Jan 2027", "Aug 2027", "Feb 7, 2027", "Feb 7, 2027", "Feb 7", "A and B")),
+    ("zh-hant", ("2026年11月", "2027年8–9月", "2026年12月–2027年1月", "2027年8月", "2027年2月7日", "2027年2月7日", "2月7日", "A；B")),
+])
+def test_khoang_thang_ngay_iso_noi_ve(nn, ra):
+    with ngon_ngu.dung(nn):
+        assert (dd.thang_nam_dai(11, 2026), dd.khoang_thang(8, 2027, 9, 2027), dd.khoang_thang(12, 2026, 1, 2027),
+                dd.khoang_thang(8, 2027, 8, 2027), dd.iso("2027-02-07"), dd.iso("2027-02-07T10:00:00Z", hai_so=True),
+                dd.iso("2027-02-07", nam=False), dd.noi_ve(["A", "B"])) == ra
+
+
+def test_khong_viet_cung_ten_thang_tieng_anh_trong_luan_giai():
+    """Bảng tên tháng chỉ có ở sổ ngôn ngữ. Ngoại lệ: nơi ĐỌC câu tiếng Anh người dùng gõ, bộ hỏi đáp chỉ dành cho tiếng Anh, bộ lọc."""
+    duoc = {"cong_khai.py", "hoidap/kinhdich.py", "luangiai/hoi_en.py", "luangiai/co_van_hieu.py", "luangiai/doi_song_khuon.py"}
+    co = {p.relative_to(GOC / "app").as_posix() for p in (GOC / "app").rglob("*.py")
+          if '"Oct"' in (t := p.read_text(encoding="utf-8")) or '"October"' in t}
+    assert co <= duoc, co - duoc

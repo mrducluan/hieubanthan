@@ -22,7 +22,7 @@ from app import config, ngon_ngu
 from app.calc import battu as bt_calc, doanh_chu as dc, lunar, phongthuy as pt, thanso, tuvi_an_sao as az
 from app.hoidap import chung
 from app.hoidap import luan_hoi_khop as lhk
-from app.kb import kinhdich_kb, nap, ten as ten_kb
+from app.kb import dinh_dang, kinhdich_kb, nap, ten as ten_kb
 from app.kb.loi import L, danh_sach
 from app.luangiai import (
     an_toan as _at,
@@ -179,18 +179,8 @@ _TIEN_TO_TOM = re.compile(r"^(Tóm lại|In short):\s*", re.I)
 _DOI_MUC_MB = {"can_chu_y": "can_chu_dong"}
 
 
-_THANG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-
-
-def _ten_thang(m: int, y: int, vi: bool) -> str:
-    return f"tháng {m}/{y}" if vi else f"{_THANG_EN[m - 1]} {y}"
-
-
 def _hoa(s: str) -> str:
     return s[:1].upper() + s[1:]
-
-
-_THANG_NGAN_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _gop_nhan(thang: list[tuple[int, int]]) -> str:
@@ -201,17 +191,7 @@ def _gop_nhan(thang: list[tuple[int, int]]) -> str:
             ra[-1].append((y, m))
         else:
             ra.append([(y, m)])
-    if ngon_ngu.la_viet():
-        return ", ".join(f"T{g[0][1]}/{g[0][0]}" if len(g) == 1 else
-                         (f"T{g[0][1]}–T{g[-1][1]}/{g[-1][0]}" if g[0][0] == g[-1][0] else f"T{g[0][1]}/{g[0][0]}–T{g[-1][1]}/{g[-1][0]}")
-                         for g in ra)
-    return ", ".join(
-        f"{_THANG_NGAN_EN[g[0][1] - 1]} {g[0][0]}" if len(g) == 1 else (
-            f"{_THANG_NGAN_EN[g[0][1] - 1]}–{_THANG_NGAN_EN[g[-1][1] - 1]} {g[-1][0]}" if g[0][0] == g[-1][0]
-            else f"{_THANG_NGAN_EN[g[0][1] - 1]} {g[0][0]}–{_THANG_NGAN_EN[g[-1][1] - 1]} {g[-1][0]}"
-        )
-        for g in ra
-    )
+    return ", ".join(dinh_dang.khoang_thang(g[0][1], g[0][0], g[-1][1], g[-1][0]) for g in ra)
 
 
 def _doan(ds: list[dict], k: dict, vk: dict, thang_hoi: int | None) -> tuple[list[dict], list[dict]]:
@@ -531,7 +511,7 @@ def _lap(
     if nam_cham and ngh == "thuan":
         ngh = "can_nhac"
     tl = k["tra_loi"]
-    ten_khung = (tl["khung_trong"]["thang"].format(thang=_ten_thang(khung["thang"], nam_k, vi)) if khung["thang"] is not None and not khung["mac_dinh"]
+    ten_khung = (tl["khung_trong"]["thang"].format(thang=dinh_dang.thang_nam_dai(khung["thang"], nam_k)) if khung["thang"] is not None and not khung["mac_dinh"]
                  else tl["khung_trong"]["n_thang"].format(n=so_thang) if so_thang
                  else tl["khung_trong"]["mac_dinh"] if khung["mac_dinh"] else tl["khung_trong"]["nam"].format(nam=nam_k))
     if th_mo:
@@ -570,14 +550,14 @@ def _lap(
         thang_khac = [(y, m) for y, m in th_mo if not (khung["thang"] == m and not khung["mac_dinh"])]
         if thang_khac:
             y, m = thang_khac[0]
-            tiep_theo.append({"loai": "thang", "nhan": tt["nhan_thang"].format(thang=_ten_thang(m, y, vi)),
-                              "cau": tt["thang"].format(cau_goi=vk["cau_goi"], thang=_ten_thang(m, y, vi) if vi else f"{_THANG_EN[m - 1]} {y}")})
+            tiep_theo.append({"loai": "thang", "nhan": tt["nhan_thang"].format(thang=dinh_dang.thang_nam_dai(m, y)),
+                              "cau": tt["thang"].format(cau_goi=vk["cau_goi"], thang=dinh_dang.thang_nam_dai(m, y))})
         if nam_k == config.hom_nay_vn().year and nam_k + 1 <= config.hom_nay_vn().year + 1:
             tiep_theo.append({"loai": "nam", "nhan": tt["nhan_nam"].format(nam=nam_k + 1), "cau": tt["nam"].format(cau_goi=vk["cau_goi"], nam=nam_k + 1)})
     kieu_ten = k["hieu_cau"]["kieu"][hc["kieu"]]
     ten_khung_hc = (k["hieu_cau"]["khung"]["n_thang"].format(n=so_thang) if so_thang else
                     k["hieu_cau"]["khung"]["mac_dinh"] if khung["mac_dinh"] else
-                    k["hieu_cau"]["khung"]["thang"].format(thang=_ten_thang(khung["thang"], nam_k, vi)) if khung["thang"] is not None
+                    k["hieu_cau"]["khung"]["thang"].format(thang=dinh_dang.thang_nam_dai(khung["thang"], nam_k)) if khung["thang"] is not None
                     else k["hieu_cau"]["khung"]["nam"].format(nam=nam_k))
     hieu_cau_ra = {
         "cau": k["hieu_cau"]["dong"].format(viec=ten_v, khung=ten_khung_hc, kieu=kieu_ten),
