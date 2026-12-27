@@ -2,8 +2,9 @@
 import type { Metadata } from "next";
 import Lien from "@/components/khung/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DuongDanZh } from "@/components/zh-hans/Chung";
-import { GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh-hans/goc";
+import { DuongDanBan } from "@/components/ban/Chung";
+import { TD } from "@/lib/ban/zh-hans";
+import { BAN, GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh-hans/goc";
 import { vanHanh } from "@/lib/van-hanh";
 
 const D = `${GOC_ZH}/privacy`;
@@ -14,7 +15,7 @@ export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <JsonLd data={ldDuongDanZh([{ ten: "隐私说明", duong: D }])} />
-      <DuongDanZh cap={[{ ten: "隐私说明", duong: D }]} />
+      <DuongDanBan td={TD} goc={BAN} cap={[{ ten: "隐私说明", duong: D }]} />
       <h1 className="text-3xl">隐私说明</h1>
       <h2 className="pt-2 text-xl">排盘用到的资料</h2>
       <p>出生日期、出生时间、性别、出生地。这些资料送到我们的服务器计算命盘，算完就丢弃，不写入数据库，也不留在你的设备上。刷新页面后，需要再输入一次。</p>

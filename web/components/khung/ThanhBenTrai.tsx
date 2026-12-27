@@ -16,7 +16,7 @@ import {
   Layers, Orbit, PanelLeftClose, PanelLeftOpen, Scale, Sparkles, Star, Sun, UserRoundSearch, Users, Wallet, WandSparkles, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CHU_KHUNG } from "@/lib/khung-en";
+import { useChuKhung } from "./chu-khung";
 import { banAnh, duongEnDeSo } from "@/lib/duong-en";
 import { AN, KHOA_DONG, KHOA_GAN_DAY, THANH_BEN, conMoi, ghiGanDay, homNayVn, maDangMo, type MucBen, type TenIcon } from "@/lib/thanh-ben";
 import { coTaiKhoan } from "@/lib/supabase/trinh-duyet";
@@ -82,10 +82,12 @@ function useViSao(bat: boolean): Vi | null {
 
 export function ThanhBenTrai() {
   const path = usePathname() ?? "/";
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ban } = useNgonNgu();
   const en = ngonNgu === "en";
-  const so = en ? duongEnDeSo(path) : path;
-  const k = CHU_KHUNG[ngonNgu];
+  const so = ban ? path : en ? duongEnDeSo(path) : path;
+  const k = useChuKhung();
+  // UI-5: bản dùng kho lời riêng có danh sách mục + khoá "vừa xem" của riêng nó (không lẫn với bản Việt / Anh trên cùng máy).
+  const bang = ban?.ben ?? THANH_BEN, khoaGan = ban ? `${KHOA_GAN_DAY}.${ban.ma}` : KHOA_GAN_DAY;
   const c = useChuChung();
   const rong = useManRong();
   const [thuGon, setThuGon] = useState(false);
@@ -101,22 +103,22 @@ export function ThanhBenTrai() {
   }, []);
 
   // Mục đang mở → ghi vào "Vừa xem" (chỉ trên máy). Hiện nhóm "Vừa xem" KHÔNG gồm trang đang mở.
-  const dangMa = maDangMo(so);
+  const dangMa = maDangMo(so, bang);
   useEffect(() => {
-    const moi = ghiGanDay(docJson(KHOA_GAN_DAY), dangMa ?? "");   // mã rỗng: chỉ đọc + lọc, không thêm
-    if (dangMa) ghiJson(KHOA_GAN_DAY, moi);
+    const moi = ghiGanDay(docJson(khoaGan), dangMa ?? "", bang);   // mã rỗng: chỉ đọc + lọc, không thêm
+    if (dangMa) ghiJson(khoaGan, moi);
     setGanDay(moi);
-  }, [dangMa]);
+  }, [dangMa, bang, khoaGan]);
 
   // Nhóm theo chữ CMS: tên "-" = ẩn mục; bản Anh chỉ mục đã có trang tiếng Anh.
-  const nhom = useMemo(() => THANH_BEN.map((n) => {
+  const nhom = useMemo(() => ban ? ban.ben.map((n) => ({ ...n, muc: n.muc.map((m) => ({ ...m, url: m.duong })) })) : THANH_BEN.map((n) => {
     const muc = n.muc.flatMap((m) => {
       const ten = c(`tb.${m.ma}`).trim();
       const url = en ? banAnh(m.duong) : m.duong;
       return ten && ten !== AN && url ? [{ ...m, ten, url }] : [];
     });
     return { ...n, ten: c(`tb.nhom.${n.ma}`, { n: String(muc.length) }), muc };
-  }).filter((n) => n.muc.length), [c, en]);
+  }).filter((n) => n.muc.length), [c, en, ban]);
 
   if (path === "/quan-tri" || path.startsWith("/quan-tri/")) return null;
 
@@ -170,7 +172,7 @@ export function ThanhBenTrai() {
           {vuaXem.length > 0 && !thuGon && (
             <div data-testid="tb-vua-xem">
               <p className="flex items-center gap-1.5 px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-faint">
-                <History className="size-3" aria-hidden />{c("tb.vua_xem")}
+                <History className="size-3" aria-hidden />{ban?.vuaXem ?? c("tb.vua_xem")}
               </p>
               {vuaXem.map((m) => muc(m, "g" + m.ma))}
             </div>

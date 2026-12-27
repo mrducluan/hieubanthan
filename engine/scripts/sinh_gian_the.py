@@ -26,10 +26,10 @@ _KY_THUAT = {"slug", "nguon", "ma"}
 # Người đọc chính của bản này: Malaysia, Singapore, người Hoa hải ngoại → nơi sinh xếp theo thứ tự ấy.
 _NOI = ["my-kuala_lumpur", "sg-singapore", "cn-shanghai", "hk-hong_kong", "mo-macau", "tw-taipei"]
 # (tệp / thư mục phồn thể, tệp / thư mục giản thể)
-_WEB = [("app/zh-hant", "app/zh-hans"), ("components/zh", "components/zh-hans"), ("lib/zh/goc.ts", "lib/zh-hans/goc.ts"),
+_WEB = [("app/zh-hant", "app/zh-hans"), ("lib/ban/zh-hant.ts", "lib/ban/zh-hans.ts"), ("lib/zh/goc.ts", "lib/zh-hans/goc.ts"),
         ("lib/zh/engine.ts", "lib/zh-hans/engine.ts"), ("app/sitemap-zh-hant.xml/route.ts", "app/sitemap-zh-hans.xml/route.ts")]
-_MA = [("zh-hant", "zh-hans"), ("zh-Hant", "zh-Hans"), ("zh_TW", "zh_SG"), ("ZH_HANT", "ZH_HANS"), ("ZhHant", "ZhHans"), ("@/components/zh/", "@/components/zh-hans/"),
-       ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ("phồn thể", "giản thể"),
+_MA = [("zh-hant", "zh-hans"), ("zh-Hant", "zh-Hans"), ("zh_TW", "zh_SG"), ("ZH_HANT", "ZH_HANS"), ("ZhHant", "ZhHans"), ("@/lib/ban/zh-hant", "@/lib/ban/zh-hans"),
+       ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ('ma: "zh"', 'ma: "hans"'), ("phồn thể", "giản thể"),
        ("PingFang TC", "PingFang SC"), ("Noto Sans TC", "Noto Sans SC"), ("Microsoft JhengHei", "Microsoft YaHei"), ("Heiti TC", "Heiti SC"),
        ("Noto Serif TC", "Noto Serif SC"), ("Songti TC", "Songti SC"), ("Source Han Serif TC", "Source Han Serif SC")]
 
@@ -122,7 +122,7 @@ def sinh() -> dict[Path, str]:
 
 def lech() -> list[str]:
     ds = sinh()
-    co = {p for d in (KHO / "zh-hans", WEB / "app/zh-hans", WEB / "components/zh-hans", WEB / "lib/zh-hans") for p in d.rglob("*") if p.is_file()}
+    co = {p for d in (KHO / "zh-hans", WEB / "app/zh-hans", WEB / "lib/zh-hans") for p in d.rglob("*") if p.is_file()}
     sai = [p for p, s in ds.items() if not p.is_file() or p.read_text(encoding="utf-8") != s] + sorted(co - set(ds))
     return [p.relative_to(GOC).as_posix() for p in sai]
 

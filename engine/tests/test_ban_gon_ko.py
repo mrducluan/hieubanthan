@@ -88,6 +88,7 @@ def test_nhieu_la_khong_lot_chu_la_va_khuon():
     for _ in range(150):
         d = dt.date(1930, 1, 1) + dt.timedelta(days=rnd.randrange(34_000))
         b = _bai(ngay=d.isoformat(), gio=f"{rnd.randrange(24):02d}:{rnd.randrange(60):02d}", gt=rnd.choice(["nam", "nu"]), noi=rnd.choice(noi))
+        b.pop("la_so"), b.pop("luu_nien")   # mã Việt có chủ đích: test_ban_gon.test_la_so_day_du_moi_ma_co_ten
         for k, s in _chu(b):
             assert k in KHOA_MA or k in ("can_han", "chi_han") or not re.search(r"[A-Za-zÀ-ỹ{}]|\((이|은|을|과|와|으로)/", s), (d, k, s)
         bo = {"cha_me": c["nguoi_lon"], "cao_tuoi": c["viec_lam"]}.get(b["nguoi"]["ma"], [])

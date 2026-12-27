@@ -1,0 +1,74 @@
+"use client";
+// UI-5 — ô nhập ngày giờ sinh của bản dùng kho lời riêng (/zh-hant, /zh-hans, /ko). Không lưu gì trên máy, không gửi ngày sinh vào đo lường.
+import { useId, useState, type FormEvent } from "react";
+import Lien from "@/components/khung/Lien";
+import type { ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
+import type { VaoSinh } from "@/lib/ban/cho";
+import { cn } from "@/lib/utils";
+
+const O = "min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base";
+const so = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const hai = (n: number | string) => String(n).padStart(2, "0");
+const x = (s: string, n: number) => s.replace("{x}", String(n));
+
+export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
+  chu: ChuForm; noiSinh: NoiSinh[]; /** Trang nói về dữ liệu. */ rieng: string; nut: string;
+  /** Trang chủ: chọn xem môn nào trước (nút gửi đổi theo). */ mon?: { mon: MaMon; ten: string; nut: string }[];
+  /** Trả câu báo lỗi, hoặc null khi xong. */ khiGui: (v: VaoSinh, mon?: MaMon) => Promise<string | null>;
+}) {
+  const id = useId();
+  const [v, setV] = useState({ y: "", m: "", d: "", h: "", p: "0", gt: "", noi: noiSinh[0]?.ma ?? "", chinh: true, mon: mon[0]?.mon });
+  const [dang, setDang] = useState(false);
+  const [loi, setLoi] = useState<string | null>(null);
+  const dat = (o: Partial<typeof v>) => setV((c) => ({ ...c, ...o }));
+
+  async function gui(e: FormEvent) {
+    e.preventDefault();
+    const [y, m, d] = [Number(v.y), Number(v.m), Number(v.d)], that = new Date(Date.UTC(y, m - 1, d));
+    if (!y || y < 1920 || that.getUTCMonth() !== m - 1 || that.getUTCDate() !== d) return setLoi(chu.loiNgay);
+    if (v.h === "" || !v.gt) return setLoi(chu.loiThieu);
+    setDang(true); setLoi(null);
+    setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, gio_sinh: `${hai(v.h)}:${hai(v.p)}`, gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.noi, ...(chu.chinhGio ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
+    setDang(false);
+  }
+  const nhan = "mb-1 block text-sm font-medium";
+  return (
+    <form onSubmit={gui} data-testid="form-ban" noValidate>
+      <div className="grid gap-3.5">
+        {mon.length > 1 && (
+          <fieldset><legend className={nhan}>{chu.mon}</legend>
+            <div className="grid grid-cols-2 gap-2">{mon.map((k) => (
+              <label key={k.mon} className={cn("flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-2 text-center text-sm", v.mon === k.mon ? "border-gold bg-gold/15 font-semibold" : "border-line bg-surface")}>
+                <input type="radio" name={`${id}-mon`} value={k.mon} checked={v.mon === k.mon} onChange={() => dat({ mon: k.mon })} className="sr-only" />{k.ten}</label>))}</div>
+          </fieldset>
+        )}
+        <fieldset><legend className={nhan}>{chu.ngay}</legend>
+          <div className="grid grid-cols-3 gap-2">
+            <input aria-label={chu.nam} inputMode="numeric" maxLength={4} placeholder={chu.namGoiY} className={O} value={v.y} onChange={(e) => dat({ y: e.target.value.replace(/\D/g, "") })} />
+            <select aria-label={chu.thang} className={O} value={v.m} onChange={(e) => dat({ m: e.target.value })}><option value="">{chu.thang}</option>{so(1, 12).map((n) => <option key={n} value={n}>{x(chu.thangX, n)}</option>)}</select>
+            <select aria-label={chu.ngayO} className={O} value={v.d} onChange={(e) => dat({ d: e.target.value })}><option value="">{chu.ngayO}</option>{so(1, 31).map((n) => <option key={n} value={n}>{x(chu.ngayX, n)}</option>)}</select>
+          </div>
+        </fieldset>
+        <fieldset><legend className={nhan}>{chu.gio}</legend>
+          <div className="grid grid-cols-2 gap-2">
+            <select aria-label={chu.gioO} className={O} value={v.h} onChange={(e) => dat({ h: e.target.value })}><option value="">{chu.gioO}</option>{chu.gioDs.map((t, n) => <option key={t} value={n}>{t}</option>)}</select>
+            <select aria-label={chu.phut} className={O} value={v.p} onChange={(e) => dat({ p: e.target.value })}>{so(0, 59).map((n) => <option key={n} value={n}>{x(chu.phutX, n)}</option>)}</select>
+          </div>
+        </fieldset>
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <fieldset><legend className={nhan}>{chu.gioiTinh}</legend>
+            <div className="grid grid-cols-2 gap-2">{([["nu", chu.nu], ["nam", chu.nam_]] as const).map(([k, t]) => (
+              <label key={k} className={cn("flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border bg-surface", v.gt === k ? "border-jade font-semibold" : "border-line")}>
+                <input type="radio" name={`${id}-gt`} value={k} checked={v.gt === k} onChange={() => dat({ gt: k })} className="accent-[rgb(var(--jade))]" />{t}</label>))}</div>
+          </fieldset>
+          <div><label htmlFor={`${id}-noi`} className={nhan}>{chu.noi}</label>
+            <select id={`${id}-noi`} className={O} value={v.noi} onChange={(e) => dat({ noi: e.target.value })}>{noiSinh.map((n) => <option key={n.ma} value={n.ma}>{n.ten}</option>)}</select></div>
+        </div>
+        {chu.chinhGio && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={v.chinh} onChange={(e) => dat({ chinh: e.target.checked })} className="size-5 shrink-0 accent-[rgb(var(--jade))]" />{chu.chinhGio}</label>}
+      </div>
+      {loi && <p role="alert" className="mt-3 text-cinnabar">{loi}</p>}
+      <button type="submit" disabled={dang} className="btn-primary-v2 mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold">{dang ? chu.dangTinh : mon.find((k) => k.mon === v.mon)?.nut ?? nut}</button>
+      <p className="mt-3 text-xs leading-relaxed text-fg-muted">{chu.dongY} <Lien href={rieng} className="underline underline-offset-2">{chu.riengTu}</Lien></p>
+    </form>
+  );
+}

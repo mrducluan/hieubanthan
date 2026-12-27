@@ -16,6 +16,7 @@ from collections import Counter
 from app import config, ngon_ngu
 from app.calc import battu, lunar
 from app.kb import ban_gon as kho
+from app.luangiai import ban_gon_la_so
 
 _NHO_BO = {"Phu Thê", "Tử Nữ", "Tài Bạch", "Quan Lộc", "Nô Bộc", "Điền Trạch"}
 _CAO_BO = {"Quan Lộc"}
@@ -122,13 +123,18 @@ def _gio_noi_sinh(sinh: dict, dv) -> int:
     return phut
 
 
+def tinh_bat_tu(ma: str, sinh: dict, dv, chinh_gio: bool = True) -> tuple[dict, int]:
+    """Lá số Bát tự của bản gọn (+ số phút đã chỉnh theo kinh độ nơi sinh) — một chỗ, dùng cho cả bài đọc lẫn bảng theo năm."""
+    phut = _gio_noi_sinh(sinh, dv) if kho.doc(ma, "chung").get("gio_dia_phuong") and chinh_gio else 0
+    return battu.la_so(**{k: v for k, v in sinh.items() if not k.startswith("_")}), phut
+
+
 def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None, chinh_gio: bool = True) -> dict:
     """`sinh` = đầu vào của `battu.la_so` (từ `battu_api._sinh`), `dv` = `_DauVao`."""
     nay = nay or config.hom_nay_vn()
     c, T = kho.doc(ma, "chung"), kho.doc(ma, "ten")
     TT, NC = kho.doc(ma, "thap_than"), kho.doc(ma, "nhat_chu")
-    phut = _gio_noi_sinh(sinh, dv) if c.get("gio_dia_phuong") and chinh_gio else 0
-    ls = battu.la_so(**{k: v for k, v in sinh.items() if not k.startswith("_")})
+    ls, phut = tinh_bat_tu(ma, sinh, dv, chinh_gio)
     ai, nguoi = _nguoi_doc(c, ngay_sinh, nay)
 
     def cc(x: dict) -> str:
@@ -141,7 +147,7 @@ def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = No
     can = ls["nhat_chu"]["can"]
     nc, kl = NC[can], ls["than"]["ket_luan"]
     suc = {"ten": c["suc"][kl]["ten"], "loi": c["suc"][kl]["loi"],
-           "rieng": nc["tom"].get({"vượng": "vuong", "nhược": "nhuoc"}.get(kl, "")),
+           "rieng": c["suc_rieng"].format(nc=T["can"][can] + T["hanh"][battu._nh_can(can)], loi=r) if (r := nc["tom"].get({"vượng": "vuong", "nhược": "nhuoc"}.get(kl, ""))) else None,
            "can_cu": c["suc_can_cu"].format(pt=round(ls["than"]["ti_le"] * 100))}
     tong = sum(ls["ngu_hanh"]["diem"].values()) or 1
     hanh = [{"ma": h, "ten": T["hanh"][h], "pt": round(d * 100 / tong)} for h, d in ls["ngu_hanh"]["diem"].items()]
@@ -196,7 +202,8 @@ def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = No
         ghi.append(c["luu_y"]["gio_noi_sinh"].format(phut=abs(phut), huong=c["luu_y"]["muon" if phut > 0 else "som"], gio=sinh["lich"].strftime("%H:%M")))
     ra = {"tru": tru, "nhat_chu": {"ten": nc["ten"], "slug": nc["slug"], **nc_tom},
             "suc": suc, "hanh": hanh, "can_bu": can_bu, "can_bu_chung": c["can"]["loi_chung"], "viec": viec, "noi_bat": noi_bat,
-            "van": van, "nam": nam, "nguoi": nguoi, "ghi_chu": ghi}
+            "van": van, "nam": nam, "nguoi": nguoi, "ghi_chu": ghi,
+            "la_so": ban_gon_la_so.bat_tu(ma, ls), "luu_nien": ban_gon_la_so.luu_nien(ma, ls, nam0)}
     return _josa_het(ra) if ma == "ko" else ra
 
 
@@ -227,7 +234,7 @@ def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None)
                            "hoa": T["hoa"].get(s["tu_hoa"]), "sang_loi": _sang(s, muon),
                            **{k: SC[f"{s['ten']}|{x['ten']}"][k] for k in ("hay", "luu", "viec")}})
         return ra
-    cung = []
+    cung, da_noi, cao = [], set(), {T["do_sang"][k] for k in ("Miếu", "Vượng")}
     for x in ls["cung"]:
         cn = CUNG[x["ten"]]
         o = {"ma": x["ten"], "ten": cn["ten"], "slug": cn["slug"], "can_chi": T["can"][x["can"]] + T["chi"][x["chi"]], "chi": x["chi"],
@@ -254,7 +261,15 @@ def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None)
                 if s["sang_loi"] and ("hay" not in s or "luu" not in s):
                     s["sang_loi"] = None
             o["hoa"] = [h for h in (_loc(h, ("loi",), chu) for h in o["hoa"]) if "loi" in h]
-        o["hai_sao"] = V["hai_sao"] if len(o["sao"]) == 2 and all("hay" in s and "luu" in s for s in o["sao"]) else None
+        kh = "hai_sao_muon" if o["muon"] else "hai_sao"
+        o["hai_sao"] = V[kh] if len(o["sao"]) == 2 and all("hay" in s and "luu" in s for s in o["sao"]) and kh not in da_noi else None
+        if o["hai_sao"]:
+            da_noi.add(kh)
+        for s in o["sao"]:   # câu giải thích độ sáng: mỗi loại nói đủ MỘT lần cả lá số (nhãn 廟/陷 cạnh tên sao vẫn còn)
+            if s.get("sang_loi"):
+                kh = "cao" if s["sang"] in cao else "thap"
+                s["sang_loi"] = None if kh in da_noi else s["sang_loi"]
+                da_noi.add(kh)
         cung.append(o)
 
     menh = next(x for x in cung if x["la_menh"])
@@ -284,4 +299,4 @@ def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None)
     return {"am_lich": {"nam": am["nam"], "thang": am["thang"], "ngay": am["ngay"], "nhuan": bool(am["nhuan"])},
             "can_chi_nam": T["can"][ls["can_chi_nam"]["can"]] + T["chi"][ls["can_chi_nam"]["chi"]], "gioi_tinh": T["gioi_tinh"][ls["gioi_tinh"]],
             "gio": T["chi"][_CHI[ls["gio_chi_so"] % 12]], "cuc": T["cuc"].get(ls["ngu_hanh_cuc"]), "cung": cung, "menh": menh["chi"], "chinh": chinh,
-            "han": han, "nam": nam or [], "nguoi": nguoi, "ghi_chu": ([V["ghi_nam"]] if nam else []) + _luu_y(c, dv)}
+            "la_so": ban_gon_la_so.tu_vi(ma, ls), "han": han, "nam": nam or [], "nguoi": nguoi, "ghi_chu": ([V["ghi_nam"]] if nam else []) + _luu_y(c, dv)}

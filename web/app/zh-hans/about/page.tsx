@@ -1,8 +1,9 @@
 /* SINH TỰ ĐỘNG từ bản phồn thể (engine/scripts/sinh_gian_the.py) — không sửa tay. */
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DuongDanZh } from "@/components/zh-hans/Chung";
-import { GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh-hans/goc";
+import { DuongDanBan } from "@/components/ban/Chung";
+import { TD } from "@/lib/ban/zh-hans";
+import { BAN, GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh-hans/goc";
 import { vanHanh } from "@/lib/van-hanh";
 
 const D = `${GOC_ZH}/about`;
@@ -13,7 +14,7 @@ export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <JsonLd data={ldDuongDanZh([{ ten: "关于我们", duong: D }])} />
-      <DuongDanZh cap={[{ ten: "关于我们", duong: D }]} />
+      <DuongDanBan td={TD} goc={BAN} cap={[{ ten: "关于我们", duong: D }]} />
       <h1 className="text-3xl">关于 Hieuban</h1>
       <p>Hieuban 是一个来自越南的命理与自我认识网站。中文版目前是试用版，只有紫微斗数和八字，内容会依读者的意见慢慢补上。</p>
       <h2 className="pt-4 text-xl">命盘怎么推算</h2>

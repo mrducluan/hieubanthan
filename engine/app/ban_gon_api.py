@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app import battu_api, config, ngon_ngu, tuvi_api
 from app.kb import ban_gon as kho
-from app.luangiai import ban_gon
+from app.luangiai import ban_gon, ban_gon_la_so
 from app.tuvi_api import TuanTrietInput, _DauVao
 
 router = APIRouter(prefix="/v1/ban-gon", tags=["ban-gon"])
@@ -80,6 +80,32 @@ def api_bat_tu(ma: str, inp: SinhVao) -> dict:
     with ngon_ngu.dung(ngon_ngu.MAC_DINH):   # tên Việt = mã; lời lấy ở kho bản gọn
         sinh, _ = battu_api._sinh(vao)
         return ban_gon.bat_tu(ma, sinh, _DauVao(vao), inp.ngay_sinh, chinh_gio=inp.gio == "noi_sinh")
+
+
+def _nam(ma: str, nam: int, inp: SinhVao) -> None:
+    if not ban_gon_la_so.nam_hop_le(nam, inp.ngay_sinh):
+        raise HTTPException(422, detail=kho.doc(ma, "chung")["loi"]["chung"])
+
+
+@router.post("/{ma}/bat-tu/nam/{nam}")
+def api_bat_tu_nam(ma: str, nam: int, inp: SinhVao) -> dict:
+    """Lưu niên + 12 lưu nguyệt của một năm (bấm một đại vận trên dải)."""
+    vao = _vao(_ma(ma), inp)
+    _nam(ma, nam, inp)
+    with ngon_ngu.dung(ngon_ngu.MAC_DINH):
+        sinh, _ = battu_api._sinh(vao)
+        return ban_gon_la_so.luu_nien(ma, ban_gon.tinh_bat_tu(ma, sinh, _DauVao(vao), inp.gio == "noi_sinh")[0], nam)
+
+
+@router.post("/{ma}/tu-vi/nam/{nam}")
+def api_tu_vi_nam(ma: str, nam: int, inp: SinhVao) -> dict:
+    """Lớp đại hạn + lưu niên của một năm vẽ đè lên bàn 12 cung."""
+    if "sao" not in kho.cum(_ma(ma)):
+        raise HTTPException(404, detail="Not Found")
+    vao = _vao(ma, inp)
+    _nam(ma, nam, inp)
+    with ngon_ngu.dung(ngon_ngu.MAC_DINH):
+        return ban_gon_la_so.van_han(ma, tuvi_api.api_van_han(tuvi_api.VanHanInput(la_so=vao, nam_xem=nam)))
 
 
 @router.post("/{ma}/tu-vi")

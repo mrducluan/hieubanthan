@@ -6,6 +6,6 @@ import { taoChu } from "@/lib/chu-trang";
 import { CHU_GIAO_DIEN } from "@/lib/chu/giao-dien";
 
 export function useChuGiaoDien() {
-  const { ngonNgu, ma } = useNgonNgu();
-  return useMemo(() => ({ c: taoChu(CHU_GIAO_DIEN, null, ngonNgu), en: ngonNgu === "en", ma }), [ngonNgu, ma]);
+  const { ngonNgu, ma, ban } = useNgonNgu();
+  return useMemo(() => ({ c: taoChu(CHU_GIAO_DIEN, ban?.phu.gd, ngonNgu), en: ngonNgu === "en", ma }), [ngonNgu, ma, ban]);
 }

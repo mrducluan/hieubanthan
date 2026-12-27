@@ -13,16 +13,20 @@ const SAO: [number, number, number][] = [
 /** Trang chủ: vòng chín con số quanh mặt trăng khuyết, nối thành chòm sao — "con số nói gì về bạn".
  *  Chuyển động (chỉ CSS, tắt khi giảm chuyển động): hai vành sao xoay ngược chiều, sao chổi chạy quỹ đạo, chòm sao
  *  tự vẽ rồi có dòng sáng chạy dọc, chín số hiện lần lượt và sáng luân phiên, quầng trăng "thở", rê chuột số nổi lên. */
-export function HinhBauTroi({ className, nhan = "Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng" }: { className?: string; nhan?: string }) {
-  const cx = 200, cy = 200, r = 128;
-  const so = Array.from({ length: 9 }, (_, i) => ({ n: i + 1, p: tron(cx, cy, r, -Math.PI / 2 + (2 * Math.PI * i) / 9) }));
-  const chom = [1, 4, 7, 2, 5, 8, 3, 6, 9, 1];                 // nét chòm sao nối các số
+const CHIN_SO = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+/** `chu`: chữ trên vòng thay chín con số (UI-5: bản chữ Hán = 12 địa chi, bản Hàn = 10 thiên can — trang không có thần số học). `buoc` = nối cách
+ *  mấy điểm, phải đi hết vòng (nguyên tố cùng nhau với số chữ). */
+export function HinhBauTroi({ className, nhan, chu = CHIN_SO, buoc = 3 }: { className?: string; nhan?: string; chu?: string[]; buoc?: number }) {
+  const cx = 200, cy = 200, r = 128, N = chu.length;
+  const so = chu.map((n, i) => ({ n, p: tron(cx, cy, r, -Math.PI / 2 + (2 * Math.PI * i) / N) }));
+  // Nét chòm sao nối các chữ. Chín con số nối theo ba nhóm 1-4-7 · 2-5-8 · 3-6-9.
+  const chom = chu === CHIN_SO ? [1, 4, 7, 2, 5, 8, 3, 6, 9, 1] : Array.from({ length: N + 1 }, (_, i) => ((i * buoc) % N) + 1);
   const d = chom.map((n, i) => `${i ? "L" : "M"}${so[n - 1]!.p[0].toFixed(1)},${so[n - 1]!.p[1].toFixed(1)}`).join(" ");
   const vach = Array.from({ length: 36 }, (_, k) => tron(cx, cy, r + 46, (k * Math.PI) / 18));
   return (
-    <svg viewBox="0 0 400 400" role="img" aria-label={nhan}
+    <svg viewBox="0 0 400 400" role="img" aria-label={nhan ?? "Minh hoạ: chín con số thần số học xếp thành vòng sao quanh vầng trăng"}
       className={cn("h-auto w-full overflow-visible", className)} data-testid="hinh-bau-troi">
-      <title>Chín con số thần số học xếp thành vòng sao quanh vầng trăng</title>
+      <title>{nhan ?? "Chín con số thần số học xếp thành vòng sao quanh vầng trăng"}</title>
       <defs>
         <radialGradient id="hq-trang" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="rgb(var(--gold))" stopOpacity="0.45" />

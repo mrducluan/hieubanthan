@@ -4,11 +4,11 @@ import { expect, test, type Page } from "@playwright/test";
 const VIET = /[À-ỹĐđ]/;
 async function lap(page: Page, duong: string) {
   await page.goto(`/zh-hant/${duong}`);
-  const f = page.getByTestId("form-zh");
+  const f = page.getByTestId("form-ban");
   await f.getByLabel("年（西元）").fill("1992");
   await f.getByLabel("月", { exact: true }).selectOption("9");
   await f.getByLabel("日", { exact: true }).selectOption("14");
-  await f.getByLabel("時", { exact: true }).selectOption("8");
+  await f.getByLabel("時（24 小時制）", { exact: true }).selectOption("8");
   await f.getByText("女", { exact: true }).click();
   await f.getByRole("button").click();
 }
@@ -31,10 +31,10 @@ test("mọi loại trang: chữ phồn thể, cho index, một H1, không tràn 
 test("Tử vi: bấm một cung → lời của đúng cung ấy", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await lap(page, "ziwei");
-  const kq = page.getByTestId("kq-tuvi-zh");
+  const kq = page.getByTestId("kq-tuvi");
   await expect(kq.getByRole("heading", { level: 2 }).first()).toContainText("天梁");
-  await page.getByTestId("ban-zh").locator('button[data-chi="Thìn"]').click();
-  await expect(page.getByTestId("chi-tiet-cung").getByRole("heading", { level: 3 })).toContainText("兄弟宮");
+  await page.getByTestId("la-so-tu-vi").getByRole("button", { name: /^兄弟宮/ }).click();
+  await expect(page.getByTestId("chi-tiet-cung").getByRole("heading", { level: 4 }).first()).toContainText("兄弟宮");
   await expect(page.getByTestId("chi-tiet-cung")).toContainText("紫微");
   expect(await tran(page)).toBeLessThanOrEqual(0);
   expect(await kq.innerText()).not.toMatch(VIET);
@@ -42,12 +42,12 @@ test("Tử vi: bấm một cung → lời của đúng cung ấy", async ({ page
 
 test("Bát tự: bốn trụ đúng, thiếu dữ kiện thì báo bằng chữ Hán", async ({ page }) => {
   await page.goto("/zh-hant/bazi");
-  await page.getByTestId("form-zh").getByRole("button").click();
-  await expect(page.getByTestId("form-zh").getByRole("alert")).toContainText("出生日期");
+  await page.getByTestId("form-ban").getByRole("button").click();
+  await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("出生日期");
   await lap(page, "bazi");
-  const tru = page.getByTestId("tru-zh");
+  const tru = page.getByTestId("tru-ban");
   for (const c of ["壬", "申", "己", "酉", "癸", "巳", "丙", "辰"]) await expect(tru.getByText(c, { exact: true }).first()).toBeVisible();
-  expect(await page.getByTestId("kq-battu-zh").innerText()).not.toMatch(VIET);
+  expect(await page.getByTestId("kq-battu").innerText()).not.toMatch(VIET);
 });
 
 test("trang lạ → 404 chữ Hán; có sitemap riêng khai trong robots", async ({ page, request }) => {

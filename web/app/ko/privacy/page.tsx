@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Lien from "@/components/khung/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { DuongDanKo } from "@/components/ko/Chung";
-import { GOC_KO, ldDuongDanKo, metaKo } from "@/lib/ko/goc";
+import { DuongDanBan } from "@/components/ban/Chung";
+import { TD } from "@/lib/ban/ko";
+import { BAN, GOC_KO, ldDuongDanKo, metaKo } from "@/lib/ko/goc";
 import { vanHanh } from "@/lib/van-hanh";
 
 const D = `${GOC_KO}/privacy`, CAP = [{ ten: "개인정보 안내", duong: D }];
@@ -13,7 +14,7 @@ export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <JsonLd data={ldDuongDanKo(CAP)} />
-      <DuongDanKo cap={CAP} />
+      <DuongDanBan td={TD} goc={BAN} cap={CAP} />
       <h1 className="text-3xl">개인정보 안내</h1>
       <h2 className="pt-2 text-xl">사주를 볼 때 쓰는 정보</h2>
       <p>생년월일, 태어난 시각, 성별, 태어난 곳이에요. 서버로 보내 결과를 계산한 뒤 바로 지우고, 데이터베이스에도 기기에도 남기지 않아요. 페이지를 새로 열면 다시 입력해야 해요.</p>

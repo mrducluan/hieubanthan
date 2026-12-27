@@ -12,13 +12,14 @@ import { dinhKhoangNgay } from "@/lib/dinh-dang";
 export const tenGon = (s: string) => boChuGiai(s);
 
 export function useChuTuVi() {
-  const { ngonNgu, ma } = useNgonNgu();
+  const { ngonNgu, ma, ban } = useNgonNgu();
   const ten = useTen();
   return useMemo(() => {
-    const c = taoChu(CHU_TU_VI_UI, null, ngonNgu);
+    const c = taoChu(CHU_TU_VI_UI, ban?.phu.tv, ngonNgu);
     const en = ngonNgu === "en";
     return {
-      c, en, ten,
+      c, en, ten, ma,
+      /** UI-5: bản dùng kho lời riêng (chữ Hán) — chữ ngắn, không cần co. */ ban: Boolean(ban),
       /** Tên hoá (mã "Lộc"/"Quyền"/"Khoa"/"Kỵ"): bản Việt nguyên mã; bản Anh tên gọn ("Lu"). */
       hoa: (ma: string) => (en ? tenGon(ten("hoa", ma)) : ma),
       /** Chữ viết tắt độ sáng trên lá số (M/V/Đ… — bản Anh T/P/F…). */
@@ -26,5 +27,5 @@ export function useChuTuVi() {
       /** Bản Anh: khoảng ngày theo Intl ("9 Nov – 8 Dec", kèm năm khi `nam`); bản Việt không dùng (giữ "d/m–d/m" cũ). */
       khoangNgay: (tu: string, den: string, nam = false) => dinhKhoangNgay(tu, den, ma, nam ? "ngan" : "ngay_thang_ngan"),
     };
-  }, [ngonNgu, ma, ten]);
+  }, [ngonNgu, ma, ten, ban]);
 }

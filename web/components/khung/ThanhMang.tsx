@@ -11,22 +11,23 @@ import { useChuChung } from "@/components/cms/ChuChung";
 import { useDuongKhung } from "@/components/khung/DuongKhung";
 import { useDuongVi, useNgonNgu } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
-import { CHU_KHUNG } from "@/lib/khung-en";
+import { useChuKhung } from "./chu-khung";
 import { ghi } from "@/lib/do-luong";
 import { khoaChu, mucDangXem, thanhCua } from "@/lib/thanh-mang";
 import { cn } from "@/lib/utils";
 
-export function ThanhMang({ dem = {} }: { dem?: Record<string, number> }) {
+export function ThanhMang({ dem: demVao = {} }: { dem?: Record<string, number> }) {
   const hien = useDuongKhung();
   // EN-ALL: so khớp theo đường dẫn Việt tương đương (bản Anh: URL /en/… hoặc trang Việt được rewrite).
   const path = useDuongVi();
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ban } = useNgonNgu();
+  const dem = ban?.dem ?? demVao;
   const en = ngonNgu === "en";
-  const k = CHU_KHUNG[ngonNgu];
-  const goc = thanhCua(path);
+  const k = useChuKhung();
+  const goc = ban ? ban.thanh.find((x) => path === x.tru || path.startsWith(`${x.tru}/`)) ?? null : thanhCua(path);
   // Bản Anh: chỉ hiện thanh khi trang trụ đã có bản Anh, và chỉ các mục đã mở; link đổi sang URL Anh.
-  const t = goc && (!en || banAnh(goc.tru)) ? goc : null;
-  const lienKet = (d: string) => (en ? banAnh(d) : d);
+  const t = goc && (!en || ban || banAnh(goc.tru)) ? goc : null;
+  const lienKet = (d: string) => (en && !ban ? banAnh(d) : d);
   const c = useChuChung();
   const [an, setAn] = useState(false);
   const [query, setQuery] = useState("");
@@ -68,17 +69,17 @@ export function ThanhMang({ dem = {} }: { dem?: Record<string, number> }) {
       className={cn("glass-chrome sticky top-16 z-30 border-b transition-[transform,opacity] duration-200 print:hidden",
         an && "pointer-events-none -translate-y-full opacity-0")}
     >
-      <nav aria-label={k.cac_muc(en ? t.en : t.ten)} className="container">
+      <nav aria-label={k.cac_muc(en && !ban ? t.en : t.ten)} className="container">
         <div ref={cuon} className="-mx-4 flex h-11 items-stretch overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0">
           <Link href={lienKet(t.tru)!} className="mr-1.5 flex shrink-0 items-center gap-2 border-r border-line/60 pr-3 font-serif text-[0.95rem] text-fg">
             <span aria-hidden className="grid size-5 place-items-center rounded-full bg-jade/15 text-[0.6rem] text-jade">✦</span>
-            {c(`thanh.${t.ma}.ten`) || (en ? t.en : t.ten)}
+            {ban ? t.ten : c(`thanh.${t.ma}.ten`) || (en ? t.en : t.ten)}
           </Link>
           <ul className="flex items-stretch">
             {t.muc.map((m, i) => {
               const href = lienKet(m.duong);
               if (!href) return null;
-              const on = i === dang, so = m.dem ? dem[m.dem] : undefined, nhan = c(khoaChu(t, m)) || (en ? m.en : m.nhan);
+              const on = i === dang, so = m.dem ? dem[m.dem] : undefined, nhan = ban ? m.nhan : c(khoaChu(t, m)) || (en ? m.en : m.nhan);
               // Mục mở một CHẾ ĐỘ của trang công cụ (?cach=…): tải lại trang thật — công cụ chỉ đọc query lúc mở trang.
               const Lk = m.duong.includes("?") ? "a" : Link;
               return (

@@ -16,7 +16,7 @@ test("mọi loại trang: chữ giản thể, cho index, một H1, không tràn 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index/);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), d).toBeLessThanOrEqual(0);
-    const chu = (await page.title()) + (await page.locator("main").innerText()) + (await page.locator("footer").innerText());
+    const chu = (await page.title()) + (await page.locator("main").innerText()) + (await page.locator("footer").innerText()).replace("繁體", "");
     expect(sai(chu), d).toBe("");
     expect(await page.locator("main").innerText(), d).not.toMatch(VIET);
   }
@@ -24,17 +24,17 @@ test("mọi loại trang: chữ giản thể, cho index, một H1, không tràn 
 
 test("Bát tự: sinh ở Malaysia, kết quả toàn chữ giản thể", async ({ page }) => {
   await page.goto("/zh-hans/bazi");
-  const f = page.getByTestId("form-zh");
+  const f = page.getByTestId("form-ban");
   await f.getByRole("button").click();
   expect(sai(await f.getByRole("alert").innerText())).toBe("");
   await expect(f.getByLabel("出生地")).toHaveValue("my-kuala_lumpur");
   await f.getByLabel("年（公元）").fill("1992");
   await f.getByLabel("月", { exact: true }).selectOption("9");
   await f.getByLabel("日", { exact: true }).selectOption("14");
-  await f.getByLabel("时", { exact: true }).selectOption("8");
+  await f.getByLabel("时（24 小时制）", { exact: true }).selectOption("8");
   await f.getByText("女", { exact: true }).click();
   await f.getByRole("button").click();
-  const kq = page.getByTestId("kq-battu-zh");
+  const kq = page.getByTestId("kq-battu");
   await expect(kq).toContainText("癸水");
   expect(sai(await kq.innerText())).toBe("");
 });

@@ -12,7 +12,7 @@ from app.kb import nap
 
 GOC = nap.DATA / "ban_gon"
 CUM = ("sao", "cung", "thap_than", "nhat_chu")          # cụm có trang riêng
-TEP = CUM + ("sao_cung", "hoa_cung", "ten", "chung")
+TEP = CUM + ("sao_cung", "hoa_cung", "ten", "la_so", "chung")
 
 
 @nap.nho
