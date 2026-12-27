@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, History, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePost } from "@/lib/goi-api";
+import { cuonToiLuanGiai, useCuaLuanGiai } from "@/lib/cta-sao";
 import { ghi } from "@/lib/do-luong";
 import { docKe, ghiKe, soNam, tongKet, type BanKe, type KeNam, type MucNam, type NhinLai } from "@/lib/nhin-lai-tuvi";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ export function NhinLaiTuVi({ laSo }: { laSo: { birth_date: string; gender: stri
   const khoa = `${laSo.birth_date}|${laSo.gender}`;
   const refKhung = useRef<HTMLElement>(null);
   const refKq = useRef<HTMLDivElement>(null);
+  const cua = useCuaLuanGiai();
   const [gan, setGan] = useState(false);       // chỉ gọi engine khi khối sắp vào màn hình
   useEffect(() => {
     const el = refKhung.current;
@@ -49,11 +51,19 @@ export function NhinLaiTuVi({ laSo }: { laSo: { birth_date: string; gender: stri
     if (kq) ghi("chart_interacted", { mo_dun: "tuvi", kind: "nhin_lai", so_nam: kq.n, khop: kq.khop, muc: kq.ma ?? "chua_du", ...(en ? { ngon_ngu: "en" } : {}) });
     requestAnimationFrame(() => refKq.current?.focus({ preventScroll: false }));
   };
+  // Bài luận chưa tải xong (hoặc tải lỗi) → xin tải rồi bài tự tới đúng chương theo #lg-…, như Bản đồ 12 cung; nút không bao giờ im.
+  const docMuoiNam = () => {
+    if (cua && cua.moDun === "tuvi" && !cua.daTai) {
+      history.replaceState(null, "", "#lg-van_han");
+      cua.doc();
+      requestAnimationFrame(() => cuonToiLuanGiai());
+    } else window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "tuvi", ma: "van_han" } }));
+  };
   const nhan = (m: string) => d?.lua_chon.find((x) => x.ma === m)?.nhan ?? m;
   const conThieu = d && kq ? d.luat.toi_thieu - kq.n : 0;
 
   return (
-    <section ref={refKhung} id="nhin-lai" aria-labelledby="nhin-lai-td" data-testid="nhin-lai" data-che-noi className="glass scroll-mt-28 rounded-3xl p-4 sm:p-6 print:hidden">
+    <section ref={refKhung} id="nhin-lai" aria-labelledby="nhin-lai-td" data-testid="nhin-lai" data-che-noi data-ne-uu-dai className="glass scroll-mt-28 rounded-3xl p-4 sm:p-6 print:hidden">
       <h2 id="nhin-lai-td" className="flex items-center gap-2 font-serif text-2xl"><History className="size-6 shrink-0 text-gold" aria-hidden /> {c("nl.tieu_de")}</h2>
       <p className="mt-1.5 text-sm text-fg-muted">{c("nl.dan")}</p>
       {!d && (loi
@@ -99,7 +109,7 @@ export function NhinLaiTuVi({ laSo }: { laSo: { birth_date: string; gender: stri
             <p className="mt-1 max-w-prose leading-relaxed text-fg" data-testid="nl-ket-luan">{kq.ma ? d.ket_luan[kq.ma] : c("nl.thieu", { n: String(d.luat.toi_thieu) })}</p>
             {kq.ma === "lech" && <a href="#dinh-gio" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold underline-offset-4 hover:underline" data-testid="nl-dinh-gio">{c("nl.dinh_gio")} <ArrowRight className="size-4" aria-hidden /></a>}
             {(kq.ma === "khop" || kq.ma === "nua_nua") && (
-              <button type="button" data-testid="nl-muoi-nam" onClick={() => window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "tuvi", ma: "van_han" } }))}
+              <button type="button" data-testid="nl-muoi-nam" onClick={docMuoiNam}
                 className="mt-2 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold underline-offset-4 hover:underline">{c("nl.muoi_nam")} <ArrowRight className="size-4" aria-hidden /></button>
             )}
             <button type="button" data-testid="nl-lam-lai" onClick={() => { luu(TRONG); setXem(null); }}

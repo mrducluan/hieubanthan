@@ -57,3 +57,59 @@ test("bản Anh: cùng năm, cùng mức với bản Việt, không lẫn chữ 
   await expect(k.getByTestId("nl-tong")).toContainText("Chart:");
   expect(await k.innerText()).not.toMatch(VIET);
 });
+
+/** Giả đang thu Sao + có ưu đãi: báo cáo THẬT của engine cắt như máy chủ (ba chương đầu mở). `hong`: đang giả lỗi tải. */
+async function khoaSao(page: Page, hong: () => boolean = () => false) {
+  const ud = { ten: "Ưu đãi nạp", ma: "mb2611", gia: 69, gia_goc: 99, giam_pt: 30, tiet_kiem: 30, het_luc: new Date(Date.now() + 3 * 86400_000).toISOString(), con_suat: 27, tong_suat: 39 };
+  await page.route("**/api/luan-giai/phi*", (r) => r.fulfill({ json: { thu: true, gia: 69, uu_dai: ud } }));
+  await page.route("**/api/tuvi/luan-giai", async (r) => {
+    if (hong()) return r.fulfill({ status: 503, json: { error: "Máy tính đang bận." } });
+    const j = await (await r.fetch()).json();
+    const chuong = j.chuong.map((c: Record<string, unknown>, i: number) => i < 3 ? c : { ma: c.ma, tieu_de: c.tieu_de, khoa: true, moi_xem: c.moi_xem });
+    await r.fulfill({ json: { ...j, chuong, cot_loi: [], thoi_gian_bieu: undefined, nam_cua_ban: undefined, so_khoa: chuong.length - 3,
+      luu_y_mang: [], phi: { sao: 69, ly_do: "xem_truoc", khoa: true, dang_nhap: false, so_du: null, thuong_chao_mung: 10, uu_dai: ud } } });
+  });
+}
+/** Mép trên của thẻ khoá "Mười năm tới" nằm trong nửa trên màn hình và không chui dưới thanh dính. */
+async function dungOTheMuoiNam(page: Page) {
+  const the = page.locator("li#lg-van_han");
+  await expect.poll(async () => {
+    const a = await the.evaluate((e) => {
+      const r = e.getBoundingClientRect(), tren = document.elementFromPoint(r.left + r.width / 2, r.top + 30);
+      return { top: r.top, thay: Boolean(tren && e.contains(tren)), h: innerHeight };
+    });
+    return a.top > 60 && a.top < a.h / 2 && a.thay;
+  }, { timeout: 15_000 }).toBe(true);
+}
+
+for (const rong of [390, 1280]) test(`đang khoá Sao, ${rong}px: thẻ ưu đãi không đè lên khối; "Đọc mười năm tới" dừng đúng thẻ chương ấy`, async ({ page }) => {
+  await page.setViewportSize({ width: rong, height: 844 });
+  await khoaSao(page);
+  const { k, d } = await mo(page, "/tu-vi");
+  await expect(page.getByTestId("lg-phan-khoa")).toBeAttached({ timeout: 60_000 });
+  // còn ở phần bài luận / bản đồ thì thẻ ưu đãi hiện; tới khối này thì lùi đi
+  const troi = page.getByTestId("ud-troi"), banDo = page.locator("#ban-do-12-cung");
+  await banDo.evaluate((e) => e.scrollIntoView({ block: "start" }));
+  await expect(troi).toHaveAttribute("data-hien", "1");
+  await keHet(k, d.cau.map((c) => c.muc));
+  await k.getByTestId("nl-mo").click();
+  await k.getByTestId("nl-diem").evaluate((e) => e.scrollIntoView({ block: "center" }));
+  await expect(troi).toHaveAttribute("data-hien", "0");
+  await k.getByTestId("nl-muoi-nam").click();
+  await dungOTheMuoiNam(page);
+  await banDo.evaluate((e) => e.scrollIntoView({ block: "start" }));   // chỉ lùi, không mất
+  await expect(troi).toHaveAttribute("data-hien", "1");
+});
+
+test("bấm \"Đọc mười năm tới\" khi bài luận tải lỗi: bài tải lại rồi tự tới đúng thẻ chương", async ({ page }) => {
+  let hong = true;
+  await khoaSao(page, () => hong);
+  const { k, d } = await mo(page, "/tu-vi");
+  await keHet(k, d.cau.map((c) => c.muc));
+  await k.getByTestId("nl-mo").click();
+  await expect(page.getByTestId("lg-phan-khoa")).toHaveCount(0);
+  hong = false;
+  await k.getByTestId("nl-muoi-nam").click();
+  await expect(page.getByTestId("lg-phan-khoa")).toBeAttached({ timeout: 60_000 });
+  await dungOTheMuoiNam(page);
+});

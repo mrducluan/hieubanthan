@@ -6,7 +6,7 @@ export type DauKw = { h1: string; loiDan: string };
 export const DAU_KW: Record<string, Record<string, DauKw>> = {
   "/tu-vi": {
     "tron-doi": { h1: "Lá số Tử vi trọn đời của bạn",
-      loiDan: "Nhập ngày giờ sinh: lá số 12 cung theo âm lịch Việt Nam hiện ngay, chương đầu đọc miễn phí." },
+      loiDan: "Nhập ngày giờ sinh: lá số 12 cung theo âm lịch Việt Nam hiện ngay, ba chương đầu đọc miễn phí." },
     "luan-giai": { h1: "Luận giải lá số Tử vi chi tiết",
       loiDan: "Công việc, tiền bạc, tình cảm và các chặng 10 năm, lời thường, có nguồn sách xưa. Chương đầu đọc miễn phí." },
   },
@@ -14,7 +14,7 @@ export const DAU_KW: Record<string, Record<string, DauKw>> = {
     "thieu-hanh": { h1: "Mệnh bạn thiếu hành gì?",
       loiDan: "Nhập ngày giờ sinh: tứ trụ theo tiết khí và điểm năm hành hiện ngay, biết hành nào nhiều, hành nào thiếu." },
     "tu-tru": { h1: "Lá số Bát tự (tứ trụ) theo ngày giờ sinh",
-      loiDan: "Bốn trụ, năm hành, đại vận 10 năm, lời thường. Tứ trụ và chương đầu đọc miễn phí." },
+      loiDan: "Bốn trụ, năm hành, đại vận 10 năm, lời thường. Tứ trụ và ba chương đầu đọc miễn phí." },
   },
   "/than-so": {
     "ngay-sinh": { h1: "Thần số học theo tên và ngày sinh",
