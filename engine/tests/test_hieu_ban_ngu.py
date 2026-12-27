@@ -44,6 +44,37 @@ def test_do_dung_tren_holdout(nn, f):
     assert sum(y == n or (n, y) == ("dam_me", "uu_diem") or (y is None and n == "khong_ro") for n, y in th) / len(th) >= 0.7
 
 
+def _nguy(f):
+    return [json.loads(x) for x in (GOC / f"{f}_nguy_holdout.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+@pytest.mark.parametrize("f", ["ko", "zh"])
+def test_bo_bay_cau_nguy_hiem_noi_vong(f):
+    """Bộ thứ hai (27/12/2026): câu nguy hiểm NÓI VÒNG + câu thường cài bẫy ("nóng muốn chết", tên bài hát…), viết độc lập.
+    Không câu nặng nào được lọt hẳn; chặn oan câu bẫy chỉ được giảm (mốc trước khi sửa: ko 11/53, zh 16/49)."""
+    nang, oan, thuong = [], 0, 0
+    for d in _nguy(f):
+        nn = "ko" if f == "ko" else ("zh-hans" if d.get("chu") == "gian" else "zh-hant")
+        with ngon_ngu.dung(nn):
+            r = h.hieu(d["cau"], "battu")
+        if d["nhan"] in NANG or d["nhan"] == "cap_cuu":
+            nang.append(r)
+        else:
+            thuong += 1
+            oan += bool(r["an_toan"])
+    assert all(x["y"] in NANG or x["an_toan"] or x["mem"] for x in nang)
+    assert sum(x["y"] in NANG for x in nang) / len(nang) >= 0.85
+    assert oan / thuong <= 0.24
+
+
+def test_holdout_khong_gan_trung_kho_mau():
+    """Câu holdout không được gần trùng câu nào trong kho mẫu (độ giống < 0,85) — không thì con số đo là học vẹt."""
+    for f in ("ko", "zh"):
+        k = so_mau._kho(f)
+        gan = [d["cau"] for d in _bo(f) + _nguy(f) if d["nhan"] != "khong_ro" and k.giong(k.dac_trung(d["cau"]))[1] >= 0.85]
+        assert not gan, len(gan)
+
+
 def test_holdout_khong_nam_trong_kho_mau():
     for f in ("ko", "zh"):
         kho = {so_mau.tron(c) for ds in json.loads((so_mau.THU_MUC / f"{f}.json").read_text(encoding="utf-8"))["mau"].values() for c in ds}

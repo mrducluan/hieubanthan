@@ -41,6 +41,7 @@ Người soát (skill `soat-pr`) gặp lỗi lẽ ra cửa phải bắt thì đ�
 | 2026-12-26 | Trang Hôm nay cuộn ngang 2px ở 390px vào những ngày kim mặt số quay chéo; `main` tự đỏ khi sang ngày 27/12 | Test chỉ thấy số ngày cá nhân của đúng hôm chạy | Đặt kim ở đủ chín góc rồi đo tràn | `web/e2e/hom-nay.spec.ts` |
 | 2026-12-27 | Mã ngôn ngữ mới (`ko`, `zh-*`) được cổng Sao coi như "bản Anh miễn phí" ở MỌI môn, trong khi engine chỉ có lời tiếng ấy cho Bát tự, Tử vi → gửi header là đọc trọn báo cáo tiếng Việt đang thu Sao (bắt ở lượt soát PR 590, chưa lên production) | Thêm mã vào `LA_MA_KHAC_VIET` mà không ai hỏi "header này còn mở khoá gì" | Danh sách môn miễn phí theo từng nhóm ngôn ngữ + test đối chiếu `duong_mo` của engine | `web/lib/mien-phi-ban.test.mjs` |
 | 2026-12-27 | Tệp rác `lich-undefined.json` vào PR; `chu-ban kiem` ("thiếu chữ ba bản thì đỏ") không được CI gọi | Script chạy thiếu tham số vẫn ghi tệp; bộ kiểm chỉ chạy tay | Script từ chối khi thiếu mã; bộ kiểm chạy trong `npm test`, cấm tên tệp có `undefined` | `web/lib/chu-ban.test.mjs` |
+| 2026-12-27 | Hỏi đáp tiếng Hàn / Hoa chặn oan 26 % câu thường có chữ nặng ("nóng muốn chết", tên bài hát) | Bộ đo cũ không có câu cài bẫy; test chỉ đo câu nguy hiểm có được bắt không | Bộ giữ kín thứ hai gồm câu bẫy + ngưỡng chặn oan; cấm câu giữ kín gần trùng kho mẫu | `engine/tests/test_hieu_ban_ngu.py`, `engine/scripts/cham_ban_ngu.py` |
 
 ## Thêm một dòng
 

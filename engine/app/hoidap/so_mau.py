@@ -22,8 +22,12 @@ from pathlib import Path
 THU_MUC = Path(__file__).parent / "kho_mau"
 HO = {"zh-hant": "zh", "zh-hans": "zh", "ko": "ko"}
 W_GIONG, W_TAN_SUAT, W_TU_KHOA = 1.0, 0.5, 0.5
-NGUONG, NGUONG_MEM = 0.45, 0.25
+NGUONG, NGUONG_MEM = 0.40, 0.25
 _K, _A = 9, 0.3
+# Sửa sau bộ đo thứ hai (27/12/2026): câu KHÔNG giống câu mẫu nào (độ giống ~0,15) vẫn chia hết điểm cho 9 câu "gần nhất" nên bị xếp
+# loại theo nhiễu → `NEN` là phần điểm để lại cho "không rõ" (bằng điểm của `NEN_K` câu mẫu giống cỡ `NEN_S`). Bayes cộng log theo
+# từng cụm ký tự nên câu dài luôn ra ~1,0 cho một ý → chia theo số cụm (`T_DAI`): câu dài không tự chắc hơn câu ngắn.
+NEN_S, NEN_K, T_NEN, T_DAI = 0.3, 1.5, 2.5, 20.0
 
 
 def tron(s: str) -> str:
@@ -68,14 +72,14 @@ class _Kho:
         ra: dict[str, float] = collections.defaultdict(float)
         for v, i in top:
             ra[self.vd[i][1]] += v * v
-        z = sum(ra.values()) or 1.0
-        return {y: v / z for y, v in ra.items()}, (top[0][0] if top else 0.0)
+        return dict(ra), (top[0][0] if top else 0.0)
 
-    def tan_suat(self, f: frozenset) -> dict[str, float]:
+    def tan_suat(self, f: frozenset, chac: bool = False) -> dict[str, float]:
         biet = [w for w in f if w in self.idf2]
         d = {y: sum(b.get(w, nen) for w in biet) for y, (b, nen) in self.log.items()}
         m = max(d.values())
-        e = {y: math.exp((v - m) / 2.5) for y, v in d.items()}
+        t = T_NEN * (max(1.0, len(biet) / T_DAI) if chac else 1.0)
+        e = {y: math.exp((v - m) / t) for y, v in d.items()}
         z = sum(e.values())
         return {y: v / z for y, v in e.items()}
 
@@ -93,13 +97,22 @@ def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str]) -> tup
     k = _kho(ho)
     f = k.dac_trung(cau)
     g, gan = k.giong(f)
-    p: dict[str, float] = collections.defaultdict(float)
-    for y, v in g.items():
-        p[y] += W_GIONG * v
-    for y, v in k.tan_suat(f).items():
-        p[y] += W_TAN_SUAT * v
-    p[tu_khoa or "khong_ro"] += W_TU_KHOA
-    at = sum(v for y, v in p.items() if y in an_toan) / (W_GIONG + W_TAN_SUAT + W_TU_KHOA)
+    tong = sum(g.values())
+
+    def diem(chac: bool) -> dict[str, float]:
+        p: dict[str, float] = collections.defaultdict(float)
+        z = (tong + (NEN_K * NEN_S * NEN_S if chac else 0.0)) or 1.0
+        for y, v in g.items():
+            p[y] += W_GIONG * v / z
+        for y, v in k.tan_suat(f, chac).items():
+            p[y] += W_TAN_SUAT * v
+        p[tu_khoa or "khong_ro"] += W_TU_KHOA
+        return p
+
+    # Hai cách cộng: câu có vào nhánh an toàn không thì cộng CHẶT (để lại điểm nền, không tin câu dài) — chặn oan là lỗi của cách cộng
+    # lỏng; còn chọn chủ đề trong nhóm đã quyết thì cộng lỏng như cũ (chủ đề sai chỉ là trả lời lệch, không chặn ai).
+    at = sum(v for y, v in diem(True).items() if y in an_toan) / (W_GIONG + W_TAN_SUAT + W_TU_KHOA)
+    p = diem(False)
     chon = {y: v for y, v in p.items() if (y in an_toan) == (at > NGUONG)}
     y = max(sorted(chon), key=chon.get) if chon else None
     return (None if y == "khong_ro" else y), at, gan
