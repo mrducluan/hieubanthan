@@ -367,6 +367,8 @@ UY_QUYEN = {
     "duyet11": ("2026-12-21", "Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt "
                               "yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)"),
     "rieng1": ("2026-12-23", "lời mới nháp, em đọc và duyệt thay anh"),
+    # ZH-2: áp cho mọi ngôn ngữ dịch / soạn mới từ đây — máy đóng vai người bản xứ rành nghề đọc rồi duyệt, không chờ người thật.
+    "zh2": ("2026-12-27", "em gọi AI Agent bản địa đọc và duyệt toàn bộ lời sau này nhé, anh ủy quyền cho Ai Agent nhé"),
 }
 
 

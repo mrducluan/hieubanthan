@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { siteUrl, urlDayDu, THUC_THE, type MangAnh } from "@/lib/seo";
 import { banAnh } from "@/lib/duong-en";
 import { trangCongCuEn } from "@/lib/so-trang-en";
+import { hreflangBa } from "@/lib/zh/hreflang";
 
 export const TEN_SITE_EN = "Hieuban";
 
@@ -44,7 +45,7 @@ export function metaEn({ title, description, path, vi, noindex = false, ngayDang
     metadataBase: new URL(siteUrl()),
     // `absolute`: không nhận mẫu "%s · Hiểu Bản Thân" của layout gốc (bản Anh không mang chữ Việt trong <title>).
     title: { absolute: title }, description, applicationName: TEN_SITE_EN,
-    alternates: { canonical: path, languages: vi ? { en: path, vi, "x-default": vi } : { en: path } },
+    alternates: { canonical: path, languages: vi ? hreflangBa(vi, path, "en") : { en: path } },
     openGraph: {
       type: ngayDang || capNhat ? "article" : "website", locale: "en_US", siteName: TEN_SITE_EN, url: path, title, description,
       images: [{ url: image, width: 1200, height: 630, alt: title }],
@@ -119,5 +120,5 @@ export function metaTrangEn(o: { tieuDe: string; moTa: string; duongVi: string; 
 /** Trang Việt có bản Anh đã mở (cùng đuôi đường dẫn) → thêm hreflang hai chiều (bản Việt là x-default). Không có → giữ nguyên. */
 export function themHreflangVi<M extends Metadata>(m: M, duongVi: string): M {
   const en = banAnh(duongVi);
-  return en ? { ...m, alternates: { ...(m.alternates ?? {}), languages: { vi: duongVi, en, "x-default": duongVi } } } : m;
+  return en ? { ...m, alternates: { ...(m.alternates ?? {}), languages: hreflangBa(duongVi, en) } } : m;
 }

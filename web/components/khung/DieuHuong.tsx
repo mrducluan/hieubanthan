@@ -18,7 +18,7 @@ import { Logo } from "./Logo";
 import { NutDoiChuDe } from "./ChuDe";
 import { useNgonNgu } from "./NgonNgu";
 import { useDuongKhung } from "./DuongKhung";
-import { DoiNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
+import { DoiNgonNgu, NutChonNgonNgu, banAnhAnToan } from "./DoiNgonNgu";
 import { CHU_KHUNG } from "@/lib/khung-en";
 import { banVietCuaTrang, duongEnDeSo, laDuongEn } from "@/lib/duong-en";
 
@@ -105,7 +105,7 @@ function MenuDiDong({ muc, hrefNgonNgu }: { muc: MucMenu[]; hrefNgonNgu: string 
       </button>
       <Sheet open={mo} onOpenChange={setMo}>
         <SheetContent title={k.menu}>
-          {/* Ngôn ngữ + giao diện: tiện ích ít đổi nên nằm đầu bảng menu, thanh trên điện thoại chỉ còn logo · tên · cờ · menu. */}
+          {/* Ngôn ngữ + giao diện: tiện ích ít đổi nên nằm đầu bảng menu, thanh trên điện thoại chỉ còn logo · tên · ngôn ngữ · menu. */}
           <div className="mb-3 border-b border-line pb-2" data-testid="menu-tien-ich">
             <div className="flex min-h-12 items-center justify-between gap-3">
               <span className="text-sm text-fg-muted">{k.menu_ngon_ngu}</span>
@@ -184,8 +184,8 @@ export function ThanhTren({ muc = MENU_DAU_DU_PHONG, banViet }: { muc?: MucMenu[
           })}
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-          {/* LANG-1: cờ VI | EN ở cả hai bản; đích = trang tương đương. Điện thoại: chỉ cờ của ngôn ngữ sẽ chuyển tới. */}
-          <DoiNgonNgu gon ngonNgu={ngonNgu} href={hrefNgonNgu} />
+          {/* ZH-2: một nút biểu tượng ngôn ngữ, bấm mở bảng chọn; đích = trang tương đương. */}
+          <NutChonNgonNgu dang={ngonNgu} {...(ngonNgu === "en" ? { hrefVi: hrefNgonNgu } : { hrefEn: hrefNgonNgu })} />
           {/* Sáng/tối: từ lg ở thanh trên; hẹp hơn thì nằm trong bảng menu. */}
           <NutDoiChuDe en={ngonNgu === "en"} className="max-lg:hidden" />
           <MenuDiDong muc={muc} hrefNgonNgu={hrefNgonNgu} />

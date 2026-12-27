@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from app import tuvi_api
 from app.kb import ban_gon as kho
+from app.luangiai import ban_gon
 from app.main import app
 from app.tuvi_api import TuanTrietInput
 
@@ -187,3 +188,82 @@ def test_mo_ban_thu_khong_mo_ca_ngon_ngu():
     from app import ngon_ngu
     assert not ngon_ngu.SO["zh-hant"]["mo"]
     assert json.dumps(C.get("/v1/tuvi/la-so-mau", headers={"x-ngon-ngu": "zh-hant"}).json()) == json.dumps(C.get("/v1/tuvi/la-so-mau").json())
+
+
+def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
+    """ZH-2 — `web/lib/zh/cap.json` (menu ngôn ngữ + hreflang) phải khớp slug ba ngôn ngữ engine đang phục vụ."""
+    from app.kb import slug_en, trang
+    cum = {"thap_than": ("bat-tu/thap-than", "bazi/ten-gods", "bazi/ten-gods"), "nhat_chu": ("bat-tu/nhat-chu", "bazi/day-masters", "bazi/day-masters"),
+           "sao": ("tu-vi/chinh-tinh", "zi-wei-dou-shu/stars", "ziwei/stars"), "cung": ("tu-vi/cung", "zi-wei-dou-shu/palaces", "ziwei/palaces")}
+    dung = {("/", "/en", "/zh-hant"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi")}
+    for loai, (v, e, z) in cum.items():
+        dung.add((f"/{v}", f"/en/{e}", f"/zh-hant/{z}"))
+        viet = dict(getattr(trang, f"_ds_{loai}")())
+        for ten, o in kho.muc("zh-hant", loai).items():
+            dung.add((f"/{v}/{viet[ten]}", f"/en/{e}/{slug_en.cua(loai, viet[ten])}", f"/zh-hant/{z}/{o['slug']}"))
+    tep = Path(__file__).resolve().parents[2] / "web/lib/zh/cap.json"
+    assert {tuple(x) for x in json.loads(tep.read_text(encoding="utf-8"))} == dung
+
+
+def test_bai_tre_khong_noi_chuyen_nguoi_lon():
+    """Người chưa đủ 16 tuổi: không câu nào ở hai bài nhắc công việc, tiền, tình cảm (trừ câu dặn cho phụ huynh)."""
+    chu = kho.doc("zh-hant", "chung")["nguoi_lon"]
+    rnd = random.Random(16)
+    for _ in range(40):
+        d = dt.date(2014, 1, 1) + dt.timedelta(days=rnd.randrange(2500))
+        vao = {"ngay_sinh": d.isoformat(), "gio_sinh": f"{rnd.randrange(24):02d}:30", "gioi_tinh": rnd.choice(["nam", "nu"]), "noi_sinh": "tw-taipei"}
+        for mon in ("tu-vi", "bat-tu"):
+            x = C.post(f"/v1/ban-gon/zh-hant/{mon}", json=vao).json()
+            assert x.pop("nguoi")["ma"] == "cha_me"
+            for c in x.get("cung", []):
+                c.pop("noi")                                     # câu giới thiệu cung xem việc gì, không phải lời về đứa trẻ
+            s = json.dumps({k: v for k, v in x.items() if k in ("cung", "chinh", "nhat_chu", "suc", "noi_bat", "han", "nam")}, ensure_ascii=False)
+            assert not [w for w in chu if w in s], (vao, mon)
+
+
+def test_tu_60_tuoi_khong_noi_chuyen_cho_lam():
+    """ZH-2 — đầu bài hứa không nói chuyện chỗ làm thì mọi lời trong bài phải đúng như vậy."""
+    chu, rnd = kho.doc("zh-hant", "chung")["viec_lam"], random.Random(60)
+    for _ in range(40):
+        d = dt.date(1945, 1, 1) + dt.timedelta(days=rnd.randrange(7000))
+        vao = {"ngay_sinh": d.isoformat(), "gio_sinh": f"{rnd.randrange(24):02d}:30", "gioi_tinh": rnd.choice(["nam", "nu"]), "noi_sinh": "tw-taipei"}
+        for mon in ("tu-vi", "bat-tu"):
+            x = C.post(f"/v1/ban-gon/zh-hant/{mon}", json=vao).json()
+            for c in x.get("cung", []):
+                c.pop("noi")
+            s = json.dumps({k: v for k, v in x.items() if k in ("cung", "chinh", "nhat_chu", "noi_bat", "van", "han", "nam")}, ensure_ascii=False)
+            assert not [w for w in chu if w in s], (vao, mon)
+
+
+def test_cach_ghep_bai_khong_lo_khuon():
+    """ZH-2 — lạnh / nóng nói rõ, hai sao có câu nối, sáng / hãm có câu khung, mượn sao thì không nói độ sáng, một thập thần một thẻ."""
+    rnd, thay = random.Random(2), set()
+    for _ in range(60):
+        d = dt.date(1970, 1, 1) + dt.timedelta(days=rnd.randrange(12000))
+        vao = {"ngay_sinh": d.isoformat(), "gio_sinh": f"{rnd.randrange(24):02d}:30", "gioi_tinh": rnd.choice(["nam", "nu"]), "noi_sinh": "tw-taipei"}
+        b, t = (C.post(f"/v1/ban-gon/zh-hant/{m}", json=vao).json() for m in ("bat-tu", "tu-vi"))
+        s = json.dumps([b, t], ensure_ascii=False)
+        assert "偏寒或偏熱" not in s and "{" not in "".join(y for y in re.findall(r'"([^"]*)"', s)), vao
+        assert len({x["slug"] for x in b["noi_bat"]}) == len(b["noi_bat"]) and len(b["viec"]) <= 2
+        for c in t["cung"]:
+            assert bool(c["hai_sao"]) == (len(c["sao"]) == 2 and not c["an"]) or b["nguoi"]["ma"] != "ban_than"
+            for x in c["sao"]:
+                assert not (c["muon"] and x["sang_loi"])
+                if x["sang_loi"]:
+                    assert (x["sang"] in ("廟", "旺")) == ("比較容易發揮" in x["sang_loi"])
+            assert all(p["loi"] for p in c["phu_tinh"])
+        thay |= {k for k in ("偏寒，", "偏熱，") if k in s} | {"trung" for n in t["nam"] if n["trung"]}
+    assert thay == {"偏寒，", "偏熱，", "trung"}
+
+
+def test_loc_theo_tuoi_khong_lam_khuyet_o_sao():
+    """ZH-2 — bỏ câu theo tuổi mà mất cả vế khen thì phụ huynh chỉ còn đọc lời chê: mỗi ô sao × cung đang hiện phải còn đủ ba dòng."""
+    c, khuyet = kho.doc("zh-hant", "chung"), []
+    for ai, bo in (("cha_me", ban_gon._NHO_BO), ("cao_tuoi", ban_gon._CAO_BO)):
+        for k, o in kho.muc("zh-hant", "sao_cung").items():
+            if k.split("|")[1] not in bo:
+                khuyet += [(ai, k, x) for x in ("hay", "luu", "viec") if not ban_gon._tach(o[x], ban_gon._chu_bo(c, ai))]
+        for k, o in kho.muc("zh-hant", "hoa_cung").items():
+            if k.split("|")[1] not in bo and not ban_gon._tach(o["y"], ban_gon._chu_bo(c, ai)):
+                khuyet.append((ai, k, "y"))
+    assert not khuyet

@@ -78,13 +78,13 @@ test.describe("catalog khung", () => {
 /** Chữ nhìn thấy của KHUNG (thanh trên, thanh mảng, chân trang, tab dưới) — trừ nút "Tiếng Việt". */
 async function chuKhung(page: Page): Promise<string> {
   return page.evaluate(() => [...document.querySelectorAll("[data-thanh-dau], [data-thanh-mang], [data-testid=chan-trang], [data-thanh-duoi]")]
-    .map((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelectorAll("[data-testid=doi-tieng-viet]").forEach((x) => x.remove()); return c.innerText; })
+    .map((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelectorAll("[data-testid=doi-tieng-viet], [data-testid=doi-tieng-hoa]").forEach((x) => x.remove()); return c.innerText; })
     .join("\n"));
 }
 
 async function linkKhung(page: Page): Promise<string[]> {
   return page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>("[data-thanh-dau] a, [data-thanh-mang] a, [data-testid=chan-trang] a, [data-thanh-duoi] a")]
-    .filter((a) => a.dataset.testid !== "doi-tieng-viet" && a.origin === location.origin).map((a) => a.pathname + a.hash));
+    .filter((a) => !["doi-tieng-viet", "doi-tieng-hoa"].includes(a.dataset.testid ?? "") && a.origin === location.origin).map((a) => a.pathname + a.hash));
 }
 
 test.describe("trên trình duyệt", () => {
@@ -136,7 +136,7 @@ test.describe("trên trình duyệt", () => {
     const sang = page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]");
     await expect(sang).toHaveAttribute("href", "/en/tarot");
     await expect(sang.locator("svg")).toHaveCount(1);
-    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(1);
+    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-vi] svg")).toHaveCount(2);   // cờ + dấu chọn
     await expect(page.locator("[data-testid=chan-trang] [data-testid=doi-tieng-anh]")).toHaveAttribute("href", "/en/tarot");
     await page.goto("/tarot/la-bai/chang-kho");
     await mot();
@@ -147,8 +147,10 @@ test.describe("trên trình duyệt", () => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("/en/tarot");
     await mot();
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeHidden();   // ZH-2: nằm trong bảng của nút ngôn ngữ
+    await page.locator("[data-thanh-dau] [data-testid=nut-ngon-ngu]").click();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeVisible();
-    await expect(page.locator("[data-thanh-dau] [data-testid=ngon-ngu-dang-xem-en]")).toBeHidden();
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-hoa]")).toHaveAttribute("href", "/zh-hant");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 
@@ -205,6 +207,7 @@ test.describe("trên trình duyệt", () => {
     await mot();
     await expect(page.getByTestId("goi-y-ngon-ngu-nho")).toHaveCount(0);
     // bấm cờ EN → nhớ; quay lại bản Việt → thẻ trỏ đúng trang tương đương
+    await page.locator("[data-thanh-dau] [data-testid=nut-ngon-ngu]").click();
     await page.locator("[data-thanh-dau] [data-testid=doi-tieng-anh]").click();
     await page.waitForURL(/\/en\/tarot$/);
     expect(await page.evaluate(() => localStorage.getItem("hbt.ngon_ngu"))).toBe("en");
@@ -220,6 +223,7 @@ test.describe("trên trình duyệt", () => {
     // chọn VI ở cờ bản Anh → không bao giờ thấy thẻ
     await page.goto("/en/tarot");
     await mot();
+    await page.locator("[data-thanh-dau] [data-testid=nut-ngon-ngu]").click();
     await page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]").click();
     await page.waitForURL(/\/tarot$/);
     await page.evaluate(() => sessionStorage.clear());

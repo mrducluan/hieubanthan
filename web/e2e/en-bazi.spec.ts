@@ -128,7 +128,8 @@ test.describe("/en/bazi cụm kiến thức trên trình duyệt", () => {
       await page.setViewportSize({ width: 1280, height: 900 });
 
       // ---- nút đổi ngôn ngữ → trang Việt CÙNG mục; trang Việt khai hreflang về bản Anh
-      await page.getByTestId("doi-tieng-viet").first().click();
+      await page.getByTestId("nut-ngon-ngu").click();
+    await page.getByTestId("doi-tieng-viet").first().click();
       await expect(page).toHaveURL(new RegExp(`${conVi}$`));
       await expect(page.locator("html")).toHaveAttribute("lang", "vi");
       expect(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href")).toMatch(new RegExp(`${conEn}$`));
@@ -250,6 +251,7 @@ test.describe("/en/bazi trên trình duyệt", () => {
     await expect(tl.getByTestId("luoi-an-toan")).toContainText("988");
 
     // Nút đổi ngôn ngữ → trang tương đương, hồ sơ dùng chung
+    await page.getByTestId("nut-ngon-ngu").click();
     await page.getByTestId("doi-tieng-viet").first().click();   // LANG-1: nút đổi ngôn ngữ là cờ VI (không còn chữ "Tiếng Việt")
     await expect(page).toHaveURL(/\/bat-tu$/);
     await expect(page.getByTestId("bat-tu-loi-thuong")).toContainText("bạn thuộc hành Kim", { timeout: 30_000 });

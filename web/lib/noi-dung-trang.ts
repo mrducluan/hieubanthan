@@ -11,6 +11,7 @@ import { capCuaVi, capHreflang, duongTheo } from "@/lib/duong-en";
 import { anhCms, COOKIE_PHAM_VI, dangHien, docPhamVi, duongLienKet, goiCms, chuoiTruyVan, type AnhCms, type LienKetCms } from "@/lib/cms";
 import { catMoTa, metaTrang, tieuDeSeo } from "@/lib/seo";
 import { khopMauCum, mucSoTrang, type MacDinhTrang, type NhomTrang } from "@/lib/so-trang";
+import { hreflangBa } from "@/lib/zh/hreflang";
 
 export type KieuChu = { co: "nho" | "thuong" | "lon" | "rat_lon"; can: "trai" | "giua"; nen: "khong" | "nhan" | "vang" | "ngoc" };
 export type KhoiCms = { blockType: string; id?: string; [k: string]: unknown };
@@ -285,14 +286,14 @@ const DUOI_GIU = new Set(["/nam", "/xem-sao-han", "/xem-tuoi-lam-nha", "/tuoi-xo
  *  bản Anh đã mở. Không có bản Anh → trả nguyên metadata. */
 export function kemHreflang(meta: Metadata, duong: string): Metadata {
   const en = banTiengAnh(duong);
-  return en ? { ...meta, alternates: { ...meta.alternates, languages: { vi: duong, en, "x-default": duong } } } : meta;
+  return en ? { ...meta, alternates: { ...meta.alternates, languages: hreflangBa(duong, en) } } : meta;
 }
 
 export function metaMacDinh(duong: string): Metadata {
   const m = mucSoTrang(duong)?.mac_dinh ?? {};
   const meta = metaTrang({ tieuDe: m.tieu_de_seo ?? "", moTa: m.mo_ta_seo ?? "", duong });
   const en = banTiengAnh(duong);
-  return en ? { ...meta, alternates: { ...meta.alternates, languages: { vi: duong, en, "x-default": duong } } } : meta;
+  return en ? { ...meta, alternates: { ...meta.alternates, languages: hreflangBa(duong, en) } } : meta;
 }
 
 const mdChu = (v: unknown) => (typeof v === "string" ? v.trim() : "");

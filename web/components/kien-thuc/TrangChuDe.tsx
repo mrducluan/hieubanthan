@@ -26,6 +26,7 @@ import { taoChu } from "@/lib/chu-trang";
 import { CHU_KIEN_THUC, NUT_MOI_EN } from "@/lib/chu/kien-thuc";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { hreflangBa } from "@/lib/zh/hreflang";
 
 // Chủ đề kiến thức → mảng bài CMS, suy từ trang công cụ của chủ đề (CHU_DE[x].mang) — thêm chủ đề không phải sửa ở đây.
 export const MANG_CONG_CU: Record<string, string> = {
@@ -60,7 +61,7 @@ export async function metaChuDe(khoa: string | null): Promise<Metadata> {
   // SEO-K: metaTrang dựng đủ bộ OG + Twitter (trước đây twitter kế thừa tiêu đề trang chủ) + ảnh có hình theo mảng.
   const meta = apDungSeo(metaTrang({ tieuDe: cd.h1 ?? cd.ten, moTa: cd.mo_ta, duong: cd.duong, md: `${cd.duong}.md` }), await layNoiDungTrang(cd.duong));
   // EN-ALL: cụm đã mở bản Anh → hreflang hai chiều (bản Việt là x-default).
-  return en ? { ...meta, alternates: { ...meta.alternates, languages: { vi: cd.duong, en, "x-default": cd.duong } } } : meta;
+  return en ? { ...meta, alternates: { ...meta.alternates, languages: hreflangBa(cd.duong, en) } } : meta;
 }
 
 /** `traLoi` / `giua`: trang cụm có dữ kiện riêng (CHT-1: bảng năm nay + ô tra của 12 cung hoàng đạo) — câu trả lời nhanh

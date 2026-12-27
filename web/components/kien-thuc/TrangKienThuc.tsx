@@ -32,6 +32,7 @@ import { dinhNgay } from "@/lib/dinh-dang";
 import { Suspense } from "react";
 import { BaiLienQuanMang } from "@/components/blog/BaiLienQuanMang";
 import { MANG_CONG_CU } from "@/components/kien-thuc/TrangChuDe";
+import { hreflangBa } from "@/lib/zh/hreflang";
 
 type Thamso = { khoa: string | null; slug: string };
 
@@ -85,7 +86,7 @@ async function metaGoc(params: Thamso): Promise<Metadata> {
     title: tieuDeSeo(t.tieu_de),
     description: catMoTa(t.mo_ta),
     // QTE: trang có bản tiếng Anh tương đương (engine trả `ban_en`) → hreflang hai chiều, bản Việt là x-default.
-    alternates: { canonical: duong, types: { "text/markdown": `${duong}.md` }, ...(banEn ? { languages: { vi: duong, en: banEn, "x-default": duong } } : {}) },
+    alternates: { canonical: duong, types: { "text/markdown": `${duong}.md` }, ...(banEn ? { languages: hreflangBa(duong, banEn) } : {}) },
     robots: { index: t.index, follow: true },
     openGraph: {
       type: "article", title: t.tieu_de, description: t.mo_ta, url: duong, locale: "vi_VN", siteName: TEN_SITE,

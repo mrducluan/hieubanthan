@@ -39,7 +39,7 @@ export default async function Page({ params }: P) {
       <p className="mt-4 rounded-2xl border-l-4 border-jade bg-surface p-4 text-lg" data-testid="tra-loi-zh">{t.tra_loi}</p>
       {t.muc.map((m, i) => (
         <section key={m.h2} className="mt-8"><h2 className="text-xl sm:text-2xl">{m.h2}</h2>{m.doan.map((d) => <p key={d} className="mt-3">{d}</p>)}
-          {i === 1 && <p className="mt-6 rounded-2xl bg-surface-2 p-4">想知道自己的命盤裡{t.ten}在哪裡？<Lien className="ml-1 inline-flex min-h-9 items-center font-semibold text-jade underline" href={`${GOC_ZH}/${k.mang}`}>免費{congCu}</Lien></p>}
+          {i === 1 && <p className="mt-6 rounded-2xl bg-surface-2 p-4">{c === "nhat_chu" ? `想知道自己是不是${t.ten}日主？` : c === "cung" ? `想知道自己的${t.ten}有哪些星？` : `想知道自己的命盤裡${t.ten}在哪裡？`}<Lien className="ml-1 inline-flex min-h-9 items-center font-semibold text-jade underline" href={`${GOC_ZH}/${k.mang}`}>免費{congCu}</Lien></p>}
         </section>
       ))}
       {t.sach && <figure className="mt-8 rounded-2xl border border-line bg-surface p-5"><blockquote className={`${css.sach} text-lg`}>「{t.sach.han}」</blockquote><figcaption className="mt-2 text-fg-muted">《{t.sach.ten_sach}》。{t.sach.y}</figcaption></figure>}
