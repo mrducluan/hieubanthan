@@ -18,7 +18,7 @@
 - [ ] **ZH-3b.** Keyword Planner, vị trí Malaysia + Singapore, tiếng Hoa giản thể: 紫微斗数, 八字, 八字排盘, 紫微斗数排盘, 夫妻宫. Xuất CSV gửi em.
 - [ ] **KO-1a.** Bản tiếng Hàn `/ko` (chỉ Bát tự): Search Console → Sơ đồ trang web → thêm `https://hieuban.com/sitemap-ko.xml`. Ẩn khỏi Google: env web `KO_INDEX=0` rồi Redeploy.
 - [ ] **KO-1b.** Keyword Planner, vị trí Hàn Quốc, tiếng Hàn: 사주, 무료사주, 만세력, 사주풀이, 궁합, 일주, 십성. Xuất CSV gửi em. (Naver chiếm khoảng một phần ba tìm kiếm ở Hàn: nếu số Google tốt, em làm tiếp Naver Search Advisor.)
-- [ ] **UI-5a.** Xem năm lá cờ ở nút ngôn ngữ. Em dùng cờ Đài Loan cho 繁體 và cờ Trung Quốc cho 简体; với khách Malaysia, Singapore, Hồng Kông chuyện cờ hơi nhạy cảm. Anh muốn đổi hoặc bỏ cờ hai dòng này thì báo em.
+- [x] **UI-5a.** Cờ ở nút ngôn ngữ: anh chốt 2026-12-27 繁體 dùng quả địa cầu thay cờ Đài Loan, 简体 giữ cờ Trung Quốc.
 - Muốn ẩn lại khỏi Google: đặt env web `ZH_HANT_INDEX=0` rồi **Redeploy**.
 - Sau 8–12 tuần: xem lượt hiện, lượt bấm, `reading_completed` có `nguon = zh-hant` rồi quyết mở rộng hay dừng.
 

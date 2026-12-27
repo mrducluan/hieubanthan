@@ -92,12 +92,13 @@ test("đại vận / đại hạn: bấm một giai đoạn → lá số đổi 
   await expect(page.getByTestId("dong-hoa-han")).toContainText("2047 年");
 });
 
-test("bảng chọn ngôn ngữ: năm lá cờ, mỗi cờ là tệp ảnh có thật", async ({ page, request }) => {
+test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bản phồn thể dùng quả địa cầu", async ({ page, request }) => {
   for (const d of ["/", "/en", "/zh-hant", "/zh-hans", "/ko"]) {
     await page.goto(d);
     await expect(async () => { if (!(await page.getByTestId("bang-ngon-ngu").isVisible())) await page.getByTestId("nut-ngon-ngu").click(); await expect(page.getByTestId("bang-ngon-ngu")).toBeVisible({ timeout: 500 }); }).toPass();
     const co = page.getByTestId("bang-ngon-ngu").locator("img");
-    await expect(co, d).toHaveCount(5);
+    await expect(co, d).toHaveCount(4);
+    await expect(page.getByTestId("bang-ngon-ngu").getByTestId("dia-cau-zh"), d).toBeVisible();
     for (const s of await co.evaluateAll((ds) => ds.map((x) => x.getAttribute("src")!))) expect((await request.get(s)).headers()["content-type"], s).toContain("svg");
   }
 });
