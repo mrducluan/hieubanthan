@@ -78,13 +78,13 @@ test.describe("catalog khung", () => {
 /** Chữ nhìn thấy của KHUNG (thanh trên, thanh mảng, chân trang, tab dưới) — trừ nút "Tiếng Việt". */
 async function chuKhung(page: Page): Promise<string> {
   return page.evaluate(() => [...document.querySelectorAll("[data-thanh-dau], [data-thanh-mang], [data-testid=chan-trang], [data-thanh-duoi]")]
-    .map((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelectorAll("[data-testid=doi-tieng-viet], [data-testid=doi-tieng-hoa]").forEach((x) => x.remove()); return c.innerText; })
+    .map((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelectorAll("[data-testid=doi-tieng-viet], [data-testid=doi-tieng-hoa], [data-testid=doi-gian-the]").forEach((x) => x.remove()); return c.innerText; })
     .join("\n"));
 }
 
 async function linkKhung(page: Page): Promise<string[]> {
   return page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>("[data-thanh-dau] a, [data-thanh-mang] a, [data-testid=chan-trang] a, [data-thanh-duoi] a")]
-    .filter((a) => !["doi-tieng-viet", "doi-tieng-hoa"].includes(a.dataset.testid ?? "") && a.origin === location.origin).map((a) => a.pathname + a.hash));
+    .filter((a) => !["doi-tieng-viet", "doi-tieng-hoa", "doi-gian-the"].includes(a.dataset.testid ?? "") && a.origin === location.origin).map((a) => a.pathname + a.hash));
 }
 
 test.describe("trên trình duyệt", () => {
