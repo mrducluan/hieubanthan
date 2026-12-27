@@ -135,6 +135,11 @@ async function TabDuoiEn() {
   return <TabDuoi muc={tabDuoiEn(await menuEnCoNam())} />;
 }
 
+/** Bản thử có khung riêng: mã ngôn ngữ của <html> và câu "tới nội dung". */
+const BAN_THU: Record<string, { lang: string; nhay: string }> = {
+  "zh-hant": { lang: "zh-Hant", nhay: "跳到內容" }, "zh-hans": { lang: "zh-Hans", nhay: "跳到内容" }, ko: { lang: "ko", nhay: "본문으로 가기" },
+};
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // CSP-2: nonce của lượt tải (proxy.ts) — đọc header cũng khiến mọi trang render động, bắt buộc để nonce khớp từng lượt.
   const hd = await headers();
@@ -144,14 +149,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // tiếng Anh (lib/khung-en.ts) và chỉ các mục đã có bản Anh. Chưa có ở bản Anh: chữ CMS (dải thông báo, menu CMS — chờ
   // localization ở GĐ 10), Sao / ví / hộp nạp (mục 6.1: chưa có cổng thanh toán quốc tế), mời cài app (manifest bản Việt).
   const maNn = hd.get("x-ngon-ngu") ?? "vi";
-  // ZH-1: bản phồn thể / giản thể có đầu trang, chân trang riêng ở app/zh-hant, app/zh-hans; ở đây chỉ dựng <html> + đo lường (không Meta Pixel).
-  if (maNn === "zh-hant" || maNn === "zh-hans") {
-    const gian = maNn === "zh-hans";
+  // ZH-1: bản phồn thể / giản thể có đầu trang, chân trang riêng ở app/zh-hant, app/zh-hans, app/ko; ở đây chỉ dựng <html> + đo lường (không Meta Pixel).
+  const thu = BAN_THU[maNn];
+  if (thu) {
     return (
-      <html lang={gian ? "zh-Hans" : "zh-Hant"} suppressHydrationWarning>
+      <html lang={thu.lang} suppressHydrationWarning>
         <DauXacMinh nonce={nonce} />
         <body>
-          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">{gian ? "跳到内容" : "跳到內容"}</a>
+          <a href="#noi-dung" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[rgb(var(--jade-chu))] focus:px-4 focus:py-2 focus:text-white">{thu.nhay}</a>
           {children}
           <GiamSat />
           <GhiVaoTrang />

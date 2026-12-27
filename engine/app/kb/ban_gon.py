@@ -29,6 +29,12 @@ def doc(ma: str, tep: str) -> dict:
     return nap.doc(f"ban_gon/{m}/{t}.json")
 
 
+def cum(ma: str) -> tuple[str, ...]:
+    """Các cụm bản thử này có (bản tiếng Hàn chỉ có Bát tự: thập thần, nhật chủ)."""
+    m = next(x for x in cac_ma() if x == ma)
+    return tuple(c for c in CUM if (GOC / m / f"{c}.json").is_file())
+
+
 def muc(ma: str, tep: str) -> dict:
     """Các mục thật của một tệp (bỏ khoá ghi chú `_…`)."""
     return {k: v for k, v in doc(ma, tep).items() if not k.startswith("_")}

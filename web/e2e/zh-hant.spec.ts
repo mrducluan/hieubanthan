@@ -82,7 +82,7 @@ test("trang tương đương: hreflang trỏ đủ bốn bản, nút ngôn ngữ
 
 test("nút ngôn ngữ: vùng chạm đủ lớn, bảng không tràn màn hình 360px, Esc đóng và trả con trỏ về nút", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const d of ["/", "/en", "/zh-hant", "/zh-hans"]) {
+  for (const d of ["/", "/en", "/zh-hant", "/zh-hans", "/ko"]) {
     await page.goto(d);
     await expect(page.getByTestId("chon-ngon-ngu")).toHaveCount(1);
     const nut = page.getByTestId("nut-ngon-ngu");

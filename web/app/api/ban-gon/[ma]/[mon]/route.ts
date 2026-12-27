@@ -3,10 +3,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { goiEngine } from "@/lib/proxy";
 
-const MA = new Set(["zh-hant", "zh-hans"]), MON = new Set(["tu-vi", "bat-tu"]);
+const MA = new Set(["zh-hant", "zh-hans", "ko"]), MON = new Set(["tu-vi", "bat-tu"]);
 const Vao = z.object({
   ngay_sinh: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), gio_sinh: z.string().regex(/^\d{2}:\d{2}$/),
-  gioi_tinh: z.enum(["nam", "nu"]), noi_sinh: z.string().min(2).max(40),
+  gioi_tinh: z.enum(["nam", "nu"]), noi_sinh: z.string().min(2).max(40), gio: z.enum(["noi_sinh", "dong_ho"]).optional(),
 }).strict();
 
 export async function POST(req: Request, { params }: { params: Promise<{ ma: string; mon: string }> }) {

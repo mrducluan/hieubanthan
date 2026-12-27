@@ -83,9 +83,9 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   // QTE: bản tiếng Anh ở /en — layout đọc `x-ngon-ngu` để dựng khung tiếng Anh; route API chuyển tiếp header này tới engine.
   // Ý7: biến thể thị trường (en-us) theo Accept-Language — chỉ khi engine có bản phủ; còn lại "en".
   const maEn = tiengAnh ? maNgonNguEn(req.headers.get("accept-language")) : "vi";
-  // ZH-1, ZH-3: bản thử phồn thể / giản thể — chỉ layout gốc đọc mã này (html lang + khung riêng); các trang khác không nhận mã Hoa.
-  const tiengHoa = /^\/zh-(hant|hans)(?=\/|$)/.exec(pathname)?.[1];
-  dau.set("x-ngon-ngu", tiengHoa ? `zh-${tiengHoa}` : maEn);
+  // ZH-1, ZH-3: KO-1: bản thử phồn thể / giản thể / Hàn — chỉ layout gốc đọc mã này (html lang + khung riêng); các trang khác không nhận các mã này.
+  const banThu = /^\/(zh-hant|zh-hans|ko)(?=\/|$)/.exec(pathname)?.[1];
+  dau.set("x-ngon-ngu", banThu ?? maEn);
   dau.set("x-duong-dan", pathname);   // HTT-1: layout biết trang đang mở (dải gợi ý bản tiếng Anh chỉ ở trang có bản Anh)
   dau.set("x-duong-hien-thi", pathname);   // EN-ALL: URL người dùng thấy (trước rewrite) → canonical, hreflang, nút đổi ngôn ngữ
   let res: NextResponse;
@@ -111,7 +111,7 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
     res.headers.set("x-hbt-cache-zone", "private-nonce");
   }
   if (tiengAnh) { res.headers.set("content-language", langHtml(maEn)); res.headers.append("vary", "Accept-Language"); }
-  if (tiengHoa) res.headers.set("content-language", tiengHoa === "hans" ? "zh-Hans" : "zh-Hant");
+  if (banThu) res.headers.set("content-language", { "zh-hant": "zh-Hant", "zh-hans": "zh-Hans", ko: "ko" }[banThu]!);
   cookieMoi.forEach((c) => res.cookies.set(c.name, c.value, c.options));
   if (quanTri) {
     res.headers.set("x-robots-tag", "noindex, nofollow");

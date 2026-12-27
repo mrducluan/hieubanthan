@@ -34,15 +34,16 @@ export function CoAnh({ className }: { className?: string }) {
   );
 }
 
-/** Ô chữ "繁" / "简" thay cờ: chữ Hán dùng ở nhiều nơi, không gắn với lá cờ nào. */
+/** Ô chữ "繁" / "简" / "한" thay cờ. */
 const dauHan = (chu: string) => () => <span aria-hidden className="grid h-3.5 w-[1.3125rem] shrink-0 place-items-center rounded-[3px] bg-fg/10 text-[10px] font-bold leading-none">{chu}</span>;
 
 // Chữ mô tả viết bằng NGÔN NGỮ ĐANG XEM (trang Anh không mang thuộc tính chữ Việt — e2e/en-visual-gate).
-const NHAN = { vi: "Ngôn ngữ", en: "Language", zh: "語言", hans: "语言" } as const;
+const NHAN = { vi: "Ngôn ngữ", en: "Language", zh: "語言", hans: "语言", ko: "언어" } as const;
 type Ma = keyof typeof NHAN;
 /** Thêm ngôn ngữ mới = thêm một dòng ở đây: mã · tên đầy đủ (bảng chọn) · nhãn ngắn (chân trang) · dấu · mã hreflang. */
 const DS = [["vi", "Tiếng Việt", "VI", CoViet, "vi"], ["en", "English", "EN", CoAnh, "en"], ["zh", "繁體中文", "繁體", dauHan("繁"), "zh-Hant"],
-  ["hans", "简体中文", "简体", dauHan("简"), "zh-Hans"]] as const;
+  ["hans", "简体中文", "简体", dauHan("简"), "zh-Hans"],
+  ["ko", "한국어", "한국어", dauHan("한"), "ko"]] as const;
 
 /** Trang Anh tương đương của một đường dẫn Việt để đặt sẵn trong HTML máy chủ: chỉ khi ĐÚNG trang của bảng (không đuôi slug —
  *  slug Anh khác slug Việt, nút sẽ lấy từ hreflang của trang sau khi tải); còn lại về trang vào /en. */
@@ -66,7 +67,7 @@ function Muc({ dang, href, ngan, lop }: { dang: Ma; href?: string; ngan?: boolea
   });
 }
 
-/** Chân trang (server component không biết đường dẫn): hàng chip [VI | EN | 繁體 | 简体]; bản Việt tự suy trang Anh từ URL đang mở, bản Anh nhận `banViet`. */
+/** Chân trang (server component không biết đường dẫn): hàng chip [VI | EN | 繁體 | 简体 | 한국어]; bản Việt tự suy trang Anh từ URL đang mở, bản Anh nhận `banViet`. */
 export function DoiNgonNguChan({ ngonNgu, banViet }: { ngonNgu: NgonNgu; banViet?: string }) {
   const hien = useDuongKhung();
   return (

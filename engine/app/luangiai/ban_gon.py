@@ -37,6 +37,29 @@ def _noi(ma: str, ds: list[str]) -> str:
     return ds[0] if len(ds) == 1 else dau.join(ds[:-1]) + cuoi + ds[-1] if ds else ""
 
 
+# Một câu: tới dấu chấm câu (Hán hoặc Latin theo sau bởi khoảng trắng / hết chuỗi), kèm dấu đóng ngoặc.
+_CAU = re.compile(r"(?:[^。！？.!?]|[.!?](?![\s」）”’\"]|$))*(?:[。！？][」）”]?|[.!?][”’\"]?(?:\s+|$))|(?:[^。！？])+$")
+_JOSA = re.compile(r"(.)([)”’」]*)\((이|은|을|과|와|으로|이에요|이고)/(가|는|를|와|과|로|예요|고)\)")
+
+
+def josa(s: str) -> str:
+    """Trợ từ tiếng Hàn theo âm cuối của chữ đứng trước: `정재(이/가)` → 정재가, `식신(이/가)` → 식신이."""
+    def chon(m: re.Match) -> str:
+        cuoi = (ord(m[1]) - 0xAC00) % 28 if "가" <= m[1] <= "힣" else 0
+        co = cuoi != 0 and not (m[3] == "으로" and cuoi == 8)          # ㄹ + 로
+        a, b = (m[4], m[3]) if m[3] == "와" else (m[3], m[4])
+        return m[1] + m[2] + (a if co else b)
+    return _JOSA.sub(chon, s)
+
+
+def _josa_het(x):
+    if isinstance(x, dict):
+        return {k: _josa_het(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_josa_het(v) for v in x]
+    return josa(x) if isinstance(x, str) else x
+
+
 class _Bo(list):
     """Chữ của những câu phải bỏ theo tuổi, kèm các câu nói lại cho đúng tuổi (`chung.noi_lai`: [câu người lớn, câu thay])."""
     thay: tuple = ()
@@ -53,7 +76,7 @@ def _tach(loi: str | None, chu: list[str]) -> str | None:
     if not loi or not chu:
         return loi
     loi = _noi_lai(loi, chu)
-    return "".join(x for x in re.findall(r"[^。！？]*[。！？][」）”]?|[^。！？]+$", loi) if not any(w in x for w in chu)) or None
+    return "".join(x for x in _CAU.findall(loi) if not any(w in x for w in chu)).strip() or None
 
 
 def _loc(o: dict, khoa: tuple[str, ...], chu: list[str]) -> dict:
@@ -68,11 +91,11 @@ def _chu_bo(c: dict, ai: str) -> list[str]:
     return bo
 
 
-def _luu_y(c: dict, dv) -> list[str]:
+def _luu_y(c: dict, dv, g: dt.datetime | None = None) -> list[str]:
     ra = []
     if dv.gio_mua_he:
         ra.append(c["luu_y"]["gio_mua_he"])
-    g = dv.tb.calendar_dt
+    g = g or dv.tb.calendar_dt
     if g.hour == 23:
         ra.append(c["luu_y"]["gio_ty"])
     # Canh giờ đổi ở giờ LẺ: khoảng cách tới ranh giới gần nhất.
@@ -88,11 +111,23 @@ def _nguoi_doc(c: dict, sinh: dt.date, nay: dt.date) -> tuple[str, dict]:
     return ai, {"ma": ai, "loi": c["nguoi"].get(ai)}
 
 
-def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None) -> dict:
+def _gio_noi_sinh(sinh: dict, dv) -> int:
+    """Chỉnh giờ chuẩn về giờ trung bình tại kinh độ nơi sinh (thói quen ở Hàn: Seoul chậm khoảng 32 phút so với UTC+9). Dời cả giờ lẫn
+    múi giờ lịch cùng số phút → thời điểm tuyệt đối giữ nguyên, trụ tháng và ngày khởi vận không đổi."""
+    if dv.kinh_do is None:
+        return 0
+    phut = round(dv.kinh_do * 4 - dv.utc_lich * 60)
+    sinh["lich"] += dt.timedelta(minutes=phut)
+    sinh["utc_lich"] += phut / 60
+    return phut
+
+
+def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None, chinh_gio: bool = True) -> dict:
     """`sinh` = đầu vào của `battu.la_so` (từ `battu_api._sinh`), `dv` = `_DauVao`."""
     nay = nay or config.hom_nay_vn()
     c, T = kho.doc(ma, "chung"), kho.doc(ma, "ten")
     TT, NC = kho.doc(ma, "thap_than"), kho.doc(ma, "nhat_chu")
+    phut = _gio_noi_sinh(sinh, dv) if c.get("gio_dia_phuong") and chinh_gio else 0
     ls = battu.la_so(**{k: v for k, v in sinh.items() if not k.startswith("_")})
     ai, nguoi = _nguoi_doc(c, ngay_sinh, nay)
 
@@ -100,7 +135,7 @@ def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = No
         return T["can"][x["can"]] + T["chi"][x["chi"]]
 
     tru = [{"vi_tri": c["tru"][i], "can": T["can"][t["can"]], "chi": T["chi"][t["chi"]],
-            "hanh_can": battu._nh_can(t["can"]), "thap_than": T["thap_than"][ls["thap_than_can"][i]],
+            "hanh_can": battu._nh_can(t["can"]), **({"can_han": T["can_han"][t["can"]], "chi_han": T["chi_han"][t["chi"]]} if "can_han" in T else {}), "thap_than": T["thap_than"][ls["thap_than_can"][i]],
             "tang": [{"can": T["can"][x], "thap_than": T["thap_than"][y]}
                      for x, y in zip(ls["tang_can"][i], ls["thap_than_chi"][i])]} for i, t in enumerate(ls["tru"])]
     can = ls["nhat_chu"]["can"]
@@ -156,10 +191,13 @@ def bat_tu(ma: str, sinh: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = No
             ln = battu.luu_nien(ls, n)
             t = ln["thap_than"]
             nam.append({"nam": n, "tieu_de": c["van"]["nam"].format(nam=n, can_chi=cc(ln), ten=T["thap_than"][t]), "loi": _tach(TT[t]["tom"]["nam"], bo), "slug": TT[t]["slug"]})
-    ghi = ([c["van"]["ghi_nam"]] if nam else []) + _luu_y(c, dv)
-    return {"tru": tru, "nhat_chu": {"ten": nc["ten"], "slug": nc["slug"], **nc_tom},
+    ghi = ([c["van"]["ghi_nam"]] if nam else []) + _luu_y(c, dv, sinh["lich"])
+    if phut:                                                        # sau câu giờ mùa hè: trừ giờ mùa hè trước, chỉnh kinh độ sau
+        ghi.append(c["luu_y"]["gio_noi_sinh"].format(phut=abs(phut), huong=c["luu_y"]["muon" if phut > 0 else "som"], gio=sinh["lich"].strftime("%H:%M")))
+    ra = {"tru": tru, "nhat_chu": {"ten": nc["ten"], "slug": nc["slug"], **nc_tom},
             "suc": suc, "hanh": hanh, "can_bu": can_bu, "can_bu_chung": c["can"]["loi_chung"], "viec": viec, "noi_bat": noi_bat,
             "van": van, "nam": nam, "nguoi": nguoi, "ghi_chu": ghi}
+    return _josa_het(ra) if ma == "ko" else ra
 
 
 def tu_vi(ma: str, ls: dict, dv, ngay_sinh: dt.date, nay: dt.date | None = None) -> dict:
