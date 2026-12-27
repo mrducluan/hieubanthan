@@ -1,7 +1,7 @@
 // KO-1 — bản thử tiếng Hàn (chỉ 사주): khung riêng, công cụ chạy, không lọt chữ Việt, không tràn ngang, đổi ngôn ngữ đúng trang.
 import { expect, test, type Page } from "@playwright/test";
 
-const VIET = /[ăâđêôơưĂÂĐÊÔƠƯạ-ỹẠ-Ỹ]/;
+const VIET = /[À-ỹĐđ]/;
 const tran = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 async function lap(page: Page, gio = "9", phut = "20") {
   const f = page.getByTestId("form-ko");
