@@ -174,7 +174,7 @@ def tuan_triet(tt: dict) -> dict:
     # `chi_tiet_tung_cung[].kieu` là MÃ (khung dữ kiện so giá trị) → giữ; tên hiển thị qua ten_hien (tuan_triet_kieu).
     cb = []
     for s in tt.get("canh_bao") or []:
-        m = re.match(r"XUNG ĐỘT CẤU HÌNH: trường phái (.+?) dùng chế độ '(\w+)', nhưng đang chạy '(\w+)'\.", s)
+        m = re.match(r"XUNG ĐỘT CẤU HÌNH: trường phái ([^']{1,80}?) dùng chế độ '(\w{1,40})', nhưng đang chạy '(\w{1,40})'\.", s)
         if m:
             ma = _PHAI_TT.get(m.group(1), "")
             cb.append(L("tuvi_ls.tt.xung_dot", s, phai=L(f"tuvi_ls.tt.phai.{ma}", m.group(1)),
@@ -182,7 +182,7 @@ def tuan_triet(tt: dict) -> dict:
                         dang=L(f"tuvi_ls.tt.che_do.{m.group(3)}", m.group(3)),
                         ghi_chu=L(f"tuvi_ls.tt.ghi_chu.{ma}", "")))
             continue
-        m = re.match(r"(\d+)/12 cung nằm trong phạm vi Tuần/Triệt", s)
+        m = re.match(r"(\d{1,2})/12 cung nằm trong phạm vi Tuần/Triệt", s)
         if m:
             cb.append(L("tuvi_ls.tt.qua_rong", s, so=m.group(1)))
             continue
