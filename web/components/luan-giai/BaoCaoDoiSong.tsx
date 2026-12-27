@@ -191,7 +191,7 @@ export function BaoCaoDoiSongView({ bc: bcVao, ten, goc = false, hanhDong, phanK
     <>
       {dauTruoc && <p className="eyebrow mt-10" data-testid="lg-tom-tat-dan">{chu("td.sau_chuong_1")}</p>}
         {cotLoi.length > 0 && (
-          <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-cot-loi">
+          <section id="lg-cot-loi" aria-labelledby="lg-cot-loi-td" className="neo-chuong mt-6" data-testid="lg-cot-loi">
             <h3 id="lg-cot-loi-td" className="font-serif text-2xl">{chu("cot_loi")}</h3>
             <div className="mt-3 grid grid-cols-1 items-start gap-3 md:grid-cols-2">
               {cotLoi.map((h, i) => <HopNoiBat key={`${h.ma_mau ?? h.tieu_de}-${i}`} hop={h} className={cn(i === hopTronHang && "md:col-span-2", i >= SO_DAU_DT && !moCot && "max-sm:hidden print:!block")} />)}
@@ -392,7 +392,7 @@ function Chuong({ c, so, goc, moDun, khai = false, thoiGian, qua = false, mo, do
       // NL-1 đợt 2b: thẻ chương đang gập có vạch màu theo MỨC chương (cùng bảng màu chip mức) — lướt mục lục là thấy
       // chương nào thuận, chương nào cần lưu ý. Chỉ trang trí: mức vẫn đọc được bằng chữ ở chip cạnh tiêu đề.
       data-gap-muc={!mo && c.muc ? c.muc : undefined}
-      className={cn("scroll-mt-32 rounded-2xl transition-colors lg:scroll-mt-24", mo ? "pb-8" : "chuong-gap border border-line/60 bg-surface/30 p-4 sm:p-5 print:border-0 print:p-0")}
+      className={cn("neo-chuong rounded-2xl transition-colors", mo ? "pb-8" : "chuong-gap border border-line/60 bg-surface/30 p-4 sm:p-5 print:border-0 print:p-0")}
       data-testid={`lg-chuong-${c.ma}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <h3 id={`lg-tieu-de-${c.ma}`} className="min-w-0 font-serif text-2xl">
@@ -588,7 +588,7 @@ function KhungLuuYMang({ ds, soChuong, tenChuong, onMo, moKhoa }: {
   const { c: chu, nhanMuc } = useChuBaoCao();
   const [moHet, setMoHet] = useState(false);
   return (
-    <section id="lg-luu-y-mang" aria-labelledby="lg-luu-y-mang-td" className="mt-6 scroll-mt-32 lg:scroll-mt-24" data-testid="lg-luu-y-mang">
+    <section id="lg-luu-y-mang" aria-labelledby="lg-luu-y-mang-td" className="neo-chuong mt-6" data-testid="lg-luu-y-mang">
       <h3 id="lg-luu-y-mang-td" className="font-serif text-2xl">{chu("luu_y_mang")}</h3>
       <p className="mt-1 text-sm text-fg-muted">{chu("luu_y_mang_dan")}</p>
       {moKhoa}

@@ -46,7 +46,7 @@ export function BanDoNguoi({ ds, moDun, soChuong, tenChuong, onMo }: {
   if (!ds.length) return null;
   const n = ds.find((x) => x.ma === chon);
   return (
-    <section aria-labelledby="lg-nguoi-quanh-td" className="mt-6 scroll-mt-32 rounded-2xl border border-line/70 p-4 sm:p-5 lg:scroll-mt-24"
+    <section aria-labelledby="lg-nguoi-quanh-td" className="neo-chuong mt-6 rounded-2xl border border-line/70 p-4 sm:p-5"
       data-testid="lg-nguoi-quanh">
       <h3 id="lg-nguoi-quanh-td" className="font-serif text-2xl">{chu("lh.ban_do_td")}</h3>
       <p className="mt-1 text-sm text-fg-muted">{chu("lh.ban_do_dan")}</p>
