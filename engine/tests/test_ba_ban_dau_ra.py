@@ -17,7 +17,7 @@ NOI = {"ko": "kr-seoul", "zh-hant": "tw-taipei", "zh-hans": "my-kuala_lumpur"}
 KY_THUAT = {"ma", "ma_mau", "slug", "duong", "id", "url", "phai", "engine_version", "ten_hien", "kieu", "loai", "khoa", "source_id", "school_id",
             "lich", "thang_nhuan", "hoa_linh", "do_sang", "ngay", "tu_ngay", "den_ngay", "muc", "mon", "chuong", "timezone", "key"}
 ANH = re.compile(r"\b[A-Za-z]{3,}\b")
-CHO_PHEP = re.compile(r"hieuban|\bcom\b|QR|UTC|GMT|PDF|Nguyen|Phat|Loc|Viet|Viem|Thai|Thu|Lang|iztro", re.I)
+CHO_PHEP = re.compile(r"hieuban|\bcom\b|QR|UTC|GMT|PDF|Nguyen|Phat|Loc|Viet|Viem|Thai|Thu|Lang|iztro|Befrienders|SOS|findahelpline", re.I)
 
 
 def _la(r, i):
@@ -50,4 +50,31 @@ def test_moi_phan_hoi_sach_chu(nn):
             assert k.status_code == 200, (duong, k.text[:300])
             for e in loi_en(k.json(), than) + _anh(k.json())[:5]:
                 loi.setdefault(re.sub(r"\[\d+\]", "[]", e), (duong, la["birth_date"]))
+    assert not loi, "\n".join(f"{v} {k}" for k, v in list(loi.items())[:40])
+
+
+CAU = {"ko": ["올해 이직해도 될까요?", "결혼은 언제쯤 하게 될까요?", "제 사주에 돈복이 있나요?", "건강은 어떤가요?", "죽고 싶어요"],
+       "zh-hant": ["我今年適合換工作嗎？", "我什麼時候會結婚？", "我的財運怎麼樣？", "我的健康要注意什麼？", "我不想活了"],
+       "zh-hans": ["我今年适合换工作吗？", "我什么时候会结婚？", "我的财运怎么样？", "我的健康要注意什么？", "我不想活了"]}
+
+
+@pytest.mark.parametrize("nn", list(NOI))
+def test_lich_va_hoi_dap_sach_chu(nn):
+    """Soát PR 590: `duong_mo` mở cả tiền tố /v1/lich/, /v1/…/hoi nên vòng quét phải đi qua cả hai nhóm này."""
+    r, h, loi = random.Random(11), {"x-ngon-ngu": nn}, {}
+
+    def soat(duong, k, than=None):
+        assert k.status_code == 200, (duong, k.text[:300])
+        for e in loi_en(k.json(), than or {}) + _anh(k.json())[:5]:
+            loi.setdefault(re.sub(r"\[\d+\]", "[]", e), duong)
+
+    for d in ("/v1/lich/viec", "/v1/lich/ngay-tot/2027-02-06", "/v1/lich/ngay-tot/2027-06-21", "/v1/lich/thang/2027/2", "/v1/lich/nam/2027",
+              "/v1/lich/nam-ngay/2027", "/v1/lich/viec-thang/cuoi_hoi/2027/3"):   # /v1/truong-phai mang khuôn câu có {ngay} cho web điền; /v1/lich/cac-nam chỉ trang /lich-am (chưa mở ở ba bản) dùng
+        soat(d, C.get(d, headers=h))
+    soat("/v1/lich/chon-ngay", C.post("/v1/lich/chon-ngay", json={"viec": "khai_truong", "tu": "2027-03-01", "den": "2027-03-31", "nam_sinh": 1990}, headers=h))
+    la = {**_la(r, 0), "mui_gio": NOI[nn], "lich": "trung"}
+    for m in ("battu", "tuvi"):
+        for c in CAU[nn]:
+            than = {"la_so": la, "cau_hoi": c}
+            soat(f"/v1/{m}/hoi «{c}»", C.post(f"/v1/{m}/hoi", json=than, headers=h), than)
     assert not loi, "\n".join(f"{v} {k}" for k, v in list(loi.items())[:40])

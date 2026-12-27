@@ -163,7 +163,7 @@ _H = r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]"
 _ZH = tuple((re.compile(rf"(?<={_H}){a}(?={_H}|\d)"), b) for a, b in ((" +", ""), (", ?", "，"), (": ", "："), ("; ?", "；"), (r"\? ?", "？"), (r"\. ", "。"))) + ((re.compile(rf"(?<=\d), (?={_H})"), "、"), (re.compile(rf"(?<=\d) +(?={_H})"), ""),
         (re.compile(r"(?<=[木火土金水])，(?=[木火土金水](?![\u3400-\u9fff]))"), "、"), (re.compile(r"(?<=\d), (?=(?:19|20)\d\d)"), "、"), (re.compile(r"(?<=[）)]), (?=\d)"), "、"))
 _ZH_CHAM = re.compile(r"([。！？；，]|(?<=[。！？])[）」』])\s*[.。]+(?!\d)")        # RULES cộng thêm dấu chấm Latin sau câu đã có dấu chấm Hán
-_ZH_CUOI = re.compile(r"(?<=[\u3400-\u9fff」）])\.(?=[\"\s」）\\\u3400-\u9fff]) *")        # câu Hoa kết bằng dấu chấm Latin
+_ZH_CUOI = re.compile(r"(?<=[\u3400-\u9fff」）”’])\.(?=[\"\s」）\\\u3400-\u9fff]) *")        # câu Hoa kết bằng dấu chấm Latin
 _ZH_NGOAC = re.compile(r"(?<=[\u3400-\u9fff」\d]) ?\(([^()\"\\]*[\u3400-\u9fff][^()\"\\]*)\)")
 # Tiếng Hàn: trợ từ viết hai dạng "(이/가)" trong lời → chọn theo âm cuối của chữ đứng trước.
 # Chú thích trong ngoặc không tính: "미(양)" đọc là "미" → "미(양)는".

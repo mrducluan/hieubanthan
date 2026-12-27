@@ -81,6 +81,7 @@ export function loi(ma, en, s) {
 }
 async function main() {
   const [viec, ma, tep] = process.argv.slice(2), ds = await nguon();
+  if (viec && viec !== "kiem" && !["zh-hant", "zh-hans", "ko"].includes(ma)) { console.error("Thiếu mã ngôn ngữ: zh-hant | zh-hans | ko"); process.exit(2); }
   if (viec === "ten") {      // tên riêng dự phòng (vòng 12 chi, năm hành…): một nguồn với engine kb/data/<mã>/ten_en.json
     const p = doc(ma), t = JSON.parse(fs.readFileSync(path.join(WEB, "../engine/app/kb/data", ma, "ten_en.json"), "utf8")), ra = {};
     for (const muc of [t.can_chi, t.phongthuy, t.lich]) for (const [nhom, b] of Object.entries(muc ?? {})) for (const [k, v] of Object.entries(b ?? {})) if (v?.en) ra[`${nhom}|${k}`] = v.en;
