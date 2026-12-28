@@ -1,0 +1,50 @@
+{
+ "khung": {
+  "tieu_de": "07e95843c4f6b0",
+  "phu_de": "c62af393fbdceb",
+  "ranh_gioi": "cc364b0e9c62ec",
+  "tuoi_nho": "ae33931ceb64e0"
+ },
+ "saint_germain_1897": {
+  "sach": "993528b284a83a",
+  "muc": {
+   "ngon_cai": {
+    "ten": "eee4a013208018",
+    "nguyen_van_en": "b2138e85f06710",
+    "y_ung_dung": "09af179bbb9499"
+   },
+   "duong_tri_dao": {
+    "ten": "20a2ed04efcd3d",
+    "nguyen_van_en": "77ad2904a5a68e",
+    "y_ung_dung": "a2efa0092a66a9"
+   },
+   "duong_su_nghiep": {
+    "ten": "c2c7d988526c9b",
+    "nguyen_van_en": "f91949a7640300",
+    "y_ung_dung": "540d717935179f"
+   },
+   "duong_thai_duong": {
+    "ten": "e5e22a3f32e067",
+    "nguyen_van_en": "5a2243f7db1808",
+    "y_ung_dung": "77858848eccce9"
+   },
+   "tam_giac_tu_giac": {
+    "ten": "8ce66ffef0db9d",
+    "nguyen_van_en": "461367cc56774c",
+    "y_ung_dung": "fc351773b87a99"
+   }
+  }
+ },
+ "nhip_hanh_nam": {
+  "Kim": "34adb262168378",
+  "Mộc": "7bfc5d1a4a8de8",
+  "Thủy": "83350e720c91e7",
+  "Hỏa": "485a9d6c47b24f",
+  "Thổ": "c3d47536660d45"
+ },
+ "hai_tay": {
+  "thuan_troi": "080cb442f733fd",
+  "khong_thuan_troi": "0483a6cf3bd3fa",
+  "can_doi": "df433f1c88b986"
+ }
+}

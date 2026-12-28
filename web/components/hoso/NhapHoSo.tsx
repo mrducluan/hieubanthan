@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { useDuong } from "@/components/khung/NgonNgu";
+import { maHien } from "@/components/khung/cau";
 import { MUI_GIO_KHOA } from "@/lib/chu/giao-dien";
 
 interface Props {
@@ -131,6 +132,9 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const [loi, setLoi] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
   const [moDongY, setMoDongY] = useState(false);
+  const namTruoc = /^(ko|zh)/.test(maHien());
+  const xepNgay = <T,>(o: T[]) => (namTruoc ? [...o].reverse() : o);
+  const ngayRef = useRef<HTMLInputElement>(null);
   const thangRef = useRef<HTMLInputElement>(null);
   const namRef = useRef<HTMLInputElement>(null);
   const { tinh, loi: loiTinh, thuLai: taiLaiTinh } = useDanhSachTinh();
@@ -281,17 +285,20 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
         </div>
         {/* EN-ALL GĐ 4: người đọc Mỹ quen tháng trước ngày — bản Anh ghi rõ nhãn từng ô (thứ tự ô và dữ liệu gửi đi không đổi). */}
         {en && (
-          <div className="-mb-1 grid grid-cols-[1fr_1fr_1.4fr] gap-2 text-center text-[0.7rem] uppercase tracking-wide text-fg-faint" aria-hidden data-testid="nhan-o-ngay">
-            <span>{g("hs.ngay")}</span><span>{g("hs.thang")}</span><span>{g("hs.nam")}</span>
+          <div className={cn("-mb-1 grid gap-2 text-center text-[0.7rem] uppercase tracking-wide text-fg-faint", namTruoc ? "grid-cols-[1.35fr_1fr_1fr]" : "grid-cols-[1fr_1fr_1.4fr]")} aria-hidden data-testid="nhan-o-ngay">
+            {xepNgay([<span key="ngay">{g("hs.ngay")}</span>, <span key="thang">{g("hs.thang")}</span>, <span key="nam">{g("hs.nam")}</span>])}
           </div>
         )}
-        <div className="grid grid-cols-[1fr_1fr_1.35fr] gap-2">
-          <Input aria-label={g("hs.ngay")} name="ngay-sinh-ngay" autoComplete={lich === "duong" ? "bday-day" : "off"} inputMode="numeric" placeholder={g("hs.ngay")} value={ngay} className="px-2 text-center sm:px-3"
-            onChange={(e) => { const v = chiSo(e.target.value, 2); setNgay(v); if (v.length === 2) thangRef.current?.focus(); }} />
-          <Input ref={thangRef} aria-label={g("hs.thang")} name="ngay-sinh-thang" autoComplete={lich === "duong" ? "bday-month" : "off"} inputMode="numeric" placeholder={g("hs.thang")} value={thang} className="px-2 text-center sm:px-3"
-            onChange={(e) => { const v = chiSo(e.target.value, 2); setThang(v); if (v.length === 2) namRef.current?.focus(); }} />
-          <Input ref={namRef} aria-label={g("hs.nam")} name="ngay-sinh-nam" autoComplete={lich === "duong" ? "bday-year" : "off"} inputMode="numeric" placeholder={g("hs.nam")} value={nam} className="px-2 text-center sm:px-3"
-            onChange={(e) => setNam(chiSo(e.target.value, 4))} />
+        {/* BA-7: tiếng Hàn, tiếng Hoa viết năm – tháng – ngày; thứ tự ô, nhãn và con trỏ nhảy theo đúng lối ấy. */}
+        <div className={cn("grid gap-2", namTruoc ? "grid-cols-[1.35fr_1fr_1fr]" : "grid-cols-[1fr_1fr_1.35fr]")}>
+          {xepNgay([
+            <Input key="ngay" ref={ngayRef} aria-label={g("hs.ngay")} name="ngay-sinh-ngay" autoComplete={lich === "duong" ? "bday-day" : "off"} inputMode="numeric" placeholder={g("hs.ngay")} value={ngay} className="px-2 text-center sm:px-3"
+              onChange={(e) => { const v = chiSo(e.target.value, 2); setNgay(v); if (!namTruoc && v.length === 2) thangRef.current?.focus(); }} />,
+            <Input key="thang" ref={thangRef} aria-label={g("hs.thang")} name="ngay-sinh-thang" autoComplete={lich === "duong" ? "bday-month" : "off"} inputMode="numeric" placeholder={g("hs.thang")} value={thang} className="px-2 text-center sm:px-3"
+              onChange={(e) => { const v = chiSo(e.target.value, 2); setThang(v); if (v.length === 2) (namTruoc ? ngayRef : namRef).current?.focus(); }} />,
+            <Input key="nam" ref={namRef} aria-label={g("hs.nam")} name="ngay-sinh-nam" autoComplete={lich === "duong" ? "bday-year" : "off"} inputMode="numeric" placeholder={g("hs.nam")} value={nam} className="px-2 text-center sm:px-3"
+              onChange={(e) => { const v = chiSo(e.target.value, 4); setNam(v); if (namTruoc && v.length === 4) thangRef.current?.focus(); }} />,
+          ])}
         </div>
         {lich === "am" && (
           <div role="radiogroup" aria-label={g("hs.am_theo")} className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">

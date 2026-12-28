@@ -5,13 +5,15 @@
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useMemo, useState } from "react";
 import { ghi } from "@/lib/do-luong";
+import { D } from "@/components/khung/cau";
+import { localeCua } from "@/lib/dinh-dang";
 import { cn } from "@/lib/utils";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
 import { SachXuaGhi, type KhoiSachGhi } from "@/components/huyen-hoc/SachXuaGhi";
 import { BanDoMat } from "./BanDoMat";
-import { useChuNhanTuong } from "./chu-nhan-tuong";
+import { useChuBanDoMat, useChuNhanTuong } from "./chu-nhan-tuong";
 import { TEN_HINH, type BaoCaoNhanTuong as Bc, type BoVi, type VungMat } from "@/lib/nhan-tuong";
 
 /** TON-1: số đo engine đã trả ở bước đo ảnh (`/api/nhan-tuong/do-mat` → `so_do`), giữ lại để người đọc thấy bài dựa trên số nào. */
@@ -22,7 +24,8 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
   bc: Bc; boVi: Record<string, BoVi>; ten: string; chanTrang?: React.ReactNode; soDo?: SoDoMat | null;
   onMoCauHoiPhu?: () => void; soCauPhiAnhThieu?: number;
 }) {
-  const { t, en } = useChuNhanTuong();
+  const { t, en, ma } = useChuNhanTuong();
+  const chuBd = useChuBanDoMat();
   // EN-ALL GĐ 8: tên hành theo ngôn ngữ (bản Việt: đúng TEN_HINH cũ).
   const hinh = (k: string) => (en ? t(`hanh.${k}`) || k : TEN_HINH[k]);
   const [chon, setChon] = useState<VungMat | null>(null);
@@ -50,7 +53,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
   return (
     <div data-testid="bao-cao-nhan-tuong">
       <div className="glass mb-8 grid gap-5 rounded-2xl p-4 sm:p-6 lg:grid-cols-[18rem_1fr] lg:items-center">
-        <BanDoMat en={en} muc={bc.da_tinh.ban_do} sang={[(viXem ?? namNay)?.vung].filter((x): x is string => Boolean(x)) as VungMat[]} chon={chon} onChon={bam} nhan={nhanVung}
+        <BanDoMat en={en} chu={chuBd} muc={bc.da_tinh.ban_do} sang={[(viXem ?? namNay)?.vung].filter((x): x is string => Boolean(x)) as VungMat[]} chon={chon} onChon={bam} nhan={nhanVung}
           ghiChu={namNay ? (en ? <span>{t("bc.nam_nay")} <b className="text-fg">{namNay.ten_bo_vi}</b>{namNay.nhan_ben} {t("bc.tuoi_mu", { tuoi: String(namNay.tuoi) })}</span>
             : <span>Năm nay nhìn vào <b className="text-fg">{namNay.ten_bo_vi}</b>{namNay.nhan_ben} (tuổi mụ {namNay.tuoi})</span>) : undefined} />
         <div>
@@ -98,7 +101,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
             <div className="mt-2 rounded-lg border border-gold/30 bg-gold/[0.05] px-3 py-2 text-sm" data-testid="bai-ca-luu-nien">
               <p className="text-xs uppercase tracking-wide text-gold">{t("bc.sach_xua")} · {namNay.bai_ca.sach} — {namNay.bai_ca.ten_bai}</p>
               <p className="mt-1 leading-relaxed">{namNay.bai_ca.y}</p>
-              <p lang="zh-Hant" className="mt-1 font-serif text-fg-muted">«{namNay.bai_ca.han}»</p>
+              <p className="mt-1 text-fg-muted"><ChuHan>{`«${namNay.bai_ca.han}»`}</ChuHan></p>
               <p className="mt-1 text-xs text-fg-faint">{t("bc.bai_ca_ghi")}</p>
             </div>
           )}
@@ -122,7 +125,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
                 )}
                 <dl className="mt-2 grid gap-x-4 gap-y-0.5 text-xs text-fg-muted sm:grid-cols-2">
                   {ti.filter(([, v]) => laSo(v)).map(([k, v]) => (
-                    <div key={k}><dt className="inline">{t(k)}</dt><dd className="inline tabular-nums text-fg">{(v as number).toLocaleString(en ? "en-US" : "vi-VN", { maximumFractionDigits: 2 })}</dd></div>
+                    <div key={k}><dt className="inline">{t(k)}</dt><dd className="inline tabular-nums text-fg">{(v as number).toLocaleString(localeCua(ma), { maximumFractionDigits: 2 })}</dd></div>
                   ))}
                 </dl>
                 <p className="mt-2 text-xs text-fg-faint">{t("bc.sd_ghi")}</p>
@@ -203,7 +206,7 @@ export function BaoCaoNhanTuong({ bc, boVi, ten, chanTrang, onMoCauHoiPhu, soCau
           )}
         </div>
       </div>
-      <BaoCaoDoiSongView bc={bc} ten={en ? "face" : ten} nhan={t("bc.nhan")}
+      <BaoCaoDoiSongView bc={bc} ten={en ? D("face") : ten} nhan={t("bc.nhan")}
         hanhDong={<Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {t("bc.in")}</Button>}
         chanTrang={chanTrang} />
       {/* SX-C: câu sách tướng xưa gắn với đúng các nét đã chọn (engine chọn + đã nói giảm; web chỉ hiển thị). */}

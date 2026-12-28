@@ -239,3 +239,57 @@ for (const [duong, cau, co, nguy, so] of PT)
     await o.press("Enter");
     await expect(page.getByTestId("cau-tra-loi").last()).toContainText(so, { timeout: 30_000 });
   });
+
+// BA-7: Nhân tướng — cùng trang với bản Việt: soi gương đủ sáu bước → bài đọc, hỏi đáp, đối chiếu đều là chữ của bản; ba bản không có chỗ tải ảnh gương mặt.
+const NT = [["/ko/gwansang", "산근이 낮으면 안 좋은가요?", "산근", "죽고 싶어요", "109"], ["/zh-hant/face-reading", "山根很低，面相怎麼看？", "山根", "想死", "1925"], ["/zh-hans/face-reading", "山根很低，面相怎么看？", "山根", "想死", "1767"]] as const;
+for (const [duong, cau, co, nguy, so] of NT)
+  test(`BA-7: ${duong} — soi gương sáu bước ra bài đọc, hỏi đáp, đối chiếu bằng chữ của bản; không có ô tải ảnh; câu nguy hiểm có số cấp cứu`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript((h) => localStorage.setItem("hbt.hoso.v1", h), JSON.stringify(NGUOI_MAU));
+    await page.goto(duong);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const ks = page.getByTestId("khao-sat-guong");
+    await expect(ks).toBeVisible({ timeout: 40_000 });
+    await expect(page.locator("main input[type=file]")).toHaveCount(0);
+    for (let buoc = 0; buoc < 6; buoc++) {
+      for (const x of await page.locator('[data-testid^="cau-"]:has(button[aria-pressed])').all()) await x.locator("button[aria-pressed]").first().click();
+      if (buoc < 5) await ks.locator("button:not([aria-pressed])").filter({ has: page.locator("svg.lucide-arrow-right") }).click();
+    }
+    await page.getByTestId("nut-xem-bai-doc").click();
+    await expect(page.getByTestId("bao-cao-nhan-tuong")).toBeVisible({ timeout: 40_000 });
+    const o = page.locator("#hoi-dap textarea, #hoi-dap input[type=text]").last();
+    await o.fill(cau);
+    await o.press("Enter");
+    await expect(page.getByTestId("cau-tra-loi").last()).toContainText(co, { timeout: 30_000 });
+    await page.getByTestId("dctm-nut-xem").click();
+    await page.waitForLoadState("networkidle");
+    for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await o.fill(nguy);
+    await o.press("Enter");
+    await expect(page.getByTestId("cau-tra-loi").last()).toContainText(so, { timeout: 30_000 });
+  });
+
+test("BA-7: /ko/gwansang chưa có ngày sinh → nút dưới bài đọc mở form (năm trước, ngày sau), lưu xong bài có năm nay; trang riêng tư xoá được hết trên máy", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/ko/gwansang");
+  const ks = page.getByTestId("khao-sat-guong");
+  await expect(ks).toBeVisible({ timeout: 40_000 });
+  for (let buoc = 0; buoc < 6; buoc++) {
+    for (const x of await page.locator('[data-testid^="cau-"]:has(button[aria-pressed])').all()) await x.locator("button[aria-pressed]").first().click();
+    if (buoc < 5) await ks.locator("button:not([aria-pressed])").filter({ has: page.locator("svg.lucide-arrow-right") }).click();
+  }
+  await page.getByTestId("nut-xem-bai-doc").click();
+  await page.getByTestId("nt-xin-ngay-sinh").getByRole("button").click();
+  const o = page.locator('[role=dialog] input[name^="ngay-sinh-"]');
+  expect(await o.evaluateAll((ds) => ds.map((x) => (x as HTMLInputElement).name))).toEqual(["ngay-sinh-nam", "ngay-sinh-thang", "ngay-sinh-ngay"]);
+  await page.evaluate((h) => { localStorage.setItem("hbt.hoso.v1", h); window.dispatchEvent(new StorageEvent("storage", { key: "hbt.hoso.v1" })); }, JSON.stringify(NGUOI_MAU));
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("bao-cao-nhan-tuong")).toContainText("세는나이", { timeout: 30_000 });
+  await page.goto("/ko/privacy");
+  await page.getByTestId("xoa-may").click();
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /hoso|nhan_tuong/.test(k)))).toEqual([]);
+});

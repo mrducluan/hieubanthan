@@ -1207,8 +1207,6 @@ def bao_cao(trai_bai: str, la: list[dict], *, cau_hoi: str | None = None, chu_de
     chuong = [tra, *([chuyen] if chuyen else []), _chuong_tong_quan(pt, tb, hop_la), _chuong_tung_la(hop_la, tb), _chuong_dong_chay(pt, tb),
               _chuong_ben_trong(pt, tb), _chuong_thoi_diem(pt, tb, ngay_xem), _chuong_viec(pt, tb, hc, da_noi),
               _chuong_tuong_va_la(pt, tb, _tuoi(nam_sinh, ngay_xem), gioi_tinh, tra_loi_nhan_tuong, bo_dai_dien)]
-    if "/v1/nhan-tuong/" in (ngon_ngu.SO[ngon_ngu.NGUOI_DOC.get()].get("mon_chua_co") or ()):
-        chuong = [c for c in chuong if not (c["ma"] == "tuong_va_la" and c.get("thieu"))]      # chưa có trang soi gương ở ngôn ngữ này → không mời vào ngõ cụt
     thu_tu = kb.thu_tu_chuong()
     chuong.sort(key=lambda c: thu_tu.index(c["ma"]) if c["ma"] in thu_tu else 99)
     cot_loi = []

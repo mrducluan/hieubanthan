@@ -1,0 +1,170 @@
+{
+ "nhan_tuong": {
+  "nguon": {
+   "3d": "880624f2367426",
+   "roi": "513f12f3a949c7"
+  },
+  "loi": {
+   "dien_trach.hep": "b8674ec4374819",
+   "dien_trach.rong_day": "d12d0d88f182ec",
+   "mat_hinh.dai_hep": "3ee99b3fff6602",
+   "mat_hinh.tron_to": "92685e25f92459",
+   "tam_bach.duoi": "c439a872c15805",
+   "tam_bach.tren": "961f6f6c1711dc",
+   "tam_bach.khong": "9cd4c41473f70f",
+   "son_can.cao_lien": "416304179dd84b",
+   "son_can.thap_gay": "5f41820b71662a",
+   "song_mui.go": "9d9805214026cf",
+   "song_mui.thang_cao": "74b73f909c4704",
+   "song_mui.thap": "2d082fe25682ca",
+   "chuan_dau.to_tho": "8f98fe00dc0559",
+   "chuan_dau.tron_day": "0d1aa630160f15",
+   "chuan_dau.nhon_mong": "6ffe01d82c4b6a",
+   "luong_quyen.cao_co_thit": "a1c10786811520",
+   "luong_quyen.thap_phang": "1984cd3f5c1c61",
+   "mieng.moi_day": "2338dd4e6015a3",
+   "mieng.nho_mong": "5f053178e14d03",
+   "cam.vuong_rong": "6b9bc17d35f179",
+   "cam.nhon_lem": "15b4136d9f7ec1",
+   "cam.tron_day": "5d6f7f49e7635d",
+   "long_may.thua_nhat": "bf439b40a0960c",
+   "long_may.thanh_dai": "92e974296a32a4",
+   "long_may.dam_ngan": "86c8f6cd4e37ad",
+   "tran.cao_rong_day": "e5197b0a7a4a52",
+   "tran.lom_giua": "24a0f5694ef6c0",
+   "net_mat.de_gan": "e26007261915e0",
+   "net_mat.buon_met": "cbc7041c6a0ad4",
+   "net_mat.nghiem": "4a783fa939fcfb",
+   "sac_tong.do_ung": "c12aed692b1e3b",
+   "sac_tong.vang_xin": "37c53de28edaa8",
+   "sac_tong.sang_nhuan": "6bd09828e49e23",
+   "le_duong.tham_quang": "a613e38faccf48",
+   "le_duong.day_tuoi": "af68980f532fcb",
+   "moi_sac.hong_nhuan": "3cdd2f2df372c0",
+   "moi_sac.nhat_kho": "858036116487ca",
+   "nep_tran.khong": "a254b33f5418e8",
+   "nep_tran.vai_nep_lien": "14b394b046939e",
+   "nep_tran.nhieu_dut": "15ab7a9f242cab"
+  },
+  "canh_bao": {
+   "sac_ngoai_dai": "c6929e6f3c8b92"
+  },
+  "bridges": {
+   "nguon": "99945a15313594",
+   "tieu_de": "863bbc005286cb",
+   "dong_thuan": "53f00a21a01047",
+   "bo_tro_pha": "dcd1ba3b03990c",
+   "bo_tro": "8bb3edf1bf594c"
+  },
+  "canh_bao_chan_toc": "95f2805fdc2f2e"
+ },
+ "chi_tay": {
+  "go_cung": {
+   "moc_tinh": [
+    null,
+    "407c671ce64c39"
+   ],
+   "tho_tinh": [
+    null,
+    "c91e563c4590a8"
+   ],
+   "thai_duong": [
+    null,
+    "79be0be062800c"
+   ],
+   "thuy_tinh": [
+    null,
+    "8d9cf4cf11195f"
+   ],
+   "kim_tinh": [
+    null,
+    "700caf1b4c8979"
+   ],
+   "hoa_tinh": [
+    null,
+    "f6a1acd5bbc2fa"
+   ],
+   "thai_am": [
+    null,
+    "8e800dadd5a621"
+   ]
+  },
+  "hinh_hoc": {
+   "goc_ngon_cai": {
+    "mo_rong": {
+     "ten": "316cd399209a37",
+     "y": "a273641de00422",
+     "luu_y": "0141a789f8bdcd"
+    },
+    "khep_than_trong": {
+     "ten": "a3d862799dfba1",
+     "y": "4fc73f5bd1ab96",
+     "luu_y": "d5f747a266077c"
+    },
+    "can_bang": {
+     "ten": "75a0a2770f8646",
+     "y": "2a19d58b85d5fd",
+     "luu_y": "709516597c1047"
+    }
+   },
+   "dot_ngon_giua": {
+    "can_bang": {
+     "ten": "b2956379798154",
+     "y": "d2822c1184016f"
+    },
+    "dot_goc_troi": {
+     "ten": "92c39f7fab1749",
+     "y": "e165ddbd1c0ca9"
+    },
+    "dot_giua_troi": {
+     "ten": "9835dc14f5b1cf",
+     "y": "aeff1f9f35c6e9"
+    },
+    "dot_dau_troi": {
+     "ten": "fbf6da9114b68a",
+     "y": "e857c22817b176"
+    },
+    "luu_y": "70ca50f8766527"
+   },
+   "do_khum_long_3d": {
+    "minh_duong_trung": {
+     "ten": "1962e1b97dbba3",
+     "y": "f4b77f569d1ac4",
+     "luu_y": "96501b3701cbeb"
+    },
+    "minh_duong_phang": {
+     "ten": "9a06c09d2c5309",
+     "y": "673d22206a0aaa",
+     "luu_y": "e1fdf57bbab2d7"
+    }
+   }
+  },
+  "truong_phai": [
+   null,
+   null,
+   null,
+   "d12560d7fbfff3"
+  ],
+  "tong_hop": {
+   "dong": "d0a2b8b499a0a6",
+   "tay_nhom": "0c33eb717d0f08",
+   "tay_to_hop": "560d413e901e6c",
+   "can_doi": "8273c7df7ffae6",
+   "ghi_chu": "4141b5843ce49e",
+   "ghi_chu_cv": "1aef288d15ff64",
+   "ghi_chu_khong_cv": "13c38d031e8426"
+  },
+  "so_sanh": {
+   "chuyen_dich": "dc9295ce764d43",
+   "can_xung": "706b0cc001e734",
+   "lech_nhe": "07c3fd0c0c810d",
+   "nhom_mac_dinh": "ebe19780b76e16",
+   "luu_y": "b4b93b1fdd4742",
+   "bang": {
+    "rong_long": "e6d35ed3950233",
+    "ngon_giua": "6766856a2334e0",
+    "tro_ap_ut": "2f36a7f81d21a1"
+   }
+  }
+ }
+}

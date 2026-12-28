@@ -193,6 +193,8 @@ def _josa(m: re.Match[str]) -> str:
 
 def _theo_loi_viet(van_ban: str) -> str:
     nn = ngon_ngu.hien_tai()
+    if nn == "ko":
+        van_ban = gian_phon.doi(van_ban)         # người Hàn đọc chữ Hán lối phồn thể
     if nn.startswith("zh"):
         for mau, thay in _ZH:
             van_ban = mau.sub(thay, van_ban)

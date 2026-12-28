@@ -30,6 +30,8 @@ export const CHU_NHAN_TUONG_UI = {
   "ks.doi_tra_loi": m(K, "Đổi câu trả lời rồi bấm “Xem bài đọc” để đọc lại.", "Change any answer, then press “See the reading” to read again."),
   "ten_ban": m(B, "bạn", "you"),
   "cuoi.hoi": m(B, "Bài đọc này có nét nào bạn chưa từng để ý về mình?", "Did this reading show you anything about yourself you had not noticed?"),
+  "xin.ly_do": m(P, "Thêm ngày giờ sinh để đọc hai chương còn trống: năm nay nhìn vào đâu trên mặt, và dáng mặt đặt cạnh lá số.", "Add your birth date and time to open the two empty chapters: which part of the face to look at this year, and your face shape next to your birth chart."),
+  "xin.nut": m(P, "Thêm ngày giờ sinh", "Add birth date and time"),
   "hoi.chua_co": m(P, "Câu hỏi về từng vùng trên mặt chưa có bản tiếng Anh.", "Questions about a single area of the face are not available in English yet. Your reading covers every area you answered about, and each area has its own page here:"),
 
   // ---------------------------------------------------------------- khảo sát (KhaoSatGuong)

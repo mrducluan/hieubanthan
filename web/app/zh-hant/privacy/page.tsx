@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Lien from "@/components/khung/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DuongDanBan } from "@/components/ban/Chung";
+import { XoaMay } from "@/components/ban/XoaMay";
 import { TD } from "@/lib/ban/zh-hant";
 import { BAN, GOC_ZH, ldDuongDanZh, metaZh } from "@/lib/zh/goc";
 import { vanHanh } from "@/lib/van-hanh";
@@ -16,16 +17,19 @@ export default function Page() {
       <JsonLd data={ldDuongDanZh([{ ten: "隱私說明", duong: D }])} />
       <DuongDanBan td={TD} goc={BAN} cap={[{ ten: "隱私說明", duong: D }]} />
       <h1 className="text-3xl">隱私說明</h1>
-      <h2 className="pt-2 text-xl">排盤用到的資料</h2>
+      <h2 className="pt-2 text-xl">八字、紫微斗數、流年用到的資料</h2>
       <p>出生日期、出生時間、性別、出生地。這些資料送到我們的伺服器計算命盤，算完就丟棄，不寫入資料庫，也不留在你的裝置上。重新整理頁面後，需要再輸入一次。</p>
       <h2 className="pt-2 text-xl">塔羅用到的資料</h2>
       <p>你寫下的問題會送到伺服器，只用來產生這一次的回答，不會儲存。抽到的牌和問題只留在你現在用的裝置上，方便日後回頭看，在塔羅頁面隨時可以刪除。</p>
+      <h2 className="pt-2 text-xl">風水、面相、易經占卦用到的資料</h2>
+      <p>在風水和面相頁面存下的姓名和出生資料，只留在你現在用的裝置上，兩個工具共用。住家方位和平面圖、對著鏡子選的答案、占過的卦，也只留在裝置上。計算結果時會送到伺服器，但不會儲存。我們不收臉部照片。按下面的按鈕，就能把裝置上的紀錄全部刪除。</p>
+      <XoaMay nut="刪除這台裝置上的紀錄" xong="已經全部刪除。" />
       <h2 className="pt-2 text-xl">網站統計</h2>
       <p>我們用 Google Analytics 與 PostHog 了解哪些頁面有人看、有沒有讀完。統計資料不包含你的出生資料。Google Analytics 會使用 Cookie，你可以在瀏覽器設定裡封鎖，網站功能不受影響。</p>
       <h2 className="pt-2 text-xl">伺服器與第三方</h2>
       <p>網站與計算伺服器由雲端服務商代管，資料會傳送到台灣以外的地方處理。我們不出售任何資料。</p>
       <h2 className="pt-2 text-xl">你的權利</h2>
-      <p>因為我們不儲存出生資料，也就沒有檔案可以調閱或刪除。對統計資料有疑問，或想了解更多，請來信。</p>
+      <p>因為伺服器不儲存出生資料，我們這邊沒有檔案可以調閱或刪除。對統計資料有疑問，或想了解更多，請來信。</p>
       {emailDuLieu && <p><a className="underline" href={`mailto:${emailDuLieu}`}>{emailDuLieu}</a></p>}
       <p className="text-sm text-fg-muted">這一頁說明中文版的情形。完整政策請見<Lien href="/en/privacy" hrefLang="en" className="underline">英文版隱私政策</Lien>。</p>
     </article>

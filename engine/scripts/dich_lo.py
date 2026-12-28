@@ -43,6 +43,8 @@ TEP = {
     "phongthuy": ["loi/phongthuy.json", "loi/hoi_phongthuy.json", "phongthuy_doi_song.json", "phongthuy_hoi_gi_kb.json", "phongthuy_do_thi.json", "phongthuy_tam_yeu.json",
                   "phongthuy_tham_thi_trach_van.json", "phongthuy_kb.json", "phongthuy_huyen_khong.json", ("ten_en.json", r"phongthuy\."), ("loi_khuon.json", r"pt\."),
                   ("tu_dien.json", r"muc\.")],
+    # BA-7 (28/12/2026): công cụ Nhân tướng (trang bộ vị, đồ hình của ba bản chưa mở; đo trên ảnh có đủ lời nhưng chưa bật).
+    "nhan_tuong": ["nhan_tuong_kb.json", "loi/nhan_tuong.json", "tuong_menh_doi_chieu_kb.json", "tuong_do_anh_kb.json"],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
