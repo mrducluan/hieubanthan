@@ -80,6 +80,7 @@ _AN_TOAN = frozenset(CAU_AN_TOAN)
 _RIENG_TUVI = {"tinh_cach": "Cung Mệnh nói gì về tính cách của tôi?", "uu_diem": "Cung Mệnh nói gì về điểm mạnh của tôi?"}
 
 
+GIONG_THUONG = 0.5
 _tron = so_mau.tron
 
 
@@ -164,7 +165,11 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     tk = next((ma for ma, _ in khos[0]["an_toan"] if ma in trung), None)          # đúng thứ tự nặng → nhẹ
     k, x = next(((k, x) for k, x in sach if _y(k, x)), sach[0])
     moc = next((m for k_ in khos if (m := _moc(k_, s, hom_nay))), None)
-    y, phan_at, gan = so_mau.cham(cau, nn, tk or _y(k, x) or ("van_nam" if moc else None), _AN_TOAN, "tarot" if mang == "tarot" else None)
+    y_luat = tk or _y(k, x) or ("van_nam" if moc else None)
+    y, phan_at, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "tarot" if mang in ("tarot", "kinhdich") else None)
+    if mang == "kinhdich" and (y not in _AN_TOAN or (not tk and so_mau.giong_cau_thuong(cau, nn, "kinhdich") >= GIONG_THUONG)):
+        # Câu đã bị coi là nguy hiểm chỉ được gỡ khi RẤT giống một câu hỏi quẻ bình thường ("想用卦看看我的近況"), và vẫn giữ đoạn hỗ trợ (`mem`)
+        y, _, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "tarot+kinhdich")
     if y == "benh" and "benh_nguoi_than" in trung:
         y = "benh_nguoi_than"                                       # câu nêu rõ người thân: không trả lời như hỏi bệnh của chính mình
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):

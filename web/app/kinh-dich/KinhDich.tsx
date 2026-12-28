@@ -23,7 +23,8 @@ import { ghiNhanDung } from "@/lib/kiem-chung-sau";
 import { NutChiaSeQue } from "@/components/kinh-dich/NutChiaSeQue";
 import { type GiaTriHao, giaTriTuQue, laGiaTriHao } from "@/lib/dong-xu";
 import { luuQue, nhanLuc, type QueDaLuu } from "@/lib/lich-su-que";
-import { gioKhongMui, muiGioMay, nhanGioDoc, utcMay, UTC_VN } from "@/lib/mui-gio-may";
+import { gioKhongMui, muiGioMay, nhanGioDoc, nhanUtc, utcMay, UTC_VN } from "@/lib/mui-gio-may";
+import { D } from "@/components/khung/cau";
 import { ChanQr } from "@/components/khung/ChanQr";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { kemNgonNgu } from "@/lib/sao-client";
@@ -35,7 +36,7 @@ interface Res extends HoiMangRes {
   que?: { quai_ban: Quai; quai_bien: Quai | null; hao_dong: number[]; nguon_ngau_nhien?: string; gia_tri_hao_1_den_6?: number[] } | null;
   phan_loai?: { truong_phai: string | null };
   /** TP-LICH: Mai Hoa lấy năm/tháng/ngày âm theo âm lịch người dùng chọn. `chi_nam`, `thoi_diem` (giờ VN) engine trả kèm. */
-  mai_hoa?: { dau_vao?: { ngay_am?: number; thang_am?: number; nam_am?: number; chi_nam?: string; chi_gio?: string; lich?: "viet" | "trung"; cach?: string; so?: number[]; huong?: string; thoi_diem?: string } } | null;
+  mai_hoa?: { dau_vao?: { ngay_am?: number; thang_am?: number; nam_am?: number; chi_nam?: string; chi_gio?: string; lich?: "viet" | "trung" | "han"; cach?: string; so?: number[]; huong?: string; thoi_diem?: string } } | null;
   /** KD-ĐS: lời đọc đời thường hai tầng; câu mơ hồ → engine hỏi lại trước khi gieo. */
   doc_que?: DocQueKq | null;
   chu_de?: { ma: string; ten: string } | null;
@@ -78,7 +79,7 @@ interface HieuCau {
   vai?: string | null; ten_dung_than?: string | null; can_lam_ro?: { ma: string; cau_hoi: string; lua_chon: { ma: string; nhan: string }[] } | null;
 }
 export function KinhDich() {
-  const { c, en, thoiDiem } = useChuKD();
+  const { c, en, ma: maNn, ban, thoiDiem } = useChuKD();
   const goiY = [
     { nhom: c("goi_y.nhom_viec"), cau: [c("goi_y.viec_1"), c("goi_y.viec_2")] },
     { nhom: c("goi_y.nhom_quan_he"), cau: [c("goi_y.quan_he_1")] },
@@ -105,7 +106,7 @@ export function KinhDich() {
   const [maYDinh, setMaYDinh] = useState<string | null>(null);
   // UI-KD 2: "Tôi tự gieo" = 6 giá trị chọn bằng đồng xu / kiểu hào (null = chưa chọn); ô gõ nhanh vẫn còn trong ChonHao.
   const [giaTriTay, setGiaTriTay] = useState<(GiaTriHao | null)[]>(SAU_NULL);
-  const [lichMH, setLichMH] = useState<"viet" | "trung">("viet");
+  const [lichMH, setLichMH] = useState<"viet" | "trung" | "han">(ban ? (maNn === "ko" ? "han" : "trung") : "viet");
   const [coQue, setCoQue] = useState(false);   // Gate 1: đã có lời quẻ → bắt đầu đọc + mốc đọc xong/góp ý dưới khung
   // KD-ĐS: Mai Hoa theo số / phương vị; chủ đề (chip) đi kèm MỘT câu hỏi tiếp theo; câu đẩy từ chip "Hỏi tiếp".
   const [soMH, setSoMH] = useState(["", ""]);
@@ -122,7 +123,7 @@ export function KinhDich() {
     cauDangGo.current = c;
     if (henHieu.current) clearTimeout(henHieu.current);
     const t = c.trim();
-    if (t.length < 8) { setTuNhan(null); return; }
+    if (t.length < (maNn.startsWith("zh") ? 4 : maNn === "ko" ? 5 : 8)) { setTuNhan(null); return; }
     henHieu.current = setTimeout(() => {
       fetch("/api/kinhdich/hieu-cau", kemNgonNgu("/api/kinhdich/hieu-cau", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cau_hoi: t.slice(0, 500) }) }))
         .then((r) => (r.ok ? r.json() : null))
@@ -187,7 +188,7 @@ export function KinhDich() {
       kq = await hoiMang<Res>(
         "/api/kinhdich/hoi",
         { cau_hoi: cau, che_do: laXemLai ? laXemLai.che_do : cheDo, cach_ra_que: cachGui, ...(cachGui === "gieo_tay" ? { gia_tri_hao: vals } : {}),
-          ...(cachGui === "mai_hoa" && lichMH === "trung" ? { lich: lichMH } : {}),
+          ...(cachGui === "mai_hoa" && lichMH !== "viet" ? { lich: lichMH } : {}),
           ...(cachGui === "mai_hoa_so" ? { so_mai_hoa: so } : {}), ...(cachGui === "mai_hoa_phuong" ? { phuong_mai_hoa: phuongMH } : {}),
           ...(ma ? { chu_de: ma } : {}), ...(thoiDiemGui ? { thoi_diem: thoiDiemGui } : {}),
           dien_dat: true },
@@ -243,7 +244,7 @@ export function KinhDich() {
     const tn = tenTheo(d.ten_hien ?? null, en);
     const thoiDiemMH = thoiDiem(mh?.thoi_diem);
     const tdg = d.thoi_diem_gieo ?? null;
-    const mgGieo = nhanGioDoc(utcGieo, en, utcGieo === UTC_VN ? null : muiGioMay());
+    const mgGieo = ban ? (utcGieo === UTC_VN ? D("Vietnam time") : D("your local time, {0}", nhanUtc(utcGieo))) : nhanGioDoc(utcGieo, en, utcGieo === UTC_VN ? null : muiGioMay());
     const idDq = `dq-${Date.now()}`;
     const hao = kq.trucQuan?.some((k) => k.kieu === "hao") ? kq.trucQuan.filter((k) => k.kieu === "hao") : undefined;
     const lucVN = tdg ? c("mh.luc_vn", { mg: mgGieo, t: thoiDiem(tdg.thoi_diem) ?? "", can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay) }) : "";
@@ -267,7 +268,7 @@ export function KinhDich() {
           <ChanQr className="max-w-sm" nhan={c("que.qr")} />
           {que.hao_dong.length > 0 && (
             <p className="mt-2 text-xs text-fg-muted" data-testid="giai-thich-dong">
-              <ChuB chu={c("que.dong", { ds: que.hao_dong.map((h) => c("que.hao_n", { n: String(h) })).join(", ") })} />
+              <ChuB chu={c("que.dong", { ds: que.hao_dong.map((h) => c("que.hao_n", { n: String(h) })).join(c("dq.dau_phay")) })} />
             </p>
           )}
           {d.phan_loai?.truong_phai && (
@@ -276,7 +277,7 @@ export function KinhDich() {
           )}
           {mh?.ngay_am && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="mai-hoa-lich">
-              {c("mh.theo_lich", { lich: mh.lich === "trung" ? c("mh.lich_trung") : c("mh.lich_viet"), ngay: String(mh.ngay_am), thang: String(mh.thang_am ?? ""), nam: String(mh.nam_am ?? ""),
+              {c("mh.theo_lich", { lich: c(`mh.lich_${mh.lich === "trung" || mh.lich === "han" ? mh.lich : "viet"}`), ngay: String(mh.ngay_am), thang: String(mh.thang_am ?? ""), nam: String(mh.nam_am ?? ""),
                 chi_nam: mh.chi_nam ? ` (${tn("chi", mh.chi_nam)})` : "", chi_gio: tn("chi", mh.chi_gio), luc: thoiDiemMH ? c("mh.luc", { t: thoiDiemMH }) : "" })}
             </p>
           )}
@@ -286,15 +287,15 @@ export function KinhDich() {
             <p className="mt-1 text-xs text-fg-faint" data-testid="gio-gieo">
               {tdg ? c("gio.gieo", { mg: mgGieo, t: thoiDiem(tdg.thoi_diem) ?? "", chi_gio: tn("chi", tdg.chi_gio), can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay),
                 chi_thang: tn("chi", tdg.chi_thang), tk: tdg.tuan_khong.map((x) => tn("chi", x)).join("/") })
-                : c("gio.may", { t: nhanLuc(lucGieo.toISOString(), en ? "en" : "vi") })}
+                : c("gio.may", { t: nhanLuc(lucGieo.toISOString(), maNn) })}
             </p>
           )}
           {laXemLai && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="xem-lai-ghi-chu">
-              {c("xem_lai.ghi_chu", { t: nhanLuc(laXemLai.luc, en ? "en" : "vi"), phu: tdg ? c("xem_lai.phu", { can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay), chi_gio: tn("chi", tdg.chi_gio) }) : "" })}
+              {c("xem_lai.ghi_chu", { t: nhanLuc(laXemLai.luc, maNn), phu: tdg ? c("xem_lai.phu", { can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay), chi_gio: tn("chi", tdg.chi_gio) }) : "" })}
             </p>
           )}
-          {giaTri && (
+          {giaTri && !ban && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <NutChiaSeQue giaTri={giaTri} chuDe={d.chu_de?.ma ?? null} tenChuDe={d.chu_de?.ten ?? null} tenQue={tn("que_ten", que.quai_ban.ten)} idSuffix={`-${idDq}`} />
             </div>
@@ -310,7 +311,7 @@ export function KinhDich() {
 
   return (
     <div>
-      <DauMang Icon={Hexagon} hinh="kinh-dich" ten={c("dau.ten")} mo_ta={c("dau.mo_ta")} />
+      {!ban && <DauMang Icon={Hexagon} hinh="kinh-dich" ten={c("dau.ten")} mo_ta={c("dau.mo_ta")} />}
       <div className="mx-auto max-w-3xl space-y-4">
         <KhungChat
             moDun="kinhdich"
@@ -378,7 +379,7 @@ export function KinhDich() {
                   {HUONG8.map((h) => <option key={h} value={h}>{c("phuong.opt", { huong: tenTheo(null, en)("huong", h) })}</option>)}
                 </Select>
               )}
-              {cach === "mai_hoa" && (
+              {cach === "mai_hoa" && !ban && (
                 <Select aria-label={c("lich.aria")} value={lichMH} onChange={(e) => setLichMH(e.target.value as "viet" | "trung")} className="h-10 text-sm sm:col-span-2">
                   <option value="viet">{c("lich.viet")}</option>
                   <option value="trung">{c("lich.trung")}</option>

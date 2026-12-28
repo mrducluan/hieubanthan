@@ -20,6 +20,7 @@ from pathlib import Path
 
 import pytest
 
+from tests._kinhdich import theo_cung_que_ban
 from app.calc import kinhdich
 
 GOLDEN = json.loads(
@@ -43,7 +44,7 @@ def test_golden_64_que(so: str) -> None:
 @pytest.mark.parametrize("ca_id", list(GOLDEN["bien_chiem"]))
 def test_golden_bien_chiem(ca_id: str) -> None:
     ca = GOLDEN["bien_chiem"][ca_id]
-    assert kinhdich.khoi_que(ca["gia_tri_hao"]) == ca["expect"]
+    assert kinhdich.khoi_que(ca["gia_tri_hao"]) == theo_cung_que_ban(ca["expect"])
 
 
 def _bits(so: int) -> tuple[int, ...]:

@@ -305,7 +305,8 @@ def phan_tich(que: dict, tg: dict, dung_than: str | None, thoi_diem: dt.datetime
                           "dong": [h["vi_tri"] for h in hao if h["luc_than"] == ten and h["dong"]]}
     ung_ky: list[dict] = []
     if d:
-        nguon = d["vi_tri"] or ([hao[d["phuc_than"]["vi_tri"] - 1]] if d["phuc_than"] else [])
+        # Hai hào dụng thần: «捨其靜爻而用動爻» — có hào động thì ứng kỳ tính theo hào động
+        nguon = [h for h in d["vi_tri"] if h["dong"]] or d["vi_tri"] or ([hao[d["phuc_than"]["vi_tri"] - 1]] if d["phuc_than"] else [])
         for h in nguon:
             ung_ky += _ung_ky_cho_hao(h, tg, tu_ngay)
         seen, gon = set(), []

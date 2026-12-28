@@ -118,3 +118,13 @@ def test_gui_qua_ham_rpc_kem_khoa(monkeypatch):
     assert goi["url"] == "https://x.supabase.co/rest/v1/rpc/ghi_nhat_ky_hoi"
     assert goi["json"] == {"p_bang": "thanso_hoi_nhat_ky", "p_du_lieu": {"cau_hoi_da_loc": "x"}, "p_khoa": "k" * 40}
     assert goi["headers"]["apikey"] == "anon"
+
+
+@pytest.mark.parametrize("nn,cau,ghi", [("vi", "Tôi có nên đổi việc?", True), ("en", "Should I change jobs?", True), ("ko", "이직해도 될까요?", False),
+                                        ("zh-hant", "該換工作嗎？", False), ("zh-hans", "该换工作吗？", False), ("ko", "tarot", False), ("vi", "이직해도 될까요?", False)])
+def test_ba_ban_khong_ghi_cau_hoi(monkeypatch, nn, cau, ghi):
+    """BA-5: trang riêng tư /ko, /zh-hant, /zh-hans hứa không lưu câu hỏi."""
+    from app import ngon_ngu
+    monkeypatch.setattr(nhat_ky, "bat", lambda: True)
+    with ngon_ngu.dung(nn):
+        assert nhat_ky._duoc_ghi(cau) is ghi

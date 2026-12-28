@@ -28,7 +28,9 @@ from enum import Enum
 # 0.1.12 (MASTER-1): bàn Huyền Không thế quái không còn bị gọi nhầm là "Song tinh đáo toạ" khi hai sao đương vận không về toạ.
 # 0.1.13 (EN-AUDIT): "tên gọi" của họ tên phương Tây (tên đứng trước, vd "Daniel James Carter") lấy tiếng ĐẦU thay tiếng cuối
 # → số tên gọi Chaldea và số Tư duy lý trí đổi cho các tên ấy; họ tên Việt không đổi.
-ENGINE_VERSION = "0.1.13"
+# 0.1.14 (BA-5): Kinh Dịch — lục thân quẻ BIẾN an theo cung của quẻ bản (Tăng San Bốc Dịch), trước an theo cung riêng của quẻ
+# biến; hai hào dụng thần mà một hào động thì căn cứ + ứng kỳ đọc hào động («捨其靜爻而用動爻»). Mức không đổi.
+ENGINE_VERSION = "0.1.14"
 
 
 # ---------------------------------------------------------------------------

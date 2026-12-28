@@ -212,5 +212,9 @@
  "tarot.tla.tieu_de_phia_ban": "내 쪽",
  "tarot.tla.phia_ban_chu_y": "{viec}에서 카드가 보여 주는 것은 내가 이미 가진 것과 조심할 곳이에요.",
  "ts.cyn.nam_la": "{n}년은 {y}",
- "tarot.can_cu.nt_phu": "골든던: {ntp}, {thoth}."
+ "tarot.can_cu.nt_phu": "골든던: {ntp}, {thoth}.",
+ "kd.sach_xua.ve": "‘{chuong}’ 장 — 책은 이런 질문을 이렇게 읽어요",
+ "kd.sach_xua.ve_lech": "내 괘를 두고 두 책의 말이 갈려요",
+ "kd.sach_xua.ve_khop": "내 괘를 두고 두 책이 같은 말을 해요",
+ "kd.sach_xua.ve_que": "바로 이 괘를 두고 책에서 하는 말"
 }

@@ -6,7 +6,7 @@ import { dauNguoiGoi } from "@/lib/proxy";
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
-const Input = z.object({ cau_hoi: z.string().min(3).max(500) }).strict();
+const Input = z.object({ cau_hoi: z.string().trim().min(2).max(500) }).strict();
 
 export async function POST(req: Request): Promise<NextResponse> {
   const parsed = Input.safeParse(await req.json().catch(() => null));

@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from tests._kinhdich import theo_cung_que_ban
 from app.main import app
 
 client = TestClient(app)
@@ -31,7 +32,7 @@ def test_gieo_tay_khop_golden(ca_id: str) -> None:
     r = client.post(URL, json={**BASE, "gia_tri_hao": ca["gia_tri_hao"]})
     assert r.status_code == 200, r.text
     d = r.json()
-    for k, v in ca["expect"].items():
+    for k, v in theo_cung_que_ban(ca["expect"]).items():
         assert d[k] == v, k
     assert d["meta"]["nguon_ngau_nhien"] == "gieo tay (người dùng nhập)"
     assert d["engine_version"]

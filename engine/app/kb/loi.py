@@ -86,6 +86,17 @@ def tach_cau(van: str) -> list[str]:
     return re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*" if ngon_ngu.hien_tai().startswith("zh") else r"(?<=[.!?])\s+", van)
 
 
+def bo_cham(s: str | None) -> str:
+    """Bỏ dấu chấm cuối (cả "。") trước khi ghép vào giữa câu khác."""
+    return (s or "").strip().rstrip(".。")
+
+
+def cham(s: str | None) -> str:
+    """Thêm dấu chấm cuối khi câu chưa có dấu kết (kể cả dấu toàn góc)."""
+    s = s or ""
+    return s if not s or s[-1] in ".!?。！？…" else s + "."
+
+
 def xoa_nho() -> None:
     _NHO.clear()
 

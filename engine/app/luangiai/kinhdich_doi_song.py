@@ -22,7 +22,7 @@ from app.luangiai import doi_song_khuon as kh
 from app.luangiai import kinhdich_hien as kd_hien
 from app.kb import kinhdich_kb as kbq
 from app.kb import ten as _tn
-from app.kb.loi import L
+from app.kb.loi import L, bo_cham, cham
 from app import ngon_ngu
 
 LV_TEN = {"cong_viec": "công việc", "tinh_cam": "tình cảm", "gia_dinh": "gia đình", "tien_bac": "tiền bạc",
@@ -30,6 +30,10 @@ LV_TEN = {"cong_viec": "công việc", "tinh_cam": "tình cảm", "gia_dinh": "g
 QUAN_HE_TEN = {"dung_sinh_the": "hoàn cảnh đỡ bạn", "the_khac_dung": "bạn nắm được việc, nhưng tốn công",
                "ty_hoa": "hai bên ngang nhau, thuận theo nhịp", "the_sinh_dung": "bạn phải bỏ ra nhiều",
                "dung_khac_the": "hoàn cảnh đang ép bạn"}
+
+
+# Quẻ mà lời cả quẻ nói về cảnh khó (Truân, Bĩ, Bác, Đại Quá, Khảm, Minh Di, Khuê, Kiển, Khốn)
+QUE_KHO = frozenset((3, 12, 23, 28, 29, 36, 38, 39, 47))
 
 
 def lv_ten(k: str) -> str:
@@ -171,12 +175,12 @@ def hieu_don_gian(so_king_wen: int) -> str | None:
 def _tach_hdg(hdg: str | None) -> tuple[str | None, str | None]:
     """"như tập hợp mọi người…: cùng lòng thì làm được việc lớn." → ("như tập hợp mọi người…", "Cùng lòng thì làm được
     việc lớn."). Không có ":" → (hdg, None)."""
-    if not hdg or ":" not in hdg:
+    if not hdg or not re.search("[:：]", hdg):
         return hdg, None
-    canh, bai = (x.strip() for x in hdg.split(":", 1))
-    if len(bai) < 12:
+    canh, bai = (x.strip() for x in re.split("[:：]", hdg, maxsplit=1))
+    if len(bai) < (6 if ngon_ngu.hien_tai().startswith("zh") else 12):
         return hdg, None
-    return canh.rstrip(" ,;"), bai[0].upper() + bai[1:]
+    return canh.rstrip(" ,;，；"), bai[0].upper() + bai[1:]
 
 
 _DIEM = {"vượng": 1, "bình": 0, "suy": -1}
@@ -263,8 +267,8 @@ def _nom_na(s: str | None) -> str | None:
 
 def _than(s: str) -> str:
     """Phần thân để so lặp: bỏ tiền tố "Nhãn:" đầu câu, chữ thường, bỏ dấu câu / khoảng trắng thừa."""
-    s = re.sub(r"^[^:]{1,60}:\s*", "", s or "")
-    return re.sub(r"[\s.,;:!?—–-]+", " ", s.lower()).strip()
+    s = re.sub(r"^[^:：]{1,60}[:：]\s*", "", s or "")
+    return re.sub(r"[\s.,;:!?—–。，；：！？、-]+", " ", s.lower()).strip()
 
 
 def _bo_doan_lap(doan: list[str], da_noi: list[str], thay_dau: str) -> list[str]:
@@ -287,7 +291,7 @@ def _bo_doan_lap(doan: list[str], da_noi: list[str], thay_dau: str) -> list[str]
 def _hop(loai: str, tieu_de: str, noi_dung: str, huong_xu_ly: str | None = None) -> dict:
     h = {"loai": loai, "tieu_de": tieu_de, "noi_dung": noi_dung.strip()}
     if huong_xu_ly:
-        h["huong_xu_ly"] = huong_xu_ly.strip()
+        h["huong_xu_ly"] = cham(huong_xu_ly.strip())
     return h
 
 
@@ -298,7 +302,7 @@ def _goc_nhin_nghia_ly(que: dict, goi: dict, lv: str | None) -> dict:
     ban = que["quai_ban"]
     q = kbq.que(ban["so_king_wen"]) or {}
     dong = que["hao_dong"]
-    can_cu = [L("kd.nl.que_ban", "Quẻ bản {que}", que=tq(ban["ten"])) + f" {q.get('ten_han', '')}".rstrip()
+    can_cu = [L("kd.nl.que_ban", "Quẻ bản {que}", que=tq(ban["ten"])) + ("" if (q.get("ten_han") or "") in tq(ban["ten"]) else f" {q['ten_han']}")
               + (L("kd.nl.hao_dong", ", hào động {ds}", ds=", ".join(map(str, dong))) if dong else L("kd.nl.khong_dong", ", không hào động"))
               + (L("kd.nl.que_bien", ", quẻ biến {que}", que=tq(que["quai_bien"]["ten"])) if que.get("quai_bien") else "") + "."]
     if chu:
@@ -337,7 +341,7 @@ def _goc_nhin_luc_hao(pt: dict | None, que: dict | None = None, chu_de: str | No
     if d:
         vt = d.get("vi_tri") or []
         if vt:
-            h = vt[0]
+            h = next((x for x in vt if x.get("dong")), vt[0])      # «用神兩現…捨其靜爻而用動爻» — đúng hào mà `muc_luc_hao` chấm
             can_cu.append(L("kd.lh.dung_than", "Dụng thần {dt} ở hào {vt} ({chi} {hanh}), lục thú {thu}; nguyệt lệnh: {nl}, nhật thần: {nt}.",
                             dt=lt(d["ten"]), vt=h["vi_tri"], chi=c(h["dia_chi"]), hanh=_tn.ten("hanh", h["ngu_hanh"]),
                             thu=_tn.ten("luc_thu", h["luc_thu"]), nl=_tn.ten("vuong_suy", h["nguyet_lenh"]),
@@ -349,10 +353,10 @@ def _goc_nhin_luc_hao(pt: dict | None, que: dict | None = None, chu_de: str | No
         for vai, nhan in (("nguyen_than", "Nguyên thần"), ("ky_than", "Kỵ thần"), ("cuu_than", "Cừu thần")):
             x = d.get(vai)
             if x:
-                can_cu.append(L("kd.lh.vai_hao", "{nhan} {ten}: hào {vt}", nhan=L(f"kd.lh.{vai}", nhan), ten=lt(x["ten"]),
-                                vt=", ".join(map(str, x["vi_tri"])) or "—")
+                can_cu.append((L("kd.lh.vai_hao", "{nhan} {ten}: hào {vt}", nhan=L(f"kd.lh.{vai}", nhan), ten=lt(x["ten"]), vt=", ".join(map(str, x["vi_tri"])))
+                               if x["vi_tri"] else L("kd.lh.vai_hao_an", "{nhan} {ten}: hào —", nhan=L(f"kd.lh.{vai}", nhan), ten=lt(x["ten"])))
                               + (L("kd.lh.dong", ", động {ds}", ds=", ".join(map(str, x["dong"]))) if x["dong"] else "") + ".")
-    can_cu += [s[0].upper() + s[1:] + "." for s in ly if s and not s.endswith(".")]
+    can_cu += [cham(s[0].upper() + s[1:]) for s in ly if s and not s.endswith(".")]
     ra = {"muc": muc, "nhan": kb.nhan_muc(muc), "dung_than": d.get("ten") if d else None, "phuc": bool(d.get("phuc")) if d else None,
           "luc_thu": pt["luc_thu"], "hao": pt["hao"], "ung_ky": kd_hien.ung_ky(pt.get("ung_ky", [])), "ly_do": ly, "can_cu": can_cu,
           "tom_tat": (ly[0][0].upper() + ly[0][1:]) if ly else ""}
@@ -446,27 +450,29 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
     if muc == "thuan":
         # KD-V3: đọc theo Lục Hào / Mai Hoa thì "điểm có lợi" là thế của việc lúc hỏi (lý do riêng), không phải bài học chung
         # lý do đã nằm trong câu kết luận ngay trên → hộp mang bài học của quẻ thay vì chép lại
-        nd = (tl["ly_do"][0].upper() + tl["ly_do"][1:] + ".") if chinh != "nghia_ly" and tl.get("ly_do") \
+        if ban["so_king_wen"] in QUE_KHO and (chu or {}).get("vi_tri") and chu.get("y"):
+            bai = chu["y"]                       # quẻ nói cảnh khó mà việc thuận nhờ hào làm chủ → "điểm có lợi" là ý của hào ấy
+        nd = cham(tl["ly_do"][0].upper() + tl["ly_do"][1:]) if chinh != "nghia_ly" and tl.get("ly_do") \
             and _than(tl["ly_do"]) not in _than(ket_luan) else (bai or _nom_na(hdg) or gn["nghia_ly"]["tom_tat"])
         hop.append(_hop("diem_manh", L("kd.hop.diem_manh", "Điểm đang có lợi"), nd))
-    elif manh:
+    elif manh and not any(gn.get(g) and gn[g]["muc"] == "can_chu_dong" for g in ("mai_hoa", "luc_hao")):      # hai cách xem thời điểm ngược nhau thì không nói "đang có lực đỡ"
         hop.append(_hop("diem_manh", L("kd.hop.diem_manh", "Điểm đang có lợi"), kb.mau("luc_do") or ""))
     if tl.get("nguoi_kia"):
         nk = tl["nguoi_kia"]
         tieu_de = L("kd.hop.phia", "Phía {nguoi}", nguoi=nk["nguoi"]) if tl.get("vai") != "toi" and nk.get("nguoi") else kbt.mau("tieu_de_nguoi_kia")
         loai_nk = {"co": "diem_manh", "chua": "luu_y", "chua_voi": "luu_y"}.get(tl["nghieng"], "loi_khuyen")
-        hop.append({**_hop(loai_nk, tieu_de, nk["loi"] + ".", (tl.get("nen") or "").capitalize() if loai_nk == "luu_y" else None),
+        hop.append({**_hop(loai_nk, tieu_de, cham(nk["loi"]), (tl.get("nen") or "").capitalize() if loai_nk == "luu_y" else None),
                     "_ma": ("nguoi_kia", nk["ma"].replace(".", "_"))})
     tranh = (cd.get("hanh_dong") or {}).get("can_chu_dong") or []
     luu_y = q.get("mat_toi", "")
     if tl.get("vap"):                            # KD-V3: chỗ dễ vấp theo xu hướng của hào làm chủ, rồi mới tới mặt tối của quẻ
-        luu_y = (tl["vap"][0].upper() + tl["vap"][1:] + ". " + luu_y).strip()
+        luu_y = (tl["vap"][0].upper() + bo_cham(tl["vap"][1:]) + ". " + luu_y).strip()
     if ma == "suc_khoe":
         luu_y = (luu_y + " " + (kb.mau("suc_khoe") or "")).strip()
     if luu_y:
         hop.append(_hop("luu_y", L("kd.hop.de_vap", "Điều dễ vấp"), luu_y, tranh[0] if tranh else None))
     for g in tl.get("can_go") or []:
-        hop.append({**_hop("luu_y", kbt.mau("tieu_de_can_go"), g["loi"] + ".", (tl.get("nen") or "").capitalize() or None),
+        hop.append({**_hop("luu_y", kbt.mau("tieu_de_can_go"), cham(g["loi"]), (tl.get("nen") or "").capitalize() or None),
                     "_ma": ("can_go", g["ma"])})
     lk = q.get("loi_khuyen", "")
     if lv and q.get("linh_vuc", {}).get(lv):
@@ -499,7 +505,7 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
     doan = []
     nn = _nom_na(qv.get("nom_na"))
     if muc == "thuan" and bai:                   # bài học đã nằm trong hộp "Điểm đang có lợi"
-        nn = _nom_na(canh) + "."
+        nn = cham(_nom_na(canh))
     doan.append((L("kd.doan.que_han", "Quẻ {que} ({han})", que=tq(ban["ten"]), han=q["ten_han"]) if q.get("ten_han")
                  else L("kd.doan.que", "Quẻ {que}", que=tq(ban["ten"]))) + ". " + (nn or q.get("y_chinh", "")))
     c_chu = ktl.chu_loi(que)
@@ -514,10 +520,10 @@ def doc_que(que: dict, pl: dict, goi: dict, *, mai_hoa: dict | None = None, luc_
     if tcq:
         doan.append(L("kd.doan.the_chung", "Thế chung của quẻ: ") + " ".join(tcq["loi"]))
     if gn["mai_hoa"] and chinh != "mai_hoa":
-        doan.append(L("kd.doan.the_dung", "Nhìn theo thể–dụng: {y}.", y=gn["mai_hoa"]["tom_tat"]))
+        doan.append(L("kd.doan.the_dung", "Nhìn theo thể–dụng: {y}.", y=bo_cham(gn["mai_hoa"]["tom_tat"])))
     if gn["luc_hao"] and gn["luc_hao"].get("dung_than") and chinh != "luc_hao" and gn["luc_hao"]["ly_do"]:
         y0 = gn["luc_hao"]["ly_do"][0]           # EN-ALL GĐ 6: bản dịch bỏ dấu chấm đôi ("…xuất hiện..") — bản Việt giữ nguyên
-        doan.append(L("kd.doan.hao_dd", "Nhìn theo hào đại diện cho việc: {y}.", y=y0 if ngon_ngu.la_viet() else y0.rstrip(".")))
+        doan.append(L("kd.doan.hao_dd", "Nhìn theo hào đại diện cho việc: {y}.", y=y0 if ngon_ngu.la_viet() else bo_cham(y0)))
     if tl.get("khac_chieu"):                     # KD-V3: hai cách đọc khác chiều → nói rõ, không chọn bên
         doan.append(kbt.mau("hai_cach_khac"))
     doan = _bo_doan_lap(doan, [ket_luan] + [h["noi_dung"] for h in hop], q.get("y_chinh", ""))
@@ -583,7 +589,8 @@ def _dich_lam(que: dict) -> dict | None:
     b = kinhdich_dich_lam.bai(ban["so_king_wen"], bien.get("so_king_wen"))
     if not b:
         return None
-    return {**b, "tu": f"{tq(ban['ten'])} ({b['tu']})", "den": f"{tq((bien or ban)['ten'])} ({b['den']})"}
+    ghi = lambda ten, han: ten if han in ten else f"{ten} ({han})"          # noqa: E731 — tên bản tiếng Hoa đã là chữ Hán
+    return {**b, "tu": ghi(tq(ban["ten"]), b["tu"]), "den": ghi(tq((bien or ban)["ten"]), b["den"])}
 
 
 def danh_sach_chu_de() -> list[dict]:

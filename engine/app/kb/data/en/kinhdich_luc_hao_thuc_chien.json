@@ -105,6 +105,20 @@
       "ung_ky": "Weigh it against how strong the line is by month and day.",
       "sach_ghi": {
         "nguon": "Zeng Shan Bu Yi, annotated (Part 5)"
+      },
+      "theo_loai": {
+        "tu_ton": {
+          "ten": "Your Own Line Carries Ease (Offspring)",
+          "nghia_doi_thuong": "Your own line carries Offspring: you are fairly at ease here. That suits matters that need calm more than matters that need you to carry a heavy load.",
+          "mat_tich_cuc": "When you ask about safety, travel or easing a worry, a strong Offspring line at Self is a settled sign, with few surprises.",
+          "mat_tieu_cuc_can_chu_y": "Do not get careless because you feel relaxed: what you agreed to still needs every step done."
+        },
+        "quan_quy": {
+          "ten": "Your Own Line Carries Pressure (Officer)",
+          "nghia_doi_thuong": "Your own line carries the Officer: you are holding a lot of responsibility and pressure in this matter.",
+          "mat_tich_cuc": "When you ask about a job or a promotion, a strong Officer line at Self is a good sign: the position is tied to you.",
+          "mat_tieu_cuc_can_chu_y": "There is still worry on your side and parts that are hard to foresee. Prepare carefully, or think about pausing if things are unclear."
+        }
       }
     },
     "dung_nguyen_ky_cuu": {
@@ -121,19 +135,21 @@
   "luc_than_thuc_chien": {
     "Quan Quỷ": {
       "nghia_doi_thuong": "This line stands for the job, a position, authority and the pressure that comes with it, or the husband or boyfriend in a relationship question.",
-      "mat_tich_cuc": "When you ask about a job, a promotion or a man in your life, a strong Officer line that supports your own line (Self) shows recognition and someone who takes responsibility.",
+      "mat_tich_cuc": "When you ask about a job or a promotion, a strong Officer line that supports your own line (Self) shows standing and recognition from people above you.",
       "mat_tieu_cuc_can_chu_y": "The Officer line also stands for pressure and legal trouble. If it is moving against your own line, go over the risks again and leave room in your schedule.",
       "sach_ghi": {
         "nguon": "Zeng Shan Bu Yi, annotated (Part 7) & Six Lines: Classified Prediction Notes (Part 5)"
-      }
+      },
+      "mat_tich_cuc_nguoi": "When you ask about a husband or boyfriend, a strong Officer line that supports your own line (Self) shows someone who takes responsibility in the relationship."
     },
     "Thê Tài": {
       "nghia_doi_thuong": "This line stands for money, income, a debt to collect, or the wife or girlfriend in a relationship question.",
-      "mat_tich_cuc": "When you ask about money or business, a strong Wealth line that is fed by a moving Offspring line and supports your own line (Self) shows real income.",
+      "mat_tich_cuc": "When you ask about money, business or pay, a strong Wealth line that is fed by a moving Offspring line and supports your own line (Self) shows real income.",
       "mat_tieu_cuc_can_chu_y": "When you ask about exams or paperwork, a strong, moving Wealth line works against the Parent line. Expect distractions or costs you did not plan for.",
       "sach_ghi": {
         "nguon": "Six Lines: Classified Prediction Notes (Part 2 & Part 4)"
-      }
+      },
+      "mat_tich_cuc_nguoi": "When you ask about a wife or girlfriend, a strong Wealth line that supports your own line (Self) shows her leaning toward you."
     },
     "Phụ Mẫu": {
       "nghia_doi_thuong": "This line stands for documents, contracts, diplomas, a house or vehicle, and the protection of parents or elders.",

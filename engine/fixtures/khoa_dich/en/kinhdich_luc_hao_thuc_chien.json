@@ -104,6 +104,20 @@
    "ung_ky": "193e64b33507a6",
    "sach_ghi": {
     "nguon": "c9da1497068b81"
+   },
+   "theo_loai": {
+    "tu_ton": {
+     "ten": "4c46cb2982de16",
+     "nghia_doi_thuong": "4d2ac91e58e1e9",
+     "mat_tich_cuc": "481a827d5e735c",
+     "mat_tieu_cuc_can_chu_y": "d16526bb051bb8"
+    },
+    "quan_quy": {
+     "ten": "30982e345707eb",
+     "nghia_doi_thuong": "ae41211154afd8",
+     "mat_tich_cuc": "6539ab8a23fae8",
+     "mat_tieu_cuc_can_chu_y": "bd8051c35679c7"
+    }
    }
   },
   "dung_nguyen_ky_cuu": {
@@ -120,19 +134,21 @@
  "luc_than_thuc_chien": {
   "Quan Quỷ": {
    "nghia_doi_thuong": "5fac52192976e9",
-   "mat_tich_cuc": "e1fb07700c2d4b",
+   "mat_tich_cuc": "3cdbd900416191",
    "mat_tieu_cuc_can_chu_y": "7da8074097d671",
    "sach_ghi": {
     "nguon": "dce992b8f81da2"
-   }
+   },
+   "mat_tich_cuc_nguoi": "6cd3c5547c05ab"
   },
   "Thê Tài": {
    "nghia_doi_thuong": "8cec8ced20344e",
-   "mat_tich_cuc": "aea08f63e2354d",
+   "mat_tich_cuc": "c29c81379598dd",
    "mat_tieu_cuc_can_chu_y": "af3208578bae5b",
    "sach_ghi": {
     "nguon": "f17d6903b47d92"
-   }
+   },
+   "mat_tich_cuc_nguoi": "9415a238f2c895"
   },
   "Phụ Mẫu": {
    "nghia_doi_thuong": "2de52d925fb69b",

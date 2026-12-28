@@ -153,5 +153,6 @@
  "kd.tl.can_go.hoa_tiet": "{ten} is moving but turns into a draining pattern: the strength behind this is being used up bit by bit, so save your energy, finish one part at a time, and do not spread yourself thin",
  "kd.td.hao_chu_bien": "The leading line sits in the resulting hexagram. It is {vt}.",
  "kd.td.dung": "All six lines are changing, so the whole matter is turning over. Look at the overall direction rather than a single moment.",
- "kd.td.loi_que": "The leading text belongs to the whole hexagram, not to a single line. Look at the overall direction of the matter rather than a single moment."
+ "kd.td.loi_que": "The leading text belongs to the whole hexagram, not to a single line. Look at the overall direction of the matter rather than a single moment.",
+ "kd.lh.vai_hao_an": "{nhan} ({ten}): not showing in the hexagram"
 }

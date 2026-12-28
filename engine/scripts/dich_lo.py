@@ -36,6 +36,9 @@ TEP = {
                   ("loi/phongthuy.json", r"pt\.(thang_ten|ngay|lx|sao|huong|phuong)")],
     # BA-4 (28/12/2026)
     "ky_mon": ["ky_mon_kb.json", "chuyen_nghia_kb.json", "loi/ky_mon.json", ("ten_en.json", r"ky_mon\.")],
+    # BA-5 (28/12/2026): công cụ gieo quẻ (trang 64 quẻ của ba bản chưa mở nên `bo_sung_que` không vào).
+    "kinhdich": [("loi/kinhdich.json", r"(?!trang_kd)"), "loi/hoi_kinhdich.json", "kinhdich_doi_song.json", "kinhdich_tra_loi.json", "kinhdich_luc_hao_thuc_chien.json",
+                 ("kinhdich_kb.json", r"."), "kinhdich_hao.json", ("ten_en.json", r"kinhdich\."), ("loi_khuon.json", r"kd\."), ("tu_dien.json", r"muc\.")],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
@@ -61,7 +64,7 @@ def la_cau_hoi(t: str, d) -> bool:
 def la(goc, phu, d=()):  # (đường, câu Việt | None, câu Anh)
     if isinstance(phu, dict):
         for k, v in phu.items():
-            if k in KHONG_DICH or k == "_ghi_chu_en" or (k == "ma" and isinstance(v, str)):      # "ma" còn là mã sao Thiên Mã / Đinh Mã: khi ấy là một mục
+            if (k in KHONG_DICH and not isinstance(v, dict)) or k == "_ghi_chu_en" or (k == "ma" and isinstance(v, str)):      # "ma" còn là mã sao Thiên Mã / Đinh Mã: khi ấy là một mục
                 continue
             yield from la(goc.get(k) if isinstance(goc, dict) else None, v, (*d, k))
     elif isinstance(phu, list):
@@ -82,9 +85,9 @@ def nguon(mang: str):
                 continue
             if not mau and t in BO and str(d[0]).startswith(BO[t] or ("\0",)):
                 continue
-            if t == "kinhdich_kb.json" and (d[0] != "mau" or d[1] not in ("an_toan", "tu_choi", "dan_huong", "chia_buon")):
+            if t == "kinhdich_kb.json" and not mau and (d[0] != "mau" or d[1] not in ("an_toan", "tu_choi", "dan_huong", "chia_buon")):
                 continue
-            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in MO_DUN_TU_DIEN:
+            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in (MO_DUN_TU_DIEN if mang != "kinhdich" else {"kinhdich"}):
                 continue
             yield t, d, v, e
 

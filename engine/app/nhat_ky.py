@@ -118,8 +118,17 @@ def _gui(bang: str, du_lieu: dict) -> None:
         pass
 
 
+_CHU_HAN_HAN = re.compile(r"[\u3400-\u9fff\uac00-\ud7af]")
+
+
+def _duoc_ghi(cau_hoi: str) -> bool:
+    """Trang riêng tư của ba bản chữ Hán / Hàn hứa KHÔNG lưu câu hỏi (và bộ lọc tên, ngày ở đây chỉ hiểu tiếng Việt) → không ghi."""
+    from app import ngon_ngu  # noqa: PLC0415
+    return bat() and ngon_ngu.hien_tai() in ("vi", "en") and not _CHU_HAN_HAN.search(cau_hoi or "")
+
+
 def ghi(cau_hoi: str, kq: dict) -> None:
-    if bat():
+    if _duoc_ghi(cau_hoi):
         _gui("thanso_hoi_nhat_ky", ban_ghi(cau_hoi, kq))
 
 
@@ -162,5 +171,5 @@ def ban_ghi_huyenhoc(mo_dun: str, cau_hoi: str, kq: dict, co_du_lieu_sinh: bool)
 
 
 def ghi_huyenhoc(mo_dun: str, cau_hoi: str, kq: dict, co_du_lieu_sinh: bool) -> None:
-    if bat():
+    if _duoc_ghi(cau_hoi):
         _gui("huyenhoc_hoi_nhat_ky", ban_ghi_huyenhoc(mo_dun, cau_hoi, kq, co_du_lieu_sinh))

@@ -37,11 +37,24 @@ def tron(s: str) -> str:
     return "".join(c for c in s if unicodedata.category(c)[0] in "LN")
 
 
+def _cau_thuong(them: str, ho: str) -> list[str]:
+    """Câu bình thường của các mảng `them` (nối bằng "+")."""
+    ra: list[str] = []
+    for t in them.split("+"):
+        x = json.loads((THU_MUC / f"{t}_{ho}.json").read_text(encoding="utf-8"))
+        ra += [c for ds in x["mau"].values() for c in ds] if "mau" in x else [r[0] for r in x["cau"]]
+    return ra
+
+
 class _Kho:
-    def __init__(self, ho: str, them: str | None = None):
+    def __init__(self, ho: str, them: str | None = None, cot: int = 0):
         d = json.loads((THU_MUC / f"{ho}.json").read_text(encoding="utf-8"))
+        if cot:              # kho nhiều nhãn: mỗi dòng [câu, nhãn 1, nhãn 2…], lấy nhãn ở cột `cot`
+            d["mau"] = collections.defaultdict(list)
+            for x in d["cau"]:
+                d["mau"][x[cot]].append(x[0])
         if them:             # câu bình thường của một mảng (vd Tarot) đứng cạnh kho chung: giảm chặn oan câu quen của mảng ấy
-            d["mau"][THUONG] = [c for ds in json.loads((THU_MUC / f"{them}_{ho}.json").read_text(encoding="utf-8"))["mau"].values() for c in ds]
+            d["mau"][THUONG] = _cau_thuong(them, ho)
         g = d.get("gian")
         self.gian = str.maketrans(g[0], g[1]) if g else None      # hai lối chữ Hán về một lối trước khi so
         self.vd: list[tuple[frozenset, str]] = [(self.dac_trung(c), y) for y, ds in d["mau"].items() for c in ds]
@@ -87,9 +100,28 @@ class _Kho:
         return {y: v / z for y, v in e.items()}
 
 
-@functools.lru_cache(maxsize=8)
-def _kho(ho: str, them: str | None = None) -> _Kho:
-    return _Kho(ho, them)
+@functools.lru_cache(maxsize=16)
+def _kho(ho: str, them: str | None = None, cot: int = 0) -> _Kho:
+    return _Kho(ho, them, cot)
+
+
+def giong_cau_thuong(cau: str, nn: str, mang: str) -> float:
+    """Độ giống câu hỏi bình thường gần nhất trong kho câu mẫu của một mảng (0..1)."""
+    k = _kho(f"{mang}_{HO[nn]}", None, 1)
+    return k.giong(k.dac_trung(cau))[1]
+
+
+def chon(k: _Kho, cau: str, luat: str | None, w_luat: float, w_giong: float = W_GIONG, w_tan_suat: float = W_TAN_SUAT, bo: frozenset[str] = frozenset()) -> tuple[str, float]:
+    """(nhãn thắng, độ giống câu mẫu gần nhất): độ giống + tần suất cụm chữ + phiếu của luật từ khoá."""
+    f = k.dac_trung(cau)
+    g, gan = k.giong(f)
+    p: dict[str, float] = collections.defaultdict(float, {y: w_tan_suat * v for y, v in k.tan_suat(f).items()})
+    z = sum(g.values()) or 1.0
+    for y, v in g.items():
+        p[y] += w_giong * v / z
+    if luat:
+        p[luat] += w_luat
+    return max(sorted(y for y in p if y not in bo), key=p.get), gan
 
 
 def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str], them: str | None = None) -> tuple[str | None, float, float]:
