@@ -1,0 +1,90 @@
+{
+ "_trang_thai": "bien_tap",
+ "cung_hoang_dao": {
+  "bach_duong": {
+   "ten": "牡羊座"
+  },
+  "kim_nguu": {
+   "ten": "金牛座"
+  },
+  "song_tu": {
+   "ten": "雙子座"
+  },
+  "cu_giai": {
+   "ten": "巨蟹座"
+  },
+  "su_tu": {
+   "ten": "獅子座"
+  },
+  "xu_nu": {
+   "ten": "處女座"
+  },
+  "thien_binh": {
+   "ten": "天秤座"
+  },
+  "bo_cap": {
+   "ten": "天蠍座"
+  },
+  "nhan_ma": {
+   "ten": "射手座"
+  },
+  "ma_ket": {
+   "ten": "摩羯座"
+  },
+  "bao_binh": {
+   "ten": "水瓶座"
+  },
+  "song_ngu": {
+   "ten": "雙魚座"
+  }
+ },
+ "hanh_tinh": {
+  "mat_troi": {
+   "ten": "太陽"
+  },
+  "mat_trang": {
+   "ten": "月亮"
+  },
+  "thuy_tinh": {
+   "ten": "水星"
+  },
+  "kim_tinh": {
+   "ten": "金星"
+  },
+  "hoa_tinh": {
+   "ten": "火星"
+  },
+  "moc_tinh": {
+   "ten": "木星"
+  },
+  "tho_tinh": {
+   "ten": "土星"
+  },
+  "thien_vuong": {
+   "ten": "天王星"
+  },
+  "hai_vuong": {
+   "ten": "海王星"
+  },
+  "diem_vuong": {
+   "ten": "冥王星"
+  },
+  "la_hau": {
+   "ten": "北交點"
+  },
+  "ke_do": {
+   "ten": "南交點"
+  },
+  "chiron": {
+   "ten": "凱龍星"
+  }
+ },
+ "loi": {
+  "ten_asc": "上升點",
+  "ten_mc": "天頂",
+  "tuoi_chua_du": "詳細的星盤和流年運勢，只開放給滿 {tuoi} 歲的人。",
+  "mat_trang_doi_cung": "還不知道出生時間：這一天月亮會從{c0}走到{c1}（{d0}° → {d1}°）。知道的話請補上，就能確定月亮星座和 12 宮。",
+  "mat_trang_mot_cung": "就算不知道出生時間，這一天 24 小時月亮都在{c0}（{d0}° → {d1}°）。",
+  "phuong_phap_lich": "行星位置依天文曆計算，誤差在 0.25 角分以內：同樣的日期、時間和出生地，永遠排出同一張星盤。不會儲存個人資料。"
+ }
+}

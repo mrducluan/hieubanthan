@@ -118,6 +118,13 @@ def theo_viet(fn):
 _TP = None
 
 
+def co_tuc(ma: str) -> bool:
+    """Tập quán theo tuổi `ma` (kim_lau, sao_han, tam_tai, lam_nha) có ở nơi người đọc ngôn ngữ này không: `tap_quan` = "khac"
+    thì chỉ các mã kê ở `tuc_giu` (người Hàn cũng tính 삼재; Kim lâu, Hoang ốc, bảng sao hạn là tục Việt Nam)."""
+    s = so()
+    return s.get("tap_quan", "viet") == "viet" or ma in s.get("tuc_giu", ())
+
+
 def gio_lich() -> float:
     """Múi giờ của âm lịch + tiết khí ở lịch ngày (Xem ngày tốt, lịch năm âm) theo người đọc — sổ `gio_lich`; mặc định giờ Việt Nam."""
     from app.config import CALENDAR_MERIDIAN_TZ  # noqa: PLC0415

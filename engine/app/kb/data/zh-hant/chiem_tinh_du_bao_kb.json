@@ -1,0 +1,58 @@
+{
+ "_trang_thai": "bien_tap",
+ "loi": {
+  "chu_nha": "第 {so} 宮在{cung}，宮主星是{ht}；{ht}落在{cung_ht}、第 {nha_ht} 宮，{linh_vuc_goc}因此和{linh_vuc_ht}連在一起。",
+  "chu_nha_tai_cho": "第 {so} 宮在{cung}，宮主星是{ht}，而且{ht}就在這一宮裡。{linh_vuc_goc}因此特別受重視，這方面多半由你自己作主。",
+  "chu_nha_khong_nha": "第 {so} 宮在{cung}，宮主星是{ht}；{ht}落在{cung_ht}。",
+  "trong_nha": "第 {so} 宮裡的行星：{ds}。",
+  "trong_nha_trong": "第 {so} 宮裡沒有行星。這很常見，也不代表缺了什麼，這方面主要看它的宮主星。",
+  "sao": "{vai_tro}你的{ht}在{cung}{nha}。",
+  "sao_nha": "、第 {nha} 宮",
+  "thang_mo": "適合拓展的月份：{ds}。",
+  "thang_siet": "要多留意的月份：{ds}。",
+  "thang_khong": "未來 12 個月，沒有慢速行星強烈觸動這方面，步調維持平穩就好。",
+  "can_gio": "補上出生時辰，就能從宮位來看這方面（宮主星、宮裡的行星、木星和土星經過的月份）。",
+  "moc_qua_nha": "木星經過第 {nha} 宮",
+  "tho_qua_nha": "土星經過第 {nha} 宮",
+  "cham": "{tr}和{na}形成{loai}",
+  "ngay_lan": "{ngay}（因為逆行，共經過 {n} 次）"
+ },
+ "cham_tinh_chat": {
+  "moc_tinh": {
+   "thuan_nhip": "木星在這裡輕輕開了一扇門：主動一點，比較容易有結果。",
+   "co_xat_truong_thanh": "木星讓這裡長得很快：有機會，但也容易一次攬太多。",
+   "hoi_tu": "木星正好疊在這一點上：它所代表的事，現在是一年裡拓展空間最明顯的時候。"
+  },
+  "tho_tinh": {
+   "thuan_nhip": "土星讓這裡更穩：持續地做，成果比較持久。",
+   "co_xat_truong_thanh": "土星在考驗這裡：多留意一點，慢慢做、做扎實，守住紀律。",
+   "hoi_tu": "土星正好疊在這一點上：適合重新打底，把責任扛得更清楚的一段時間。"
+  },
+  "thien_vuong": {
+   "thuan_nhip": "天王星替這裡帶來舒服的改變。",
+   "co_xat_truong_thanh": "天王星替這裡帶來意外的變化：留一點空檔，準備好備案。",
+   "hoi_tu": "天王星正好疊在這一點上：想換個做法，也想更自由。一步一步改，比一次全改容易。"
+  },
+  "hai_vuong": {
+   "thuan_nhip": "海王星讓這裡變得柔軟，靈感也多。",
+   "co_xat_truong_thanh": "海王星讓這裡變得模糊：資訊、文件和承諾，先查證再相信。",
+   "hoi_tu": "海王星正好疊在這一點上：靈感很多，但容易模糊不清。把自己想要什麼寫清楚。"
+  },
+  "diem_vuong": {
+   "thuan_nhip": "冥王星讓這裡從內在變得更有力量。",
+   "co_xat_truong_thanh": "冥王星要這裡從根本改變：放下已經過時的，留住真正需要的。",
+   "hoi_tu": "冥王星正好疊在這一點上：一段變化很深的時期，慢慢走，讓信得過的人陪在身邊。"
+  }
+ },
+ "diem_y": {
+  "mat_troi": "自己、活力、方向",
+  "mat_trang": "情緒、家、想被照顧的需求",
+  "kim_tinh": "感情、花費、你珍惜的事物",
+  "hoa_tinh": "行動力、競爭心",
+  "thuy_tinh": "學習、溝通、文件",
+  "moc_tinh": "信念、機會、拓展",
+  "tho_tinh": "責任、紀律、長期承諾",
+  "asc": "你給人的第一印象、外表、體力",
+  "mc": "職業、位置、名聲"
+ }
+}

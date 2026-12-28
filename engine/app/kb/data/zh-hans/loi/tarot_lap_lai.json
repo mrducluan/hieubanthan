@@ -1,0 +1,22 @@
+{
+ "_trang_thai": "bien_tap",
+ "tarot.lap.thuong": "抽了{n}次，有牌出现{k}次很平常：跟你一样抽牌的人，超过一半都会遇到。别当成征兆，把它当成一个值得回头想的问题就好。",
+ "tarot.lap.vua": "抽了{n}次，有牌出现{k}次：跟你一样抽牌的人，每10个大约有{m}个会遇到。不算稀奇，但值得停下来看看。",
+ "tarot.lap.hiem": "抽了{n}次，有牌出现{k}次并不常见：跟你一样抽牌的人，大约{so}个才有1个会遇到。这仍然是随机，不是预兆，不过很值得你仔细看看。",
+ "tarot.lap.nguoc": "逆位",
+ "tarot.lap.xuoi": "正位",
+ "tarot.lap.cung_chieu": "{n}次抽到都是{chieu}。",
+ "tarot.lap.doi_chieu": "上一次是{cu}，最近一次是{moi}。",
+ "tarot.lap.hai_chieu": "正位出现{x}次，逆位出现{y}次；最近两次都是{chieu}。",
+ "tarot.lap.cung_vi_tri": "每次都落在“{ten}”的位置：在你的故事里，它一直演同一个角色。",
+ "tarot.lap.cung_chuyen": "每次你问的都是{ten}，这件事可能还没真正告一段落。",
+ "tarot.lap.khac_chuyen": "问{a}时出现过，问{b}时也出现过。这两件事有什么共通点？",
+ "tarot.lap.ten_an_chinh": "大阿尔克那",
+ "tarot.lap.y_an_chinh": "大阿尔克那说的是比日常小事更大的人生阶段。",
+ "tarot.lap.ten_bo": "{ten}",
+ "tarot.lap.ten_so": "{so}号牌",
+ "tarot.lap.y_so": "这个数字说的是：{y}。",
+ "tarot.lap.dem": "你抽过的{tong}张牌里占了{so}张；一般大约是{thuong}张。",
+ "tarot.lap.cach_tinh": "每次抽牌都会把78张牌重新洗过，所以每张牌的机会都一样。只有当某个牌组或数字出现得远比随机多时，我们才会提出来。每日一牌不列入计算。",
+ "tarot.lap.cung_chieu_2": "两次抽到都是{chieu}。"
+}

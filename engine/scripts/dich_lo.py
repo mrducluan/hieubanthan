@@ -28,6 +28,12 @@ TEP = {
     "tuvi": ["tuvi_kb.json", "tuvi_doi_song_kb.json", "tuvi_cach_cuc.json", "tuvi_y_bo_sung.json", "tuvi_co_thu.json", "tuvi_luan_hoi_kb.json", "tuvi_phi_hoa_kb.json",
              "tuvi_sao_luu_kb.json", "tuvi_ban_do_kb.json", "tuvi_hai_nguoi_kb.json", "tuvi_cung_sao_menh_kb.json", "tuvi_tro_luc_kb.json", "loi/tuvi.json",
              "loi/tuvi_v2.json", "loi/tuvi_doi_song.json", "loi/hoi_tuvi.json", "loi/tuvi_nhin_lai.json", "loi/sach_xua_tuvi.json"],
+    # BA-3 (28/12/2026). Mục dạng (tệp, mẫu đường dẫn) = chỉ lấy phần trang dùng tới, đo bằng đầu ra thật.
+    "tarot": ["tarot_kb.json", "tarot_an_phu_nguoc_kb.json", "loi/tarot_la_doi.json", "loi/tarot_lap_lai.json", "loi/chang3.json", ("loi_khuon.json", r"tarot")],
+    "thoi_gian": ["loi/thoi_gian.json", "loi/chin_muoi_ngay.json", "thoi_gian_lop_kb.json", "nam_tong_quan_kb.json", "ke_hoach_thang_kb.json", "loi/nam_tuoi.json",
+                  ("thanso_ban_do.json", r"(thang_hop|nhom_viec|nam_doc_thang)\."), ("chiem_tinh_du_bao_kb.json", r"(loi|cham_tinh_chat|diem_y)\."),
+                  ("chiem_tinh_goc_chieu_kb.json", r"loai_goc\.\w+\.ten$"), ("chiem_tinh_hanh_tinh_cung_kb.json", r"(hanh_tinh\.\w+\.ten$|cung_hoang_dao\.\w+\.ten$|loi\.)"),
+                  ("loi/phongthuy.json", r"pt\.(thang_ten|ngay|lx|sao|huong|phuong)")],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
@@ -65,11 +71,14 @@ def la(goc, phu, d=()):  # (đường, câu Việt | None, câu Anh)
 
 def nguon(mang: str):
     for t in TEP[mang]:
+        t, mau = (t, None) if isinstance(t, str) else t
         p = nap.DATA / "en" / t
         en = json.loads(p.read_text(encoding="utf-8"))
         vi = json.loads((nap.DATA / t).read_text(encoding="utf-8")) if (nap.DATA / t).exists() else {}
         for d, v, e in la(vi, en):
-            if t in BO and str(d[0]).startswith(BO[t] or ("\0",)):
+            if mau and not re.match(mau, ".".join(map(str, d))):
+                continue
+            if not mau and t in BO and str(d[0]).startswith(BO[t] or ("\0",)):
                 continue
             if t == "kinhdich_kb.json" and (d[0] != "mau" or d[1] not in ("an_toan", "tu_choi", "dan_huong", "chia_buon")):
                 continue
@@ -123,6 +132,8 @@ def tach(nn: str, mang: str, ra: Path, con: bool = False) -> None:
 def loi_cau(nn: str, m: dict, s) -> str | None:
     if not isinstance(s, str) or not s.strip():
         return "trống"
+    if re.fullmatch(r"/?[a-z0-9]+(?:[_-][a-z0-9]+)*", m["en"]) and s == m["en"] == m.get("vi", m["en"]):      # mã nội bộ, đường dẫn: giữ nguyên
+        return None
     if sorted(set(BIEN.findall(s))) != sorted(set(BIEN.findall(m["en"]))):
         return f"biến khác: cần {sorted(set(BIEN.findall(m['en'])))}"
     if VIET.search(s):

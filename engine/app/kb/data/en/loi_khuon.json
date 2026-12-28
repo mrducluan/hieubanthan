@@ -60,6 +60,7 @@
  "tarot.ten_lv.cong_viec": "work",
  "tarot.ten_lv.tien_bac": "money",
  "tarot.ten_lv.suc_khoe": "health and daily routine",
+ "tarot.can_cu.nt_phu": "Golden Dawn: {ntp} — {thoth}.",
  "tarot.can_cu.golden_dawn": "The Golden Dawn links this card to {ten}, the Hebrew letter {chu} and path {duong} on the Tree of Life.",
  "tarot.can_cu.book_t_decan": "Book T: decan {so} of {cung} ({hanh_tinh}), Sephirah {sephirah}; {thoth}.",
  "tarot.can_cu.vi_tri_hinh": "Position '{vt}': {hoi}. Image (Waite): {hinh}",

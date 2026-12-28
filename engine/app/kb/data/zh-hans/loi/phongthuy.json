@@ -1,0 +1,17 @@
+{
+ "_trang_thai": "bien_tap",
+ "pt.ngay": "{y}年{thang}{d}日",
+ "pt.ngay_thang": "{thang}{d}日",
+ "pt.thang_ten.1": "1月",
+ "pt.thang_ten.2": "2月",
+ "pt.thang_ten.3": "3月",
+ "pt.thang_ten.4": "4月",
+ "pt.thang_ten.5": "5月",
+ "pt.thang_ten.6": "6月",
+ "pt.thang_ten.7": "7月",
+ "pt.thang_ten.8": "8月",
+ "pt.thang_ten.9": "9月",
+ "pt.thang_ten.10": "10月",
+ "pt.thang_ten.11": "11月",
+ "pt.thang_ten.12": "12月"
+}
