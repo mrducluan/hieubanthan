@@ -64,6 +64,6 @@ test("trang lạ → 404 tiếng Hàn; sitemap riêng khai trong robots", async 
   expect((await page.goto("/ko/khong-co"))?.status()).toBe(404);
   await expect(page.getByTestId("khong-tim-thay-ko")).toBeVisible();
   const sm = await (await request.get("/sitemap-ko.xml")).text();
-  expect(sm.match(/<loc>/g)).toHaveLength(33);   // BA-3: /ko/tarot, /ko/year-ahead · BA-4: /ko/gimundungap · BA-5: /ko/juyeok · BA-6: /ko/pungsu · BA-7: /ko/gwansang
+  expect(sm.match(/<loc>/g)).toHaveLength(34);   // BA-3: /ko/tarot, /ko/year-ahead · BA-4: /ko/gimundungap · BA-5: /ko/juyeok · BA-6: /ko/pungsu · BA-7: /ko/gwansang · BA-8: /ko/songeum
   expect(await (await request.get("/robots.txt")).text()).toContain("sitemap-ko.xml");
 });

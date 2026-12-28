@@ -95,7 +95,10 @@ def test_doc_phai_tay_co_kinh_dien():
     kd = [m["kinh_dien"] for m in muc if m.get("kinh_dien")]
     ten = sorted(k["ma"] for k in kd)
     assert len(ten) == len(set(ten)), "mỗi đường / gò chỉ một khối kinh điển"
-    assert {"moc_tinh", "kim_tinh", "sinh_dao"} <= set(ten)
+    assert {"moc_tinh", "sinh_dao"} <= set(ten)
+    # BA-8: lời kinh điển nói về gò ĐẦY / chỗ bắt đầu của đường Sinh → không gắn vào gò trũng, không gắn vào câu về độ cong
+    assert "kim_tinh" not in ten
+    assert next(m["ma"] for m in muc if (m.get("kinh_dien") or {}).get("ma") == "sinh_dao").startswith("sinh_dau")
     for k in kd:
         assert k["mat_tich_cuc"] and k["mat_tieu_cuc_can_chu_y"] and k["trich"] and k["nguon"]
     r_en = c.post("/v1/chi-tay/doc?ngon_ngu=en", json={"phai": "tay", "go": {"jupiter": "day"}})

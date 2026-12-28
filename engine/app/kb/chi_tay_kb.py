@@ -58,16 +58,25 @@ def chu_de() -> list[dict]:
     return [c for c in _d().get("chu_de") or [] if c["ma"] in co]
 
 
+def _ngat_tho(han: str) -> str:
+    """Bài thơ của vân tay viết liền: người đọc chữ Hán / Hàn thấy từng câu (7 chữ, 5 chữ hoặc bốn câu đều nhau), như thư viện trên trang."""
+    n = len(han) // 4 if len(han) % 4 == 0 and len(han) >= 16 else 5 if len(han) % 7 else 7
+    return "，".join(han[i:i + n] for i in range(0, len(han), n))
+
+
 def _mot(m: dict) -> dict:
     """Một vân cho thư viện: thêm câu hiển thị theo khuôn SX-C. Phiên âm chỉ ở nhóm A (âm câu nặng đọc lên vẫn nặng)."""
     ra = {k: m[k] for k in _KHOA_VAN
           if k in m and not (k == "am_ten" and (not _co_am() or (m["nhom"] == "C" and not m.get("sat"))))}
     if _co_am() and (m["nhom"] == "A" or m.get("sat")):   # SX-C3: câu nói sát nguyên văn kèm âm Hán Việt
         ra["am"] = m["am"]
+    doc = ngon_ngu.NGUOI_DOC.get()   # BA-8: người đọc chữ Hán thấy tên hai lần, và tên nhóm C (vd 剋父紋) đọc lên là nặng dù lời đã nói giảm
+    if doc.startswith("zh") or (doc == "ko" and m["nhom"] == "C"):
+        ra["ten_han"] = ""
     for k in ("ham_y", "viec"):
         if m.get(k):
             ra[k] = m[k]
-    ra["loi"] = sach_ghi.loi(m, co_am=False)
+    ra["loi"] = sach_ghi.loi({**m, "han": _ngat_tho(m["han"])} if doc.startswith("zh") or doc == "ko" else m, co_am=False)
     return ra
 
 
@@ -104,6 +113,12 @@ def _loc_c(chon: list[dict], tuoi: int | None) -> tuple[list[dict], int]:
         giu = [m for m in giu if not _kh.quyet(("chi_tay.nguoi_lon", m.get("ma")), loi_tre.muc_nguoi_lon(m))]
     giu.sort(key=lambda m: "ABC".index(m["nhom"]))
     return giu, bo_c
+
+
+def _lien_nhau(muc: list[dict], khoa: str) -> list[dict]:
+    """Câu của CÙNG một câu hỏi / cung đứng liền nhau (hai thiên sách nói ngược nhau thì người đọc thấy cạnh nhau); giữ thứ tự nhóm A → B → C."""
+    thu_tu = {k: i for i, k in enumerate(dict.fromkeys(m[khoa] for m in muc))}
+    return sorted(muc, key=lambda m: thu_tu[m[khoa]])
 
 
 def _sach(m: dict) -> dict:
@@ -196,6 +211,7 @@ def doc(ds_ma: list[str], tuoi: int | None, cung: dict[str, str] | None = None, 
     giu_duong, bo_c3 = _loc_c([m for _, _, m in theo_duong], tuoi)
     cua_d = {id(m): (k, lc) for k, lc, m in theo_duong}
     muc_duong = [{**_sach(m), "cau": cua_d[id(m)][0], "lua_chon": cua_d[id(m)][1]} for m in giu_duong]
+    muc_cung, muc_duong = _lien_nhau(muc_cung, "cung"), _lien_nhau(muc_duong, "cau")
     tat_ca = giu + giu_cung + giu_duong
     return {"muc": [_mot(m) for m in giu], "muc_cung": muc_cung, "muc_duong": muc_duong, "bo_nhom_c": bo_c + bo_c2 + bo_c3,
             "cau_ket": sach_ghi.cau_ket(tat_ca) if tat_ca else "", "khong_ro": [ma for ma in ds_ma if not lay(ma)]}

@@ -142,16 +142,18 @@ def doc(dang: str | None, go: dict[str, str] | None, duong: dict[str, str] | Non
     da_co: set[str] = set()
     for k, v in (go or {}).items():
         if (g := _go(k)) and g.get(v):
-            muc.append(_kinh_dien(_ra(g[v], "go"), _KINH_DIEN_GO.get(k), "bay_go", da_co))
+            muc.append(_kinh_dien(_ra(g[v], "go"), _KINH_DIEN_GO.get(k) if v == "day" else None, "bay_go", da_co))
     for k, v in (duong or {}).items():
         c = _cau_duong(k)
         if c and (m := next((x for x in c["lua_chon"] if x["ma"] == f"{k}_{v}"), None)):
             du = next((d["ma"] for d in _d().get("duong") or [] if c in d["cau"]), None)
-            muc.append(_kinh_dien(_ra(m, "duong"), _KINH_DIEN_DUONG.get(du or ""), "duong_chinh", da_co))
+            muc.append(_kinh_dien(_ra(m, "duong"), _KINH_DIEN_DUONG.get(du or "") if k != "sinh_cong" else None, "duong_chinh", da_co))
     return {"phai": "tay", "muc": _xep(muc), "cau_ket": _d().get("cau_ket", "") if muc else ""}
 
 
 # RS-3 — gò / đường của lớp này ↔ mục kho kinh điển `chitay_phuong_tay_kinh_dien.json` (Cheiro 1916 · Dale 1895).
+# BA-8: lời kinh điển về gò nói về gò ĐẦY (đầy vừa / đầy quá) nên không gắn vào lựa chọn phẳng, trũng; lời về đường Sinh nói chỗ khởi đầu nên
+# gắn vào câu "bắt đầu ở đâu", không gắn vào câu về độ cong.
 _KINH_DIEN_GO = {"jupiter": "moc_tinh", "saturn": "tho_tinh", "apollo": "thai_duong", "mercury": "thuy_tinh",
                  "mars": "hoa_tinh", "luna": "thai_am", "venus": "kim_tinh"}
 _KINH_DIEN_DUONG = {"sinh": "sinh_dao", "tri": "tri_dao", "tam": "tam_dao", "van_menh": "dinh_menh"}

@@ -9,17 +9,14 @@ import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { DuongDan } from "@/components/khung/DuongDan";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
-import { DoHinhPhu } from "@/components/nhan-tuong/DoHinhPhu";
-import { ChonVanTay } from "@/components/chi-tay/ChonVanTay";
-import { ChupBanTay } from "@/components/chi-tay/ChupBanTay";
-import { CongTacPhai, TheoPhai } from "@/components/chi-tay/PhaiChiTay";
-import { ChonChiTayTay, MucTayView } from "@/components/chi-tay/ChonChiTayTay";
 import { DoiChieuTuongMenh } from "@/components/nhan-tuong/DoiChieuTuongMenh";
 import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang, urlDayDu, ldCongCu } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { anhDoHinh } from "@/lib/do-hinh";
-import { anhVan, DUONG_CHI_TAY, layThuVienChiTay, layThuVienChiTayTay, tachCau, type ThuVienChiTayTay } from "@/lib/chi-tay";
+import { ThanChiTay } from "@/components/chi-tay/ThanChiTay";
+import { DUONG_CHI_TAY, layThuVienChiTay, layThuVienChiTayTay } from "@/lib/chi-tay";
+import { CHU_TRANG_CHI_TAY } from "@/lib/chu/chi-tay-trang";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
 import { kemHreflang } from "@/lib/noi-dung-trang";
@@ -88,40 +85,6 @@ const HOI_DAP_CHI_TAY_EN = [
     dap: "Yes. Look at your palm in good light and pick the matching pattern, hand shape or mounts directly from the illustrated library below.",
   },
 ];
-const CHU_TRANG = {
-  vi: {
-    nho: "Nhân tướng học · bàn tay", nhan: { A: "Sách ghi", B: "Nên chú ý", C: "Ghi chép xưa" } as Record<string, string>,
-    tam_cung: "Tám cung trên bàn tay", cham_chu: "Chạm vào chữ khắc để đọc nghĩa.",
-    tu_soi: "Tay bạn có vân nào giống những hình này?",
-    tu_soi_ghi: "Ngửa bàn tay ra chỗ sáng, nhìn kỹ các đường và dấu nhỏ (hình sao, chữ tỉnh, vòng tròn, các nét song song) rồi chạm vào hình giống tay bạn. Hình khắc gỗ xưa vẽ giản lược, chỉ cần giống dáng là được.",
-    thu_vien: (n: number) => `Thư viện ${n} hình vân tay trong sách`,
-    thu_vien_ghi: (nguon: string) => `Nguyên văn ${nguon}. Lời sách đoán nặng (tình duyên, người thân) đã nói giảm và kèm việc nên làm. Sáu hình sách đoán phẩm hạnh người khác (người vợ, người đã có đôi) không đưa vào. Lời «ghi chép xưa» gập lại, bấm để đọc.`,
-    anh_van: (han: string, nguon: string) => `Hình ${han} trong ${nguon}`,
-    c_gap: "Ghi chép xưa (đã nói giảm) — bấm để đọc", viec: "Việc nên làm: ",
-    hoi_dap: "Câu hỏi thường gặp khi xem chỉ tay", cap_nhat: "Cập nhật", ngay_cn: "24/11/2026",
-    doc_them: "Đọc thêm: ", lien: [["/nhan-tuong", "Xem tướng mặt online"], ["/nhan-tuong/do-hinh", "Đồ hình nhân tướng"]] as [string, string][],
-    tay_tu_soi: "Chỉ tay phương Tây: tự soi bàn tay của bạn",
-    tay_thu_vien: "Dáng tay, các gò và đường chỉ theo sách chỉ tay phương Tây",
-    tay_thu_vien_ghi: (nguon: string) => `Theo ${nguon}. Câu tiếng Anh là nguyên văn sách (bấm «Nguyên văn» để đọc); lời tiếng Việt do ban biên tập viết lại cho dễ hiểu. Những phần sách dùng để đoán quãng đời, bệnh tật hay phẩm hạnh không đưa vào.`,
-    va: " và ", bay_dang: "Bảy dáng bàn tay", bay_go: "Bảy gò trên lòng bàn tay", cac_duong: "Các đường chỉ", khong_dua: "Không đưa vào: ",
-  },
-  en: {
-    nho: "Face & hand reading · the palm", nhan: { A: "The book says", B: "Worth noting", C: "Old record" } as Record<string, string>,
-    tam_cung: "The eight palaces of the palm", cham_chu: "Tap a carved character to read what it means.",
-    tu_soi: "Does your hand have any of these patterns?",
-    tu_soi_ghi: "Hold your palm up to good light, look closely at the lines and small marks (stars, a grid-like mark, circles, parallel strokes), then tap the figures that look like your hand. The old woodblocks are simplified, so a similar shape is enough.",
-    thu_vien: (n: number) => `Library of the ${n} palm patterns in the book`,
-    thu_vien_ghi: (nguon: string) => `Original text from ${nguon}. Harsh predictions in the book (love life, relatives) are softened and come with something you can do. Six figures where the book judges another person's character (a wife, someone already in a relationship) are left out. "Old record" notes are folded; tap to read.`,
-    anh_van: (han: string, nguon: string) => `Pattern ${han} in ${nguon}`,
-    c_gap: "Old record (softened) — tap to read", viec: "One thing to do: ",
-    hoi_dap: "Common questions about palm reading", cap_nhat: "Updated", ngay_cn: "Nov 24, 2026",
-    doc_them: "Also in English: ", lien: [["/en/face-reading", "Face reading online"]] as [string, string][],
-    tay_tu_soi: "Western palmistry: read your own hand",
-    tay_thu_vien: "Hand shapes, mounts and lines in Western palmistry books",
-    tay_thu_vien_ghi: (nguon: string) => `From ${nguon}. Quoted lines are the books' own words (tap “Original text”); the plain reading is written by our editors. Parts the books use to predict lifespan, illness or character are left out.`,
-    va: " and ", bay_dang: "Seven hand shapes", bay_go: "Seven mounts of the palm", cac_duong: "The lines", khong_dua: "Left out: ",
-  },
-};
 
 export async function generateMetadata(): Promise<Metadata> {
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaEn({ title: `${MAC_EN.tieuDe} · Hieuban`, description: MAC_EN.moTa, path: DUONG_EN, vi: DUONG_CHI_TAY });
@@ -130,7 +93,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const en = (await ngonNguMayChu()).ngonNgu === "en";
-  const c = CHU_TRANG[en ? "en" : "vi"];
+  const c = CHU_TRANG_CHI_TAY[en ? "en" : "vi"];
   const [tv, ndVi, tvTay] = await Promise.all([layThuVienChiTay(), en ? null : layNoiDungTrang(DUONG_CHI_TAY), layThuVienChiTayTay()]);
   const nd = ndVi ?? { dau: { h1: null, loiDan: null }, khoi: { tren: [], duoi: [], cuoi: [] } };
   const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? "Xem chỉ tay theo sách xưa";
@@ -150,7 +113,6 @@ export default async function Page() {
     máy bạn — chỉ điểm mốc bàn tay và tín hiệu ước lượng các đường chỉ (dạng số) gửi lên để đo và đặt tám cung lên đúng tay bạn, không lưu gì lên máy chủ.${tvTay
       ? " Trang cũng có cách xem chỉ tay phương Tây theo sách Cheiro (1894) và Benham (1900): dáng bàn tay, các gò, các đường chỉ. Đường Sinh dài hay ngắn không nói bạn sống bao lâu." : ""}`
     .replace(/\s+/g, " ");
-  const theoChuDe = tv.chu_de.map((c) => ({ ...c, van: tv.van.filter((v) => v.chu_de === c.ma) })).filter((c) => c.van.length);
   return (
     <div className="mx-auto max-w-5xl">
       {en ? (
@@ -184,66 +146,7 @@ export default async function Page() {
       <KhoiCms ds={nd.khoi.tren} duong={DUONG_CHI_TAY} viTri="tren" className="mb-6" />
       <div className="mb-8"><TraLoiNhanh chu={tl} en={en} gap={en ? "How does this palm reading work?" : "Xem chỉ tay ở đây dựa vào đâu?"} /></div>
 
-      {tvTay && <CongTacPhai />}
-
-      <ChupBanTay />
-
-      <TheoPhai tay={tvTay ? <PhanTay tv={tvTay} en={en} /> : null} dong={<>
-
-      {tv.do_hinh && (
-        <section aria-labelledby="tam-cung" className="mb-12">
-          <h2 id="tam-cung" className="mb-2 text-2xl">{c.tam_cung}</h2>
-          <p className="mb-4 text-fg-muted">{tv.do_hinh.mo_ta} {c.cham_chu}</p>
-          <DoHinhPhu dh={tv.do_hinh} />
-        </section>
-      )}
-
-      <section aria-labelledby="tu-soi" className="mb-12">
-        <h2 id="tu-soi" className="mb-2 text-2xl">{c.tu_soi}</h2>
-        <p className="mb-4 text-fg-muted">{c.tu_soi_ghi}</p>
-        <ChonVanTay van={tv.van} chuDe={tv.chu_de} tenCung={Object.fromEntries((tv.do_hinh?.diem ?? []).map((p) => [p.id, p.ten]))} duongChi={tv.duong_chi} />
-      </section>
-
-
-      <section aria-labelledby="thu-vien">
-        <h2 id="thu-vien" className="text-2xl">{c.thu_vien(tv.van.length)}</h2>
-        <p className="mt-2 text-sm text-fg-muted">{c.thu_vien_ghi(tv.nguon_hien_thi)}</p>
-        {theoChuDe.map((cd) => (
-          <div key={cd.ma} className="mt-8">
-            <h3 className="text-xl">{cd.ten}</h3>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2" data-testid="thu-vien-van">
-              {cd.van.map((v) => (
-                <li key={v.ma} id={`van-${v.ma}`} className="flex gap-3 rounded-xl border border-line/70 p-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bản khắc tự phục vụ */}
-                  <img src={anhVan(v.anh)} width={v.rong} height={v.cao} alt={c.anh_van(v.ten_han, tv.nguon_hien_thi)} loading="lazy"
-                    className="h-40 w-16 shrink-0 rounded-md bg-[#e9dcc0] object-cover object-top" />
-                  <div className="min-w-0">
-                    <p className="text-fg">{v.ten} · <span lang="zh-Hant" className="font-serif">{v.ten_han}</span>
-                      <span className="ml-2 text-xs text-fg-faint">{c.nhan[v.nhom]}</span></p>
-                    <p className="mt-1 font-serif text-sm text-fg-muted" lang="zh-Hant">{tachCau(v.han).join("，")}</p>
-                    {v.am && <p className="mt-0.5 text-xs italic text-fg-faint">{v.am}</p>}
-                    {v.nhom === "C" ? (
-                      <details className="mt-1.5 text-sm">
-                        <summary className="cursor-pointer text-fg-muted">{c.c_gap}</summary>
-                        <p className="mt-1 leading-relaxed">{v.y}{v.ham_y ? ` ${v.ham_y}` : ""}</p>
-                        {v.viec && <p className="mt-1 text-xs text-fg-muted">{c.viec}{v.viec}</p>}
-                      </details>
-                    ) : (
-                      <>
-                        <p className="mt-1.5 text-sm leading-relaxed">{v.y}{v.ham_y ? ` ${v.ham_y}` : ""}</p>
-                        {v.viec && <p className="mt-1 text-xs text-fg-muted">{c.viec}{v.viec}</p>}
-                      </>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <p className="mt-8 text-sm text-fg-faint">{tv.cau_ket}</p>
-      </section>
-
-      </>} />
+      <ThanChiTay tv={tv} tvTay={tvTay} c={c} chupAnh />
 
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG_CHI_TAY} viTri="duoi" className="mb-10" />
 
@@ -268,63 +171,5 @@ export default async function Page() {
       <DoiChieuTuongMenh moDun="chitay" />
       <KhoiCms ds={nd.khoi.cuoi} duong={DUONG_CHI_TAY} viTri="cuoi" className="mt-10" />
     </div>
-  );
-}
-
-/** TK-2 — phần chỉ tay phương Tây: tự soi (client) + thư viện đầy đủ dựng ở máy chủ (gập), nguồn công khai. */
-function PhanTay({ tv, en }: { tv: ThuVienChiTayTay; en: boolean }) {
-  const c = CHU_TRANG[en ? "en" : "vi"];
-  return (
-    <>
-      <section aria-labelledby="tu-soi-tay" className="mb-12">
-        <h2 id="tu-soi-tay" className="mb-2 text-2xl">{c.tay_tu_soi}</h2>
-        <p className="mb-4 text-fg-muted">{tv.gioi_thieu}</p>
-        <ChonChiTayTay tv={tv} />
-      </section>
-
-      <section aria-labelledby="thu-vien-tay" className="mb-10">
-        <h2 id="thu-vien-tay" className="text-2xl">{c.tay_thu_vien}</h2>
-        <p className="mt-2 text-sm text-fg-muted">{c.tay_thu_vien_ghi(tv.nguon_hien_thi.join(c.va))}</p>
-        <details className="mt-4 rounded-2xl border border-line/70 p-4" data-testid="thu-vien-tay">
-          <summary className="cursor-pointer text-fg">{c.bay_dang}</summary>
-          <ul className="mt-3 space-y-3">
-            {tv.dang_tay.lua_chon.map((d) => (
-              <li key={d.ma}><h3 className="text-base text-fg">{d.ten}</h3><p className="text-xs text-fg-muted">{d.mo_ta}</p><MucTayView m={d} nho /></li>
-            ))}
-          </ul>
-        </details>
-        <details className="mt-3 rounded-2xl border border-line/70 p-4">
-          <summary className="cursor-pointer text-fg">{c.bay_go}</summary>
-          <ul className="mt-3 space-y-4">
-            {tv.go.muc.map((g) => (
-              <li key={g.ma}>
-                <h3 className="text-base text-fg">{g.ten}</h3>
-                <p className="text-xs text-fg-muted">{g.vi_tri}</p>
-                <div className="mt-1 space-y-2"><MucTayView m={g.day} nho /><MucTayView m={g.trung} nho /></div>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <details className="mt-3 rounded-2xl border border-line/70 p-4">
-          <summary className="cursor-pointer text-fg">{c.cac_duong}</summary>
-          {tv.luu_y_do_dai && <div className="mt-3 text-sm"><p className="font-medium text-fg">{tv.luu_y_do_dai.ten}</p><MucTayView m={tv.luu_y_do_dai} nho /></div>}
-          <ul className="mt-3 space-y-4">
-            {tv.duong.map((du) => (
-              <li key={du.ma}>
-                <h3 className="text-base text-fg">{du.ten}</h3>
-                <p className="text-xs text-fg-muted">{du.vi_tri}</p>
-                {du.cau.flatMap((c) => c.lua_chon).map((l) => (
-                  <div key={l.ma} className="mt-2"><p className="text-sm text-fg">{l.ten}</p><MucTayView m={l} nho /></div>
-                ))}
-              </li>
-            ))}
-          </ul>
-        </details>
-        {tv.khong_dua_vao.length > 0 && (
-          <p className="mt-4 text-xs text-fg-faint">{c.khong_dua}{tv.khong_dua_vao.map((k) => `${k.ten} (${k.ly_do})`).join("; ")}.</p>
-        )}
-        <p className="mt-3 text-sm text-fg-faint">{tv.cau_ket}</p>
-      </section>
-    </>
   );
 }

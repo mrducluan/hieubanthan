@@ -5,9 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { kemNgonNgu } from "@/lib/sao-client";
-import { chuChiTay } from "@/lib/chu/chi-tay";
+import { useChuChiTay } from "@/components/chi-tay/dung-chu";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import type { KinhDienTay, MucTay, ThuVienChiTayTay } from "@/lib/chi-tay";
@@ -29,7 +28,7 @@ function docMay(): Chon {
 
 /** Một mục kết quả / thư viện: lời Việt, việc nên làm, nguyên văn gập. */
 export function MucTayView({ m, nho = false }: { m: MucTay; nho?: boolean }) {
-  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
+  const t = useChuChiTay();
   return (
     <div className={nho ? "text-sm" : ""}>
       <p className="leading-relaxed">{m.loi}</p>
@@ -47,12 +46,12 @@ export function MucTayView({ m, nho = false }: { m: MucTay; nho?: boolean }) {
 
 /** RS-3 — dưới mục đường / gò: hai mặt theo sách kinh điển (lời Việt trước), câu tiếng Anh gập. */
 function KinhDienView({ k }: { k: KinhDienTay }) {
-  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
+  const t = useChuChiTay();
   return (
     <div className="mt-3 rounded-xl border border-line/60 bg-surface/40 p-3 text-sm" data-testid="ct-tay-kinh-dien">
       <p className="text-xs uppercase tracking-wide text-fg-faint">{t.kinh_dien_them(k.ten)}</p>
       <p className="mt-1.5 leading-relaxed"><span className="text-fg">{t.mat_manh}</span> {k.mat_tich_cuc}</p>
-      <p className="mt-1 leading-relaxed text-fg-muted">{k.mat_tieu_cuc_can_chu_y}</p>
+      <p className="mt-1 leading-relaxed text-fg-muted"><span className="text-fg">{t.de_y}</span> {k.mat_tieu_cuc_can_chu_y}</p>
       {k.trich && (
         <details className="mt-1.5 text-xs text-fg-muted">
           <summary className="cursor-pointer">{t.nguyen_van}</summary>
@@ -69,7 +68,7 @@ const nut = (co: boolean) => cn("min-h-[40px] rounded-full border px-3 text-sm",
 
 export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
   const [chon, setChon] = useState<Chon>(RONG);
-  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
+  const t = useChuChiTay();
   const [kq, setKq] = useState<{ muc: MucTay[]; cau_ket: string } | null>(null);
   useBatDauDoc("chitay", Boolean(kq));
   const [dang, setDang] = useState(false);
@@ -163,14 +162,15 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
               <div key={du.ma} className="rounded-2xl border border-line/70 p-3">
                 <p className="text-sm font-medium text-fg">{du.ten}</p>
                 <p className="mt-0.5 text-xs text-fg-muted">{du.vi_tri}</p>
-                {du.cau.map((c) => (
+                {/* đã nói "không thấy đường này" thì không hỏi tiếp dáng của nó */}
+                {(chon.duong[du.cau[0]!.ma] === "khong" ? du.cau.slice(0, 1) : du.cau).map((c) => (
                   <div key={c.ma} className="mt-2.5" role="group" aria-label={c.ten}>
                     <p className="text-sm text-fg">{c.ten}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {c.lua_chon.map((l) => {
                         const lc = l.ma.slice(c.ma.length + 1);
                         const co = chon.duong[c.ma] === lc;
-                        const { [c.ma]: _bo, ...con } = chon.duong;
+                        const con = Object.fromEntries(Object.entries(chon.duong).filter(([k]) => k !== c.ma && !(lc === "khong" && du.cau.some((x) => x.ma === k))));
                         return (
                           <button key={l.ma} type="button" aria-pressed={co} data-testid="ct-tay-duong" data-cau={c.ma} data-ma={lc}
                             onClick={() => doi({ ...chon, duong: co ? con : { ...con, [c.ma]: lc } })} className={nut(co)}>

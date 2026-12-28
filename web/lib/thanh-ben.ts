@@ -9,7 +9,7 @@
 // Thanh bên chỉ dựng ở trình duyệt khi màn hình ≥ 1024px → không thêm link vào HTML máy chủ (không ảnh hưởng SEO).
 export type TenIcon =
   | "mat_troi" | "lich" | "lich_nam" | "nha" | "quy_dao" | "lop" | "so" | "la_ban" | "lua" | "lap_lanh" | "sao"
-  | "mat" | "bai" | "can" | "cap" | "tim" | "nguoi" | "chan_dung";
+  | "mat" | "tay" | "bai" | "can" | "cap" | "tim" | "nguoi" | "chan_dung";
 
 export interface MucBen {
   ma: string;           // mã cố định (khoá CMS `tb.<ma>`, đo lường) — không đổi khi đổi chữ

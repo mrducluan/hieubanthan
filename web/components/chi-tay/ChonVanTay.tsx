@@ -10,21 +10,19 @@ import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
-import { anhVan, type DuongChi, type VanTay } from "@/lib/chi-tay";
+import { anhVan, noiCau, type DuongChi, type VanTay } from "@/lib/chi-tay";
 import { boHet, datDuong, datVan, useChonChiTay } from "@/lib/chi-tay-chon";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { kemNgonNgu } from "@/lib/sao-client";
-import { chuChiTay } from "@/lib/chu/chi-tay";
+import { useChuChiTay } from "@/components/chi-tay/dung-chu";
 
 /** Mỗi mục là một vân hoặc một cung (CT-2) — mục cung có thể không có tên Hán / ảnh. */
-type MucKq = Pick<VanTay, "ma" | "loi"> & { ten?: string; ten_han?: string; viec?: string; cung?: string; cau?: string };
+type MucKq = Pick<VanTay, "ma" | "loi"> & { ten?: string; lua_chon?: string; ten_han?: string; viec?: string; cung?: string; cau?: string };
 /** `muc` = vân; `muc_cung` = câu sách theo lựa chọn từng cung (CT-2, có `cung` = mã cung). */
 type KetQua = { muc: MucKq[]; muc_cung?: MucKq[]; muc_duong?: MucKq[]; bo_nhom_c: number; cau_ket: string };
 
 export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay[]; chuDe: { ma: string; ten: string }[]; tenCung?: Record<string, string>; duongChi?: DuongChi }) {
   const hs = useHoSo();
-  const { ngonNgu } = useNgonNgu();
-  const t = chuChiTay(ngonNgu === "en");
+  const t = useChuChiTay();
   const [loc, setLoc] = useState<string | null>(null);
   const luu = useChonChiTay();
   const [kq, setKq] = useState<KetQua | null>(null);
@@ -41,6 +39,8 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
   const duong = luu.duong;
   const soDuong = Object.keys(duong).length;
   const tenCau = useMemo(() => Object.fromEntries((duongChi?.cau ?? []).map((c) => [c.ma, c.ten])), [duongChi]);
+  /** Tên lựa chọn người đọc vừa bấm: đầu đề của thẻ kết quả (câu hỏi đứng nhỏ phía trên). */
+  const tenChon = (m: MucKq) => duongChi?.cau.find((c) => c.ma === m.cau)?.lua_chon.find((l) => l.ma === m.lua_chon)?.ten;
   const khoaChon = JSON.stringify([chon, cung, duong]);
   // Lựa chọn đổi khi đang chờ máy chủ → bỏ kết quả cũ về muộn (so khoá lựa chọn lúc gửi với khoá hiện tại).
   const khoaHienTai = useRef(khoaChon);
@@ -165,7 +165,8 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
             <h3 ref={tieuDeKq} tabIndex={-1} className="text-xl outline-none">{soCung || soDuong ? t.kq_tay : t.kq_van}</h3>
             {[...(kq.muc_duong ?? []), ...(kq.muc_cung ?? []), ...kq.muc].map((m, i) => (
               <article key={`${i}-${m.ma}`} className="rounded-2xl border border-line/70 p-4" data-testid={m.cau ? "kq-duong" : m.cung ? "kq-cung" : "kq-van"}>
-                <p className="font-medium text-fg">{m.ten ?? (m.cau ? tenCau[m.cau] ?? t.duong_chi : m.cung ? tenCung[m.cung] ?? t.cung(m.cung) : m.ma)}{" "}
+                {m.cau && tenChon(m) && <p className="text-xs text-fg-muted">{tenCau[m.cau]}</p>}
+                <p className="font-medium text-fg">{m.ten ?? tenChon(m) ?? (m.cau ? tenCau[m.cau] ?? t.duong_chi : m.cung ? tenCung[m.cung] ?? t.cung(m.cung) : m.ma)}{" "}
                   {m.ten_han && <span lang="zh-Hant" className="font-serif text-fg-muted">{m.ten_han}</span>}</p>
                 <p className="mt-2 leading-relaxed">{m.loi}</p>
                 {m.viec && <p className="mt-2 text-sm text-fg-muted"><span className="text-fg">{t.viec_nen_lam}</span> {m.viec}</p>}
@@ -186,11 +187,11 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
       )}
       <Sheet open={phong !== null} onOpenChange={(o) => { if (!o) setPhong(null); }}>
         {phong && (
-          <SheetContent title={phong.ten} description={`${phong.ten_han} · ${t.hinh_trong_sach}`} data-testid="phong-van-hop">
+          <SheetContent title={phong.ten} description={[phong.ten_han, t.hinh_trong_sach].filter(Boolean).join(" · ")} data-testid="phong-van-hop">
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bản khắc tự phục vụ */}
             <img src={anhVan(phong.anh)} width={phong.rong} height={phong.cao} alt={t.anh_van(phong.ten_han, phong.ten)}
               className="mx-auto max-h-[55dvh] w-auto rounded-xl bg-[#e9dcc0] object-contain" />
-            <p className="mt-4 leading-relaxed">{phong.nhom === "C" ? t.ham_y_c : ""}{phong.y}{phong.ham_y ? ` ${phong.ham_y}` : ""}</p>
+            <p className="mt-4 leading-relaxed">{phong.nhom === "C" ? t.ham_y_c : ""}{noiCau(phong.y, phong.ham_y)}</p>
             <button type="button" onClick={() => bat(phong.ma)} aria-pressed={chon.includes(phong.ma)} data-testid="phong-van-chon"
               className={cn("mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium",
                 chon.includes(phong.ma) ? "border-gold bg-gold text-bg" : "border-gold/60 text-fg")}>

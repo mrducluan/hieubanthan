@@ -21,6 +21,8 @@ export const BANG = {
   tarot: ["lib/chu/tarot.ts", "CHU_TAROT_UI"], tarot_dau: ["lib/chu/cong-cu.ts", "CHU_TAROT"], thoi_gian: ["lib/chu/chan-dung.ts", "CHU_THOI_GIAN_UI"],
   chan_dung: ["lib/chu/chan-dung.ts", "CHU_CHAN_DUNG_UI"], gd: ["lib/chu/giao-dien.ts", "CHU_GIAO_DIEN"], km: ["lib/chu/ky-mon.ts", "CHU_KY_MON_UI"], kd: ["lib/chu/kinh-dich.ts", "CHU_KINH_DICH_UI"], pt: ["lib/chu/phong-thuy.ts", "CHU_PHONG_THUY_UI"], nt: ["lib/chu/nhan-tuong.ts", "CHU_NHAN_TUONG_UI"], nt_dau: ["lib/chu/cong-cu.ts", "CHU_NHAN_TUONG"],
 };
+/** Bảng chữ dạng đối tượng có hàm ghép câu (lib/chu/phu-chu.ts): khoá lớp phủ → [tệp, bảng Việt, bảng Anh]. */
+export const BANG_HAM = { ct: ["lib/chu/chi-tay.ts", "CHU_CT_VI", "CHU_CT_EN"], ct_trang: ["lib/chu/chi-tay-trang.ts", "CHU_CT_TRANG_VI", "CHU_CT_TRANG_EN"] };
 const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
 /** Trang xem ngày tốt chỉ kéo lớp chữ của nó (dựng ở máy chủ, đi cùng HTML). */
 const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"], BANG_LICH = ["lich", "gd", "chung", "ten"];
@@ -33,6 +35,9 @@ function lopRieng(p, trang, bang) {
 }
 /** Trang Kỳ Môn: cũng dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
 const TRANG_KM = ["components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx"], BANG_KM = ["km", "gd", "chung", "ten"];
+/** BA-8 — trang Chỉ tay: dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
+const TRANG_CT = ["components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/nhan-tuong/DoiChieuTuongMenh.tsx"], BANG_CT = ["ct", "ct_trang", "nt", "gd", "chung", "ten"];
+export const lopCt = (p) => lopRieng(p, TRANG_CT, BANG_CT);
 const doc = (ma) => { const p = path.join(WEB, "lib/ban/phu", `${ma}.json`); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; };
 
 function doThi(goc = TRANG) {
@@ -72,6 +77,11 @@ export async function nguon() {
     const b = (await import(pathToFileURL(path.join(WEB, tep)).href))[ten];
     for (const [kh, o] of Object.entries(b)) if (o.en) ra.push({ i: `${k}|${kh}`, o: ten, vi: o.mac_dinh, en: o.en });
   }
+  const { traiChu } = await import(pathToFileURL(path.join(WEB, "lib/chu/phu-chu.ts")).href);
+  for (const [k, [tep, vi, en]] of Object.entries(BANG_HAM)) {
+    const b = await import(pathToFileURL(path.join(WEB, tep)).href), v = traiChu(b[vi]);
+    for (const [kh, x] of Object.entries(traiChu(b[en]))) if (x.trim(" ;")) ra.push({ i: `${k}|${kh}`, o: tep, vi: v[kh], en: x });
+  }
   for (const [c, x] of cauTaiCho()) ra.push({ i: `cau|${c}`, o: x.o, vi: x.vi, en: c });
   return ra;
 }
@@ -96,6 +106,7 @@ async function main() {
   } else if (viec === "lich") {
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `lich-${ma}.json`), lopLich(doc(ma)));
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `km-${ma}.json`), lopKm(doc(ma)));
+    fs.writeFileSync(path.join(WEB, "lib/ban/phu", `ct-${ma}.json`), lopCt(doc(ma)));
   } else if (viec === "tach") {
     const p = doc(ma), con = ds.filter((x) => { const [k] = x.i.split("|"); return p[k]?.[x.i.slice(k.length + 1)] === undefined; });
     fs.writeFileSync(tep, "[\n" + con.map((x) => JSON.stringify(x)).join(",\n") + "\n]\n");

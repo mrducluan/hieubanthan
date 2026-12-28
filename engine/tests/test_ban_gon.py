@@ -206,7 +206,8 @@ def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
             ("/ky-mon", "/en/qi-men", "/zh-hant/qi-men", "/ko/gimundungap"),
             ("/kinh-dich", "/en/i-ching", "/zh-hant/i-ching", "/ko/juyeok"),
             ("/phong-thuy", "/en/feng-shui", "/zh-hant/feng-shui", "/ko/pungsu"),
-            ("/nhan-tuong", "/en/face-reading", "/zh-hant/face-reading", "/ko/gwansang")}
+            ("/nhan-tuong", "/en/face-reading", "/zh-hant/face-reading", "/ko/gwansang"),
+            ("/chi-tay", "/en/palmistry", "/zh-hant/palmistry", "/ko/songeum")}
     for loai, (v, e, z) in cum.items():
         han = loai in kho.cum("ko")
         k_ = "ko/saju/" + z.split("/")[1]

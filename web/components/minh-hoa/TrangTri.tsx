@@ -93,7 +93,7 @@ export function HinhBauTroi({ className, nhan, chu = CHIN_SO, buoc = 3 }: { clas
   );
 }
 
-export type KieuMang = "than-so" | "tu-vi" | "kinh-dich" | "bat-tu" | "phong-thuy" | "nhan-tuong" | "tarot" | "ky-mon" | "chiem-tinh";
+export type KieuMang = "than-so" | "tu-vi" | "kinh-dich" | "bat-tu" | "phong-thuy" | "nhan-tuong" | "tarot" | "ky-mon" | "chiem-tinh" | "chi-tay";
 export const MOI_KIEU_MANG: readonly KieuMang[] = ["than-so", "tu-vi", "kinh-dich", "bat-tu", "phong-thuy", "nhan-tuong", "tarot", "ky-mon", "chiem-tinh"];
 
 /** Hình nhỏ cho thẻ từng mảng (thay icon chung chung). */
@@ -133,10 +133,22 @@ export function HoaTietMang({ kieu, dung }: { kieu: KieuMang; dung?: boolean }) 
     {kieu === "phong-thuy" && <BatQuaiNho />}
     {kieu === "than-so" && <SoNho />}
     {kieu === "nhan-tuong" && <MatNho />}
+    {kieu === "chi-tay" && <TayNho />}
     {kieu === "tarot" && <LaNho />}
     {kieu === "ky-mon" && <BanKyMonNho />}
     {kieu === "chiem-tinh" && <VongSaoNho />}
   </g>;
+}
+
+function TayNho() {   // BA-8: lòng bàn tay với ba đường chỉ lớn (Tâm, Trí, Sinh) — hình trang trí, không phải bàn tay của ai
+  return <>
+    <path d="M44,74 C40,66 36,58 30,50 C26,45 30,41 35,44 L43,51 V20 C43,14 50,14 50,20 V12 C50,6 57.5,6 57.5,12 V11 C57.5,5 65,5 65,11 V17 C65,11 72,11 72,17 V48 C72,60 70,66 68,74"
+      className="fill-gold/[0.06] stroke-gold/70" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M50,20 V37 M57.5,12 V36 M65,17 V37" className="fill-none stroke-gold/35" strokeWidth={1} strokeLinecap="round" />
+    <path d="M71,46 C65,47 60,46 54,41" className="fill-none stroke-moon" strokeWidth={1.5} strokeLinecap="round" />
+    <path d="M45,47 C53,48 60,51 68,57" className="fill-none stroke-jade" strokeWidth={1.5} strokeLinecap="round" />
+    <path d="M45,46 C54,52 57,60 53,72" className="fill-none stroke-gold" strokeWidth={1.7} strokeLinecap="round" />
+  </>;
 }
 
 function VongSaoNho() {   // CHANG-4: vòng hoàng đạo 12 ô, ba điểm sáng (Mặt Trời vàng, Mặt Trăng bạc, cung Mọc ngọc) — hình trang trí

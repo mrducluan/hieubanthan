@@ -45,6 +45,8 @@ TEP = {
                   ("tu_dien.json", r"muc\.")],
     # BA-7 (28/12/2026): công cụ Nhân tướng (trang bộ vị, đồ hình của ba bản chưa mở; đo trên ảnh có đủ lời nhưng chưa bật).
     "nhan_tuong": ["nhan_tuong_kb.json", "loi/nhan_tuong.json", "tuong_menh_doi_chieu_kb.json", "tuong_do_anh_kb.json"],
+    # BA-8 (28/12/2026): công cụ Chỉ tay.
+    "chi_tay": ["chi_tay_kb.json", "loi/chi_tay.json", "chi_tay_tay_kb.json", "chitay_phuong_tay_kinh_dien.json"],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
