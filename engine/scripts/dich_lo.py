@@ -34,6 +34,11 @@ TEP = {
                   ("thanso_ban_do.json", r"(thang_hop|nhom_viec|nam_doc_thang)\."), ("chiem_tinh_du_bao_kb.json", r"(loi|cham_tinh_chat|diem_y)\."),
                   ("chiem_tinh_goc_chieu_kb.json", r"loai_goc\.\w+\.ten$"), ("chiem_tinh_hanh_tinh_cung_kb.json", r"(hanh_tinh\.\w+\.ten$|cung_hoang_dao\.\w+\.ten$|loi\.)"),
                   ("loi/phongthuy.json", r"pt\.(thang_ten|ngay|lx|sao|huong|phuong)")],
+    # BA-9 (28/12/2026): trang Thần số (Phillips + Pitago) và hỏi đáp của nó; hợp đôi, số kép Chaldea, Hôm nay chưa mở nên không vào.
+    "thanso": ["thanso_meanings.json", "thanso_depth.json", "thanso_chan_dung.json", "thanso_chi_so_phu.json", "thanso_chi_so_ten.json", "thanso_bieu_do.json",
+               "thanso_ban_do.json", "thanso_phillips_kb.json", "thanso_da_phai_kb.json", "thanso_noi_dau.json", "thanso_do_thi.json", "thanso_giai_thich.json",
+               "thanso_xu_ly.json", "thanso_sach_co_dien.json", "thanso_linh_vuc.json", "loi/thanso.json", "loi/thanso_ten.json", "loi/hoi_thanso.json",
+               "loi/truc_quan_thanso.json", ("loi_khuon.json", r"thanso\."), ("bo_sung_so.json", r"trang\.so-\d\.trich_dan\.2\.nghia"), ("tu_dien.json", r"muc\.")],
     # BA-4 (28/12/2026)
     "ky_mon": ["ky_mon_kb.json", "chuyen_nghia_kb.json", "loi/ky_mon.json", ("ten_en.json", r"ky_mon\.")],
     # BA-5 (28/12/2026): công cụ gieo quẻ (trang 64 quẻ của ba bản chưa mở nên `bo_sung_que` không vào).
@@ -95,7 +100,7 @@ def nguon(mang: str):
                 continue
             if t == "kinhdich_kb.json" and not mau and (d[0] != "mau" or d[1] not in ("an_toan", "tu_choi", "dan_huong", "chia_buon")):
                 continue
-            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in (MO_DUN_TU_DIEN if mang not in ("kinhdich", "phongthuy") else {mang}):
+            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in (MO_DUN_TU_DIEN if mang not in ("kinhdich", "phongthuy", "thanso") else {mang}):
                 continue
             yield t, d, v, e
 

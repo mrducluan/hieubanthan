@@ -19,11 +19,11 @@ export const BANG = {
   bt: ["lib/chu/bat-tu.ts", "CHU_BAT_TU_UI"], tv: ["lib/chu/tu-vi.ts", "CHU_TU_VI_UI"], bao_cao: ["lib/chu/bao-cao.ts", "CHU_BAO_CAO"],
   hoi_dap: ["lib/chu/hoi-dap.ts", "CHU_HOI_DAP"], chung: ["lib/chu/chung.ts", "CHU_CHUNG"], lich: ["lib/chu/lich.ts", "CHU_LICH_UI"],
   tarot: ["lib/chu/tarot.ts", "CHU_TAROT_UI"], tarot_dau: ["lib/chu/cong-cu.ts", "CHU_TAROT"], thoi_gian: ["lib/chu/chan-dung.ts", "CHU_THOI_GIAN_UI"],
-  chan_dung: ["lib/chu/chan-dung.ts", "CHU_CHAN_DUNG_UI"], gd: ["lib/chu/giao-dien.ts", "CHU_GIAO_DIEN"], km: ["lib/chu/ky-mon.ts", "CHU_KY_MON_UI"], kd: ["lib/chu/kinh-dich.ts", "CHU_KINH_DICH_UI"], pt: ["lib/chu/phong-thuy.ts", "CHU_PHONG_THUY_UI"], nt: ["lib/chu/nhan-tuong.ts", "CHU_NHAN_TUONG_UI"], nt_dau: ["lib/chu/cong-cu.ts", "CHU_NHAN_TUONG"],
+  chan_dung: ["lib/chu/chan-dung.ts", "CHU_CHAN_DUNG_UI"], gd: ["lib/chu/giao-dien.ts", "CHU_GIAO_DIEN"], km: ["lib/chu/ky-mon.ts", "CHU_KY_MON_UI"], kd: ["lib/chu/kinh-dich.ts", "CHU_KINH_DICH_UI"], pt: ["lib/chu/phong-thuy.ts", "CHU_PHONG_THUY_UI"], nt: ["lib/chu/nhan-tuong.ts", "CHU_NHAN_TUONG_UI"], nt_dau: ["lib/chu/cong-cu.ts", "CHU_NHAN_TUONG"], ts: ["lib/chu/than-so.ts", "CHU_THAN_SO_UI"], ts_dau: ["lib/chu/cong-cu.ts", "CHU_THAN_SO"],
 };
 /** Bảng chữ dạng đối tượng có hàm ghép câu (lib/chu/phu-chu.ts): khoá lớp phủ → [tệp, bảng Việt, bảng Anh]. */
 export const BANG_HAM = { ct: ["lib/chu/chi-tay.ts", "CHU_CT_VI", "CHU_CT_EN"], ct_trang: ["lib/chu/chi-tay-trang.ts", "CHU_CT_TRANG_VI", "CHU_CT_TRANG_EN"] };
-const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
+const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "app/than-so/ThanSo.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
 /** Trang xem ngày tốt chỉ kéo lớp chữ của nó (dựng ở máy chủ, đi cùng HTML). */
 const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"], BANG_LICH = ["lich", "gd", "chung", "ten"];
 export const lopLich = (p) => lopRieng(p, TRANG_LICH, BANG_LICH);

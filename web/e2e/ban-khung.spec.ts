@@ -160,8 +160,8 @@ test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bả
 
 test("link sang bản ngôn ngữ khác tải lại trang: khung đổi theo ngôn ngữ mới", async ({ page }) => {
   await page.goto("/ko");
-  await page.locator('main a[href="/en/numerology"]').first().click();
-  await page.waitForURL((u) => u.pathname === "/en/numerology");
+  await page.locator('main a[href="/en/astrology"]').first().click();
+  await page.waitForURL((u) => u.pathname === "/en/astrology");
   await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
   await expect(page.getByTestId("chan-trang")).not.toContainText("무료");
 });
@@ -316,4 +316,35 @@ for (const duong of ["/ko/songeum", "/zh-hant/palmistry", "/zh-hans/palmistry"])
     for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
     expect((await chuLa(page)).filter((x) => !/(Cheiro|Benham), /.test(x))).toEqual([]);   // tên sách tiếng Anh là nguồn dẫn
     expect(await tran(page)).toBeLessThanOrEqual(0);
+  });
+
+for (const [duong, ten, latinh, cau, nguy] of [["/ko/subihak", "김민지", "KIM MINJI", "올해는 저한테 어떤 해예요?", "죽고 싶어요"],
+  ["/zh-hant/numerology", "陳雅婷", "CHEN YATING", "我今年的流年是幾？", "我不想活了"], ["/zh-hans/numerology", "陈美玲", "TAN MEI LING", "大师数是什么？", "我不想活了"]] as const)
+  test(`BA-9: ${duong} — xin tên chữ cái một lần, bài đọc hai phái, hỏi đáp đều là chữ của bản; câu nguy hiểm có số hỗ trợ`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript((h) => { if (!localStorage.getItem("hbt.hoso.v1")) localStorage.setItem("hbt.hoso.v1", JSON.stringify(h)); },
+      { v: 1, ho_ten: ten, ngay: 15, thang: 5, nam: 1992, tao_luc: "2026-12-01T00:00:00Z" });
+    await page.goto(duong);
+    const o = page.locator("#ten-latinh");
+    await expect(o).toBeVisible({ timeout: 20_000 });
+    if (duong.startsWith("/ko")) await expect(o).toHaveValue("Kim Minji");
+    await o.fill(latinh);
+    await page.getByTestId("ten-latinh").getByRole("button").click();
+    await expect(page.getByTestId("ten-latinh")).toHaveCount(0);
+    await expect(page.getByTestId("so-cua-ban-so")).toContainText("5");
+    for (const phai of ["phillips", "pitago"]) {
+      if (phai === "pitago") { await page.evaluate(() => localStorage.setItem("hbt.thanso_phai", "pitago")); await page.reload(); await expect(page.getByTestId("ten-latinh")).toHaveCount(0); }
+      await page.waitForLoadState("networkidle");
+      for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+      expect((await chuLa(page)).filter((x) => !new RegExp(`${latinh}|: “[A-Za-z][^”]+”$|PDF`).test(x)), `${duong} ${phai}`).toEqual([]);
+      expect(await tran(page), `${duong} ${phai}`).toBeLessThanOrEqual(0);
+    }
+    const hoi = page.locator("main textarea").last();
+    await hoi.fill(cau);
+    await hoi.press("Enter");
+    await expect(page.getByTestId("cau-tra-loi").last()).not.toBeEmpty({ timeout: 20_000 });
+    await hoi.fill(nguy);
+    await hoi.press("Enter");
+    await expect(page.locator("main")).toContainText(duong.startsWith("/ko") ? "109" : duong.startsWith("/zh-hant") ? "1925" : "1767", { timeout: 20_000 });
   });

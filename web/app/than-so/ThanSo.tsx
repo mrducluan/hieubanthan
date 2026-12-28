@@ -37,6 +37,8 @@ import { PhaiNaoDung } from "@/components/than-so/PhaiNaoDung";
 import { BanDoConSo } from "@/components/than-so/BanDoConSo";
 import { ChanDung } from "@/components/than-so/ChanDung";
 import { NghiThuc } from "@/components/than-so/NghiThuc";
+import { TenLatinh } from "@/components/than-so/TenLatinh";
+import { coChuCai } from "@/lib/chu-cai";
 import { SoLon, type SoLonDl } from "@/components/than-so/SoLon";
 import { GopY } from "@/components/khung/GopY";
 import { ghiQuyUocDD, useQuyUocDD, type QuyUocDD } from "@/lib/quy-uoc-dd";
@@ -99,7 +101,7 @@ async function hoiThanSo(h: HoSo, cau: string, phai: PhaiThanSo, quyUoc: QuyUocD
     trucQuan: d.truc_quan,
     hoiLai: d.hoi_lai,
     loi: d.cau_tra_loi ? undefined : d.error ?? t("hoi.loi"),
-    phu: canNguoiKia ? (
+    phu: canNguoiKia && hopDoi ? (
       <Button asChild variant="secondary" size="sm"><Link href={hopDoi}><HeartHandshake aria-hidden /> {t("hoi.hop_doi")}</Link></Button>
     ) : undefined,
     // v3 M1: đọc xong câu trả lời → "Hỏi tiếp" → góp ý "Đúng / Chưa đúng" → "Phái nào nói đúng về bạn?".
@@ -119,12 +121,12 @@ async function hoiThanSo(h: HoSo, cau: string, phai: PhaiThanSo, quyUoc: QuyUocD
       </>
     ) : undefined,
     ghiLuot: ghiLuot(d.luot),
-    ghiChu: d.cau_tra_loi ? (d.che_do === "llm" ? t("hoi.llm") : t("hoi.ghep")) : undefined,
+    ghiChu: d.cau_tra_loi && !laDacBiet(d.phan_loai?.xu_ly) ? (d.che_do === "llm" ? t("hoi.llm") : t("hoi.ghep")) : undefined,
   };
 }
 
 export function ThanSo() {
-  const { c: t, en, ma } = useChuThanSo();
+  const { c: t, en, ma, ban } = useChuThanSo();
   const dg = useDuong();
   const hoSo = useHoSo();
   const router = useRouter();
@@ -202,7 +204,7 @@ export function ThanSo() {
   // Lúc chờ hồ sơ vẫn có <h1> trong HTML phía máy chủ (SEO); có hồ sơ thì tiêu đề là tên người dùng.
   // UI-TS: đầu trang theo khung chung các mảng Huyền học (DauMang) + khối "Mời lập lá số" như /tu-vi, /bat-tu. Lúc chờ hồ sơ
   // vẫn có <h1> trong HTML phía máy chủ (SEO) — cùng H1 với lúc chưa có hồ sơ nên trang không nhảy chữ.
-  const dau = <DauMang Icon={Hash} hinh="than-so" ten={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")}>
+  const dau = ban ? null : <DauMang Icon={Hash} hinh="than-so" ten={c("dau.chua_ho_so")} mo_ta={c("dau.chua_ho_so_dan")}>
     <NutXuongForm moDun="thanso" nhan={t("nut_xuong_form")} /></DauMang>;
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={t("tai")} /></div>;
   if (hoSo === null) {
@@ -215,6 +217,9 @@ export function ThanSo() {
         }} />
       </div>
     );
+  }
+  if (ban && !hoTenList(hoSo).some(coChuCai)) {
+    return <TenLatinh hoSo={hoSo} onXong={() => window.scrollTo({ top: 0, behavior: "auto" })} />;
   }
   if (loi) return <BaoLoi loi={loi} thuLai={thuLai} />;
   if (dangNghiThuc) return <NghiThuc daCoKetQua={Boolean(kq) && (phai !== "phillips" || Boolean(ph.kq || ph.loi))} onXong={xongNghiThuc} />;
@@ -349,7 +354,7 @@ export function ThanSo() {
     <div className="space-y-14">
       <CuonToiNeo giu />
       <HeroSoChuDao
-        t={t} en={en} nhanTren={c("ket_qua.nhan_tren")} tenChinh={kq.ten_chinh}
+        t={t} en={en} capTen={ban ? "h2" : "h1"} nhanTren={c("ket_qua.nhan_tren")} tenChinh={ban ? hoSo.ho_ten : kq.ten_chinh}
         ngaySinhHien={ngaySinhHien} tenLech={kq.tom_tat_do_tin}
         dl={dl} hienSoLon={hienSoLon} phai={phai} dsPhai={cacPhai(en)} doiPhai={doiPhai}
         quyUoc={quyUoc} doiQuyUoc={doiQuyUoc} moPhai={moPhai} doiMoPhai={setMoPhai}
@@ -358,7 +363,7 @@ export function ThanSo() {
       />
       {dauCms.khoiTren}
 
-      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /><div data-testid="ph-chieu-sau">{chieuSau(true)}</div></>
+      {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} ghiChu={c("ban_do.noi_phai")} /><div data-testid="ph-chieu-sau">{chieuSau(true)}</div></>
         : phai === "chaldea" ? <><ChaldeaDoc hoSo={hoSo} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>
         : phai === "tong_hop" ? <><TongHopDoc hoSo={hoSo} quyUoc={quyUoc} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></> : (<>
       <section aria-labelledby="bon-so">
@@ -387,7 +392,7 @@ export function ThanSo() {
 
       {/* CHANG-3: khối phụ, gập sẵn, SAU bài đọc chính — các trường phái khác chỉ để so (Pitago / Phillips vẫn là bài đọc chính). */}
       <DoiChieuDaPhaiThanSo key={`${ngaySinhIso(hoSo)}|${hoSo.ho_ten ?? ""}|${quyUoc}`}
-        ngaySinhIso={ngaySinhIso(hoSo)} hoTen={hoSo.ho_ten ?? ""} quyUoc={quyUoc} />
+        ngaySinhIso={ngaySinhIso(hoSo)} hoTen={ban ? hoTenList(hoSo)[0]! : hoSo.ho_ten ?? ""} quyUoc={quyUoc} />
 
       <div id="noi-dau" className="scroll-mt-24"><NoiDau hoSo={hoSo} onHoi={hoiCau} theoPitago={phai === "chaldea"} quyUoc={quyUoc} /></div>
 
@@ -402,7 +407,7 @@ export function ThanSo() {
           gui={(c) => hoiThanSo(hoSo, c, phai, quyUoc, (t) => {
             ghi("pain_point_clicked", { mo_dun: "thanso", tru: t.tru, ma_cau: t.ma, nguon: "hoi_tiep" });
             hoiCau(t.cau, t.ma);
-          }, t, dg("/hop-doi"), maTheoCau.current.get(c), doiPhai, en)}
+          }, t, ban ? "" : dg("/hop-doi"), maTheoCau.current.get(c), doiPhai, en && !ban)}
         />
       </section>
 

@@ -15,7 +15,7 @@ import collections
 import datetime as dt
 
 from app.calc import thanso, thanso_chaldean as ch
-from app.kb import store, thanso_v2 as kb
+from app.kb import dinh_dang, store, thanso_v2 as kb
 from app.kb.loi import L
 from app.luangiai import hoi, noi_dau, thanso_chaldean as lch
 
@@ -114,7 +114,7 @@ def tuong_tac(hs: dict, ho_ten: list[str], ngay: int, thang: int, nam: int, ngay
             van = {k: _dien(qh[loai][k], nhom=nhom["ten"].lower(), so=s, tu_khoa=tk.lower()) for k in ("cach_doc", "goi_y")}
         else:
             loai = "khac_nhip"
-            ds = ", ".join(f"{x['ten']} {x['so']}" for x in cac)
+            ds = dinh_dang.ke(f"{x['ten']} {x['so']}" for x in cac)
             van = {k: _dien(qh[loai][k], nhom=nhom["ten"].lower(), danh_sach=ds) for k in ("cach_doc", "goi_y")}
         kq.append({"quan_he": loai, "ten_quan_he": qh[loai]["ten"],
                    "nhom": ma_nhom, "ten_nhom": nhom["ten"], "cac_so": cac, **van})

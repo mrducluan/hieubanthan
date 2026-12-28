@@ -32,7 +32,9 @@ TIEU_DE = {"tong_quan": "Tổng quan: bộ số của bạn", "nghich_ly": "Bên
 TEN_MOC = {"khoi_chu_ky": "mở chu kỳ 9 năm mới", "khep_chu_ky": "khép chu kỳ 9 năm", "chuyen_dinh": "sang giai đoạn đời mới"}
 TEN_VT = {**lg.TEN_NGAN_VI_TRI, "ngay_sinh": "Ngày sinh"}
 NHOM_THEN_CHOT = ("khoi_su", "doi_viec", "tien_bac", "quan_he", "khep_lai")
-HIEM, IT_GAP = 0.01, 0.02   # "hiếm" < 1% số ngày, "ít gặp" < 2%, còn lại "khá phổ biến"
+# Có khoảng 130 cặp nên một cặp trung bình đã chỉ ~0,8% số ngày: "hiếm" < 0,5% (cứ 10 người khoảng 1 người), "ít gặp" < 0,75%, còn lại "khá phổ biến".
+# Ngưỡng cũ 1% / 2% gọi gần một nửa số người là hiếm và nửa còn lại là ít gặp.
+HIEM, IT_GAP = 0.005, 0.0075
 
 
 def _tvt(vt: str) -> str:
@@ -107,8 +109,7 @@ def _thang_nam(thang: int, nam: int) -> str:
     from app import ngon_ngu  # noqa: PLC0415
     if ngon_ngu.la_viet():
         return f"{thang}/{nam}"
-    from app.luangiai.hoi_en import _THANG_EN  # noqa: PLC0415
-    return f"{_THANG_EN[thang - 1]} {nam}"
+    return dinh_dang.thang_nam_dai(thang, nam)
 
 
 def _tuoi(g: dict) -> str:
@@ -144,11 +145,11 @@ def _tong_quan(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy
         if len(noi) >= 2:
             tk = (store.nghia_so(s) or {}).get("tu_khoa", "")
             doan.append(L("tsbd.tq.lap", "Số {s} xuất hiện {n} lần trong bộ số của bạn ({noi}) — nét {tk} đậm hơn "
-                          "ở người chỉ có số này một lần.", s=s, n=len(noi), noi=", ".join(noi), tk=tk.lower()))
+                          "ở người chỉ có số này một lần.", s=s, n=len(noi), noi=dinh_dang.ke(noi), tk=tk.lower()))
     thieu = (mo_rong.get("bieu_do") or {}).get("so_thieu") or []
     if thieu:
         doan.append(L("tsbd.tq.thieu", "Biểu đồ ngày sinh của bạn có {co}/9 số, thiếu {thieu} — những nét "
-                      "bạn thường phải chủ động rèn thay vì có sẵn.", co=9 - len(thieu), thieu=", ".join(map(str, thieu))))
+                      "bạn thường phải chủ động rèn thay vì có sẵn.", co=9 - len(thieu), thieu=dinh_dang.ke(map(str, thieu))))
     lh, nc = _nhom(so.get("linh_hon") or 0), _nhom(so.get("nhan_cach") or 0)
     if lh and nc:
         doan.append(L("tsbd.tq.trong_ngoai", "Bên trong bạn thuộc nhóm {a}, người khác nhìn thấy trước nhóm {b}", a=lh[1]["ten"], b=nc[1]["ten"])
@@ -205,7 +206,7 @@ def _nghich_ly(so: dict, mo_rong: dict) -> list[str]:
         if n.get("nghia"):
             theo_so.setdefault(n["so"], {"nghia": n["nghia"], "o": []})["o"].append(_tvt(n.get("vi_tri")) if n.get("vi_tri") in TEN_VT else n.get("vi_tri"))
     for s_, v in theo_so.items():
-        doan.append(L("tsbd.nl.no_nghiep", "Nợ nghiệp {so} — ở {o}: {y}", so=s_, o=", ".join(v["o"]), y=v["nghia"].get("y_nghia", ""))
+        doan.append(L("tsbd.nl.no_nghiep", "Nợ nghiệp {so} — ở {o}: {y}", so=s_, o=dinh_dang.ke(v["o"]), y=v["nghia"].get("y_nghia", ""))
                     + (goi_y.format(g=v["nghia"]["goi_y"]) if v["nghia"].get("goi_y") else ""))
     return doan or [L("tsbd.nl.chua_du", "Bộ số của bạn chưa đủ (họ tên chưa có chữ cái) để đọc chỗ lệch giữa bên trong và bên ngoài.")]
 
@@ -233,7 +234,7 @@ def _muoi_hai_thang(ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc:
                 ghi = L("tsbd.mh.ghi_1", " Trong năm mở đầu, đây là dọn chỗ cho việc mới.")
             doan.append(L("tsbd.mh.danh_dau", "Tháng nên đánh dấu — {nhom}: {thang_nam} (tháng cá nhân {so}, {nhan}): {viec}.{ghi}",
                           nhom=van["nhom_viec"][k].lower(), thang_nam=_mm(t), so=t["so"], nhan=t["nhan"].lower(),
-                          viec=", ".join(t["hop_de"]), ghi=ghi))
+                          viec=dinh_dang.ke(t["hop_de"]), ghi=ghi))
     doan.append(L("tsbd.mh.nhip", "Nhịp từng tháng: {ds}.", ds="; ".join(f"{_mm(t)} · {t['so']} {t['nhan']}" for t in thang_ds)))
     if any(t["thang"] == 1 for t in thang_ds[1:]):
         doan.append(van["ghi_chu_thang_1"])
@@ -263,10 +264,10 @@ def _su_nghiep(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy
     nhom_nc = _nhom(nc) if nc else None
     if cv:
         cong_thuc = L("tsbd.sn.cong_thuc", "Công thức nghề của bạn: Đường đời {dd} cho thế mạnh {manh}", dd=so["duong_doi"],
-                      manh=cv["the_manh"].rstrip(".").lower())
+                      manh=cv["the_manh"].rstrip(".。").lower())
         if cs:
             cong_thuc += L("tsbd.sn.cong_thuc_sm", "; Sứ mệnh {sm} là đích bạn hướng tới — vai trò {vai}", sm=sm,
-                           vai=cs["vai_tro"].rstrip(".").lower())
+                           vai=cs["vai_tro"].rstrip(".。").lower())
         if nhom_nc:
             cong_thuc += L("tsbd.sn.cong_thuc_nc", "; ở chỗ làm, người khác thấy trước một người {bieu_hien} (Nhân cách {nc})",
                            bieu_hien=nhom_nc[1]["bieu_hien"], nc=nc)
@@ -274,12 +275,12 @@ def _su_nghiep(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy
         if cs and _nhom(so["duong_doi"]) and _nhom(sm) and _nhom(so["duong_doi"])[0] != _nhom(sm)[0]:
             doan.append(L("tsbd.sn.khac_nhom", "Đường đời và Sứ mệnh của bạn khác nhóm, nên việc hợp nhất thường là việc dùng được cả hai: thế mạnh "
                           "hằng ngày của số {dd} để đi tới vai trò của số {sm} ({manh}).", dd=so["duong_doi"], sm=sm,
-                          manh=cs["the_manh"].rstrip(".").lower()))
+                          manh=cs["the_manh"].rstrip(".。").lower()))
         doan.append(L("tsbd.sn.bay", "Bẫy hay mắc: {x}", x=cv["cai_bay"]))
         thang_tien = [t for t in _thang_toi(ngay, thang, ngay_xem) if "tien_bac" in t["nhom"]][:2]
         doan.append(L("tsbd.sn.tien", "Tiền bạc: {x}", x=cv["tien_bac"])
                     + (L("tsbd.sn.thang_tien", " Tháng hợp bàn chuyện tiền, lương trong 12 tháng tới: {ds}.",
-                         ds=", ".join(_mm(t) for t in thang_tien)) if thang_tien else ""))
+                         ds=dinh_dang.ke(_mm(t) for t in thang_tien)) if thang_tien else ""))
     hien, ke, _ = _giai_doan(ngay, thang, nam, ngay_xem.year, quy_uoc)
     nd = store.nghia_dinh_cao(hien["so"]) or {}
     tt = store.nghia_thu_thach(hien["thu_thach"]) or {}
@@ -384,22 +385,22 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
     # chương 1
     # EN-2 (P2-12): "x% số ngày cho ra con số này" (~1/9 với mọi số) là "aha" giả → thân hộp nói nét mạnh và mặt dễ lệch
     # của chính con số; tỉ lệ chỉ còn ở "Vì sao nói vậy". Cặp Đường đời + Ngày sinh hiếm vẫn nêu ở đoạn thân (aha thật).
-    mt = (nghia_dd.get("mat_toi") or "").split(",")[0].strip()
+    mt = (nghia_dd.get("mat_toi") or "").replace("，", ",").replace("、", ",").split(",")[0].strip()
     _dl = ((tsv2.chan_dung(d["so"]) or {}).get("tong_quan") or {}).get("dong_luc") or ""
     hop = [kh.hop("cot_loi", L("tsbd.k.dd_td", "Đường đời {so} — {tk}", so=d["so"], tk=nghia_dd.get("tu_khoa", "")).rstrip(" —"),
                   # Review EN-2 (#7): thân không lặp từ khoá ở tiêu đề — nói động lực (kho chân dung) rồi mặt dễ lệch.
-                  (L("tsbd.k.tiep_suc", "Điều tiếp sức cho bạn: {x}.", x=_dl[:1].lower() + _dl[1:].rstrip(".")) if _dl else
+                  (L("tsbd.k.tiep_suc", "Điều tiếp sức cho bạn: {x}.", x=_dl[:1].lower() + _dl[1:].rstrip(".。")) if _dl else
                    L("tsbd.k.net_manh", "Nét mạnh: {x}.", x=nghia_dd.get("tu_khoa", "").lower()) if nghia_dd.get("tu_khoa") else "")
                   + (L("tsbd.k.de_lech", " Mặt dễ lệch: {x}.", x=mt[:1].lower() + mt[1:]) if mt else "")
                   + (L("tsbd.k.so_cai", " Số cái: nét đậm và đòi hỏi nhiều ở chính bạn.") if d["so"] in (11, 22, 33) else ""),
                   ma=kh.ma_mau("thanso", "tong_quan", "duong_doi", str(d["so"])))]
     for s_, noi in lap[:1]:
         hop.append(kh.hop("diem_manh", L("tsbd.k.lap_td", "Số {s} lặp {n} lần", s=s_, n=len(noi)),
-                          L("tsbd.k.lap", "Ở {noi} — nét {tk} đậm hơn người chỉ có số này một lần.", noi=", ".join(noi),
+                          L("tsbd.k.lap", "Ở {noi} — nét {tk} đậm hơn người chỉ có số này một lần.", noi=dinh_dang.ke(noi),
                             tk=(store.nghia_so(s_) or {}).get("tu_khoa", "").lower()),
                           ma=kh.ma_mau("thanso", "tong_quan", "lap", str(s_))))
     if thieu:
-        hop.append(kh.hop("luu_y", L("tsbd.k.thieu_td", "Biểu đồ thiếu {ds}", ds=", ".join(map(str, thieu))),
+        hop.append(kh.hop("luu_y", L("tsbd.k.thieu_td", "Biểu đồ thiếu {ds}", ds=dinh_dang.ke(map(str, thieu))),
                           L("tsbd.k.thieu", "Những nét này bạn thường phải chủ động rèn thay vì có sẵn."),
                           huong_xu_ly=L("tsbd.k.thieu_xu_ly", "Chọn một thói quen nhỏ cho mỗi số thiếu, làm đều hơn là làm nhiều."),
                           ma=kh.ma_mau("thanso", "tong_quan", "thieu", "-".join(map(str, thieu)))))
@@ -417,7 +418,7 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
                                     "tỉ lệ tính trên mẫu mọi ngày (không phải thống kê dân số); cách tính con số Đường đời: {qu}.",
                                     so=d["so"], pt=_pt(d["ty_le"]), mau=t["mau"],
                                     qu=L(f"tsbd.qu.{quy_uoc}", lg.TEN_QUY_UOC_DD[quy_uoc]) if quy_uoc in lg.TEN_QUY_UOC_DD else quy_uoc),
-                                  L("tsbd.k.cc_bo_so", "Bộ số: {ds}.", ds=", ".join(f"{_tvt(v)} {bo[v]}" for v in bo if bo[v]))],
+                                  L("tsbd.k.cc_bo_so", "Bộ số: {ds}.", ds=dinh_dang.ke(f"{_tvt(v)} {bo[v]}" for v in bo if bo[v]))],
                        "cau_tu_soi": L("tsbd.tu_soi.tq", "Con số nào trong bộ số bạn thấy giống mình nhất ngay lần đọc đầu?")}
 
     # chương 2
@@ -433,7 +434,7 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
                           L("tsbd.k.hieu_lam", "{bi} — trong khi điều bạn cần là {can}.", bi=_dau(nc[1]["bi_hieu_lam"]), can=lh[1]["can"]),
                           huong_xu_ly=cn.get("cach_noi_ro"), ma=kh.ma_mau("thanso", "nghich_ly", "hieu_lam", str(so["nhan_cach"]))))
         if cn.get("khi_hoa"):
-            hop.append(kh.hop("loi_khuyen", L("tsbd.k.hoa_td", "Khi hai phía hoà vào nhau"), cn["khi_hoa"],
+            hop.append(kh.hop("diem_manh", L("tsbd.k.hoa_td", "Khi hai phía hoà vào nhau"), cn["khi_hoa"],
                               ma=kh.ma_mau("thanso", "nghich_ly", "hoa", f"{lh[0]}-{nc[0]}")))
         can_cu.append(L("tsbd.k.cc_lh_nc", "Linh hồn {lh} (nhóm {a}) × Nhân cách {nc} (nhóm {b}): {ten}.", lh=so["linh_hon"],
                         a=lh[1]["ten"], nc=so["nhan_cach"], b=nc[1]["ten"], ten=cn["ten"]))
@@ -445,7 +446,7 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
                               ma=kh.ma_mau("thanso", "nghich_ly", "dd_sm", "cung")))
         else:
             cn2 = _cau_noi(dd_[0], sm[0])
-            hop.append(kh.hop("loi_khuyen", L("tsbd.k.dd_sm_khac_td", "Đường đi khác nơi hướng tới"), f"{cn2['ten']}: {cn2['doc']}",
+            hop.append(kh.hop("cot_loi", L("tsbd.k.dd_sm_khac_td", "Đường đi khác nơi hướng tới"), f"{cn2['ten']}: {cn2['doc']}",
                               ma=kh.ma_mau("thanso", "nghich_ly", "dd_sm", "khac")))
         can_cu.append(L("tsbd.k.cc_dd_sm", "Đường đời {dd} (nhóm {a}) ↔ Sứ mệnh {sm} (nhóm {b}).", dd=so["duong_doi"], a=dd_[1]["ten"],
                         sm=so["su_menh"], b=sm[1]["ten"]))
@@ -459,13 +460,13 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
     y = ngay_xem.year
     ncn = int(tinh.nam_ca_nhan(ngay, thang, y, "duong_lich"))
     hop = [kh.hop("cot_loi", L("tsbd.k.ncn_td", "Năm cá nhân {so}", so=ncn),
-                  van["nam_doc_thang"][str(ncn)].rstrip(". ") + ".",
+                  van["nam_doc_thang"][str(ncn)].rstrip(". 。") + ".",
                   ma=kh.ma_mau("thanso", "muoi_hai_thang", "nam", str(ncn)))]
     for k in ("khoi_su", "tien_bac", "quan_he"):
         for t_ in tc.get(k, [])[:1]:
             hop.append(kh.hop("thoi_diem", f"{van['nhom_viec'][k]}: {_mm(t_)}",
                               L("tsbd.k.thang", "Tháng cá nhân {so} ({nhan}): {viec}.", so=t_["so"], nhan=t_["nhan"].lower(),
-                                viec=", ".join(t_["hop_de"])),
+                                viec=dinh_dang.ke(t_["hop_de"])),
                               muc="thuan", ma=kh.ma_mau("thanso", "muoi_hai_thang", k, str(t_["so"]))))
     ra["muoi_hai_thang"] = {"hop": hop,
                             "tom_tat": L("tsbd.k.mh_tom", "Năm cá nhân {so}; {n} tháng đáng chú ý dành riêng cho bạn.", so=ncn, n=so_then_chot),
@@ -503,7 +504,7 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
             if h_cy:
                 hop.insert(min(2, len(hop)), h_cy)
     ra["su_nghiep"] = {"hop": hop,
-                       "tom_tat": (L("tsbd.k.sn_tom_manh", "Thế mạnh {x}; ", x=cv.get("the_manh", "").split(",")[0].lower()) if cv else "")
+                       "tom_tat": (L("tsbd.k.sn_tom_manh", "Thế mạnh {x}; ", x=cv.get("the_manh", "").replace("，", ",").replace("、", ",").split(",")[0].lower()) if cv else "")
                        + L("tsbd.k.sn_tom_gd", "giai đoạn {dinh}/4.", dinh=hien["dinh"]),
                        "can_cu": [L("tsbd.k.cc_sn", "Chân dung công việc theo Đường đời {dd}, Sứ mệnh {sm}, Nhân cách {nc}; giai đoạn đỉnh cao "
                                     "theo chu kỳ 9 năm.", dd=so["duong_doi"], sm=so.get("su_menh"), nc=so.get("nhan_cach"))],
@@ -512,5 +513,5 @@ def _khuon(so: dict, ngay: int, thang: int, nam: int, ngay_xem: dt.date, quy_uoc
 
 
 def _dau(s: str | None) -> str:
-    s = (s or "").strip().rstrip(".")
+    s = (s or "").strip().rstrip(".。")
     return s[:1].upper() + s[1:] if s else ""

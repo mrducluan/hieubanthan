@@ -44,7 +44,7 @@ export function ChiSoTen({ cs }: { cs: ChiSoTenKq }) {
   const theDm: The[] = dm.nghia.length
     ? dm.nghia.map((ng, i) => ({ ma: `dam_me_an_${ng.so}`, ten: dm.ten, tag: so(ng.so), doc: dm.doc, cach_tinh: dm.cach_tinh,
         ghi_chu: i === 0 ? dm.ghi_chu || undefined : undefined, nghia: ng }))
-    : [{ ma: "dam_me_an", ten: dm.ten, tag: dm.so.length ? c("ten.so_ds", { ds: dm.so.join(", ") }) : "—", doc: dm.doc,
+    : [{ ma: "dam_me_an", ten: dm.ten, tag: dm.so.length ? c("ten.so_ds", { ds: dm.so.join(c("noi_so")) }) : "—", doc: dm.doc,
         cach_tinh: dm.cach_tinh, ghi_chu: dm.ghi_chu, nghia: null }];
   const the: The[] = [
     ...theDm,

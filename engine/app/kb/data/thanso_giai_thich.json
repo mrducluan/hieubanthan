@@ -64,7 +64,7 @@
   },
   "so_cai": {
    "tieu_de": "Số cái (11, 22, 33) là gì?",
-   "noi_dung": "Là các số không rút gọn tiếp khi tính. Truyền thống coi chúng là phiên bản 'cường độ cao' của 2, 4, 6. Nhiều trang Việt chỉ giữ 11 và 22, rút 33 về 6; trang này giữ cả 33. Số cái không phải là 'người được chọn' — tỷ lệ người mang số chủ đạo 11 là khoảng 9–10% dân số.",
+   "noi_dung": "Là các số không rút gọn tiếp khi tính. Truyền thống coi chúng là phiên bản 'cường độ cao' của 2, 4, 6. Nhiều trang Việt chỉ giữ 11 và 22, rút 33 về 6; trang này giữ cả 33. Số cái không phải là 'người được chọn' — tuỳ cách cộng, số chủ đạo 11 chiếm khoảng 6–10% số ngày sinh.",
    "tu_khoa": [
     "so cai la gi",
     "33 co duoc",
@@ -232,7 +232,7 @@
   },
   "ty_le": {
    "tieu_de": "Bao nhiêu người cùng số với tôi?",
-   "noi_dung": "Phần lớn số chủ đạo chiếm khoảng 9–11% dân số (hàng trăm triệu người); 6 và 33 mỗi số khoảng 5–6%, còn 2 và 22 chỉ khoảng 1,5–2,5% vì quy ước giữ số cái. Chuỗi năm cá nhân trùng khít với mọi người cùng ngày và tháng sinh (khoảng 1/366 dân số).",
+   "noi_dung": "Các số 1, 3, 5, 7, 8, 9 mỗi số chiếm khoảng 11% số ngày sinh. Những số còn lại tuỳ cách cộng: 2 và 4 thường ít hơn một chút, 6 khoảng 5–10%, 11 khoảng 6–10%, 22 khoảng 2–3%, 33 khoảng 1–6%. Đây là tỉ lệ đếm trên lịch, không phải thống kê dân số. Chuỗi năm cá nhân trùng khít với mọi người cùng ngày và tháng sinh (khoảng 1/366).",
    "tu_khoa": [
     "bao nhieu nguoi cung"
    ]

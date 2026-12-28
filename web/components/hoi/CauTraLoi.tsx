@@ -346,10 +346,11 @@ function NutLuu({ t, cauHoi, moDun }: { t: KetQuaHoi; cauHoi?: string; moDun: st
 function NutChiaSe({ ds, moDun, maMoi: maCuaToi }: { ds?: KhoiTrucQuan[]; moDun: string; maMoi: string | null }) {
   const c = useChuChung();
   const hd = useChuHoiDap();
+  const { ban } = useNgonNgu();
   const [the, setThe] = useState<{ ma: string; tu: string; link: string } | null>(null);
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
-  if (!laMangThe(moDun)) return null;
+  if (ban || !laMangThe(moDun)) return null;      // ba bản Hán / Hàn chưa có trang nhận thẻ
   const khoi = ds?.find((k) => (k as CoCauChuan).cau_chuan && tuKhoi(k));
   if (!khoi) return null;
   const cau = (khoi as CoCauChuan).cau_chuan!;

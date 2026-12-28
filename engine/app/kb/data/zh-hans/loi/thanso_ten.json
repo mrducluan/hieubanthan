@@ -1,0 +1,10 @@
+{
+ "_trang_thai": "bien_tap",
+ "thanso.ten.dm_khong": "你的姓名里没有重复的数字，所以没有特别突出的隐藏热情数。",
+ "thanso.ten.dm_rai": "有好几个数字并列出现最多次（{ds}）。你的才能分布得很平均，没有哪一个隐藏热情数特别突出。",
+ "thanso.ten.dm_trung": "它和你的{vt}根数相同，都是 {so}",
+ "thanso.ten.dm_dam": "这个特质在你身上通常更明显，因为{ds}。",
+ "thanso.ten.giua": "{a} {x} 和 {b} {y}",
+ "thanso.ten.tu_duy_khai": "用姓氏以外的名字计算；如果你在个人资料里填了平常的称呼，就改用那个称呼。",
+ "thanso.ten.tu_duy_cuoi": "依你完整姓名里的名字（不含姓）计算。如果大家平常用别的名字叫你，把那个称呼加进个人资料，这个数字就会跟着它算。"
+}

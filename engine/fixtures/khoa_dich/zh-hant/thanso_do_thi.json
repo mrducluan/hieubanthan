@@ -1,0 +1,61 @@
+{
+ "source": {
+  "ten": "7b29c55fd5c95f",
+  "luu_y": "cbf2ec579fbf6f"
+ },
+ "ten_phai": {
+  "pitago": "53a4f89e7c3e65",
+  "chaldea": "d2b4ad1603517e",
+  "chung": "e0f304211c54ca"
+ },
+ "nhom": {
+  "ten_day_du": {
+   "ten": "217a1f28a25fc9"
+  },
+  "linh_hon": {
+   "ten": "460bd53f75a50f"
+  },
+  "nhan_cach": {
+   "ten": "4dd0f338b48397"
+  }
+ },
+ "quan_he": {
+  "cong_huong": {
+   "ten": "2dafb8f1b78fb9",
+   "cach_doc": "eea57b606486df",
+   "goi_y": "db4642c0a6fb0e"
+  },
+  "khac_nhip": {
+   "ten": "05749ed861020f",
+   "cach_doc": "f80917685c52d7",
+   "goi_y": "d53b8370c20e6b"
+  },
+  "bo_sung": {
+   "ten": "aa3884e1d3eec8",
+   "cach_doc": "f075127ccf398a",
+   "goi_y": "1379d4351379d4"
+  },
+  "nhip_thoi_gian": {
+   "ten": "a29e509607877e",
+   "cach_doc": "bf642c776a4792",
+   "goi_y": "3e41299d779b26"
+  }
+ },
+ "quy_tac_dien_dat": [
+  {
+   "noi_dung": "31c1daf86ed043"
+  },
+  {
+   "noi_dung": "da24177368baf7"
+  },
+  {
+   "noi_dung": "3080c479342da7"
+  },
+  {
+   "noi_dung": "41e666f58bdd38"
+  },
+  {
+   "noi_dung": "6fbb6b61aca375"
+  }
+ ]
+}

@@ -73,6 +73,8 @@ const MAU_COT_LOI: Record<string, { o: string; so: string; nhan: string }> = {
 export interface HeroSoChuDaoProps {
   t: ChuTS;
   en: boolean;
+  /** Thẻ của tên người xem: "h2" khi trang đã có H1 riêng (ba bản Hán / Hàn). */
+  capTen?: "h1" | "h2";
   nhanTren: string;
   tenChinh: string;
   ngaySinhHien: string;
@@ -95,7 +97,7 @@ export interface HeroSoChuDaoProps {
 }
 
 export function HeroSoChuDao({
-  t, en, nhanTren, tenChinh, ngaySinhHien, tenLech, dl, hienSoLon,
+  t, en, capTen: Ten = "h1", nhanTren, tenChinh, ngaySinhHien, tenLech, dl, hienSoLon,
   phai, dsPhai, doiPhai, quyUoc, doiQuyUoc, moPhai, doiMoPhai, goiYPhai,
   kq, phKq, ddVt, soLon,
 }: HeroSoChuDaoProps) {
@@ -122,7 +124,7 @@ export function HeroSoChuDao({
             </span>
             <div className="min-w-0">
               <p className="eyebrow">{nhanTren}</p>
-              <h1 className="mt-0.5 text-2xl leading-tight text-fg sm:text-3xl" data-testid="ten-chinh">{tenChinh}</h1>
+              <Ten className="mt-0.5 text-2xl leading-tight text-fg sm:text-3xl" data-testid="ten-chinh">{tenChinh}</Ten>
               <p className="mt-0.5 text-xs text-fg-muted" data-testid="ngay-sinh">{ngaySinhHien}</p>
               {tenLech && <p className="mt-1 text-xs text-moon" data-testid="ten-lech">{tenLech}</p>}
             </div>

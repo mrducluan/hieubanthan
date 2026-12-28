@@ -1,0 +1,23 @@
+{
+ "_trang_thai": "bien_tap",
+ "hoi.tq.ts.vt.duong_doi": "생명수",
+ "hoi.tq.ts.vt.linh_hon": "영혼수",
+ "hoi.tq.ts.vt.nhan_cach": "성격수",
+ "hoi.tq.ts.vt.su_menh": "표현수",
+ "hoi.tq.ts.vt.ngay_sinh": "생일수",
+ "hoi.tq.ts.vt.thai_do": "태도수",
+ "hoi.tq.ts.thang": "{t}월",
+ "hoi.tq.ts.thang_ca_nhan": "개인 월수",
+ "hoi.tq.ts.chang": "{a}–{b}세",
+ "hoi.tq.ts.chang_cuoi": "{a}세부터",
+ "hoi.tq.ts.so_tieu_de": "이 답에 쓰인 숫자들",
+ "hoi.tq.ts.nam_vong": "9년 주기 속의 {nam}년",
+ "hoi.tq.ts.nam_nen": "올해 힘을 쓸 일과 줄일 일",
+ "hoi.tq.ts.nen": "힘을 쓸 일",
+ "hoi.tq.ts.tranh": "줄일 일",
+ "hoi.tq.ts.so_mat": "숫자 {so}: 강점과 놓치기 쉬운 점",
+ "hoi.tq.ts.manh": "강점",
+ "hoi.tq.ts.vap": "놓치기 쉬운 점",
+ "hoi.tq.khop_so": "숫자 {n}",
+ "hoi.tq.ts.nam_vong_so": "9년 주기 속의 개인 연도수 {so}"
+}

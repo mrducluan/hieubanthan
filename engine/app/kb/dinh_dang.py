@@ -42,6 +42,12 @@ def thang_nam_dai(m: int, y: int) -> str:
     return s["thang_nam_dai"].format(m=int(m), y=int(y), thang=s["thang_dai"][int(m) - 1] if s["thang_dai"] else m)
 
 
+def ten_thang(m: int) -> str:
+    """Tên riêng của tháng trong câu: "June" · "6월" · "6月"."""
+    s = ngon_ngu.so()
+    return s["thang_dai"][int(m) - 1] if s["thang_dai"] else s["ngay_thang"].split("{d}")[0].strip().format(m=int(m))
+
+
 def khoang_thang(m1: int, y1: int, m2: int, y2: int) -> str:
     """Khoảng tháng, nhãn hẹp: "T8–T9/2027" · "Aug–Sep 2027"; khác năm thì viết đủ hai đầu."""
     if (m1, y1) == (m2, y2):

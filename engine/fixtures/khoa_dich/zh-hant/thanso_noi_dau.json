@@ -1,0 +1,147 @@
+{
+ "chi_so": {
+  "duong_doi": "41c34c41a710ec",
+  "su_menh": "0fe3dab80127b8",
+  "linh_hon": "5b979d4e432c23",
+  "nhan_cach": "1397fcbe4933fe",
+  "so_ngay_sinh": "e0f304210a2210",
+  "so_thai_do": "3fa136d7c6f16b",
+  "nam_ca_nhan": "88f80ec2532d0a",
+  "thang_ca_nhan": "75ed70c45a22f3",
+  "ngay_ca_nhan": "ca046011a99726",
+  "dinh_cao": "2b58d962850144",
+  "thu_thach_chinh": "dbab60505169a6",
+  "no_nghiep": "1c7318828b094e",
+  "bai_hoc_nghiep": "854c62a823e218",
+  "so_vang_bieu_do": "759056992cf991",
+  "thang_mo_dau": "3b3c1aa9a8d6e5"
+ },
+ "source": {
+  "ten": "62804f26199aac",
+  "luu_y": "764a9fb35a82d8"
+ },
+ "tru": {
+  "su_nghiep_tien_bac": {
+   "ten": "481651301bcfe1",
+   "mo_ta": "892a4ffe810038"
+  },
+  "tinh_cam_gia_dinh": {
+   "ten": "74489d61ffd154",
+   "mo_ta": "9597891f6027e7"
+  },
+  "ban_than_tam_ly": {
+   "ten": "bbf53802c5455f",
+   "mo_ta": "0ab1766409c5d2"
+  },
+  "thoi_diem_chu_ky": {
+   "ten": "dc9b6f45db9c19",
+   "mo_ta": "9f48355cb4d984"
+  },
+  "bai_hoc_y_nghia": {
+   "ten": "0b6ab6708ee4fe",
+   "mo_ta": "3932316ab91b96"
+  }
+ },
+ "cau_hoi": [
+  {
+   "noi_dau": "b9deb15a4c4dea",
+   "cau": "a318a640912534"
+  },
+  {
+   "noi_dau": "e39a8b0c2933c2",
+   "cau": "390714c1b1e865"
+  },
+  {
+   "noi_dau": "7a6b8e87fbe4d5",
+   "cau": "53ccab8e60f63d"
+  },
+  {
+   "noi_dau": "f4b82ac3acc19c",
+   "cau": "fdd423bdcbfc2b"
+  },
+  {
+   "noi_dau": "4b8fcb9fb9a1eb",
+   "cau": "e0ac3ec2b99492"
+  },
+  {
+   "noi_dau": "58b7cf52eae2ad",
+   "cau": "003eca4f16168c"
+  },
+  {
+   "noi_dau": "d18dd3cb996c33",
+   "cau": "4e0eed62f6ee53"
+  },
+  {
+   "noi_dau": "e6999d1303dd0e",
+   "cau": "722748c6b0d664"
+  },
+  {
+   "noi_dau": "9bc75171a6ba6e",
+   "cau": "ee52ff628985cb"
+  },
+  {
+   "noi_dau": "32fe918e8c6411",
+   "cau": "2f254ccbfeb619"
+  },
+  {
+   "noi_dau": "300ec503ee2b74",
+   "cau": "a272c772f6b514"
+  },
+  {
+   "noi_dau": "c7108b7f48b492",
+   "cau": "aded9e8321a0e0"
+  },
+  {
+   "noi_dau": "2cb88d8ae0b128",
+   "cau": "73429b27675d1e"
+  },
+  {
+   "noi_dau": "73ba0a0794c873",
+   "cau": "723bd15b480787"
+  },
+  {
+   "noi_dau": "ad224901138826",
+   "cau": "a45dad02074208"
+  },
+  {
+   "noi_dau": "27bd7738389d35",
+   "cau": "650ab79a9a5a93"
+  },
+  {
+   "noi_dau": "c1cd07b4274cee",
+   "cau": "499b6e75de9c0e"
+  },
+  {
+   "noi_dau": "71d1b72b9ca88c",
+   "cau": "a91d285c404c00"
+  },
+  {
+   "noi_dau": "8b21e1998cf844",
+   "cau": "9507ce7941eef9"
+  },
+  {
+   "noi_dau": "907df9ea108f64",
+   "cau": "57465738ce8be5"
+  },
+  {
+   "noi_dau": "fe0cb9aa47251d",
+   "cau": "173a656fcb7f6d"
+  },
+  {
+   "noi_dau": "972e4f844066ec",
+   "cau": "3dafc85af56754"
+  },
+  {
+   "noi_dau": "04681630e41aa1",
+   "cau": "e5cea9548247ff"
+  },
+  {
+   "noi_dau": "62a758fb98562e",
+   "cau": "ab4381b7c0d344"
+  },
+  {
+   "noi_dau": "771b7015c1664c",
+   "cau": "4d301a33e7b51f"
+  }
+ ]
+}

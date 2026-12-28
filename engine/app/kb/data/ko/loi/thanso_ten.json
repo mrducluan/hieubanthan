@@ -1,0 +1,10 @@
+{
+ "_trang_thai": "bien_tap",
+ "thanso.ten.dm_khong": "이름에 되풀이되는 숫자가 없어서, 두드러진 숨은 열정수도 없어요.",
+ "thanso.ten.dm_rai": "가장 많이 나온 숫자가 여러 개예요({ds}). 재능이 고르게 퍼져 있어서, 하나만 앞서는 숨은 열정수는 없어요.",
+ "thanso.ten.dm_trung": "숫자 {so}(은/는) {vt}(와/과) 뿌리가 같아요",
+ "thanso.ten.dm_dam": "{ds}. 그래서 이런 면이 더 짙게 나타나는 편이에요.",
+ "thanso.ten.giua": "{a} {x}(와/과) {b} {y}",
+ "thanso.ten.tu_duy_khai": "프로필에 적은, 평소에 불리는 이름으로 계산했어요.",
+ "thanso.ten.tu_duy_cuoi": "성을 뺀 이름으로 계산했어요. 평소에 다른 이름으로 불린다면 프로필에 적어 주세요. 그 이름으로 다시 계산해 드려요."
+}

@@ -146,6 +146,8 @@ export const CHU_THAN_SO_UI = {
   "nghi_thuc.b2": m(K, "Cộng từng chữ số của ngày tháng năm sinh", "Adding each digit of your birth date"),
   "nghi_thuc.b3": m(K, "Rút gọn — giữ nguyên số cái 11, 22, 33", "Reducing — keeping master numbers 11, 22, 33"),
   "ban_do.aria": m(K, "Bản đồ con số", "Number map"),
+  "noi_so": m(K, ", ", ", "),
+  "ban_do.noi_phai": m(K, "Phần dưới đây đọc theo phái Pitago: con số chính gọi là số Đường đời, có thể khác Số Chủ Đạo của phái Phillips ở trên.", "The part below follows the Pythagorean method. Its main number is called the Life Path, and it can differ from the Phillips Ruling Number above."),
   "ban_do.ten": m(K, "bản đồ con số", "number map"),
 
   // ---------------------------------------------------------------- chân dung (ChanDung)
