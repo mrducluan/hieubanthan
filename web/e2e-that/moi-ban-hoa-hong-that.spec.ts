@@ -72,7 +72,7 @@ test("A mời B → B lưu hồ sơ → thưởng hai phía ngay · bật hoa h�
   const a = await trangMoi(browser);
   await a.goto("/dang-nhap?tiep=/tai-khoan");
   await dangNhap(a, EMAIL_A);
-  await expect(a).toHaveURL(/\/tai-khoan/);
+  await expect(a).toHaveURL(/^[^?]*\/tai-khoan/);
   await expect(await luuHoSo(a)).toContainText("Sao chào mừng");
   const link = a.getByLabel("Link mời cá nhân");
   await expect(link).toHaveValue(/\?gt=[a-z0-9]{8}$/, { timeout: 30_000 });
@@ -91,7 +91,7 @@ test("A mời B → B lưu hồ sơ → thưởng hai phía ngay · bật hoa h�
   await expect.poll(() => b.evaluate(() => JSON.parse(localStorage.getItem("hbt.gt") ?? "null")?.ma)).toBe(ma);
   await b.goto("/dang-nhap?tiep=/tai-khoan");
   await dangNhap(b, EMAIL_B);
-  await expect(b).toHaveURL(/\/tai-khoan/);
+  await expect(b).toHaveURL(/^[^?]*\/tai-khoan/);
   const baoB = await luuHoSo(b);
   await expect(baoB).toContainText("Sao chào mừng");
   await expect(baoB).toContainText("Sao vì nhận lời mời của bạn bè");
