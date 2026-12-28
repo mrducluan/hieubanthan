@@ -64,6 +64,8 @@ def _lien_ket(ds_: list[dict], **slot) -> list[dict]:
     """Chỉ đường dẫn trong site hoặc neo trên trang Phong thuỷ thuộc danh sách cố định."""
     kq = []
     for x in ds_:
+        if x.get("duong") == "/xem-tuoi-lam-nha" and not ngon_ngu.co_tuc("lam_nha"):
+            continue                    # Kim lâu, Hoang ốc: tục Việt Nam
         muc = {"nhan": x["nhan"].format(**slot)}
         if x.get("duong", "").startswith("/"):
             muc["duong"] = x["duong"].format(**slot)
@@ -259,9 +261,9 @@ def _han_nam(r: dict, nha: dict, sinh: dict | None, nam_lx: int, nam_am: int) ->
     for p, k in ((ts, "tam_sat"), (p2, "2"), (p5, "5")):
         nhan[p] = _m(f"hn.nhan.{k}")
     r["luoi_nam"] = {"nam": nam_lx, "can_chi": hn["can_chi"] if ngon_ngu.la_viet() else _can_chi(hn["can_chi"]),
-                     "o": [{"cung": x["cung"], "phuong": ("Center" if not ngon_ngu.la_viet() and x["phuong"] == "Giữa nhà" else x["phuong"]),
+                     "o": [{"cung": x["cung"], "phuong": (_h("Trung cung") if not ngon_ngu.la_viet() and x["phuong"] == "Giữa nhà" else x["phuong"]),
                             "sao": x["sao"], "nhan": nhan.get(x["phuong"])} for x in hn["phi_tinh"]]}
-    if sinh:
+    if sinh and ngon_ngu.co_tuc("lam_nha"):
         from app.luangiai import tuoi_dan_gian as L_tdg  # noqa: PLC0415
         s_ngay = sinh.get("ngay")
         t = L_tdg.xem_tuoi_lam_nha(sinh["nam"], nam_am, s_ngay.month if s_ngay else None, s_ngay.day if s_ngay else None)

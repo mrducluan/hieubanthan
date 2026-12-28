@@ -46,6 +46,13 @@ def _cau_thuong(them: str, ho: str) -> list[str]:
     return ra
 
 
+@functools.lru_cache(maxsize=4)
+def bang_gian(ho: str) -> dict[int, str] | None:
+    """Bảng chữ phồn → giản của họ chữ (một nguồn: `kho_mau/<họ>.json`), để hai lối viết về một lối trước khi so."""
+    g = json.loads((THU_MUC / f"{ho}.json").read_text(encoding="utf-8")).get("gian")
+    return str.maketrans(g[0], g[1]) if g else None
+
+
 class _Kho:
     def __init__(self, ho: str, them: str | None = None, cot: int = 0):
         d = json.loads((THU_MUC / f"{ho}.json").read_text(encoding="utf-8"))
@@ -55,8 +62,7 @@ class _Kho:
                 d["mau"][x[cot]].append(x[0])
         if them:             # câu bình thường của một mảng (vd Tarot) đứng cạnh kho chung: giảm chặn oan câu quen của mảng ấy
             d["mau"][THUONG] = _cau_thuong(them, ho)
-        g = d.get("gian")
-        self.gian = str.maketrans(g[0], g[1]) if g else None      # hai lối chữ Hán về một lối trước khi so
+        self.gian = bang_gian(ho.rsplit("_", 1)[-1])              # hai lối chữ Hán về một lối trước khi so
         self.vd: list[tuple[frozenset, str]] = [(self.dac_trung(c), y) for y, ds in d["mau"].items() for c in ds]
         df = collections.Counter(w for f, _ in self.vd for w in f)
         n = len(self.vd)

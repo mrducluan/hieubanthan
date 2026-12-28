@@ -21,7 +21,7 @@ from app import config, ngon_ngu
 from app.calc import battu as bt_calc, battu_mo_rong as bt_mr, can_chi as cc_calc, huyen_khong as hk, lunar, phongthuy as pt, tuvi_an_sao as az, tuvi_cach_cuc as tv_cc, tuvi_phi_hoa as ph_calc
 from app.hoidap import tuvi as hd_tv
 from app.kb import battu_kb, nap, ten as _ten
-from app.kb.loi import cau, danh_sach
+from app.kb.loi import L, cau, danh_sach
 from app.luangiai import sach_xua as sx
 
 _TEP = "ung_dung_co_dien_kb.json"
@@ -259,7 +259,7 @@ def _muc_cap_van9(son: int, huong: int, van: int, ten_cap_vi: str, y_vi: str, lu
     """Dựng tên cặp & hướng điều hoà 0 đồng cho một khu vực theo KB Huyền Không (Vận 9 giữ cảnh báo Ngũ Hoàng 9–5 / 5–9)."""
     ung = (luu_y_vi or y_vi).strip()
     if not ngon_ngu.la_viet() and van == 9 and {son, huong} == {9, 5}:
-        ung = f"{ung} Period 9 Fire meets Five Yellow Earth ({son}-{huong}) — keep this sector quiet, neat, and free of drilling or heavy renovation."
+        ung = L("udcd.cap_95", "{ung} Vận 9 gặp sao 5 ({son}-{huong}): giữ phía này yên, gọn, không khoan đục.", ung=ung, son=son, huong=huong)
     return ten_cap_vi, ung
 
 

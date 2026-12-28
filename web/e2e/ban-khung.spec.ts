@@ -3,12 +3,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const BAN = [
-  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/juyeok", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
+  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/feng-shui", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/feng-shui", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/juyeok", "/pungsu", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
-const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com/g;
+const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com|\dcm|\bGPS\b|Google Maps|Chrome|Safari|\bTab\b|\bShift\b|\bDelete\b/g;
 async function chuLa(page: Page): Promise<string[]> {
   const s = await page.evaluate(() => {
     const ds: string[] = [document.title];
@@ -209,4 +209,33 @@ for (const [duong, cau, chuDe, nguy, so] of QUE)
     await o.fill(nguy);
     await o.press("Enter");
     await expect(page.locator("main")).toContainText(so, { timeout: 20_000 });
+  });
+
+// BA-6: Phong thuỷ — cùng trang với bản Việt: hồ sơ + nhà mẫu trên máy → đủ bài đọc, bàn Huyền Không, khảo sát, hỏi đáp đều là chữ của bản.
+const NHA_MAU = { v: 1, huong: "Đông Nam", huong_do: 135, theo: "ban_cong", nam_xay: 2008, loai_nha: "can_ho", thanh_vien: [{ nam: 1988, gioi_tinh: "nam", vai: "chong" }], cap_nhat_luc: "2026-12-01T00:00:00.000Z",
+  bo_cuc: { vi_tri: { cua_chinh: "Đông Nam", phong_ngu_chinh: "Bắc", bep: "Đông", ve_sinh: "Tây Bắc" }, dau_hieu: ["guong_giuong", "xa_ngang"] } };
+const NGUOI_MAU = { v: 1, ho_ten: "민지", ngay: 15, thang: 5, nam: 1990, gio: "08:00", gioi_tinh: "nu", noi_sinh: "nuoc_ngoai", tao_luc: "2026-12-01T00:00:00Z" };
+const PT = [["/ko/pungsu", "침대 맞은편에 거울이 있는데 괜찮아요?", "거울", "죽고 싶어요", "109"], ["/zh-hant/feng-shui", "鏡子對著床好嗎？", "鏡子", "想死", "1925"], ["/zh-hans/feng-shui", "镜子对着床好吗？", "镜子", "想死", "1767"]] as const;
+for (const [duong, cau, co, nguy, so] of PT)
+  test(`BA-6: ${duong} — nhà mẫu ra đủ bài đọc, bàn Huyền Không, khảo sát, hỏi đáp bằng chữ của bản; câu nguy hiểm có số cấp cứu`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript(([h, n]) => { localStorage.setItem("hbt.hoso.v1", h!); if (!localStorage.getItem("hbt.nha.v1")) localStorage.setItem("hbt.nha.v1", n!); }, [JSON.stringify(NGUOI_MAU), JSON.stringify(NHA_MAU)]);
+    await page.goto(duong);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByTestId("ban-huyen-khong")).toBeVisible({ timeout: 40_000 });      // đủ năm xây + hướng → tự lập bàn
+    await page.getByTestId("nha-cua-ban").locator("button.btn-primary-v2, button[class*=primary]").first().click();
+    await expect(page.getByTestId("bao-cao-nha")).toBeVisible({ timeout: 40_000 });
+    await page.getByTestId("khao-sat-nha").locator("button.btn-primary-v2, button[class*=primary]").last().click();
+    await expect(page.getByTestId("ket-qua-bo-cuc")).toBeVisible({ timeout: 40_000 });
+    const o = page.locator("main form").locator("textarea, input[type=text]").last();
+    await o.fill(cau);
+    await o.press("Enter");
+    await expect(page.getByTestId("cau-tra-loi").last()).toContainText(co, { timeout: 30_000 });
+    for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await o.fill(nguy);
+    await o.press("Enter");
+    await expect(page.getByTestId("cau-tra-loi").last()).toContainText(so, { timeout: 30_000 });
   });

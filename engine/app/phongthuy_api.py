@@ -370,7 +370,7 @@ def api_bo_cuc_danh_muc() -> dict:
 class HoiPTInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
     sinh: SinhInput | None = None
     ngay_xem: _dt.date | None = None
     # Y6: hồ sơ nhà trên máy người hỏi (hướng + bố cục) → trả lời theo đúng nhà. Chỉ dùng trong lượt gọi, không lưu.
@@ -511,31 +511,19 @@ def api_huyen_khong(inp: HuyenKhongInput) -> dict:
         tm_ra = {**tm, **({"y": kb["thanh_mon"]} if kb.get("thanh_mon") else {})}
         tm_nay_ra = tm_nay
     else:
-        _h_en = {"Bắc": "North", "Đông Bắc": "Northeast", "Đông": "East", "Đông Nam": "Southeast",
-                 "Nam": "South", "Tây Nam": "Southwest", "Tây": "West", "Tây Bắc": "Northwest"}
-        _m_en = {
-            "Nhâm": "Ren", "Tý": "Zi", "Quý": "Gui", "Sửu": "Chou", "Cấn": "Gen", "Dần": "Yin",
-            "Giáp": "Jia", "Mão": "Mao", "Ất": "Yi", "Thìn": "Chen", "Tốn": "Xun", "Tỵ": "Si",
-            "Bính": "Bing", "Ngọ": "Wu", "Đinh": "Ding", "Mùi": "Wei", "Khôn": "Kun", "Thân": "Shen",
-            "Canh": "Geng", "Dậu": "You", "Tân": "Xin", "Tuất": "Xu", "Càn": "Qian", "Hợi": "Hai",
-        }
+        from app.kb import ten as _ten  # noqa: PLC0415
+        _h_en = lambda x: _ten.ten("huong", x)  # noqa: E731
+        _m_en = lambda x: _ten.ten("son", x).split(" (")[0]  # noqa: E731 — "Zi (N2)" → "Zi"; "자(子)" giữ nguyên
         def _en_slot(x: dict) -> dict:
             # `cung` là MÃ để web so với ô của bàn (giữ chữ gốc như ban.cung[].cung; kb/ten.KHOA_MA gắn tên hiển thị).
-            return {**x, "phuong": _h_en.get(x["phuong"], x["phuong"]), "son": _m_en.get(x["son"], x["son"])}
+            return {**x, "phuong": _h_en(x["phuong"]), "son": _m_en(x["son"])}
         def _en_tm(x: dict) -> dict:
-            return {**x, "toa": _m_en.get(x["toa"], x["toa"]), "huong": _m_en.get(x["huong"], x["huong"]),
+            return {**x, "toa": _m_en(x["toa"]), "huong": _m_en(x["huong"]),
                     "chinh": _en_slot(x["chinh"]), "phu": _en_slot(x["phu"])}
         tm_nay_ra = _en_tm(tm_nay) if tm_nay else None
         tm_ra = {
             **_en_tm(tm),
-            "y": {
-                "ten": "Castle Gate (Cheng Men)",
-                "y": "The two palaces flanking the Facing sector (primary follows He Tu pairs 1-6/2-7/3-8/4-9; secondary is the other flank). When the ruling period star flies into a Castle Gate sector, it acts as a supportive secondary intake of Qi.",
-                "chinh": "Primary Castle Gate is active in this period — stronger supportive Qi intake than the secondary gate.",
-                "phu": "Secondary Castle Gate is active in this period — usable as a secondary open entryway or pathway.",
-                "khong_dung": "Neither flanking palace receives the ruling period star in this construction period, so Castle Gate does not apply.",
-                "luu_y": "Per Shen's Xuan Kong, Castle Gate applies only when a real side door, pathway, or open intersection exists in that sector.",
-            },
+            "y": {k: L(f"pt.tm.{k}", v) for k, v in (kb.get("thanh_mon") or {}).items() if k in ("ten", "y", "chinh", "phu", "khong_dung", "luu_y")},
         }
     return {
         "engine_version": ENGINE_VERSION, **b,

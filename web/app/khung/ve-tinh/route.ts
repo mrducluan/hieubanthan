@@ -292,11 +292,33 @@ const CHU = {
     co: "Size", mo: "Opacity", anLb: "Hide compass", hienLb: "Show compass", hud: "Flying Star compass controls",
     nhan: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], van: "Period", bac: "N", trung: "Center palace",
   },
+  // BA-6: ba bản Hán / Hàn
+  ko: {
+    t1: "집의 한가운데 (끌어서 맞추기)", t2: "집 앞쪽 (끌어서 맞추기)",
+    title: "위성 지도", aria: "위성 지도: 지붕을 누르고, 이어서 현관 앞 길을 누르세요",
+    khong: "위성 지도를 쓸 수 없어요", ts: "language=ko", vung: {},
+    co: "크기", mo: "투명도", anLb: "나침반 숨기기", hienLb: "나침반 보기", hud: "현공비성 나침반 조절",
+    nhan: ["북", "북동", "동", "남동", "남", "남서", "서", "북서"], van: "운", bac: "북", trung: "중궁",
+  },
+  "zh-hant": {
+    t1: "房子中心（可拖曳）", t2: "房子前方（可拖曳）",
+    title: "衛星地圖", aria: "衛星地圖：先點屋頂，再點大門前的馬路",
+    khong: "目前沒有衛星地圖", ts: "language=zh-TW", vung: {},
+    co: "大小", mo: "透明度", anLb: "隱藏羅盤", hienLb: "顯示羅盤", hud: "玄空飛星羅盤調整",
+    nhan: ["北", "東北", "東", "東南", "南", "西南", "西", "西北"], van: "元運", bac: "北", trung: "中宮",
+  },
+  "zh-hans": {
+    t1: "房子中心（可拖动）", t2: "房子前方（可拖动）",
+    title: "卫星地图", aria: "卫星地图：先点屋顶，再点大门前的马路",
+    khong: "目前没有卫星地图", ts: "language=zh-CN", vung: {},
+    co: "大小", mo: "透明度", anLb: "隐藏罗盘", hienLb: "显示罗盘", hud: "玄空飞星罗盘调整",
+    nhan: ["北", "东北", "东", "东南", "南", "西南", "西", "西北"], van: "元运", bac: "北", trung: "中宫",
+  },
 } as const;
 
 export function GET(req: Request): Response {
-  let ngonNgu: "vi" | "en" = "vi";
-  try { if (new URL(req.url).searchParams.get("ngon_ngu") === "en") ngonNgu = "en"; } catch { /* giữ vi */ }
+  let ngonNgu: keyof typeof CHU = "vi";
+  try { const x = new URL(req.url).searchParams.get("ngon_ngu") ?? ""; if (Object.hasOwn(CHU, x)) ngonNgu = x as keyof typeof CHU; } catch { /* giữ vi */ }
   const ch = CHU[ngonNgu];
   const khoa = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "").trim();
   if (!khoa) return new Response(ch.khong, { status: 404, headers: { "x-robots-tag": "noindex" } });

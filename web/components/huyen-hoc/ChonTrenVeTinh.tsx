@@ -12,6 +12,7 @@ import { postJson } from "@/lib/goi-api";
 import { ghi } from "@/lib/do-luong";
 import type { KetQuaDoHuong } from "@/components/huyen-hoc/DoHuongDienThoai";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
+import { maHien } from "@/components/khung/cau";
 
 export const coBanDoVeTinh = () => (process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "").trim() !== "";
 
@@ -136,7 +137,7 @@ export function ChonTrenVeTinh({ sinh, onDung, huyenKhong, chonCung, onChonCung 
       <p className="flex items-start gap-1.5 text-sm text-fg-muted" aria-live="polite" data-testid="ve-tinh-huong-dan">
         <Crosshair className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /> <span>{huongDan}</span>
       </p>
-      <iframe ref={khung} src={en ? "/khung/ve-tinh?ngon_ngu=en" : "/khung/ve-tinh"} title={t("vt.khung_title")} allow="geolocation; fullscreen"
+      <iframe ref={khung} src={en ? `/khung/ve-tinh?ngon_ngu=${maHien()}` : "/khung/ve-tinh"} title={t("vt.khung_title")} allow="geolocation; fullscreen"
         className="h-[min(60vh,420px)] w-full rounded-lg border-0 bg-surface" data-testid="ve-tinh-khung" />
       {(xem || dangTinh) && (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line/70 bg-bg/60 px-3 py-2" data-testid="ve-tinh-ket-qua" aria-live="polite">

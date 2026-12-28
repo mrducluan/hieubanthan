@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from app import ngon_ngu
 from app.calc import la_kinh_phan_kim as pk
-from app.kb import nap, sach_ghi
+from app.kb import dinh_dang, nap, sach_ghi
 from app.kb import ten as kb_ten
 
 TEP = "phongthuy_kb.json"
@@ -52,10 +52,10 @@ def doc(do_huong: float, sai_so: float) -> dict:
     son, can, chi = _ten("son", t["son"]), _ten("can", t["can"]), _ten("chi", t["chi"])
     if chac:
         ra["o"] = o_hien
-        ra["tom"] = kb["tom_chac"].format(son=son, lech=_so(t["lech"]), phan=t["phan"], can=can, chi=chi, nhan=o_hien["nhan"])
+        ra["tom"] = kb["tom_chac"].format(son=son, lech=_so(abs(t["lech"])), phan=t["phan"], can=can, chi=chi, nhan=o_hien["nhan"])
     else:
-        ds = ", ".join(f"{_ten('can', x['can'])} {_ten('chi', x['chi'])}" for x in trong)
-        ra["tom"] = kb["tom_chua_chac"].format(son=son, lech=_so(t["lech"]), sai_so=_so(sai_so), n=len(trong), ds=ds)
+        ds = dinh_dang.ke(f"{_ten('can', x['can'])} {_ten('chi', x['chi'])}" for x in trong)
+        ra["tom"] = kb["tom_chua_chac"].format(son=son, lech=_so(abs(t["lech"])), sai_so=_so(sai_so), n=len(trong), ds=ds)
         ra["can_chinh_xac"] = kb["can_chinh_xac"]
     if ngon_ngu.la_viet():
         ra["sach"] = [sach_ghi.loi(m) for m in cac_muc_sach()]

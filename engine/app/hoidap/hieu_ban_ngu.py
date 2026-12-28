@@ -80,7 +80,7 @@ _AN_TOAN = frozenset(CAU_AN_TOAN)
 _RIENG_TUVI = {"tinh_cach": "Cung Mệnh nói gì về tính cách của tôi?", "uu_diem": "Cung Mệnh nói gì về điểm mạnh của tôi?"}
 
 
-GIONG_THUONG = 0.5
+GIONG_THUONG, GIONG_NHA = 0.5, 0.28
 _tron = so_mau.tron
 
 
@@ -166,16 +166,22 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     k, x = next(((k, x) for k, x in sach if _y(k, x)), sach[0])
     moc = next((m for k_ in khos if (m := _moc(k_, s, hom_nay))), None)
     y_luat = tk or _y(k, x) or ("van_nam" if moc else None)
-    y, phan_at, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "tarot" if mang in ("tarot", "kinhdich") else None)
-    if mang == "kinhdich" and (y not in _AN_TOAN or (not tk and so_mau.giong_cau_thuong(cau, nn, "kinhdich") >= GIONG_THUONG)):
+    y, phan_at, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "tarot" if mang in ("tarot", "kinhdich", "phongthuy") else None)
+    if mang in ("kinhdich", "phongthuy") and (y not in _AN_TOAN or (not tk and so_mau.giong_cau_thuong(cau, nn, mang) >= GIONG_THUONG)):
         # Câu đã bị coi là nguy hiểm chỉ được gỡ khi RẤT giống một câu hỏi quẻ bình thường ("想用卦看看我的近況"), và vẫn giữ đoạn hỗ trợ (`mem`)
-        y, _, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "tarot+kinhdich")
+        y, _, gan = so_mau.cham(cau, nn, y_luat, _AN_TOAN, f"tarot+{mang}")
+    elif mang == "phongthuy" and not tk and so_mau.giong_cau_thuong(cau, nn, mang) >= GIONG_NHA:
+        # câu tả nhà cửa khác hẳn câu nguy hiểm: thêm kho câu phong thuỷ mà phần nguy hiểm gần bằng 0 thì là chặn oan ("樓上廁所在廚房正上方")
+        y2, at2, _ = so_mau.cham(cau, nn, y_luat, _AN_TOAN, f"tarot+{mang}")
+        y = y2 if at2 < 0.02 else y
     if y == "benh" and "benh_nguoi_than" in trung:
         y = "benh_nguoi_than"                                       # câu nêu rõ người thân: không trả lời như hỏi bệnh của chính mình
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):
         y = tk                                                      # hỏi giá cả: kho câu mẫu không có, chỉ có luật từ khoá
     if y in _AN_TOAN:
         return {"cau": CAU_AN_TOAN[y], "y": y, "an_toan": True, "mem": False}
+    if mang == "phongthuy":          # câu mẫu Tarot kéo điểm xuống: giữ đoạn hỗ trợ theo kho chung (thà nhắc thừa)
+        phan_at = max(phan_at, so_mau.cham(cau, nn, y_luat, _AN_TOAN)[1] if gan < GIONG_NHA else 0.0)
     mem = phan_at > so_mau.NGUONG_MEM or any(k_["mem"].search(s) for k_ in khos)
     tn = next((c for k_ in khos if (c := _thuat_ngu(k_, s, mang, y == "thuat_ngu"))), None)
     if tn or y == "thuat_ngu":

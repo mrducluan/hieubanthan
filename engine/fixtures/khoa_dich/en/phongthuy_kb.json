@@ -854,6 +854,74 @@
      "lam": "04a842b46cc543"
     }
    ]
+  },
+  "thien_tram": {
+   "tieu_de": "64bfbf7ed8041f",
+   "noi_dung": "9b91000c5a0c0c",
+   "goi_y": "26b9c5fa5c11fc",
+   "giai_thich_hien_dai": "719847e4a4e7c2",
+   "viec": [
+    {
+     "lam": "c8959cf3492b3b"
+    },
+    {
+     "lam": "2f7f76df756566"
+    },
+    {
+     "lam": "47617cc4af387e"
+    }
+   ]
+  },
+  "phan_cung": {
+   "tieu_de": "6afc98a7f52e30",
+   "noi_dung": "77225a7f624b1a",
+   "goi_y": "490cbc076a29e0",
+   "giai_thich_hien_dai": "1ec12e0cef949e",
+   "viec": [
+    {
+     "lam": "db468610543f9f"
+    },
+    {
+     "lam": "ad20bd805ad9e3"
+    },
+    {
+     "lam": "e9b15096588c52"
+    }
+   ]
+  },
+  "thuoc_lo_ban": {
+   "tieu_de": "526c8cf3d27ee3",
+   "noi_dung": "bbd8b65281140d",
+   "goi_y": "1429a5e082a77d",
+   "giai_thich_hien_dai": "a659176e2db5d8",
+   "viec": [
+    {
+     "lam": "4286562dae39c3"
+    },
+    {
+     "lam": "9d024e67b198cb"
+    },
+    {
+     "lam": "f88c38f43007f1"
+    }
+   ]
+  },
+  "dau_giuong_sat_wc": {
+   "tieu_de": "92c459d8a550e1",
+   "noi_dung": "4944bdcba2bac2",
+   "goi_y": "49ee35618e27ba",
+   "giai_thich_hien_dai": "666ef80fb85386",
+   "viec": [
+    {
+     "lam": "108dfdcf565971"
+    },
+    {
+     "lam": "2511e0cf4f4c65"
+    },
+    {
+     "lam": "d6b15f239a72a8"
+    }
+   ]
   }
  },
  "am_trach": {
@@ -918,6 +986,30 @@
   "dong_tay_tu_menh": {
    "tieu_de": "3b81d88e0a6959",
    "noi_dung": "d520d1487c18fd"
+  },
+  "phong_thuy_la_gi": {
+   "tieu_de": "5dbfb8bee150ec",
+   "noi_dung": "d47b3292cb757b"
+  },
+  "ngu_hu_ngu_thuc": {
+   "tieu_de": "7c332915b3e1d7",
+   "noi_dung": "8fb715ef389845"
+  },
+  "du_nien_tu_dau": {
+   "tieu_de": "1f0eee94a3bbe8",
+   "noi_dung": "127cd4188bad7e"
+  },
+  "hai_muoi_bon_son": {
+   "tieu_de": "86e4ccf5bd8c5d",
+   "noi_dung": "c3db7f9f1bd324"
+  },
+  "tu_bach_cuu_tinh": {
+   "tieu_de": "687c5eadb1ca29",
+   "noi_dung": "0d298dfd0a4b2d"
+  },
+  "ngu_quyet": {
+   "tieu_de": "869cd25a9909b7",
+   "noi_dung": "f95f4476a103fd"
   }
  },
  "mau": {

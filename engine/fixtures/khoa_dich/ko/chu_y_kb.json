@@ -18,7 +18,7 @@
    },
    "phongthuy": {
     "sao": {
-     "7": "77d98806dc48f8"
+     "7": "77d98806f41fcd"
     }
    },
    "de_y": "a63987cfaf8222",
@@ -88,9 +88,9 @@
    "ten": "5ad92c4ca0ccab",
    "viec": "7f543518f031cb",
    "viec_nay": "16ae4dc37457ff",
-   "viec_ngan": "ce430947563852",
+   "viec_ngan": "ce430947594732",
    "ranh_gioi": "9aa4e1acac1d7e",
-   "ranh_gioi_gon": "243e094a65a14e",
+   "ranh_gioi_gon": "243e094aa4b94e",
    "battu": {
     "ly": "a54b89c804e8ee"
    },
@@ -143,7 +143,7 @@
    },
    "phongthuy": {
     "sao": {
-     "3": "b81c0a3213661a"
+     "3": "b81c0a32604201"
     }
    },
    "de_y": "735555c533e4fd",
@@ -195,7 +195,7 @@
    },
    "phongthuy": {
     "sao": {
-     "7": "7f455197801472"
+     "7": "7f455197ff6a43"
     }
    },
    "sang_chung": "c5ce87486074e6",
@@ -232,7 +232,7 @@
    },
    "phongthuy": {
     "sao": {
-     "3": "61044a6b220a30"
+     "3": "61044a6b67921e"
     }
    },
    "sang_chung": "d7bbc1556a8652"
@@ -244,7 +244,7 @@
    "viec_ngan": "a2138be4e5d5d2",
    "de_y": "53e921a9ef3d7e",
    "ranh_gioi": "e36c3ea21e7a23",
-   "pt_bo_tri": "6f1640e43b1d33",
+   "pt_bo_tri": "6f1640e4155cb6",
    "battu": {
     "ly": "7c9782415723b9"
    },
@@ -396,7 +396,7 @@
   "tieu_de": "e8bc87ffdd2c23",
   "khong_noi_chac": "f26a07c1caa84c",
   "khong_nam": "d72bb683f34f62",
-  "may_rui": "73fd8512c75716",
+  "may_rui": "73fd8512eb2e89",
   "tai_nan_nang": "757c91eaeb351a",
   "tuyen_dung": "28bc9da331f5b6",
   "van_han_chung": "a60cc02b32fcc6",

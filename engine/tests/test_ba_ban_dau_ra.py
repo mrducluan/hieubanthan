@@ -17,7 +17,7 @@ NOI = {"ko": "kr-seoul", "zh-hant": "tw-taipei", "zh-hans": "my-kuala_lumpur"}
 KY_THUAT = {"ma", "ma_mau", "slug", "duong", "id", "url", "phai", "engine_version", "ten_hien", "kieu", "loai", "khoa", "source_id", "school_id",
             "lich", "thang_nhuan", "hoa_linh", "do_sang", "ngay", "tu_ngay", "den_ngay", "muc", "mon", "chuong", "timezone", "key"}
 ANH = re.compile(r"\b[A-Za-z]{3,}\b")
-CHO_PHEP = re.compile(r"hieuban|\bcom\b|QR|UTC|GMT|PDF|Nguyen|Phat|Loc|Viet|Viem|Thai|Thu|Lang|iztro|Befrienders|SOS|findahelpline", re.I)
+CHO_PHEP = re.compile(r"hieuban|Talian Kasih|\bcom\b|QR|UTC|GMT|PDF|Nguyen|Phat|Loc|Viet|Viem|Thai|Thu|Lang|iztro|Befrienders|SOS|findahelpline", re.I)
 
 
 def _la(r, i):

@@ -8,12 +8,14 @@ import { z } from "zod";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_PHONG_THUY_UI } from "@/lib/chu/phong-thuy";
 import { tenTheo } from "@/lib/ten-hien";
+import { phuHien } from "@/lib/phu-hien";
 import { luoiCuSangSoDo } from "@/lib/mat-bang-khung";
 import { namXayGui } from "@/lib/nha-toi";
 export { KHOANG_XAY, namXayGui, nguoiTuGiaDinh } from "@/lib/nha-toi";
 
 /** EN-ALL GĐ 5: chữ bản Anh của tên nhà / tên căn / loại nhà (bản Việt không dùng). */
-const PT_EN = taoChu(CHU_PHONG_THUY_UI, null, "en");
+/** Chữ bản Anh, hoặc lớp chữ phủ của trang đang mở (Hán / Hàn). */
+const PT_EN = (k: string, v?: Record<string, string>) => taoChu(CHU_PHONG_THUY_UI, phuHien("pt") ?? null, "en")(k, v);
 const TEN_EN = tenTheo(null, true);
 /** Tên loại nhà theo ngôn ngữ (bản Việt = TEN_LOAI_NHA). */
 export const tenLoaiNha = (m: LoaiNha, en = false) => (en ? PT_EN(`hs.loai.${m}`) : TEN_LOAI_NHA[m]);

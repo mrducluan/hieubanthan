@@ -14,7 +14,7 @@ import datetime as dt
 
 from app import ngon_ngu
 from app.calc import huyen_khong as hk
-from app.kb import phongthuy_kb as kbp, phongthuy_tham_thi_kb as pt_kb
+from app.kb import dinh_dang, phongthuy_kb as kbp, phongthuy_tham_thi_kb as pt_kb
 from app.kb.loi import L
 from app.kb.ten import ten
 from app.luangiai import can_cu_sach as ccs
@@ -90,17 +90,17 @@ def phat_hien_ngoi_nha(b: dict | None, do: float | None) -> tuple[str | None, di
     co = [x["ma"] for x in b.get("to_hop") or [] if x.get("ma") in _TO_HOP]
     if co:
         su = L("ccs.pt.tam_ban", "Trạch bàn vận {van} thành cách {ds}", van=van,
-               ds=", ".join(L(f"ccs.pt.th.{m}", _TO_HOP[m]) for m in co))
+               ds=dinh_dang.ke(L(f"ccs.pt.th.{m}", _TO_HOP[m]) for m in co))
         return ("hop_thap" if any(m.endswith("hop_thap") for m in co) else "tam_ban_quai"), \
             _muc("hop_thap_tam_ban_quai", su, ("tich_cuc",), None, kem_nghia=True)
 
     if toa_son and van and cuc != "vuong_son_vuong_huong":
-        van = b.get("van_nay") or van         # GHÉP-LỜI (như CN-BV): Thành Môn lấy sao đương vận → đọc theo vận đang đi
-        tm = hk.thanh_mon(van, toa_son)
+        van_tm = b.get("van_nay") or van      # GHÉP-LỜI (như CN-BV): Thành Môn lấy sao đương vận → đọc theo vận đang đi
+        tm = hk.thanh_mon(van_tm, toa_son)
         ok = [p for p in (tm.get("chinh"), tm.get("phu")) if p and p.get("dung_duoc")]
         if ok:
             su = L("ccs.pt.thanh_mon", "Cung {cung} kề cung hướng là Thành Môn dùng được trong vận {van}",
-                   cung=ten("quai", ok[0]["cung"]), van=van)
+                   cung=ten("quai", ok[0]["cung"]), van=van_tm)
             return "thanh_mon", _muc("thanh_mon_cuu_tro", su, ("tich_cuc",), None, kem_nghia=True)
 
     if cuc in _CUC:

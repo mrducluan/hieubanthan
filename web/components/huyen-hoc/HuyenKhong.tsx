@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { ChonTrenVeTinh, coBanDoVeTinh, type LaBanHuyenKhongMap } from "@/components/huyen-hoc/ChonTrenVeTinh";
 import { tenTheo, type TenHien } from "@/lib/ten-hien";
+import { D, ketCau } from "@/components/khung/cau";
 import { PHONG_HAN } from "@/lib/phong-han";
 import { NapPhongHan } from "@/components/khung/NapPhongHan";
 
@@ -172,7 +173,7 @@ export function HuyenKhong() {
       <div className="flex items-start gap-3">
         <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold"><Compass className="size-5" aria-hidden /></span>
         <div>
-          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")} <NapPhongHan /><span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>玄空飛星</span></h2>
+          <h2 id="tieu-de-hk" className="text-2xl">{t("hk.tieu_de")}{!/玄空/.test(t("hk.tieu_de")) && <> <NapPhongHan /><span className="text-base text-fg-faint" lang="zh-Hant" style={{ fontFamily: PHONG_HAN }}>玄空飛星</span></>}</h2>
           <p className="text-sm text-fg-muted">{t("hk.mo_ta")}</p>
           {nhaLuu?.loai_nha === "can_ho" && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="hk-can-ho">{t("hk.can_ho")}</p>
@@ -202,7 +203,7 @@ export function HuyenKhong() {
         <div className="space-y-2" data-testid="hk-ve-tinh-wrap">
           <p className="text-xs text-fg-muted">
             {en
-              ? "Or place the 8-palace Flying Star compass directly over your roof on satellite map (coordinates stay on your device):"
+              ? D("Or place the 8-palace Flying Star compass directly over your roof on satellite map (coordinates stay on your device):")
               : "Hoặc phủ trực tiếp la bàn Huyền Không 8 cung lên mái nhà trên ảnh vệ tinh (toạ độ chỉ xử lý trên máy bạn, không lưu):"}
           </p>
           <ChonTrenVeTinh
@@ -309,7 +310,7 @@ export function HuyenKhong() {
               const duLop = LOP.every(hienLop);
               const nhanO = duLop
                 ? t("hk.o_aria", { ...tenO, ...so })
-                : t("hk.o_khung", { ...tenO, ds: (["son", "huong", "van", "ln"] as const).filter(hienLop).map((k) => t(`hk.o_p.${k}`, { so: so[k] })).join(", ") });
+                : t("hk.o_khung", { ...tenO, ds: (["son", "huong", "van", "ln"] as const).filter(hienLop).map((k) => t(`hk.o_p.${k}`, { so: so[k] })).join(en ? D(", ") : ", ") });
               return (
                 <button key={c.cung} type="button" role="cell" aria-pressed={dangChon}
                   onClick={() => { setChonCung(c.cung); ghi("chart_interacted", { mo_dun: "phongthuy", kind: "huyen_khong_cung" }); }}
@@ -325,7 +326,7 @@ export function HuyenKhong() {
                   <p className={cn("mt-1 text-center font-serif text-xl text-fg-muted", !hienLop("van") && "invisible")}>{c.van}</p>
                   {laThanhMon && (
                     <span className="absolute bottom-1.5 left-1.5 rounded bg-jade/20 px-1 py-0.5 text-[0.58rem] font-medium text-jade">
-                      {en ? "Gate" : "Thành Môn"}
+                      {en ? D("Gate") : "Thành Môn"}
                     </span>
                   )}
                   <span className={cn("absolute bottom-1.5 right-2 text-[0.65rem] text-cinnabar", !hienLop("ln") && "invisible")} title={t("hk.ln_title")}>{ban.luu_nien.cung[c.cung]}</span>
@@ -336,14 +337,14 @@ export function HuyenKhong() {
             ))}
           </div>
           <p className="text-center text-xs text-fg-faint">{t("hk.chu_giai")}
-            {" "}{t("hk.mau")} <span className="text-gold">{t("hk.tt.vuong")}</span> · <span className="text-jade">{t("hk.tt.sinh")}</span> · <span className="text-moon">{t("hk.tt.thoai")}</span> · <span className="text-fg-muted">{t("hk.tt.suy")}</span> · <span className="text-fg-faint">{t("hk.tt.tu")}</span>.
+            {" "}{t("hk.mau")} <span className="text-gold">{t("hk.tt.vuong")}</span> · <span className="text-jade">{t("hk.tt.sinh")}</span> · <span className="text-moon">{t("hk.tt.thoai")}</span> · <span className="text-fg-muted">{t("hk.tt.suy")}</span> · <span className="text-fg-faint">{t("hk.tt.tu")}</span>{ketCau("")}
             {!en && " Bấm vào từng cung để đọc nghĩa cặp sao Sơn – Hướng."}</p>
 
           {(() => {
             const cungChon = ban.cung.find((x) => x.cung === chonCung);
             const yc = cungChon?.y_cap;
             if (!cungChon || !yc) return null;
-            const mucNhan = yc.muc === "thuan" ? (en ? "Favorable" : "Thuận") : yc.muc === "can_chu_dong" ? (en ? "Needs care" : "Cần chủ động") : (en ? "Balanced" : "Cân bằng");
+            const mucNhan = yc.muc === "thuan" ? (en ? D("Favorable") : "Thuận") : yc.muc === "can_chu_dong" ? (en ? D("Needs care") : "Cần chủ động") : (en ? D("Balanced") : "Cân bằng");
             const mucMau = yc.muc === "thuan" ? "text-jade border-jade/40 bg-jade/10" : yc.muc === "can_chu_dong" ? "text-[rgb(var(--chuy-chu))] border-[rgb(var(--chuy)/0.4)] bg-[rgb(var(--chuy)/0.1)]" : "text-moon border-moon/40 bg-moon/10";
             return (
               <div className="rounded-xl border border-gold/40 bg-bg/50 p-4 text-sm space-y-3" data-testid="hk-chi-tiet-cung" aria-live="polite">
@@ -352,21 +353,21 @@ export function HuyenKhong() {
                     <p className="eyebrow">
                       {cungChon.cung === "Trung cung" ? t("hk.trung_cung") : `${tn("cung_hk", cungChon.cung)} · ${tn("huong", cungChon.phuong)}`}
                       {" · "}{en
-                        ? `Mountain ${cungChon.son} – Facing ${cungChon.huong} (Period ${cungChon.van}, Annual ${ban.luu_nien.cung[cungChon.cung]})`
+                        ? D("Mountain {0} – Facing {1} (Period {2}, Annual {3})", cungChon.son, cungChon.huong, cungChon.van, ban.luu_nien.cung[cungChon.cung])
                         : `Sơn ${cungChon.son} – Hướng ${cungChon.huong} (Vận ${cungChon.van}, Lưu niên ${ban.luu_nien.cung[cungChon.cung]})`}
                     </p>
-                    <h3 className="mt-0.5 text-base font-medium text-fg">{yc.ten}{yc.hop_thap ? (en ? " · Sum of Ten" : " · Hợp Thập") : ""}</h3>
+                    <h3 className="mt-0.5 text-base font-medium text-fg">{yc.ten}{yc.hop_thap ? (en ? ` · ${D("Sum of Ten")}` : " · Hợp Thập") : ""}</h3>
                   </div>
                   <span className={cn("rounded-full border px-2.5 py-0.5 text-xs", mucMau)}>{mucNhan}</span>
                 </div>
                 <p className="leading-relaxed text-fg">{yc.y}</p>
                 <div className="grid gap-2 sm:grid-cols-2 text-xs">
                   <div className="rounded-lg border border-line/60 bg-surface/40 p-2.5">
-                    <span className="font-medium text-fg">{en ? "Suitable for: " : "Phù hợp bố trí: "}</span>
+                    <span className="font-medium text-fg">{en ? `${D("Suitable for")}${D(": ")}` : "Phù hợp bố trí: "}</span>
                     <span className="text-fg-muted">{yc.hop_cho}</span>
                   </div>
                   <div className="rounded-lg border border-line/60 bg-surface/40 p-2.5">
-                    <span className="font-medium text-fg">{en ? "Note: " : "Lưu ý: "}</span>
+                    <span className="font-medium text-fg">{en ? `${D("Note")}${D(": ")}` : "Lưu ý: "}</span>
                     <span className="text-fg-muted">{yc.luu_y}</span>
                   </div>
                 </div>
@@ -397,7 +398,7 @@ export function HuyenKhong() {
                         ))}
                     </div>
                     <p className="mt-1.5 text-xs text-fg-muted">
-                      <span className="text-[rgb(var(--chuy-chu))]">●</span> {t("hk.nam_chu_dong")} · <span className="text-jade">●</span> {t("hk.nam_thuan")}. {t("hk.nam_ghi")}
+                      <span className="text-[rgb(var(--chuy-chu))]">●</span> {t("hk.nam_chu_dong")} · <span className="text-jade">●</span> {ketCau(t("hk.nam_thuan"))} {t("hk.nam_ghi")}
                     </p>
                   </div>
                 )}
@@ -430,7 +431,7 @@ export function HuyenKhong() {
                 )}
                 {yc.sach_ghi && (
                   <div className="rounded-lg border border-line/70 bg-bg/60 p-3 text-xs space-y-1">
-                    <p className="font-medium text-gold">{en ? "Classical text:" : "Sách xưa ghi:"}</p>
+                    <p className="font-medium text-gold">{en ? `${D("Classical text")}${D(": ")}` : "Sách xưa ghi:"}</p>
                     <p className="leading-relaxed text-fg">{yc.sach_ghi.loi}</p>
                     {yc.sach_ghi.viec && <p className="text-fg-muted">{yc.sach_ghi.viec}</p>}
                     {yc.sach_ghi.cau_ket && <p className="text-fg-faint">{yc.sach_ghi.cau_ket}</p>}
@@ -455,7 +456,7 @@ export function HuyenKhong() {
                 <ul className="mt-2 space-y-2">
                   {ban.to_hop.map((th) => (
                     <li key={th.ma}><b className={th.nhom === "cát" ? "text-gold" : th.nhom === "hung" ? "text-cinnabar" : "text-moon"}>{th.ten}</b>
-                      {th.cung ? <span className="text-fg-faint"> ({th.cung.map((x) => tn("cung_hk", x)).join(", ")})</span> : null} — <span className="text-fg-muted">{th.y}</span></li>
+                      {th.cung ? <span className="text-fg-faint"> ({th.cung.map((x) => tn("cung_hk", x)).join(en ? D(", ") : ", ")})</span> : null} — <span className="text-fg-muted">{th.y}</span></li>
                   ))}
                 </ul>
               ) : <p className="mt-2 text-fg-muted">{t("hk.khong_to_hop")}</p>}

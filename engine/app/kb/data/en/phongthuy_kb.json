@@ -859,6 +859,74 @@
      "lam": "Fit double glazing on the street side and soundproof the bedroom walls when you renovate."
     }
    ]
+  },
+  "thien_tram": {
+   "tieu_de": "A narrow gap between two tall buildings facing the home",
+   "noi_dung": "Feng shui practitioners in Hong Kong and Taiwan now call this a 'sky cut': two towers standing close together leave a narrow gap that points straight at your door or window. The name is not in the classics; the idea behind it is one the Book of Burial does state, that qi disperses when it meets wind. In practice: a gap like this speeds the wind up and throws it straight at the home.",
+   "goi_y": "Block the view and the wind at the one window that faces the gap: a heavy curtain, a leafy plant on the balcony, and keep that window closed on windy days. Keep the head of the bed and any seat you use for long stretches out of that draft.",
+   "giai_thich_hien_dai": "Wind squeezed through a narrow gap picks up speed and brings noise and dust with it, and sitting or sleeping in that draft is tiring. Blocking the draft is enough.",
+   "viec": [
+    {
+     "lam": "Close the window that faces the gap on windy days, and move chairs and the bed out of the direct draft."
+    },
+    {
+     "lam": "Hang a heavy curtain or a blind, and put a leafy plant on the balcony on that side."
+    },
+    {
+     "lam": "When you renovate, fit thicker glass or a wind screen on that window."
+    }
+   ]
+  },
+  "phan_cung": {
+   "tieu_de": "A road or river that bends away, with its outer curve toward the home",
+   "noi_dung": "The landform books like water and roads that curve around a home and hold it. When the home sits on the outside of the bend, with the back of the curve pointing at it, practitioners call it a 'reverse bow'. In practice: a home on the outside of a bend gets more headlights, more braking noise and a higher risk of a car leaving the road; on a riverbank, the outer bank is the one that erodes.",
+   "goi_y": "When choosing a home, prefer the inside of the curve. If you already live there, put up a sturdy fence, a row of trees or a built planter on the side facing the bend, and keep the bedroom toward the back.",
+   "giai_thich_hien_dai": "On the outside of a bend, headlights sweep the house every night and a car that loses control tends to head this way. A solid barrier and a bedroom set further back are the most useful steps.",
+   "viec": [
+    {
+     "lam": "Move the bedroom and long-use seating away from the side facing the bend, and draw the curtains in the evening to cut the headlights."
+    },
+    {
+     "lam": "Plant a row of trees or set heavy planters on the road side, and put reflective tape on the corner of the wall."
+    },
+    {
+     "lam": "Build a solid wall or a concrete planter on the side facing the bend."
+    }
+   ]
+  },
+  "thuoc_lo_ban": {
+   "tieu_de": "Door sizes and the Lu Ban ruler",
+   "noi_dung": "The Yangzhai Shishu describes the Lu Ban ruler, used to measure doors, windows, even beds and cabinets. The ruler is divided into eight sections, four good ones (Wealth, Righteousness, Office, Luck) alternating with four weaker ones, and both the height and the width should land on a good section.",
+   "goi_y": "Choose the size by use first: people pass through comfortably, furniture fits, there is enough light and air. If you want to follow the custom, ask the carpenter to adjust by a centimeter or two so the measurement lands on a good section without making the door tighter.",
+   "giai_thich_hien_dai": "The Lu Ban ruler is a carpenters' custom for keeping doors and furniture in proportion. The rulers sold today divide the sections differently, so the same door can read differently on each; a door that suits the people using it is the safer measure.",
+   "viec": [
+    {
+     "lam": "Measure the door you have, and check whether people and furniture get through easily before thinking about changing its size."
+    },
+    {
+     "lam": "Borrow the Lu Ban ruler local carpenters use as a reference when you have a new cabinet or bed made."
+    },
+    {
+     "lam": "For a new door, settle the size by use with the carpenter first, then adjust by a centimeter or two toward a good section if you wish."
+    }
+   ]
+  },
+  "dau_giuong_sat_wc": {
+   "tieu_de": "Headboard against the bathroom wall",
+   "noi_dung": "This is modern practical advice from carpenters and practitioners; no line in the classics speaks of it. In practice: a bathroom wall carries water pipes, tends to be damp, and the sound of flushing comes from right behind your head at night.",
+   "goi_y": "Turn the bed so the headboard rests on another, dry wall. If you can't, leave a gap from the wall, add a thick headboard, and keep the bathroom dry with its door shut while you sleep.",
+   "giai_thich_hien_dai": "Water running in the pipes and damp coming through the wall make sleep lighter, and pillows and mattress mold more easily. Moving the headboard to a dry wall solves it.",
+   "viec": [
+    {
+     "lam": "Turn the bed to another wall; shut the bathroom door and run the fan before you go to sleep."
+    },
+    {
+     "lam": "Fit a thick padded headboard and leave a hand's width between bed and wall; use damp-proof paint on the bedroom side."
+    },
+    {
+     "lam": "When you renovate, redo the bathroom waterproofing and wrap the pipes for sound."
+    }
+   ]
   }
  },
  "am_trach": {
@@ -923,6 +991,30 @@
   "dong_tay_tu_menh": {
    "tieu_de": "Which directions suit the East group and the West group?",
    "noi_dung": "In Eight Mansions, the East group (Kan, Li, Zhen, Xun) suits North, South, East and Southeast; the West group (Qian, Kun, Gen, Dui) suits West, Northwest, Southwest and Northeast. Within each group every trigram has its own order Sheng Qi → Tian Yi → Yan Nian → Fu Wei, so your birth year and sex are needed to know which direction is best for each person."
+  },
+  "phong_thuy_la_gi": {
+   "tieu_de": "What is feng shui?",
+   "noi_dung": "The words 'wind' and 'water' come from the Book of Burial: qi disperses when it rides the wind and stops when it meets water. People looked for places where qi gathers and does not scatter, and called that feng shui. The book adds that having water comes first and being sheltered from wind comes second. So the root of feng shui is the shape of the surroundings: something solid behind you, open space in front, no wind blowing straight through, no standing water. Methods that work out directions from your birth year (Eight Mansions) or from time (Flying Stars) came later and rank after this. We treat feng shui as a cultural reference for arranging a home that feels good to live in."
+  },
+  "ngu_hu_ngu_thuc": {
+   "tieu_de": "The five empties and five fulls: is a big home with few people a problem?",
+   "noi_dung": "The Dwelling Classic, a book on houses from around the Tang dynasty, lists five things that make a home 'empty' and five that make it 'full'. The empties: a large house with few people; a big gate and a small house; walls that are not whole; a well and stove in the wrong place; a lot of land, little building and a bare yard. The fulls: a small house with many people; a large house with a small gate; whole walls; a small house with many animals; drains that run clear. Read for today: a home that fits the number of people is warmer and easier to look after; give unused rooms a purpose, such as a reading room or a guest room, rather than closing them up; keep the door in proportion; keep kitchen and plumbing tidy; have plants and people in the yard. The book also says that even a good house only thrives when it is cared for."
+  },
+  "du_nien_tu_dau": {
+   "tieu_de": "Where do the eight house stars (Sheng Qi, Tian Yi…) come from?",
+   "noi_dung": "The eight names come from a method of changing the lines of a trigram, recorded in the Xieji Bianfang Shu, the Qing court almanac of 1739. You start from your own trigram and change its lines in turn. In short: changing the top line gives Sheng Qi; changing the lower two gives Tian Yi; changing all three gives Yan Nian; changing none is Fu Wei. These four belong to your own group, so they are favorable; the other four belong to the other group, so they are weaker. The book also explains the groups: Qian, Dui, Gen and Kun are the West group; Li, Zhen, Xun and Kan are the East group. The direction table you see here is built by this method, and we have checked it against the original text for all eight trigrams."
+  },
+  "hai_muoi_bon_son": {
+   "tieu_de": "What are the 24 Mountains?",
+   "noi_dung": "A feng shui compass divides the 360-degree circle into 24 'mountains' of 15 degrees each: the 12 Earthly Branches, 8 of the Heavenly Stems (Wu and Ji are left out) and the 4 corner trigrams (Qian, Kun, Gen, Xun). Each of the eight trigrams covers three mountains, or 45 degrees. Eight Mansions only needs to know which trigram a direction falls in; Flying Stars needs the exact mountain, so the compass reading has to be more careful."
+  },
+  "tu_bach_cuu_tinh": {
+   "tieu_de": "How are the annual and monthly stars worked out?",
+   "noi_dung": "The nine stars, from One White to Nine Purple, take turns in the center by year and by month. According to the Xieji Bianfang Shu, One White was in the center in 1864, and each year after steps back one star; 1924 had Four Green and 1984 had Seven Red. For months: in Rat, Horse, Rabbit and Rooster years the first month starts from Eight White; in Dragon, Dog, Ox and Goat years from Five Yellow; in Tiger, Monkey, Snake and Pig years from Two Black; each month steps back one star. The year changes at Li Chun, the Start of Spring, and the month changes with the solar terms. These stars only speak about timing, such as when to renovate or tidy a side of the home; they do not change what the house itself is like."
+  },
+  "ngu_quyet": {
+   "tieu_de": "Dragon, lair, sand, water and facing: what are they?",
+   "noi_dung": "These are the five things people looked at when reading land, usually known from a Qing dynasty book called the Five Secrets of Geography. The dragon is the mountain ridge leading to the site. The lair is the point where the land gathers, where the house goes. Sand means the hills and buildings that shelter it. Water is the stream coming in and going out. Facing is the side the house looks toward. In a city, people now read tall buildings and solid walls as mountains, and roads and low open space as water; that is a modern comparison, not the book's own words. This part has to be seen on site, so the tool only asks you what is in front, what is behind, and whether the sides are high or low."
   }
  },
  "mau": {

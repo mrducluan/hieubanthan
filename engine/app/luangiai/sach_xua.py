@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from app import ngon_ngu
-from app.kb import battu_kb, ten as _ten, tuvi_kb
+from app.kb import battu_kb, dinh_dang, ten as _ten, tuvi_kb
 from app.kb.loi import L
 
 TOI_DA = 5
@@ -166,7 +166,7 @@ def phongthuy(quai: str | None, thanh_vien: list[dict] | None = None, ca_nhan: b
     theo = {d: h for h, d in pt.bang_huong(quai).items()}
     tot = L("pt.sach_xua.noi", ", ").join(L("pt.sach_xua.huong_dn", "{huong} ({dn})", huong=_ten.ten("huong", theo[d]),
                                               dn=_ten.ten("du_nien", d)) for d in _DN_TOT)
-    xau = ", ".join(_ten.ten("huong", theo[d]) for d in _DN_XAU)
+    xau = dinh_dang.ke(_ten.ten("huong", theo[d]) for d in _DN_XAU)
     goc = (L("pt.sach_xua.goc.ban", "cung {quai} của bạn", quai=tq) if ca_nhan else
            L("pt.sach_xua.goc.cung", "chính cung {quai}", quai=tq))
     ra.append(muc("du_nien", L("pt.sach_xua.ve.du_nien", "Khẩu quyết Đại du niên của cung {quai}", quai=tq),

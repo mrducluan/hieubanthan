@@ -12,9 +12,10 @@ import re
 
 from app import ngon_ngu
 from app.calc import phongthuy as pt
-from app.hoidap import chung, en_gloss, en_gloss_pt, hieu_cau, mo_dau
+from app.hoidap import chung, en_gloss, en_gloss_pt, hieu_ban_ngu, hieu_cau, mo_dau, pt_ban_ngu
 from app.hoidap import sach_ghi_hoi as sgh
 from app.luangiai import sach_ghi_mon as sgm
+from app.kb import dinh_dang
 from app.kb import phongthuy_kb as kb
 from app.kb import ten as _ten
 from app.kb.loi import L
@@ -134,6 +135,13 @@ def phan_loai(cau_hoi: str, _cum: str | None = None) -> dict:
     if en_gloss.la_cau_viet(cau_hoi):
         with ngon_ngu.dung(ngon_ngu.MAC_DINH):
             return _phan_loai(cau_hoi)
+    if pt_ban_ngu.co():         # BA-6: tiếng Hoa, tiếng Hàn
+        hb = pt_ban_ngu.hieu(cau_hoi)
+        kq = _phan_loai(hb["cum"], ep=hb["ep"])
+        kq["cau_goc"], kq["_hbn"] = (hb["cum"] if (hb["h"] or {}).get("an_toan") else cau_hoi), hb["h"]
+        if kq["xu_ly"].startswith("tra_loi") and not hb["ro"]:
+            kq["do_tin_thap"] = True
+        return kq
     kq = _phan_loai(_cum or en_gloss_pt.gloss(cau_hoi) or cau_hoi, goc=cau_hoi)
     if _cum is None:
         kq = chung.thu_nhan_ngoai(kq, cau_hoi, "phongthuy", lambda cum: _phan_loai(cum, goc=cau_hoi))
@@ -146,8 +154,9 @@ _VAT_PHAM_EN = re.compile(r"\bsell me\b|\bhow much (?:is|for|does) (?:a |an |the
                           r"\b(?:amulet|talisman)s? for (?:my|the) (?:house|home)\b")
 
 
-def _phan_loai(cau_hoi: str, goc: str | None = None) -> dict:
-    """`goc` (bản ngôn ngữ khác): câu gốc người dùng gõ — `cau_hoi` khi đó là cụm từ khoá đã dịch ý."""
+def _phan_loai(cau_hoi: str, goc: str | None = None, ep: dict | None = None) -> dict:
+    """`ep` (tiếng Hoa, Hàn — `pt_ban_ngu`): phần đã nhận ra chắc từ câu gốc, ghi đè phần dò bằng từ khoá tiếng Việt.
+    `goc` (bản ngôn ngữ khác): câu gốc người dùng gõ — `cau_hoi` khi đó là cụm từ khoá đã dịch ý."""
     _, t_chinh = _h._tach_gioi_thieu(cau_hoi)
     t = chung.chuan_hoa_cau(cau_hoi)
     if "," in cau_hoi:                     # "Tôi sắp mua nhà, …" — lời dẫn, không phải câu hỏi cá nhân
@@ -164,6 +173,12 @@ def _phan_loai(cau_hoi: str, goc: str | None = None) -> dict:
           "giai_thich": _khop(kb.giai_thich_tat_ca(), t), "ca_nhan": chung.co(t_chinh, CA_NHAN),
           "nam_sinh_cau": nam, "gioi_tinh_cau": gioi,
           "nam_xem": int(re.search(r"nam (20\d\d)", t).group(1)) if re.search(r"nam (20\d\d)", t) else None}
+    if ep:
+        kq.update({kk: v for kk, v in ep.items() if v is not None})
+        if kq["loai"]:                  # đã biết loại: chỉ còn bộ chặn an toàn (câu gốc đã qua `hieu_ban_ngu`)
+            if kq["loai"] == "bo_tri" and any(kb.bo_tri(m)["nguon"] == "dan_gian" for m in kq["bo_tri"]):
+                kq["xu_ly"] = "tra_loi_kem_luu_y"
+            return kq
     # MT-ĐS B1: gương / chuông gió / hình bát quái treo cửa = vật trang trí → trả lời kèm lưu ý, không từ chối, không tâm linh.
     vat_treo = chung.co(t, [r"bat quai", r"chuong gio", r"treo guong", r"guong .{0,15}(chong|phan tac dung|tru)"])
     db = None if vat_treo else chung.dac_biet(t, cau_hoi)
@@ -333,7 +348,9 @@ def goi_bang_chung(pl: dict, sinh: dict | None, nam_xem: int, nam_am: int | None
         muc.append({"loai": "sao_nam", **s, **kb.meta()})
         muc.append({"loai": "giai_thich", "ma": "ngu_hoang", **kb.giai_thich("ngu_hoang")})
         nam_sinh = (sinh or {}).get("nam") or pl["nam_sinh_cau"]
-        if nam_sinh:
+        if nam_sinh and not ngon_ngu.co_tuc("lam_nha"):
+            pass                    # BA-6: Kim lâu, Hoang ốc là tục Việt Nam — bản khác chỉ nói phương của năm
+        elif nam_sinh:
             # Một bộ tính: dùng đúng hàm của trang /xem-tuoi-lam-nha (tuổi mụ theo năm âm của NGÀY sinh khi có).
             from app.luangiai import tuoi_dan_gian as tdg  # noqa: PLC0415
             ng = (sinh or {}).get("ngay")
@@ -439,14 +456,14 @@ def goi_bang_chung(pl: dict, sinh: dict | None, nam_xem: int, nam_am: int | None
             "({xau}) để 'đè' hung khí, còn hướng bếp — hướng miệng bếp/người đứng nấu nhìn về — "
             "quay về phương tốt, ưu tiên Thiên Y ({ty}) hoặc Diên Niên ({dn}). "
             "Thực tế bếp còn cần thông gió, xa nguồn nước bồn rửa một khoảng và không nằm ngay lối cửa chính."),
-            xau=", ".join(_hg(h) for h in xau), ty=_hg(theo["Thiên Y"]), dn=_hg(theo["Diên Niên"]))})
-    elif not pl["huong"] and chung.co(t, [r"giuong", r"dau giuong", r"quay dau", r"phong ngu", r"ngu quay"]):
+            xau=dinh_dang.ke(_hg(h) for h in xau), ty=_hg(theo["Thiên Y"]), dn=_hg(theo["Diên Niên"]))})
+    elif chung.co(t, [r"giuong", r"dau giuong", r"quay dau", r"phong ngu", r"ngu quay"]):
         muc.append({"loai": "goi_y_vi_tri", "doi_tuong": L("hoi.pt.vat.giuong", "giường"), "noi_dung": L("hoi.pt.goi_y.giuong", (
             "Đầu giường (hướng đỉnh đầu khi nằm) theo Bát trạch nên quay về phương tốt của người nằm: Thiên Y "
             "({ty}) cho giấc ngủ, sức khoẻ; Diên Niên ({dn}) cho vợ chồng hoà thuận; "
             "Phục Vị ({pv}) cho sự ổn định. Tránh {xau}. "
             "Thực tế: đầu giường nên tựa tường đặc, không ngay dưới xà, không đối thẳng cửa."),
-            ty=_hg(theo["Thiên Y"]), dn=_hg(theo["Diên Niên"]), pv=_hg(theo["Phục Vị"]), xau=", ".join(_hg(h) for h in xau))})
+            ty=_hg(theo["Thiên Y"]), dn=_hg(theo["Diên Niên"]), pv=_hg(theo["Phục Vị"]), xau=dinh_dang.ke(_hg(h) for h in xau))})
     elif not pl["huong"]:
         muc.append(_m_du_nien("Sinh Khí", None, ""))
     goi["luu_y"] = kb.luu_y("bat_trach")
@@ -633,7 +650,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
                 + (L("hoi.pt.ccb.cung", "Cùng nhóm Đông/Tây tứ — thuận.") if m["cung_nhom"] else
                    L("hoi.pt.ccb.khac", "Khác nhóm Đông/Tây tứ — kém thuận; có thể xoay miệng bếp về hướng tốt.")), None)
     if l == "bo_tri":
-        nhan = L("hoi.pt.dan_gian", " (quan niệm dân gian)") if m["nguon"] == "dan_gian" else ""
+        nhan = L("hoi.pt.dan_gian", " (quan niệm dân gian)") if m["nguon"] == "dan_gian" and L("hoi.pt.dan_gian_cum", "dân gian").lower() not in m["noi_dung"][:24].lower() else ""
         # Q4/Q5: thêm cách nhìn đời sống + việc 0 đồng (KB bo_tri.viec) cho các dấu hiệu có trong form khảo sát.
         them = L("hoi.pt.doi_song", " Nhìn theo đời sống: {x}", x=m["giai_thich_hien_dai"]) if m.get("giai_thich_hien_dai") else ""
         v0 = next((v["lam"] for v in (m.get("viec") or []) if v["chi_phi"] == "khong_ton"), None)
@@ -976,7 +993,7 @@ def _hien_tq(ds: list[dict]) -> list[dict]:
             elif gc and gc.startswith("Hướng bạn hỏi: "):
                 hs = gc[len("Hướng bạn hỏi: "):].split(". Bấm")[0].split(", ")
                 b["ghi_chu"] = L("hoi.pt.tq.gc_hoi", "Hướng bạn hỏi: {ds}. Bấm một hướng để xem hợp đặt gì.",
-                                 ds=", ".join(_hg(h) for h in hs))
+                                 ds=dinh_dang.ke(_hg(h) for h in hs))
         elif kieu == "hai_cot":
             td = b.get("tieu_de") or ""
             k = re.match(r"^(.+) nằm trong bốn hướng (hợp|ít hợp)$", td)

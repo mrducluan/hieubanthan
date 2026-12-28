@@ -8,6 +8,7 @@ from pathlib import Path
 
 from app import ngon_ngu
 from app.kb import nap
+from app.kb.loi import L
 
 _F = Path(__file__).parent / "data" / "phongthuy_kb.json"
 SOURCE_ID, SCHOOL_ID = "duong_trach_tam_yeu", "bat_trach"
@@ -119,5 +120,5 @@ def sach_xua(mang: str, so: int = 1, viet: bool = True) -> list[str]:
             if viet:
                 ra.append(f"Sách xưa — {ten.get(m['sach'], m['sach'])}: «{m['nguyen_van']}» ({m['phien_am']}) {m['nghia']}")
             else:                                          # bản dịch: cùng số dòng, chỉ nguyên văn (chưa có lời dịch được duyệt)
-                ra.append(f"Classical source: «{m['nguyen_van']}»")
+                ra.append(L("pt.sach_goc", "Sách xưa: «{x}»", x=m["nguyen_van"]))
     return ra

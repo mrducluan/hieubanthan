@@ -191,7 +191,7 @@ function KyHieuCua({ hop, mau, strokeW, tam }: { hop: HopPhongKhung; mau: string
 const hetKhongDau = (s: string) => !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(s);
 
 export function DoViTriVat({ sinh }: { sinh?: { birth_date: string; gender: "nam" | "nu"; moc_nam?: string } | null }) {
-  const { c, en } = useChuPT();
+  const { c, en, ban } = useChuPT();
   const duongTheoNgonNgu = useDuong();
   const hoSo = useHoSoNha();
   const huongNha = hoSo?.huong_do ?? null;
@@ -1561,7 +1561,7 @@ export function DoViTriVat({ sinh }: { sinh?: { birth_date: string; gender: "nam
                           <X className="size-3" aria-hidden /> {c("dv.gy.khong")}
                         </button>
                         {g.nen_xu_ly_truoc && <span className="rounded-full border border-gold/50 px-2 py-0.5 text-gold" data-testid={`vi-tri-gy-truoc-${g.ma}`}>{c("dv.gy.truoc")}</span>}
-                        {typeof g.trang === "string" && g.trang.startsWith("/") && !g.trang.startsWith("//") && (
+                        {!ban && typeof g.trang === "string" && g.trang.startsWith("/") && !g.trang.startsWith("//") && (
                           <Link href={duongTheoNgonNgu(g.trang)} className="inline-flex min-h-9 items-center text-gold underline">{c("dv.gy.doc_ky")}</Link>
                         )}
                       </div>

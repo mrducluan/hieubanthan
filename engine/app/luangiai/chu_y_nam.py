@@ -23,6 +23,7 @@ import re
 
 from app import ngon_ngu
 from app.kb import chu_y_kb as kb
+from app.kb import nap
 from app.kb import ten as _ten
 from app.kb.loi import L, danh_sach
 
@@ -286,6 +287,8 @@ def _cc_pt(n: int, y: str, noi: str, quai: str) -> str:
     """Căn cứ năm của sao lưu niên (EN-ALL GĐ 5: bản Anh thay cụm "the main door side" theo đúng nơi)."""
     y = y.replace("phía cửa chính", f"phía {noi} (quái {quai})")
     y = y.replace("the main door side", L("pt.cy.noi", "phía {noi} (quái {quai})", noi=noi, quai=_ten.ten("quai", quai)))
+    if cua := nap.rieng("loi_thuong_pt.json").get("cua_chinh"):
+        y = y.replace(cua, L("pt.cy.noi", "phía {noi} (quái {quai})", noi=noi, quai=_ten.ten("quai", quai)))
     return L("pt.cy.can_cu", "Lưu niên {n}: {y}", n=n, y=y)
 
 
@@ -547,6 +550,8 @@ def phongthuy_doan_hoi(mang: str, tu_nam: int, huong_cua: str | None = None, so_
     sao_ten = sao[str(so)].split(' bay tới')[0]
     if " reaches" in sao_ten:                     # bản phủ tiếng Anh của câu sao: "star 7 (Seven Red) reaches …"
         sao_ten = sao_ten.split(" reaches")[0]
+    if cat := nap.rieng("loi_thuong_pt.json").get("sao_cat"):       # tiếng Hàn, tiếng Hoa
+        sao_ten = sao_ten.split(cat)[0]
     s = L("hoi.pt.cy.theo_hk", "Theo Huyền Không, {sao} bay tới {ds}. Năm sao này tới đúng phía cửa chính nhà bạn thì năm đó "
           "nên chú ý {m} hơn: {v}. Lưu hồ sơ nhà (hướng cửa) để xem đúng năm cho nhà bạn.", sao=sao_ten,
           ds=L("hoi.pt.noi", ", ").join(nam_phia), m=ten_m, v=kb.viec(mang))

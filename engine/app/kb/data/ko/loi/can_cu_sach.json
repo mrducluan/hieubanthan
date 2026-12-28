@@ -45,7 +45,7 @@
  "ccs.pt.cuc.vuong_son_vuong_huong": "왕산왕향",
  "ccs.pt.cuc.thuong_son_ha_thuy": "상산하수",
  "ccs.pt.cuc.song_tinh_dao_huong": "쌍성도향",
- "ccs.pt.cuc.song_tinh_dao_toa": "쌍성도좌",
+ "ccs.pt.cuc.song_tinh_dao_toa": "쌍성회좌",
  "ccs.pt.ban_1933": "1933년판의 원칙을 요약하면: {y}",
  "ccs.pt.sao.2": "이흑(2)",
  "ccs.pt.sao.5": "오황(5)",
@@ -63,5 +63,6 @@
  "ccs.kd.luc_xung": "육충괘",
  "ccs.kd.luc_hop": "육합괘",
  "ccs.kd.tu_ton_the": "세효에 자손이 있음",
- "ccs.kd.quan_quy_the": "세효에 관귀가 있음"
+ "ccs.kd.quan_quy_the": "세효에 관귀가 있음",
+ "ccs.trang": "{n}쪽"
 }

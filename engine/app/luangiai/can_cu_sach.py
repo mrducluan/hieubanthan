@@ -13,9 +13,12 @@
 5. Số trang chỉ là số trang KB ghi; không gắn trang cho công thức tự suy."""
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass
 
 from app import ngon_ngu
+from app.kb.loi import L
 
 _MUC_CHAM = {"can_chu_dong", "cham"}
 
@@ -46,7 +49,9 @@ def trang_hien(trang: str | None) -> str | None:
     t = (trang or "").strip()
     if not t:
         return None
-    return t if ngon_ngu.la_viet() else t.replace("tr.", "p.")
+    if ngon_ngu.la_viet():
+        return t
+    return re.sub(r"tr\.\s*([\d–-]+)", lambda m: L("ccs.trang", "p. {n}", n=m.group(1)), t)
 
 
 def muc_can_cu(

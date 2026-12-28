@@ -12,7 +12,7 @@ from app import ngon_ngu
 from app.calc import huyen_khong as hk
 from app.calc import phongthuy as pt
 from app.calc import phongthuy_lop as _lop
-from app.kb import nap
+from app.kb import dinh_dang, nap
 from app.kb import sach_ghi
 from app.kb import ten as _ten
 from app.luangiai import sach_ghi_mon
@@ -35,7 +35,7 @@ def muc_du_nien(dn: str) -> str:
 
 
 def _ds_huong(hs: list[str]) -> str:
-    return ", ".join(_ten.ten("huong", h) for h in hs)
+    return dinh_dang.ke(_ten.ten("huong", h) for h in hs)
 
 
 def _goi_y_bep(cua: str, chu: str | None) -> list[dict]:
@@ -233,7 +233,7 @@ def _f(ma: str, **kw) -> str:
 
 
 def _ds(qs) -> str:
-    return ", ".join(_ten.ten("huong", _huong(q)) for q in qs)
+    return dinh_dang.ke(_ten.ten("huong", _huong(q)) for q in qs)
 
 
 def bep_ba_tot(cua: str, chu: str) -> list[str]:
@@ -445,7 +445,7 @@ def nhieu_lop(cua: str, chu: str, so_lop: int, lop_chu: int | None = None, cua_l
     else:
         ra["loi_lop_chu"] = k["chua_lop_chu"]
     ra["lop_nen_cao"] = r["lop_nen_cao"]
-    ra["loi_nen_cao"] = (k["nen_cao"].format(ds=", ".join(k["lop_ten"].format(so=n) for n in r["lop_nen_cao"]))
+    ra["loi_nen_cao"] = (k["nen_cao"].format(ds=dinh_dang.ke(k["lop_ten"].format(so=n) for n in r["lop_nen_cao"]))
                          if r["lop_nen_cao"] else k["khong_nen_cao"])
     if r["ap_sat"]:
         ra["ap_sat"] = k["ap_sat"]

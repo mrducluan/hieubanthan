@@ -17,6 +17,7 @@ import unicodedata
 
 from app import ngon_ngu as _nn
 from app.kb.loi import tach_cau as _tach
+from app.kb import dinh_dang
 from app.kb.loi import L
 from app.luangiai.hoi import _co
 
@@ -1307,7 +1308,7 @@ def pt_sang(muc: list[dict]) -> str:
     if not mq:
         return ""
     from app.kb import ten as _ten  # noqa: PLC0415
-    return _cykb.mau("pt_sang").format(huong=", ".join(_ten.ten("huong", _trong_ngoac(x)) for x in mq["tot"]))
+    return _cykb.mau("pt_sang").format(huong=dinh_dang.ke(_ten.ten("huong", _trong_ngoac(x)) for x in mq["tot"]))
 
 
 def sang_goi(goi: dict, ds: dict | None = None, uu_cung: bool = False) -> str:
