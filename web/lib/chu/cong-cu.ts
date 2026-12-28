@@ -230,34 +230,34 @@ export const CHU_HAN_NAM = gopBang(KHUNG, {
   "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ trên tiêu đề", mac_dinh: "Phong thuỷ theo năm", en: "Feng shui by year", toi_da: 60 },
 });
 // NAM-2 — "Thời gian tới của bạn".
-// CD-1: chữ khối "Mời lập lá số" của /chan-dung (cần giờ + giới tính + nơi sinh như Tử vi / Bát tự).
+// CD-3: chữ khối "Mời lập lá số" của /chan-dung (cần giờ + giới tính + nơi sinh như Tử vi / Bát tự).
 const MOI_CHAN_DUNG: MoiLap = {
   en: {
     nhan_tren: "About a minute",
-    tieu_de: "Set up your charts to see whether *three views* agree about you",
-    tieu_de_thieu: "{so} more detail(s) to combine the three views: {thieu}",
-    cau_phu: "Zi Wei Dou Shu and BaZi need your birth time, sex and place of birth. The face reading survey is the third view — the portrait works with or without it.",
+    tieu_de: "Enter your details to see *what kind of person* you are",
+    tieu_de_thieu: "{so} more detail(s) to finish your portrait: {thieu}",
+    cau_phu: "Zi Wei Dou Shu, BaZi, numerology and astrology all have something to say about your character. This page puts it together: which trait several of them mention, and where you have two sides.",
     nut: "See my combined portrait",
-    tran_an: "Don't remember your birth time? Choose “I do not know” under “This time is” — the page marks which parts read from a provisional time.",
+    tran_an: "Don't remember your birth time? Choose “I do not know” under “This time is”. The portrait then leaves out Zi Wei and your rising sign.",
     nhan_tieu_de: "What you get",
-    ghi_chu_nhan: "The matrix and the full portrait are free.",
-    nhan: ["A matrix of *area of life × view*: work, money, love, family, health, this year", "Which areas the three views *agree* on, which they see differently and why", "The original card from each system, so you can mark what is true for you", "The element your charts need next to your face shape, and things to do gathered from all three"],
-    minh_hoa: "Illustration. Your real matrix appears as soon as you enter your details.",
+    ghi_chu_nhan: "The full portrait is free.",
+    nhan: ["One sentence that sums you up, and a *map of six trait pairs*", "Traits several views agree on, and *how rare* they are", "Three layers: what others see, your core, and what you need inside", "How those traits show at work, in love, and when you are worn out"],
+    minh_hoa: "Illustration. Your real map appears as soon as you enter your details.",
     chua_san_sang: "Not ready to enter anything? Look at each system first on its own page.",
   },
   nhan_tren: "Khoảng một phút",
-  tieu_de: "Lập lá số để thấy *ba cách nhìn* có cùng thấy một điều về bạn",
-  tieu_de_thieu: "Còn {so} thông tin nữa là ghép được ba cách nhìn: {thieu}",
-  cau_phu: "Tử vi và Bát tự cần giờ sinh, giới tính, nơi sinh. Khảo sát gương mặt (trang Nhân tướng học) là cách nhìn thứ ba — có hay chưa đều đọc được.",
+  tieu_de: "Nhập ngày giờ sinh để xem *bạn là người thế nào*",
+  tieu_de_thieu: "Còn {so} thông tin nữa là xong chân dung của bạn: {thieu}",
+  cau_phu: "Tử vi, Bát tự, Thần số và Chiêm tinh đều có lời về tính người. Trang này ghép lại: nét nào nhiều cách cùng nhắc, chỗ nào bạn có hai mặt.",
   nut: "Xem chân dung tổng hợp",
-  tran_an: "Không nhớ giờ sinh? Chọn “Không biết giờ” ở ô “Giờ sinh này”; trang ghi rõ phần nào đọc theo giờ tạm.",
+  tran_an: "Không nhớ giờ sinh? Chọn “Không biết giờ” ở ô “Giờ sinh này”; bài sẽ bỏ phần Tử vi và Cung Mọc.",
   nhan_tieu_de: "Bạn nhận được",
-  ghi_chu_nhan: "Ma trận và các mảng ba cách cùng thấy miễn phí; các chương sau có thể cần Sao.",
-  nhan: ["Ma trận *mảng đời × cách nhìn*: việc, tiền, tình cảm, gia đình, sức khoẻ, năm nay", "Mảng nào ba cách *cùng thấy*, mảng nào nhìn khác nhau và vì sao", "Hộp nguyên gốc của từng môn để bạn tự chấm đúng hay chưa", "Hành lá số cần so với dáng mặt, và việc nên làm gom từ ba cách"],
-  minh_hoa: "Minh hoạ. Ma trận thật hiện ngay sau khi bạn nhập.",
-  chua_san_sang: "Chưa muốn nhập? Xem từng môn trước ở trang Tử vi, Bát tự, Nhân tướng học.",
+  ghi_chu_nhan: "Ba chương đầu miễn phí; các chương sau có thể cần Sao.",
+  nhan: ["Một câu tóm con người bạn và *bản đồ sáu cặp nét*", "Nét nào nhiều cách xem cùng nhắc, nét ấy *hiếm hay phổ biến*", "Ba lớp: người ngoài thấy gì, cốt lõi là gì, bên trong cần gì", "Những nét ấy khi làm việc, khi thương một người, khi mệt"],
+  minh_hoa: "Minh hoạ. Bản đồ thật hiện ngay sau khi bạn nhập.",
+  chua_san_sang: "Chưa muốn nhập? Xem từng môn trước ở trang Tử vi, Bát tự, Thần số học.",
 };
-export const CHU_CHAN_DUNG = gopBang(mangHuyenHoc(false, "Tử vi · Bát tự · Nhân tướng", "Zi Wei · BaZi · Face reading"), moiLap(MOI_CHAN_DUNG), {});
+export const CHU_CHAN_DUNG = gopBang(mangHuyenHoc(false, "Năm cách xem, một con người", "Five views, one person"), moiLap(MOI_CHAN_DUNG), {});
 
 export const CHU_THOI_GIAN_TOI = gopBang(KHUNG, {
   "dau.nhan_tren": { nhom: DAU, nhan: "Dòng nhỏ trên tiêu đề", mac_dinh: "Thần số · Tử vi · Bát tự · tập quán", en: "Numerology · Zi Wei · BaZi · customs", toi_da: 60 },

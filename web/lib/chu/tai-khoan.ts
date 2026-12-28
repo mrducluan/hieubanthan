@@ -316,7 +316,7 @@ export const TEN_MO_DUN_EN: Record<string, string> = {
   thanso: "Numerology",
   phongthuy: "Feng Shui",
   kinhdich: "I Ching",
-  chan_dung: "Three-lens portrait",
+  chan_dung: "Combined portrait",
   thoi_gian: "Year ahead",
   nhan_tuong: "Face reading",
 };

@@ -220,13 +220,13 @@ export function BayCachNhin({ hoSo, quyUoc, onSua }: { hoSo: HoSo; quyUoc: "tong
   o.push({
     mang: "chan_dung",
     ten: en ? "Combined" : "Ghép lại",
-    nhan: en ? "Three-lens portrait" : "Chân dung tổng hợp",
+    nhan: en ? "Combined portrait" : "Chân dung tổng hợp",
     cau: en
-      ? "Zi Wei Dou Shu, BaZi, and Face Reading side by side by life area: where they agree and where each adds nuance."
-      : "Tử vi, Bát tự và Nhân tướng đặt cạnh nhau theo từng mảng đời: chỗ nào cùng thấy, chỗ nào mỗi môn soi một mặt.",
+      ? "What kind of person you are: traits several of these views agree on, and where you have two sides."
+      : "Bạn là người thế nào: nét nào nhiều cách xem cùng nhắc, chỗ nào bạn có hai mặt.",
     cta: en ? "View portrait" : "Xem chân dung",
     duong: d("/chan-dung"),
-    trang_thai: en ? "3 lenses in 1 table" : "Ba môn một bảng",
+    trang_thai: en ? "5 views, 1 portrait" : "Năm cách, một chân dung",
     san_sang: true,
   });
 

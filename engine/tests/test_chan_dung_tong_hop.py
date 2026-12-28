@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
-"""CD-1 — "Chân dung tổng hợp": ba cách nhìn (Tử vi · Bát tự · Nhân tướng) cùng một con người. Viết TRƯỚC khi nối.
-
-Phương án chọn: đồng thuận THEO MẢNG ĐỜI — engine chỉ ĐỌC mức ba báo cáo đời sống đã chấm (không tính lại, không điểm
-số, không đổi mức môn nào), xếp thành ma trận mảng × môn, ghép hộp "cùng thấy / nhìn khác nhau" + mượn nguyên hộp của
-từng môn (giữ mã kiểm chứng gốc → phiếu "Đúng với mình" vẫn về đúng môn). Chương 1 miễn phí (ma trận + điều ba cách
-cùng thấy), các chương sau mở bằng Sao ở tầng web như Thời gian tới."""
+"""CD-3 — "Chân dung tổng hợp" (thay CD-1): bài trả lời "bạn là người thế nào" qua năm cách xem; mức sáu mảng đời vẫn chỉ ĐỌC từ ba
+báo cáo đời sống (một bộ tính, không điểm số, không đổi mức môn nào). Luật ghép nét kiểm ở test_chan_dung_net.py."""
 from __future__ import annotations
 
 import datetime as dt
@@ -35,57 +31,27 @@ def tl_day():
 
 @pytest.fixture(scope="module")
 def bc(tl_day):
-    return cd.lap(TV, BT, tl_day, XEM)
-
-
-# ------------------------------------------------------------------ luật đồng thuận (thuần)
-def test_dong_thuan_cung_muc():
-    h = cd.dong_thuan("cong_viec", {"tuvi": "thuan", "battu": "thuan", "nhantuong": "thuan"})
-    assert h and h["loai"] == "diem_manh" and h["muc"] == "thuan" and "3 cách" in h["tieu_de"]
-    assert h["ma_mau"] == "ds.chan_dung.cong_viec.cung.thuan.3"
-    assert h["phai"] == cd.PHAI_BA_MON and h["nguon"] == "ba_mon"
-
-
-def test_dong_thuan_hai_mon_cung_mot_khac():
-    h = cd.dong_thuan("tien_bac", {"tuvi": "can_chu_dong", "battu": "can_chu_dong", "nhantuong": "thuan"})
-    assert h and h["loai"] == "loi_khuyen" and "muc" not in h          # khác nhau → không gán mức chung
-    assert "Tử vi" in h["noi_dung"] and "Bát tự" in h["noi_dung"] and "Nhân tướng" in h["noi_dung"]
-    assert h["ma_mau"].startswith("ds.chan_dung.tien_bac.khac.")
-    # việc nên làm theo mức dè dặt nhất
-    assert h["huong_xu_ly"]
-
-
-def test_dong_thuan_can_it_nhat_hai_mon():
-    assert cd.dong_thuan("suc_khoe", {"tuvi": "thuan"}) is None
-    assert cd.dong_thuan("suc_khoe", {"tuvi": "thuan", "battu": None, "nhantuong": None}) is None
-    h = cd.dong_thuan("suc_khoe", {"tuvi": "can_bang", "battu": "can_bang", "nhantuong": None})
-    assert h and h["muc"] == "can_bang" and "2 cách" in h["tieu_de"]
-
-
-def test_dong_thuan_tat_dinh():
-    a = cd.dong_thuan("tinh_cam", {"tuvi": "thuan", "battu": "can_bang", "nhantuong": "can_chu_dong"})
-    b = cd.dong_thuan("tinh_cam", {"nhantuong": "can_chu_dong", "battu": "can_bang", "tuvi": "thuan"})
-    assert a == b
+    return cd.lap(TV, BT, tl_day, XEM, ho_ten="Trần Minh Khang", noi={"gio_sinh": "08:30", "noi_sinh": "ha-noi"})
 
 
 # ------------------------------------------------------------------ báo cáo khuôn doi_song_1
 def test_khuon_va_ma_tran(bc):
-    assert bc["phien_ban"] == kh.PHIEN_BAN and bc["mo_dun"] == cd.MO_DUN and bc["phai"] == cd.PHAI_BA_MON
-    assert [c["ma"] for c in bc["chuong"]] == cd.THU_TU_CHUONG
+    assert bc["phien_ban"] == kh.PHIEN_BAN and bc["mo_dun"] == cd.MO_DUN and bc["phai"] == cd.PHAI_BAI
+    assert [c["ma"] for c in bc["chuong"]] == [m for m in cd.THU_TU_CHUONG if m != "da_xac_nhan"]
     mt = bc["ma_tran"]
-    assert mt["mon"] == ["tuvi", "battu", "nhantuong"] and mt["ten_mon"]["nhantuong"] == "Nhân tướng"
+    assert mt["mon"] == ["tuvi", "battu", "nhantuong"] and mt["ten_mon"]["nhantuong"] == "Nhân tướng" and mt["cach_doc"]
     assert [d["ma"] for d in mt["dong"]] == cd.MANG_CO_MUC
     for d in mt["dong"]:
-        assert d["ten"] and set(d["muc"]) == {"tuvi", "battu", "nhantuong"}
-        for m in d["muc"].values():
-            assert m in (None, "thuan", "can_bang", "can_chu_dong")
-        assert d["dong_thuan"] in ("cung", "khac", "thieu")
-    assert bc["so_mang_cung"] + bc["so_mang_khac"] <= len(cd.MANG_CO_MUC)
-    assert bc["thieu"] == []
+        assert d["ten"] and set(d["muc"]) == {"tuvi", "battu", "nhantuong"} and d["dong_thuan"] in ("cung", "khac", "thieu")
+        assert all(m in (None, "thuan", "can_bang", "can_chu_dong") for m in d["muc"].values())
+    assert bc["so_mang_cung"] + bc["so_mang_khac"] <= len(cd.MANG_CO_MUC) and bc["thieu"] == [] and bc["cot_loi"] == []
+    ma = []
     for c in bc["chuong"]:
-        assert c["tieu_de"] and isinstance(c["doan"], list) and "moi_xem" in c
-        for h in c.get("hop", []):
-            assert h["loai"] in kh.LOAI_HOP and h["tieu_de"] and h.get("ma_mau") and h.get("phai") and h.get("nguon")
+        assert c["tieu_de"] and c["doan"] and "moi_xem" in c and c["cau_tu_soi"]
+        for h in c["hop"]:
+            assert h["loai"] in kh.LOAI_HOP and h["tieu_de"] and h["ma_mau"].startswith("ds.chan_dung.") and h["phai"] == cd.PHAI_BAI
+            ma.append(h["ma_mau"])
+    assert len(ma) == len(set(ma)), [m for m in ma if ma.count(m) > 1]
     assert kh.kiem_giong_van(bc) == []
 
 
@@ -103,48 +69,27 @@ def test_muc_doc_tu_bao_cao_mon_khong_tinh_lai(bc, tl_day):
     assert dong["suc_khoe"]["muc"]["tuvi"] == muc(tv, "suc_khoe")
 
 
-def test_hop_muon_giu_ma_goc(bc):
-    """Hộp mượn của từng môn giữ nguyên mã kiểm chứng gốc (ds.tong_quan…, ds.bt…, ds.nhantuong…) + nguồn; hộp tổng hợp mang
-    ds.chan_dung.*. Không mã nào lặp trong cả bài."""
-    ma = []
-    nguon = set()
-    for c in bc["chuong"]:
-        for h in c.get("hop", []):
-            ma.append(h["ma_mau"]); nguon.add(h["nguon"])
-    assert len(ma) == len(set(ma)), [m for m in ma if ma.count(m) > 1]
-    assert any(m.startswith("ds.bt.") for m in ma) and any(m.startswith("ds.nhantuong.") for m in ma)
-    assert any(m.startswith("ds.chan_dung.") for m in ma)
-    assert any(m.startswith("ds.") and not m.startswith(("ds.bt.", "ds.nhantuong.", "ds.chan_dung.")) for m in ma)   # Tử vi
-    assert {"tuvi", "battu", "nhantuong", "ba_mon"} <= nguon
+def test_khong_chep_hop_cua_bai_khac(bc, tl_day):
+    """CD-3: lý do làm lại — 71 % hộp của bản cũ là hộp của bài Tử vi / Bát tự / Nhân tướng. Nay không hộp nào trùng tiêu đề hay thân."""
+    from app.luangiai import battu_doi_song as bds, nhan_tuong as nt, tuvi_doi_song as tds
+    goc = [tds.lap(TV, XEM), bds.lap(BT, XEM), nt.bao_cao(tl_day, nam_sinh=dt.date(1988, 10, 24), gioi_tinh="nam", ngay_xem=XEM)]
+    cu = {h[f] for b in goc for c in b["chuong"] for h in c.get("hop", []) for f in ("tieu_de", "noi_dung")}
+    assert not [h["tieu_de"] for c in bc["chuong"] for h in c["hop"] if h["tieu_de"] in cu or h["noi_dung"] in cu]
 
 
-def test_chuong_dau_mien_phi_du_dung_mot_minh(bc):
-    """Chương 1 = ma trận + điều ba cách cùng thấy: đủ để người đọc hiểu mà không cần chương sau; `cot_loi` chỉ trỏ chương 1."""
-    c1 = bc["chuong"][0]
-    assert c1["ma"] == "tong_quan" and c1["hop"]
-    assert all(h["tu_chuong"] == "tong_quan" for h in bc["cot_loi"])
-    assert "cách" in " ".join(c1["doan"])
+def test_ba_chuong_mien_phi_du_dung_mot_minh(bc):
+    """Ba chương đọc miễn phí (MP-3) trả lời trọn câu "tôi là người thế nào": nét, ba lớp, hai mặt."""
+    assert [c["ma"] for c in bc["chuong"][:3]] == ["tong_quan", "con_nguoi", "hai_mat"]
+    assert bc["chuong"][0]["hop"] and len(bc["chuong"][1]["hop"]) == 3
+    for h in bc["chuong"][1]["hop"]:
+        assert h["lop"] and all(x["nhan"] and x["tieu"] and x["loi"] for x in h["lop"])
 
 
-def test_nang_luong_tu_nhan_tuong_va_bat_tu(bc):
-    c = next(c for c in bc["chuong"] if c["ma"] == "nang_luong")
-    assert c["hop"] and all(h["nguon"] == "nhantuong" for h in c["hop"])
-    assert any("Cách 1" in h["tieu_de"] for h in c["hop"]) and any("Cách 2" in h["tieu_de"] for h in c["hop"])
-
-
-def test_nam_nay_nhat_quan(bc):
-    c = next(c for c in bc["chuong"] if c["ma"] == "nam_nay")
-    assert c["hop"]
-    assert any(h["nguon"] == "hai_la_so" for h in c["hop"])          # EN-2 nhat_quan: Tử vi ↔ Bát tự cùng/khác mức năm
-
-
-def test_khong_nhan_tuong_van_tong_hop_hai_mon():
+def test_khong_nhan_tuong_van_du_bai():
     bc = cd.lap(TV, BT, {}, XEM)
-    assert "nhan_tuong" in bc["thieu"]
+    assert "nhan_tuong" in bc["thieu"] and "nhantuong" not in [c["ma"] for c in bc["chan_dung_net"]["cach"]]
     for d in bc["ma_tran"]["dong"]:
         assert d["muc"]["nhantuong"] is None and d["dong_thuan"] in ("cung", "khac")
-    c = next(c for c in bc["chuong"] if c["ma"] == "nang_luong")
-    assert c.get("thieu") and not any(h["nguon"] == "nhantuong" for h in c["hop"])
     assert kh.kiem_giong_van(bc) == []
 
 
@@ -156,11 +101,6 @@ def test_khong_diem_so_khong_tu_doa(bc):
             assert not re.search(rf"(?<!\w){re.escape(c)}(?!\w)", t), (c, s[:100])
 
 
-def test_loi_khuyen_tu_mang_can_luu_y(bc):
-    c = next(c for c in bc["chuong"] if c["ma"] == "loi_khuyen")
-    assert 1 <= len(c["hop"]) <= cd.TOI_DA_LOI_KHUYEN and all(h["loai"] == "loi_khuyen" for h in c["hop"])
-
-
 @pytest.mark.parametrize("i", [0, 7, 19, 33, 48])
 def test_nhieu_la_so_khong_loi(i, tl_day):
     ca = _G[i]
@@ -168,9 +108,9 @@ def test_nhieu_la_so_khong_loi(i, tl_day):
     gio = max(0, ca["ti"] * 2 - 1)
     bt = {"lich": dt.datetime.combine(tv["ngay"], dt.time(min(gio, 23), 30)), "gioi_tinh": ca["gioi_tinh"], "gio_ty": "da_ty"}
     bc = cd.lap(tv, bt, tl_day if i % 2 else {}, XEM)
-    # CUA-TRE: lá của người chưa đủ 16 tuổi không có chương "Công việc & tiền"
-    du = [m for m in cd.THU_TU_CHUONG if not (bc.get("vai_doc") == "cha_me" and m == "cong_viec_tien")]
-    assert [c["ma"] for c in bc["chuong"]] == du and kh.kiem_giong_van(bc) == []
+    tuoi = (XEM - tv["ngay"]).days // 365.2425
+    bo = {"da_xac_nhan", *(cd.BO_TRE if bc.get("vai_doc") == "cha_me" else cd.BO_CAO if tuoi >= 60 else ())}
+    assert [c["ma"] for c in bc["chuong"]] == [m for m in cd.THU_TU_CHUONG if m not in bo] and kh.kiem_giong_van(bc) == []
 
 
 def test_ap_hoc_ha_hop(bc, tl_day):

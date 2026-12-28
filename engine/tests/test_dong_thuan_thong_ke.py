@@ -1,16 +1,13 @@
 # -*- coding: utf-8 -*-
 """Ý4 — thước "đồng thuận liên môn" (luangiai/dong_thuan_thong_ke + scripts/dong_thuan_lien_mon): thống kê thuần đúng số, tệp KB
-đã sinh đúng cấu trúc, lệnh chạy được trên mẫu nhỏ không ghi tệp, route quản trị trả bảng, Chân dung tổng hợp thêm câu
-"hiếm khi trùng" chỉ khi kappa < 0,1 (lời + căn cứ, không đổi mức / mã)."""
+đã sinh đúng cấu trúc, lệnh chạy được trên mẫu nhỏ không ghi tệp, route quản trị trả bảng."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
-from app.luangiai import chan_dung_tong_hop as cd
 from app.luangiai import dong_thuan_thong_ke as dtk
 from app.main import app
 
@@ -42,7 +39,6 @@ def test_tep_kb_da_sinh_dung_cau_truc():
     for m, t in d["mang"].items():
         assert t["n"] <= d["n"] and 0 <= t["ti_le_cung"] <= 1 and -1 <= t["kappa"] <= 1 and t["nhan"] in ("gan_ngau_nhien", "trung_it", "trung_dang_ke")
         assert sum(t["bien"]["tuvi"].values()) == t["n"] == sum(t["bien"]["battu"].values())
-    assert dtk.cua_mang("cong_viec")["n_tong"] == d["n"]
 
 
 def test_lenh_chay_mau_nho_khong_ghi(monkeypatch, tmp_path):
@@ -77,17 +73,3 @@ def test_openapi_khong_canh_bao_trung_operation_id():
         app.openapi()
     dup = [str(w.message) for w in rec if "Duplicate Operation ID" in str(w.message)]
     assert not dup, f"FastAPI cảnh báo trùng Operation ID: {dup}"
-
-
-def test_chan_dung_them_cau_hiem_trung_theo_kappa(monkeypatch):
-    goc = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
-    monkeypatch.setattr(dtk, "cua_mang", lambda m: {"n": 1000, "ti_le_cung": 0.33, "ngau_nhien": 0.34, "kappa": -0.01})
-    h = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
-    assert "ngang với trùng ngẫu nhiên" in h["noi_dung"] and any("lá số mẫu" in c for c in h["can_cu"])
-    assert h["ma_mau"] == goc["ma_mau"] and h.get("muc") == goc.get("muc") and h["huong_xu_ly"] == goc["huong_xu_ly"]
-    monkeypatch.setattr(dtk, "cua_mang", lambda m: {"n": 1000, "ti_le_cung": 0.6, "ngau_nhien": 0.34, "kappa": 0.4})
-    h2 = cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong", "nhantuong": None})
-    assert "ngang với trùng ngẫu nhiên" not in h2["noi_dung"] and any("lá số mẫu" in c for c in h2["can_cu"])
-    # cùng mức → không đụng gì
-    monkeypatch.setattr(dtk, "cua_mang", lambda m: pytest.fail("không được gọi khi cùng mức"))
-    cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "thuan", "nhantuong": None})

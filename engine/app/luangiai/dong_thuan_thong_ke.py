@@ -4,8 +4,7 @@
 Trên bộ lá số mẫu (1.000 đầu vào `fixtures/golden/lasotuvi_1000.json`), với mỗi mảng đời của ma trận CD-1, đếm Tử vi và
 Bát tự cùng mức bao nhiêu phần trăm, so với kỳ vọng ngẫu nhiên từ phân bố biên (Σ p_tv(m)·p_bt(m)) và Cohen's kappa.
 Kết quả ghi `kb/data/dong_thuan_thong_ke.json` bằng `scripts/dong_thuan_lien_mon.py` (chạy tay, ghi ngày + n); engine chỉ ĐỌC:
-  - `/v1/quan-tri/dong-thuan` trả bảng cho khung "Đồng thuận liên môn" ở /quan-tri/hoc;
-  - `chan_dung_tong_hop.dong_thuan` thêm câu "hiếm khi trùng" vào hộp "nhìn khác nhau" khi kappa của mảng < KAPPA_THAP.
+  - `/v1/quan-tri/dong-thuan` trả bảng cho khung "Đồng thuận liên môn" ở /quan-tri/hoc.
 Mảng gần ngẫu nhiên → lời "hai cách nhìn hai mặt" phải nói thật hơn; mảng kappa cao là cơ sở đặt ngưỡng hộp "cùng thấy".
 Chỉ thống kê trên lá số mẫu — KHÔNG phải thống kê dân số; không đổi mức, không đổi mã hộp nào.
 """
@@ -84,15 +83,3 @@ def doc() -> dict | None:
     except (OSError, ValueError):
         return None
     return d if isinstance(d, dict) and isinstance(d.get("mang"), dict) else None
-
-
-def cua_mang(mang: str) -> dict | None:
-    """Thống kê một mảng (None khi chưa có tệp / chưa đủ n) — `chan_dung_tong_hop` dùng để thêm câu "hiếm khi trùng"."""
-    d = doc()
-    if not d:
-        return None
-    tk = d["mang"].get(mang)
-    if not tk or (tk.get("n") or 0) < NGUONG["n_toi_thieu"] or tk.get("kappa") is None:
-        return None
-    return {**tk, "n_tong": d.get("n"), "ngay": d.get("ngay")}
-

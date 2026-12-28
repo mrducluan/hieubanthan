@@ -17,7 +17,8 @@ export const KHOA_CONG_KHAI_SAO2 = new Set<string>([
   "engine_version", "school_id", "source_id", "ngay_xem", "tuoi_mu",
   "co_canh_bao", "gio_tam", "vai_doc", "loi_vai_doc", "phi", "so_khoa",
   "nguon", "thieu", "quy_uoc_duong_doi", "tom_tat_do_tin",
-  "ma_tran", "so_mang_cung", "so_mang_khac", "nam", "cac_nam", "nam_toi",
+  // CD-3: câu chân dung + bản đồ nét chỉ tóm ba chương đầu (miễn phí) — không mang lời chương khoá
+  "chan_dung_net", "ma_tran", "so_mang_cung", "so_mang_khac", "nam", "cac_nam", "nam_toi",
 ]);
 
 /** Các khoá cấp gốc có chứa dữ liệu chương sau — bắt buộc đi qua bộ lọc cắt theo tập chương mở `mo`, không bao giờ chép nguyên. */

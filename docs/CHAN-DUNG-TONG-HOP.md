@@ -1,5 +1,7 @@
 # CD-1 — Chân dung tổng hợp: Tử vi · Bát tự · Nhân tướng cùng nhìn một con người
 
+> **2026-12-28 — CD-3 thay phần lớn thiết kế dưới đây: xem mục 7.** Mục 1–6 giữ làm lịch sử.
+
 **Ngày:** 2026-11-06 · Chủ dự án giao: "sự liên kết dữ liệu tổng hợp giữa Tử vi, Bát tự, Nhân tướng để có đánh giá tổng quan về con người — suy nghĩ sâu, 3 phương án, chọn phương án tốt nhất và làm".
 
 Khâu của vòng tăng trưởng: **QUAY LẠI** (một bài đọc ghép mọi thứ đã có của chính người dùng — lý do quay về sau khi đã xem từng môn) + **NẠP Sao** (chương sau mở bằng Sao, cùng luồng Luận giải toàn bộ) + **THU HÚT** (từ khoá "tử vi bát tự nhân tướng kết hợp", trang `/chan-dung`). Đo: `reading_started/completed{mo_dun=chan_dung}`, `paywall_viewed/unlock_succeeded{mo_dun=chan_dung}`, phiếu `ds.chan_dung.*` + phiếu về môn gốc, Search Console `/chan-dung`.
@@ -85,3 +87,67 @@ mà là "hai cách nhìn tình cờ gặp nhau ở mảng này — đáng nhìn 
 mức, mã hộp, việc nên làm không đổi). Việc chờ người duyệt: đổi lời hộp "cùng thấy" (`cung.*`) cho đúng số (đang nói "cùng chỉ về
 một hướng"), và cân nhắc ngưỡng "cùng thấy" cần thêm điều kiện (vd cùng mức VÀ cùng nhắc một việc) thay vì chỉ trùng nhãn mức.
 Sinh lại tệp sau mỗi lần đổi luật chấm mức của Tử vi / Bát tự đời sống.
+
+## 7. CD-3 (2026-12-28) — làm lại: "bạn là người thế nào", ghép theo nét người
+
+Chủ dự án: "Chân dung tổng quan trùng luận giải, engine, luận giải không ý nghĩa… audit lại, đánh giá khắt khe, đề xuất 3 phương án, chọn 1 và làm".
+
+### 7.1 Audit bản CD-1 (chụp thật 390 / 1280 px, lá 24/10/1988 08:30 nam Hà Nội + 16 lá khác)
+
+| Điều đo | Kết quả |
+|---|---|
+| Hộp chép nguyên từ bài Tử vi / Bát tự / Nhân tướng | 458 / 645 (71 %) |
+| Chữ nói về cách xem / khuôn chung thay vì về người đọc | khoảng một nửa |
+| Tiêu đề "Điều quan trọng nhất" khác nhau trên 17 người | 10 (8 người cùng nhận "Tình cảm: 3 cách xem cùng thấy thuận") |
+| Mức Tử vi ↔ Bát tự trùng nhau (mục 6) | 29–39 %, đúng bằng ngẫu nhiên → "3 cách cùng thấy" không mang thông tin |
+| Chương "Điều bạn đã xác nhận" khi chưa có phiếu | rỗng, vẫn nằm trong phần mở bằng Sao |
+| Số môn góp mặt | 3; Thần số và Chiêm tinh (hai môn nói nhiều nhất về tính người) vắng mặt |
+
+Kết luận: trang trả lời "các môn có chấm giống nhau không". Người đọc hỏi "tôi là người thế nào".
+
+### 7.2 Ba phương án
+
+| | P1. Chân dung theo nét (**chọn**) | P2. Tự chấm mù | P3. Dòng đời liên môn |
+|---|---|---|---|
+| Cách làm | Năm cách xem cùng tả con người, gom quanh sáu cặp nét, ba lớp ngoài / cốt lõi / bên trong; nét nhiều cách cùng nhắc + độ hiếm đo được; chỗ nói ngược thành hai mặt | Người đọc tự trả lời 12 câu trước, các môn mới mở lời; xem môn nào hiểu mình nhất | Đại hạn × đại vận × đỉnh cao số học × chu kỳ hành tinh trên một trục đời |
+| Ưu | Trả lời đúng câu hỏi; không trùng bài nào; dùng ngay, không phải nhập thêm | Trung thực nhất; tạo dữ liệu kiểm chứng tốt | Trực quan, dễ chia sẻ |
+| Nhược | Cần KB lời mới (12 nét) phải duyệt | Bắt làm bài trước khi được đọc, dễ bỏ giữa chừng | Lặp "Mười năm tới" và "Thời gian tới"; không nói về con người |
+| Kết | Làm | Để sau, ghép vào P1 (hỏi trước vài nét rồi mới hé lộ) | Để sau, thuộc trang Thời gian tới |
+
+CD-1 từng loại phương án "nét người" vì dễ tạo độ chính xác giả. CD-3 gỡ lý do ấy bằng ba ràng buộc có test:
+mỗi nét gắn với một **cụm từ có thật** trong câu của kho gốc (266 thẻ); đếm **cách xem**, không đếm câu, không cộng điểm; tỉ lệ
+"cứ 100 người…" đo trên 3.000 ngày giờ sinh ngẫu nhiên, có vân tay của bộ thẻ (đổi thẻ mà quên đo lại thì test đỏ).
+
+### 7.3 Kiến trúc
+
+```
+Tử vi (sao ở Mệnh, Thiên Di, Phúc Đức) · Bát tự (can ngày, cách cục) · Thần số (đường đời, linh hồn, nhân cách)
+Chiêm tinh (Mặt Trời, Mặt Trăng, Cung Mọc) · Nhân tướng (dáng mặt, nếu có khảo sát)
+      │  câu ĐÃ CÓ trong kho từng môn
+      ▼
+RULES luangiai/chan_dung_net.py  — tiếng nói → 12 nét (thẻ `chan_dung_net_kb._the`) → đếm cách xem → nét nổi · hai mặt · nét của lớp
+      ▼
+RULES luangiai/chan_dung_tong_hop.py `lap()` → 8 chương doi_song_1 + `chan_dung_net` (khối đầu bài) + `ma_tran` (phần phụ)
+      ▼
+web ChanDungNet (câu chân dung + bản đồ sáu cặp nét) · MaTranBaCach gập sẵn · BaoCaoDoiSongView
+```
+
+- **Chương**: Bạn là người thế nào · Ba lớp con người bạn · Hai mặt trong bạn (ba chương miễn phí) · Khi bạn làm việc · Khi bạn thương một
+  người, khi ở nhà · Khi bạn mệt, khi bị dồn · Từng mảng đời, hai lá số trả lời · (Điều bạn đã xác nhận, khi ≥ 2 phiếu) · Việc hợp với chính bạn.
+- **Nét nổi**: ≥ 2 cách cùng nhắc và nét đối yếu hẳn; xếp nét ít người có trước; tối đa ba. **Hai mặt**: cặp nét cả hai đầu đều có cách
+  xem nhắc, tối đa hai; không chọn bên nào đúng.
+- Dưới 16 tuổi: không có hai chương đi làm / thương một người. Từ 60 tuổi: không có chương đi làm. Không biết giờ sinh: bỏ Tử vi và Cung Mọc;
+  Mặt Trăng đổi cung trong ngày thì cũng bỏ. Không họ tên: bỏ số linh hồn, nhân cách.
+- Mã kiểm chứng `ds.chan_dung.{net,lop,hai_mat,cong_viec_tien,tinh_cam_gia_dinh,khi_met,loi_khuyen}.*`, phái `chan_dung_net_1`; ở Điểm
+  giao thoa các mã này tính là "con người", không phải mức công việc / tình cảm.
+- Lời KB mới (`chan_dung_net_kb.json`, vi + en) là **nháp máy viết, chờ chủ dự án đọc duyệt** (`nhap_ai_cho_duyet`).
+- Trang chỉ mở ở bản Việt và Anh. Ba bản 繁體 · 简体 · 한국어 chỉ dùng phần mức mảng đời (khối "Hai lá số giống và khác ở đâu"); mở trang thì phải dịch
+  thêm `chan_dung_net_kb.json`.
+
+### 7.4 Số sau khi làm (40 người ngẫu nhiên)
+
+Hộp chép 0 / 576 · câu chân dung 40 / 40 khác nhau (câu đầu 27 kiểu) · mọi người đều có ít nhất một nét từ hai cách xem trở lên · 39 / 40 có hai mặt.
+
+### 7.5 Để sau
+
+P2 ghép vào đầu trang; thẻ chia sẻ câu chân dung + bản đồ nét (mã ký, không ngày sinh); hiệu chỉnh thẻ khi có ≥ 30 phiếu mỗi nét.

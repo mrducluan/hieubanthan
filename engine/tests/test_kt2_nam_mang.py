@@ -207,9 +207,6 @@ def test_muc_nam_nay_lay_tu_hop_nam_nhu_thoi_gian_toi():
         h = next((h for h in c["hop"] if h.get("ma_mau", "").startswith(cd.HOP_NAM[mon]) and h.get("muc")), None)
         if h:
             assert d["muc"][mon] == h["muc"], mon
-    c7 = next(c for c in bc["chuong"] if c["ma"] == "nam_nay")
-    assert any(h.get("ma_mau", "").startswith(cd.HOP_NAM["tuvi"]) for h in c7["hop"]) or not any(
-        h.get("ma_mau", "").startswith(cd.HOP_NAM["tuvi"]) for h in next(c for c in tds.lap(tv_sinh, xem)["chuong"] if c["ma"] == "nam_nay")["hop"])
 
 
 def test_ma_tran_co_do_lech_va_dem():
@@ -311,8 +308,7 @@ def test_chan_dung_hai_la_so_tra_loi_cung_cau():
     bt = bds.lap({"lich": dt.datetime.combine(ngay, dt.time(10, 15)), "gioi_tinh": "nam", "gio_ty": "da_ty"}, xem)
     goc = {m: {t["ma_mau"]: t["tra_loi"] for c in b["chuong"] for t in (c.get("luan_hoi") or {}).get("tra_loi", [])} for m, b in (("tuvi", tv), ("battu", bt))}
     thay = {c["ma"]: c["hai_tra_loi"] for c in bc["chuong"] if c.get("hai_tra_loi")}
-    assert set(thay) == {"cong_viec_tien", "tinh_cam_gia_dinh"}
-    assert len(thay["cong_viec_tien"]) <= cd.HAI_LA_TOI_DA["cong_viec_tien"] == 2          # chương đọc miễn phí: chỉ hai câu
+    assert set(thay) == {"mang_doi"} and 3 <= len(thay["mang_doi"]) <= sum(cd.HAI_LA_TOI_DA.values())      # CD-3: gom về một chương
     for ds in thay.values():
         for r in ds:
             assert r["ma"] not in ("ben", "nguoi_thu_ba")                                   # nhãn nặng LH-1 không tách khỏi chương gốc

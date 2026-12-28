@@ -3,12 +3,19 @@
 > Các việc dưới đây cần quyền tài khoản (Vercel, Render, Supabase, GoDaddy, Google…) nên em không tự làm được.
 > **Mỗi phiên làm việc mới, Claude đọc file này và nhắc anh những mục chưa đánh dấu `[x]`.**
 > Làm xong mục nào, anh đánh `[x]` (hoặc nhắn em đánh hộ).
-> Cập nhật lần cuối: 2026-12-26 (việc mới nhất ở ngay dưới — EN-AUDIT; IDX-1; MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
+> Cập nhật lần cuối: 2026-12-28 (việc mới nhất ở ngay dưới — CD-3; ZH-1; EN-AUDIT; IDX-1; MASTER-2; TON-1; D3; ANH-THAT; UI-D2 + MP-3; KM-KV; MASTER-1; KT-UI; RIÊNG-2; MENU-HN; HN-HOI; HN-NL; HN-GOP; SOAT-V2; RIÊNG-1; DUYET-13; DUYET-12; DUYET-11; DUYET-7; DUYET-6; UX-TD mục 0z; NL-1 mục 0y; AUDIT-W1 mục 0w; PR #416 mục 0v; AC-2 mục 0u; PR #405 mục 0s; soát + sửa #347 #348 #350 #353; RY-1 mục 4az; KM-0 mục 4ay; TK-1 mục 4ax; LH-1 + LH-2 + LH-3 mục 4aw; NF-BT mục 4av; SEO-Q mục 4au; SEO-P mục 4at; WS-2 + WS-1 + PT-NG1 mục 4as; KT-TT mục 4ar; PAY2S-1 mục 4aq; trước đó KW-6T 4ap, BT-UI 4ak, SEO-N 4al, BLOG-10 4am, TR-5 4an, SEO-O 4ao).
 
 
 ---
 
 
+## CD-3 (28/12/2026) — Chân dung tổng hợp làm lại theo nét người
+
+- [ ] Deploy **engine trước, rồi web** (web mới gửi thêm họ tên; engine cũ sẽ báo lỗi). Không migration, không env.
+- [ ] Đọc duyệt lời mới: `/quan-tri` → Kho tri thức → "Chân dung tổng hợp · Mười hai nét, ba lớp, hai mặt" (12 nét, 6 cặp hai mặt; bản Anh cùng tên). Duyệt xong nhắn em chuyển nhãn.
+- [ ] Mở `/chan-dung` với hồ sơ của anh và một người thân: câu chân dung đầu trang có đúng người không, nét nào sai thì bấm "Chưa đúng".
+
+---
 ## UI-6 (27/12/2026) — ba bản Hoa / Hàn đủ bài luận 13 chương, hỏi đáp, lịch ngày tốt
 - Deploy **engine trước web**. Không migration, không env bắt buộc. Báo cáo: `docs/soat/2026-12-ui-6.md`.
 - [ ] **UI-6a.** Tìm một người Malaysia / Singapore và một người Hàn đọc thử 1 bài (lời hiện do máy viết, máy đọc duyệt).

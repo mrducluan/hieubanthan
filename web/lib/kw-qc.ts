@@ -28,8 +28,8 @@ export const DAU_KW: Record<string, Record<string, DauKw>> = {
       loiDan: "Chọn việc bạn định làm: xem tháng hợp nhất trong 12 tháng tới và ngày nên đặt việc chính, theo chính ngày sinh của bạn. Miễn phí." },
   },
   "/chan-dung": {
-    "tong-hop": { h1: "Chân dung bạn qua Tử vi, Bát tự và tướng mặt",
-      loiDan: "Ba cách xem đặt cạnh nhau theo từng mảng đời: chỗ cùng thấy, chỗ nhìn khác nhau và vì sao. Chương đầu đọc miễn phí." },
+    "tong-hop": { h1: "Bạn là người thế nào, qua năm cách xem",
+      loiDan: "Tử vi, Bát tự, Thần số, Chiêm tinh và tướng mặt cùng tả một người: nét nào nhiều cách cùng nhắc, chỗ nào bạn có hai mặt. Ba chương đầu đọc miễn phí." },
   },
 };
 

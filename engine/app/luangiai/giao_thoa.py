@@ -40,6 +40,8 @@ _CHUONG_MANG = {
     "viec": "cau_hoi", "thoi_diem": "cau_hoi",
 }
 _MON_GHEP = {"chan_dung", "tgt"}          # bài ghép từ các môn khác — không phải một cách nhìn độc lập (luật A không đếm)
+# CD-3: hộp của Chân dung tổng hợp tả CON NGƯỜI (khi làm việc, khi ở nhà…), không nói mảng ấy thuận hay không
+_CHAN_DUNG_NET = {"net", "lop", "hai_mat", "cong_viec_tien", "tinh_cam_gia_dinh", "khi_met", "loi_khuyen"}
 _MANG_CA_MON = {"kinhdich": "cau_hoi", "tarot": "cau_hoi", "tgt": "nam_nay"}
 _LOAI = {"thuan": "diem_manh", "can_chu_dong": "luu_y", "can_bang": "loi_khuyen", "hon_hop": "loi_khuyen", "khong_ro": "loi_khuyen"}
 
@@ -62,6 +64,8 @@ def phan_tich_ma(ma: str) -> dict | None:
     # Môn mà MỌI chương đều về một mảng: Kinh Dịch / Tarot = câu hỏi đang mang (kể cả chương "tổng quan" của trải bài —
     # không phải tính cách người đọc); Thời gian tới = năm / các tháng sắp tới.
     mang = _MANG_CA_MON.get(mon) or _CHUONG_MANG.get(chuong)
+    if mon == "chan_dung" and chuong in _CHAN_DUNG_NET:
+        mang = "con_nguoi"
     muc = next((x for x in con if x in MUC), None)
     return {"ma": ma, "mon": mon, "chuong": chuong, "mang": mang, "muc": muc}
 

@@ -61,6 +61,7 @@ async function kiemHop(page: Page, loai: string, duong: RegExp, soTien: number) 
   await expect(page).toHaveURL(duong);
   await expect(hop.getByTestId("ck-so-tien")).toHaveText(`${soTien.toLocaleString("vi-VN")} ₫`);
   await expect(hop.getByTestId("ck-noi-dung")).toHaveText(/^HBT\d{7}$/);
+  await expect(hop.getByTestId("ck-nhac-so-0")).toContainText("số 0");
   const qr = await hop.getByTestId("ck-qr").getAttribute("data-qr");
   expect(qr).toContain(`54${String(soTien).length.toString().padStart(2, "0")}${soTien}`);
   await expect(hop).not.toContainText("0 Sao");

@@ -1,18 +1,6 @@
 {
  "_trang_thai": "bien_tap",
  "_ghi": "종합 분석에 쓰는 한국어 문장 틀.",
- "cd.can_cu_mon": "{mon}: {mang}, {muc}",
- "cd.can_cu_chung": "{mon}: {mang}에 함께 매긴 평가, {muc}",
- "cd.chung.cong_viec_tien": "직업과 재물",
- "cd.chung.tinh_cam_gia_dinh": "애정과 가정",
- "cd.lech.nguoc": "서로 다르게 본 {so_khac}개 부분 중 {so_gan}개는 한 단계 차이예요. 풀이가 정반대로 갈린 부분은 {ds}이니 그 장부터 자세히 읽어 보세요.",
- "cd.lech.gan": "서로 다르게 본 {so_khac}개 부분은 모두 한 단계 차이이고, 정반대로 갈린 부분은 없어요.",
- "cd.mat": "{mon}({mat})에서는 ‘{muc}’",
  "cd.chua_co": "아직 없음",
- "cd.thieu.khao_sat": "아직 얼굴 살펴보기 설문을 하지 않았어요.",
- "cd.thieu.can_khao_sat": "얼굴 살펴보기 설문이 필요해요.",
- "cd.hai_cach": " 방법 1(힘의 균형): {c1}; 방법 2(태어난 달): {c2}.",
- "cd.chua_ro": "아직 분명하지 않음",
- "cd.tu_mang": "{mang}: {td}.",
- "cd.nguon": "자미두수(베트남 남파) · 사주(자평) · 관상(마의상법, 신상전편). 이미 있는 풀이를 모았고 새로운 내용은 더하지 않았어요"
+ "cd.nguon": "베트남 남파 자미두수 · 자평 사주 · 피타고라스 수비학 · 서양 점성술 · 관상, 각 방법에 있던 문장을 나란히 놓았고 새 자료는 더하지 않았습니다"
 }

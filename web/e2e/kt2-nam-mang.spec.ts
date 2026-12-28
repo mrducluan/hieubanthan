@@ -75,7 +75,8 @@ test("/chan-dung: ma trận tách 'lệch một bậc' với 'ngược nhau', c�
   await napHoSo(page, { ...HO_SO_MAU, ho_ten: "Trần Minh Quân", ngay: 15, thang: 8, nam: 1982, gio: "10:15" });
   await page.goto("/chan-dung");
   const mt = page.getByTestId("ma-tran-ba-cach");
-  await expect(mt).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("chan-dung-net")).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId("cd-mang-doi").locator("summary").click();          // CD-3: phần phụ, gập sẵn
   await expect(mt.getByTestId("mt-dem")).toContainText("lệch một bậc");
   const dong = mt.locator("tbody tr");
   const n = await dong.count();
@@ -85,13 +86,10 @@ test("/chan-dung: ma trận tách 'lệch một bậc' với 'ngược nhau', c�
     if (dt === "cung") expect(dl).toBe("cung");
     if (dt === "khac") expect(["gan", "nguoc"]).toContain(dl);
   }
-  // bấm dòng Sức khoẻ → chương Sức khoẻ MỞ (trước chỉ cuộn tới, chương vẫn gập)
-  await mt.getByTestId("mt-suc_khoe").click();
-  await expect(page.locator("#lg-suc_khoe")).toHaveAttribute("data-mo", "1", { timeout: 10_000 });
-  // bàn phím cũng mở được
+  // bấm (hoặc Enter) một dòng → chương "Từng mảng đời" MỞ
   await mt.getByTestId("mt-nam_nay").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#lg-nam_nay")).toHaveAttribute("data-mo", "1", { timeout: 10_000 });
+  await expect(page.locator("#lg-mang_doi")).toHaveAttribute("data-mo", "1", { timeout: 10_000 });
 });
 
 // ---- MASTER-2b: sáu việc chốt theo hướng có lợi cho người dùng ----
@@ -111,18 +109,19 @@ test("/co-van: hỏi THỜI ĐIỂM tuyển thêm người được trả lời 
   await expect(page.getByTestId("co-van-ket-qua")).toHaveCount(0);
 });
 
-test("/chan-dung: 'Một câu hỏi, hai lá số trả lời' — hai cột Tử vi · Bát tự, chương đọc miễn phí chỉ hai câu", async ({ page }) => {
+test("/chan-dung: 'Một câu hỏi, hai lá số trả lời' — hai cột Tử vi · Bát tự, gom một chương", async ({ page }) => {
   await napHoSo(page, { ...HO_SO_MAU, ho_ten: "Trần Minh Quân", ngay: 15, thang: 8, nam: 1982, gio: "10:15" });
   await page.goto("/chan-dung");
   const mt = page.getByTestId("ma-tran-ba-cach");
-  await expect(mt).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("chan-dung-net")).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId("cd-mang-doi").locator("summary").click();          // CD-3: phần phụ, gập sẵn
   await mt.getByTestId("mt-cong_viec").click();
-  const ch = page.locator("#lg-cong_viec_tien");
+  const ch = page.locator("#lg-mang_doi");
   await expect(ch).toHaveAttribute("data-mo", "1", { timeout: 10_000 });
   const htl = ch.getByTestId("hai-tra-loi");
   await expect(htl).toBeVisible();
   await expect(htl).toContainText("Hệ thống không gộp và không chọn bên nào đúng hơn");
-  await expect(htl.locator("li[data-testid^='htl-']")).toHaveCount(2);
+  expect(await htl.locator("li[data-testid^='htl-']").count()).toBeGreaterThanOrEqual(3);
   const dau = htl.locator("li[data-testid^='htl-']").first();
   await expect(dau).toContainText("Tử vi");
   await expect(dau).toContainText("Bát tự");

@@ -68,8 +68,8 @@ const MANG: [string, string, string, string, string][] = [
 
 // Bài đọc ghép nhiều mảng (CD-1, NAM-1/2): đặt cạnh nhau, không thay mảng nào. Mô tả phải đúng với trang đang chạy.
 const GHEP: [string, string, string, string, string, string][] = [
-  ["chan_dung", "/chan-dung", "Chân dung tổng hợp", "Tử vi, Bát tự và gương mặt cùng nhìn sáu mảng đời: chỗ nào cùng thấy, chỗ nào khác",
-    "Combined Portrait", "Zi Wei, BaZi, and Face Reading side by side across six areas of life"],
+  ["chan_dung", "/chan-dung", "Chân dung tổng hợp", "Bạn là người thế nào: nét nào nhiều cách xem cùng nhắc, chỗ nào bạn có hai mặt",
+    "Combined Portrait", "What kind of person you are: traits several views agree on, and where you have two sides"],
   ["thoi_gian", "/thoi-gian-toi", "Thời gian tới của bạn", "3 tháng và 12 tháng tới theo ngày sinh, mỗi tháng một việc nên làm",
     "Your Year Ahead", "The next 3 and 12 months from your birth date, with focus areas by month"],
   ["nam", "/nam", "Xem theo năm", "Năm con gì, Tam tai, tuổi làm nhà, cưới hỏi, sinh con",

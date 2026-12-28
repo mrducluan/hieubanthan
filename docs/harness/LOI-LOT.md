@@ -44,6 +44,7 @@ Người soát (skill `soat-pr`) gặp lỗi lẽ ra cửa phải bắt thì đ�
 | 2026-12-27 | Hỏi đáp tiếng Hàn / Hoa chặn oan 26 % câu thường có chữ nặng ("nóng muốn chết", tên bài hát) | Bộ đo cũ không có câu cài bẫy; test chỉ đo câu nguy hiểm có được bắt không | Bộ giữ kín thứ hai gồm câu bẫy + ngưỡng chặn oan; cấm câu giữ kín gần trùng kho mẫu | `engine/tests/test_hieu_ban_ngu.py`, `engine/scripts/cham_ban_ngu.py` |
 | 2026-12-28 | Phiếu "Đúng với mình" của ba bản Hoa / Hàn bị trả 422 từ lúc mở (UI-6) — không phiếu nào được ghi | Route web chỉ nhận mã `vi`, `en`; test chỉ gửi hai mã ấy | Một biểu thức mã ngôn ngữ dùng chung `MA_NGON_NGU_PHIEU`, test đủ năm bản | `web/lib/kiem-chung.test.mjs` |
 | 2026-12-28 | Danh sách riêng của ngôn ngữ dài hơn bản Việt bị cắt âm thầm khi gộp bản phủ (bài trẻ còn lời người lớn) | Bản phủ gộp theo chỗ của bản Việt; không test nào đo danh sách còn đủ | Danh sách riêng ở tệp riêng + test số cặp + quét từ người lớn trong bài trẻ | `engine/tests/test_ba3_ban_ngu.py` |
+| 2026-12-28 | Đơn 100028 trả tiền rồi vẫn "Chờ" hai ngày: khách gõ tay `HBTO100028` (chữ O), bộ đọc mã chỉ nhận số 0 nên webhook ngân hàng và đối soát đều bỏ qua | Test chỉ có nội dung do QR / nút chép tạo ra, không có nội dung người gõ tay | Đổi từng số 0 và mọi số 0 của mã thành chữ O, mã nào cũng phải ra đúng đơn; chữ O của tên ngân hàng dính liền không thành số | `web/lib/thanh-toan/ma-don.test.mjs` |
 
 ## Thêm một dòng
 

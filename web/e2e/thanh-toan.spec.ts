@@ -77,6 +77,8 @@ test("Pay2S đối soát: chỉ khoản VÀO mang đúng mã đơn (bỏ ký t�
   expect(timGiaoDich(ds, 100001)?.id).toBe("3");
   expect(timGiaoDich(ds.slice(0, 2), 100001)).toBeNull();
   expect(timGiaoDich(ds, 1000001)).toBeNull();
+  // Khách gõ tay chữ O thay số 0 (đơn 100028, 26/12/2026) — cron đối soát vẫn tìm ra.
+  expect(timGiaoDich([{ id: "5", amount: 59000, description: "HBTO100028 GD 6360MSCBS2QQFWEG 261226-11:55:11", type: "IN" }], 100028)?.id).toBe("5");
   expect(timGiaoDich([{ id: "4", amount: 1, description: "HBT1000001", type: "IN" }], 1000001)?.id).toBe("4");
   expect(ngayVn(new Date("2026-11-11T17:30:00Z"))).toBe("12/11/2026");
 });
