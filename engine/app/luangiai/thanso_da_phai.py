@@ -21,11 +21,20 @@ import re
 from app.calc import thanso as ts_calc, thanso_chaldean as ch_calc
 from app.luangiai import thanso_phillips_luan as ph_luan
 from app.kb import nap, thanso_v2
+from app.kb.loi import L
 
 
 # Câu Cheiro dán nhãn số "xấu" / cảnh báo phản bội, nguy hiểm — vẫn ở trang kiến thức Số kép (TK-2), nhưng không đặt
 # lên khối kết quả cá nhân (KB Chaldea đã viết trung tính, bỏ nhãn "xấu" của Cheiro — TS-PHAI).
 _PHAN_XET = re.compile(r"unfortunate|treacher|danger|destruction|warn|deception|disaster|ruin|evil|lonely|isolat|sorrow|grief", re.I)
+
+
+def _ten_chuong(sach: str, chuong: str) -> str:
+    """Tên sách + số chương; chương ghi số La Mã trong kho, ngôn ngữ dùng chữ Hán / Hangul viết số thường."""
+    la_ma = {"I": 1, "V": 5, "X": 10}
+    gt = [la_ma.get(c, 0) for c in chuong]
+    so = sum(-x if any(y > x for y in gt[i + 1:i + 2]) else x for i, x in enumerate(gt))
+    return L("ts.dp.chuong", "{sach} · {la_ma}", sach=sach, la_ma=chuong, so=so) if chuong else sach
 
 
 def _kb() -> dict:
@@ -141,7 +150,7 @@ def doi_chieu_da_phai(
         "chi_so_chinh": chi_so,
         "nhan_xet": nx_ch,
         "can_ho_ten": not co_ten,
-        "trich_nguon": ({"sach": f"{kb['trich_co_dien']['cheiro']['sach']} · {tr_kep.get('chuong', '')}".rstrip(" ·"),
+        "trich_nguon": ({"sach": _ten_chuong(kb["trich_co_dien"]["cheiro"]["sach"], tr_kep.get("chuong", "")),
                          "nguyen_van_en": tr_kep["en"]} if tr_kep.get("en") else None),
         "can_cu": [mau["can_cu_chaldea"]] + ([mau["can_ho_ten"]] if not co_ten else []),
     }

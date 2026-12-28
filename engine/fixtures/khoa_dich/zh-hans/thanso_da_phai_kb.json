@@ -1,0 +1,104 @@
+{
+ "khung": {
+  "tieu_de": "485f77db43f2a0",
+  "phu_de": "8529cc6224b010",
+  "cau_noi_dong_phuong": "38ca9c29fe8afe",
+  "ten_phai": {
+   "pitago_hien_dai": "8e2fe4f90cfdd7",
+   "balliett_1908": "79a4051c3d7e7c",
+   "westcott_sepharial": "ef3fa35041aa9e",
+   "david_phillips": "f881d39bac10b5",
+   "chaldea_cheiro": "6ea686f065835a"
+  },
+  "lien_ket": [
+   {
+    "ten": "fa1e4b340f06b1",
+    "duong": "e2029299e20292"
+   },
+   {
+    "ten": "42d91aa557f6c1",
+    "duong": "595bf658595bf6"
+   }
+  ]
+ },
+ "mau": {
+  "pitago": "5ef55e6f1dacb1",
+  "balliett": "91c2b1c159f7b3",
+  "westcott": "96d444121dc86c",
+  "phillips": "b111e56995b2e6",
+  "phillips_khong_dinh": "045cebc9e62623",
+  "chaldea_ten": "dc1e14c55fdac7",
+  "chaldea_ngay": "642a4adb2f3eba",
+  "can_ho_ten": "93491fefae6dd4",
+  "can_cu_pitago": "5b84f7f2b82cae",
+  "can_cu_balliett": "78fce50fd646eb",
+  "can_cu_phillips": "048f47dede9829",
+  "can_cu_chaldea": "2858b00447a01f"
+ },
+ "trich_co_dien": {
+  "balliett_1908": {
+   "sach": "834556de14b3dd",
+   "theo_so": {
+    "3": "6659ac0d3c8615",
+    "4": "eda27252d9b3ee",
+    "5": "dd7ed34270b883",
+    "6": "682abf0fb25c1a",
+    "7": "36c3a7636983e2",
+    "9": "42668de2ab5f10"
+   }
+  },
+  "cheiro": {
+   "sach": "60ccbe0f5eddce"
+  }
+ },
+ "theo_so": {
+  "1": {
+   "nhan": "e86ff51ac3e367",
+   "ung_dung": "1cc8cbd14a91c6"
+  },
+  "2": {
+   "nhan": "ae54ae4fee4083",
+   "ung_dung": "4687654d4e776a"
+  },
+  "3": {
+   "nhan": "8797869d3a8785",
+   "ung_dung": "a10d82653747df"
+  },
+  "4": {
+   "nhan": "3075cd845adced",
+   "ung_dung": "f02c70c1fc19f5"
+  },
+  "5": {
+   "nhan": "9a5dddcb204a44",
+   "ung_dung": "9d52d376cffb3d"
+  },
+  "6": {
+   "nhan": "b64c411b68e413",
+   "ung_dung": "2ff65714ffba18"
+  },
+  "7": {
+   "nhan": "0ed99d628b5d45",
+   "ung_dung": "bbb95692a71972"
+  },
+  "8": {
+   "nhan": "461b26a1fa1034",
+   "ung_dung": "32460e5dae7fc6"
+  },
+  "9": {
+   "nhan": "f4b9f8996b561a",
+   "ung_dung": "35e140ae8eb2fe"
+  },
+  "11": {
+   "nhan": "d1372dd9cbe125",
+   "ung_dung": "0e469e00258b36"
+  },
+  "22": {
+   "nhan": "ab0bc969d917a6",
+   "ung_dung": "1ca6e0a53b92fb"
+  },
+  "33": {
+   "nhan": "935bc480fa832f",
+   "ung_dung": "bbcae8cc2015dd"
+  }
+ }
+}

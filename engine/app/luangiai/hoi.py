@@ -536,7 +536,8 @@ def _chi_so_nguoi(nguoi: dict, ngay_xem: _dt.date) -> dict:
     cs["tuoi"] = ngay_xem.year - y - ((ngay_xem.month, ngay_xem.day) < (m, d))
     if ten:
         ds_ten = nguoi.get("ho_ten") or []
-        khai = ds_ten[1] if len(ds_ten) > 1 and ds_ten[1] and ds_ten[1].strip() else None
+        from app.luangiai.thanso import _ten_goi_khai  # noqa: PLC0415 — tránh vòng nhập
+        khai = _ten_goi_khai(ds_ten)
         # TS-TEN: đam mê ẩn, cân bằng, tư duy (theo tên thường gọi khai trong hồ sơ — như bài đọc), tiềm thức, cầu nối
         cs["chi_so_ten"] = cst.chi_so_ten(ten, d, m, y, qu, khai)
     return cs

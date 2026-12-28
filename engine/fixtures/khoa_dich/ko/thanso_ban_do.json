@@ -82,13 +82,147 @@
  },
  "nam_doc_thang": {
   "1": "ca11fba2a7d166",
-  "2": "a6be76d41cd0ca",
-  "3": "f8471c67d8cf92",
-  "4": "e5cdfadd8be1b5",
+  "2": "a6be76d4e322bb",
+  "3": "f8471c67218a3c",
+  "4": "e5cdfadd17228a",
   "5": "5f54e0e99965c6",
-  "6": "2135914353d5c6",
-  "7": "43c743cb1ee4ce",
-  "8": "7f1cf22b19d7bb",
-  "9": "2d8ac0f272fd8a"
- }
+  "6": "21359143d2a565",
+  "7": "43c743cb6c85af",
+  "8": "7f1cf22b9e7172",
+  "9": "2d8ac0f27c1c67"
+ },
+ "source": {
+  "luu_y": "f138d8c58ad8cf",
+  "ten": "62804f26000141"
+ },
+ "nhom": {
+  "khoi_xuong": {
+   "ten": "ed7bc35da7c21a",
+   "muon": "253e659c454e46",
+   "bieu_hien": "a617d9dea374c3",
+   "bi_hieu_lam": "409d2c7c3b66b1",
+   "can": "3207ae9e8f7846"
+  },
+  "ket_noi": {
+   "ten": "8d2f5c9948a410",
+   "muon": "b5f26d82f12b77",
+   "bieu_hien": "39e1d77bdcf283",
+   "bi_hieu_lam": "f0067202319209",
+   "can": "f5067b5f93dcae"
+  },
+  "bieu_dat": {
+   "ten": "365f0ae7e499ca",
+   "muon": "91540b2fd27eea",
+   "bieu_hien": "d6c12363e42a67",
+   "bi_hieu_lam": "bddd86c61901e9",
+   "can": "ddce78ea4bf5d1"
+  },
+  "nen_tang": {
+   "ten": "172969c33c98b9",
+   "muon": "0fc836e7492e66",
+   "bieu_hien": "d33c7b94a7ed3b",
+   "bi_hieu_lam": "ca4e8fa416a92f",
+   "can": "089737b4298070"
+  },
+  "chiem_nghiem": {
+   "ten": "63f46edeadb5e7",
+   "muon": "12b27a8813f589",
+   "bieu_hien": "102cbd3626aeab",
+   "bi_hieu_lam": "e1ef48eae13f95",
+   "can": "2ef3f8cefd89bf"
+  }
+ },
+ "cau_noi": {
+  "khoi_xuong|khoi_xuong": {
+   "ten": "6b8e3acae0ab6b",
+   "doc": "4d7d615e3b09b9",
+   "cach_noi_ro": "41e2ffdaab24b2",
+   "khi_hoa": "7fd12fe81d4352"
+  },
+  "ket_noi|ket_noi": {
+   "ten": "6b8e3acae0ab6b",
+   "doc": "e10a78b5135c81",
+   "cach_noi_ro": "100bd44cb117c2",
+   "khi_hoa": "5c6cd589822654"
+  },
+  "bieu_dat|bieu_dat": {
+   "ten": "6b8e3acae0ab6b",
+   "doc": "086412b19e7e51",
+   "cach_noi_ro": "327490acd6a6ee",
+   "khi_hoa": "58b45331b5a86c"
+  },
+  "nen_tang|nen_tang": {
+   "ten": "6b8e3acae0ab6b",
+   "doc": "7ee3aa795444cf",
+   "cach_noi_ro": "23b84ef3b3ffb9",
+   "khi_hoa": "65472adbd3f45b"
+  },
+  "chiem_nghiem|chiem_nghiem": {
+   "ten": "6b8e3acae0ab6b",
+   "doc": "118d7d28adb7ce",
+   "cach_noi_ro": "cafd4243606533",
+   "khi_hoa": "bcad8e17ac636e"
+  },
+  "ket_noi|khoi_xuong": {
+   "ten": "9c21a29a3314c3",
+   "doc": "02aee03fb3e080",
+   "cach_noi_ro": "5692546f6c35a8",
+   "khi_hoa": "e081059f2776db"
+  },
+  "bieu_dat|khoi_xuong": {
+   "ten": "0cb83ed7b192c7",
+   "doc": "e6eb09b0d2bf7c",
+   "cach_noi_ro": "58a23ffeff4915",
+   "khi_hoa": "a105b0a068016d"
+  },
+  "khoi_xuong|nen_tang": {
+   "ten": "64ee101d82698d",
+   "doc": "1e49938cb7b846",
+   "cach_noi_ro": "55cb683be6c04f",
+   "khi_hoa": "3fcd9fdf22ccdb"
+  },
+  "chiem_nghiem|khoi_xuong": {
+   "ten": "8af84d3faad264",
+   "doc": "686f74353f57af",
+   "cach_noi_ro": "3adb9c7c66bd2f",
+   "khi_hoa": "cbb6def8b9f7de"
+  },
+  "bieu_dat|ket_noi": {
+   "ten": "62e5ee1c1eba46",
+   "doc": "7f949e40764987",
+   "cach_noi_ro": "6c29a49fb2fb9b",
+   "khi_hoa": "13f22975bf8636"
+  },
+  "ket_noi|nen_tang": {
+   "ten": "1eaf7369d0645c",
+   "doc": "96eaab9a1b27b1",
+   "cach_noi_ro": "9004a95e5dfeb6",
+   "khi_hoa": "6cfe4fa569e6a1"
+  },
+  "chiem_nghiem|ket_noi": {
+   "ten": "4989aa74fef3a8",
+   "doc": "45e6371e683a26",
+   "cach_noi_ro": "09bb7fd4b182c8",
+   "khi_hoa": "9de5d75da8cbbd"
+  },
+  "bieu_dat|nen_tang": {
+   "ten": "02e75ab9bdc19f",
+   "doc": "26a571686ce0b9",
+   "cach_noi_ro": "761acbf942696a",
+   "khi_hoa": "0752a3a2f00a1c"
+  },
+  "bieu_dat|chiem_nghiem": {
+   "ten": "8b7865146e5720",
+   "doc": "c1e5cac183f0e5",
+   "cach_noi_ro": "c2ed6b83980ac5",
+   "khi_hoa": "589a416fa0ef3f"
+  },
+  "chiem_nghiem|nen_tang": {
+   "ten": "8810be7d93261f",
+   "doc": "14e07bc143f215",
+   "cach_noi_ro": "504cf0e09c0837",
+   "khi_hoa": "c9bb8f7fb0cd86"
+  }
+ },
+ "ghi_chu_thang_1": "1437635607a747"
 }

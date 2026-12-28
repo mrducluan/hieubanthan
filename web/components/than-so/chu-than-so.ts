@@ -7,8 +7,8 @@ import { CHU_THAN_SO_UI } from "@/lib/chu/than-so";
 import { kemNgonNgu } from "@/lib/sao-client";
 
 export function useChuThanSo() {
-  const { ngonNgu, ma } = useNgonNgu();
-  return useMemo(() => ({ c: taoChu(CHU_THAN_SO_UI, null, ngonNgu), en: ngonNgu === "en", ma }), [ngonNgu, ma]);
+  const { ngonNgu, ma, ban } = useNgonNgu();
+  return useMemo(() => ({ c: taoChu(CHU_THAN_SO_UI, ban?.phu.ts, ngonNgu), en: ngonNgu === "en", ma, /** Bản dùng lớp chữ phủ (Hán / Hàn). */ ban: Boolean(ban) }), [ngonNgu, ma, ban]);
 }
 
 /** fetch tới route web, kèm `x-ngon-ngu` khi trang là bản Anh (bản Việt: y như fetch cũ). */

@@ -38,6 +38,19 @@ def _cau_hoi_khop() -> list[tuple[dict, dict]]:
     return [({**g, "bien_the": [*g["bien_the"], h["cau"]]}, h) for g, h in zip(goc, hien)]
 
 
+def cau_hoi(ma: str) -> str:
+    """Câu chuẩn tiếng Việt của một điều băn khoăn."""
+    with ngon_ngu.dung(ngon_ngu.MAC_DINH):
+        return next(q["cau"] for q, _ in _cau_hoi_khop() if q["ma"] == ma)
+
+
+@ngon_ngu.lru(maxsize=4)
+def cau_chuan_vi() -> dict[str, str]:
+    """{câu nỗi đau theo ngôn ngữ hiện tại (đã chuẩn hoá chữ): câu chuẩn tiếng Việt} — người đọc bấm "Hỏi câu này" thì đi đúng tuyến của câu ấy."""
+    from app.hoidap import so_mau  # noqa: PLC0415
+    return {so_mau.tron(h["cau"]): g["cau"] for g, h in _cau_hoi_khop()}
+
+
 def _dinh_cao_hien(cs: dict) -> int:
     for p in cs["dinh_cao"]:
         if p["den_tuoi"] is None or cs["tuoi"] <= p["den_tuoi"]:
@@ -86,11 +99,13 @@ def ban_do(ho_ten: list[str], ngay: int, thang: int, nam: int, ngay_xem: dt.date
     """5 trụ đời, mỗi câu hỏi kèm những con số CỦA NGƯỜI NÀY trả lời câu đó (lớp ĐÃ TÍNH)."""
     k = _kb()
     cs = _chi_so({"ho_ten": ho_ten, "ngay": ngay, "thang": thang, "nam": nam, "quy_uoc": quy_uoc}, ngay_xem)
+    from app.hoidap import ts_ban_ngu  # noqa: PLC0415
+    bo_hop_doi = ts_ban_ngu.co()          # BA-9: ba bản Hán / Hàn chưa mở hợp đôi → không mời câu "hai người có hợp không"
     tru = []
     for ma, t in k["tru"].items():
         cau = [{"ma": q["ma"], "noi_dau": q["noi_dau"], "cau": q["cau"],
                 "so": [{"ma": c, "ten": k["chi_so"][c], "gia_tri": CHI_SO_HO_TRO[c](cs)} for c in q["chi_so"]]}
-               for q in k["cau_hoi"] if q["tru"] == ma]
+               for q in k["cau_hoi"] if q["tru"] == ma and not (bo_hop_doi and q["linh_vuc"] == ["hop_doi"])]
         tru.append({"ma": ma, **t, "cau_hoi": cau})
     return {"ngay_xem": ngay_xem.isoformat(), "tru": tru,
             "nguon": k["source"]["ten"], "source_id": k["source_id"], "school_id": k["school_id"],

@@ -18,7 +18,7 @@ import { useDuong } from "@/components/khung/NgonNgu";
 export function TheBaLop({ vt, trungVoi }: { vt: ViTriLuanGiai; trungVoi?: ViTriLuanGiai }) {
   const [mo, setMo] = useState(false);
   const ct = vt.cach_tinh;
-  const { c, en } = useChuThanSo();
+  const { c, en, ban } = useChuThanSo();
   const d = useDuong();
   const tenCua = (v: ViTriLuanGiai) => en ? (TEN_VI_TRI[v.vi_tri] ? c(`vi_tri.${v.vi_tri}`) : v.ten) : TEN_VI_TRI[v.vi_tri] ?? v.ten;
   const ten = tenCua(vt);
@@ -48,7 +48,7 @@ export function TheBaLop({ vt, trungVoi }: { vt: ViTriLuanGiai; trungVoi?: ViTri
           {vt.sach_co_dien?.length ? (
             <ViSao nho canCu={vt.sach_co_dien.map((t) => `${t.nghia} — ${t.sach}: “${t.nguyen_van}”`)} />
           ) : null}
-          <Link href={en ? d("/than-so/y-nghia-so", `/${vt.gia_tri}`) : `/than-so/y-nghia-so/so-${vt.gia_tri}`} className="mt-2 inline-block text-xs text-gold hover:underline">{c("the.doc_them", { so: String(vt.gia_tri) })}</Link>
+          {!ban && <Link href={en ? d("/than-so/y-nghia-so", `/${vt.gia_tri}`) : `/than-so/y-nghia-so/so-${vt.gia_tri}`} className="mt-2 inline-block text-xs text-gold hover:underline">{c("the.doc_them", { so: String(vt.gia_tri) })}</Link>}
         </KhoiLop>
       )}
       {vt.kiem_chung && !trungVoi && <KiemChung key={`${vt.vi_tri}-${vt.gia_tri}`} kc={vt.kiem_chung} so={vt.gia_tri} viTri={vt.vi_tri} />}

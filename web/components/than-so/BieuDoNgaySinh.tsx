@@ -71,7 +71,7 @@ export function BieuDoNgaySinh({ mo }: { mo: MoRong }) {
             </svg>
           )}
         </div>
-        {bd.so_thieu.length > 0 && <p className="mt-2.5 text-sm text-fg-muted">{c("bd.vang", { ds: bd.so_thieu.join(", ") })}</p>}
+        {bd.so_thieu.length > 0 && <p className="mt-2.5 text-sm text-fg-muted">{c("bd.vang", { ds: bd.so_thieu.join(c("noi_so")) })}</p>}
       </div>
       <div className="space-y-3">
         {bd.mui_ten.length === 0 && <p className="text-sm text-fg-muted">{c("bd.khong_mui_ten")}</p>}
@@ -106,7 +106,7 @@ export function ChiSoPhu({ mo }: { mo: MoRong }) {
     mo.so_truong_thanh.nghia && { ten: c("phu.truong_thanh"), tag: so(mo.so_truong_thanh.so), noi: mo.so_truong_thanh.nghia },
     ...mo.no_nghiep.map((n) => n.nghia && { ten: n.nghia.ten, tag: c("phu.o", { vt: VI_TRI_NO.has(n.vi_tri) ? c(`no.${n.vi_tri}`) : n.vi_tri }), noi: n.nghia.y_nghia, goi_y: n.nghia.goi_y }),
     mo.bai_hoc_nghiep.length > 0 && {
-      ten: c("phu.bai_hoc"), tag: c("phu.so_vang", { ds: mo.bai_hoc_nghiep.map((b) => b.so).join(", ") }),
+      ten: c("phu.bai_hoc"), tag: c("phu.so_vang", { ds: mo.bai_hoc_nghiep.map((b) => b.so).join(c("noi_so")) }),
       noi: mo.bai_hoc_nghiep.map((b) => b.nghia).filter(Boolean).join(" "),
     },
   ].filter(Boolean) as { ten: string; tag: string; noi: string; goi_y?: string; nen?: string; tranh?: string }[];

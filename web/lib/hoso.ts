@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { tenGoiTu } from "./ten-chao";
+import { coChuCai } from "./chu-cai";
 import { datCoTam, laHoSoTam } from "./ho-so-tam";
 
 export const KHOA_HO_SO = "hbt.hoso.v1";
@@ -13,6 +14,7 @@ export const HoSo = z.object({
   v: z.literal(1),
   ho_ten: z.string().trim().min(1).max(80),
   ten_khac: z.string().trim().max(80).optional(),
+  ten_latinh: z.string().trim().max(80).optional(),   // BA-9: tên viết bằng chữ cái (ba bản Hán / Hàn), chỉ trên máy
   ngay: z.number().int().min(1).max(31),
   thang: z.number().int().min(1).max(12),
   nam: z.number().int().min(1900).max(2100),
@@ -83,7 +85,8 @@ export function datHoSoTam(h: Omit<HoSo, "v" | "tao_luc"> | null): void {
 }
 
 export function luuHoSo(h: Omit<HoSo, "v" | "tao_luc"> & { tao_luc?: string }): HoSo {
-  const moi = HoSo.parse({ ...h, v: 1, tao_luc: h.tao_luc ?? new Date().toISOString() });
+  const cu = doc();      // lưu lại hồ sơ cùng tên (sửa giờ, nơi sinh…): giữ tên chữ cái đã khai
+  const moi = HoSo.parse({ ...(cu?.ten_latinh && cu.ho_ten === h.ho_ten ? { ten_latinh: cu.ten_latinh } : {}), ...h, v: 1, tao_luc: h.tao_luc ?? new Date().toISOString() });
   hienTai = moi;
   daDoc = true;
   if (laHoSoTam()) { bao(); return moi; }
@@ -168,7 +171,8 @@ export function ngaySinhIso(h: Pick<HoSo, "ngay" | "thang" | "nam">): string {
   return `${h.nam}-${String(h.thang).padStart(2, "0")}-${String(h.ngay).padStart(2, "0")}`;
 }
 
-export function hoTenList(h: Pick<HoSo, "ho_ten" | "ten_khac">): string[] {
+export function hoTenList(h: Pick<HoSo, "ho_ten" | "ten_khac" | "ten_latinh">): string[] {
+  if (h.ten_latinh && !coChuCai(h.ho_ten)) return [h.ten_latinh];
   return h.ten_khac ? [h.ho_ten, h.ten_khac] : [h.ho_ten];
 }
 

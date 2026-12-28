@@ -24,9 +24,9 @@ const BIEU_TUONG: Record<string, LucideIcon> = { Briefcase, Heart, User, Calenda
 const boNho = new Map<string, BanDo>();
 
 /** Giá trị chỉ số để hiển thị: danh sách rỗng = "không có", null = cần họ tên đầy đủ. */
-export function hienGiaTri(v: SoTraLoi["gia_tri"], chu: { can_ho_ten: string; khong_co: string } = { can_ho_ten: "cần họ tên", khong_co: "không có" }): string {
+export function hienGiaTri(v: SoTraLoi["gia_tri"], chu: { can_ho_ten: string; khong_co: string; noi?: string } = { can_ho_ten: "cần họ tên", khong_co: "không có" }): string {
   if (v === null) return chu.can_ho_ten;
-  if (Array.isArray(v)) return v.length ? v.join(", ") : chu.khong_co;
+  if (Array.isArray(v)) return v.length ? v.join(chu.noi ?? ", ") : chu.khong_co;
   return String(v);
 }
 
@@ -95,7 +95,7 @@ export function NoiDau({ hoSo, onHoi, theoPitago = false, quyUoc = "tong_het" }:
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={c("nd.aria_so")}>
               {q.so.map((s) => (
                 <li key={s.ma} className="rounded-full bg-gold/10 px-2 py-0.5 text-xs">
-                  {s.ten} <b className="text-gold">{hienGiaTri(s.gia_tri, { can_ho_ten: c("nd.can_ho_ten"), khong_co: c("nd.khong_co") })}</b>
+                  {s.ten} <b className="text-gold">{hienGiaTri(s.gia_tri, { can_ho_ten: c("nd.can_ho_ten"), khong_co: c("nd.khong_co"), noi: c("noi_so") })}</b>
                 </li>
               ))}
             </ul>

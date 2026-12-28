@@ -215,7 +215,7 @@ test("SAO-3 nhiệm vụ: tiến độ thật (hồ sơ, câu hỏi đã đếm,
   const id = await uid(EMAIL);
   await page.goto("/dang-nhap?tiep=/ban-than");
   await dangNhap(page, EMAIL);
-  await expect(page).toHaveURL(/\/(ban-than|hom-nay)/);   // HN-GOP: /ban-than 308 → /hom-nay#ve-toi
+  await expect(page).toHaveURL(/^[^?]*\/(ban-than|hom-nay)/);   // HN-GOP: /ban-than 308 → /hom-nay#ve-toi
   const hopNv = page.getByTestId("nhiem-vu-sao");
   await expect(hopNv).toHaveAttribute("data-trang-thai", "tai_khoan", { timeout: 60_000 });
   await expect(page.getByTestId("nhiem-vu-tien-do-luu_ho_so")).toHaveText("1/1");
@@ -271,7 +271,7 @@ test("KV-THANG: nhật ký ghé theo tài khoản, tổng kết tháng trước 
 
   await page.goto("/dang-nhap?tiep=/hom-nay");
   await dangNhap(page, EMAIL);
-  await expect(page).toHaveURL(/\/hom-nay/);
+  await expect(page).toHaveURL(/^[^?]*\/hom-nay/);
   await expect(page.getByTestId("the-hom-nay")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("chuoi-ngay")).toHaveAttribute("data-nguon", "tai_khoan", { timeout: 60_000 });
   const so = Number(await page.getByTestId("so-ngay-ca-nhan").innerText());
@@ -305,7 +305,7 @@ test("NAP-QR: nạp ngay trong trang — mã VietQR, chép tay, đơn chờ mở
   const email = `qr${Date.now()}@thu.local`;
   await page.goto("/dang-nhap?tiep=/nap-sao");
   await dangNhap(page, email);
-  await expect(page).toHaveURL(/\/nap-sao/);
+  await expect(page).toHaveURL(/^[^?]*\/nap-sao/);
   await page.getByTestId("nut-nap").click();
   const ck = page.getByTestId("chuyen-khoan-qr");
   await expect(ck).toBeVisible({ timeout: 30_000 });

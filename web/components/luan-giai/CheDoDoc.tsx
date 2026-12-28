@@ -1,6 +1,7 @@
 "use client";
 // Chặng 1 (nâng cấp) — Công tắc 2 Chế độ: [Đời sống & Hành động] ⇄ [Đối chiếu Cổ điển].
 // Bật 'co_dien' tự mở toàn bộ 'Vì sao nói vậy' trên bài luận và hiện khung đối chiếu sách xưa & sơ đồ thật (không bịa màu/giờ/hướng).
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useEffect, useState, type ReactNode } from "react";
 import { BookOpen, Compass, LockKeyhole, Scale, Sparkles } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
@@ -41,11 +42,13 @@ export function useCheDoDoc(): [CheDoDoc, (m: CheDoDoc) => void] {
 export function CongTacCheDoDoc({ moDun, nho = false, className }: { moDun: string; nho?: boolean; className?: string }) {
   const [cheDo, chon] = useCheDoDoc();
   const { c: chu } = useChuBaoCao();
+  const { ban } = useNgonNgu();
   const doi = (m: CheDoDoc) => {
     if (m === cheDo) return;
     chon(m);
     ghi("chart_interacted", { mo_dun: moDun, kind: "che_do_doc", che_do: m });
   };
+  if (ban && moDun === "thanso") return null;      // ba bản Hán / Hàn: thần số không có "cổ thư" để đối chiếu
   return (
     <div role="group" aria-label={chu("cd.nhan")} data-testid="cong-tac-che-do" data-che-do={cheDo}
       className={cn("inline-flex flex-wrap items-center gap-1 rounded-full border border-line/80 bg-surface/40 p-1 print:hidden", className)}>

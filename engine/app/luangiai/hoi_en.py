@@ -19,14 +19,11 @@ import re
 
 from app import ngon_ngu
 from app.config import hom_nay_vn
-from app.kb import store, thanso_v2 as kb2
+from app.kb import dinh_dang, store, thanso_v2 as kb2
 from app.kb.loi import L
 from app.luangiai import doi_song_khuon as _dsk
 from app.luangiai import hoi
 
-_THANG_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
-             "November", "December")
-_THU_EN = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 CHAN = ("an_toan", "tu_choi_nhe", "dan_huong")
 
 
@@ -50,18 +47,18 @@ def _ai(vai: str) -> str:
 
 
 def _ngay(iso: str) -> str:
-    d = dt.date.fromisoformat(iso)
-    return f"{_THU_EN[d.weekday()]}, {_THANG_EN[d.month - 1]} {d.day}, {d.year}"
+    from app.luangiai.lich_trang_hien import ngay_thu  # noqa: PLC0415
+    return ngay_thu(dt.date.fromisoformat(iso))
 
 
 def _thang(thang: int, nam: int | None) -> str:
     if nam:
-        return L("tsq.thang_nam", "Tháng {thang}/{nam}", thang=thang, nam=nam, ten=_THANG_EN[thang - 1])
-    return L("tsq.thang", "Tháng {thang}", thang=thang, ten=_THANG_EN[thang - 1])
+        return L("tsq.thang_nam", "Tháng {thang}/{nam}", thang=thang, nam=nam, ten=dinh_dang.ten_thang(thang))
+    return L("tsq.thang", "Tháng {thang}", thang=thang, ten=dinh_dang.ten_thang(thang))
 
 
 def _cham(s: str | None) -> str:
-    return (s or "").strip().rstrip(".").strip()
+    return (s or "").strip().rstrip(".。").strip()
 
 
 def _thuong(s: str) -> str:
@@ -114,7 +111,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
     if l == "thang_mo_dau":
         if not m["cac_thang"]:
             return L("tsq.d.mo_dau_khong", "Trong 12 tháng tới chưa có tháng cá nhân 1 — nhịp mở đầu theo thần số."), None
-        ds = ", ".join(_thang(int(x.split("/")[0]), int(x.split("/")[1])) for x in m["cac_thang"])
+        ds = dinh_dang.ke(_thang(int(x.split("/")[0]), int(x.split("/")[1])) for x in m["cac_thang"])
         return (L("tsq.d.mo_dau", "Tháng cá nhân 1 ({chu_de}) của bạn trong 12 tháng tới: {ds}. {nen} Tránh: {tranh}",
                   chu_de=m["chu_de"], ds=ds, nen=m["nen"], tranh=m["tranh"]), None)
     if l == "ngay_ca_nhan":
@@ -149,7 +146,7 @@ def _doan(m: dict) -> tuple[str, str | None]:
         return m["noi_dung"], None
     if l == "giai_thich":
         td = (m.get("tieu_de") or "").strip()
-        td = td if td.endswith(("?", ":")) else _cham(td) + ":"
+        td = td if td.endswith(("?", ":", "？", "：")) else L("tsq.d.tieu_de", "{x}:", x=_cham(td))
         return L("tsq.d.giai_thich", "{tieu_de} {noi_dung}", tieu_de=td, noi_dung=m["noi_dung"]), None
     if l == "nghia_so":
         doan = L("tsq.d.nghia_so", "Số {so} — {tu_khoa}. Mặt tối: {mat_toi}. Câu hỏi ngược: {phan_chung}", so=m["so"],
@@ -246,7 +243,7 @@ def _so_phan(m: dict) -> tuple[str, str, str] | None:
         return L("tsq.sp.no_nghiep", "{ten}: {x}", ten=m["ten"], x=_thuong(_cham(md.cau(m["y_nghia"])))), "", m.get("goi_y", "")
     if l == "ngay_sinh" and m.get("noi_dung"):
         return (L("tsq.sp.ngay_sinh", "số ngày sinh {ngay} của bạn cho thấy {x}", ngay=m.get("ngay"),
-                  x=_thuong(_cham(md.cau(re.sub(r"^(?:Day|Ngày) \d+\s*[:—-]\s*", "", m["noi_dung"]), 2)))), "", "")
+                  x=_thuong(_cham(md.cau(re.sub(r"^(?:(?:Day|Ngày) \d+|\d+일생|\d+ ?[日號](?:出生|生)?(?:的人)?)\s*[:：—-]\s*", "", m["noi_dung"]), 2)))), "", "")
     if l in ("bai_hoc_nghiep", "thai_do", "truong_thanh") and m.get("noi_dung"):
         return _thuong(_cham(md.cau(m["noi_dung"], 2))), "", ""
     return None
@@ -286,7 +283,7 @@ def _mo_dau(goi: dict, pl: dict, goc: str, ngay_xem: dt.date, dau_muc: dict | No
     con = bool((dieu or {}).get("con")) or _con_hoi(t, goc)
     sang_so = "" if con else next(
         (p[0] for m in ([dau_muc] if dau_muc else []) + muc
-         if (m or {}).get("loai") in ("linh_vuc", "chan_dung", "dinh_cao") and (p := _so_phan(m)) and p[0]), "")
+         if (m or {}).get("loai") in ("linh_vuc", "chan_dung") and (p := _so_phan(m)) and p[0]), "")
     if hieu_cau.kieu(t) == "kien_thuc" or (not dieu and md._co(t, [r"(?<!\w)(nguoi )?so (chu dao |duong doi )?\d{1,2}(?!\d)"])):
         return None
     if con and md.mang_chu_y(dieu, t, goc) == "hoc_hanh":
@@ -320,7 +317,7 @@ def _mo_dau(goi: dict, pl: dict, goc: str, ngay_xem: dt.date, dau_muc: dict | No
     if ba:
         if tg:
             x = tg[0]
-            moc = (L("tsq.md.moc_thang", "tháng {thang}/{nam}", thang=x["thang"], nam=x["nam"], ten=_THANG_EN[x["thang"] - 1])
+            moc = (L("tsq.md.moc_thang", "tháng {thang}/{nam}", thang=x["thang"], nam=x["nam"], ten=dinh_dang.ten_thang(x["thang"]))
                    if x.get("thang") else L("tsq.md.moc_nam", "năm {nam}", nam=x["nam"]))
         phan += ba
         cy = next((m for m in muc if m.get("ma") == "chu_y_nam" and m.get("lo_ro") and m.get("cau_nam")), None)
@@ -505,9 +502,14 @@ def tra_loi(cau: str, nguoi: dict, ngay_xem: dt.date | None = None, nguoi_kia: d
     kq = {"phai": phai, "ngon_ngu": ngon_ngu.hien_tai(), "phan_loai": {}, "cau_tra_loi": "", "can_cu": [], "hoi_tiep": [],
           "che_do": "template", "da_bat_llm": False, "loi_kiem_tra": [], "can_them": [], "do_phu": "day_du", "truc_quan": [],
           "hoi_lai": None, "bang_chung": None}
+    # 0. BA-9 — tiếng Hoa, tiếng Hàn: hiểu câu bằng luật của chính ngôn ngữ ấy rồi đi tiếp bằng câu chuẩn tiếng Việt cùng ý
+    from app.hoidap import ts_ban_ngu  # noqa: PLC0415
+    hb = ts_ban_ngu.hieu(goc, ngay_xem) if ts_ban_ngu.co() else None
+    if hb and not hb["kt"]:
+        goc = hb["cau"]
     # 1. an toàn — MỘT bộ chặn chung, trên câu gốc
     t_goc = hoi.chuan_hoa_cau(goc)
-    db = chung.dac_biet(t_goc, goc)
+    db = chung.dac_biet(t_goc, goc) if not (hb and hb["kt"]) else None
     if db:
         pl0 = {"linh_vuc": "khung_hoang" if db == "an_toan" else "ngoai_pham_vi", "doi_tuong": "ban_than", "xu_ly": db,
                "y_dinh": "loi_khuyen"}
@@ -520,12 +522,12 @@ def tra_loi(cau: str, nguoi: dict, ngay_xem: dt.date | None = None, nguoi_kia: d
         kq.update(cau_tra_loi=loi, phan_loai=pl0)
         return kq
     # 2. câu kiến thức / phân loại trên cụm từ khoá tiếng Việt
-    kt = eg.kien_thuc(goc)
+    kt = hb["kt"] if hb else eg.kien_thuc(goc)
     if kt:
         pl = _pl_kien_thuc(kt)
         cau_vi = ""
     else:
-        cau_vi = eg.gloss(goc, ngay_xem) or goc
+        cau_vi = goc if hb else eg.gloss(goc, ngay_xem) or goc
         with ngon_ngu.dung(ngon_ngu.MAC_DINH):
             pl = hoi.phan_loai(cau_vi)
         if pl["xu_ly"] in CHAN:
@@ -550,6 +552,15 @@ def tra_loi(cau: str, nguoi: dict, ngay_xem: dt.date | None = None, nguoi_kia: d
     if not goi["can_them"]:
         from app.luangiai import truc_quan  # noqa: PLC0415
         kq["truc_quan"] = truc_quan.thanso(goi)        # khối hình như bản Việt (chữ qua L(), KB qua bản phủ)
-    if _at.ho_tro_mem_en(goc):
+    if hb and hb.get("hoi_so"):      # hỏi đúng một chỉ số: nói thẳng con số của người hỏi trước, không kể cả bộ
+        from app.luangiai import ts_tra_so  # noqa: PLC0415
+        if rieng := ts_tra_so.doan(hb["hoi_so"], hb.get("so"), nguoi):
+            van = "\n\n".join([*rieng, L("tsq.ket", "Đây là góc nhìn tham khảo văn hoá để bạn tự soi, không phải lời tiên đoán về đời bạn.")])
+            kq.update(cau_tra_loi=van, truc_quan=kq["truc_quan"] if hb["hoi_so"] in ts_tra_so.CHINH else [], hoi_lai=None)
+    if hb and hb["dan"]:           # câu so hai người / hỏi về người khác: nói rõ chỉ đọc con số của người hỏi, rồi trả lời phần đọc được
+        kq["cau_tra_loi"] = {"hop_doi": L("tsq.ban.hop_doi", "Trang này chưa so hai người. Đây là cách con số của bạn thể hiện trong tình cảm."),
+                             "nguoi_khac": L("tsq.ban.nguoi_khac", "Trang này chỉ đọc con số của chính bạn, từ tên và ngày sinh bạn đã nhập."),
+                             "thoi_diem": L("tsq.ban.thoi_diem", "Con số không cho biết việc ấy xảy ra ngày nào, năm nào. Điều đọc được là cách bạn thường làm và nhịp của năm này.")}[hb["dan"]] + "\n\n" + van
+    if hb["mem"] if hb else _at.ho_tro_mem_en(goc):
         kq["ho_tro"] = _at.loi_ho_tro_mem()
     return kq

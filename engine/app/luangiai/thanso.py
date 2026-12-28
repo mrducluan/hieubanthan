@@ -20,7 +20,8 @@ import datetime
 from app.config import hom_nay_vn as _hom_nay_vn  # EN-1: ngày mặc định theo giờ VN
 from app.calc import thanso, thanso_dong_doi, thanso_mo_rong as mr, thanso_chi_so_ten as cst
 from app.config import ENGINE_VERSION
-from app.kb import store, thanso_v2 as kb2
+from app import ngon_ngu
+from app.kb import dinh_dang, store, thanso_v2 as kb2
 from app.kb.loi import L
 
 VI_TRI_THU_TU = ["duong_doi", "su_menh", "linh_hon", "nhan_cach"]
@@ -135,7 +136,11 @@ def _ghep_vi_tri(so: int, chinh: dict) -> list[str]:
 def _ten_goi_khai(ho_ten: list[str]) -> str | None:
     """Tên gọi cho Tư duy lý trí: tên thường gọi người dùng khai (biến thể thứ hai, ô `ten_khac`) thắng; không khai thì
     CALC lấy tiếng cuối của tên Việt, tiếng đầu của tên phương Tây (theo cách viết tên). Không đổi theo ngôn ngữ — bản Anh và bản Việt phải ra cùng một con số."""
-    return ho_ten[1] if len(ho_ten) > 1 and ho_ten[1].strip() else None
+    if len(ho_ten) > 1 and ho_ten[1].strip():
+        return ho_ten[1]
+    # BA-9: người đọc Hàn, Hoa viết tên bằng chữ cái như trên hộ chiếu — họ đứng trước, phần còn lại là tên gọi ("KIM MINJI" → MINJI).
+    tach = ho_ten[0].split() if ho_ten and ngon_ngu.NGUOI_DOC.get()[:2] in ("ko", "zh") else []
+    return " ".join(tach[1:]) or None
 
 
 def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "tong_het",
@@ -150,9 +155,9 @@ def luan_chi_so_ten(ten: str, ngay: int, thang: int, nam: int, quy_uoc: str = "t
         ghi_dm = L("thanso.ten.dm_khong", "Không chữ số nào lặp lại trong tên, nên không có một đam mê ẩn nổi rõ.")
     elif len(dm) > 2:
         ghi_dm = L("thanso.ten.dm_rai", "Nhiều chữ số cùng xuất hiện nhiều nhất ({ds}) — các khả năng rải đều, không có một "
-                   "đam mê ẩn trội hẳn.", ds=", ".join(map(str, dm)))
+                   "đam mê ẩn trội hẳn.", ds=dinh_dang.ke(map(str, dm)))
     else:
-        trung = [L("thanso.ten.dm_trung", "số {so} trùng gốc với {vt}", so=s, vt=", ".join(_ghep_vi_tri(s, chinh)))
+        trung = [L("thanso.ten.dm_trung", "số {so} trùng gốc với {vt}", so=s, vt=dinh_dang.ke(_ghep_vi_tri(s, chinh)))
                  for s in dm if _ghep_vi_tri(s, chinh)]
         ghi_dm = L("thanso.ten.dm_dam", "Nét này càng đậm vì {ds}.", ds="; ".join(trung)) if trung else ""
     dd, sm, lh, nc = chinh["duong_doi"], chinh["su_menh"], chinh["linh_hon"], chinh["nhan_cach"]
@@ -332,7 +337,7 @@ def _tom_tat_ten(ho_ten: list[str], chinh: dict, theo_bien_the: list[dict]) -> s
     for ten, c in zip(ho_ten[1:], theo_bien_the[1:]):
         lech = [L("thanso.ten.lech", "số {vt} là {so} (tên khai sinh ra {goc})", vt=_ten_vt(v), so=c[v], goc=chinh[v]) for v in VI_TRI_THU_TU if c[v] != chinh[v]]
         if lech:
-            cau.append(L("thanso.ten.theo", "Theo tên thường gọi “{ten}”, ", ten=ten) + ", ".join(lech) + ".")
+            cau.append(L("thanso.ten.theo", "Theo tên thường gọi “{ten}”, ", ten=ten) + dinh_dang.ke(lech) + ".")
     return " ".join(cau) + L("thanso.ten.dung_khai_sinh", " Bài đọc dùng tên khai sinh.") if cau else ""
 
 

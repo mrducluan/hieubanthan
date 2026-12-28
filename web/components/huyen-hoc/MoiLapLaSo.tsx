@@ -13,7 +13,7 @@ import { ghi } from "@/lib/do-luong";
 import type { HoSo } from "@/lib/hoso";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { MinhHoaBaCach, MinhHoaBatTu, MinhHoaThanSo, MinhHoaTuVi } from "@/components/huyen-hoc/MinhHoaMoi";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
 import { caoDinhTren } from "@/lib/thanh-mang";
 
@@ -35,6 +35,7 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
   const c = useChu();
   const { c: cg, en } = useChuGiaoDien();
   const d = useDuong();
+  const { ban } = useNgonNgu();
   // Theo dõi tiêu đề (không phải cả khối): trên điện thoại khối cao hơn màn hình, tỉ lệ diện tích không bao giờ đủ ngưỡng.
   const ref = useRef<HTMLHeadingElement>(null);
   const khoi = useRef<HTMLElement>(null);
@@ -108,10 +109,11 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
             {moDun === "tuvi" ? <MinhHoaTuVi /> : moDun === "battu" ? <MinhHoaBatTu /> : moDun === "thanso" ? <MinhHoaThanSo /> : <MinhHoaBaCach />}
             <figcaption className="mt-1.5 text-xs text-fg-faint">{c("moi.minh_hoa")}</figcaption>
           </figure>
-          <p className="flex items-start gap-1.5 text-xs text-fg-faint">
+          {/* Ba bản Hán / Hàn chưa có trang đọc trước: không hỏi "chưa muốn nhập?" rồi để trống */}
+          {!(ban && moDun === "thanso") && <p className="flex items-start gap-1.5 text-xs text-fg-faint">
             <MessageCircleQuestion className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            <span>{c("moi.chua_san_sang")}{DOC_TRUOC[moDun] && c("moi.la_so_mau") && (!en || banAnh(DOC_TRUOC[moDun]!)) && <> <Link href={d(DOC_TRUOC[moDun]!)} className="text-gold underline underline-offset-2">{c("moi.la_so_mau")}</Link></>}</span>
-          </p>
+            <span>{c("moi.chua_san_sang")}{DOC_TRUOC[moDun] && c("moi.la_so_mau") && (!en || (banAnh(DOC_TRUOC[moDun]!) && !ban)) && <> <Link href={d(DOC_TRUOC[moDun]!)} className="text-gold underline underline-offset-2">{c("moi.la_so_mau")}</Link></>}</span>
+          </p>}
         </div>
       </div>
     </section>

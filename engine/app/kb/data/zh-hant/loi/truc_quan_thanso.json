@@ -1,0 +1,23 @@
+{
+ "_trang_thai": "bien_tap",
+ "hoi.tq.ts.vt.duong_doi": "生命道路數",
+ "hoi.tq.ts.vt.linh_hon": "靈魂數",
+ "hoi.tq.ts.vt.nhan_cach": "個性數",
+ "hoi.tq.ts.vt.su_menh": "表現數",
+ "hoi.tq.ts.vt.ngay_sinh": "生日數",
+ "hoi.tq.ts.vt.thai_do": "態度數",
+ "hoi.tq.ts.thang": "{t} 月",
+ "hoi.tq.ts.thang_ca_nhan": "個人流月",
+ "hoi.tq.ts.chang": "{a}–{b} 歲",
+ "hoi.tq.ts.chang_cuoi": "{a} 歲起",
+ "hoi.tq.ts.so_tieu_de": "回答裡用到的數字",
+ "hoi.tq.ts.nam_vong": "{nam} 年在你九年週期裡的位置",
+ "hoi.tq.ts.nam_nen": "今年適合多做的，和該放輕的",
+ "hoi.tq.ts.nen": "多做一點",
+ "hoi.tq.ts.tranh": "放輕一點",
+ "hoi.tq.ts.so_mat": "數字 {so}：優點和盲點",
+ "hoi.tq.ts.manh": "優點",
+ "hoi.tq.ts.vap": "盲點",
+ "hoi.tq.khop_so": "數字 {n}",
+ "hoi.tq.ts.nam_vong_so": "個人流年 {so} 在你九年週期裡的位置"
+}

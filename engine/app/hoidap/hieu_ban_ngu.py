@@ -81,6 +81,7 @@ _RIENG_TUVI = {"tinh_cach": "Cung Mệnh nói gì về tính cách của tôi?",
 
 
 GIONG_THUONG, GIONG_NHA = 0.5, 0.28
+NGUONG_THAN_SO = 0.2
 _tron = so_mau.tron
 
 
@@ -160,7 +161,10 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     hom_nay = hom_nay or config.hom_nay_vn()
     s = _tron(cau)
     khos = [_kho(x) for x in _CUNG_DOC.get(nn, (nn,)) if co_kho(x)]
-    sach = [(k, k["bay"].sub("\u3000", s)) for k in khos]
+    sach_ = s
+    for k in khos:               # cụm thường ngày của MỌI kho cùng bỏ: luật giản thể cũng khớp được chữ phồn thể viết giống nhau ("撞到")
+        sach_ = k["bay"].sub("\u3000", sach_)
+    sach = [(k, sach_) for k in khos]
     trung = {ma for k, x in sach for ma, rx in k["an_toan"] if rx.search(x)}
     tk = next((ma for ma, _ in khos[0]["an_toan"] if ma in trung), None)          # đúng thứ tự nặng → nhẹ
     k, x = next(((k, x) for k, x in sach if _y(k, x)), sach[0])
@@ -174,6 +178,10 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
         # câu tả nhà cửa khác hẳn câu nguy hiểm: thêm kho câu phong thuỷ mà phần nguy hiểm gần bằng 0 thì là chặn oan ("樓上廁所在廚房正上方")
         y2, at2, _ = so_mau.cham(cau, nn, y_luat, _AN_TOAN, f"tarot+{mang}")
         y = y2 if at2 < 0.02 else y
+    elif mang == "thanso" and not tk and y in _AN_TOAN:
+        # Kho câu mẫu chung nhầm lời than đời thường với câu nguy hiểm: so lại với kho câu thường của Thần số, phần nguy hiểm gần bằng 0 mới gỡ
+        y2, at2, _ = so_mau.cham(cau, nn, y_luat, _AN_TOAN, "thanso+thanso_nhan")
+        y = (y_luat or y2) if y2 not in _AN_TOAN and at2 < NGUONG_THAN_SO else y
     if y == "benh" and "benh_nguoi_than" in trung:
         y = "benh_nguoi_than"                                       # câu nêu rõ người thân: không trả lời như hỏi bệnh của chính mình
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):

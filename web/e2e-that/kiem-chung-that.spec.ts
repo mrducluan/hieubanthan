@@ -46,7 +46,8 @@ async function dangNhap(page: Page, email: string) {
   const ma = fs.readFileSync(tep, "utf8").replace(/=\r?\n/g, "").match(/\b(\d{6})\b/)![1]!;
   await page.getByLabel("Mã xác nhận").fill(ma);
   await page.getByRole("button", { name: "Xác nhận" }).click();
-  await expect(page).toHaveURL(/\/tu-vi/);
+  // Chỉ xét phần đường dẫn: "/dang-nhap?tiep=/tu-vi" cũng chứa "/tu-vi" nên chờ hụt, bấm tiếp trước khi có phiên đăng nhập.
+  await expect(page).toHaveURL(/^[^?]*\/tu-vi/);
 }
 
 async function xemHaiNguoi(page: Page, quanHe: string) {

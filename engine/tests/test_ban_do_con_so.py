@@ -35,7 +35,13 @@ def test_cau_truc_va_moi_xem():
 def test_tong_quan_ban_hiem_co_nao():
     dau = " ".join(_bc()["chuong"][0]["doan"])
     t = tl.ty_le(24, 10, 1988, "tung_phan")
-    assert f"Đường đời 6" in dau and f"{t['cap']['so_ngay']:,}".replace(",", ".") in dau
+    assert f"Đường đời 6" in dau and f"1 trong {round(1 / t['cap']['ty_le'])} ngày" in dau and "phổ biến" in dau
+    # Khoảng 130 cặp nên cặp trung bình chỉ ~0,8 % số ngày: gọi là "hiếm" thì phải ít hơn hẳn mức ấy, và chỉ khoảng 1/10 số ngày rơi vào nhóm này
+    from app.luangiai import ban_do_con_so as bd
+    for q in ("tong_het", "tung_phan"):
+        tong, _, cap = tl._dem(q)
+        hiem = sum(v for v in cap.values() if v / tong < bd.HIEM) / tong
+        assert 0.03 < hiem < 0.15, (q, hiem)
     assert "Số 6 xuất hiện 3 lần" in dau          # Đường đời 6 + Linh hồn 6 + Ngày sinh 24 → 6
     assert "Kết nối" in dau and "Biểu đạt" in dau  # lời mời chương bên trong/bên ngoài (chỉ nêu tên nhóm)
     assert "thiếu 3, 5, 6, 7" in dau and "không phải theo số người" in dau and "tháng đáng chú ý" in dau
