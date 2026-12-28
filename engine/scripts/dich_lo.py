@@ -39,6 +39,10 @@ TEP = {
     # BA-5 (28/12/2026): công cụ gieo quẻ (trang 64 quẻ của ba bản chưa mở nên `bo_sung_que` không vào).
     "kinhdich": [("loi/kinhdich.json", r"(?!trang_kd)"), "loi/hoi_kinhdich.json", "kinhdich_doi_song.json", "kinhdich_tra_loi.json", "kinhdich_luc_hao_thuc_chien.json",
                  ("kinhdich_kb.json", r"."), "kinhdich_hao.json", ("ten_en.json", r"kinhdich\."), ("loi_khuon.json", r"kd\."), ("tu_dien.json", r"muc\.")],
+    # BA-6 (28/12/2026): công cụ Phong thuỷ (trang dấu hiệu, cung phi, hướng xấu năm của ba bản chưa mở).
+    "phongthuy": ["loi/phongthuy.json", "loi/hoi_phongthuy.json", "phongthuy_doi_song.json", "phongthuy_hoi_gi_kb.json", "phongthuy_do_thi.json", "phongthuy_tam_yeu.json",
+                  "phongthuy_tham_thi_trach_van.json", "phongthuy_kb.json", "phongthuy_huyen_khong.json", ("ten_en.json", r"phongthuy\."), ("loi_khuon.json", r"pt\."),
+                  ("tu_dien.json", r"muc\.")],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
@@ -87,7 +91,7 @@ def nguon(mang: str):
                 continue
             if t == "kinhdich_kb.json" and not mau and (d[0] != "mau" or d[1] not in ("an_toan", "tu_choi", "dan_huong", "chia_buon")):
                 continue
-            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in (MO_DUN_TU_DIEN if mang != "kinhdich" else {"kinhdich"}):
+            if t == "tu_dien.json" and d[0] == "muc" and vi["muc"][d[1]].get("mo_dun") not in (MO_DUN_TU_DIEN if mang not in ("kinhdich", "phongthuy") else {mang}):
                 continue
             yield t, d, v, e
 
@@ -137,6 +141,8 @@ def tach(nn: str, mang: str, ra: Path, con: bool = False) -> None:
 def loi_cau(nn: str, m: dict, s) -> str | None:
     if not isinstance(s, str) or not s.strip():
         return "trống"
+    if m["en"].startswith("/") and s in (m["en"], m.get("vi")) or m["en"] == "NOI":
+        return None
     if re.fullmatch(r"/?[a-z0-9]+(?:[_-][a-z0-9]+)*", m["en"]) and s == m["en"] == m.get("vi", m["en"]):      # mã nội bộ, đường dẫn: giữ nguyên
         return None
     if sorted(set(BIEN.findall(s))) != sorted(set(BIEN.findall(m["en"]))):
@@ -154,7 +160,7 @@ def loi_cau(nn: str, m: dict, s) -> str | None:
         gian = [c for c in bad if c in "这个们说时会过还没开关发长对应该让种样体两点从东车门问题为与仅" and c not in "沒開"]
         if gian:
             return f"chữ giản thể {gian[:4]}"
-    if nn == "ko" and not re.search(r"[가-힣\d%{]", s) and len(s) > 2:
+    if nn == "ko" and not re.search(r"[가-힣\d%{]", s) and len(s) > 2 and re.search(r"\w", s):
         return "không có chữ Hàn"
     if nn == "ko" and re.search(r"습니다|합니다", s) and not re.search(r"요", s) and False:
         return "giọng"

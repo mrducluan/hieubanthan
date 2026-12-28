@@ -12,9 +12,13 @@ from __future__ import annotations
 import copy
 import re
 
-from app.kb import nap
+from app import ngon_ngu
+from app.calc import lunar
+from app.config import CALENDAR_MERIDIAN_TZ
+from app.kb import dinh_dang, nap
 from app.kb import ten as _ten
 from app.kb.loi import L
+from app.luangiai import lich_hien
 
 _CAP = {"cửa–chủ": ("pt.ccb.cua_chu", "cửa–chủ"), "cửa–bếp": ("pt.ccb.cua_bep", "cửa–bếp"),
         "chủ–bếp": ("pt.ccb.chu_bep", "chủ–bếp")}
@@ -22,16 +26,12 @@ _CAP = {"cửa–chủ": ("pt.ccb.cua_chu", "cửa–chủ"), "cửa–bếp": (
 
 def ngay(y: int, mo: int, d: int, nam: bool = True) -> str:
     """Ngày hiển thị không mơ hồ theo ngôn ngữ (bản Anh theo chuẩn Mỹ: "Feb 4, 2026" / "Feb 4")."""
-    from app import ngon_ngu  # noqa: PLC0415
-    th = L(f"pt.thang_ten.{mo}", str(mo))
-    if not ngon_ngu.la_viet():
-        return f"{th} {d}, {y}" if nam else f"{th} {d}"
-    return L("pt.ngay", "{d}/{thang}/{y}", d=d, thang=th, y=y) if nam else L("pt.ngay_thang", "{d}/{thang}", d=d, thang=th)
+    return dinh_dang.ngay(d, mo, y) if nam else dinh_dang.ngay_thang(d, mo)
 
 
 def can_chi(s: str) -> str:
-    """"Canh Tý" → "Geng Zi" (mỗi chữ là can hoặc chi)."""
-    return " ".join(_ten.ten("can", t) if _ten.muc("can", t) else _ten.ten("chi", t) for t in s.split())
+    """"Canh Tý" → "Geng Zi" · "庚子" · "경자"."""
+    return lich_hien.can_chi(s)
 
 
 def huong(h: str) -> str:
@@ -120,6 +120,9 @@ def han_nam(hn: dict) -> dict:
     cc = can_chi(hn["can_chi"])
     m = re.search(r"khoảng 4/2/(\d+)\); Tết Việt năm .+? là (\d+)/(\d+)/(\d+)\.", hn.get("moc", ""))
     if m:
+        if ngon_ngu.gio_lich() != CALENDAR_MERIDIAN_TZ:        # người đọc theo âm lịch Hoa / Hàn: Tết của họ có năm lệch Tết Việt một ngày
+            d, mo, y = lunar.lunar_to_solar(1, 1, int(m.group(4)), 0, ngon_ngu.gio_lich())
+            m = re.match(r"(\d+) (\d+) (\d+) (\d+)", f"{m.group(1)} {d} {mo} {y}")
         hn["moc"] = L("pt.han_nam.moc", hn["moc"], nam=m.group(1), can_chi=cc, d=m.group(2), mo=m.group(3), y=m.group(4),
                       ngay=ngay(int(m.group(4)), int(m.group(3)), int(m.group(2))))
     hn["can_chi"] = cc

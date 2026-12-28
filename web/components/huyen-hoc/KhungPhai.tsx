@@ -15,12 +15,12 @@ import { useDiemPhai, type DiemPhai } from "@/lib/truong-phai";
 
 /** TP-1: nguồn của các lựa chọn ở một điểm trường phái (sách + câu trích nguyên văn nếu có) — đọc từ SỔ engine
  *  (GET /v1/truong-phai), web không viết tri thức. Sổ chưa tải được → không hiện gì. */
-export function NguonPhai({ diem }: { diem: DiemPhai | null }) {
+export function NguonPhai({ diem, chi }: { diem: DiemPhai | null; /** Chỉ các lựa chọn trang đang cho chọn. */ chi?: readonly string[] }) {
   const { c } = useChuGiaoDien();
   if (!diem) return null;
   return (
     <span className="mt-1.5 block space-y-0.5" data-testid={`nguon-phai-${diem.ma}`}>
-      {diem.lua_chon.map((x) => (
+      {diem.lua_chon.filter((x) => !chi || chi.includes(x.ma)).map((x) => (
         <span key={x.ma} className="block">
           <b className="font-medium">{x.ten}</b>{x.mac_dinh ? ` (${c("phai.mac_dinh")})` : ""}: {x.mo_ta}{" "}
           <span className="text-fg-faint">{c("phai.nguon")}{x.nguon.sach}{x.nguon.trich ? <> «<span lang="zh-Hant">{x.nguon.trich}</span>»</> : null}</span>
@@ -31,9 +31,9 @@ export function NguonPhai({ diem }: { diem: DiemPhai | null }) {
 }
 
 /** Nguồn của một điểm trường phái theo mã sổ TP-1 (dùng khi chọn phái bằng ChonPhai đặt ở chỗ khác). */
-export function NguonTheoMa({ ma }: { ma: string }) {
+export function NguonTheoMa({ ma, chi }: { ma: string; chi?: readonly string[] }) {
   const { en } = useChuGiaoDien();
-  return <NguonPhai diem={useDiemPhai(ma, en)} />;
+  return <NguonPhai diem={useDiemPhai(ma, en)} chi={chi} />;
 }
 
 /** Mốc đầu năm tính mệnh quái (phong thuỷ): Lập xuân / Tết âm lịch Việt Nam / Tết âm lịch Trung Quốc. */
@@ -171,7 +171,7 @@ export function DongPhai<T extends string>({ ten, giaTri, doi, luaChon, goiY, no
   nhan: string; testId?: string; ma?: string;
 }) {
   return (
-    <DongKhung ten={ten} goiY={ma ? <>{goiY}<NguonTheoMa ma={ma} /></> : goiY} noiBat={noiBat} nhanNoiBat={nhanNoiBat} testId={testId}>
+    <DongKhung ten={ten} goiY={ma ? <>{goiY}<NguonTheoMa ma={ma} chi={luaChon.map(([v]) => v)} /></> : goiY} noiBat={noiBat} nhanNoiBat={nhanNoiBat} testId={testId}>
       <ChonPhai giaTri={giaTri} doi={doi} luaChon={luaChon} nhan={nhan} />
     </DongKhung>
   );

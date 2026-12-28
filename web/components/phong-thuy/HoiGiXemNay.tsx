@@ -38,7 +38,7 @@ export function HoiGiXemNay({ sinh, onChon, onHoiTiep }: {
   onHoiTiep?: (cauHoi: string) => void;
 }) {
   const nha = useHoSoNha();
-  const { c: t } = useChuPT();
+  const { c: t, ban } = useChuPT();
   const duong = useDuong();
   const [danhMuc, setDanhMuc] = useState<DanhMuc | null>(null);
   const [chon, setChon] = useState<MaCau | null>(null);
@@ -232,7 +232,7 @@ export function HoiGiXemNay({ sinh, onChon, onHoiTiep }: {
                             {d.nen_xu_ly_truoc && <span className="rounded-full border border-gold/60 px-1.5 py-0.5 text-[10px] font-medium text-gold">{t("hg.nen_truoc")}</span>}
                           </p>
                           <p className="mt-1 text-xs leading-relaxed text-fg-muted">{d.giai_thich}</p>
-                          {d.trang?.startsWith("/") && (
+                          {!ban && d.trang?.startsWith("/") && (
                             <Lien href={duong(d.trang)} className="mt-1 inline-flex min-h-9 items-center gap-1 text-xs text-gold hover:underline">
                               {t("hg.doc_ky")} <ArrowRight className="size-3" aria-hidden />
                             </Lien>

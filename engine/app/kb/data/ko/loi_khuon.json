@@ -216,5 +216,22 @@
  "kd.sach_xua.ve": "‘{chuong}’ 장 — 책은 이런 질문을 이렇게 읽어요",
  "kd.sach_xua.ve_lech": "내 괘를 두고 두 책의 말이 갈려요",
  "kd.sach_xua.ve_khop": "내 괘를 두고 두 책이 같은 말을 해요",
- "kd.sach_xua.ve_que": "바로 이 괘를 두고 책에서 하는 말"
+ "kd.sach_xua.ve_que": "바로 이 괘를 두고 책에서 하는 말",
+ "pt.sach_xua.noi": " · ",
+ "pt.sach_xua.sach": "양택십서(陽宅十書)",
+ "pt.sach_xua.ve.nhom": "내 본명괘는 {quai}괘, {nhom}에 들어요",
+ "pt.sach_xua.ve.nhom_cung": "본명괘가 {quai}괘인 사람은 {nhom}에 들어요",
+ "pt.sach_xua.y.nhom.dong": "동사명은 북쪽, 남쪽, 동쪽, 남동쪽에 좋은 별이 있어요. 책은 문과 길, 높은 방, 집주인의 방을 그쪽에 두라고 권해요.",
+ "pt.sach_xua.y.nhom.tay": "서사명은 북서쪽, 남서쪽, 북동쪽, 서쪽에 좋은 별이 있어요. 책은 문과 길, 높은 방, 집주인의 방을 그쪽에 두라고 권해요.",
+ "pt.sach_xua.goc.ban": "내 본명괘인 {quai}괘",
+ "pt.sach_xua.goc.cung": "바로 그 {quai}괘",
+ "pt.sach_xua.ve.du_nien": "{quai}괘의 대유년 구결",
+ "pt.sach_xua.y.du_nien": "책은 {goc}를 기준으로 삼아 문, 방, 우물, 부엌의 자리를 모두 여기서부터 세요. 구결을 여덟 방향에 돌려 읽으면 좋은 네 방향이 나와요: {tot}. 나머지 네 방향({xau})은 좋지 않은 별의 자리로 보고, 대문이나 주된 통로를 내지 않는 게 좋다고 해요.",
+ "pt.sach_xua.ve.vo_chong.vo": "아내와 나는 서로 다른 그룹이에요",
+ "pt.sach_xua.ve.vo_chong.chong": "남편과 나는 서로 다른 그룹이에요",
+ "pt.sach_xua.y.vo_chong": "책은 부부의 그룹이 다를 때를 따로 다뤄요. 부모와 다 큰 자녀는 집채를 나누어 살 수 있어도 부부는 그렇지 않으니, 한집에서 각자에게 맞는 자리를 고르면 된다고 해요. 그룹이 다르다고 이사할 까닭은 없어요.",
+ "pt.sach_xua.ve.nha_nhieu_nguoi": "함께 사는 식구 중에 나와 그룹이 다른 사람이 있어요",
+ "pt.sach_xua.y.nha_nhieu_nguoi": "한집에 사는 사람들의 그룹이 서로 다르면, 책은 식구가 아무리 많아도 같은 집 안에서 각자 태어난 해에 맞춰 방을 고르라고 해요.",
+ "pt.sach_xua.huong_dn": "{huong}쪽({dn})",
+ "pt.hk.the_quai_ghi_chu": "이 체괘반은 심씨 현공(沈氏玄空) 계열의 참고 도표를 따라 세웠어요(가운데로 들어간 5번 별은 그대로 5로 둬요). 『심씨현공학』 원문과는 아직 맞춰 보지 못했으니 잠정 결과로 봐 주세요."
 }

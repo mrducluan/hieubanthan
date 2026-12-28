@@ -31,6 +31,8 @@ import { NutChiaSeNha } from "@/components/chia-se/NutChiaSeNha";
 import { Undo2, Wrench } from "lucide-react";
 import { ChanQr } from "@/components/khung/ChanQr";
 import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
+import { D, maHien } from "@/components/khung/cau";
+import { dinhNgay } from "@/lib/dinh-dang";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import type { TenHien } from "@/lib/ten-hien";
 import { SachXuaNoi, type CauSachXua } from "@/components/huyen-hoc/SachXuaNoi";
@@ -85,7 +87,7 @@ export function NhaCuaBan({ sinh, yDinhGoiY }: {
   // UI-PT2 P7: đầu vào của bài đọc đang hiện — máy chủ đọc lại rồi ký thẻ chia sẻ (không ký ở trình duyệt).
   const [yeuCau, setYeuCau] = useState<Record<string, unknown> | null>(null);
   const gocNhin = useGocNhin();
-  const { c: t, en } = useChuPT();
+  const { c: t, en, ban } = useChuPT();
   // PT-NHA: hướng, chỗ đo, năm xây (hoặc vận), người cùng ở, bố cục — tất cả từ hồ sơ nhà (thẻ "Nhà của tôi"); khối này
   // không còn ô nhập riêng. Đổi căn đang xem (id khác) thì bỏ bài đọc cũ.
   const nhaLuu = useHoSoNha();
@@ -188,7 +190,7 @@ export function NhaCuaBan({ sinh, yDinhGoiY }: {
       {bc && <TenHienProvider ten={[bc.ten_hien]}><BaoCaoNha bc={bc} soSanh={soSanh} onDaXuLy={daXuLy} onHoanTac={hoanTac} dang={dang} /></TenHienProvider>}
       {/* EN-ALL GĐ 5: bản Anh chưa có tài khoản → không hiện lưu nhà vào tài khoản; thẻ nhà đã hỗ trợ song ngữ. */}
       {bc && !en && <LuuNhaTaiKhoan />}
-      {bc && yeuCau && <NutChiaSeNha yeuCau={yeuCau} loaiNha={nhaLuu?.loai_nha ?? null} huong={bc.da_tinh.huong_nha} />}
+      {bc && yeuCau && !ban && <NutChiaSeNha yeuCau={yeuCau} loaiNha={nhaLuu?.loai_nha ?? null} huong={bc.da_tinh.huong_nha} />}
     </section>
   );
 }
@@ -250,7 +252,7 @@ function BaoCaoNha({ bc, soSanh, onDaXuLy, onHoanTac, dang }: {
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-1 text-fg-muted">{t("nc.chua_doi")}{con.length ? (en ? t("nc.con_lai", { so: String(con.length), ds: con.map((v) => v.tieu_de.toLowerCase()).join(", ") }) : <> — còn {con.length} dấu hiệu lớn chưa xử lý: {con.map((v) => v.tieu_de.toLowerCase()).join(", ")}.</>) : "."}</p>
+                      <p className="mt-1 text-fg-muted">{t("nc.chua_doi")}{con.length ? (en ? t("nc.con_lai", { so: String(con.length), ds: con.map((v) => v.tieu_de.toLowerCase()).join(D(", ")) }) : <> — còn {con.length} dấu hiệu lớn chưa xử lý: {con.map((v) => v.tieu_de.toLowerCase()).join(", ")}.</>) : "."}</p>
                     )}
                     <button type="button" onClick={onHoanTac} disabled={dang} className="mt-2 inline-flex items-center gap-1 text-xs text-fg-muted underline-offset-4 hover:underline"><Undo2 className="size-3" aria-hidden /> {t("nc.hoan_tac")}</button>
                   </>
@@ -280,8 +282,8 @@ function BaoCaoNha({ bc, soSanh, onDaXuLy, onHoanTac, dang }: {
         ))}
       </nav>
       {bc.chuong.map((c, i) => <ChuongNha daNeu={daNeu} key={c.ma} c={c} so={i + 1} huongNha={bc.da_tinh.huong_nha} />)}
-      <SachXuaNoi ds={bc.sach_xua} moDun="phongthuy" tieuDe={en ? "What the classics say about your home" : "Sách xưa nói gì về nhà của bạn"}
-        moTa={en ? "Passages from the Yangzhai Shishu that match your trigram and the people you live with. The English lines are our editors' summaries; open any card to see the original." : "Câu chép trong Dương Trạch Thập Thư ứng với đúng mệnh của bạn và người cùng nhà. Lời Việt là phần tóm ý của ban biên tập; bấm vào từng câu để xem nguyên văn."} />
+      <SachXuaNoi ds={bc.sach_xua} moDun="phongthuy" tieuDe={en ? D("What the classics say about your home") : "Sách xưa nói gì về nhà của bạn"}
+        moTa={en ? D("Passages from the Yangzhai Shishu that match your trigram and the people you live with. The English lines are our editors' summaries; open any card to see the original.") : "Câu chép trong Dương Trạch Thập Thư ứng với đúng mệnh của bạn và người cùng nhà. Lời Việt là phần tóm ý của ban biên tập; bấm vào từng câu để xem nguyên văn."} />
       {bc.goi_mo && !en && <GoiMoCheo goiMo={bc.goi_mo} moDun="phongthuy" />}
       {bc.nguyen_tac && <p className="text-xs text-fg-faint" data-testid="nha-nguyen-tac">{bc.nguyen_tac}</p>}
       <p className="border-t border-line pt-4 text-sm text-fg-faint">{bc.ket}</p>
@@ -295,7 +297,7 @@ function TheoYDinhKhoi({ t }: { t: TheoYDinh }) {
   return (
     <section aria-labelledby="nha-theo-y-dinh" className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-4" data-testid="nha-theo-y-dinh">
       <h3 id="nha-theo-y-dinh" className="font-serif text-xl">{c("nc.theo_y", { x: t.ten.toLowerCase() })}</h3>
-      <p className="mt-1 text-sm text-fg-muted">{c("nc.phong_truoc", { ds: t.phong.map((p) => p.ten.toLowerCase() + (p.cung ? c("nc.phia", { x: en ? huong(p.cung) : p.cung }) : "")).join(", ") })}</p>
+      <p className="mt-1 text-sm text-fg-muted">{c("nc.phong_truoc", { ds: t.phong.map((p) => p.ten.toLowerCase() + (p.cung ? c("nc.phia", { x: en ? huong(p.cung) : p.cung }) : "")).join(en ? D(", ") : ", ") })}</p>
       {t.dau_hieu.length > 0 && (
         <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2" data-testid="nha-dau-hieu-ra">
           {t.dau_hieu.map((d) => (
@@ -308,7 +310,7 @@ function TheoYDinhKhoi({ t }: { t: TheoYDinh }) {
       )}
       {t.hop.length > 0 && <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">{t.hop.map((h, i) => <HopNoiBat key={i} hop={h} />)}</div>}
       {t.nam_sao_toi.length > 0 && (
-        <p className="mt-3 text-sm text-fg-muted" data-testid="nha-nam-sao-toi">{c("nc.nam_sao", { ds: t.nam_sao_toi.map((x) => `${x.ten.toLowerCase()} ${x.nam.join(", ")}`).join(" · ") })}{t.loi}</p>
+        <p className="mt-3 text-sm text-fg-muted" data-testid="nha-nam-sao-toi">{c("nc.nam_sao", { ds: t.nam_sao_toi.map((x) => `${x.ten.toLowerCase()} ${x.nam.join(en ? D(", ") : ", ")}`).join(" · ") })}{t.loi}</p>
       )}
     </section>
   );
@@ -320,15 +322,15 @@ function ChuongNha({ c, so, huongNha, daNeu }: { c: Chuong; so: number; huongNha
   const [nhom, setNhom] = useState(0);
   const [theoChiPhi, setTheoChiPhi] = useState(false);
   const hanhDong = theoChiPhi && c.hanh_dong_chi_phi ? c.hanh_dong_chi_phi : c.hanh_dong;
-  const { c: t, en, huong, duNien, ten } = useChuPT();
-  const ngayNgan = (iso: string) => (en ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
+  const { c: t, en, huong, duNien, ten, ban } = useChuPT();
+  const ngayNgan = (iso: string) => (en ? dinhNgay(iso.slice(0, 10), maHien(), "ngay_thang_ngan")
     : `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`);
   return (
     <section id={`nha-${c.ma}`} aria-labelledby={`nha-td-${c.ma}`} className="scroll-mt-24" data-testid={`nha-chuong-${c.ma}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <h3 id={`nha-td-${c.ma}`} className="font-serif text-xl"><span className="text-gold">{so}.</span> {c.tieu_de}</h3>
         {c.muc && <ChipMuc muc={c.muc} nhan={c.nhan_muc ?? undefined} />}
-        {c.tran_muc && <span className="text-xs text-moon" data-testid="nha-tran-muc" title={c.tran_muc.giai_thich}>{en ? t("nc.toi_da", { muc: t(`nc.muc.${c.tran_muc.muc_toi_da}`), ly_do: c.tran_muc.ly_do.join(", ").toLowerCase() }) : <>tối đa {NHAN_MUC[c.tran_muc.muc_toi_da]} cho tới khi xử lý: {c.tran_muc.ly_do.join(", ").toLowerCase()}</>}</span>}
+        {c.tran_muc && <span className="text-xs text-moon" data-testid="nha-tran-muc" title={c.tran_muc.giai_thich}>{en ? t("nc.toi_da", { muc: t(`nc.muc.${c.tran_muc.muc_toi_da}`), ly_do: c.tran_muc.ly_do.join(D(", ")).toLowerCase() }) : <>tối đa {NHAN_MUC[c.tran_muc.muc_toi_da]} cho tới khi xử lý: {c.tran_muc.ly_do.join(", ").toLowerCase()}</>}</span>}
       </div>
       {c.cau_hoi && <p className="mt-0.5 text-xs text-fg-faint">{c.cau_hoi}</p>}
       {c.tom_tat && <p className={cn("mt-2 leading-relaxed", c.thieu ? "rounded-xl border border-dashed border-line px-4 py-2.5 text-sm text-fg-muted" : "text-lg text-fg")} data-testid="nha-tom-tat">{c.tom_tat}</p>}
@@ -381,7 +383,7 @@ function ChuongNha({ c, so, huongNha, daNeu }: { c: Chuong; so: number; huongNha
       {c.han_nam && c.han_nam.length > 0 && (
         <p className="mt-3 text-sm text-fg-muted" data-testid="nha-han-nam">{t("nc.giu_yen", { ds: en
           // Bản Anh: gom theo phương ("North: Year Breaker (Sui Po), Three Killings (San Sha)") — không lồng ngoặc, không lặp phương.
-          ? [...new Set(c.han_nam.map((h) => h.phuong))].map((p) => `${huong(p)}: ${c.han_nam!.filter((h) => h.phuong === p).map((h) => h.ten).join(", ")}`).join(" · ")
+          ? [...new Set(c.han_nam.map((h) => h.phuong))].map((p) => `${huong(p)}${ban ? D(" ({0})", c.han_nam!.filter((h) => h.phuong === p).map((h) => h.ten).join(D(", "))) : `: ${c.han_nam!.filter((h) => h.phuong === p).map((h) => h.ten).join(", ")}`}`).join(" · ")
           : c.han_nam.map((h) => `${huong(h.phuong)} (${h.ten})`).join(" · ") })}</p>
       )}
       {hanhDong && hanhDong.length > 0 && (

@@ -1480,35 +1480,43 @@
   "quai": {
    "Khảm": {
     "en": "280e734ab0e039",
-    "han": "b0e0390db0e039"
+    "han": "b0e0390db0e039",
+    "nghia": "dc1e23b6e83b3a"
    },
    "Khôn": {
     "en": "d330032436f578",
-    "han": "36f5782536f578"
+    "han": "36f5782536f578",
+    "nghia": "8f4699857d1668"
    },
    "Chấn": {
     "en": "aac32c12f226b7",
-    "han": "f226b7dcf226b7"
+    "han": "f226b7dcf226b7",
+    "nghia": "c998063ac5da9d"
    },
    "Tốn": {
     "en": "cf9e8d50c09d56",
-    "han": "c09d5659c09d56"
+    "han": "c09d5659c09d56",
+    "nghia": "3d9fc5b632de10"
    },
    "Càn": {
     "en": "755f31e3105e63",
-    "han": "105e631b105e63"
+    "han": "105e631b105e63",
+    "nghia": "ce05e88be62bb0"
    },
    "Đoài": {
     "en": "0b166feccc5642",
-    "han": "cc564251cc5642"
+    "han": "cc564251cc5642",
+    "nghia": "a0c4466a63704d"
    },
    "Cấn": {
     "en": "ca0aad04617bdd",
-    "han": "617bdd54617bdd"
+    "han": "617bdd54617bdd",
+    "nghia": "e0ebcc933d3cd8"
    },
    "Ly": {
     "en": "3d368a0bbaf5e9",
-    "han": "baf5e917baf5e9"
+    "han": "baf5e917baf5e9",
+    "nghia": "b5e6b5f4096891"
    }
   },
   "du_nien": {
@@ -1586,6 +1594,162 @@
    },
    "Tây tứ trạch": {
     "en": "4b3f98f74f97e1"
+   }
+  },
+  "cung_trung": {
+   "Trung cung": {
+    "en": "d9460674d0dd47"
+   },
+   "Giữa nhà": {
+    "en": "48bf3ebcb8a4d0"
+   }
+  },
+  "sao_bay": {
+   "Nhất Bạch": {
+    "en": "29bb4ec486e24a"
+   },
+   "Nhị Hắc": {
+    "en": "5003686117c485"
+   },
+   "Tam Bích": {
+    "en": "9cedfad8be7c8a"
+   },
+   "Tứ Lục": {
+    "en": "331ff642cbb32d"
+   },
+   "Ngũ Hoàng": {
+    "en": "5852643930439f"
+   },
+   "Lục Bạch": {
+    "en": "316f67686b1364"
+   },
+   "Thất Xích": {
+    "en": "706985250d39cb"
+   },
+   "Bát Bạch": {
+    "en": "6191317e559456"
+   },
+   "Cửu Tử": {
+    "en": "d7ced610fad89d"
+   }
+  },
+  "khai_niem": {
+   "cung phi": {
+    "en": "f2f4c7bca758fc"
+   },
+   "phi tinh": {
+    "en": "47bbaabf61b3a3"
+   },
+   "bát trạch": {
+    "en": "1584d71fc7dea4"
+   }
+  },
+  "son": {
+   "Tý": {
+    "en": "93d8c175a6b71d"
+   },
+   "Quý": {
+    "en": "78ed931d8f6f53"
+   },
+   "Sửu": {
+    "en": "365ae21d025de7"
+   },
+   "Cấn": {
+    "en": "5a2e82e2617bdd"
+   },
+   "Dần": {
+    "en": "c8565dede6fff2"
+   },
+   "Giáp": {
+    "en": "c6f13f7b33e358"
+   },
+   "Mão": {
+    "en": "0d01a8782f1952"
+   },
+   "Ất": {
+    "en": "1cd1ea9c71530d"
+   },
+   "Thìn": {
+    "en": "132196e42dafa1"
+   },
+   "Tốn": {
+    "en": "80a8ad20c09d56"
+   },
+   "Tỵ": {
+    "en": "947338980a1595"
+   },
+   "Bính": {
+    "en": "d17bbdfdc680a6"
+   },
+   "Ngọ": {
+    "en": "0ff4d703577e4b"
+   },
+   "Đinh": {
+    "en": "b8e8f5f3a52347"
+   },
+   "Mùi": {
+    "en": "274450f8084700"
+   },
+   "Khôn": {
+    "en": "f691b49436f578"
+   },
+   "Thân": {
+    "en": "069985747de774"
+   },
+   "Canh": {
+    "en": "577b3d1f7b48f8"
+   },
+   "Dậu": {
+    "en": "5f69454e1989fd"
+   },
+   "Tân": {
+    "en": "b9bdcbbd180c4d"
+   },
+   "Tuất": {
+    "en": "48fb2cf105e3f0"
+   },
+   "Càn": {
+    "en": "7af4bd16105e63"
+   },
+   "Hợi": {
+    "en": "c479082fb8b4d9"
+   },
+   "Nhâm": {
+    "en": "33df178d793e54"
+   }
+  },
+  "cuc": {
+   "Vượng sơn vượng hướng": {
+    "en": "b180e19627da46"
+   },
+   "Thượng sơn hạ thuỷ": {
+    "en": "d1f1bfa0dc111b"
+   },
+   "Song tinh đáo hướng": {
+    "en": "ba099d37a1cc43"
+   },
+   "Song tinh đáo toạ": {
+    "en": "320a195a60c82a"
+   },
+   "Ngoài bốn cục (bàn thế quái)": {
+    "en": "cd511bc006b7c5"
+   }
+  },
+  "trang_thai_sao": {
+   "vượng": {
+    "en": "75fcdc79cf5949"
+   },
+   "sinh": {
+    "en": "91c620b8eb5d6b"
+   },
+   "thoái": {
+    "en": "6f190c9d072458"
+   },
+   "suy": {
+    "en": "49f1cc895583d9"
+   },
+   "tử": {
+    "en": "c74c9a30d45652"
    }
   }
  },

@@ -216,5 +216,22 @@
  "kd.sach_xua.ve": "{chuong}：书上怎么看你问的事",
  "kd.sach_xua.ve_lech": "关于你的卦，两本书的说法不同",
  "kd.sach_xua.ve_khop": "关于你的卦，两本书都这么说",
- "kd.sach_xua.ve_que": "关于你占到的卦，书上这么说"
+ "kd.sach_xua.ve_que": "关于你占到的卦，书上这么说",
+ "pt.sach_xua.noi": "、",
+ "pt.sach_xua.sach": "阳宅十书",
+ "pt.sach_xua.ve.nhom": "你属于{nhom}（{quai}卦）",
+ "pt.sach_xua.ve.nhom_cung": "{quai}卦的人属于{nhom}",
+ "pt.sach_xua.y.nhom.dong": "东四命的人，吉星在北、南、东和东南。书上主张把门、通道、较高的房间和一家之主的房间安排在这几方。",
+ "pt.sach_xua.y.nhom.tay": "西四命的人，吉星在西北、西南、东北和西。书上主张把门、通道、较高的房间和一家之主的房间安排在这几方。",
+ "pt.sach_xua.goc.ban": "你的{quai}卦",
+ "pt.sach_xua.goc.cung": "{quai}卦",
+ "pt.sach_xua.ve.du_nien": "{quai}卦的大游年歌诀",
+ "pt.sach_xua.y.du_nien": "书上以{goc}为本，门、房间、水井和炉灶都从这里算起。照歌诀数一圈八方，合适的有四方：{tot}。另外四方书上列为较差，主张大门和主要通道避开：{xau}。",
+ "pt.sach_xua.ve.vo_chong.vo": "你和太太不同组",
+ "pt.sach_xua.ve.vo_chong.chong": "你和先生不同组",
+ "pt.sach_xua.y.vo_chong": "书上谈到夫妻不同组的情形：夫妻不像父母和成年子女可以分院居住，所以在同一个家里，各自选适合自己的位置就好。不同组不是搬家的理由。",
+ "pt.sach_xua.ve.nha_nhieu_nguoi": "家里有人和你不同组",
+ "pt.sach_xua.y.nha_nhieu_nguoi": "一家人不同组时，书上说在同一栋房子里，各人按自己的出生年选房间，人口再多也一样。",
+ "pt.sach_xua.huong_dn": "{huong}（{dn}）",
+ "pt.hk.the_quai_ghi_chu": "这张替卦盘依沈氏一派的参考图排出（五黄入中仍为五）。目前还没能和《沈氏玄空学》原文核对这条规则，请先当作暂定的结果。"
 }

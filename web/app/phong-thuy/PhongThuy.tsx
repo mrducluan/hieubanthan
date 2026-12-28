@@ -26,6 +26,7 @@ import { hoiMang } from "@/lib/hoi-mang";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { nhaGui, useHoSoNha } from "@/lib/ho-so-nha";
 import { ChanQr } from "@/components/khung/ChanQr";
+import { D } from "@/components/khung/cau";
 import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import type { TenHien } from "@/lib/ten-hien";
@@ -43,6 +44,8 @@ interface MenhQuai {
 }
 
 const MOC: MocNam[] = ["lap_xuan", "tet_viet", "tet_trung"];
+/** Ba bản Hán / Hàn: người đọc không dùng Tết lịch Việt. */
+const MOC_BAN: MocNam[] = ["lap_xuan", "tet_trung"];
 
 /** HG-1: câu hỏi đang chọn ở thẻ "Hỏi gì xem nấy" → điều băn khoăn chọn sẵn ở "Nhà của bạn" (mã có sẵn trong đồ thị ý định). */
 const Y_DINH_THEO_CAU: Record<MaCau, "nha_cua" | "gia_dinh" | "thoi_diem" | "kinh_doanh_tien"> = {
@@ -59,7 +62,7 @@ const GOI_Y_KHOA = [
 export function PhongThuy() {
   const hoSo = useHoSo();
   const c = useChu();
-  const { c: t, en, quai, nhom } = useChuPT();
+  const { c: t, en, ban, quai, nhom } = useChuPT();
   const TEN_MOC = (m: MocNam) => t(`moc.${m}`);
   const GOI_Y = GOI_Y_KHOA.map((g) => ({ nhom: t(g.nhom), cau: g.cau.map((k) => t(k)) }));
   const [mocNam, setMocNam] = useState<MocNam>("lap_xuan");
@@ -74,6 +77,8 @@ export function PhongThuy() {
   const [mqTruoc, setMqTruoc] = useState<{ khoa: string; mq: MenhQuai } | null>(null);
   useEffect(() => { if (mq && khoaSinh) setMqTruoc({ khoa: khoaSinh, mq }); }, [mq, khoaSinh]);
   const ss = mq ?? (mqTruoc && mqTruoc.khoa === khoaSinh ? mqTruoc.mq : null);
+  const dsMoc = ban ? MOC_BAN : MOC;
+  const mocKhac = ban ? Boolean(ss?.so_sanh_moc) && new Set(dsMoc.map((m) => ss!.so_sanh_moc![m].quai)).size > 1 : ss?.moc_khac;
   const [cauChon, setCauChon] = useState<MaCau | null>(null);
   const [cauDienSan, setCauDienSan] = useState<{ cau: string; lan: number } | null>(null);
   const [huongChot, setHuongChot] = useState<string | null>(null);
@@ -83,8 +88,8 @@ export function PhongThuy() {
 
   useBatDauDoc("phongthuy", Boolean(mq));
   // Tiêu đề trang render cả lúc chờ hồ sơ → HTML phía máy chủ có <h1> + mô tả (SEO).
-  const dau = <DauMang Icon={Compass} hinh="phong-thuy" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />;
-  if (hoSo === undefined) return <div>{dau}<KhungTai nhan={en ? "Loading" : undefined} /></div>;
+  const dau = ban ? null : <DauMang Icon={Compass} hinh="phong-thuy" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />;
+  if (hoSo === undefined) return <div>{dau}<KhungTai nhan={en ? D("Loading") : undefined} /></div>;
   return (
     <TenHienProvider ten={[mq?.ten_hien ?? ss?.ten_hien]}>
     <div>
@@ -98,27 +103,27 @@ export function PhongThuy() {
       <div className="mx-auto mb-6 max-w-3xl" id="hanh-trinh-nha"><HanhTrinhNha mq={mq ? { quai: mq.quai, nhom: mq.nhom, so: mq.so } : null} coSinh={Boolean(sinh)} sinh={sinh} /></div>
       <section aria-label={t("aria.menh_quai")} id="menh-quai" className="mx-auto max-w-3xl scroll-mt-24 space-y-3">
           {!sinh && <XinThemDuLieu hoSo={hoSo} can="gioi_tinh" nut={t("xin.nut")} ly_do={t("xin.ly_do")} />}
-          {sinh && !mq && !loi && <KhungTai dong={2} nhan={en ? "Loading" : undefined} />}
+          {sinh && !mq && !loi && <KhungTai dong={2} nhan={en ? D("Loading") : undefined} />}
           {loi && <BaoLoi loi={loi} thuLai={thuLai} />}
           {/* TP-GON: đóng chỉ còn chip mốc đang dùng; nhắc riêng khi ngày sinh nằm giữa các mốc (mệnh quái đổi theo mốc). */}
           {sinh && (
             <KhungPhai testId="truong-phai-phong-thuy"
               tomTat={<ChipPhai ds={[{ nhan: t("phai.chip", { moc: TEN_MOC(mocNam) }), khac: mocNam !== "lap_xuan" }]} />}
-              nhac={ss?.moc_khac ? t("phai.nhac") : undefined}
+              nhac={mocKhac ? t("phai.nhac") : undefined}
               moTa={<ChuB chu={t("phai.mo_ta")} lop="text-fg" />}>
               <DongPhai ma="phongthuy.moc_nam" ten={t("phai.ten")} nhan={t("phai.nhan")} giaTri={mocNam} doi={setMocNam}
-                luaChon={MOC.map((m) => [m, t(`moc.chon_${m}`)] as [MocNam, string])}
-                noiBat={!!ss?.moc_khac} nhanNoiBat={t("phai.ap_dung")}
+                luaChon={dsMoc.map((m) => [m, t(`moc.chon_${m}`)] as [MocNam, string])}
+                noiBat={!!mocKhac} nhanNoiBat={t("phai.ap_dung")}
                 goiY={ss?.so_sanh_moc
-                  ? (ss.moc_khac
-                    ? <>{t("phai.khac")}{MOC.map((k, i) => <span key={k}>{i > 0 && " · "}{TEN_MOC(k)}: <b>{quai(ss.so_sanh_moc![k].quai)}</b></span>)}.</>
+                  ? (mocKhac
+                    ? <>{t("phai.khac")}{dsMoc.map((k, i) => <span key={k}>{i > 0 && " · "}{TEN_MOC(k)}: <b>{quai(ss.so_sanh_moc![k].quai)}</b></span>)}.</>
                     : <ChuB chu={t("phai.cung", { quai: quai(ss.quai) })} />)
                   : t("phai.dang_tinh")} />
             </KhungPhai>
           )}
           {mq && (
             <div className="glass rounded-2xl p-5" data-testid="menh-quai">
-              <p className="text-center text-sm text-fg-muted">{t("mq.truoc")}<b className="text-gold">{en && mq.so ? `${mq.so} (${quai(mq.quai)})` : quai(mq.quai)}</b>{
+              <p className="text-center text-sm text-fg-muted">{t("mq.truoc")}<b className="text-gold">{en && mq.so && !ban ? `${mq.so} (${quai(mq.quai)})` : quai(mq.quai)}</b>{
                 // Bản Anh: tính theo năm trước năm sinh dương (sinh trước mốc đầu năm) thì nói rõ vì sao — chữ Việt giữ nguyên.
                 en && sinh && Number(sinh.birth_date.slice(0, 4)) !== mq.nam_tinh
                   ? ` · ${nhom(mq.nhom)}` + t("mq.truoc_moc", { nam: String(mq.nam_tinh), moc: TEN_MOC(mocNam) })

@@ -28,11 +28,33 @@ const LOI_CHUNG = {
   khong_json: ["Body không phải JSON", "The request body is not JSON"],
 } as const;
 export type MaLoiChung = keyof typeof LOI_CHUNG;
-export const loiChung = (ma: MaLoiChung, en = false): string => LOI_CHUNG[ma][en ? 1 : 0];
-/** Lượt gọi là bản Anh (trình duyệt trang /en gửi `x-ngon-ngu`). */
-export const laBanAnh = (req: Request): boolean => Boolean(dauNgonNgu(req)["x-ngon-ngu"]);
+/** BA-6 — cùng các câu ấy ở ba bản Hán / Hàn. */
+const LOI_CHUNG_BAN: Record<string, Record<MaLoiChung, string>> = {
+  ko: {
+    cu: "이 기능은 아직 계산 서버에 없어요. 몇 분 뒤에 다시 시도해 주세요.", khong_hop_le: "입력한 내용에 맞지 않는 것이 있어요. 날짜, 시각, 태어난 곳을 확인해 주세요.",
+    tu_choi: "계산 서버가 연결을 받지 않았어요. 저희에게 알려 주세요.", loi: "계산 서버에 문제가 생겼어요. 몇 분 뒤에 다시 시도해 주세요.",
+    khong_ket_noi: "계산 서버에 연결하지 못했어요. 나중에 다시 시도해 주세요.", khong_ket_noi_phut: "계산 서버에 연결하지 못했어요. 몇 분 뒤에 다시 시도해 주세요.",
+    dau_vao: "입력한 내용을 확인해 주세요.", cap_nhat: "계산 서버를 새로 고치고 있어요. 몇 분 뒤에 다시 시도해 주세요.", khong_json: "요청을 읽지 못했어요. 다시 시도해 주세요.",
+  },
+  "zh-hant": {
+    cu: "計算伺服器還沒有這項功能，請過幾分鐘再試。", khong_hop_le: "填寫的內容有誤，請檢查日期、時間和出生地。",
+    tu_choi: "計算伺服器拒絕連線，請告訴我們。", loi: "計算伺服器出了問題，請過幾分鐘再試。",
+    khong_ket_noi: "連不上計算伺服器，請稍後再試。", khong_ket_noi_phut: "連不上計算伺服器，請過幾分鐘再試。",
+    dau_vao: "請檢查填寫的內容。", cap_nhat: "計算伺服器正在更新，請過幾分鐘再試。", khong_json: "讀不到這次的請求，請再試一次。",
+  },
+  "zh-hans": {
+    cu: "计算服务器还没有这项功能，请过几分钟再试。", khong_hop_le: "填写的内容有误，请检查日期、时间和出生地。",
+    tu_choi: "计算服务器拒绝连接，请告诉我们。", loi: "计算服务器出了问题，请过几分钟再试。",
+    khong_ket_noi: "连不上计算服务器，请稍后再试。", khong_ket_noi_phut: "连不上计算服务器，请过几分钟再试。",
+    dau_vao: "请检查填写的内容。", cap_nhat: "计算服务器正在更新，请过几分钟再试。", khong_json: "读不到这次的请求，请再试一次。",
+  },
+};
+/** `nn`: `laBanAnh(req)` — mã ngôn ngữ của lượt gọi, hoặc false ở bản Việt. */
+export const loiChung = (ma: MaLoiChung, nn: string | boolean = false): string => LOI_CHUNG_BAN[String(nn)]?.[ma] ?? LOI_CHUNG[ma][nn ? 1 : 0];
+/** Lượt gọi không phải bản Việt (trình duyệt gửi `x-ngon-ngu`) → mã ngôn ngữ ấy; bản Việt → false. */
+export const laBanAnh = (req: Request): string | false => dauNgonNgu(req)["x-ngon-ngu"] || false;
 
-export function loiEngine(status: number, body: unknown, en = false): { error: string; status: number } {
+export function loiEngine(status: number, body: unknown, en: string | boolean = false): { error: string; status: number } {
   // Lệch phiên bản (404) và lỗi máy (5xx) là việc của người vận hành → báo Sentry; lỗi nhập liệu (4xx) thì không.
   if (status === 404 || status >= 500 || status === 401 || status === 403) baoLoi(new Error(`engine ${status}`), { engine_status: status });
   const detail = body && typeof body === "object" && "detail" in body ? (body as { detail: unknown }).detail : null;

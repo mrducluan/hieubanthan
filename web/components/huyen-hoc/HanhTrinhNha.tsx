@@ -16,6 +16,8 @@ import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { SoHaiCan, type SinhSo } from "@/components/huyen-hoc/SoHaiCan";
 import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
+import { maHien } from "@/components/khung/cau";
+import { dinhNgay } from "@/lib/dinh-dang";
 
 type TrangThai = "xong" | "san_sang" | "cho";
 interface Buoc { ma: string; ten: string; chi: string; trang_thai: TrangThai; neo: string }
@@ -24,7 +26,7 @@ function ngayNgan(iso?: string, en = false): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return en ? new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(d) : `${d.getDate()}/${d.getMonth() + 1}`;
+  return en ? dinhNgay(d, maHien(), "ngay_thang_ngan") : `${d.getDate()}/${d.getMonth() + 1}`;
 }
 
 export function HanhTrinhNha({ mq, coSinh, sinh = null }: { mq: { quai: string; nhom: string; so?: number } | null; coSinh: boolean; sinh?: SinhSo }) {
@@ -35,7 +37,7 @@ export function HanhTrinhNha({ mq, coSinh, sinh = null }: { mq: { quai: string; 
   const [hoiXoa, setHoiXoa] = useState(false);
   const [moSo, setMoSo] = useState(false);
   const [baoLuu, setBaoLuu] = useState<string | null>(null);
-  const { c: t, en, quai, nhom, huong } = useChuPT();
+  const { c: t, en, ban, quai, nhom, huong } = useChuPT();
   if (nha === undefined) return null;
 
   const canHo = nha?.loai_nha === "can_ho";
@@ -47,7 +49,7 @@ export function HanhTrinhNha({ mq, coSinh, sinh = null }: { mq: { quai: string; 
   const buoc: Buoc[] = [
     { ma: "menh", ten: t("ht.b1"), neo: "#menh-quai",
       trang_thai: mq ? "xong" : coSinh ? "san_sang" : "cho",
-      chi: mq ? t("ht.b1_xong", { quai: en && mq.so ? `${mq.so} (${quai(mq.quai)})` : quai(mq.quai), nhom: nhom(mq.nhom) }) : coSinh ? t("ht.b1_dang") : t("ht.b1_can") },
+      chi: mq ? t("ht.b1_xong", { quai: en && mq.so && !ban ? `${mq.so} (${quai(mq.quai)})` : quai(mq.quai), nhom: nhom(mq.nhom) }) : coSinh ? t("ht.b1_dang") : t("ht.b1_can") },
     { ma: "huong", ten: t("ht.b2"), neo: "#do-huong",
       trang_thai: coHuong ? "xong" : "san_sang",
       chi: coHuong ? (nha!.huong_do != null ? `${nha!.huong_do}°${nha!.theo === "ban_cong" ? t("ht.ban_cong") : ""}` : huong(nha!.huong!))

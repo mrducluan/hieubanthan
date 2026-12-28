@@ -3,6 +3,7 @@
 // Tô ngọc = hướng cát, chu sa nhạt = hướng hung (theo `huong_cat` engine trả). Bấm cung để xem chi tiết nhanh.
 import { useEffect, useState } from "react";
 import { useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
+import { D } from "@/components/khung/cau";
 import { ghi } from "@/lib/do-luong";
 import { son24DaCo, taiSon24, type MucSon24 } from "@/lib/la-ban-24-son";
 
@@ -16,7 +17,7 @@ function cung(i: number, r0: number, r1: number) {
 
 export function LaBan({ quai, nhom, bang, huongCat }: { quai: string; nhom: string; bang: Record<string, string>; huongCat: string[] }) {
   // EN-ALL GĐ 5: mã (hướng, du niên, quái, nhóm) hiện qua tên Anh ở bản Anh; du niên ở ô chật dùng tên gọn ("Sheng Qi").
-  const { c, en, huong, duNien, quai: tq, nhom: tn } = useChuPT();
+  const { c, en, ban, ten, huong, duNien, quai: tq, nhom: tn } = useChuPT();
   const [son24, setSon24] = useState<MucSon24[] | null>(() => son24DaCo());
   const [hien24, setHien24] = useState(true);
   const [chon, setChon] = useState<string | null>(null);
@@ -104,7 +105,7 @@ export function LaBan({ quai, nhom, bang, huongCat }: { quai: string; nhom: stri
         <div className="mt-2 rounded-xl border border-line bg-surface/60 px-3 py-2 text-center text-xs text-fg-muted" aria-live="polite">
           <b className="text-fg">{huong(chon)}</b> · <span className={huongCat.includes(chon) ? "text-jade" : "text-fg-muted"}>{duNien(bang[chon], false)}</span>
           {sonTheoHuong.length > 0 && (
-            <span> · {c("lb.ba_son")}: {sonTheoHuong.map((s) => `${en ? s.ky_hieu_han : s.son} (${s.do_tam}°)`).join(", ")}</span>
+            <span> · {c("lb.ba_son")}: {sonTheoHuong.map((s) => `${ban ? ten("son", s.son) : en ? s.ky_hieu_han : s.son} (${s.do_tam}°)`).join(en ? D(", ") : ", ")}</span>
           )}
         </div>
       )}

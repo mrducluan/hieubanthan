@@ -1,0 +1,189 @@
+{
+ "thieu": {
+  "huong": "68402ff4bc8ba5",
+  "sinh": "b739cd3d0de969",
+  "nguoi_2": "1462f73ad4d063",
+  "dau_hieu": "3b4b8dcb249afe"
+ },
+ "luu_y": "7d3b407988f17b",
+ "cau_hoi": {
+  "cua_chinh": {
+   "tieu_de": "7351083660c2da",
+   "mo_ta": "8dbe8585b54505",
+   "cau_chat": "7f2053ca93b237",
+   "chung": "f531b05a8a0d16",
+   "viec": [
+    "18494d34e13ea6",
+    "eded1a875dec4e"
+   ],
+   "vi_sao": [
+    "10fd6d865d0fe4"
+   ],
+   "nguon": "06da55a0c391ce",
+   "lien_ket": [
+    {
+     "nhan": "a6878931ecc15f",
+     "neo": "05310459053104"
+    },
+    {
+     "nhan": "ff61b7b5d2c0d3",
+     "neo": "3251d2073251d2"
+    }
+   ]
+  },
+  "bo_cuc": {
+   "tieu_de": "7ebbd0f2565d10",
+   "mo_ta": "4349e439d5225e",
+   "cau_chat": "cc3183a67d2105",
+   "chung": "c5b22ab6bbece4",
+   "viec": [
+    "a2df0035b809c5"
+   ],
+   "vi_sao": [
+    "29b40661eb3460"
+   ],
+   "nguon": "c03e7fd61c3a1f",
+   "lien_ket": [
+    {
+     "nhan": "b56373434071b3",
+     "neo": "ac86fcb6ac86fc"
+    },
+    {
+     "nhan": "6f052d6f59047b",
+     "neo": "5fd36b365fd36b"
+    },
+    {
+     "nhan": "c7b78dc7a9b805",
+     "neo": "e5150c0be5150c"
+    }
+   ]
+  },
+  "gia_dinh": {
+   "tieu_de": "0e67dd92102b9b",
+   "mo_ta": "56c589f663ea28",
+   "cau_chat": "41688918dfb541",
+   "chung": "ead3ce5bc2c925",
+   "viec": [
+    "3d478fca2eb24c"
+   ],
+   "vi_sao": [
+    "c01867210217eb"
+   ],
+   "nguon": "f4899af0546926",
+   "lien_ket": [
+    {
+     "nhan": "220ba20358a58a",
+     "duong": "680adfe0680adf"
+    },
+    {
+     "nhan": "f07e161160df9c",
+     "neo": "5160daf85160da"
+    }
+   ]
+  },
+  "han_nam": {
+   "tieu_de": "541db3615d689d",
+   "mo_ta": "4b51c14fc7eeab",
+   "cau_chat": "54d52363005a26",
+   "viec": [
+    "1074387394e609",
+    "ef13467fb4391a"
+   ],
+   "vi_sao": [
+    "7c360bc67282ae"
+   ],
+   "nguon": "90b7af52d42694",
+   "lien_ket": [
+    {
+     "nhan": "50ac9a4cb6080e",
+     "duong": "b3e16682b3e166"
+    },
+    {
+     "nhan": "59501d2390dbcb",
+     "duong": "55c74dde55c74d"
+    }
+   ]
+  },
+  "so_sanh": {
+   "tieu_de": "d428e86b0bae4b",
+   "mo_ta": "927992bceda1e5",
+   "cau_chat": "1c7293a32cf137",
+   "chung": "f4d1040b425f82",
+   "viec": [
+    "8d7a3210943b89",
+    "2169983a4555be"
+   ],
+   "vi_sao": [
+    "16fb2a12d6a585"
+   ],
+   "nguon": "ea8b59d9f025ae",
+   "lien_ket": [
+    {
+     "nhan": "72bb33fd54e74f",
+     "neo": "b022d8d9b022d8"
+    }
+   ]
+  },
+  "mo_quan": {
+   "tieu_de": "7899726bd03d6f",
+   "mo_ta": "fc1df552c676c1",
+   "cau_chat": "7de3ee6ffd598b",
+   "chung": "aba91f727492ec",
+   "viec": [
+    "a56136b216268c",
+    "0ebd9c0c8efbdc"
+   ],
+   "vi_sao": [
+    "5f801e123173e0"
+   ],
+   "nguon": "100223b80ee907",
+   "lien_ket": [
+    {
+     "nhan": "8ab5c1183415e1",
+     "duong": "8b51e92b9773bc"
+    },
+    {
+     "nhan": "7a19495f4d4e41",
+     "duong": "68b5179668b517"
+    }
+   ]
+  }
+ },
+ "mau": {
+  "cua.chua_tuoi": "549835369663f9",
+  "cua.chua_do": "fb1dd830c79710",
+  "cua.hop": "f69c41ba41fc78",
+  "cua.khong_hop": "43cb5f530b251f",
+  "cua.cung_nhom": "5a9117b834f66e",
+  "cua.khac_nhom": "84281b4ee26b3d",
+  "cua.huong_hop": "91751a4737be98",
+  "cua.viec_bu": "248330b54b3db9",
+  "cua.tran": "5952b4d69212e3",
+  "cua.sao_van": "8057b553d9be48",
+  "cua.sao": "2207fbd8d606b5",
+  "cua.sao_y": "1f56cc4501cea8",
+  "bc.co_lon": "6fa9af0cf9db7a",
+  "bc.khong_lon": "8e348bac16bb98",
+  "bc.con_nho": "dc704fbae0bc9f",
+  "bc.chua_du": "71d759ae970731",
+  "bc.viec": "fd9475110da176",
+  "gd.thieu": "f14ed7149829a2",
+  "gd.viec.cung_nhom": "c3791765e8516b",
+  "gd.viec.co_chung": "3803c05918f31c",
+  "gd.viec.khong_chung": "bd238037892301",
+  "gd.nguoi": "5386bc66edebe5",
+  "gd.ban": "58857840a0c771",
+  "gd.nguoi_2": "0457a94f764955",
+  "hn.tra_loi": "785f397b31f504",
+  "hn.tra_loi_trung": "d1ee65604f9cfd",
+  "hn.tam_sat": "01baeb2fea4757",
+  "hn.thai_tue": "37a83688fc4b80",
+  "hn.moc": "057806ee542975",
+  "hn.phong": "37ca6c344104c3",
+  "hn.tuoi": "fa0fec7e339f0f",
+  "hn.nhan.5": "e1c07d59d62ac2",
+  "hn.nhan.2": "e1c07d59d62ac2",
+  "hn.nhan.tam_sat": "d9dcc65b4ae1ee",
+  "noi": "d03502c4c4a40e"
+ }
+}

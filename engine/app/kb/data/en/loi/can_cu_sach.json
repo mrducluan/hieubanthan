@@ -63,5 +63,6 @@
   "ccs.kd.luc_xung": "The hexagram is a Six-Clash hexagram",
   "ccs.kd.luc_hop": "The hexagram is a Six-Harmony hexagram",
   "ccs.kd.tu_ton_the": "The Self line carries Offspring",
-  "ccs.kd.quan_quy_the": "The Self line carries Officer"
+  "ccs.kd.quan_quy_the": "The Self line carries Officer",
+  "ccs.trang": "p. {n}"
 }

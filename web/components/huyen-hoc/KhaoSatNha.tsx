@@ -23,6 +23,7 @@ import { ChuB, useChuPT } from "@/components/huyen-hoc/chu-phong-thuy";
 import { DongNha } from "@/components/phong-thuy/NhaCuaToi";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
+import { D, ketCau } from "@/components/khung/cau";
 import { useDuong } from "@/components/khung/NgonNgu";
 import type { TenHien } from "@/lib/ten-hien";
 
@@ -334,15 +335,16 @@ export function KhaoSatNha({ sinh }: {
 function KetQuaBoCuc({ kq, daTra, onGoiY }: { kq: KetQua; daTra: Set<string>; onGoiY: (ma: string, co: boolean) => void }) {
   const d = kq.da_tinh;
   const giai = Object.fromEntries(kq.dien_giai.vi_tri.map((x) => [x.phong, x]));
-  const { c: t, en, huong, quai, nhom, duNien } = useChuPT();
+  const { c: t, en, huong, quai, nhom, duNien, ban } = useChuPT();
+  const ngoac = (s: string) => (en ? D(" ({0})", s) : ` (${s})`);
   const duong = useDuong();
   return (
     <div className="mt-6 space-y-5" data-testid="ket-qua-bo-cuc">
       <div>
         <p className="eyebrow">{t("ks.da_tinh")}</p>
         <p className="mt-1 text-sm">
-          {d.trach ? <>{t("ks.nha_huong")}<b>{huong(d.huong_nha)}</b>{t("ks.toa", { toa: huong(d.trach.toa) })}<b className="text-gold">{t("ks.trach", { quai: quai(d.trach.quai) })}</b> ({nhom(d.trach.nhom)}). </> : t("ks.chua_huong")}
-          {d.menh_quai && <>{t("ks.gia_chu")}<b className="text-gold">{quai(d.menh_quai.quai)}</b> ({nhom(d.menh_quai.nhom)}){d.cung_nhom != null && <> — {d.cung_nhom ? t("ks.cung_nhom") : t("ks.khac_nhom")}</>}.</>}
+          {d.trach ? <>{t("ks.nha_huong")}<b>{huong(d.huong_nha)}</b>{t("ks.toa", { toa: huong(d.trach.toa) })}<b className="text-gold">{t("ks.trach", { quai: quai(d.trach.quai) })}</b>{ngoac(nhom(d.trach.nhom))}{ketCau("")} </> : t("ks.chua_huong")}
+          {d.menh_quai && <>{t("ks.gia_chu")}<b className="text-gold">{quai(d.menh_quai.quai)}</b>{ngoac(nhom(d.menh_quai.nhom))}{d.cung_nhom != null && <> — {d.cung_nhom ? t("ks.cung_nhom") : t("ks.khac_nhom")}</>}{ketCau("")}</>}
         </p>
         {d.vi_tri.length > 0 && (
           <SoDoNha className="mt-3" tieuDe={t("ks.so_do_td")} huongNha={d.huong_nha}
@@ -414,10 +416,10 @@ function KetQuaBoCuc({ kq, daTra, onGoiY }: { kq: KetQua; daTra: Set<string>; on
               {x.giai_thich && <span className="block text-xs text-fg-faint">{kq.goc_nhin === "doi_song" ? t("ks.sach_xua") : t("ks.doi_song")}: {kq.goc_nhin === "doi_song" ? x.giai_thich.sach_xua : x.giai_thich.doi_song}</span>}
               {x.viec?.length ? (
                 <ul className="mt-1.5 space-y-0.5" data-testid="dau-hieu-viec">
-                  {x.viec.map((v) => <li key={v.lam} className="flex gap-2"><span className="shrink-0 rounded-full border border-line px-2 text-[0.65rem] font-semibold uppercase tracking-wide text-fg-faint">{t(`ks.cp.${v.chi_phi}`)}</span><span className="text-fg-muted">{v.lam}</span></li>)}
+                  {x.viec.map((v) => <li key={v.lam} className="flex gap-2"><span className="h-fit shrink-0 whitespace-nowrap rounded-full border border-line px-2 text-[0.65rem] font-semibold uppercase tracking-wide text-fg-faint">{t(`ks.cp.${v.chi_phi}`)}</span><span className="text-fg-muted">{v.lam}</span></li>)}
                 </ul>
               ) : <span className="text-fg-muted">{t("ks.goi_y", { x: x.goi_y })}</span>}
-              {x.trang?.startsWith("/phong-thuy/") && <a href={duong(x.trang)} className="mt-1 inline-block text-xs text-gold underline decoration-gold/40 underline-offset-2 hover:decoration-gold">{t("ks.doc_ky")}</a>}
+              {!ban && x.trang?.startsWith("/phong-thuy/") && <a href={duong(x.trang)} className="mt-1 inline-block text-xs text-gold underline decoration-gold/40 underline-offset-2 hover:decoration-gold">{t("ks.doc_ky")}</a>}
             </li>
           ))}
           {kq.quy_tac?.map((q) => (

@@ -3,7 +3,7 @@
 // truc_quan.py) từ chính gói bằng chứng của câu trả lời; ở đây CHỈ vẽ theo `kieu`, không tính gì. Kiểu lạ → bỏ qua
 // (engine mới hơn web không làm vỡ trang). Bấm một cột / ô / hướng → hiện câu giải thích ngay dưới hình.
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { D } from "@/components/khung/cau";
+import { D, maHien } from "@/components/khung/cau";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChieuSang } from "@/components/hoi/ChieuSang";
 import { motion, useReducedMotion } from "motion/react";
@@ -329,7 +329,7 @@ function LaBan({ muc }: { muc: Muc[] }) {
                 className="cursor-pointer outline-none [&:focus-visible>path]:stroke-gold">
                 <path d={quat(g)} className={cn(hop ? "fill-jade/35" : "fill-surface", chon === i ? "stroke-gold" : "stroke-bg")} strokeWidth={chon === i ? 2.5 : 2} />
                 <text x={tx} y={ty} textAnchor="middle" dominantBaseline="central"
-                  className={cn("text-[13px] font-semibold", hop ? "fill-fg" : "fill-fg-faint")}>{(en ? TAT_EN : VIET_TAT)[x.huong ?? ""]}</text>
+                  className={cn("text-[13px] font-semibold", hop ? "fill-fg" : "fill-fg-faint")}>{maHien() !== "en" && en ? tenHuong(x.huong) : (en ? TAT_EN : VIET_TAT)[x.huong ?? ""]}</text>
               </g>
             );
           })}

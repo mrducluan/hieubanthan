@@ -3,13 +3,12 @@
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_ZH, duongCum, GOC_ZH, type MaCum } from "@/lib/zh/goc";
 
-const Z = `${GOC_ZH}/ziwei`, B = `${GOC_ZH}/bazi`, L = `${GOC_ZH}/auspicious-dates`, T = `${GOC_ZH}/tarot`, N = `${GOC_ZH}/year-ahead`, K = `${GOC_ZH}/qi-men`, I = `${GOC_ZH}/i-ching`;
+const Z = `${GOC_ZH}/ziwei`, B = `${GOC_ZH}/bazi`, L = `${GOC_ZH}/auspicious-dates`, T = `${GOC_ZH}/tarot`, N = `${GOC_ZH}/year-ahead`, K = `${GOC_ZH}/qi-men`, I = `${GOC_ZH}/i-ching`, P = `${GOC_ZH}/feng-shui`;
 const cum = (c: MaCum) => [duongCum(c), CUM_ZH[c].ten] as const;
 const lien = (c: MaCum, mo_ta: string) => ({ href: duongCum(c), ten: CUM_ZH[c].ten, mo_ta });
 /** Công cụ mới có giao diện tiếng Anh. */
 const EN: [string, string, string, string][] = [
   ["/en/numerology", "生命靈數", "生日與姓名裡的四個核心數字", "than-so"],
-  ["/en/feng-shui", "居家風水", "門、床、爐灶適合朝哪邊", "phong-thuy"],
   ["/en/astrology", "西洋占星", "本命盤、宮位與未來十二個月", "chiem-tinh"], ["/en/face-reading", "面相", "十二宮部位與流年部位", "nhan-tuong"],
 ];
 
@@ -29,13 +28,12 @@ export const TD: TuDien = {
       },
       ben: [
         { ma: "cong_cu", ten: "免費排盤", en: "", muc: [
-          { ma: "tu_vi", duong: Z, ten: "紫微斗數", en: "", icon: "quy_dao" }, { ma: "bat_tu", duong: B, ten: "八字排盤", en: "", icon: "lop" }, { ma: "nam_toi", duong: N, ten: "流年運勢", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "塔羅占卜", en: "", icon: "bai" }, { ma: "kinh_dich", duong: I, ten: "易經占卦", en: "", icon: "lua" }, { ma: "ngay_tot", duong: L, ten: "黃曆擇日", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "奇門遁甲", en: "", icon: "la_ban" }] },
+          { ma: "tu_vi", duong: Z, ten: "紫微斗數", en: "", icon: "quy_dao" }, { ma: "bat_tu", duong: B, ten: "八字排盤", en: "", icon: "lop" }, { ma: "nam_toi", duong: N, ten: "流年運勢", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "塔羅占卜", en: "", icon: "bai" }, { ma: "phong_thuy", duong: P, ten: "居家風水", en: "", icon: "nha" }, { ma: "kinh_dich", duong: I, ten: "易經占卦", en: "", icon: "lua" }, { ma: "ngay_tot", duong: L, ten: "黃曆擇日", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "奇門遁甲", en: "", icon: "la_ban" }] },
         { ma: "kien_thuc", ten: "認識命盤", en: "", muc: [
           { ma: "sao", duong: duongCum("sao"), ten: CUM_ZH.sao.ten, en: "", icon: "sao" }, { ma: "cung", duong: duongCum("cung"), ten: CUM_ZH.cung.ten, en: "", icon: "la_ban" },
           { ma: "thap_than", duong: duongCum("thap_than"), ten: CUM_ZH.thap_than.ten, en: "", icon: "can" }, { ma: "nhat_chu", duong: duongCum("nhat_chu"), ten: CUM_ZH.nhat_chu.ten, en: "", icon: "mat_troi" }] },
         { ma: "tieng_anh", ten: "英文版工具", en: "", muc: [
           { ma: "en_so", duong: "/en/numerology", ten: "生命靈數", en: "", icon: "so" },
-          { ma: "en_phong_thuy", duong: "/en/feng-shui", ten: "居家風水", en: "", icon: "nha" },
           { ma: "en_sao", duong: "/en/astrology", ten: "西洋占星", en: "", icon: "lap_lanh" }, { ma: "en_mat", duong: "/en/face-reading", ten: "面相", en: "", icon: "mat" }] },
       ],
       dem: { sao: 14, cung: 12, thap_than: 10, nhat_chu: 10 },
@@ -43,7 +41,7 @@ export const TD: TuDien = {
         { tru: Z, ma: "tuvi", ten: "紫微斗數", en: "", muc: [{ ma: "cong_cu", duong: Z, nhan: "我的命盤", en: "" }, { ma: "sao", duong: duongCum("sao"), nhan: CUM_ZH.sao.ten, dem: "sao", en: "" }, { ma: "cung", duong: duongCum("cung"), nhan: CUM_ZH.cung.ten, dem: "cung", en: "" }] },
         { tru: B, ma: "battu", ten: "八字", en: "", muc: [{ ma: "cong_cu", duong: B, nhan: "我的八字", en: "" }, { ma: "thap_than", duong: duongCum("thap_than"), nhan: CUM_ZH.thap_than.ten, dem: "thap_than", en: "" }, { ma: "nhat_chu", duong: duongCum("nhat_chu"), nhan: CUM_ZH.nhat_chu.ten, dem: "nhat_chu", en: "" }] },
       ],
-      duong: { "/": GOC_ZH, "/tu-vi": Z, "/bat-tu": B, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/kinh-dich": I, "/chinh-sach-rieng-tu": `${GOC_ZH}/privacy`, "/gioi-thieu": `${GOC_ZH}/about` },
+      duong: { "/": GOC_ZH, "/tu-vi": Z, "/bat-tu": B, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/kinh-dich": I, "/phong-thuy": P, "/chinh-sach-rieng-tu": `${GOC_ZH}/privacy`, "/gioi-thieu": `${GOC_ZH}/about` },
       phu: {},
     },
     menu: [
@@ -51,7 +49,7 @@ export const TD: TuDien = {
       { href: B, ten: "八字", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: B, ten: "免費排盤", mo_ta: "四柱、五行強弱、大運與流年" }, lien("thap_than", "你跟人相處、用錢、守規矩的方式"), lien("nhat_chu", "出生那天的天干，代表你自己")] },
       { href: N, ten: "流年運勢", bieu_tuong: "la_ban", di_dong: true, con: [] },
       { href: T, ten: "塔羅", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: T, ten: "塔羅占卜", mo_ta: "依你的問題抽牌，看該怎麼做" }, { href: I, ten: "易經占卦", mo_ta: "三枚銅錢，卜一卦看眼前的事" }] },
-      { href: L, ten: "黃曆", bieu_tuong: "lich", di_dong: true, con: [{ href: L, ten: "黃曆擇日", mo_ta: "今天宜什麼、忌什麼，哪天適合辦事" }, { href: K, ten: "奇門遁甲", mo_ta: "這個時辰的八個方位，今天辦事的好時辰" }] },
+      { href: L, ten: "黃曆", bieu_tuong: "lich", di_dong: true, con: [{ href: L, ten: "黃曆擇日", mo_ta: "今天宜什麼、忌什麼，哪天適合辦事" }, { href: K, ten: "奇門遁甲", mo_ta: "這個時辰的八個方位，今天辦事的好時辰" }, { href: P, ten: "居家風水", mo_ta: "量大門方向，看床、書桌、廚房怎麼安排" }] },
       { href: "/en", ten: "更多工具", bieu_tuong: "la_ban", di_dong: false, con: EN.map(([href, ten, mo_ta]) => ({ href, ten: `${ten}（英文）`, mo_ta })) },
       { href: `${GOC_ZH}/about`, ten: "關於我們", bieu_tuong: "nguoi", di_dong: false, con: [] },
     ],
@@ -66,7 +64,7 @@ export const TD: TuDien = {
       mienTru: "內容依古籍與參考書整理，供你認識自己、了解傳統文化，不是預言，也不能代替醫師、心理師、律師或理財顧問的意見。Hieuban 編輯部整理。",
       ungHo: "贊助我們（英文頁面）",
       cot: [
-        { ten: "免費排盤", ds: [[Z, "紫微斗數排盤"], [B, "八字排盤"], [N, "流年運勢"], [T, "塔羅占卜"], [I, "易經占卦"], [L, "黃曆擇日"], [K, "奇門遁甲"]] },
+        { ten: "免費排盤", ds: [[Z, "紫微斗數排盤"], [B, "八字排盤"], [N, "流年運勢"], [T, "塔羅占卜"], [I, "易經占卦"], [P, "居家風水"], [L, "黃曆擇日"], [K, "奇門遁甲"]] },
         { ten: "認識命盤", ds: [[...cum("sao")], [...cum("cung")], [...cum("thap_than")], [...cum("nhat_chu")]] },
         { ten: "英文版工具", ds: EN.map(([h, t]) => [h, t]) },
         { ten: "關於", ds: [[`${GOC_ZH}/about`, "關於我們與推算方式"], [`${GOC_ZH}/privacy`, "隱私說明"], ["/en", "English"], ["/", "Tiếng Việt"]] },
@@ -188,6 +186,23 @@ export const TD: TuDien = {
       { hoi: "占卦能預知未來嗎？", dap: "不能。這裡不說事情一定會成或不成，只是換個角度看清眼前的處境，幫你想好下一步。牽涉健康、法律或大筆金錢的事，請務必找專業的人商量。" },
     ],
   },
+  phongThuy: {
+    duong: P, ten: "居家風水", dichVu: "免費居家風水", tieuDe: "免費居家風水：這間房子的坐向適合你嗎？", moTa: "輸入出生日期，用手機量大門方向，就能看出適合你的四個方位、床和書桌朝哪邊、廚房怎麼安排，以及今年哪一邊要保持安靜。全部用白話說明，不推銷任何開運物品。",
+    nhanTren: "八宅 · 玄空飛星 · 免費", h1: "免費居家風水：你家的坐向適合你嗎？", loiDan: "現在住的、正考慮買或租的房子都可以看。只要出生日期和大門方向，就先告訴你適合哪些方位，再說每個房間可以先調整什麼。",
+    traLoi: "居家風水是把房子的坐向、大門、臥室和廚房的位置，跟住的人放在一起看的傳統方法。用出生年和性別算出命卦，就會得到四個較合的方位和四個較弱的方位。方位不合也不必搬家，先從床頭、書桌的朝向調整起就可以。", altHinh: "標示八個方位的風水羅盤圖",
+    gioiThieu: { nho: "風水說明", lon: "這裡怎麼看一間房子", doan: [
+      "先看採光、通風、動線這些眼睛看得到的事，再談方位。人和方位合不合，用八宅來看；房子蓋好的年代和每年變動的氣，用玄空飛星來看。兩種看法不同時，會照實寫出來。",
+      "這裡不推銷符咒或擺飾，建議都從不花錢的事開始寫。你家的方位和平面圖只留在你現在用的裝置上，隨時可以刪除。"],
+      buoc: [["第一步（填資料）。", "輸入出生日期和性別，馬上看到適合你的四個方位。"], ["第二步（量方向）。", "用手機指南針量大門朝哪邊；住公寓大樓，就量主要陽台那一面。"], ["第三步（放房間）。", "選出大門、主臥、廚房、廁所在哪個方位，或在簡單的平面圖上擺好。"], ["第四步（改一件）。", "從最上面的建議挑一件，這個星期就動手試試。"]] },
+    hoi: [
+      { hoi: "公寓大樓的坐向要怎麼看？", dap: "一般以採光、通風最多的那一面當作房子的「向」，多半是客廳陽台那一側；大門朝哪邊，則當作出入口另外看。兩個方向不同時，可以都量一量再比較。" },
+      { hoi: "房子方位跟我不合，一定要搬家嗎？", dap: "不用。房子的坐向很難改，但床頭、書桌、常坐的位置都可以調整。先把每天待最久的地方，轉到適合你的方位。" },
+      { hoi: "夫妻命卦不同，要以誰為主？", dap: "有兩個人都合的方位，就一起用；沒有的話就分開安排。例如床位先照顧比較難睡的那一位，書桌則各自朝自己合的方向。" },
+      { hoi: "用手機指南針量準嗎？", dap: "分辨八個方位夠用了。不過靠近鐵門、電梯、冰箱時指針會偏，請離開兩三步，在不同位置量兩次；差很多的話，再用衛星地圖確認。" },
+      { hoi: "需要買東西來化解嗎？", dap: "這裡不建議花錢買化解物品。古書裡的提醒，大多可以靠開窗通風、把暗處照亮、換個擺法來處理。" },
+      { hoi: "風水真的有用嗎？", dap: "風水沒有經過科學證實。不過裡面有很多跟採光、通風、噪音、動線有關的提醒，很適合拿來重新檢查自己的家。房屋結構或健康問題，請找專業的人確認。" },
+    ],
+  },
   tarot: {
     duong: T, ten: "塔羅占卜", dichVu: "線上塔羅占卜", tieuDe: "免費塔羅占卜：先問問題，再抽 78 張牌", moTa: "寫下你在想的事，系統幫你挑合適的牌陣。自己洗牌、抽牌，看每張牌的牌義和對問題的回答，工作、感情、復合、金錢都能問，免費、免註冊。",
     nhanTren: "偉特塔羅 78 張 · 免費", h1: "免費塔羅占卜：現在想問什麼？", loiDan: "寫下一個煩惱，親手洗牌、抽牌。先告訴你偏向可以還是先別急，再說為什麼，還有這幾天可以試著做的事。",
@@ -230,8 +245,8 @@ export const TD: TuDien = {
       hang: [["命盤推算", "程式照固定規則排盤，同一份資料每次結果都一樣", "不一定真的照規則排，問兩次可能得到兩張不同的盤", 1], ["時區與日光節約時間", "依出生地自動換算，並告訴你調整了多少時間", "多半不會主動問", 1], ["說明的來源", "每段說明事先寫好，古籍引文附書名", "常說不清楚出自哪一本書", 0],
         ["派別不同時", "用哪一種排法寫清楚；補五行的兩種看法並列", "多半只給一個答案，很少提到還有別的算法", 0], ["說話的方式", "長處、該留意的、可以做的都會寫，不嚇人", "看你怎麼問，有時一味說好話", 1], ["你的資料", "不用姓名和帳號，算完就丟", "對話可能被留下來", 1]],
       ket: "老實說：我們也用 AI 幫忙寫和檢查文字，但排盤和規則都是固定的程式，不會讓 AI 自己編。", chuGiai: "Hieuban 與一般 AI 聊天機器人在排命盤時的比較", co: "有", khong: "沒有", tuy: "不一定" },
-    mon: { nho: "免費工具", lon: "從命盤到塔羅，都是中文", moTa: "下面七樣從頭到尾都有完整中文。其他工具目前是英文介面，一樣免費。", nhanEn: "英文",
-      the: [{ kieu: "tu-vi", href: Z, ten: "紫微斗數", mo: "十二宮命盤、大限與流年" }, { kieu: "bat-tu", href: B, ten: "八字", mo: "四柱、五行強弱、十神與大運" }, { kieu: "nam", href: N, ten: "流年運勢", mo: "未來十二個月，哪個月可以使力、哪個月放慢" }, { kieu: "tarot", href: T, ten: "塔羅占卜", mo: "依你的問題抽牌，看該怎麼做" }, { kieu: "kinh-dich", href: I, ten: "易經占卦", mo: "三枚銅錢，卜一卦看眼前的事" }, { kieu: "lich", href: L, ten: "黃曆擇日", mo: "今天宜什麼、忌什麼，哪天適合辦事" }, { kieu: "ky-mon", href: K, ten: "奇門遁甲", mo: "這個時辰的八個方位，今天辦事的好時辰" }, ...EN.slice(0, 2).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
+    mon: { nho: "免費工具", lon: "從命盤到塔羅，都是中文", moTa: "下面八樣從頭到尾都有完整中文。其他工具目前是英文介面，一樣免費。", nhanEn: "英文",
+      the: [{ kieu: "tu-vi", href: Z, ten: "紫微斗數", mo: "十二宮命盤、大限與流年" }, { kieu: "bat-tu", href: B, ten: "八字", mo: "四柱、五行強弱、十神與大運" }, { kieu: "nam", href: N, ten: "流年運勢", mo: "未來十二個月，哪個月可以使力、哪個月放慢" }, { kieu: "tarot", href: T, ten: "塔羅占卜", mo: "依你的問題抽牌，看該怎麼做" }, { kieu: "kinh-dich", href: I, ten: "易經占卦", mo: "三枚銅錢，卜一卦看眼前的事" }, { kieu: "lich", href: L, ten: "黃曆擇日", mo: "今天宜什麼、忌什麼，哪天適合辦事" }, { kieu: "ky-mon", href: K, ten: "奇門遁甲", mo: "這個時辰的八個方位，今天辦事的好時辰" }, { kieu: "phong-thuy", href: P, ten: "居家風水", mo: "大門朝向、床和書桌怎麼擺才適合你" }, ...EN.slice(0, 1).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
     cum: { nho: "認識命盤", lon: "先弄懂這些名詞", moTa: "看命盤時遇到不懂的名詞，來這裡查。每一頁都先說結論，再慢慢解釋。" },
     cachLam: { nho: "我們的做法", lon: "一份解讀是怎麼來的", buoc: [["推算。", "同一套程式排盤，同樣的出生資料永遠得到同樣的結果，每一步都看得到。"], ["查對。", "每顆星、每個十神都有事先寫好的說明，引用古籍的地方附上書名。"], ["組合。", "由固定規則決定哪些段落出現、怎麼排順序。"], ["你來確認。", "每一段都寫長處，也寫該留意的地方。像不像你，只有你知道。"]] },
     hoiNho: "常見問題", hoiLon: "開始之前",

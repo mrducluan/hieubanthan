@@ -1,0 +1,16 @@
+{
+ "_ghi_chu": "BA-6 — phần RIÊNG của ngôn ngữ này cho lời Phong thuỷ (đọc bằng `nap.rieng`): `thay` = thuật ngữ → lời thường ở chữ hiển thị (căn cứ giữ thuật ngữ); `cuc` = vế đầu đã nói ở câu trước thì cắt; `sao_cat` = chữ ngay sau tên sao trong câu `chu_y_kb.sao`; `cua_chinh` = cụm chỉ phía cửa chính trong câu ấy.",
+ "thay": [
+  [
+   "9운\\(2024~2043년\\)",
+   "2024~2043년"
+  ],
+  [
+   "(?<![\\d~])9운(?=[에은는의을이])",
+   "2024~2043년"
+  ]
+ ],
+ "cuc": "^당운의 산성과 향성이 모두 향 쪽에 모였어요\\. ",
+ "sao_cat": "이 현관",
+ "cua_chinh": "현관 쪽"
+}

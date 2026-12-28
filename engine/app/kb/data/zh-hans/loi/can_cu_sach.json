@@ -63,5 +63,6 @@
  "ccs.kd.luc_xung": "这一卦是六冲卦",
  "ccs.kd.luc_hop": "这一卦是六合卦",
  "ccs.kd.tu_ton_the": "子孙持世",
- "ccs.kd.quan_quy_the": "官鬼持世"
+ "ccs.kd.quan_quy_the": "官鬼持世",
+ "ccs.trang": "第 {n} 页"
 }

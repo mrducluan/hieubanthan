@@ -3,6 +3,7 @@
 // Công tắc lịch MỚI (Dương Công kỵ) nhớ trên máy và đi theo header `x-duong-cong` ở MỌI lượt gọi /api/* cùng site
 // (`kemNgonNgu` gắn, proxy chuyển tiếp) — engine kiểm, lạ → 422. Mặc định không gửi gì → kết quả y như cũ.
 "use client";
+import { maPhu } from "@/lib/phu-hien";
 import { useEffect, useState } from "react";
 
 export type DuongCong = "lich_viet" | "hiep_ky";
@@ -56,10 +57,10 @@ export interface SoTruongPhai { nguyen_tac: string[]; mon: string[]; diem: DiemP
 const _so = new Map<string, Promise<SoTruongPhai | null>>();
 
 export function laySoTruongPhai(en = false): Promise<SoTruongPhai | null> {
-  const k = en ? "en" : "vi";
+  const k = en ? maPhu() || "en" : "vi";      // ba bản Hán / Hàn: mã của trang, không phải bản Anh
   let p = _so.get(k);
   if (!p) {
-    p = fetch(`/api/truong-phai${en ? "?ngon_ngu=en" : ""}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    p = fetch(`/api/truong-phai${en ? `?ngon_ngu=${k}` : ""}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     _so.set(k, p);
   }
   return p;

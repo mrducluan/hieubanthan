@@ -1,0 +1,100 @@
+{
+ "chuong": {
+  "ban_hop_huong": {
+   "tieu_de": "fd3bcd444e2656",
+   "cau_hoi": "762059765d1f47"
+  },
+  "ngoi_nha_voi_ban": {
+   "tieu_de": "1ed0a25de7647c",
+   "cau_hoi": "2913d4e7df1e22"
+  },
+  "tung_phong": {
+   "tieu_de": "c8edb37cc460f8",
+   "cau_hoi": "f4d7b0674824e8"
+  },
+  "nam_nay": {
+   "tieu_de": "e278d7e8cc03e7",
+   "cau_hoi": "d61381410e40b1"
+  },
+  "viec_nen_lam": {
+   "tieu_de": "7ef4f7e1b0fa1a",
+   "cau_hoi": "bba93b8815ac44"
+  }
+ },
+ "muc": {
+  "thuan": {
+   "nhan": "00f61d3b654313"
+  },
+  "can_bang": {
+   "nhan": "41b3b12a654750"
+  },
+  "can_chu_dong": {
+   "nhan": "d7be935f0153bd"
+  }
+ },
+ "nhom": {
+  "Đông tứ mệnh": "e04d0c030c93e3",
+  "Tây tứ mệnh": "27ea02bce0182c"
+ },
+ "du_nien_doi_thuong": {
+  "Sinh Khí": {
+   "mot_cau": "7d76897ac8f36b",
+   "dung": "0a4619c8eedd73"
+  },
+  "Thiên Y": {
+   "mot_cau": "e7cd6b05accbbe",
+   "dung": "ff1675cebb7397"
+  },
+  "Diên Niên": {
+   "mot_cau": "60a5e1e342a705",
+   "dung": "47dc1b7d27caab"
+  },
+  "Phục Vị": {
+   "mot_cau": "b41258895f9382",
+   "dung": "7b3bc95957f99e"
+  },
+  "Hoạ Hại": {
+   "mot_cau": "05bdaa1bb99185",
+   "dung": "aed6f07162856d"
+  },
+  "Lục Sát": {
+   "mot_cau": "5633bd3a8bbe63",
+   "dung": "e7ad320e8a480f"
+  },
+  "Ngũ Quỷ": {
+   "mot_cau": "130d9415b7a6de",
+   "dung": "ab8cb1a87cffd6"
+  },
+  "Tuyệt Mệnh": {
+   "mot_cau": "6627a43d13327e",
+   "dung": "822620f1ccc588"
+  }
+ },
+ "vai": {
+  "chu": "462c0f3aa0c771",
+  "vo": "1b3f64ee55c4fa",
+  "chong": "e6edc217142646",
+  "cha_me": "04c6f89f37042c",
+  "khac": "92f29b909baff1",
+  "con": "1143da2b5f8874"
+ },
+ "mau": {
+  "can_sinh": "f44b968addd51b",
+  "can_huong": "c4d086eca8e9ab",
+  "can_bo_cuc": "a35f76d5ef22a5",
+  "can_nam_xay": "96d64b1da92f83",
+  "hinh_the_truoc": "8acd6e645a6c6d",
+  "khac_nhom": "03bf897775b131",
+  "cung_nhom": "d79a890cf2f3b9",
+  "ban_cong": "4718c228e8c71a",
+  "ket": "6d4bfe195291df",
+  "khong_vat_pham": "ce8acd840bcd59"
+ },
+ "thang_sao": {
+  "y": {
+   "thuan": "d6e1f552b840d0",
+   "can_bang": "f5558d24bdb776",
+   "can_chu_dong": "4f49c35982ea6a"
+  }
+ }
+}

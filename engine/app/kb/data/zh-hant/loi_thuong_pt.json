@@ -1,0 +1,20 @@
+{
+ "_ghi_chu": "BA-6 — phần RIÊNG của ngôn ngữ này cho lời Phong thuỷ (đọc bằng `nap.rieng`): `thay` = thuật ngữ → lời thường ở chữ hiển thị (căn cứ giữ thuật ngữ); `cuc` = vế đầu đã nói ở câu trước thì cắt; `sao_cat` = chữ ngay sau tên sao trong câu `chu_y_kb.sao`; `cua_chinh` = cụm chỉ phía cửa chính trong câu ấy.",
+ "thay": [
+  [
+   "九運裡",
+   "2024–2043 年間"
+  ],
+  [
+   "九運",
+   "2024–2043 年間"
+  ],
+  [
+   "古書把山星[一二三四五六七八九]([和跟])",
+   "古書把這一方\\1"
+  ]
+ ],
+ "cuc": "^山、向兩顆旺星都到向方。",
+ "sao_cat": "飛到",
+ "cua_chinh": "大門這一方"
+}
