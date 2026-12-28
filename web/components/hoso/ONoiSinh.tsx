@@ -12,10 +12,12 @@ import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { cacVungIana, nhanUtc, vungMay } from "@/lib/mui-gio";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { ghi } from "@/lib/do-luong";
+import { maHien } from "@/components/khung/cau";
+import { localeCua } from "@/lib/dinh-dang";
 
 /** Một nơi engine trả (`/v1/dia-ly/tim`, `/v1/dia-ly/noi/{mã}`). */
 export interface NoiSinh {
-  ma: string; ten: string; nuoc: string; phu: string; vi_do: number | null; kinh_do: number | null; zone: string;
+  ma: string; ten: string; nuoc: string; phu: string; bang?: string | null; ten_nuoc_en?: string; vi_do: number | null; kinh_do: number | null; zone: string;
   utc_chuan?: number; canh_bao_mat_troi?: boolean; nam_ban_cau_kha_dung?: boolean;
 }
 
@@ -29,8 +31,16 @@ export function nhanToaDo(vi: number | null, kinh: number | null, en: boolean): 
   return `${so(vi)}°${vi >= 0 ? b : n} ${so(kinh)}°${kinh >= 0 ? d : t}`;
 }
 
+/** Tên nước theo tiếng của trang ở ba bản Hán / Hàn (engine chỉ có tên Việt và Anh); bang chỉ giữ khi khác tên nước và tên thành phố. */
+function phuBan(n: NoiSinh): string {
+  const ma = maHien();
+  if (ma === "vi" || ma === "en" || !/^[A-Z]{2}$/.test(n.nuoc)) return n.phu;
+  const nuoc = new Intl.DisplayNames([localeCua(ma)], { type: "region" }).of(n.nuoc) ?? n.phu;
+  return [n.bang && n.bang !== n.ten && n.bang !== n.ten_nuoc_en ? n.bang : "", nuoc].filter(Boolean).join(", ");
+}
+
 export function dongPhu(n: NoiSinh, en: boolean): string {
-  return [n.phu, nhanToaDo(n.vi_do, n.kinh_do, en), n.utc_chuan != null ? nhanUtc(n.utc_chuan) : ""].filter(Boolean).join(" · ");
+  return [phuBan(n), nhanToaDo(n.vi_do, n.kinh_do, en), n.utc_chuan != null ? nhanUtc(n.utc_chuan) : ""].filter(Boolean).join(" · ");
 }
 
 export function ONoiSinh({ id, giaTri, doi, onNoi }: {

@@ -11,23 +11,48 @@
   "chieu_tuong_tac": {
     "mat_troi_mat_trang": {
       "ten": "Daily Rhythm & Basic Emotional Understanding (Sun – Moon)",
-      "goi_y": "The upside: you can learn each other's rhythm if you pay attention to it. Watch for: different ways of resting and recharging can look like indifference — respect each person's downtime after work."
+      "goi_y": "The upside: you can learn each other's rhythm if you pay attention to it. Watch for: different ways of resting and recharging can look like indifference — respect each person's downtime after work.",
+      "theo_goc": {
+        "thuan_nhip": "Here the two of you find a rhythm easily: when one is worn out, the other usually notices. Keep one evening a week just for being together.",
+        "co_xat_truong_thanh": "Here your rhythms can clash: one wants to talk right away, the other needs quiet. Agree ahead of time when to talk and when to let each other rest.",
+        "hoi_tu": "Here you touch each other very closely and can easily see yourself in the other person. Ask what they want instead of assuming it matches."
+      }
     },
     "kim_tinh_hoa_tinh": {
       "ten": "Attraction & How You Show Affection (Venus – Mars)",
-      "goi_y": "The upside: attraction, and a wish to do good things for each other. Watch for: each shows care differently, and guessing leads to disappointment — say clearly what you value."
+      "goi_y": "The upside: attraction, and a wish to do good things for each other. Watch for: each shows care differently, and guessing leads to disappointment — say clearly what you value.",
+      "theo_goc": {
+        "thuan_nhip": "Here your ways of showing care meet easily: what one does, the other enjoys. Say so out loud, so they know it landed.",
+        "co_xat_truong_thanh": "Here there is pull, and also bruised pride: one likes it direct, the other likes it slow. When something bothers you, say what you want rather than what they did wrong.",
+        "hoi_tu": "Here the pull between you is strong and things can move fast. Slow down a beat before promising anything big."
+      }
     },
     "thuy_tinh_giao_tiep": {
       "ten": "Communication & Handling Shared Tasks (Mercury)",
-      "goi_y": "The upside: talking things through can produce good ideas. Watch for: the same word means different things to each of you — when it matters, sum up the other's point before replying."
+      "goi_y": "The upside: talking things through can produce good ideas. Watch for: the same word means different things to each of you — when it matters, sum up the other's point before replying.",
+      "theo_goc": {
+        "thuan_nhip": "Here you understand each other quickly and good ideas come fast. Write down what you settled so it isn't lost in the fun.",
+        "co_xat_truong_thanh": "Here it is easy to misread each other, especially by text. For anything important, call or meet, then repeat it back in one line.",
+        "hoi_tu": "Here your minds sit very close together and often land on the same idea. For big decisions, ask someone else too, so you don't miss another angle."
+      }
     },
     "tho_tinh_cam_ket": {
       "ten": "Long-Term Responsibility & Staying Power (Saturn)",
-      "goi_y": "The upside: staying power and a shared sense of responsibility. Watch for: worry turning into pressure — split tasks clearly and commit to what is realistic."
+      "goi_y": "The upside: staying power and a shared sense of responsibility. Watch for: worry turning into pressure — split tasks clearly and commit to what is realistic.",
+      "theo_goc": {
+        "thuan_nhip": "Here you can lean on each other for the long run: one keeps their word, the other feels safe. Make one small plan together for the year.",
+        "co_xat_truong_thanh": "Here one of you may feel nagged or held back. Put the tasks on paper, and let whoever owns a part decide how to do it.",
+        "hoi_tu": "Here responsibility between you weighs quite a lot, and one person may carry more. Check once a month whether the load is fairly shared."
+      }
     },
     "asc_an_tuong_dau": {
       "ten": "Social Style & Working with Others (Ascendant)",
-      "goi_y": "The upside: your styles complement each other when you appear together or host others. Watch for: different first impressions can let one overshadow the other — agree on who does what before you meet people."
+      "goi_y": "The upside: your styles complement each other when you appear together or host others. Watch for: different first impressions can let one overshadow the other — agree on who does what before you meet people.",
+      "theo_goc": {
+        "thuan_nhip": "Here you feel at ease with each other from the start and look in tune together. You suit hosting guests or settling into a new place side by side.",
+        "co_xat_truong_thanh": "Here your styles of showing up differ: one is quick, the other careful. Before meeting others, agree who speaks first.",
+        "hoi_tu": "Here one of you leaves a very strong impression on the other. Give it a few more meetings before drawing conclusions."
+      }
     }
   },
   "composite": {

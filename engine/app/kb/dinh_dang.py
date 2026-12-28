@@ -90,6 +90,11 @@ def so_thang_am(m: int):
     return a["thang"][int(m) - 1].removesuffix("月") if a.get("thang") else m
 
 
+def hai_cham() -> str:
+    """Dấu mở lời giải thích: ": " · "：" (tiếng Hoa toàn góc, không khoảng trắng)."""
+    return ngon_ngu.so().get("hai_cham", ": ")
+
+
 def noi_ve(ve: list[str]) -> str:
     """Nối các VẾ câu đã có dấu phẩy bên trong: "A; B" · "A and B"."""
     return ngon_ngu.so()["noi_ve"].join(ve)

@@ -16,5 +16,8 @@ export function D(cau: string, ...thay: (string | number | null | undefined)[]):
   return thay.length ? s.replace(/\{(\d)\}/g, (m, i) => (thay[Number(i)] === undefined ? m : String(thay[Number(i)] ?? ""))) : s;
 }
 
+/** Kê ngang các mục ngắn: "A, B" · "A、B" (tiếng Hoa). */
+export const keNgang = (ds: string[]): string => ds.join(maHien().startsWith("zh") ? "、" : ", ");
+
 /** Câu + dấu chấm cuối theo lối viết của ngôn ngữ ("。" ở tiếng Hoa); câu đã có dấu kết thì giữ nguyên. */
 export const ketCau = (s: string): string => (/[.!?。！？]$/.test(s.trim()) ? s : s + D("."));

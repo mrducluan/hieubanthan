@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from app import ngon_ngu
 from app.calc import chiem_tinh_noi_bat as cnb  # noqa: F401  (chiem_tinh dùng lại)
-from app.kb import nap
+from app.kb import dinh_dang, nap
+from app.kb.loi import cau
 from app.luangiai import chiem_tinh_cap_goc
 
 TOI_DA = 6
@@ -81,7 +82,7 @@ def doc(natal: dict, kb_ht: dict, kb_nha: dict, kb_gc: dict) -> dict:
             o_nha = k["o_nha_ngan"].format(nha=cs["nha"])
         else:
             o_nha = k["o_nha"].format(nha=cs["nha"], linh_vuc=kb_nha["nha"][str(cs["nha"])]["linh_vuc"])
-        ten_ds = ", ".join(_ten_ht(m, kb_ht) for m in cs["hanh_tinh"])
+        ten_ds = dinh_dang.ke(_ten_ht(m, kb_ht) for m in cs["hanh_tinh"])
         so = len(cs["hanh_tinh"])
         ds.append(_muc("cum_sao", k["tieu_de"].format(cung=ten_c),
                        k["loi"].format(so=so, ds=ten_ds, cung=ten_c, o_nha=o_nha, y=o["y"]), o["viec"],
@@ -137,7 +138,7 @@ def doc(natal: dict, kb_ht: dict, kb_nha: dict, kb_gc: dict) -> dict:
         pg = pg_kb[hm["pham_gia"]]["ten"]
         f = {"ht": ht, "cung": cung[hm["cung"]]["ten"], "pg": pg}
         o_nha = k["o_nha"].format(nha=hm["nha"]) if hm["nha"] else ""
-        nha = f", nhà {hm['nha']}" if hm["nha"] and ngon_ngu.la_viet() else (f", house {hm['nha']}" if hm["nha"] else "")
+        nha = f", nhà {hm['nha']}" if hm["nha"] and ngon_ngu.la_viet() else (cau(", house {n}").format(n=hm["nha"]) if hm["nha"] else "")
         ds.append(_muc("hanh_tinh_manh", k["tieu_de"].format(ht=ht),
                        k["loi"].format(**f, o_nha=o_nha, vai=kb_ht["hanh_tinh"][hm["ma"]]["vai_tro"]),
                        k["viec"], k["can_cu"].format(**f, nha=nha), [hm["ma"]], hm["ma"], y=k.get("nen_de_y")))

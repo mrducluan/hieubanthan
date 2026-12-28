@@ -12,6 +12,7 @@ Tuân thủ nghiêm ngặt:
 from __future__ import annotations
 
 import datetime as dt
+import json
 
 from app import config, ngon_ngu
 from app.calc import (
@@ -23,6 +24,7 @@ from app.calc import (
     tuvi_an_sao as az,
 )
 from app.kb import dinh_dang, nap, ten as _tn
+from app.kb.loi import cau
 from app.luangiai import chiem_tinh_cap_goc, chiem_tinh_noi_bat
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
@@ -46,6 +48,13 @@ def _kb_ht_nha() -> dict:
 
 def _kb_tr() -> dict:
     return nap.doc("chiem_tinh_transit_kb.json")
+
+
+@ngon_ngu.lru(maxsize=8)
+def _co_loi_transit() -> bool:
+    """Ngôn ngữ này đã có kho 724 mục vận hạn chưa. Chưa có thì không trả lời riêng (bản phủ thiếu mục sẽ rơi về chữ Việt); web dùng lời chung của góc chiếu."""
+    nn = ngon_ngu.hien_tai()
+    return nn == ngon_ngu.MAC_DINH or bool(json.loads(nap.duong("chiem_tinh_transit_kb.json", nn).read_text(encoding="utf-8")).get("goc_chieu"))
 
 
 def _vong_tuoi(transit: dict, kb_vh: dict, kb_nha: dict) -> dict | None:
@@ -112,6 +121,8 @@ def _dau_vao_dong(ngay_sinh: dt.date, gio_sinh: str, gioi_tinh: str, noi_sinh: s
         return None
     else:
         kw = {"vung": Region.SOUTH if vung_vn == "south" else Region.NORTH}
+    if ngon_ngu.do_sang_trung():      # BA-10: ba bản Hoa / Hàn mặc định xem Tử vi theo lịch + Hoả Linh phái Trung → cầu nối phải nói về ĐÚNG lá số ấy
+        kw |= {"lich": "trung", "hoa_linh": "trung"}
     try:
         return _DauVao(TuanTrietInput(birth_date=ngay_sinh, birth_time=gio_sinh, gender=gioi_tinh, **kw))
     except HTTPException:
@@ -219,7 +230,7 @@ def _qua_nha(natal: dict, transit: dict) -> list[dict]:
     for ma in ctt.HANH_TINH_NGOAI:
         so = ctl.nha_cua_kinh_do(transit["thien_the_transit"][ma]["kinh_do"], dinh)
         ra.append({"hanh_tinh": ma, "ten": _kb_ht()["hanh_tinh"][ma]["ten"], "nha": so,
-                   "nha_ngan": nha_ngan.get(str(so)), "doc": kb["nha"].get(f"{ma}:{so}")})
+                   "nha_ngan": nha_ngan.get(str(so)), "doc": kb["nha"].get(f"{ma}:{so}") if _co_loi_transit() else None})
     return ra
 
 
@@ -527,7 +538,7 @@ def doc_ban_do_chiem_tinh(
                 # CT-NB đợt 3: vào / ra sai số + các lần chạm đúng (giờ VN); None khi không xác định được.
                 "khung": ctt.khung_thoi_gian_transit(natal, t["transit"], t["loai"], t["natal"], hn),
                 # Lời riêng của đúng góc transit (kho viết lại 724 mục); thiếu mục thì None, web dùng `cach_doc`.
-                "doc": _kb_tr()["goc_chieu"].get(f"{t['transit']}:{t['loai']}:{t['natal']}"),
+                "doc": _kb_tr()["goc_chieu"].get(f"{t['transit']}:{t['loai']}:{t['natal']}") if _co_loi_transit() else None,
             }
             for t in _xep_transit(transit["goc_chieu_transit"][:12], natal)
         ],
@@ -635,7 +646,7 @@ def doc_hop_doi_synastry(
             raise ValueError(
                 "Cả hai người cần đủ 16 tuổi trở lên."
                 if ngon_ngu.la_viet()
-                else "Both people must be at least 16 years old."
+                else cau("Both people must be at least 16 years old.")
             )
 
     kb_ht = _kb_ht()
@@ -668,10 +679,14 @@ def doc_hop_doi_synastry(
 
     cac_chieu = []
     for ma_c, meta_c in kb_hd["chieu_tuong_tac"].items():
+        if ma_c == "asc_an_tuong_dau" and not (na.get("truc") or nb.get("truc")):      # không ai có giờ sinh thì không có Cung Mọc để nói
+            continue
+        sat = min(chieu_da_co.get(ma_c, []), key=lambda g: g["sai_so"], default=None)
         cac_chieu.append({
             "ma": ma_c,
             "ten": meta_c["ten"],
             "goi_y_ung_xu": meta_c["goi_y"],
+            "theo_goc": meta_c["theo_goc"][sat["tinh_chat"]] if sat else None,      # lời riêng theo góc SÁT NHẤT của chính cặp này
             "goc_chieu": chieu_da_co.get(ma_c, [])[:4],
         })
 

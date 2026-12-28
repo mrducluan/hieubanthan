@@ -13,7 +13,7 @@ async function chuLa(page: Page): Promise<string[]> {
   const s = await page.evaluate(() => {
     const ds: string[] = [document.title];
     for (const e of document.querySelectorAll("body *")) {
-      if (e.closest("script,style,noscript,[lang=en],[lang=vi],[data-nextjs-toast]")) continue;
+      if (e.closest("script,style,noscript,[lang=en],[lang=vi],optgroup,[data-nextjs-toast]")) continue;
       for (const a of ["aria-label", "title", "alt", "placeholder"]) {
         // Tên quốc tế của lá bài trong ngoặc ở alt ảnh ("權杖七 (Seven of Wands)") là chủ ý, như bản Việt — chỉ bỏ đúng phần ngoặc ấy.
         const v = a === "alt" && e.closest("[data-mat-truoc]") ? e.getAttribute(a)?.replace(/ \([A-Z][A-Za-z ]+\)/, "") : e.getAttribute(a);
@@ -160,8 +160,8 @@ test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bả
 
 test("link sang bản ngôn ngữ khác tải lại trang: khung đổi theo ngôn ngữ mới", async ({ page }) => {
   await page.goto("/ko");
-  await page.locator('main a[href="/en/astrology"]').first().click();
-  await page.waitForURL((u) => u.pathname === "/en/astrology");
+  await page.getByTestId("chan-trang").locator('a[href="/en"]').first().click();
+  await page.waitForURL((u) => u.pathname === "/en");
   await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
   await expect(page.getByTestId("chan-trang")).not.toContainText("무료");
 });
@@ -347,4 +347,42 @@ for (const [duong, ten, latinh, cau, nguy] of [["/ko/subihak", "김민지", "KIM
     await hoi.fill(nguy);
     await hoi.press("Enter");
     await expect(page.locator("main")).toContainText(duong.startsWith("/ko") ? "109" : duong.startsWith("/zh-hant") ? "1925" : "1767", { timeout: 20_000 });
+  });
+
+for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "Seoul", "사주"], ["/zh-hant/astrology", "Taipei", "八字"], ["/zh-hans/astrology", "Kuala Lumpur", "八字"]] as const)
+  test(`BA-10: ${duong} — lập bản đồ sao, đặt cạnh Bát tự – Tử vi, soi hai người đều là chữ của bản`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(duong);
+    const form = page.getByTestId("ct-form");
+    await expect(form).toBeVisible({ timeout: 20_000 });
+    const chonNoi = async (o: import("@playwright/test").Locator) => {
+      await o.fill(thanhPho);
+      await page.locator("[role=listbox] [role=option]").first().click();
+    };
+    const soat = async (cho: string) => {
+      for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+      // AC / MC là ký hiệu quốc tế; ô tìm thành phố nhận tên tiếng Anh.
+      expect((await chuLa(page)).filter((x) => !new RegExp(`${thanhPho}|\\b(AC|MC)\\b`).test(x)), `${duong} ${cho}`).toEqual([]);
+      expect(await tran(page), `${duong} ${cho}`).toBeLessThanOrEqual(0);
+    };
+    await page.getByTestId("ct-ngay-sinh").fill("1992-09-14");
+    await page.getByTestId("ct-gio-sinh").fill("08:00");
+    await chonNoi(form.locator("input[role=combobox]"));
+    await page.getByTestId("ct-nut-lap").click();
+    await expect(page.getByTestId("ct-ket-qua-ban-do")).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByTestId("ct-qua-nha")).toBeVisible();      // chưa có kho vận hạn vẫn nêu dữ kiện, không để thẻ trống
+    await page.waitForLoadState("networkidle");
+    await soat("bản đồ");
+    await page.getByTestId("tab-ct-cau-noi").click();
+    await expect(page.locator("main")).toContainText(cauTab);
+    await page.waitForLoadState("networkidle");
+    await soat("cầu nối");
+    await page.getByTestId("tab-ct-hop-doi").click();
+    await page.locator("main input[type=date]").last().fill("1985-02-03");
+    await chonNoi(page.locator("main input[role=combobox]").last());
+    await page.getByTestId("syn-dong-y").check();
+    await page.locator("main form").last().locator("button[type=submit]").click();
+    await expect(page.getByTestId("ban-do-sao-svg").last()).toBeVisible({ timeout: 20_000 });
+    await soat("hai người");
   });

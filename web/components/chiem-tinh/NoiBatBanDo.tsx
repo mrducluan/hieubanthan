@@ -1,4 +1,5 @@
 "use client";
+import { D } from "@/components/khung/cau";
 import { HaiVe, ViecLam } from "./KhungTransit";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 
@@ -48,12 +49,12 @@ export function NoiBatBanDo({ nb, en, onChon }: { nb?: NoiBat | null; en: boolea
               <ViecLam chu={m.viec} en={en} />
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <details className="text-sm text-fg-muted">
-                  <summary className="cursor-pointer select-none py-1 hover:text-fg">{en ? "Why we say this" : "Vì sao nói vậy"}</summary>
+                  <summary className="cursor-pointer select-none py-1 hover:text-fg">{en ? D("Why we say this") : "Vì sao nói vậy"}</summary>
                   <p className="mt-1 leading-relaxed">{m.can_cu}</p>
                 </details>
                 {ht && onChon && (
                   <button type="button" onClick={() => onChon(ht)} className="vung-cham py-1 text-sm text-gold hover:underline">
-                    {en ? "See on the chart" : "Xem trên bản đồ"}
+                    {en ? D("See on the chart") : "Xem trên bản đồ"}
                   </button>
                 )}
               </div>

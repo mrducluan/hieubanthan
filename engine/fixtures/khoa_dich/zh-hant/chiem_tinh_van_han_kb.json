@@ -1,0 +1,153 @@
+{
+ "saturn_return": {
+  "lan_1_29_tuoi": {
+   "ten": "cecbb2d83c2af5",
+   "y_nghia": "1da9a29cf956b7",
+   "viec_nen_lam": [
+    "176e63d151f2de",
+    "a7b32e93d53f1c"
+   ]
+  },
+  "lan_2_58_tuoi": {
+   "ten": "d33f99a5a1b788",
+   "y_nghia": "7482c8fee986f8",
+   "viec_nen_lam": [
+    "e31b073c796d72",
+    "5a12f65c18923f"
+   ]
+  },
+  "ngoai_chu_ky": {
+   "ten": "bf43739ef02e4b",
+   "y_nghia": "dcc2fa3197b3e5",
+   "viec_nen_lam": [
+    "005630130ee3b2"
+   ]
+  },
+  "da_qua": {
+   "ten": "224462f875b586",
+   "y_nghia": "3b531913a09c4b",
+   "viec_nen_lam": [
+    "70b8c32ab76f00"
+   ]
+  }
+ },
+ "jupiter_return": {
+  "dang_trong": "7e5fb237de277a",
+  "binh_thuong": "de0076b13f475f"
+ },
+ "solar_return": {
+  "giai_thich": "d176026227fcdc",
+  "cach_tinh": "43a287e71075a3",
+  "nha": {
+   "1": {
+    "chu_de": "f895868c549f41",
+    "diem_sang": "f775dcbb4fc7cd",
+    "nen_de_y": "c2343867c8abef",
+    "viec": "0d3b05034654c0"
+   },
+   "2": {
+    "chu_de": "6f56f943336d3e",
+    "diem_sang": "1718d835426f39",
+    "nen_de_y": "18567f7ef868cc",
+    "viec": "b19c8c120742d5",
+    "ranh_gioi": "309b6882018257"
+   },
+   "3": {
+    "chu_de": "8dc1e32268f0c9",
+    "diem_sang": "a3c14eb0d8d0f4",
+    "nen_de_y": "f9cf9900037d7e",
+    "viec": "60f1efbf98a8d8"
+   },
+   "4": {
+    "chu_de": "90c5a96235df74",
+    "diem_sang": "860a35ddf5a41b",
+    "nen_de_y": "b00ca705e01a90",
+    "viec": "3973c0e1c5da73"
+   },
+   "5": {
+    "chu_de": "1e7ef992cde174",
+    "diem_sang": "7265537efc217a",
+    "nen_de_y": "92dd5faa282b6e",
+    "viec": "98a657c08e4662"
+   },
+   "6": {
+    "chu_de": "9447f975289694",
+    "diem_sang": "c57ca4d2827e47",
+    "nen_de_y": "f7dbacc060d2dc",
+    "viec": "780b88d372362a",
+    "ranh_gioi": "bf3bd019b86af1"
+   },
+   "7": {
+    "chu_de": "0e93837e68d6d2",
+    "diem_sang": "38c89887432ff7",
+    "nen_de_y": "2ffe685f6b0223",
+    "viec": "c6124573368d13"
+   },
+   "8": {
+    "chu_de": "7b4161f5f0d336",
+    "diem_sang": "1c04600bbf5404",
+    "nen_de_y": "83004088e038a7",
+    "viec": "ed951e9f484cda",
+    "ranh_gioi": "36eb53c44519db"
+   },
+   "9": {
+    "chu_de": "8b16e83e580288",
+    "diem_sang": "f0f6d6f0766cf8",
+    "nen_de_y": "85f220c9b8e4d8",
+    "viec": "43c9bf658c545e"
+   },
+   "10": {
+    "chu_de": "35cc5100a8772f",
+    "diem_sang": "67dce54bc4bdbe",
+    "nen_de_y": "33255b6b8d0a7d",
+    "viec": "e7b2c3645685fb"
+   },
+   "11": {
+    "chu_de": "ecef54dd3b9eef",
+    "diem_sang": "47533062610fc2",
+    "nen_de_y": "baf177031f499d",
+    "viec": "a8860bc37bd9b8"
+   },
+   "12": {
+    "chu_de": "6d89243f0828b2",
+    "diem_sang": "498f7fe5f8fe7e",
+    "nen_de_y": "de5e22210d0612",
+    "viec": "b698ffe95fbc91"
+   }
+  }
+ },
+ "moc_chu_ky_doi": {
+  "jupiter_1": {
+   "ten": "654331a6fa8e7f",
+   "y_nghia": "8557321dc98586"
+  },
+  "jupiter_2": {
+   "ten": "c02ce36438e508",
+   "y_nghia": "a1a5ec40382aab"
+  },
+  "saturn_1": {
+   "ten": "904516e97232b8",
+   "y_nghia": "06fb742ed856b2"
+  },
+  "jupiter_3": {
+   "ten": "6562b4c2217c81",
+   "y_nghia": "eb5ba9d43ecb42"
+  },
+  "uranus_doi_xung": {
+   "ten": "223be9799bda52",
+   "y_nghia": "41c395e3e4283c"
+  },
+  "jupiter_4": {
+   "ten": "a6eabcc6ad988f",
+   "y_nghia": "90910238e5194b"
+  },
+  "chiron_hoi_quy": {
+   "ten": "e8009c9128f98e",
+   "y_nghia": "b4cb53e97cd21a"
+  },
+  "saturn_2": {
+   "ten": "072104c7fd1443",
+   "y_nghia": "738619af52d784"
+  }
+ }
+}

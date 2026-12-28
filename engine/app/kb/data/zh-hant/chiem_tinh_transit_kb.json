@@ -1,0 +1,25 @@
+{
+ "_trang_thai": "bien_tap",
+ "doc_them": {
+  "giai_doan": {
+   "sap_cham": "這個相位正在靠近，大約再過 {so_ngay} 天就會準確形成（{ngay_cham}）。趁現在看出什麼事正慢慢浮上來，先做準備，不必等它到了才忙著應付。",
+   "dang_cham": "這個相位正準確形成（{ngay_cham}）。它說的事，多半在前後幾個星期最清楚，現在適合正面看它，決定怎麼做。",
+   "giua": "行星先逆行、再順行，所以這一輪會準確形成 {so_lan} 次。你已經過了第 {da_qua} 次（{ngay_qua}），下一次在 {ngay_toi}。第一次多半讓問題浮上來，中間用來重新檢查，最後一次敲定做法。",
+   "tach_ra": "這個相位最後一次準確形成是在 {ngay_qua}，現在正慢慢分開，影響大約持續到 {den_ngay}。適合把學到的收攏起來，變成每天的習慣。",
+   "ap_sat": "行星靠得很近就掉頭了，這一輪沒有準確形成相位。它說的事存在，但比較輕，留意就夠了，不需要大改變。",
+   "giua_2": "行星先逆行、再順行，所以這一輪會準確形成兩次。你已經過了第一次（{ngay_qua}），下一次在 {ngay_toi}。第一次多半讓問題浮上來，第二次用來敲定做法。"
+  },
+  "noi_dien_ra": {
+   "khac": "這件事經過「{nha_transit}」（第 {so_transit} 宮），碰到「{nha_goc}」（第 {so_goc} 宮，本命星盤裡{ten_natal}的位置）。前一方面有動靜，後一方面多半也會跟著變。",
+   "cung": "這件事集中在同一方面：「{nha_transit}」（第 {so_transit} 宮），也是本命星盤裡{ten_natal}的位置。"
+  },
+  "giai_doan_ngan": {
+   "sap_cham": "快要準確形成：還有 {so_ngay} 天（{ngay_cham}）",
+   "dang_cham": "正準確形成（{ngay_cham}）",
+   "giua": "已過 {da_qua}/{so_lan} 次 · 下一次 {ngay_toi}",
+   "giua_2": "已過 1/2 次 · 下一次 {ngay_toi}",
+   "tach_ra": "正在分開 · 影響到 {den_ngay}",
+   "ap_sat": "靠得很近，但沒有準確形成"
+  }
+ }
+}

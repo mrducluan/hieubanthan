@@ -4,11 +4,13 @@
 //   - Ma trận Lưới Góc Chiếu, Bản đồ 4 Nguyên tố × 3 Phẩm chất & Phẩm giá cổ điển Ptolemy, Đường thời gian Chu kỳ Đời
 //   - Cầu nối Đông – Tây (đặt cạnh Bát tự & Tử vi, không gộp điểm CD-1)
 //   - Tương tác 2 Bản đồ sao: Vòng đôi Góc chiếu chéo (Synastry) ↔ Bản đồ Điểm giữa (Composite Midpoint), bắt buộc đồng ý.
+import { D, maHien } from "@/components/khung/cau";
+import { localeCua } from "@/lib/dinh-dang";
 import { muiGioMay } from "@/lib/mui-gio-may";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Compass, Globe2, Hourglass, Layers3, Orbit, PieChart, Sparkles, Users } from "lucide-react";
 import Link from "@/components/khung/Lien";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ThanhMucLucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
 import { maNoiSinh, NOI_TRONG, ONoiSinhGon, type NoiSinhChon } from "@/components/huyen-hoc/ONoiSinhGon";
@@ -120,7 +122,7 @@ interface KetQuaSynastry {
   cac_chieu_tuong_tac: {
     ma: string;
     ten: string;
-    goi_y_ung_xu: string;
+    goi_y_ung_xu: string; theo_goc?: string | null;
     goc_chieu: { nguoi_a: string; nguoi_b: string; ten_loai: string; sai_so: number; cach_doc: string }[];
   }[];
   vong_synastry?: {
@@ -171,7 +173,10 @@ const LOP_GOI_Y = "mt-1 text-[11px] leading-snug text-fg-faint";
 
 /** Câu engine viết có khi mở đầu bằng đúng tiêu đề thẻ ("Cung Mọc Xử Nữ: …") → bỏ phần lặp. */
 const boLapDau = (cau: string, tieu: string) => (cau.toLowerCase().startsWith(tieu.toLowerCase())
-  ? cau.slice(tieu.length).replace(/^\s*[:—-]\s*/, "").replace(/^./, (c) => c.toUpperCase()) : cau);
+  ? cau.slice(tieu.length).replace(/^\s*[:：—-]\s*/, "").replace(/^./, (c) => c.toUpperCase()) : cau);
+
+/** Hai trục: tiêu đề thẻ đã nêu "Cung Mọc · Xử Nữ" nên bỏ phần "Cung Mọc Xử Nữ:" ở đầu câu (mọi ngôn ngữ). */
+const boTenTruc = (cau: string) => cau.replace(/^[^:：。.]{2,40}[:：]\s*/, "").replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase("vi"));
 
 const moonChuaChac = (kq: KetQuaBanDo) => (kq.mat_trang_doi_cung ?? Boolean(kq.ghi_chu_mat_trang));
 
@@ -183,16 +188,16 @@ function BaDiemNoiBat({ kq, en }: { kq: KetQuaBanDo; en: boolean }) {
   const mn = ht.find((p) => p.ma === "mat_trang");
   const goc = [...(kq.tat_ca_goc_chieu ?? kq.goc_chieu ?? [])].sort((a, b) => a.sai_so - b.sai_so)[0];
   const o: { ky: string; tieu: string; cau: string }[] = [];
-  if (mt) o.push({ ky: "☉", tieu: en ? `Sun in ${mt.cung_ten}` : `Mặt Trời ở ${mt.cung_ten}`, cau: mt.diem_sang });
+  if (mt) o.push({ ky: "☉", tieu: en ? D("Sun in {0}", mt.cung_ten) : `Mặt Trời ở ${mt.cung_ten}`, cau: mt.diem_sang });
   if (mn) o.push(moonChuaChac(kq)
-    ? { ky: "☽", tieu: en ? "Moon: sign not certain" : "Mặt Trăng: chưa chắc cung", cau: en ? "The Moon changed sign that day — add your birth time to pin it down." : "Hôm ấy Mặt Trăng đổi cung — thêm giờ sinh để biết chắc." }
-    : { ky: "☽", tieu: en ? `Moon in ${mn.cung_ten}` : `Mặt Trăng ở ${mn.cung_ten}`, cau: mn.diem_sang });
-  if (kq.truc) o.push({ ky: "AC", tieu: en ? `Rising sign ${kq.truc.asc.cung_ten}` : `Cung Mọc ${kq.truc.asc.cung_ten}`, cau: kq.truc.asc.dien_giai });
+    ? { ky: "☽", tieu: en ? D("Moon: sign not certain") : "Mặt Trăng: chưa chắc cung", cau: en ? D("The Moon changed sign that day — add your birth time to pin it down.") : "Hôm ấy Mặt Trăng đổi cung — thêm giờ sinh để biết chắc." }
+    : { ky: "☽", tieu: en ? D("Moon in {0}", mn.cung_ten) : `Mặt Trăng ở ${mn.cung_ten}`, cau: mn.diem_sang });
+  if (kq.truc) o.push({ ky: "AC", tieu: en ? D("Rising sign {0}", kq.truc.asc.cung_ten) : `Cung Mọc ${kq.truc.asc.cung_ten}`, cau: boTenTruc(kq.truc.asc.dien_giai) });
   else if (goc) o.push({ ky: "∠", tieu: `${goc.ten_diem_1} — ${goc.ten_diem_2}`, cau: goc.cach_doc });
   if (!o.length) return null;
   return (
-    <section aria-label={en ? "Three highlights" : "Ba điểm nổi bật"} data-testid="ct-ba-diem">
-      <p className="text-xs font-semibold uppercase tracking-wider text-gold">{en ? "Three highlights of your chart" : "Ba điểm nổi bật trong bản đồ của bạn"}</p>
+    <section aria-label={en ? D("Three highlights") : "Ba điểm nổi bật"} data-testid="ct-ba-diem">
+      <p className="text-xs font-semibold uppercase tracking-wider text-gold">{en ? D("Three highlights of your chart") : "Ba điểm nổi bật trong bản đồ của bạn"}</p>
       <ul className="mt-2 grid gap-3 md:grid-cols-3">
         {o.map((x) => (
           <li key={x.tieu} className="rounded-2xl border border-gold/30 bg-gold/[0.05] p-4 text-sm">
@@ -221,8 +226,8 @@ export function loiSolarReturn(
   if (Number.isNaN(t.getTime())) return "";
   const vnMay = !tz || tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon";
   const fmtEn = (d: Date) => {
-    const o = (z: string) => new Intl.DateTimeFormat("en-US", { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
-    return tz ? `${o(tz)} (your local time; ${o("UTC")} UTC)` : `${o("UTC")} UTC`;
+    const o = (z: string) => new Intl.DateTimeFormat(localeCua(maHien()), { timeZone: z, dateStyle: "long", timeStyle: "short" }).format(d);
+    return tz ? D("{0} (your local time; {1} UTC)", o(tz), o("UTC")) : `${o("UTC")} UTC`;
   };
   const fmtViTz = (d: Date, z: string) => {
     const gio = new Intl.DateTimeFormat("vi-VN", { timeZone: z, hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
@@ -234,19 +239,21 @@ export function loiSolarReturn(
   const tTiep = sr.tiep_theo?.thoi_diem_utc ? new Date(sr.tiep_theo.thoi_diem_utc) : null;
   if (tTiep && !Number.isNaN(tTiep.getTime())) {
     if (en) {
-      return `Next Solar Return (the Sun back at its birth degree): ${fmtEn(tTiep)} — starts your next solar year (current solar year started ${fmtEn(t)}).`;
+      return D("Next Solar Return (the Sun back at its birth degree): {0} — starts your next solar year (current solar year started {1}).", fmtEn(tTiep), fmtEn(t));
     }
     return `Mặt Trời quay về đúng độ lúc bạn sinh lần tới: ${fmtVi(tTiep)} — mở đầu vòng tuổi mới (vòng hiện tại đã bắt đầu từ ${fmtVi(t)}).`;
   }
   const qua = sr.da_qua ?? t.getTime() < new Date(`${ngayXem}T12:00:00Z`).getTime();
   if (en) {
-    return `Solar Return (the Sun back at its birth degree): ${fmtEn(t)} — ${qua ? "your current solar year started then" : "your new solar year starts then"}.`;
+    return qua ? D("Solar Return (the Sun back at its birth degree): {0} — your current solar year started then.", fmtEn(t))
+      : D("Solar Return (the Sun back at its birth degree): {0} — your new solar year starts then.", fmtEn(t));
   }
   return `Mặt Trời quay về đúng độ lúc bạn sinh: ${fmtVi(t)} — ${qua ? "vòng tuổi mới của bạn đã bắt đầu từ lúc ấy" : "vòng tuổi mới bắt đầu từ lúc ấy"}.`;
 }
 
 export function KhungChiemTinh() {
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ban } = useNgonNgu();      // ba bản Hán / Hàn: chưa có trang nhận thẻ nên không bày nút chia sẻ
+  const d = useDuong();
   const en = ngonNgu === "en";
   const hs = useHoSo();
   const dc = (n: number) => (en ? String(n) : doVi(n));
@@ -319,9 +326,7 @@ export function KhungChiemTinh() {
   // Gate 1: bắt đầu đọc khi bản đồ sao hiện; "đọc xong" + góp ý + lối đi tiếp ở cuối khung (CuoiBaiDoc).
   useBatDauDoc("chiem_tinh", Boolean(kq?.hanh_tinh));
 
-  const loiNoiSinh = en
-    ? "Please select a birthplace (for births outside Vietnam, pick a city from the suggestions) so time zone and coordinates are exact."
-    : "Hãy chọn nơi sinh (sinh ở nước ngoài thì chọn thành phố trong gợi ý) để tính đúng giờ và vị trí.";
+  const loiNoiSinh = en ? D("Please select a birthplace (for births outside Vietnam, pick a city from the suggestions) so time zone and coordinates are exact.") : "Hãy chọn nơi sinh (sinh ở nước ngoài thì chọn thành phố trong gợi ý) để tính đúng giờ và vị trí.";
 
   useEffect(() => {
     if (!hs) return;
@@ -354,14 +359,14 @@ export function KhungChiemTinh() {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          ...(en ? { "x-ngon-ngu": "en" } : {}),
+          ...(en ? { "x-ngon-ngu": maHien() } : {}),
         },
         body: JSON.stringify(than),
       });
       const body = await res.json().catch(() => ({}));
       if (luot !== luotRef.current) return;   // đã có lượt mới hơn
       if (!res.ok) {
-        const thongBao = body.error ?? (en ? "Could not compute the birth chart right now." : "Chưa lập được bản đồ sao lúc này.");
+        const thongBao = body.error ?? (en ? D("Could not compute the birth chart right now.") : "Chưa lập được bản đồ sao lúc này.");
         if (laTransit) setLoiTransit(thongBao); else setLoi(thongBao);
         return;
       }
@@ -381,7 +386,7 @@ export function KhungChiemTinh() {
       }
     } catch {
       if (luot !== luotRef.current) return;
-      const thongBao = en ? "Temporary connection issue." : "Mất kết nối tạm thời.";
+      const thongBao = en ? D("Temporary connection issue.") : "Mất kết nối tạm thời.";
       if (laTransit) setLoiTransit(thongBao); else setLoi(thongBao);
     } finally {
       if (luot === luotRef.current) setDangTai(false);
@@ -410,7 +415,7 @@ export function KhungChiemTinh() {
     if (!goc || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
     const nam = Number(v.slice(0, 4));
     if (nam < 1926 || nam > 2049) {
-      setLoiTransit(en ? "Transit date must be between 1926 and 2049." : "Ngày xem vận hạn cần nằm trong 1926–2049.");
+      setLoiTransit(en ? D("Transit date must be between 1926 and 2049.") : "Ngày xem vận hạn cần nằm trong 1926–2049.");
       return;
     }
     setLoiTransit(null);
@@ -426,9 +431,7 @@ export function KhungChiemTinh() {
     e.preventDefault();
     if (!dongYDoiTac) {
       setLoiSyn(
-        en
-          ? "Please confirm that the other person has voluntarily consented to sharing their birth date."
-          : "Vui lòng tích xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh.",
+        en ? D("Please confirm that the other person has voluntarily consented to sharing their birth date.") : "Vui lòng tích xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh.",
       );
       return;
     }
@@ -446,7 +449,7 @@ export function KhungChiemTinh() {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          ...(en ? { "x-ngon-ngu": "en" } : {}),
+          ...(en ? { "x-ngon-ngu": maHien() } : {}),
         },
         body: JSON.stringify({
           nguoi_a: nguoiA,
@@ -456,7 +459,7 @@ export function KhungChiemTinh() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setLoiSyn(body.error ?? (en ? "Could not compare the two charts right now." : "Chưa đối chiếu được hai bản đồ sao."));
+        setLoiSyn(body.error ?? (en ? D("Could not compare the two charts right now.") : "Chưa đối chiếu được hai bản đồ sao."));
         return;
       }
       setKqSyn(body as KetQuaSynastry);
@@ -464,7 +467,7 @@ export function KhungChiemTinh() {
       // Chỉ mã: có giờ hai bên hay không (không ngày sinh, không nơi sinh).
       ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "hop_doi", co_gio_a: Boolean(nguoiA.gio_sinh), co_gio_b: Boolean(nguoiB.gio_sinh) });
     } catch {
-      setLoiSyn(en ? "Temporary connection issue." : "Mất kết nối tạm thời.");
+      setLoiSyn(en ? D("Temporary connection issue.") : "Mất kết nối tạm thời.");
     } finally {
       setDangTaiSyn(false);
     }
@@ -492,15 +495,15 @@ export function KhungChiemTinh() {
     <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2", lop)}>
       <div className="rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">
         <p className="font-semibold text-gold">
-          {en ? "Ascendant" : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
+          {en ? D("Ascendant") : "Cung Mọc"} · {kq.truc.asc.cung_ten} ({en ? kq.truc.asc.do_cung : doVi(kq.truc.asc.do_cung)}°)
         </p>
-        <p className="mt-1.5 leading-relaxed text-fg">{kq.truc.asc.dien_giai}</p>
+        <p className="mt-1.5 leading-relaxed text-fg">{boTenTruc(kq.truc.asc.dien_giai)}</p>
       </div>
       <div className="rounded-xl border border-jade/40 bg-jade/5 p-4 text-sm">
         <p className="font-semibold text-jade">
-          {en ? "Midheaven (MC)" : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
+          {en ? D("Midheaven (MC)") : "Thiên Đỉnh"} · {kq.truc.mc.cung_ten} ({en ? kq.truc.mc.do_cung : doVi(kq.truc.mc.do_cung)}°)
         </p>
-        <p className="mt-1.5 leading-relaxed text-fg">{kq.truc.mc.dien_giai}</p>
+        <p className="mt-1.5 leading-relaxed text-fg">{boTenTruc(kq.truc.mc.dien_giai)}</p>
       </div>
     </div>
   );
@@ -510,14 +513,14 @@ export function KhungChiemTinh() {
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
       <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="font-serif text-lg text-fg">{en ? "Your birth details" : "Thông tin lúc sinh"}</h2>
+          <h2 className="font-serif text-lg text-fg">{en ? D("Your birth details") : "Thông tin lúc sinh"}</h2>
           <p className="text-sm text-fg-muted">
-            {en ? "The more exact the birth time, the more exact the Rising sign and 12 houses." : "Giờ sinh càng đúng, Cung Mọc và 12 nhà càng chính xác."}
+            {en ? D("The more exact the birth time, the more exact the Rising sign and 12 houses.") : "Giờ sinh càng đúng, Cung Mọc và 12 nhà càng chính xác."}
           </p>
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <label htmlFor="ct-ngay-sinh" className={LOP_NHAN}>{en ? "Birth date (solar)" : "Ngày sinh (dương lịch)"}</label>
+            <label htmlFor="ct-ngay-sinh" className={LOP_NHAN}>{en ? D("Birth date (solar)") : "Ngày sinh (dương lịch)"}</label>
             <input
               id="ct-ngay-sinh"
               data-testid="ct-ngay-sinh"
@@ -530,7 +533,7 @@ export function KhungChiemTinh() {
             />
           </div>
           <div className="lg:col-span-2">
-            <label htmlFor="ct-gio-sinh" className={LOP_NHAN}>{en ? "Birth time" : "Giờ sinh"}</label>
+            <label htmlFor="ct-gio-sinh" className={LOP_NHAN}>{en ? D("Birth time") : "Giờ sinh"}</label>
             <input
               id="ct-gio-sinh"
               data-testid="ct-gio-sinh"
@@ -541,10 +544,10 @@ export function KhungChiemTinh() {
               aria-describedby="ct-gio-goi-y"
               className={LOP_O}
             />
-            <p id="ct-gio-goi-y" className={LOP_GOI_Y}>{en ? "Leave blank if unknown" : "Để trống nếu chưa biết"}</p>
+            <p id="ct-gio-goi-y" className={LOP_GOI_Y}>{en ? D("Leave blank if unknown") : "Để trống nếu chưa biết"}</p>
           </div>
           <div className="lg:col-span-2">
-            <label htmlFor="ct-gioi-tinh" className={LOP_NHAN}>{en ? "Gender" : "Giới tính"}</label>
+            <label htmlFor="ct-gioi-tinh" className={LOP_NHAN}>{en ? D("Gender") : "Giới tính"}</label>
             <select
               id="ct-gioi-tinh"
               data-testid="ct-gioi-tinh"
@@ -553,16 +556,16 @@ export function KhungChiemTinh() {
               aria-describedby="ct-gioi-goi-y"
               className={LOP_O}
             >
-              <option value="nam">{en ? "Male" : "Nam"}</option>
-              <option value="nu">{en ? "Female" : "Nữ"}</option>
+              <option value="nam">{en ? D("Male") : "Nam"}</option>
+              <option value="nu">{en ? D("Female") : "Nữ"}</option>
             </select>
-            <p id="ct-gioi-goi-y" className={LOP_GOI_Y}>{en ? "Used for the East–West bridge" : "Cho Cầu nối Đông – Tây"}</p>
+            <p id="ct-gioi-goi-y" className={LOP_GOI_Y}>{en ? D("Used for the East–West bridge") : "Cho Cầu nối Đông – Tây"}</p>
           </div>
           <div className="sm:col-span-2 lg:col-span-5">
-            <ONoiSinhGon id="ct" nhan={en ? "Birthplace" : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} lopO="h-11" lopNhan="block whitespace-nowrap text-xs font-medium text-fg-muted" />
+            <ONoiSinhGon id="ct" nhan={en ? D("Birthplace") : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} lopO="h-11" lopNhan="block whitespace-nowrap text-xs font-medium text-fg-muted" />
           </div>
           <div className="lg:col-span-5">
-            <label htmlFor="ct-he-nha" className={LOP_NHAN}>{en ? "House system" : "Cách chia 12 nhà"}</label>
+            <label htmlFor="ct-he-nha" className={LOP_NHAN}>{en ? D("House system") : "Cách chia 12 nhà"}</label>
             <select
               id="ct-he-nha"
               data-testid="ct-he-nha"
@@ -570,8 +573,8 @@ export function KhungChiemTinh() {
               onChange={(e) => setHeNha(e.target.value as "whole_sign" | "placidus")}
               className={LOP_O}
             >
-              <option value="whole_sign">{en ? "Whole Sign (classical)" : "Trọn cung (Whole Sign, cổ điển)"}</option>
-              <option value="placidus">{en ? "Placidus (semi-arc)" : "Placidus (chia theo cung ngày đêm)"}</option>
+              <option value="whole_sign">{en ? D("Whole Sign (classical)") : "Trọn cung (Whole Sign, cổ điển)"}</option>
+              <option value="placidus">{en ? D("Placidus (semi-arc)") : "Placidus (chia theo cung ngày đêm)"}</option>
             </select>
           </div>
           <div className="flex items-end sm:col-span-1 lg:col-span-4 lg:col-start-9">
@@ -582,7 +585,7 @@ export function KhungChiemTinh() {
               className="btn-primary-v2 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-sm font-semibold transition-all disabled:opacity-50"
             >
               <Orbit className={cn("size-4", dangTai && "motion-safe:animate-spin")} aria-hidden />
-              {dangTai ? (en ? "Computing…" : "Đang tính…") : (en ? "Calculate chart" : "Lập bản đồ sao")}
+              {dangTai ? (en ? D("Computing…") : "Đang tính…") : (en ? D("Calculate chart") : "Lập bản đồ sao")}
             </button>
           </div>
         </div>
@@ -593,7 +596,7 @@ export function KhungChiemTinh() {
       <div
         className="flex flex-wrap gap-2 border-b border-line/70 pb-3"
         role="tablist"
-        aria-label={en ? "Astrology modes" : "Chế độ Chiêm tinh"}
+        aria-label={en ? D("Astrology modes") : "Chế độ Chiêm tinh"}
       >
         <button
           type="button"
@@ -607,7 +610,7 @@ export function KhungChiemTinh() {
           )}
         >
           <Sparkles className="size-4" aria-hidden />
-          {en ? "Birth Chart & Transits" : "Bản đồ sao & vận hạn"}
+          {en ? D("Birth Chart & Transits") : "Bản đồ sao & vận hạn"}
         </button>
         <button
           type="button"
@@ -621,7 +624,7 @@ export function KhungChiemTinh() {
           )}
         >
           <Globe2 className="size-4" aria-hidden />
-          {en ? "East–West Bridge (BaZi · Zi Wei)" : "Cầu nối Đông – Tây (Bát tự · Tử vi)"}
+          {en ? D("East–West Bridge (BaZi · Zi Wei)") : "Cầu nối Đông – Tây (Bát tự · Tử vi)"}
         </button>
         <button
           type="button"
@@ -635,7 +638,7 @@ export function KhungChiemTinh() {
           )}
         >
           <Users className="size-4" aria-hidden />
-          {en ? "Synastry & Composite (2 Charts)" : "Hai người: soi chéo & bản đồ chung"}
+          {en ? D("Synastry & Composite (2 Charts)") : "Hai người: soi chéo & bản đồ chung"}
         </button>
       </div>
 
@@ -657,13 +660,13 @@ export function KhungChiemTinh() {
           {/* Mục lục nhanh dính: trang dài, nhảy một chạm giữa các khối (khớp /tu-vi, /bat-tu). */}
           <ThanhMucLucNhanh
             moDun="chiem_tinh"
-            ariaLabel={en ? "Jump to a section of your chart" : "Nhảy tới một phần của bản đồ sao"}
+            ariaLabel={en ? D("Jump to a section of your chart") : "Nhảy tới một phần của bản đồ sao"}
             muc={[
-              { id: "ct-ban-do", nhan: en ? "Chart" : "Bản đồ", Icon: Orbit },
-              ...(kq.van_han ? [{ id: "ct-van-han", nhan: en ? "Cycles" : "Vận hạn", Icon: Hourglass }] : []),
-              { id: "ct-khi-chat", nhan: en ? "Elements" : "Khí chất", Icon: PieChart },
-              { id: "ct-goc-chieu", nhan: en ? "Aspects" : "Góc chiếu", Icon: Layers3 },
-              { id: "ct-doi-song", nhan: en ? "Life areas" : "Đời sống", Icon: Sparkles },
+              { id: "ct-ban-do", nhan: en ? D("Chart") : "Bản đồ", Icon: Orbit },
+              ...(kq.van_han ? [{ id: "ct-van-han", nhan: en ? D("Cycles") : "Vận hạn", Icon: Hourglass }] : []),
+              { id: "ct-khi-chat", nhan: en ? D("Elements") : "Khí chất", Icon: PieChart },
+              { id: "ct-goc-chieu", nhan: en ? D("Aspects") : "Góc chiếu", Icon: Layers3 },
+              { id: "ct-doi-song", nhan: en ? D("Life areas") : "Đời sống", Icon: Sparkles },
             ]}
           />
 
@@ -695,7 +698,7 @@ export function KhungChiemTinh() {
                   cheDoVong === "natal" ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg",
                 )}
               >
-                {en ? "Single Wheel (Natal)" : "Vòng đơn (Bản đồ gốc)"}
+                {en ? D("Single Wheel (Natal)") : "Vòng đơn (Bản đồ gốc)"}
               </button>
               <button
                 type="button"
@@ -706,13 +709,13 @@ export function KhungChiemTinh() {
                   cheDoVong === "biwheel" ? "border-jade bg-jade/15 text-jade" : "border-line text-fg-muted hover:text-fg",
                 )}
               >
-                {en ? "Bi-Wheel (Natal × Live Transits)" : "Vòng đôi: bầu trời ngày xem"}
+                {en ? D("Bi-Wheel (Natal × Live Transits)") : "Vòng đôi: bầu trời ngày xem"}
               </button>
             </div>
             {cheDoVong === "biwheel" && (
               <div className="flex w-full flex-col gap-1.5 text-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
                 <label htmlFor="ct-ngay-xem" className="whitespace-nowrap text-fg-muted">
-                  {en ? "Transit date:" : "Ngày xem vận hạn:"}
+                  {en ? D("Transit date:") : "Ngày xem vận hạn:"}
                 </label>
                 <input
                   id="ct-ngay-xem"
@@ -747,17 +750,17 @@ export function KhungChiemTinh() {
                 vongNgoai={cheDoVong === "biwheel" ? (kq.van_han?.hanh_tinh_transit ?? null) : null}
                 nhanVongNgoai={
                   cheDoVong === "biwheel"
-                    ? (en ? `Transits · ${kq.van_han?.ngay_xem ?? ""}` : `Lưu niên · ${kq.van_han?.ngay_xem ?? ""}`)
+                    ? (en ? D("Transits · {0}", kq.van_han?.ngay_xem ?? "") : `Lưu niên · ${kq.van_han?.ngay_xem ?? ""}`)
                     : undefined
                 }
                 gocChieuCheo={cheDoVong === "biwheel" ? gocCheoTransit : undefined}
                 hienNha={hienNha}
                 hienGoc={hienGoc}
               />
-              <div className="mt-3 flex flex-wrap justify-center gap-2" role="group" aria-label={en ? "Chart layers" : "Lớp hiển thị trên vòng"} data-testid="ct-lop-hien-thi">
+              <div className="mt-3 flex flex-wrap justify-center gap-2" role="group" aria-label={en ? D("Chart layers") : "Lớp hiển thị trên vòng"} data-testid="ct-lop-hien-thi">
                 {([
-                  ["nha", en ? "Houses" : "Nhà", hienNha, setHienNha, Boolean(kq.nha?.length)],
-                  ["goc", en ? "Aspects" : "Góc chiếu", hienGoc, setHienGoc, true],
+                  ["nha", en ? D("Houses") : "Nhà", hienNha, setHienNha, Boolean(kq.nha?.length)],
+                  ["goc", en ? D("Aspects") : "Góc chiếu", hienGoc, setHienGoc, true],
                 ] as const).filter((l) => l[4]).map(([ma, nhan, bat, dat]) => (
                   <button
                     key={ma}
@@ -776,7 +779,7 @@ export function KhungChiemTinh() {
               </div>
               {/* Điện thoại: chú giải gập lại để thẻ lời đọc lên sát vòng. */}
               <details className="mt-2 rounded-xl border border-line/60 bg-surface/30 px-3 py-2 lg:hidden">
-                <summary className="min-h-8 cursor-pointer text-sm font-medium text-fg-muted">{en ? "Legend & method" : "Chú giải màu và cách tính"}</summary>
+                <summary className="min-h-8 cursor-pointer text-sm font-medium text-fg-muted">{en ? D("Legend & method") : "Chú giải màu và cách tính"}</summary>
                 <ChuGiaiBanDo en={en} />
                 {kq.phuong_phap_lich && <p className="mt-2.5 text-center text-xs text-fg-faint">{kq.phuong_phap_lich}</p>}
               </details>
@@ -811,12 +814,12 @@ export function KhungChiemTinh() {
                     <span>{p.cung_ten} {dc(p.do_cung)}°</span>
                     {p.nghich_hanh && (
                       <abbr
-                        title={en ? "Retrograde: the planet appears to move backwards" : "Nghịch hành: hành tinh trông như đi lùi"}
+                        title={en ? D("Retrograde: the planet appears to move backwards") : "Nghịch hành: hành tinh trông như đi lùi"}
                         className="relative rounded-md border border-moon/40 bg-moon/10 px-1 text-xs font-bold leading-4 text-moon no-underline"
                         data-testid="ct-nhan-r"
                       >
                         <span aria-hidden>R</span>
-                        <span className="sr-only">{en ? "retrograde" : "nghịch hành"}</span>
+                        <span className="sr-only">{en ? D("retrograde") : "nghịch hành"}</span>
                       </abbr>
                     )}
                   </p>
@@ -824,7 +827,7 @@ export function KhungChiemTinh() {
               ))}
               {kq.hanh_tinh.some((p) => p.nghich_hanh) && (
                 <p className="hidden text-xs text-fg-muted sm:col-span-full sm:block" data-testid="ct-chu-giai-r">
-                  <b className="text-moon">R</b> = {en ? "retrograde (the planet appears to move backwards)" : "nghịch hành (hành tinh trông như đi lùi)"}
+                  <b className="text-moon">R</b> = {en ? D("retrograde (the planet appears to move backwards)") : "nghịch hành (hành tinh trông như đi lùi)"}
                 </p>
               )}
             </div>
@@ -834,9 +837,9 @@ export function KhungChiemTinh() {
                 <div className="scroll-mt-28 rounded-2xl border border-gold/45 bg-surface/60 p-4 text-sm sm:p-5" data-testid="ct-chi-tiet-hanh-tinh">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-base font-semibold text-gold">
-                      {chiTietChon.ky_hieu} {chiTietChon.ten} {en ? "in" : "tại"} {chiTietChon.cung_ky_hieu} {chiTietChon.cung_ten} ({dc(chiTietChon.do_cung)}°)
-                      {chiTietChon.nghich_hanh ? (en ? " · Retrograde (R)" : " · Nghịch hành (R)") : ""}
-                      {chiTietChon.nha ? (en ? ` · House ${chiTietChon.nha}` : ` · Nhà ${chiTietChon.nha}`) : ""}
+                      {chiTietChon.ky_hieu} {chiTietChon.ten} {en ? D("in") : "tại"} {chiTietChon.cung_ky_hieu} {chiTietChon.cung_ten} ({dc(chiTietChon.do_cung)}°)
+                      {chiTietChon.nghich_hanh ? (en ? D(" · Retrograde (R)") : " · Nghịch hành (R)") : ""}
+                      {chiTietChon.nha ? (en ? D(" · House {0}", chiTietChon.nha) : ` · Nhà ${chiTietChon.nha}`) : ""}
                     </p>
                     {chiTietChon.pham_gia && (
                       <span className="rounded-full border border-jade/45 bg-jade/10 px-2.5 py-0.5 text-xs font-medium text-jade">
@@ -849,7 +852,7 @@ export function KhungChiemTinh() {
                   {chiTietChon.theo_nha ? (
                     <div className="mt-4 border-t border-line/50 pt-3" data-testid="ct-theo-nha">
                       <p className="eyebrow">
-                        {en ? `In house ${chiTietChon.nha}` : `Ở nhà ${chiTietChon.nha}`}
+                        {en ? D("In house {0}", chiTietChon.nha) : `Ở nhà ${chiTietChon.nha}`}
                       </p>
                       <HaiVe sang={chiTietChon.theo_nha.diem_sang} y={chiTietChon.theo_nha.nen_de_y} en={en} />
                       <ViecLam chu={chiTietChon.theo_nha.viec_ung_dung} en={en} />
@@ -864,7 +867,7 @@ export function KhungChiemTinh() {
                   )}
                   {noiVoi.length > 0 && (
                     <div className="mt-4 border-t border-line/50 pt-3" data-testid="ct-dang-noi-voi">
-                      <p className="eyebrow">{en ? "Linked with" : "Đang nối với"}</p>
+                      <p className="eyebrow">{en ? D("Linked with") : "Đang nối với"}</p>
                       <ul className="mt-1 space-y-1">
                         {noiVoi.map((g) => {
                           const khac = g.diem_1 === chiTietChon.ma ? g.ten_diem_2 : g.ten_diem_1;
@@ -904,7 +907,7 @@ export function KhungChiemTinh() {
             </div>
           </div>
 
-          {vaoBanDo && (
+          {vaoBanDo && !ban && (
             <div className="flex justify-center" data-testid="ct-chia-se-sao">
               <NutChiaSeBanDoSao
                 nguoi={vaoBanDo.nguoi}
@@ -924,13 +927,13 @@ export function KhungChiemTinh() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2 rounded-xl border border-gold/35 bg-gold/[0.05] p-4 text-sm">
                   <p className="eyebrow !text-gold">
-                    {en ? "Saturn Cycle & Solar Return" : "Chu kỳ Thổ tinh & Vòng tuổi Mặt Trời"}
+                    {en ? D("Saturn Cycle & Solar Return") : "Chu kỳ Thổ tinh & Vòng tuổi Mặt Trời"}
                   </p>
                   <p className="text-base font-semibold text-fg">{kq.van_han.saturn_return.ten}</p>
                   <p className="leading-relaxed text-fg">{kq.van_han.saturn_return.y_nghia}</p>
                   {kq.van_han.saturn_return.viec_nen_lam.length > 0 && (
                     <div className="the-tot rounded-lg border px-3.5 py-2.5 leading-relaxed text-fg">
-                      <b className="font-semibold text-[rgb(var(--tot-chu))]">{en ? "Action steps:" : "Việc nên làm:"}</b>
+                      <b className="font-semibold text-[rgb(var(--tot-chu))]">{en ? D("Action steps:") : "Việc nên làm:"}</b>
                       <ul className="mt-1 list-disc space-y-0.5 pl-5">
                         {kq.van_han.saturn_return.viec_nen_lam.map((v, idx) => (
                           <li key={idx}>{v}</li>
@@ -940,14 +943,14 @@ export function KhungChiemTinh() {
                   )}
                   {kq.van_han.moc_gan && (kq.van_han.moc_gan.vua_qua || kq.van_han.moc_gan.sap_toi) && (
                     <dl className="grid gap-2 sm:grid-cols-2" data-testid="ct-moc-gan">
-                      {([["vua_qua", en ? "Last milestone" : "Mốc vừa qua"], ["sap_toi", en ? "Next milestone" : "Mốc sắp tới"]] as const).map(([k, nhan]) => {
+                      {([["vua_qua", en ? D("Last milestone") : "Mốc vừa qua"], ["sap_toi", en ? D("Next milestone") : "Mốc sắp tới"]] as const).map(([k, nhan]) => {
                         const m = kq.van_han?.moc_gan?.[k];
                         if (!m) return null;
                         return (
                           <div key={k} className="rounded-lg border border-line/70 bg-bg/50 px-3 py-2">
                             <dt className="text-xs text-fg-muted">{nhan}</dt>
                             <dd className="mt-0.5 font-medium text-fg">{m.ky_hieu} {m.ten}</dd>
-                            <dd className="text-xs text-fg-muted">{khoangMoc(m)} · {en ? `age ${m.tuoi}` : `${m.tuoi} tuổi`}</dd>
+                            <dd className="text-xs text-fg-muted">{khoangMoc(m)} · {en ? D("age {0}", m.tuoi) : `${m.tuoi} tuổi`}</dd>
                           </div>
                         );
                       })}
@@ -959,7 +962,7 @@ export function KhungChiemTinh() {
                 </div>
                 <div className="space-y-2 rounded-xl border border-jade/35 bg-jade/[0.05] p-4 text-sm">
                   <p className="eyebrow !text-jade">
-                    {en ? "Active Outer-Planet Transits" : "Bầu trời ngày xem đang chạm vào đâu"}
+                    {en ? D("Active Outer-Planet Transits") : "Bầu trời ngày xem đang chạm vào đâu"}
                   </p>
                   {/* CT-MOC: câu chung "Mộc tinh đang … ngoài vị trí gốc" ai cũng nhận — chỉ hiện khi Mộc tinh thật sự đang hồi quy;
                       còn lại để danh sách nhà bên dưới (dữ kiện của chính bản đồ) nói. */}
@@ -975,7 +978,7 @@ export function KhungChiemTinh() {
                     <li key={idx} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-sm sm:p-5">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <p className="text-base font-semibold text-fg">{t.ten_transit} {t.ten_loai} {t.ten_natal}</p>
-                        <span className="text-xs text-gold">({en ? `orb ${t.sai_so}°` : `lệch ${doVi(t.sai_so)}°`})</span>
+                        <span className="text-xs text-gold">({en ? D("orb {0}°", t.sai_so) : `lệch ${doVi(t.sai_so)}°`})</span>
                       </div>
                       {t.doc ? (
                         <div className="mt-1 lg:grid lg:grid-cols-2 lg:gap-6">
@@ -1038,7 +1041,7 @@ export function KhungChiemTinh() {
                 chon={htChon}
                 cap={capGocChon}
                 tinhChatCap={g?.tinh_chat ?? null}
-                nhanCap={g ? `${g.ten_loai} · ${en ? "orb" : "lệch"} ${String(g.sai_so).replace(".", en ? "." : ",")}°` : null}
+                nhanCap={g ? `${g.ten_loai} · ${en ? D("orb") : "lệch"} ${String(g.sai_so).replace(".", en ? "." : ",")}°` : null}
                 en={en}
                 onXemVongLon={() => {
                   const el = document.getElementById("ct-ban-do");
@@ -1060,15 +1063,13 @@ export function KhungChiemTinh() {
         <div className="space-y-4 rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-cau-noi-dong-tay">
           {!kq?.cau_noi_dong_tay ? (
             <p className="text-sm text-fg-muted">
-              {en
-                ? "Click “Calculate chart” above to open the side-by-side East–West comparison."
-                : "Bấm «Lập bản đồ sao» phía trên để mở đối chiếu song song Đông – Tây."}
+              {en ? D("Click “Calculate chart” above to open the side-by-side East–West comparison.") : "Bấm «Lập bản đồ sao» phía trên để mở đối chiếu song song Đông – Tây."}
             </p>
           ) : (
             <>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gold">
-                  {en ? "Read side by side · no cross-system score" : "Đọc song song · không gộp điểm liên môn"}
+                  {en ? D("Read side by side · no cross-system score") : "Đọc song song · không gộp điểm liên môn"}
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-fg">{kq.cau_noi_dong_tay.nguyen_tac.tieu_de}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{kq.cau_noi_dong_tay.nguyen_tac.giai_thich}</p>
@@ -1076,11 +1077,11 @@ export function KhungChiemTinh() {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-gold/40 bg-gold/5 p-3.5 text-sm">
-                  <p className="font-semibold text-gold">{en ? "Your Eastern Coordinates" : "Toạ độ Phương Đông của bạn"}</p>
+                  <p className="font-semibold text-gold">{en ? D("Your Eastern Coordinates") : "Toạ độ Phương Đông của bạn"}</p>
                   <p className="mt-1 text-fg">{kq.cau_noi_dong_tay.tom_tat_phuong_dong}</p>
                 </div>
                 <div className="rounded-xl border border-jade/40 bg-jade/5 p-3.5 text-sm">
-                  <p className="font-semibold text-jade">{en ? "Your Western Coordinates" : "Toạ độ Phương Tây của bạn"}</p>
+                  <p className="font-semibold text-jade">{en ? D("Your Western Coordinates") : "Toạ độ Phương Tây của bạn"}</p>
                   <p className="mt-1 text-fg">{kq.cau_noi_dong_tay.tom_tat_phuong_tay}</p>
                 </div>
               </div>
@@ -1088,11 +1089,11 @@ export function KhungChiemTinh() {
               <CauNoiDongTay than={thanBaoCao} en={en} />
 
               <div className="flex flex-wrap gap-4 pt-2 text-sm">
-                <Link href={en ? "/en/zi-wei-dou-shu" : "/tu-vi"} className="inline-flex items-center gap-1 text-gold hover:underline">
-                  {en ? "Open Zi Wei Dou Shu chart" : "Mở Lá số Tử vi 12 cung"} <ArrowUpRight className="size-3.5" aria-hidden />
+                <Link href={d("/tu-vi")} className="inline-flex items-center gap-1 text-gold hover:underline">
+                  {en ? D("Open Zi Wei Dou Shu chart") : "Mở Lá số Tử vi 12 cung"} <ArrowUpRight className="size-3.5" aria-hidden />
                 </Link>
-                <Link href={en ? "/en/bazi" : "/bat-tu"} className="inline-flex items-center gap-1 text-gold hover:underline">
-                  {en ? "Open BaZi Four Pillars" : "Mở Bát tự Tứ trụ"} <ArrowUpRight className="size-3.5" aria-hidden />
+                <Link href={d("/bat-tu")} className="inline-flex items-center gap-1 text-gold hover:underline">
+                  {en ? D("Open BaZi Four Pillars") : "Mở Bát tự Tứ trụ"} <ArrowUpRight className="size-3.5" aria-hidden />
                 </Link>
                 {!en && (
                   <Link href="/co-van" className="inline-flex items-center gap-1 text-jade hover:underline">
@@ -1111,18 +1112,16 @@ export function KhungChiemTinh() {
           <form onSubmit={soiSynastry} className="space-y-4">
             <div>
               <h2 className="text-lg font-semibold text-fg">
-                {en ? "Two-Chart Synastry & Composite Midpoint Chart" : "Hai người: soi chéo và bản đồ chung"}
+                {en ? D("Two-Chart Synastry & Composite Midpoint Chart") : "Hai người: soi chéo và bản đồ chung"}
               </h2>
               <p className="mt-1 text-sm text-fg-muted">
-                {en
-                  ? "No compatibility percentages — explore both cross-chart aspects (Synastry) and your shared midpoint wheel (Composite) for consenting adults aged 16+."
-                  : "Không chấm điểm phần trăm hợp – khắc; xem các hành tinh của hai người soi vào nhau, và một bản đồ chung lấy điểm giữa của hai người (từ đủ 16 tuổi)."}
+                {en ? D("No compatibility percentages — explore both cross-chart aspects (Synastry) and your shared midpoint wheel (Composite) for consenting adults aged 16+.") : "Không chấm điểm phần trăm hợp – khắc; xem các hành tinh của hai người soi vào nhau, và một bản đồ chung lấy điểm giữa của hai người (từ đủ 16 tuổi)."}
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="syn-ns-b" className="block text-sm text-fg-muted">
-                  {en ? "Counterpart's birth date" : "Ngày sinh người liên quan"}
+                  {en ? D("Counterpart's birth date") : "Ngày sinh người liên quan"}
                 </label>
                 <input
                   id="syn-ns-b"
@@ -1136,7 +1135,7 @@ export function KhungChiemTinh() {
               </div>
               <div>
                 <label htmlFor="syn-gio-b" className="block text-sm text-fg-muted">
-                  {en ? "Birth time (optional)" : "Giờ sinh (tuỳ chọn)"}
+                  {en ? D("Birth time (optional)") : "Giờ sinh (tuỳ chọn)"}
                 </label>
                 <input
                   id="syn-gio-b"
@@ -1148,7 +1147,7 @@ export function KhungChiemTinh() {
               </div>
               <ONoiSinhGon
                 id="syn-b"
-                nhan={en ? "Counterpart's birthplace" : "Nơi sinh người liên quan"}
+                nhan={en ? D("Counterpart's birthplace") : "Nơi sinh người liên quan"}
                 giaTri={noiDoiTac}
                 doi={setNoiDoiTac}
                 en={en}
@@ -1161,8 +1160,8 @@ export function KhungChiemTinh() {
                   className="btn-primary-v2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all disabled:opacity-50"
                 >
                   {dangTaiSyn
-                    ? (en ? "Comparing charts…" : "Đang đối chiếu…")
-                    : (en ? "Compare Synastry & Composite" : "Soi chéo hai bản đồ")}
+                    ? (en ? D("Comparing charts…") : "Đang đối chiếu…")
+                    : (en ? D("Compare Synastry & Composite") : "Soi chéo hai bản đồ")}
                 </button>
               </div>
             </div>
@@ -1174,9 +1173,7 @@ export function KhungChiemTinh() {
                 onChange={(e) => setDongYDoiTac(e.target.checked)}
                 className="rounded border-line accent-gold"
               />
-              {en
-                ? "I confirm the other person has voluntarily consented to sharing their birth date for this comparison (never stored on our servers)."
-                : "Tôi xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh để cùng xem đối chiếu (không lưu máy chủ)."}
+              {en ? D("I confirm the other person has voluntarily consented to sharing their birth date for this comparison (never stored on our servers).") : "Tôi xác nhận người liên quan đã tự nguyện đồng ý chia sẻ ngày sinh để cùng xem đối chiếu (không lưu máy chủ)."}
             </label>
             {loiSyn && <p role="alert" className="text-sm text-gold">{loiSyn}</p>}
           </form>
@@ -1196,7 +1193,7 @@ export function KhungChiemTinh() {
                     cheDoHopDoi === "synastry" ? "border-gold bg-gold/15 text-gold" : "border-line text-fg-muted hover:text-fg",
                   )}
                 >
-                  {en ? "Synastry Bi-Wheel (A × B)" : "Soi chéo hai người"}
+                  {en ? D("Synastry Bi-Wheel (A × B)") : "Soi chéo hai người"}
                 </button>
                 {kqSyn.ban_do_composite && (
                   <button
@@ -1208,7 +1205,7 @@ export function KhungChiemTinh() {
                       cheDoHopDoi === "composite" ? "border-jade bg-jade/15 text-jade" : "border-line text-fg-muted hover:text-fg",
                     )}
                   >
-                    {en ? "Composite Midpoint Wheel" : "Bản đồ chung (điểm giữa)"}
+                    {en ? D("Composite Midpoint Wheel") : "Bản đồ chung (điểm giữa)"}
                   </button>
                 )}
               </div>
@@ -1220,7 +1217,7 @@ export function KhungChiemTinh() {
                       hanhTinh={kqSyn.vong_synastry.hanh_tinh_a}
                       gocChieu={[]}
                       vongNgoai={kqSyn.vong_synastry.hanh_tinh_b}
-                      nhanVongNgoai={en ? "Person B (Outer Ring)" : "Người B (Vòng ngoài)"}
+                      nhanVongNgoai={en ? D("Person B (Outer Ring)") : "Người B (Vòng ngoài)"}
                       gocChieuCheo={kqSyn.vong_synastry.goc_cheo.map((g) => ({
                         diem_ngoai: g.ma_b,
                         diem_trong: g.ma_a,
@@ -1232,13 +1229,17 @@ export function KhungChiemTinh() {
                     {kqSyn.cac_chieu_tuong_tac.map((c) => (
                       <div key={c.ma} className="rounded-xl border border-line/70 bg-bg/50 p-4 text-sm">
                         <p className="font-semibold text-gold">{c.ten}</p>
+                        {c.theo_goc && <p className="mt-1 leading-relaxed text-fg">{c.theo_goc}</p>}
                         <p className="mt-1 leading-relaxed text-fg-muted">{c.goi_y_ung_xu}</p>
                         {c.goc_chieu.length > 0 && (
                           <ul className="mt-2 space-y-1 border-t border-line/50 pt-2 text-fg">
                             {c.goc_chieu.map((g, i) => (
-                              <li key={i}>• {g.nguoi_a} {g.ten_loai} {g.nguoi_b} ({en ? `orb ${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`})</li>
+                              <li key={i}>• {en ? D("Your {0}", g.nguoi_a) : `${g.nguoi_a} của bạn`} – {en ? D("their {0}", g.nguoi_b) : `${g.nguoi_b} của người ấy`}{en ? D(": ") : ": "}{g.ten_loai} ({en ? D("orb {0}°", g.sai_so) : `lệch ${doVi(g.sai_so)}°`})</li>
                             ))}
                           </ul>
+                        )}
+                        {c.goc_chieu.length === 0 && (      /* lời trên là gợi ý chung: nói rõ khi hai bản đồ không chạm nhau ở mặt này */
+                          <p className="mt-2 border-t border-line/50 pt-2 text-xs text-fg-muted">{en ? D("No close angle between your two charts here; take the note above as general advice.") : "Ở mặt này hai bản đồ không có góc nào sát; lời trên là gợi ý chung."}</p>
                         )}
                       </div>
                     ))}
@@ -1249,7 +1250,7 @@ export function KhungChiemTinh() {
                   <div className="space-y-4" data-testid="khung-ban-do-composite">
                     <div className="rounded-xl border border-jade/40 bg-jade/5 p-4 text-sm">
                       <p className="font-semibold text-jade">
-                        {en ? "Shared Partnership Atmosphere (Composite)" : "Không gian chung của hai người"}
+                        {en ? D("Shared Partnership Atmosphere (Composite)") : "Không gian chung của hai người"}
                       </p>
                       <p className="mt-1 leading-relaxed text-fg-muted">{kqSyn.ban_do_composite.gioi_thieu}</p>
                       <p className="mt-1.5 font-medium text-fg">{kqSyn.ban_do_composite.sac_thai_mat_troi_chung}</p>
@@ -1282,7 +1283,7 @@ export function KhungChiemTinh() {
                                   : p.khoang_kinh_do
                                     ? <>{p.cung_ky_hieu} {p.cung_ten} ~{Math.floor(p.khoang_kinh_do[0] % 30)}–{Math.ceil(p.khoang_kinh_do[1] % 30) || 30}°</>
                                     : <>{p.cung_ky_hieu} {p.cung_ten} {dc(p.do_cung)}°</>}
-                                {p.nha ? (en ? ` · H${p.nha}` : ` · Nhà ${p.nha}`) : ""}
+                                {p.nha ? (en ? D(" · H{0}", p.nha) : ` · Nhà ${p.nha}`) : ""}
                               </p>
                               {p.ghi_chu && <p className="mt-1 text-xs leading-snug text-gold" data-testid="composite-ghi-chu">{p.ghi_chu}</p>}
                             </div>
@@ -1291,13 +1292,13 @@ export function KhungChiemTinh() {
                         {kqSyn.ban_do_composite.goc_chieu.length > 0 && (
                           <div className="rounded-xl border border-line/70 bg-bg/50 p-3.5 text-sm">
                             <p className="font-semibold text-gold">
-                              {en ? "Internal Composite Aspects" : "Góc chiếu nội tại của mối quan hệ"}
+                              {en ? D("Internal Composite Aspects") : "Góc chiếu nội tại của mối quan hệ"}
                             </p>
                             <ul className="mt-2 space-y-1.5 text-fg-muted">
                               {kqSyn.ban_do_composite.goc_chieu.slice(0, 6).map((g, idx) => (
                                 <li key={idx}>
                                   <b className="text-fg">{g.ten_diem_1} {g.ten_loai} {g.ten_diem_2}</b>{" "}
-                                  <span className="text-gold">({en ? `orb ${g.sai_so}°` : `lệch ${doVi(g.sai_so)}°`})</span> — {g.cach_doc}
+                                  <span className="text-gold">({en ? D("orb {0}°", g.sai_so) : `lệch ${doVi(g.sai_so)}°`})</span> — {g.cach_doc}
                                 </li>
                               ))}
                             </ul>
@@ -1308,7 +1309,7 @@ export function KhungChiemTinh() {
                   </div>
                 )
               )}
-              {vaoSyn && (
+              {vaoSyn && !ban && (
                 <div className="flex justify-center pt-2" data-testid="syn-chia-se">
                   <NutChiaSeHopDoiSao
                     nguoiA={vaoSyn.a}
@@ -1324,7 +1325,7 @@ export function KhungChiemTinh() {
 
       {kq?.hanh_tinh && (
         <CuoiBaiDoc moDun="chiem_tinh"
-          cauHoi={en ? "Did this birth chart reading help you?" : "Bản đồ sao này có giúp bạn hiểu mình hơn không?"} />
+          cauHoi={en ? D("Did this birth chart reading help you?") : "Bản đồ sao này có giúp bạn hiểu mình hơn không?"} />
       )}
     </div>
   );

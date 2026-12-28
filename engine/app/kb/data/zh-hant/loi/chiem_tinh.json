@@ -1,0 +1,11 @@
+{
+ "_trang_thai": "nhap_may",
+ "en|Birth year must be within 1926–2049.": "出生年份需在 1926 到 2049 年之間。",
+ "en|Target year must be within 1926–2049.": "查看的年份需在 1926 到 2049 年之間。",
+ "en|Both people must be at least 16 years old.": "兩個人都要滿 16 歲。",
+ "en|Please confirm that the other person voluntarily consented to sharing their birth date.": "請先確認對方是自願提供出生日期。",
+ "en|We could not find this birthplace. Please pick a city from the suggestions.": "找不到這個出生地，請從建議清單裡選一個城市。",
+ "en|A time zone alone is not enough for a birth chart: please pick the birth city so we have coordinates.": "只有時區還排不出星盤，請選出生的城市，才有座標。",
+ "en|Please give both latitude and longitude.": "緯度和經度都要填。",
+ "en|, house {n}": "、第 {n} 宮"
+}

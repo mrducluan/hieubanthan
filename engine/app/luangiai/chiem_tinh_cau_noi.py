@@ -215,7 +215,8 @@ def _theo_ban_do(dh: list[dict] | None, mt: str | None, k: dict, kb_ht: dict) ->
     mo = [x for x in dh if x["chieu"] == "mo"]
     siet = [x for x in dh if x["chieu"] == "siet"]
     if mo and siet and mt == "can_bang":
-        return k["ban_do_hai"].format(mo=_loi_dau_hieu(mo[0], k, kb_ht), siet=_loi_dau_hieu(siet[0], k, kb_ht))
+        kia = next((x for x in siet if x.get("ht") != mo[0].get("ht")), siet[0])      # đừng nêu một hành tinh vừa mở vừa siết khi còn dấu hiệu khác
+        return k["ban_do_hai"].format(mo=_loi_dau_hieu(mo[0], k, kb_ht), siet=_loi_dau_hieu(kia, k, kb_ht))
     chinh = (siet if mt == "can_chu_dong" else mo) or dh
     return k["ban_do_mot"].format(dh=_loi_dau_hieu(chinh[0], k, kb_ht))
 

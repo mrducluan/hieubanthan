@@ -52,11 +52,15 @@ TEP = {
     "nhan_tuong": ["nhan_tuong_kb.json", "loi/nhan_tuong.json", "tuong_menh_doi_chieu_kb.json", "tuong_do_anh_kb.json"],
     # BA-8 (28/12/2026): công cụ Chỉ tay.
     "chi_tay": ["chi_tay_kb.json", "loi/chi_tay.json", "chi_tay_tay_kb.json", "chitay_phuong_tay_kinh_dien.json"],
+    # BA-10 (28/12/2026): công cụ Chiêm tinh (12 trang cung hoàng đạo chưa mở). Kho vận hạn 724 mục viết riêng ở lượt sau.
+    "chiem_tinh": ["chiem_tinh_hanh_tinh_cung_kb.json", "chiem_tinh_nha_kb.json", "chiem_tinh_goc_chieu_kb.json", "chiem_tinh_cap_goc_kb.json", "chiem_tinh_noi_bat_kb.json",
+                   "chiem_tinh_hanh_tinh_nha_kb.json", "chiem_tinh_van_han_kb.json", "chiem_tinh_du_bao_kb.json", "chiem_tinh_nhip_thang_kb.json", "chiem_tinh_hop_doi_kb.json",
+                   "astro_east_west_bridge_kb.json", ("chiem_tinh_transit_kb.json", r"doc_them\.")],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
 MO_DUN_TU_DIEN = {"tuvi", "battu", "chung", "lich"}
-KHONG_DICH = {"ma_mau", "slug", "source_id", "school_id", "_trang_thai", "trang_thai", "_ghi_chu", "_nguon", "_duyet_en", "nguon_ma", "pinyin", "han", "trich", "nguyen_van", "loai"}
+KHONG_DICH = {"ma_mau", "slug", "source_id", "school_id", "_trang_thai", "trang_thai", "_ghi_chu", "_nguon", "_duyet_en", "_duyet", "nguon_ma", "pinyin", "han", "trich", "nguyen_van", "loai"}
 VIET = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]")
 BIEN = re.compile(r"\{[^{}]*\}")
 SO = re.compile(r"\d+")
