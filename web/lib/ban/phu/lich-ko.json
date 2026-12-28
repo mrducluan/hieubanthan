@@ -306,14 +306,6 @@
   "moi.tv_huynh_de": "형제",
   "moi.tv_giua": "내 명반",
   "moi.tv_giua_phu": "열두 궁 · 삶의 여러 부분",
-  "moi.bc_tu_vi": "자미두수",
-  "moi.bc_bat_tu": "사주",
-  "moi.bc_nhan_tuong": "관상",
-  "moi.bc_cong_viec": "일",
-  "moi.bc_tien_bac": "돈",
-  "moi.bc_tinh_cam": "애정",
-  "moi.bc_suc_khoe": "건강",
-  "moi.bc_cung_thay": "같음",
   "qr.mac_dinh": "스캔하면 이 페이지가 열려요",
   "qr.aria": "{url} 페이지를 여는 QR 코드",
   "qr.thuong_hieu": "Hieuban",
@@ -329,7 +321,7 @@
   "lg.xem_goc": "원래 글로 보기",
   "lg.in": "인쇄 / PDF 저장",
   "lg.dang_chuan_bi_in": "인쇄 준비 중…",
-  "bd.thang_diem": "공개된 기준 · 돕는 힘 {pt}%",
+  "bd.thang_diem": "계산 기준 공개 · 나를 돕는 힘 {pt}%",
   "bd.than_aria": "타고난 힘 {pt}%: {duoi}% 아래면 받쳐 줄 힘이 더 필요하고, {tren}%부터는 강한 편이에요",
   "bd.can_diem_tua": "받쳐 줄 힘 필요",
   "bd.can_bang": "균형",
@@ -510,7 +502,15 @@
   "hs.mg_9": "UTC+9 · 한국, 일본",
   "hs.mg_9_5": "UTC+9:30 · 호주(애들레이드)",
   "hs.mg_10": "UTC+10 · 호주(시드니, 멜버른)",
-  "hs.mg_12": "UTC+12 · 뉴질랜드"
+  "hs.mg_12": "UTC+12 · 뉴질랜드",
+  "moi.cd_nhanh": "결정이 빠름",
+  "moi.cd_chac": "꼼꼼함",
+  "moi.cd_mo": "사람을 좋아함",
+  "moi.cd_kin": "속을 잘 안 보임",
+  "moi.cd_doi": "새것을 좋아함",
+  "moi.cd_ben": "꾸준함",
+  "moi.cd_thang": "솔직하게 말함",
+  "moi.cd_kheo": "말을 부드럽게 함"
  },
  "chung": {
   "ho_so.ho_ten": "이름(성 포함)",
@@ -796,6 +796,7 @@
   "Classical CJK Excerpts (Xie Ji Bian Fang Shu)": "고전 원문(흠정협기변방서)",
   "Full month": "큰달",
   "Short month": "작은달",
-  "1st lunar day": "초하루"
+  "1st lunar day": "초하루",
+  ", ": ", "
  }
 }

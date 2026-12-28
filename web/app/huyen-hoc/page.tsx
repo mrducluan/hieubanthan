@@ -249,15 +249,11 @@ export default async function HuyenHoc() {
             <p className="mt-3 max-w-2xl text-fg-muted">{c("chan_dung.mo")}</p>
             <div className="mt-5"><Button asChild size="lg"><Link href={dg("/chan-dung")}>{c("chan_dung.nut")} <ArrowRight aria-hidden /></Link></Button></div>
           </div>
-          <ul className="grid grid-cols-3 gap-2 text-center text-sm" aria-label={en ? "Three perspectives" : "Ba cách nhìn"}>
-            {(en
-              ? [["tu-vi", "Zi Wei", "environment around you"], ["bat-tu", "BaZi", "your internal elements"], ["nhan-tuong", "Face Reading", "what shows in the mirror"]] as const
-              : [["tu-vi", "Tử vi", "hoàn cảnh quanh bạn"], ["bat-tu", "Bát tự", "sức của chính bạn"], ["nhan-tuong", "Nhân tướng", "điều bạn đang thấy"]] as const
-            ).map(([k, ten, mo]) => (
-              <li key={k} className="glass rounded-2xl p-3">
+          <ul className="flex flex-wrap justify-center gap-2 text-center text-sm" aria-label={en ? "Five views" : "Năm cách xem"}>
+            {([["tu-vi", "Tử vi", "Zi Wei"], ["bat-tu", "Bát tự", "BaZi"], ["than-so", "Thần số", "Numerology"], ["chiem-tinh", "Chiêm tinh", "Astrology"], ["nhan-tuong", "Nhân tướng", "Face reading"]] as const).map(([k, ten, enTen]) => (
+              <li key={k} className="glass w-[calc(33.333%-0.5rem)] rounded-2xl p-3">
                 <HinhMang dung kieu={k} className="mx-auto h-9" />
-                <span className="mt-2 block font-serif text-base text-fg">{ten}</span>
-                <span className="block text-xs leading-snug text-fg-muted">{mo}</span>
+                <span className="mt-2 block font-serif text-base text-fg">{en ? enTen : ten}</span>
               </li>
             ))}
           </ul>

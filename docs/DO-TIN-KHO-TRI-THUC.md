@@ -27,7 +27,7 @@
 | Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 20 |  | 7 |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 20 | 1 | 8 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -245,6 +245,8 @@
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` |  | Tập quán / truyền khẩu phổ thông |  |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` |  | Ban biên tập soạn | Chặng 4.2: nháp AI Cầu nối Chiêm tinh Phương Tây × Bát tự & Tử vi Phương Đông, chủ dự án đọc duyệt 2026-12-09; mục `cau_noi_v2` (CN-2, lời đối chiếu theo 5 mảng) chủ dự án duyệt bản VI + EN 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` |  | Ban biên tập soạn |  |
+| Liên mảng · kỹ thuật | `chan_dung_net_kb.json` |  | Nháp AI chờ chủ dự án duyệt | CD-3: lời mười hai nét, ba lớp, hai mặt của Chân dung tổng hợp — nháp, chờ chủ dự án đọc duyệt; thẻ bằng chứng (_the) là cụm từ có thật trong kho gốc (tests/test_chan_dung_net.py) |
+| Liên mảng · kỹ thuật | `chan_dung_net_ty_le.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `chu_y_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` |  | Ban biên tập soạn | nghĩa đời nay do ban biên tập viết |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | khai_niem | Có nguyên văn đối chiếu | mỗi khái niệm một câu sách khớp kho nguồn; nghĩa đời nay là biên tập |
@@ -290,8 +292,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | 12 |  |  |  |  |  |  |
 | Thần số | 3 |  | 24 |  |  |  |  |
 | Lịch · tuổi · tập quán | 3 |  | 6 |  |  |  |  |
-| Liên mảng · kỹ thuật | 7 |  | 14 |  |  |  | 7 |
-| **Tổng** | 43 | 1 | 93 | 1 | 0 | 0 | 10 |
+| Liên mảng · kỹ thuật | 7 |  | 14 |  |  | 1 | 8 |
+| **Tổng** | 43 | 1 | 93 | 1 | 0 | 1 | 11 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -417,6 +419,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Lịch · tuổi · tập quán | `tuoi_dan_gian_kb.json` · **gốc** | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-22 | DUYET-13: soát hai vai, phản biện, tìm bằng chứng; uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-17-tep-cuoi.md` |
 | Liên mảng · kỹ thuật | `astro_east_west_bridge_kb.json` | Chủ dự án đọc duyệt | 2026-12-10 | Chặng 4.2 duyệt 2026-12-09; mục cau_noi_v2 duyệt 2026-12-10 |
 | Liên mảng · kỹ thuật | `chan_dung_kb.json` | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-22 | DUYET-13: soát hai vai, phản biện, tìm bằng chứng; uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-17-tep-cuoi.md` |
+| Liên mảng · kỹ thuật | `chan_dung_net_kb.json` | Chưa duyệt |  |  |
+| Liên mảng · kỹ thuật | `chan_dung_net_ty_le.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `chu_y_kb.json` · **gốc** | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-16 | DUYET-6: soát toàn tệp — vòng 1 bảy lượt, vòng 2 phản biện + tìm bằng chứng; lời người lớn giữ, thêm lời riêng cho người chưa đủ 16 tuổi; bảng câu đổi ở báo cáo; uỷ quyền 2026-12-16: «làm tiếp tuvi_phi_hoa_kb (248 câu), chu_y_kb (35) và suc_khoe_kb (27) đi em, nhớ review QC kỹ cho anh và duyệt luôn cho anh»; 2 vòng soát; báo cáo `docs/soat/2026-12-phi-hoa-chu-y-suc-khoe.md` |
 | Liên mảng · kỹ thuật | `chuyen_nghia_kb.json` | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-22 | DUYET-13: soát hai vai, phản biện, tìm bằng chứng; uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-17-tep-cuoi.md` |
 | Liên mảng · kỹ thuật | `co_van_tam_tai_kb.json` | Chủ dự án đọc duyệt | 2026-11-26 | Chặng 1–2 |

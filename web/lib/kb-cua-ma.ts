@@ -9,7 +9,7 @@ const KB_THEO_MANG: Readonly<Record<string, string>> = {
   kinhdich: "kinhdich_doi_song.json",
   thanso: "thanso_ban_do.json",
   nhantuong: "nhan_tuong_kb.json",
-  chan_dung: "chan_dung_kb.json",
+  chan_dung: "chan_dung_net_kb.json",
   tarot: "tarot_kb.json",
   giao_thoa: "giao_thoa_kb.json",
   tgt: "thoi_gian_lop_kb.json",

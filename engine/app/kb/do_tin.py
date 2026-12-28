@@ -306,6 +306,8 @@ SO: dict[str, dict] = {
                         "ghi_chu": "CUA-TRE: cụm người lớn nói lại cho bài trẻ dưới 16 tuổi + danh sách gập — lời ban biên tập"},
     "hoan_canh_kb.json": {"mang": "chung", "muc": "bien_tap",
                           "ghi_chu": "EN-2 mục 5 đã duyệt; phần HC-2 / HC-2b / HC-2c (theo_khai, cau_theo_khai, luan_theo_khai, lech_khai) chủ dự án đọc duyệt 2026-12-03"},
+    "chan_dung_net_kb.json": {"mang": "chung", "muc": "nhap_ai_cho_duyet",
+                              "ghi_chu": "CD-3: lời mười hai nét, ba lớp, hai mặt của Chân dung tổng hợp — nháp, chờ chủ dự án đọc duyệt; thẻ bằng chứng (_the) là cụm từ có thật trong kho gốc (tests/test_chan_dung_net.py)"},
     "go_nut_doi_song_kb.json": {"mang": "chung", "muc": "bien_tap", "ghi_chu": "Chặng 1: 4 mạch gỡ nút đời sống. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap"},
     "ung_dung_co_dien_kb.json": {"mang": "chung", "muc": "bien_tap", "ghi_chu": "Chặng 1: ứng dụng Ngũ hành, điều hoà Vận 9 & đối chiếu 2 phái. Chủ dự án đọc duyệt 2026-11-26, nâng bien_tap"},
     **{f: {"mang": "chung", "muc": "bien_tap"} for f in (
@@ -313,7 +315,7 @@ SO: dict[str, dict] = {
         "push_sang_nay.json", "sinh_nuoc_ngoai_kb.json", "tuan_hai_nguoi_kb.json", "tu_dien.json", "y_dinh_chung.json")},
     # ---- Tệp kỹ thuật
     **{f: {"mang": "chung", "muc": "he_thong"} for f in (
-        "dong_thuan_thong_ke.json", "goc_nhin.json", "ngay_cap_nhat.json", "slug_en.json", "ten_en.json", "tham_dinh.json",
+        "chan_dung_net_ty_le.json", "dong_thuan_thong_ke.json", "goc_nhin.json", "ngay_cap_nhat.json", "slug_en.json", "ten_en.json", "tham_dinh.json",
         "thuat_ngu_en.json")},
 }
 

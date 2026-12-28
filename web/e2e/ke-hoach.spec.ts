@@ -41,7 +41,7 @@ test("/thoi-gian-toi: chọn việc → câu trả lời, 12 tháng, chi tiết 
 
 test("?kw=: tiêu đề theo nhóm quảng cáo ở /chan-dung và /thoi-gian-toi; mã lạ giữ tiêu đề mặc định", async ({ page }) => {
   await page.goto("/chan-dung?kw=tong-hop");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Chân dung bạn qua Tử vi, Bát tự và tướng mặt");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bạn là người thế nào, qua năm cách xem");
   await page.goto("/thoi-gian-toi?kw=thang-tot");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tháng nào hợp để đổi việc, mua nhà, cưới hỏi?");
   await page.goto("/chan-dung?kw=<script>");

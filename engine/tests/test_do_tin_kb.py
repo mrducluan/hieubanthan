@@ -108,7 +108,8 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
     # Thêm / bớt tệp = quyết định có chủ đích (12 tệp Chặng 3–4 chủ dự án duyệt 2026-12-09; CT-DB + CT-NT duyệt 2026-12-10;
     # CT-NB đợt 1 + 2 + kho transit đợt 3 duyệt 2026-12-10).
     # RIÊNG-1: tuoi_cao_kb duyệt theo uỷ quyền 2026-12-23 → bien_tap.
-    assert ai == set(), ai
+    # CD-3 (2026-12-28): lời mười hai nét của Chân dung tổng hợp — chờ chủ dự án đọc duyệt.
+    assert ai == {"chan_dung_net_kb.json"}, ai
     assert not ai & set(_tep_luat_tom_y())
 
 

@@ -266,9 +266,13 @@ test.describe("/en/portrait + /en/year-ahead", () => {
     await napHoSo(p2, HO_SO_EN);
     await napKhaoSat(p2);
     await p2.goto(`${new URL(page.url()).origin}/en/portrait`);
+    const cd = p2.getByTestId("chan-dung-net");
+    await expect(cd).toBeVisible({ timeout: 40_000 });
+    await expect(cd.getByTestId("cdn-cau")).toContainText(/^You are /);
+    await expect(cd.getByTestId("cdn-chu-thich")).toContainText("Face reading");
+    await p2.getByTestId("cd-mang-doi").locator("summary").click();
     const mt = p2.getByTestId("ma-tran-ba-cach");
-    await expect(mt).toBeVisible({ timeout: 40_000 });
-    await expect(mt).toContainText("Three views, one person");
+    await expect(mt).toContainText("Extra: six areas of life");
     await expect(mt.locator("tbody tr")).toHaveCount(6);
     await expect(p2.getByTestId("cd-trang-thai")).toContainText("12 features");
     await expect(p2.getByTestId("mt-cong_viec").getByTestId("chip-muc")).toHaveCount(3);

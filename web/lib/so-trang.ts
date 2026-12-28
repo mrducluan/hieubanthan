@@ -250,7 +250,7 @@ export const SO_TRANG: readonly MucSoTrang[] = [
   tuNd(ND_SAO_HAN, "Xem sao hạn theo tuổi: La Hầu, Kế Đô, Thái Bạch", CHU_SAO_HAN),   // MT-ĐS B3
   tuNd(ND_DOI_LICH, "Đổi lịch âm dương: ngày âm hôm nay, can chi", CHU_DOI_LICH),   // SEO-L5
   tuNd(ND_THOI_GIAN_TOI, "3 tháng tới, 12 tháng tới và năm tới của bạn", CHU_THOI_GIAN_TOI),   // NAM-2
-  tuNd(ND_CHAN_DUNG, "Chân dung tổng hợp: Tử vi, Bát tự, nhân tướng", CHU_CHAN_DUNG),   // CD-1
+  tuNd(ND_CHAN_DUNG, "Chân dung tổng hợp: bạn là người thế nào", CHU_CHAN_DUNG),   // CD-1
   { duong: "/ban-than", nhom: "cong_cu", ten: "Hồ sơ bản thân", o: ["seo", "khoi_duoi", "khoi_cuoi"], mac_dinh: {
     tieu_de_seo: "Hồ sơ bản thân",
     mo_ta_seo: "Trang của bạn: bốn con số chủ đạo, nhịp ngày – tháng – năm cá nhân, bản đồ con số và lối tắt sang hợp đôi, huyền học.",

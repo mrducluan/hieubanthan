@@ -1,0 +1,1940 @@
+{
+ "_nguon": "CD-3 (2026-12-28) — lời cho \"Chân dung theo nét\" (luangiai/chan_dung_net.py): mười hai nét người, sáu cặp hai mặt, ba lớp. `the` = thẻ bằng chứng: mỗi nét của một nguồn phải có cụm từ THẬT trong câu của kho gốc (test khoá), không tự gán nghĩa mới cho sao, can, con số hay cung hoàng đạo. Lời do máy viết, chờ chủ dự án đọc.",
+ "_trang_thai": "nhap_ai_cho_duyet",
+ "source_id": "hbt_bien_tap_chan_dung_v3",
+ "school_id": "lien_mon",
+ "truc": {
+  "quyet": [
+   "nhanh",
+   "chac"
+  ],
+  "nguoi": [
+   "mo",
+   "kin"
+  ],
+  "nhip": [
+   "doi",
+   "ben"
+  ],
+  "vai": [
+   "dan",
+   "do"
+  ],
+  "noi": [
+   "thang",
+   "kheo"
+  ],
+  "nghi": [
+   "ly",
+   "cam"
+  ]
+ },
+ "net": {
+  "nhanh": {
+   "ten": "Quyết nhanh",
+   "tieu_de": "Thấy việc là làm, ít khi đứng bàn lâu",
+   "mo_ta": "Khi người khác còn cân nhắc, bạn đã thử rồi. Bạn học bằng cách làm, sai thì sửa ngay trên đường.",
+   "dung": "Việc sửa lại được thì cứ làm ngay; việc ký tên, trả tiền hay nói lời nặng thì để qua một đêm.",
+   "ngoai": "nhanh nhẹn, gặp việc là xắn tay",
+   "loi": "quyết nhanh, thấy việc là làm",
+   "trong": "được làm ngay điều mình nghĩ, chờ lâu là bứt rứt",
+   "v21": "Mỗi ngày chọn một việc định làm ngay, dừng mười phút viết ra một điều có thể hỏng, rồi mới làm",
+   "viec": {
+    "tieu_de": "Bạn mạnh ở đoạn mở đầu",
+    "noi_dung": "Việc gấp, việc chưa ai dám nhận mà giao bạn là chạy. Đoạn kiểm lại và hoàn thiện dễ bị bỏ qua, vì bạn đã nghĩ sang việc kế.",
+    "lam": "Nhận phần khởi động, rồi hẹn sẵn một người kỹ tính soát đoạn cuối."
+   },
+   "nha": {
+    "tieu_de": "Bạn thương bằng cách ra tay giúp",
+    "noi_dung": "Người thân kể chuyện buồn, bạn đưa ngay cách giải quyết. Nhiều khi họ chỉ muốn được nghe hết câu.",
+    "lam": "Hỏi trước một câu: cần mình nghe hay cần mình giúp?"
+   },
+   "met": {
+    "tieu_de": "Khi bị dồn, bạn tăng tốc",
+    "noi_dung": "Áp lực làm bạn quyết nhanh hơn nữa, trả lời cụt hơn, rồi phải quay lại sửa việc vừa chốt.",
+    "lam": "Thấy mình trả lời tin nhắn trong vài giây thì đứng dậy đi một vòng rồi mới viết tiếp."
+   }
+  },
+  "chac": {
+   "ten": "Làm chắc",
+   "tieu_de": "Nghĩ kỹ, chắc rồi mới làm",
+   "mo_ta": "Bạn xem trước đường lui rồi mới bước. Nhờ vậy bạn ít phải sửa sai lớn, đổi lại có lúc cơ hội đi qua khi bạn còn đang tính.",
+   "dung": "Đặt hạn cho việc cân nhắc: hết hạn mà không có lý do mới để dừng thì làm thử ở cỡ nhỏ.",
+   "ngoai": "điềm đạm, quan sát trước khi lên tiếng",
+   "loi": "nghĩ kỹ, chắc rồi mới làm",
+   "trong": "biết trước đường lui thì mới yên lòng",
+   "v21": "Mỗi ngày quyết xong một việc nhỏ trong năm phút, không hỏi thêm ai",
+   "viec": {
+    "tieu_de": "Bạn là người ít để lọt lỗi",
+    "noi_dung": "Việc cần chính xác, cần giữ an toàn thì bạn làm hơn nhiều người. Chỗ hao sức là xem đi xem lại thứ đã đủ tốt.",
+    "lam": "Ghi trước thế nào là đủ, chạm mức ấy thì giao."
+   },
+   "nha": {
+    "tieu_de": "Bạn mở lòng chậm",
+    "noi_dung": "Bạn quan sát khá lâu rồi mới tin ai. Người kia có thể tưởng bạn không quan tâm, trong khi bạn chỉ đang chắc dần.",
+    "lam": "Nói thẳng một câu: mình cần thêm thời gian, không phải mình không muốn."
+   },
+   "met": {
+    "tieu_de": "Khi bị dồn, bạn đứng lại",
+    "noi_dung": "Càng gấp bạn càng muốn thêm thông tin, nên việc ứ lại đúng lúc cần chốt.",
+    "lam": "Viết ra hai lựa chọn, bỏ cái khó sửa hơn, làm cái còn lại."
+   }
+  },
+  "mo": {
+   "ten": "Hướng ra người",
+   "tieu_de": "Có bạn là có không khí",
+   "mo_ta": "Bạn bắt chuyện dễ, nhớ chuyện của người khác và làm chỗ đông bớt gượng. Bạn lại sức khi được gặp người hơn là khi ngồi một mình.",
+   "dung": "Giữ vài người để nói chuyện thật, đừng chia đều mình cho mọi cuộc hẹn.",
+   "ngoai": "dễ gần, dễ bắt chuyện",
+   "loi": "cởi mở, lấy sức từ người xung quanh",
+   "trong": "có người để kể, có chỗ để được thấy",
+   "v21": "Mỗi ngày nhắn hỏi thăm một người, mỗi tuần bớt một cuộc hẹn bạn không thật muốn đi",
+   "viec": {
+    "tieu_de": "Cơ hội của bạn đến qua người",
+    "noi_dung": "Bạn hợp phần gặp gỡ, giới thiệu, nối các bên với nhau. Phần phải ngồi một mình với bảng số hay giấy tờ thì hay bị để lại cuối ngày.",
+    "lam": "Xếp việc giấy tờ vào giờ đầu buổi sáng, trước khi mở điện thoại."
+   },
+   "nha": {
+    "tieu_de": "Bạn cần được đáp lời",
+    "noi_dung": "Bạn nói ra điều mình thương và mong người kia cũng nói. Gặp người ít lời, bạn dễ tưởng mình bị lạnh nhạt.",
+    "lam": "Hỏi người ấy thường tỏ lòng bằng cách nào, rồi để ý đúng cách đó."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, bạn càng tìm chỗ đông",
+    "noi_dung": "Buồn thì bạn đi gặp bạn bè cho quên, về nhà chuyện vẫn còn nguyên.",
+    "lam": "Mỗi tuần giữ một buổi tối không hẹn ai, viết ra điều đang làm mình nặng đầu."
+   }
+  },
+  "kin": {
+   "ten": "Kín lòng",
+   "tieu_de": "Giữ nhiều trong lòng, ít người biết hết",
+   "mo_ta": "Bạn nghe nhiều hơn kể. Chuyện nặng bạn thường tự xoay xở xong rồi mới nói, nên người thân hay biết sau cùng.",
+   "dung": "Chọn một người tin được và kể lúc chuyện còn nhỏ.",
+   "ngoai": "kín đáo, giữ khoảng cách lúc đầu",
+   "loi": "kín đáo, nghĩ nhiều hơn nói",
+   "trong": "một khoảng riêng không ai hỏi tới",
+   "v21": "Mỗi tối viết ba dòng về điều bạn chưa nói với ai, mỗi tuần kể ra một điều trong đó",
+   "viec": {
+    "tieu_de": "Bạn làm tốt khi được yên",
+    "noi_dung": "Giao việc rõ rồi để bạn tự làm là bạn làm rất sâu. Điểm thiệt là người khác ít biết bạn đã làm bao nhiêu.",
+    "lam": "Cuối tuần gửi ba dòng việc đã xong cho người giao việc."
+   },
+   "nha": {
+    "tieu_de": "Người thương bạn phải đoán",
+    "noi_dung": "Bạn im khi buồn vì không muốn làm phiền. Người kia thấy im lặng lại nghĩ mình có lỗi.",
+    "lam": "Khi chưa muốn nói, báo một câu: mình đang mệt chuyện khác, tối mai mình kể."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, bạn rút vào",
+    "noi_dung": "Bạn trả lời ngắn dần, bớt gặp người, rồi một mình nghĩ đi nghĩ lại một chuyện.",
+    "lam": "Chưa kể được thì nhắn cho một người: hôm nay mình hơi mệt."
+   }
+  },
+  "doi": {
+   "ten": "Thích cái mới",
+   "tieu_de": "Chán nhanh với việc lặp lại",
+   "mo_ta": "Chỗ mới, người mới, cách làm mới làm bạn tỉnh hẳn ra. Khi mọi thứ vào nếp, bạn bắt đầu nhìn sang chỗ khác.",
+   "dung": "Trước khi bắt đầu điều mới, khép hẳn một điều đang dở.",
+   "ngoai": "linh hoạt, vào chỗ mới là hoà được ngay",
+   "loi": "thích cái mới, dễ đổi hướng",
+   "trong": "thấy đời mình còn đang chuyển động",
+   "v21": "Chọn một điều đang dở, mỗi ngày dành 20 phút cho tới khi xong, chưa bắt đầu điều nào khác",
+   "viec": {
+    "tieu_de": "Bạn hợp việc có thay đổi",
+    "noi_dung": "Dự án ngắn, việc mới mở, việc phải đi lại làm bạn có hứng. Việc ngày nào cũng giống nhau thì bạn làm kém dần mà không nhận ra.",
+    "lam": "Xin nhận thêm một phần mới trong việc cũ trước khi nghĩ tới chuyện đổi chỗ."
+   },
+   "nha": {
+    "tieu_de": "Bạn sợ nhạt hơn sợ khó",
+    "noi_dung": "Cãi nhau bạn còn chịu được, chứ cuối tuần nào cũng một kiểu thì bạn thấy ngột.",
+    "lam": "Mỗi tháng rủ người nhà thử một điều chưa ai từng làm."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, bạn muốn bỏ hết, bắt đầu lại",
+    "noi_dung": "Ý nghĩ đổi hết đến mạnh nhất đúng lúc bạn thiếu ngủ.",
+    "lam": "Ngủ đủ ba đêm rồi xem lại ý muốn ấy còn không."
+   }
+  },
+  "ben": {
+   "ten": "Bền, giữ nếp",
+   "tieu_de": "Đã nhận là theo tới cùng",
+   "mo_ta": "Bạn giữ lời, giữ nếp và không bỏ dở giữa chừng. Người khác dựa vào bạn được vì bạn hôm nay giống bạn hôm qua.",
+   "dung": "Ba tháng một lần, xem lại một nếp đang giữ: nó còn đúng, hay chỉ vì đã quen?",
+   "ngoai": "vững, nói là giữ lời",
+   "loi": "bền, đã nhận là theo tới cùng",
+   "trong": "một nếp sống ổn định và vài thứ không đổi",
+   "v21": "Mỗi tuần đổi một thói quen nhỏ: đường về nhà, món ăn sáng, giờ tập",
+   "viec": {
+    "tieu_de": "Bạn thắng ở đoạn dài",
+    "noi_dung": "Việc cần nhiều tháng mới thấy kết quả thì bạn trụ được khi người khác đã nản. Chỗ khó của bạn là lúc cách làm đổi giữa chừng.",
+    "lam": "Khi phải đổi cách làm, xin một tuần chạy song song cũ và mới rồi mới bỏ cái cũ."
+   },
+   "nha": {
+    "tieu_de": "Bạn thương bằng sự có mặt",
+    "noi_dung": "Bạn ít nói lời ngọt, nhưng ngày nào cũng ở đó. Người cần nghe lời nói có thể không nhận ra.",
+    "lam": "Mỗi tuần nói thành lời một điều bạn vẫn làm cho họ vì thương."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, bạn vẫn cố cho xong",
+    "noi_dung": "Bạn coi nghỉ là bỏ dở, nên thường dừng muộn hơn sức mình.",
+    "lam": "Đặt giờ dừng trước khi bắt đầu, tới giờ thì dừng dù chưa xong."
+   }
+  },
+  "dan": {
+   "ten": "Tự quyết",
+   "tieu_de": "Muốn tự cầm lái",
+   "mo_ta": "Bạn khó ngồi yên khi cả nhóm không ai chốt. Bạn nhận phần quyết và chịu luôn phần trách nhiệm.",
+   "dung": "Việc nào lớn thì để lại một phần cho người khác quyết, kể cả khi bạn thấy mình làm nhanh hơn.",
+   "ngoai": "có uy, nói ra là có người theo",
+   "loi": "tự quyết, sẵn sàng đứng mũi",
+   "trong": "được tự quyết chuyện của mình",
+   "v21": "Mỗi ngày nhường một quyết định nhỏ cho người khác và không sửa lại",
+   "viec": {
+    "tieu_de": "Bạn cần quyền đi kèm việc",
+    "noi_dung": "Được giao kết quả cần đạt rồi tự chọn cách làm thì bạn làm hết sức. Bị soi từng bước thì bạn mất hứng rất nhanh.",
+    "lam": "Khi nhận việc, hỏi rõ phần nào mình được tự quyết."
+   },
+   "nha": {
+    "tieu_de": "Bạn dễ quyết thay",
+    "noi_dung": "Bạn lo trước, sắp trước, chọn luôn cho cả nhà. Người thân được lo, nhưng có lúc thấy mình không được hỏi.",
+    "lam": "Việc chung thì đưa hai phương án và để người kia chọn."
+   },
+   "met": {
+    "tieu_de": "Khi bị dồn, bạn ôm hết",
+    "noi_dung": "Càng căng bạn càng khó nhờ ai, vì thấy giải thích còn lâu hơn tự làm.",
+    "lam": "Hôm nay nhờ người khác đúng một việc, chấp nhận họ làm kém bạn một chút."
+   }
+  },
+  "do": {
+   "ten": "Nâng đỡ người khác",
+   "tieu_de": "Lo cho người khác trước, mình sau",
+   "mo_ta": "Bạn thấy yên khi người quanh mình ổn. Ai nhờ bạn cũng khó từ chối, nên phần của bạn thường bị đẩy xuống cuối ngày.",
+   "dung": "Trước khi nhận lời, hẹn trả lời sau một giờ để xem mình còn sức không.",
+   "ngoai": "tử tế, sẵn lòng giúp",
+   "loi": "hay lo cho người khác trước mình",
+   "trong": "thấy mình có ích cho ai đó",
+   "v21": "Mỗi ngày làm một điều cho chính mình trước khi lo cho người khác",
+   "viec": {
+    "tieu_de": "Bạn giữ cho nhóm chạy êm",
+    "noi_dung": "Nhiều việc không tên trong nhóm là do bạn làm. Không ai giao nên cũng ít ai ghi nhận.",
+    "lam": "Kể tên ba việc không tên ấy với người giao việc, xin tính vào phần của bạn."
+   },
+   "nha": {
+    "tieu_de": "Bạn cho nhiều mà ít nói mình cần gì",
+    "noi_dung": "Bạn nhớ ai thích ăn gì, ai đang mệt. Tới lúc bạn mệt thì không ai biết, vì bạn không nói.",
+    "lam": "Tuần này nhờ người nhà một việc cụ thể, nói rõ ngày giờ."
+   },
+   "met": {
+    "tieu_de": "Khi cạn sức, bạn vẫn gật đầu",
+    "noi_dung": "Bạn nhận thêm việc đúng lúc đang đuối, rồi tủi vì không ai hỏi han.",
+    "lam": "Tập sẵn một câu: tuần này mình kín rồi, tuần sau mình giúp được."
+   }
+  },
+  "thang": {
+   "ten": "Nói thẳng",
+   "tieu_de": "Nghĩ sao nói vậy",
+   "mo_ta": "Bạn ghét vòng vo và khó giả vờ đồng ý. Người ta tin lời bạn, dù có khi nghe xong mất một ngày mới nguôi.",
+   "dung": "Nói điều mình đồng ý trước, rồi mới nói chỗ chưa ổn.",
+   "ngoai": "thẳng thắn, rõ ràng",
+   "loi": "nghĩ sao nói vậy",
+   "trong": "mọi thứ rõ ràng, không phải đoán ý ai",
+   "v21": "Mỗi ngày, trước một câu góp ý, nói ra một điều người ấy đã làm tốt",
+   "viec": {
+    "tieu_de": "Bạn nói ra chuyện ai cũng né",
+    "noi_dung": "Nhờ bạn mà lỗi lộ sớm. Nhưng nói trước đông người thì người nghe lo giữ mặt mũi hơn là sửa.",
+    "lam": "Khen thì nói giữa nhóm, góp ý thì gặp riêng."
+   },
+   "nha": {
+    "tieu_de": "Ở cạnh bạn ít khi phải đoán",
+    "noi_dung": "Có gì bạn nói luôn, xong là quên. Người nghe lại nhớ lâu hơn bạn tưởng.",
+    "lam": "Sau một lần nói nặng, quay lại hỏi: câu lúc nãy có nặng quá không?"
+   },
+   "met": {
+    "tieu_de": "Khi mệt, lời bạn sắc hơn",
+    "noi_dung": "Ý vẫn đúng, nhưng chữ dùng nặng hơn điều bạn muốn nói.",
+    "lam": "Đang bực thì viết ra giấy, sáng hôm sau đọc lại rồi mới gửi."
+   }
+  },
+  "kheo": {
+   "ten": "Khéo giữ ý",
+   "tieu_de": "Giữ hoà khí, chọn lời mà nói",
+   "mo_ta": "Bạn biết lúc nào nên nói, lúc nào nên thôi, nên ít làm ai mất mặt. Đổi lại, điều bạn thật sự muốn hay bị nói giảm đi tới mức không ai nghe ra.",
+   "dung": "Mỗi khi nói giảm, thêm một câu nói rõ mình muốn gì.",
+   "ngoai": "nhã nhặn, dễ chịu",
+   "loi": "khéo giữ ý, ngại làm ai mất lòng",
+   "trong": "không khí êm, không ai giận ai",
+   "v21": "Mỗi ngày nói ra một ý muốn của mình bằng câu mở đầu “Mình muốn…”",
+   "viec": {
+    "tieu_de": "Bạn nối được hai bên đang căng",
+    "noi_dung": "Thương lượng, chăm khách, dàn xếp là chỗ bạn hơn người. Chỗ hở là tin xấu bạn báo chậm vì ngại.",
+    "lam": "Tin không vui thì báo trong ngày, kèm luôn một cách xử lý."
+   },
+   "nha": {
+    "tieu_de": "Bạn nhịn để yên nhà",
+    "noi_dung": "Chuyện nhỏ bạn bỏ qua, nhưng bỏ qua nhiều lần thì dồn thành một lần rất to.",
+    "lam": "Chuyện nào khó chịu tới lần thứ ba thì nói, đừng đợi tới lần thứ mười."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, bạn cười cho qua",
+    "noi_dung": "Ngoài mặt vẫn vui, nên không ai biết bạn đã quá sức.",
+    "lam": "Có người hỏi dạo này sao rồi thì trả lời thật một lần."
+   }
+  },
+  "ly": {
+   "ten": "Đi bằng lý lẽ",
+   "tieu_de": "Phải hiểu vì sao rồi mới theo",
+   "mo_ta": "Bạn hay hỏi tại sao và thấy chỗ chưa khớp nhanh hơn người khác. Điều chưa hiểu làm bạn nghĩ tới khuya.",
+   "dung": "Khi chuyện thuộc về tình cảm, hỏi người ta thấy thế nào trước khi hỏi vì sao.",
+   "ngoai": "sắc sảo, nói có lý",
+   "loi": "phải hiểu vì sao rồi mới theo",
+   "trong": "hiểu tới nơi điều mình thắc mắc",
+   "v21": "Mỗi ngày hỏi một người “bạn thấy thế nào” và nghe hết, không giải thích thêm",
+   "viec": {
+    "tieu_de": "Bạn gỡ được chỗ rối",
+    "noi_dung": "Việc cần phân tích, tìm lỗi, lập phương án là đất của bạn. Quá tay thì tới hạn vẫn còn một câu hỏi chưa xong.",
+    "lam": "Đặt giờ dừng phân tích, viết kết luận bằng ba dòng."
+   },
+   "nha": {
+    "tieu_de": "Bạn giải thích khi người ta cần dỗ",
+    "noi_dung": "Bạn tìm lý do cho nỗi buồn của người thân. Họ nghe như đang bị phân xử.",
+    "lam": "Nói một câu: chuyện này mệt thật, rồi ngồi nghe năm phút."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, đầu bạn không chịu nghỉ",
+    "noi_dung": "Nằm xuống là chuyện trong ngày chạy lại từ đầu, lần nào cũng ra thêm một điều phải lo.",
+    "lam": "Để giấy bút cạnh giường, ghi ra rồi hẹn mình nghĩ tiếp lúc tám giờ sáng."
+   }
+  },
+  "cam": {
+   "ten": "Nhạy cảm xúc",
+   "tieu_de": "Nhìn nét mặt là biết chuyện",
+   "mo_ta": "Bạn bắt được điều người khác chưa nói. Ở cạnh người vui bạn vui theo, ở cạnh người nặng lòng thì về nhà bạn cũng nặng.",
+   "dung": "Khi tự nhiên thấy buồn, hỏi mình: chuyện này của mình hay của người vừa gặp?",
+   "ngoai": "tinh ý, dễ đồng cảm",
+   "loi": "nhạy, nhìn nét mặt là biết chuyện",
+   "trong": "được ai đó hiểu mà không phải giải thích",
+   "v21": "Mỗi tối ghi một cảm xúc trong ngày và nó đến từ chuyện của ai",
+   "viec": {
+    "tieu_de": "Bạn hiểu người trước khi hiểu việc",
+    "noi_dung": "Bạn đoán đúng khách ngại gì, nhóm đang vướng gì. Đổi lại, một lời chê ngắn theo bạn cả buổi.",
+    "lam": "Ghi lời chê thành một việc cần sửa, bỏ phần giọng điệu ra ngoài."
+   },
+   "nha": {
+    "tieu_de": "Bạn nghe được cả điều không nói",
+    "noi_dung": "Người thân chưa mở lời bạn đã biết. Nhưng đoán mãi cũng có lúc sai, rồi buồn vì chuyện không có thật.",
+    "lam": "Đoán xong thì hỏi lại một câu ngắn để kiểm."
+   },
+   "met": {
+    "tieu_de": "Khi mệt, chuyện nhỏ cũng thành to",
+    "noi_dung": "Một tin nhắn cụt đủ làm bạn nghĩ cả tối.",
+    "lam": "Đợi tới sáng rồi đọc lại tin ấy, hoặc gọi thẳng hỏi một câu."
+   }
+  }
+ },
+ "hai_mat": {
+  "quyet": {
+   "tieu_de": "Vừa nhanh vừa đắn đo",
+   "noi_dung": "Việc nhỏ bạn làm liền tay, việc lớn lại tính tới tính lui. Người ngoài khó đoán bạn vì họ chỉ thấy một trong hai lúc ấy.",
+   "lam": "Chia việc thành hai loại: sửa được thì làm ngay, khó sửa thì hẹn ngày chốt.",
+   "nhanh>chac": {
+    "tieu_de": "Ngoài nhanh, trong đắn đo",
+    "noi_dung": "Người ta thấy bạn nhận lời ngay. Ít ai biết tối về bạn còn xem lại mình quyết vậy có đúng không."
+   },
+   "chac>nhanh": {
+    "tieu_de": "Ngoài điềm tĩnh, trong sốt ruột",
+    "noi_dung": "Người ta tưởng bạn còn đang nghĩ. Thật ra bạn đã muốn làm từ lâu và đang cố chờ."
+   }
+  },
+  "nguoi": {
+   "tieu_de": "Cần người, rồi lại cần yên",
+   "noi_dung": "Có hôm bạn rủ cả nhóm, hôm sau không muốn trả lời ai. Gặp người cho bạn vui, ở một mình cho bạn lại sức, nên thiếu bên nào cũng mệt.",
+   "lam": "Sau một buổi đông người, xếp sẵn nửa ngày không hẹn.",
+   "mo>kin": {
+    "tieu_de": "Ngoài cởi mở, trong kín",
+    "noi_dung": "Ai gặp cũng thấy bạn dễ nói chuyện. Nhưng chuyện nặng nhất của bạn thì rất ít người được nghe."
+   },
+   "kin>mo": {
+    "tieu_de": "Ngoài kín, trong mong được gần",
+    "noi_dung": "Lúc đầu bạn giữ khoảng cách nên người ta ngại bắt chuyện. Thật ra bạn mong có người chủ động hỏi."
+   }
+  },
+  "nhip": {
+   "tieu_de": "Muốn đổi mà vẫn muốn chắc",
+   "noi_dung": "Bạn chán khi mọi thứ lặp lại, nhưng mất nếp quen cũng làm bạn chông chênh. Nên bạn hay đổi một mảng và giữ chặt mảng khác.",
+   "lam": "Mỗi lần chỉ đổi một thứ, giữ nguyên chỗ ở, giờ ngủ và người thân.",
+   "doi>ben": {
+    "tieu_de": "Ngoài linh hoạt, trong cần nếp",
+    "noi_dung": "Người ta thấy bạn đổi chỗ, đổi ý nhẹ nhàng. Bên trong bạn vẫn cần vài thứ không bao giờ đổi."
+   },
+   "ben>doi": {
+    "tieu_de": "Ngoài ổn định, trong muốn đi",
+    "noi_dung": "Nhìn vào ai cũng tưởng bạn hài lòng với nếp cũ. Trong đầu bạn thì đã đi thử chỗ khác nhiều lần."
+   }
+  },
+  "vai": {
+   "tieu_de": "Vừa muốn cầm lái vừa muốn chiều người",
+   "noi_dung": "Bạn có ý của mình rất rõ, rồi lại nhường vì sợ người kia buồn. Nhường xong bạn mới thấy tiếc.",
+   "lam": "Nói ý mình trước, hỏi ý người kia sau, rồi mới quyết có nhường không.",
+   "dan>do": {
+    "tieu_de": "Ngoài cứng, trong mềm",
+    "noi_dung": "Bạn quyết dứt khoát nên có người ngại bạn. Thật ra phần lớn điều bạn quyết là để lo cho họ."
+   },
+   "do>dan": {
+    "tieu_de": "Ngoài dễ chiều, trong có chủ kiến",
+    "noi_dung": "Người ta quen nhờ bạn vì bạn ít từ chối. Nhưng điều gì bạn đã quyết thì khó ai lay được."
+   }
+  },
+  "noi": {
+   "tieu_de": "Lúc thẳng, lúc vòng",
+   "noi_dung": "Với người thân bạn nói không rào đón, với người ngoài lại cân từng chữ. Người ở gần bạn vì vậy hay nhận phần khó nghe hơn.",
+   "lam": "Dành cho người nhà một nửa sự nhã nhặn bạn vẫn dành cho người lạ.",
+   "thang>kheo": {
+    "tieu_de": "Ngoài thẳng, trong ngại mất lòng",
+    "noi_dung": "Bạn nói ra rất gọn. Nói xong bạn lại để ý mãi xem người kia có giận không."
+   },
+   "kheo>thang": {
+    "tieu_de": "Ngoài nhã nhặn, trong đã có câu trả lời",
+    "noi_dung": "Bạn gật đầu cho êm chuyện. Trong lòng bạn đã nghĩ một câu khác, rõ hơn nhiều."
+   }
+  },
+  "nghi": {
+   "tieu_de": "Đầu nói một đằng, lòng nói một nẻo",
+   "noi_dung": "Bạn phân tích đủ lý do rồi vẫn chọn theo cảm giác, hoặc ngược lại. Điều làm bạn mệt là phải giải thích lựa chọn ấy.",
+   "lam": "Ghi hai cột: lý do và cảm giác. Hai cột cùng nghiêng một bên thì làm.",
+   "ly>cam": {
+    "tieu_de": "Ngoài lý trí, trong dễ mủi lòng",
+    "noi_dung": "Người ta thấy bạn nói chuyện đâu ra đó. Ít ai biết một lời vô tình theo bạn mấy ngày."
+   },
+   "cam>ly": {
+    "tieu_de": "Ngoài mềm, trong rất tỉnh",
+    "noi_dung": "Người ta thấy bạn dễ mủi lòng. Nhưng lúc cần quyết, bạn tính kỹ hơn họ tưởng."
+   }
+  }
+ },
+ "cau": {
+  "hai_net": "Bạn là người {a}; {b}.",
+  "mot_net": "Bạn là người {a}.",
+  "ngoai": "Người mới gặp thấy bạn {x}.",
+  "trong": "Bên trong, bạn cần {x}."
+ },
+ "lop": {
+  "ngoai": {
+   "ten": "Người ngoài thấy",
+   "tieu_de": "Người ngoài thấy bạn: {x}",
+   "tieu_de_trong": "Người ngoài thấy bạn",
+   "noi_dung": "Ấn tượng của người mới gặp, trước khi họ biết bạn lâu."
+  },
+  "loi": {
+   "ten": "Cốt lõi",
+   "tieu_de": "Cốt lõi của bạn: {x}",
+   "tieu_de_trong": "Cốt lõi của bạn",
+   "noi_dung": "Con người bạn khi được tự quyết, không phải chiều ai."
+  },
+  "trong": {
+   "ten": "Bên trong cần",
+   "tieu_de": "Bên trong bạn cần: {x}",
+   "tieu_de_trong": "Điều bên trong bạn cần",
+   "noi_dung": "Điều làm bạn thấy đủ. Thiếu nó lâu ngày bạn mệt mà khó nói vì sao."
+  }
+ },
+ "goc": {
+  "tuvi.menh": "cung Mệnh",
+  "tuvi.thien_di": "cung Thiên Di",
+  "tuvi.phuc_duc": "cung Phúc Đức",
+  "battu.nhat_chu": "can ngày sinh",
+  "battu.cach": "tháng sinh",
+  "thanso.duong_doi": "số đường đời",
+  "thanso.linh_hon": "số linh hồn",
+  "thanso.nhan_cach": "số nhân cách",
+  "chiemtinh.mat_troi": "Mặt Trời",
+  "chiemtinh.mat_trang": "Mặt Trăng",
+  "chiemtinh.cung_moc": "Cung Mọc",
+  "nhantuong.ngu_hinh": "dáng mặt"
+ },
+ "mon": {
+  "tuvi": "Tử vi",
+  "battu": "Bát tự",
+  "thanso": "Thần số",
+  "chiemtinh": "Chiêm tinh",
+  "nhantuong": "Nhân tướng"
+ },
+ "cau_nguon": {
+  "thanso.linh_hon": "Điều bạn mong: {x}",
+  "thanso.nhan_cach": "Người khác thấy ở bạn: {x}."
+ },
+ "hiem": {
+  "hiem": "{mon} cùng nhắc nét này. Thử trên {n} ngày giờ sinh ngẫu nhiên, cứ 100 người thì khoảng {p} người được như vậy, nên đây là nét khá riêng của bạn.",
+  "vua": "{mon} cùng nhắc nét này. Thử trên {n} ngày giờ sinh ngẫu nhiên, cứ 100 người thì khoảng {p} người được như vậy.",
+  "nhieu": "{mon} cùng nhắc nét này. Nét này nhiều người có: thử trên {n} ngày giờ sinh ngẫu nhiên, khoảng {p} trong 100 người được như vậy.",
+  "mot": "Mới có {mon} nhắc nét này, nên đọc như một gợi ý để bạn tự đối chiếu."
+ },
+ "tuong": "Dáng mặt bạn tự chọn cũng nói vậy.",
+ "mo": {
+  "tong_quan": "Bài này ghép {so} cách xem ({mon}) để trả lời một câu: bạn là người thế nào. Nét nào nhiều cách cùng nhắc thì được kể, kèm chỗ dùng cho tốt.",
+  "con_nguoi": "Mỗi cách xem nhìn bạn từ một chỗ đứng. Xếp lại thành ba lớp thì thấy rõ: điều người ngoài gặp trước, con người bạn khi tự quyết, và điều bạn cần mà ít khi nói ra.",
+  "hai_mat": "Các cách xem không phải lúc nào cũng nói giống nhau. Chỗ chúng nói ngược, hãy thử đọc như hai mặt của bạn, mỗi mặt hiện ra ở một lúc.",
+  "hai_mat_khong": "Với bạn, các cách xem nói khá thống nhất: không nét nào bị cách khác nói ngược hẳn. Bạn thử hỏi người thân xem trong và ngoài bạn có giống nhau không.",
+  "cong_viec_tien": "Phần này không chấm việc hay tiền thuận tới đâu, bài Tử vi và Bát tự đã nói kỹ. Ở đây là chính con người bạn khi bắt tay vào việc.",
+  "tinh_cam_gia_dinh": "Cùng những nét ấy, khi về nhà và khi thương một người, chúng hiện ra theo kiểu khác.",
+  "khi_met": "Nét nào mạnh quá cũng thành chỗ vấp, rõ nhất là lúc bạn thiếu ngủ hoặc bị giục. Biết trước dấu hiệu thì dừng lại sớm hơn.",
+  "mang_doi": "Muốn biết từng mảng đời thuận tới đâu thì đọc bài Tử vi và bài Bát tự. Ở đây chỉ đặt câu trả lời của hai lá số cạnh nhau, để bạn thấy chỗ giống và chỗ khác.",
+  "loi_khuyen": "Mỗi việc trong chương này chọn theo chính nét của bạn. Chọn một, làm đủ 21 ngày rồi hãy sang việc khác."
+ },
+ "viec21": "Việc này hợp với nét “{ten}” của bạn.",
+ "can_cu": "{mon} · {goc}: {ten}",
+ "can_cu_cach_doc": "Cách ghép: đếm số cách xem cùng nhắc một nét, không cộng điểm, không chọn cách nào đúng hơn.",
+ "thieu_gio": "Chưa có giờ sinh nên bài chưa dùng Tử vi và Cung Mọc.",
+ "_the": {
+  "tuvi.menh": {
+   "Tử Vi.sang": {
+    "dan": [
+     "manh",
+     "đứng ra chốt hướng đi"
+    ]
+   },
+   "Tử Vi.ham": {
+    "dan": [
+     "manh",
+     "muốn tự quyết chuyện đời mình"
+    ]
+   },
+   "Thiên Cơ.sang": {
+    "ly": [
+     "manh",
+     "nghĩ ra ngay hai ba cách gỡ"
+    ],
+    "doi": [
+     "de_vap",
+     "đổi kế hoạch giữa chừng"
+    ]
+   },
+   "Thiên Cơ.ham": {
+    "ly": [
+     "manh",
+     "luôn có sẵn phương án dự phòng"
+    ],
+    "chac": [
+     "de_vap",
+     "tính mãi chưa chốt"
+    ]
+   },
+   "Thái Dương.sang": {
+    "mo": [
+     "manh",
+     "Bạn nhiệt tình"
+    ],
+    "thang": [
+     "manh",
+     "nói thẳng"
+    ],
+    "do": [
+     "de_vap",
+     "nhận việc giúp người trước"
+    ]
+   },
+   "Thái Dương.ham": {
+    "do": [
+     "manh",
+     "lo cho người khác rất thật"
+    ]
+   },
+   "Vũ Khúc.sang": {
+    "nhanh": [
+     "manh",
+     "quyết nhanh"
+    ],
+    "thang": [
+     "de_vap",
+     "nói thẳng đến mức cứng"
+    ]
+   },
+   "Vũ Khúc.ham": {
+    "thang": [
+     "de_vap",
+     "nói thẳng và giữ ý mình"
+    ],
+    "ben": [
+     "manh",
+     "nói được làm được"
+    ]
+   },
+   "Thiên Đồng.sang": {
+    "mo": [
+     "manh",
+     "dễ gần, vui tính"
+    ],
+    "kheo": [
+     "de_vap",
+     "ngại va chạm"
+    ]
+   },
+   "Thiên Đồng.ham": {
+    "doi": [
+     "manh",
+     "dễ thích nghi"
+    ]
+   },
+   "Liêm Trinh.sang": {
+    "ben": [
+     "manh",
+     "có nguyên tắc rõ"
+    ],
+    "thang": [
+     "de_vap",
+     "lời nói ra nặng hơn"
+    ]
+   },
+   "Liêm Trinh.ham": {
+    "ben": [
+     "manh",
+     "theo đến cùng"
+    ],
+    "cam": [
+     "manh",
+     "cảm xúc mạnh"
+    ]
+   },
+   "Thiên Phủ.sang": {
+    "chac": [
+     "de_vap",
+     "chọn chỗ an toàn quá lâu"
+    ],
+    "ben": [
+     "de_vap",
+     "ngại thay đổi"
+    ]
+   },
+   "Thiên Phủ.ham": {
+    "chac": [
+     "manh",
+     "ít khi làm liều"
+    ]
+   },
+   "Thái Âm.sang": {
+    "cam": [
+     "manh",
+     "nhìn nét mặt là biết"
+    ],
+    "kin": [
+     "de_vap",
+     "giữ chuyện buồn trong lòng"
+    ]
+   },
+   "Thái Âm.ham": {
+    "cam": [
+     "manh",
+     "nhạy cảm hơn nhiều người"
+    ]
+   },
+   "Tham Lang.sang": {
+    "mo": [
+     "manh",
+     "đi đâu cũng có chuyện để nói"
+    ],
+    "doi": [
+     "de_vap",
+     "mở nhiều việc cùng lúc"
+    ]
+   },
+   "Tham Lang.ham": {
+    "mo": [
+     "manh",
+     "gặp bạn"
+    ],
+    "doi": [
+     "manh",
+     "thử món mới"
+    ]
+   },
+   "Cự Môn.sang": {
+    "ly": [
+     "manh",
+     "phân tích việc gì cũng tới nơi"
+    ],
+    "thang": [
+     "de_vap",
+     "dễ bắt lỗi trong lời người khác"
+    ]
+   },
+   "Cự Môn.ham": {
+    "ly": [
+     "manh",
+     "nhìn ra chỗ chưa hợp lý"
+    ],
+    "thang": [
+     "de_vap",
+     "Lời nói thẳng"
+    ]
+   },
+   "Thiên Tướng.sang": {
+    "kheo": [
+     "manh",
+     "dàn xếp khi hai bên bất đồng"
+    ],
+    "do": [
+     "de_vap",
+     "giữ hoà khí"
+    ]
+   },
+   "Thiên Tướng.ham": {
+    "do": [
+     "manh",
+     "luôn muốn giúp người"
+    ]
+   },
+   "Thiên Lương.sang": {
+    "chac": [
+     "manh",
+     "giữ được bình tĩnh"
+    ],
+    "do": [
+     "manh",
+     "tìm tới bạn xin lời khuyên"
+    ]
+   },
+   "Thiên Lương.ham": {
+    "do": [
+     "manh",
+     "có lòng tốt"
+    ]
+   },
+   "Thất Sát.sang": {
+    "nhanh": [
+     "manh",
+     "xắn tay làm ngay"
+    ],
+    "chac": [
+     "de_vap",
+     "đắn đo tới lui"
+    ]
+   },
+   "Thất Sát.ham": {
+    "ben": [
+     "manh",
+     "không dễ bỏ cuộc"
+    ]
+   },
+   "Phá Quân.sang": {
+    "doi": [
+     "manh",
+     "dám đổi"
+    ]
+   },
+   "Phá Quân.ham": {
+    "doi": [
+     "manh",
+     "không sợ thay đổi"
+    ],
+    "nhanh": [
+     "de_vap",
+     "bốc đồng"
+    ]
+   }
+  },
+  "tuvi.thien_di": {
+   "Tử Vi.sang": {
+    "dan": [
+     "manh",
+     "vai trò lớn hơn"
+    ]
+   },
+   "Tử Vi.ham": {
+    "kin": [
+     "de_vap",
+     "ít mở lời trước"
+    ]
+   },
+   "Thiên Cơ.sang": {
+    "doi": [
+     "manh",
+     "thích nghi nhanh ở môi trường mới"
+    ]
+   },
+   "Thiên Cơ.ham": {
+    "doi": [
+     "manh",
+     "chịu đi xa, chịu thử"
+    ]
+   },
+   "Thái Dương.sang": {
+    "mo": [
+     "manh",
+     "hợp môi trường rộng, có giao lưu"
+    ]
+   },
+   "Thái Dương.ham": {
+    "do": [
+     "manh",
+     "sẵn lòng giúp ở nơi mới"
+    ]
+   },
+   "Vũ Khúc.sang": {
+    "ly": [
+     "manh",
+     "kết quả nói bằng con số"
+    ]
+   },
+   "Vũ Khúc.ham": {
+    "thang": [
+     "de_vap",
+     "nói thẳng"
+    ]
+   },
+   "Thiên Đồng.sang": {
+    "mo": [
+     "manh",
+     "dễ được quý mến"
+    ]
+   },
+   "Thiên Đồng.ham": {
+    "kheo": [
+     "manh",
+     "không làm mất lòng ai"
+    ]
+   },
+   "Liêm Trinh.sang": {
+    "mo": [
+     "manh",
+     "có sức hút"
+    ],
+    "dan": [
+     "manh",
+     "đứng ra xử lý việc khó"
+    ]
+   },
+   "Liêm Trinh.ham": {
+    "doi": [
+     "manh",
+     "dám đến chỗ mới"
+    ]
+   },
+   "Thiên Phủ.sang": {
+    "ben": [
+     "de_vap",
+     "chỉ muốn ở chỗ quen"
+    ]
+   },
+   "Thiên Phủ.ham": {
+    "chac": [
+     "manh",
+     "cẩn trọng khi ra ngoài"
+    ],
+    "kin": [
+     "de_vap",
+     "ít mở lời"
+    ]
+   },
+   "Thái Âm.sang": {
+    "kin": [
+     "manh",
+     "lúc đầu dè dặt"
+    ],
+    "cam": [
+     "manh",
+     "biết hỏi han đúng lúc"
+    ]
+   },
+   "Thái Âm.ham": {
+    "chac": [
+     "manh",
+     "quan sát kỹ trước khi bước vào"
+    ]
+   },
+   "Tham Lang.sang": {
+    "mo": [
+     "manh",
+     "đi đâu cũng quen được người"
+    ]
+   },
+   "Tham Lang.ham": {
+    "mo": [
+     "manh",
+     "dám bắt chuyện"
+    ]
+   },
+   "Cự Môn.sang": {
+    "ly": [
+     "manh",
+     "mạnh nhất ở chỗ cần lý lẽ"
+    ]
+   },
+   "Cự Môn.ham": {
+    "chac": [
+     "manh",
+     "cẩn thận với người lạ"
+    ]
+   },
+   "Thiên Tướng.sang": {
+    "ben": [
+     "manh",
+     "giữ lời"
+    ]
+   },
+   "Thiên Tướng.ham": {
+    "kheo": [
+     "manh",
+     "biết cách cư xử ở chỗ lạ"
+    ]
+   },
+   "Thiên Lương.sang": {
+    "do": [
+     "manh",
+     "thường là người giúp người lạ"
+    ]
+   },
+   "Thiên Lương.ham": {
+    "doi": [
+     "manh",
+     "thích đi đây đó"
+    ]
+   },
+   "Thất Sát.sang": {
+    "dan": [
+     "manh",
+     "mở được đường"
+    ],
+    "nhanh": [
+     "de_vap",
+     "lao vào chỗ mới khi chưa tìm hiểu"
+    ]
+   },
+   "Thất Sát.ham": {
+    "doi": [
+     "manh",
+     "không ngại bắt đầu từ con số không"
+    ],
+    "thang": [
+     "de_vap",
+     "thẳng tính"
+    ]
+   },
+   "Phá Quân.sang": {
+    "doi": [
+     "manh",
+     "môi trường mới làm bạn hăng hái"
+    ]
+   },
+   "Phá Quân.ham": {
+    "doi": [
+     "manh",
+     "dám bỏ chỗ quen"
+    ],
+    "nhanh": [
+     "de_vap",
+     "quyết vội"
+    ]
+   }
+  },
+  "tuvi.phuc_duc": {
+   "Tử Vi.sang": {
+    "ben": [
+     "manh",
+     "chuẩn mực rõ ràng"
+    ]
+   },
+   "Tử Vi.ham": {
+    "kin": [
+     "de_vap",
+     "thu mình lại"
+    ]
+   },
+   "Thiên Cơ.sang": {
+    "doi": [
+     "manh",
+     "học được điều mới"
+    ],
+    "ly": [
+     "de_vap",
+     "tự tìm việc để nghĩ"
+    ]
+   },
+   "Thiên Cơ.ham": {
+    "ly": [
+     "manh",
+     "hay tự vấn"
+    ]
+   },
+   "Thái Dương.sang": {
+    "do": [
+     "manh",
+     "vui khi được giúp ích"
+    ]
+   },
+   "Thái Dương.ham": {
+    "do": [
+     "manh",
+     "cố đền đáp"
+    ]
+   },
+   "Vũ Khúc.sang": {
+    "ben": [
+     "manh",
+     "nhà có nề nếp"
+    ]
+   },
+   "Vũ Khúc.ham": {
+    "kin": [
+     "de_vap",
+     "giữ hết trong lòng"
+    ]
+   },
+   "Thiên Đồng.sang": {},
+   "Thiên Đồng.ham": {},
+   "Liêm Trinh.sang": {
+    "ben": [
+     "manh",
+     "sống đúng giá trị mình tin"
+    ]
+   },
+   "Liêm Trinh.ham": {
+    "cam": [
+     "manh",
+     "đam mê mạnh"
+    ]
+   },
+   "Thiên Phủ.sang": {
+    "chac": [
+     "manh",
+     "có nền tảng vững"
+    ]
+   },
+   "Thiên Phủ.ham": {
+    "ben": [
+     "de_vap",
+     "ngại thay đổi"
+    ]
+   },
+   "Thái Âm.sang": {
+    "kin": [
+     "de_vap",
+     "ôm suy nghĩ một mình"
+    ]
+   },
+   "Thái Âm.ham": {
+    "cam": [
+     "manh",
+     "cảm nhận được cái đẹp"
+    ]
+   },
+   "Tham Lang.sang": {
+    "mo": [
+     "de_vap",
+     "tìm niềm vui bên ngoài"
+    ]
+   },
+   "Tham Lang.ham": {
+    "doi": [
+     "manh",
+     "nhiều sở thích"
+    ]
+   },
+   "Cự Môn.sang": {
+    "ly": [
+     "manh",
+     "thích đào sâu"
+    ]
+   },
+   "Cự Môn.ham": {
+    "ly": [
+     "manh",
+     "tự kiểm chứng"
+    ]
+   },
+   "Thiên Tướng.sang": {
+    "ben": [
+     "manh",
+     "sống đúng với lẽ phải"
+    ]
+   },
+   "Thiên Tướng.ham": {
+    "do": [
+     "manh",
+     "vui khi giúp được người khác"
+    ]
+   },
+   "Thiên Lương.sang": {
+    "kin": [
+     "de_vap",
+     "ai hỏi cũng nói ổn"
+    ]
+   },
+   "Thiên Lương.ham": {
+    "ben": [
+     "manh",
+     "nguyên tắc sống rõ ràng"
+    ]
+   },
+   "Thất Sát.sang": {
+    "dan": [
+     "manh",
+     "thấy mình cần đứng lên"
+    ]
+   },
+   "Thất Sát.ham": {
+    "ben": [
+     "manh",
+     "rèn được ý chí"
+    ]
+   },
+   "Phá Quân.sang": {
+    "doi": [
+     "manh",
+     "làm ra cái mới"
+    ]
+   },
+   "Phá Quân.ham": {
+    "doi": [
+     "manh",
+     "không sợ bắt đầu lại"
+    ]
+   }
+  },
+  "battu.nhat_chu": {
+   "Giáp": {
+    "thang": [
+     "chan_dung",
+     "thẳng, muốn vươn lên"
+    ],
+    "ben": [
+     "chan_dung",
+     "mục tiêu dài hạn để bám vào"
+    ],
+    "do": [
+     "chan_dung",
+     "che chắn cho người khác"
+    ]
+   },
+   "Ất": {
+    "kheo": [
+     "chan_dung",
+     "khéo cư xử với người"
+    ],
+    "ben": [
+     "chan_dung",
+     "mềm mà dai"
+    ]
+   },
+   "Bính": {
+    "mo": [
+     "chan_dung",
+     "kéo người khác vào việc chung"
+    ]
+   },
+   "Đinh": {
+    "cam": [
+     "chan_dung",
+     "tinh tế, để ý chi tiết"
+    ]
+   },
+   "Mậu": {
+    "ben": [
+     "chan_dung",
+     "chậm thay đổi"
+    ],
+    "do": [
+     "chan_dung",
+     "chỗ người khác tìm đến khi cần dựa"
+    ]
+   },
+   "Kỷ": {
+    "do": [
+     "chan_dung",
+     "giỏi chăm sóc"
+    ],
+    "ben": [
+     "chan_dung",
+     "kiên nhẫn"
+    ]
+   },
+   "Canh": {
+    "thang": [
+     "chan_dung",
+     "ghét vòng vo"
+    ],
+    "nhanh": [
+     "chan_dung",
+     "nói là làm"
+    ]
+   },
+   "Tân": {
+    "chac": [
+     "chan_dung",
+     "sự chỉn chu"
+    ]
+   },
+   "Nhâm": {
+    "doi": [
+     "chan_dung",
+     "thích đi xa và đổi mới"
+    ],
+    "nhanh": [
+     "chan_dung",
+     "nắm bắt nhanh"
+    ]
+   },
+   "Quý": {
+    "kin": [
+     "chan_dung",
+     "lặng lẽ"
+    ],
+    "cam": [
+     "chan_dung",
+     "hiểu người qua những điều không nói ra"
+    ]
+   }
+  },
+  "battu.cach": {
+   "chinh_quan": {
+    "ben": [
+     "y",
+     "hợp nơi có quy củ"
+    ],
+    "chac": [
+     "y",
+     "chỉn chu"
+    ]
+   },
+   "that_sat": {
+    "nhanh": [
+     "y",
+     "xông lên khi việc gấp"
+    ]
+   },
+   "chinh_tai": {
+    "chac": [
+     "de_vap",
+     "quá thận trọng"
+    ],
+    "ly": [
+     "y",
+     "đầu óc thực tế"
+    ]
+   },
+   "thien_tai": {
+    "mo": [
+     "y",
+     "giỏi giao thiệp"
+    ],
+    "doi": [
+     "de_vap",
+     "ham nhiều việc cùng lúc"
+    ]
+   },
+   "chinh_an": {
+    "ly": [
+     "y",
+     "ham hiểu biết"
+    ]
+   },
+   "thien_an": {
+    "cam": [
+     "y",
+     "trực giác tốt"
+    ],
+    "doi": [
+     "de_vap",
+     "chán việc lặp lại"
+    ]
+   },
+   "thuc_than": {
+    "kheo": [
+     "y",
+     "khéo miệng"
+    ]
+   },
+   "thuong_quan": {
+    "doi": [
+     "y",
+     "thích làm khác"
+    ],
+    "thang": [
+     "de_vap",
+     "va chạm với cấp trên"
+    ]
+   },
+   "kien_loc": {
+    "dan": [
+     "y",
+     "thường tự làm lấy"
+    ]
+   },
+   "duong_nhan": {
+    "nhanh": [
+     "y",
+     "quyết nhanh"
+    ],
+    "thang": [
+     "y",
+     "dám đối đầu"
+    ]
+   },
+   "nguyet_kiep": {
+    "ben": [
+     "y",
+     "càng có đối thủ càng cố"
+    ]
+   }
+  },
+  "thanso.duong_doi": {
+   "1": {
+    "dan": [
+     "chan_dung",
+     "người mở đường"
+    ],
+    "nhanh": [
+     "diem_manh",
+     "Quyết nhanh"
+    ]
+   },
+   "2": {
+    "do": [
+     "chan_dung",
+     "hoà giải, kết nối"
+    ],
+    "cam": [
+     "diem_manh",
+     "đọc được cảm xúc người khác"
+    ],
+    "kheo": [
+     "diem_mu",
+     "Né xung đột"
+    ]
+   },
+   "3": {
+    "mo": [
+     "chan_dung",
+     "mang niềm vui và ngôn từ"
+    ],
+    "doi": [
+     "diem_mu",
+     "Bắt đầu nhiều, hoàn thành ít"
+    ]
+   },
+   "4": {
+    "ben": [
+     "chan_dung",
+     "làm chắc từng bước"
+    ],
+    "chac": [
+     "diem_manh",
+     "biết lường rủi ro"
+    ]
+   },
+   "5": {
+    "doi": [
+     "chan_dung",
+     "thích nhịp sống có biến động"
+    ],
+    "mo": [
+     "diem_manh",
+     "Giao tiếp linh hoạt"
+    ],
+    "nhanh": [
+     "diem_mu",
+     "Bốc đồng"
+    ]
+   },
+   "6": {
+    "do": [
+     "chan_dung",
+     "trách nhiệm và chăm sóc"
+    ]
+   },
+   "7": {
+    "ly": [
+     "chan_dung",
+     "thích đào sâu"
+    ],
+    "kin": [
+     "chan_dung",
+     "cần thời gian một mình"
+    ]
+   },
+   "8": {
+    "dan": [
+     "diem_manh",
+     "ra quyết định lớn"
+    ],
+    "ly": [
+     "chan_dung",
+     "kết quả đo đếm được"
+    ]
+   },
+   "9": {
+    "do": [
+     "chan_dung",
+     "lòng bao dung"
+    ],
+    "cam": [
+     "chan_dung",
+     "dễ đồng cảm"
+    ]
+   },
+   "11": {
+    "cam": [
+     "chan_dung",
+     "trực giác rất nhạy"
+    ]
+   },
+   "22": {
+    "ben": [
+     "diem_manh",
+     "Kiên định"
+    ],
+    "dan": [
+     "diem_manh",
+     "quản lý dự án quy mô"
+    ]
+   },
+   "33": {
+    "do": [
+     "chan_dung",
+     "muốn nâng đỡ"
+    ]
+   }
+  },
+  "thanso.linh_hon": {
+   "1": {
+    "dan": [
+     "dong_luc",
+     "Được tự quyết"
+    ]
+   },
+   "2": {
+    "do": [
+     "dong_luc",
+     "có qua có lại"
+    ]
+   },
+   "3": {
+    "mo": [
+     "dong_luc",
+     "Được thể hiện bản thân"
+    ]
+   },
+   "4": {
+    "ben": [
+     "dong_luc",
+     "Sự ổn định, trật tự"
+    ]
+   },
+   "5": {
+    "doi": [
+     "dong_luc",
+     "đời mình đang chuyển động"
+    ]
+   },
+   "6": {
+    "do": [
+     "dong_luc",
+     "được cần đến"
+    ]
+   },
+   "7": {
+    "ly": [
+     "dong_luc",
+     "Hiểu tận gốc"
+    ]
+   },
+   "8": {
+    "dan": [
+     "dong_luc",
+     "khả năng tự chủ"
+    ]
+   },
+   "9": {
+    "do": [
+     "dong_luc",
+     "có ý nghĩa cho người khác"
+    ]
+   },
+   "11": {
+    "do": [
+     "dong_luc",
+     "Giúp người khác"
+    ]
+   },
+   "22": {
+    "ben": [
+     "dong_luc",
+     "giá trị lâu dài"
+    ]
+   },
+   "33": {
+    "do": [
+     "dong_luc",
+     "Thấy người khác lớn lên"
+    ]
+   }
+  },
+  "thanso.nhan_cach": {
+   "1": {
+    "nhanh": [
+     "diem_manh",
+     "Quyết nhanh"
+    ]
+   },
+   "2": {
+    "kheo": [
+     "diem_manh",
+     "Khéo hợp tác"
+    ]
+   },
+   "3": {
+    "mo": [
+     "diem_manh",
+     "dễ kết nối"
+    ]
+   },
+   "4": {
+    "ben": [
+     "diem_manh",
+     "giữ lời"
+    ],
+    "chac": [
+     "diem_manh",
+     "làm việc chi tiết"
+    ]
+   },
+   "5": {
+    "doi": [
+     "diem_manh",
+     "Thích nghi nhanh"
+    ],
+    "mo": [
+     "diem_manh",
+     "Giao tiếp linh hoạt"
+    ]
+   },
+   "6": {
+    "do": [
+     "diem_manh",
+     "biết chăm sóc"
+    ]
+   },
+   "7": {
+    "ly": [
+     "diem_manh",
+     "Phân tích sắc"
+    ]
+   },
+   "8": {
+    "dan": [
+     "diem_manh",
+     "ra quyết định lớn"
+    ]
+   },
+   "9": {
+    "do": [
+     "diem_manh",
+     "Bao dung"
+    ]
+   },
+   "11": {
+    "cam": [
+     "diem_manh",
+     "cảm nhận sâu sắc"
+    ]
+   },
+   "22": {
+    "dan": [
+     "diem_manh",
+     "Tổ chức, quản lý"
+    ]
+   },
+   "33": {
+    "do": [
+     "diem_manh",
+     "Khả năng nâng đỡ"
+    ]
+   }
+  },
+  "chiemtinh.mat_troi": {
+   "bach_duong": {
+    "nhanh": [
+     "diem_sang",
+     "sức bật nhanh"
+    ],
+    "dan": [
+     "diem_sang",
+     "dám đi đầu"
+    ]
+   },
+   "kim_nguu": {
+    "ben": [
+     "diem_sang",
+     "giữ lời và kiên nhẫn"
+    ]
+   },
+   "song_tu": {
+    "mo": [
+     "diem_sang",
+     "nối người với người"
+    ],
+    "doi": [
+     "diem_sang",
+     "dễ thích nghi"
+    ]
+   },
+   "cu_giai": {
+    "do": [
+     "diem_sang",
+     "chăm lo cho người thân"
+    ],
+    "cam": [
+     "diem_sang",
+     "nhạy với cảm xúc người khác"
+    ],
+    "kin": [
+     "nen_de_y",
+     "thu mình khi bị tổn thương"
+    ]
+   },
+   "su_tu": {
+    "dan": [
+     "diem_sang",
+     "dẫn dắt"
+    ],
+    "mo": [
+     "diem_sang",
+     "ấm áp, truyền cảm hứng"
+    ]
+   },
+   "xu_nu": {
+    "chac": [
+     "diem_sang",
+     "tỉ mỉ, thực tế"
+    ],
+    "do": [
+     "diem_sang",
+     "giúp ích thật sự"
+    ]
+   },
+   "thien_binh": {
+    "kheo": [
+     "diem_sang",
+     "tạo hoà khí"
+    ],
+    "chac": [
+     "nen_de_y",
+     "chần chừ quyết định"
+    ]
+   },
+   "bo_cap": {
+    "ben": [
+     "diem_sang",
+     "đi tới tận cùng một việc"
+    ],
+    "kin": [
+     "nen_de_y",
+     "giữ chuyện trong lòng"
+    ]
+   },
+   "nhan_ma": {
+    "doi": [
+     "diem_sang",
+     "được đi xa"
+    ],
+    "thang": [
+     "diem_sang",
+     "thẳng thắn"
+    ]
+   },
+   "ma_ket": {
+    "ben": [
+     "diem_sang",
+     "leo từng bậc"
+    ],
+    "kin": [
+     "nen_de_y",
+     "ngại bộc lộ cảm xúc"
+    ]
+   },
+   "bao_binh": {
+    "doi": [
+     "diem_sang",
+     "cải tiến cách làm"
+    ],
+    "kin": [
+     "nen_de_y",
+     "ngại gần gũi về cảm xúc"
+    ]
+   },
+   "song_ngu": {
+    "cam": [
+     "diem_sang",
+     "giàu trực giác"
+    ],
+    "do": [
+     "diem_sang",
+     "dễ thương người"
+    ]
+   }
+  },
+  "chiemtinh.mat_trang": {
+   "bach_duong": {
+    "nhanh": [
+     "diem_sang",
+     "phản ứng nhanh"
+    ],
+    "thang": [
+     "diem_sang",
+     "nói thẳng điều mình thấy"
+    ]
+   },
+   "kim_nguu": {
+    "ben": [
+     "diem_sang",
+     "có nếp quen"
+    ]
+   },
+   "song_tu": {
+    "mo": [
+     "diem_sang",
+     "được trò chuyện"
+    ],
+    "ly": [
+     "nen_de_y",
+     "phân tích cảm xúc"
+    ]
+   },
+   "cu_giai": {
+    "do": [
+     "diem_sang",
+     "che chở lại"
+    ],
+    "cam": [
+     "nen_de_y",
+     "lên xuống theo không khí trong nhà"
+    ]
+   },
+   "su_tu": {
+    "mo": [
+     "diem_sang",
+     "ấm áp, rộng lòng"
+    ]
+   },
+   "xu_nu": {
+    "ben": [
+     "diem_sang",
+     "mọi thứ ngăn nắp"
+    ],
+    "do": [
+     "diem_sang",
+     "giúp được việc"
+    ]
+   },
+   "thien_binh": {
+    "kheo": [
+     "diem_sang",
+     "cần hoà khí"
+    ],
+    "kin": [
+     "nen_de_y",
+     "mệt mà không nói ra"
+    ]
+   },
+   "bo_cap": {
+    "cam": [
+     "diem_sang",
+     "sâu và mạnh"
+    ],
+    "kin": [
+     "nen_de_y",
+     "khó mở lòng"
+    ]
+   },
+   "nhan_ma": {
+    "doi": [
+     "diem_sang",
+     "điều mới mẻ"
+    ]
+   },
+   "ma_ket": {
+    "ben": [
+     "diem_sang",
+     "bền bỉ"
+    ],
+    "kin": [
+     "nen_de_y",
+     "giấu cảm xúc"
+    ]
+   },
+   "bao_binh": {
+    "dan": [
+     "diem_sang",
+     "được là chính mình"
+    ],
+    "kin": [
+     "nen_de_y",
+     "tách mình khỏi cảm xúc"
+    ]
+   },
+   "song_ngu": {
+    "cam": [
+     "diem_sang",
+     "cảm nhận rất tinh"
+    ],
+    "kin": [
+     "diem_sang",
+     "cần thời gian yên tĩnh"
+    ]
+   }
+  },
+  "chiemtinh.cung_moc": {
+   "bach_duong": {
+    "nhanh": [
+     "asc",
+     "sẵn sàng làm ngay"
+    ],
+    "thang": [
+     "asc",
+     "thẳng thắn"
+    ]
+   },
+   "kim_nguu": {
+    "chac": [
+     "asc",
+     "quan sát trước"
+    ]
+   },
+   "song_tu": {
+    "mo": [
+     "asc",
+     "dễ bắt chuyện"
+    ]
+   },
+   "cu_giai": {
+    "kin": [
+     "asc",
+     "hơi dè dặt lúc đầu"
+    ],
+    "do": [
+     "asc",
+     "chu đáo"
+    ]
+   },
+   "su_tu": {
+    "mo": [
+     "asc",
+     "ấm áp, dễ được chú ý"
+    ],
+    "dan": [
+     "asc",
+     "tự tin"
+    ]
+   },
+   "xu_nu": {
+    "chac": [
+     "asc",
+     "gọn gàng"
+    ],
+    "do": [
+     "asc",
+     "giúp một việc cụ thể"
+    ]
+   },
+   "thien_binh": {
+    "kheo": [
+     "asc",
+     "khéo cư xử"
+    ]
+   },
+   "bo_cap": {
+    "kin": [
+     "asc",
+     "kín đáo"
+    ]
+   },
+   "nhan_ma": {
+    "mo": [
+     "asc",
+     "cởi mở"
+    ]
+   },
+   "ma_ket": {
+    "chac": [
+     "asc",
+     "chững chạc"
+    ]
+   },
+   "bao_binh": {
+    "kin": [
+     "asc",
+     "giữ khoảng cách"
+    ],
+    "ly": [
+     "asc",
+     "làm quen bằng ý tưởng"
+    ]
+   },
+   "song_ngu": {
+    "cam": [
+     "asc",
+     "dễ đồng cảm"
+    ],
+    "kheo": [
+     "asc",
+     "mềm mỏng"
+    ]
+   }
+  },
+  "nhantuong.ngu_hinh": {
+   "kim": {
+    "nhanh": [
+     "loi",
+     "dứt khoát"
+    ],
+    "ben": [
+     "loi",
+     "ưa trật tự"
+    ]
+   },
+   "moc": {
+    "ly": [
+     "loi",
+     "cần nghĩ sâu"
+    ],
+    "ben": [
+     "loi",
+     "bền bỉ"
+    ],
+    "kin": [
+     "loi",
+     "giữ trong lòng"
+    ]
+   },
+   "thuy": {
+    "kheo": [
+     "loi",
+     "mềm mỏng, dễ hoà"
+    ],
+    "cam": [
+     "loi",
+     "nhạy với cảm xúc người khác"
+    ]
+   },
+   "hoa": {
+    "nhanh": [
+     "loi",
+     "muốn thấy kết quả ngay"
+    ],
+    "mo": [
+     "loi",
+     "nhiệt tình"
+    ]
+   },
+   "tho": {
+    "ben": [
+     "loi",
+     "giữ lời"
+    ],
+    "do": [
+     "loi",
+     "chỗ dựa của nhiều người"
+    ]
+   },
+   "pha": {}
+  }
+ }
+}

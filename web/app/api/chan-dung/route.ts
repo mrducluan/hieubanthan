@@ -1,5 +1,5 @@
-// POST /api/chan-dung — CD-1 "Chân dung tổng hợp" (Tử vi · Bát tự · Nhân tướng theo mảng đời). Engine chỉ đọc mức ba báo
-// cáo đã chấm, không lưu. Chương 1 (ma trận + mảng cùng thấy) miễn phí; chương sau mở bằng Sao khi công tắc chung bật —
+// POST /api/chan-dung — CD-3 "Chân dung tổng hợp" (bạn là người thế nào, qua năm cách xem). Họ tên chỉ đi qua lượt gọi để tính
+// hai con số theo tên, engine không lưu, không ra đầu ra, không vào khoá trừ Sao. Ba chương đầu miễn phí; chương sau mở bằng Sao —
 // cùng giá / luồng `luanGiaiCoSao` với Luận giải toàn bộ (mô-đun "chan_dung"). Kèm `trong_so` / `ca_nhan` (tầng HỌC,
 // mã `ds.*` — hộp mượn giữ mã của môn gốc nên phiếu về đúng môn) — không tính vào khoá "đã mở hôm nay".
 import { z } from "zod";
@@ -10,6 +10,8 @@ import { themHocLuanGiai } from "@/lib/hoc-tuvi";
 const MA = z.string().regex(/^[a-z0-9_]{2,40}$/);
 const Input = z.object({
   la_so: LaSoVao,
+  ho_ten: z.string().trim().min(1).max(80).optional(),
+  quy_uoc_duong_doi: z.enum(["tong_het", "tung_phan"]).optional(),
   tra_loi: z.record(MA, MA).refine((o) => Object.keys(o).length <= 60).optional(),
 }).strict();
 

@@ -1,18 +1,6 @@
 {
  "_trang_thai": "bien_tap",
  "_ghi": "綜合人像的繁體中文句型。",
- "cd.can_cu_mon": "{mon}：{mang}，{muc}",
- "cd.can_cu_chung": "{mon}：{mang}共用一個評等，{muc}",
- "cd.chung.cong_viec_tien": "工作和金錢",
- "cd.chung.tinh_cam_gia_dinh": "感情和家庭",
- "cd.lech.nguoc": "在看法不同的 {so_khac} 個方面裡，有 {so_gan} 個只差一級；看法完全相反的是{ds}，建議先細讀那一章。",
- "cd.lech.gan": "看法不同的 {so_khac} 個方面都只差一級，沒有哪個方面是完全相反的。",
- "cd.mat": "{mon}（{mat}）認為{muc}",
  "cd.chua_co": "還沒有",
- "cd.thieu.khao_sat": "還沒填面相問卷。",
- "cd.thieu.can_khao_sat": "需要先填面相問卷。",
- "cd.hai_cach": " 方法一（看強弱）：{c1}；方法二（看出生月份）：{c2}。",
- "cd.chua_ro": "還不明確",
- "cd.tu_mang": "來自{mang}：{td}。",
- "cd.nguon": "越南南派紫微斗數 · 子平八字 · 面相（麻衣、神相全編），合併來看，沒有加入新的資料"
+ "cd.nguon": "越南南派紫微斗數 · 子平八字 · 畢達哥拉斯數字學 · 西洋占星 · 面相，把各自原有的話並排，沒有加入新的資料"
 }

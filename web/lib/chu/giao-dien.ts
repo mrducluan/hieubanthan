@@ -42,7 +42,7 @@ export const CHU_GIAO_DIEN = {
   "moi.ts_nhan_cach": { nhom: M, nhan: "Minh hoạ thần số: Nhân cách", mac_dinh: "Nhân cách", en: "Personality" },
   "moi.ts_manh": { nhom: M, nhan: "Minh hoạ thần số: điểm mạnh", mac_dinh: "3 điểm mạnh", en: "3 strengths" },
   "moi.ts_mu": { nhom: M, nhan: "Minh hoạ thần số: điểm mù", mac_dinh: "3 điểm mù", en: "3 blind spots" },
-  "moi.aria_chan_dung": { nhom: M, nhan: "Tên khối (chân dung)", mac_dinh: "Xem chân dung tổng hợp", en: "See your three-lens portrait" },
+  "moi.aria_chan_dung": { nhom: M, nhan: "Tên khối (chân dung)", mac_dinh: "Xem chân dung tổng hợp", en: "See your combined portrait" },
   "moi.mh_nam": { nhom: M, nhan: "Minh hoạ: cột năm", mac_dinh: "Năm", en: "Year" },
   "moi.mh_thang": { nhom: M, nhan: "Minh hoạ: cột tháng", mac_dinh: "Tháng", en: "Month" },
   "moi.mh_ngay": { nhom: M, nhan: "Minh hoạ: cột ngày", mac_dinh: "Ngày", en: "Day" },
@@ -66,15 +66,15 @@ export const CHU_GIAO_DIEN = {
   "moi.tv_huynh_de": { nhom: M, nhan: "Minh hoạ Tử vi: cung Huynh Đệ", mac_dinh: "Huynh Đệ", en: "Siblings" },
   "moi.tv_giua": { nhom: M, nhan: "Minh hoạ Tử vi: chữ giữa", mac_dinh: "Lá số của bạn", en: "Your chart" },
   "moi.tv_giua_phu": { nhom: M, nhan: "Minh hoạ Tử vi: dòng nhỏ giữa", mac_dinh: "12 cung · từng mảng đời", en: "12 palaces · each area of life" },
-  // EN-ALL GĐ 8 — minh hoạ ma trận ba cách nhìn (Chân dung tổng hợp). Chữ Việt = đúng chữ cũ trong MoiLapLaSo.
-  "moi.bc_tu_vi": { nhom: M, nhan: "Minh hoạ chân dung: cột Tử vi", mac_dinh: "Tử vi", en: "Zi Wei" },
-  "moi.bc_bat_tu": { nhom: M, nhan: "Minh hoạ chân dung: cột Bát tự", mac_dinh: "Bát tự", en: "BaZi" },
-  "moi.bc_nhan_tuong": { nhom: M, nhan: "Minh hoạ chân dung: cột Nhân tướng", mac_dinh: "Nhân tướng", en: "Face" },
-  "moi.bc_cong_viec": { nhom: M, nhan: "Minh hoạ chân dung: dòng Công việc", mac_dinh: "Công việc", en: "Work" },
-  "moi.bc_tien_bac": { nhom: M, nhan: "Minh hoạ chân dung: dòng Tiền bạc", mac_dinh: "Tiền bạc", en: "Money" },
-  "moi.bc_tinh_cam": { nhom: M, nhan: "Minh hoạ chân dung: dòng Tình cảm", mac_dinh: "Tình cảm", en: "Love" },
-  "moi.bc_suc_khoe": { nhom: M, nhan: "Minh hoạ chân dung: dòng Sức khoẻ", mac_dinh: "Sức khoẻ", en: "Health" },
-  "moi.bc_cung_thay": { nhom: M, nhan: "Minh hoạ chân dung: nhãn cùng thấy", mac_dinh: "cùng thấy", en: "agree" },
+  // CD-3 — minh hoạ bản đồ nét (Chân dung tổng hợp).
+  "moi.cd_nhanh": { nhom: M, nhan: "Minh hoạ chân dung: Quyết nhanh", mac_dinh: "Quyết nhanh", en: "Quick to decide" },
+  "moi.cd_chac": { nhom: M, nhan: "Minh hoạ chân dung: Làm chắc", mac_dinh: "Làm chắc", en: "Careful" },
+  "moi.cd_mo": { nhom: M, nhan: "Minh hoạ chân dung: Hướng ra người", mac_dinh: "Hướng ra người", en: "Outgoing" },
+  "moi.cd_kin": { nhom: M, nhan: "Minh hoạ chân dung: Kín lòng", mac_dinh: "Kín lòng", en: "Private" },
+  "moi.cd_doi": { nhom: M, nhan: "Minh hoạ chân dung: Thích cái mới", mac_dinh: "Thích cái mới", en: "Loves the new" },
+  "moi.cd_ben": { nhom: M, nhan: "Minh hoạ chân dung: Bền, giữ nếp", mac_dinh: "Bền, giữ nếp", en: "Steady" },
+  "moi.cd_thang": { nhom: M, nhan: "Minh hoạ chân dung: Nói thẳng", mac_dinh: "Nói thẳng", en: "Direct" },
+  "moi.cd_kheo": { nhom: M, nhan: "Minh hoạ chân dung: Khéo giữ ý", mac_dinh: "Khéo giữ ý", en: "Tactful" },
 
   // ---------------------------------------------------------------- dải QR
   "qr.mac_dinh": { nhom: Q, nhan: "Dòng mời quét (mặc định)", mac_dinh: "Quét để mở trang này", en: "Scan to open this page" },

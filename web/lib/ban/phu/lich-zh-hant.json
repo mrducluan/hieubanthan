@@ -211,7 +211,7 @@
   "la.o": "{nam} 年農曆",
   "la.dang_di": "目前的農曆年",
   "la.bang": "{tu}–{den} 年農曆新年與閏月",
-  "la.c_nam": "年份",
+  "la.c_nam": "年",
   "la.c_can_chi": "干支",
   "la.c_tet": "正月初一",
   "la.c_nhuan": "閏月",
@@ -306,14 +306,6 @@
   "moi.tv_huynh_de": "兄弟",
   "moi.tv_giua": "你的命盤",
   "moi.tv_giua_phu": "十二宮 · 生活各方面",
-  "moi.bc_tu_vi": "紫微",
-  "moi.bc_bat_tu": "八字",
-  "moi.bc_nhan_tuong": "面相",
-  "moi.bc_cong_viec": "工作",
-  "moi.bc_tien_bac": "金錢",
-  "moi.bc_tinh_cam": "感情",
-  "moi.bc_suc_khoe": "健康",
-  "moi.bc_cung_thay": "一致",
   "qr.mac_dinh": "掃描打開這一頁",
   "qr.aria": "掃描後打開 {url} 的 QR 碼",
   "qr.thuong_hieu": "Hieuban",
@@ -510,7 +502,15 @@
   "hs.mg_9": "UTC+9 · 日本、南韓",
   "hs.mg_9_5": "UTC+9:30 · 澳洲（阿得雷德）",
   "hs.mg_10": "UTC+10 · 澳洲（雪梨、墨爾本）",
-  "hs.mg_12": "UTC+12 · 紐西蘭"
+  "hs.mg_12": "UTC+12 · 紐西蘭",
+  "moi.cd_nhanh": "決定快",
+  "moi.cd_chac": "做事穩",
+  "moi.cd_mo": "愛跟人來往",
+  "moi.cd_kin": "心事不外露",
+  "moi.cd_doi": "喜歡新鮮事",
+  "moi.cd_ben": "守得住",
+  "moi.cd_thang": "有話直說",
+  "moi.cd_kheo": "說話圓融"
  },
  "chung": {
   "ho_so.ho_ten": "姓名",
@@ -796,6 +796,7 @@
   "Classical CJK Excerpts (Xie Ji Bian Fang Shu)": "原文依據：《欽定協紀辨方書》",
   "Full month": "大月",
   "Short month": "小月",
-  "1st lunar day": "初一"
+  "1st lunar day": "初一",
+  ", ": "、"
  }
 }
