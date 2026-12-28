@@ -1,0 +1,459 @@
+{
+ "_trang_thai": "nhap_may",
+ "_ghi": "CD-3 — bản tiếng Anh của Chân dung theo nét (viết từ nghĩa, chờ đọc).",
+ "net": {
+  "nhanh": {
+   "ten": "Quick to decide",
+   "tieu_de": "You see something to do and you do it",
+   "mo_ta": "While others are still weighing it up, you have already tried it. You learn by doing, and fix mistakes on the way.",
+   "dung": "If it can be undone, go ahead now. If it means signing, paying or saying something harsh, sleep on it first.",
+   "ngoai": "quick on your feet and ready to pitch in",
+   "loi": "quick to decide and quick to act",
+   "trong": "to act on an idea right away; waiting makes you restless",
+   "v21": "Each day pick one thing you want to rush into, stop for ten minutes, write down one way it could go wrong, then do it",
+   "viec": {
+    "tieu_de": "You are strongest at the start",
+    "noi_dung": "Give you the urgent job nobody wants and it gets moving. Checking and finishing are what slip, because your mind is already on the next thing.",
+    "lam": "Take the kickoff, and line up someone careful to review the last stretch."
+   },
+   "nha": {
+    "tieu_de": "You show love by doing",
+    "noi_dung": "Someone close tells you a sad story and you hand them a solution. Often they only wanted you to hear them out.",
+    "lam": "Ask one question first: do you want me to listen, or to help?"
+   },
+   "met": {
+    "tieu_de": "Under pressure, you speed up",
+    "noi_dung": "Stress makes you decide even faster and answer more curtly, and then you have to go back and fix what you just settled.",
+    "lam": "When you catch yourself replying within seconds, get up and walk around before you type again."
+   }
+  },
+  "chac": {
+   "ten": "Careful",
+   "tieu_de": "You think it through, then you move",
+   "mo_ta": "You look for the way out before you walk in. That spares you big mistakes, though some chances pass while you are still working it out.",
+   "dung": "Give your thinking a deadline. If it passes and you have no new reason to stop, try a small version.",
+   "ngoai": "calm, watching before you speak",
+   "loi": "careful, moving only once you are sure",
+   "trong": "to know the way out before you can relax",
+   "v21": "Each day settle one small matter within five minutes, without asking anyone else",
+   "viec": {
+    "tieu_de": "Little gets past you",
+    "noi_dung": "Where accuracy and safety matter, you do better than most. What drains you is rechecking work that was already good enough.",
+    "lam": "Write down what 'done' means first, and hand it over when you reach it."
+   },
+   "nha": {
+    "tieu_de": "You open up slowly",
+    "noi_dung": "You watch people for quite a while before you trust them. The other person may think you don't care, when you are only getting surer.",
+    "lam": "Say it plainly: I need more time. It isn't that I don't want this."
+   },
+   "met": {
+    "tieu_de": "Under pressure, you stall",
+    "noi_dung": "The tighter the deadline, the more information you want, so things pile up right when they need settling.",
+    "lam": "Write down two options, drop the one that is harder to undo, and do the other."
+   }
+  },
+  "mo": {
+   "ten": "Drawn to people",
+   "tieu_de": "When you walk in, the room warms up",
+   "mo_ta": "You start conversations easily, remember people's stories and make a crowd less awkward. Seeing people restores you more than sitting alone does.",
+   "dung": "Keep a few people for real conversations instead of spreading yourself over every invitation.",
+   "ngoai": "friendly and easy to talk to",
+   "loi": "open, and fed by the people around you",
+   "trong": "someone to tell things to, and a place where you are seen",
+   "v21": "Each day check in on one person; each week drop one plan you don't really want to go to",
+   "viec": {
+    "tieu_de": "Your chances come through people",
+    "noi_dung": "Meeting, introducing and connecting people suits you. Anything that means sitting alone with spreadsheets or forms gets left to the end of the day.",
+    "lam": "Put paperwork in the first hour of the morning, before you pick up your phone."
+   },
+   "nha": {
+    "tieu_de": "You need an answer back",
+    "noi_dung": "You say what you feel and hope the other person will too. With someone quiet, you easily take silence for coldness.",
+    "lam": "Ask how that person usually shows care, then watch for exactly that."
+   },
+   "met": {
+    "tieu_de": "When tired, you look for a crowd",
+    "noi_dung": "You go out with friends to forget, and come home to find the problem still there.",
+    "lam": "Keep one evening a week free of plans, and write down what is weighing on you."
+   }
+  },
+  "kin": {
+   "ten": "Private",
+   "tieu_de": "You keep a lot inside, and few people know all of it",
+   "mo_ta": "You listen more than you tell. You usually sort out the heavy things yourself before mentioning them, so the people close to you find out last.",
+   "dung": "Choose one person you trust and tell them while it is still small.",
+   "ngoai": "reserved, keeping a little distance at first",
+   "loi": "private, thinking more than you say",
+   "trong": "some space where nobody asks questions",
+   "v21": "Each evening write three lines about something you haven't told anyone; each week share one of them",
+   "viec": {
+    "tieu_de": "You work best when left in peace",
+    "noi_dung": "Give you a clear task and quiet, and you go deep. The cost is that people don't see how much you have done.",
+    "lam": "On Fridays, send whoever assigned the work three lines on what you finished."
+   },
+   "nha": {
+    "tieu_de": "People who love you have to guess",
+    "noi_dung": "You go quiet when you are sad because you don't want to be a bother. The other person hears silence and thinks it is their fault.",
+    "lam": "When you aren't ready to talk, say so: I'm worn out over something else, I'll tell you tomorrow night."
+   },
+   "met": {
+    "tieu_de": "When tired, you withdraw",
+    "noi_dung": "Your replies get shorter, you see fewer people, and you go over the same thing alone.",
+    "lam": "If you can't talk about it yet, text one person: I'm a bit worn out today."
+   }
+  },
+  "doi": {
+   "ten": "Loves the new",
+   "tieu_de": "You tire quickly of repetition",
+   "mo_ta": "A new place, new people or a new way of working wakes you right up. Once everything settles, you start looking elsewhere.",
+   "dung": "Before you open something new, properly close one thing you left half done.",
+   "ngoai": "adaptable, at home in a new place right away",
+   "loi": "keen on the new and quick to change course",
+   "trong": "to feel your life is still moving",
+   "v21": "Pick one unfinished thing and give it 20 minutes a day until it is done, without starting anything else",
+   "viec": {
+    "tieu_de": "You suit work that changes",
+    "noi_dung": "Short projects, new ventures and work on the move keep you keen. When every day is the same, your work slips without you noticing.",
+    "lam": "Ask for one new piece within your current work before you think about leaving."
+   },
+   "nha": {
+    "tieu_de": "You fear dullness more than difficulty",
+    "noi_dung": "You can live with an argument. What stifles you is every weekend being the same.",
+    "lam": "Once a month, get the family to try something none of you has done."
+   },
+   "met": {
+    "tieu_de": "When tired, you want to start over",
+    "noi_dung": "The urge to change everything is strongest exactly when you are short of sleep.",
+    "lam": "Sleep properly for three nights, then see whether you still want it."
+   }
+  },
+  "ben": {
+   "ten": "Steady",
+   "tieu_de": "Once you take it on, you see it through",
+   "mo_ta": "You keep your word, keep your routines and don't quit halfway. People can lean on you because you are the same today as yesterday.",
+   "dung": "Every few months, look at one habit you are holding on to: is it still right, or just familiar?",
+   "ngoai": "solid, someone who keeps their word",
+   "loi": "steady, seeing through whatever you take on",
+   "trong": "a settled rhythm and a few things that don't change",
+   "v21": "Each week change one small habit: the way home, breakfast, the hour you exercise",
+   "viec": {
+    "tieu_de": "You win over the long run",
+    "noi_dung": "When results take months, you are still there after others have lost heart. Your hard moment is when the method changes midway.",
+    "lam": "When you have to switch methods, ask for one week of running old and new side by side."
+   },
+   "nha": {
+    "tieu_de": "You love by being there",
+    "noi_dung": "You don't say many sweet things, but you are there every day. Someone who needs words may not notice.",
+    "lam": "Once a week, put into words one thing you do for them out of love."
+   },
+   "met": {
+    "tieu_de": "When tired, you push on to finish",
+    "noi_dung": "To you, resting feels like quitting, so you usually stop later than you should.",
+    "lam": "Set a stopping time before you begin, and stop when it comes, finished or not."
+   }
+  },
+  "dan": {
+   "ten": "Takes the lead",
+   "tieu_de": "You want your own hands on the wheel",
+   "mo_ta": "You can't sit still when nobody in the group will decide. You make the call, and you carry the responsibility too.",
+   "dung": "With anything big, leave part of the decision to someone else, even when you could do it faster.",
+   "ngoai": "someone with presence, whom people follow",
+   "loi": "self-directed and ready to go first",
+   "trong": "to decide your own affairs",
+   "v21": "Each day hand one small decision to someone else, and don't correct it afterwards",
+   "viec": {
+    "tieu_de": "You need authority with the job",
+    "noi_dung": "Tell you the result and let you choose how, and you give it everything. Watch your every step and you lose interest fast.",
+    "lam": "When you take something on, ask exactly what you get to decide."
+   },
+   "nha": {
+    "tieu_de": "You tend to decide for others",
+    "noi_dung": "You plan ahead, arrange things and choose for the whole family. They are looked after, but sometimes feel they weren't asked.",
+    "lam": "For anything shared, offer two options and let the other person choose."
+   },
+   "met": {
+    "tieu_de": "Under pressure, you take it all on",
+    "noi_dung": "The tenser it gets, the harder you find it to hand things over, because explaining seems slower than doing.",
+    "lam": "Hand over exactly one thing today, and accept that it won't be done quite your way."
+   }
+  },
+  "do": {
+   "ten": "Looks after others",
+   "tieu_de": "Others first, you later",
+   "mo_ta": "You feel at ease when the people around you are all right. You find it hard to say no, so your own things get pushed to the end of the day.",
+   "dung": "Before you say yes, promise an answer in an hour and check whether you have the energy.",
+   "ngoai": "kind and ready to help",
+   "loi": "the one who looks after others first",
+   "trong": "to feel useful to someone",
+   "v21": "Each day do one thing for yourself before you do anything for others",
+   "viec": {
+    "tieu_de": "You keep the group running smoothly",
+    "noi_dung": "Many of the unnamed jobs in a group are done by you. Nobody assigned them, so few people give you credit.",
+    "lam": "Name three of those jobs to whoever assigns the work, and ask for them to count."
+   },
+   "nha": {
+    "tieu_de": "You give a lot and rarely say what you need",
+    "noi_dung": "You remember who likes what and who is tired. When you are the tired one, nobody knows, because you don't say.",
+    "lam": "This week ask someone at home for one specific thing, with a day and a time."
+   },
+   "met": {
+    "tieu_de": "When you are drained, you still nod",
+    "noi_dung": "You take on more just when you are flagging, then feel hurt that nobody asked how you are.",
+    "lam": "Have a line ready: I'm full this week, I can help next week."
+   }
+  },
+  "thang": {
+   "ten": "Direct",
+   "tieu_de": "You say what you think",
+   "mo_ta": "You dislike going round in circles and can't fake agreement. People trust what you say, even if it sometimes takes them a day to get over it.",
+   "dung": "Say what you agree with first, then what isn't working.",
+   "ngoai": "frank and clear",
+   "loi": "direct, saying what you think",
+   "trong": "things to be clear, with no guessing",
+   "v21": "Each day, before you offer a criticism, name one thing that person did well",
+   "viec": {
+    "tieu_de": "You say what everyone avoids",
+    "noi_dung": "Thanks to you, problems surface early. Said in front of others, though, people save face instead of fixing it.",
+    "lam": "Praise in the group, criticize in private."
+   },
+   "nha": {
+    "tieu_de": "People rarely have to guess with you",
+    "noi_dung": "You say it, and then you forget it. The person who heard it remembers longer than you think.",
+    "lam": "After you have been harsh, go back and ask: was that too much just now?"
+   },
+   "met": {
+    "tieu_de": "When tired, your words get sharper",
+    "noi_dung": "The point is still right, but it lands harder than you meant.",
+    "lam": "When you are annoyed, write it down, read it again in the morning, then send it."
+   }
+  },
+  "kheo": {
+   "ten": "Tactful",
+   "tieu_de": "You keep the peace and choose your words",
+   "mo_ta": "You know when to speak and when to let it go, so people rarely lose face around you. In return, what you really want gets softened until nobody hears it.",
+   "dung": "Whenever you soften something, add one sentence that says clearly what you want.",
+   "ngoai": "courteous and pleasant to be around",
+   "loi": "tactful, wary of upsetting anyone",
+   "trong": "calm around you, with nobody angry",
+   "v21": "Each day state one wish of yours in a sentence that begins with 'I want'",
+   "viec": {
+    "tieu_de": "You can bring two tense sides together",
+    "noi_dung": "Negotiating, caring for clients and smoothing things over are where you shine. The gap is that you deliver bad news late.",
+    "lam": "Pass on bad news the same day, with one way to deal with it."
+   },
+   "nha": {
+    "tieu_de": "You hold back to keep the peace",
+    "noi_dung": "You let small things go, but enough of them add up to one very big one.",
+    "lam": "When something bothers you a third time, say so. Don't wait for the tenth."
+   },
+   "met": {
+    "tieu_de": "When tired, you smile and carry on",
+    "noi_dung": "You still look cheerful, so nobody knows you are past your limit.",
+    "lam": "When someone asks how you have been, answer truthfully for once."
+   }
+  },
+  "ly": {
+   "ten": "Led by reason",
+   "tieu_de": "You need to know why before you go along",
+   "mo_ta": "You often ask why, and spot what doesn't add up sooner than others. Something you don't understand keeps you thinking late into the night.",
+   "dung": "When it is a matter of feelings, ask how someone feels before you ask why.",
+   "ngoai": "sharp, with good arguments",
+   "loi": "someone who has to understand before going along",
+   "trong": "to get to the bottom of what puzzles you",
+   "v21": "Each day ask one person how they feel about something and hear them out, without explaining anything",
+   "viec": {
+    "tieu_de": "You untangle the knots",
+    "noi_dung": "Analysis, finding faults and drawing up plans are your ground. Overdo it, and the deadline comes with one question still open.",
+    "lam": "Set a time to stop analyzing, and write your conclusion in three lines."
+   },
+   "nha": {
+    "tieu_de": "You explain when people want comfort",
+    "noi_dung": "You look for the reason behind someone's sadness. To them it sounds like being judged.",
+    "lam": "Say one thing, that sounds really hard, then listen for five minutes."
+   },
+   "met": {
+    "tieu_de": "When tired, your head won't rest",
+    "noi_dung": "You lie down and the day replays from the start, each time with one more thing to worry about.",
+    "lam": "Keep pen and paper by the bed, write it down, and agree to think about it at eight in the morning."
+   }
+  },
+  "cam": {
+   "ten": "Sensitive to feelings",
+   "tieu_de": "One look at a face and you know",
+   "mo_ta": "You pick up what people haven't said. Near someone happy you are happy too; near someone weighed down, you carry it home.",
+   "dung": "When you feel low for no reason, ask yourself: is this mine, or does it belong to the person I just met?",
+   "ngoai": "perceptive and quick to sympathize",
+   "loi": "sensitive, reading faces at a glance",
+   "trong": "someone who understands without needing it explained",
+   "v21": "Each evening note one feeling from the day and whose story it came from",
+   "viec": {
+    "tieu_de": "You understand people before the task",
+    "noi_dung": "You guess what the client is uneasy about and what the group is stuck on. In return, one short criticism stays with you all afternoon.",
+    "lam": "Rewrite the criticism as one thing to fix, and leave the tone out of it."
+   },
+   "nha": {
+    "tieu_de": "You hear what isn't said",
+    "noi_dung": "You know before anyone at home opens their mouth. But guess often enough and you will sometimes be wrong, and sad over something that isn't real.",
+    "lam": "Once you have guessed, check it with one short question."
+   },
+   "met": {
+    "tieu_de": "When tired, small things grow",
+    "noi_dung": "One curt text is enough to keep you thinking all evening.",
+    "lam": "Wait until morning and read it again, or simply call and ask."
+   }
+  }
+ },
+ "hai_mat": {
+  "quyet": {
+   "tieu_de": "Both quick and hesitant",
+   "noi_dung": "Small things you do at once; big things you turn over again and again. People find you hard to predict because they only see one of the two.",
+   "lam": "Sort things into two kinds: if it can be undone, do it now; if not, set a day to decide.",
+   "nhanh>chac": {
+    "tieu_de": "Quick outside, hesitant inside",
+    "noi_dung": "People see you say yes on the spot. Few know that at night you go back over whether you were right."
+   },
+   "chac>nhanh": {
+    "tieu_de": "Calm outside, impatient inside",
+    "noi_dung": "People think you are still considering it. In truth you have wanted to act for ages and are making yourself wait."
+   }
+  },
+  "nguoi": {
+   "tieu_de": "You need people, then you need quiet",
+   "noi_dung": "One day you gather the whole group, the next you don't want to answer anyone. Company cheers you up and solitude restores you, so you tire when either is missing.",
+   "lam": "After a day with a crowd, set aside half a day with no plans.",
+   "mo>kin": {
+    "tieu_de": "Open outside, private inside",
+    "noi_dung": "Everyone finds you easy to talk to. But very few people ever hear about what weighs on you most."
+   },
+   "kin>mo": {
+    "tieu_de": "Reserved outside, hoping for closeness inside",
+    "noi_dung": "You keep your distance at first, so people hesitate to approach. In truth you hope someone will ask."
+   }
+  },
+  "nhip": {
+   "tieu_de": "You want change, and you want solid ground",
+   "noi_dung": "Repetition bores you, but losing your routine unsettles you too. So you tend to change one part of life and hold tight to another.",
+   "lam": "Change one thing at a time, and leave your home, your sleep and your people as they are.",
+   "doi>ben": {
+    "tieu_de": "Flexible outside, needing routine inside",
+    "noi_dung": "People see you change places and plans lightly. Inside, you still need a few things that never change."
+   },
+   "ben>doi": {
+    "tieu_de": "Settled outside, longing to go inside",
+    "noi_dung": "Everyone assumes you are content with the old routine. In your head you have already tried living elsewhere many times."
+   }
+  },
+  "vai": {
+   "tieu_de": "You want the wheel, and you want to please",
+   "noi_dung": "You know exactly what you want, then give way so the other person won't be sad. Only afterwards do you regret it.",
+   "lam": "Say what you want first, ask what they want second, and only then decide whether to give way.",
+   "dan>do": {
+    "tieu_de": "Firm outside, soft inside",
+    "noi_dung": "You decide firmly, so some people are wary of you. In truth, most of what you decide is to look after them."
+   },
+   "do>dan": {
+    "tieu_de": "Easygoing outside, with a mind of your own inside",
+    "noi_dung": "People are used to asking you because you rarely refuse. But once you have made up your mind, you are hard to move."
+   }
+  },
+  "noi": {
+   "tieu_de": "Sometimes blunt, sometimes roundabout",
+   "noi_dung": "With family you don't hold back; with outsiders you weigh every word. So the people closest to you get the harder version.",
+   "lam": "Give the people at home half the courtesy you give to strangers.",
+   "thang>kheo": {
+    "tieu_de": "Direct outside, afraid of offending inside",
+    "noi_dung": "You say it very plainly. Then you keep checking whether the other person is upset."
+   },
+   "kheo>thang": {
+    "tieu_de": "Courteous outside, answer already made inside",
+    "noi_dung": "You nod to keep things smooth. In your head you have a different sentence, and a much clearer one."
+   }
+  },
+  "nghi": {
+   "tieu_de": "Your head says one thing, your heart another",
+   "noi_dung": "You go through all the reasons and then choose by feeling, or the other way round. What tires you is having to explain the choice.",
+   "lam": "Write two columns, reasons and feelings. When both lean the same way, go ahead.",
+   "ly>cam": {
+    "tieu_de": "Rational outside, tender inside",
+    "noi_dung": "People see you talk everything through sensibly. Few know that one careless remark stays with you for days."
+   },
+   "cam>ly": {
+    "tieu_de": "Soft outside, very clear-headed inside",
+    "noi_dung": "People see how easily you are moved. When a decision is needed, you work it out more carefully than they expect."
+   }
+  }
+ },
+ "cau": {
+  "hai_net": "You are {a}; {b}.",
+  "mot_net": "You are {a}.",
+  "ngoai": "People meeting you for the first time see someone {x}.",
+  "trong": "Inside, you need {x}."
+ },
+ "lop": {
+  "ngoai": {
+   "ten": "What others see",
+   "tieu_de": "What others see: {x}",
+   "tieu_de_trong": "What others see",
+   "noi_dung": "The impression you make on people before they know you well."
+  },
+  "loi": {
+   "ten": "Your core",
+   "tieu_de": "Your core: {x}",
+   "tieu_de_trong": "Your core",
+   "noi_dung": "Who you are when the choice is yours and there is nobody to please."
+  },
+  "trong": {
+   "ten": "What you need inside",
+   "tieu_de": "What you need inside: {x}",
+   "tieu_de_trong": "What you need inside",
+   "noi_dung": "What makes you feel you have enough. Go without it for long and you tire without quite knowing why."
+  }
+ },
+ "goc": {
+  "tuvi.menh": "Life Palace",
+  "tuvi.thien_di": "Travel Palace",
+  "tuvi.phuc_duc": "Fortune Palace",
+  "battu.nhat_chu": "Day Master",
+  "battu.cach": "birth month",
+  "thanso.duong_doi": "Life Path number",
+  "thanso.linh_hon": "Soul Urge number",
+  "thanso.nhan_cach": "Personality number",
+  "chiemtinh.mat_troi": "Sun",
+  "chiemtinh.mat_trang": "Moon",
+  "chiemtinh.cung_moc": "Rising sign",
+  "nhantuong.ngu_hinh": "face shape"
+ },
+ "mon": {
+  "tuvi": "Zi Wei Dou Shu",
+  "battu": "BaZi",
+  "thanso": "Numerology",
+  "chiemtinh": "Astrology",
+  "nhantuong": "Face reading"
+ },
+ "cau_nguon": {
+  "thanso.linh_hon": "What you hope for: {x}",
+  "thanso.nhan_cach": "What others notice in you: {x}."
+ },
+ "hiem": {
+  "hiem": "{mon} all point to this trait. In a test on {n} random birth times, only about {p} people in 100 got the same result, so it is fairly particular to you.",
+  "vua": "{mon} all point to this trait. In a test on {n} random birth times, about {p} people in 100 got the same result.",
+  "nhieu": "{mon} all point to this trait. It is a common one: in a test on {n} random birth times, about {p} people in 100 got the same result.",
+  "mot": "Only {mon} mentions this trait, so take it as a hint to check against your own life."
+ },
+ "tuong": "The face shape you chose says the same.",
+ "mo": {
+  "tong_quan": "This reading brings together {so} systems ({mon}) to answer one question: what are you like? It covers the traits several of them mention, with advice on using each one well.",
+  "con_nguoi": "Each system looks at you from a different spot. Sorted into three layers, the picture gets clear: what others meet first, who you are when the choice is yours, and what you need but rarely say.",
+  "hai_mat": "The readings do not always agree. Where they say opposite things, try reading it as two sides of you, each showing up at a different time.",
+  "hai_mat_khong": "For you, the readings are fairly consistent: no trait is flatly contradicted by another reading. Ask someone close whether you seem the same inside and out.",
+  "cong_viec_tien": "This part doesn't rate how well work or money is going; the Zi Wei and BaZi readings cover that in detail. This is about you as a person once you get down to work.",
+  "tinh_cam_gia_dinh": "At home, and when you love someone, the same traits show up in a different way.",
+  "khi_met": "Any trait that runs too strong becomes a stumbling point, most of all when you are short of sleep or being rushed. If you know the signs, you can stop sooner.",
+  "mang_doi": "To see how favorable each area of life is, read the Zi Wei and BaZi readings. Here the two charts' answers simply sit side by side, so you can see where they agree and where they differ.",
+  "loi_khuyen": "Each task in this chapter was chosen to fit your own traits. Pick one and do it for a full 21 days before you move to another."
+ },
+ "viec21": "This suits your trait \"{ten}\".",
+ "can_cu": "{mon} · {goc}: {ten}",
+ "can_cu_cach_doc": "How this is put together: count how many systems mention the same trait. Nothing is scored, and no system is treated as more correct.",
+ "thieu_gio": "Without a birth time, this reading leaves out Zi Wei and the rising sign."
+}

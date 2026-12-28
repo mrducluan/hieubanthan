@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { BaoCaoDoiSongView } from "@/components/luan-giai/BaoCaoDoiSong";
 import { laBaoCaoDoiSong } from "@/components/luan-giai/kieu";
+import { ChanDungNet } from "@/components/chan-dung/ChanDungNet";
 import { TrucQuan, type KhoiTrucQuan } from "@/components/hoi/TrucQuan";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
@@ -124,7 +125,10 @@ export function BaiDaLuu() {
         {dangMo && <KhungTai dong={4} />}
         {loiBai && <p role="alert" className="text-sm text-fg-muted">{loiBai}</p>}
         {bai && (laBaoCaoDoiSong(bai.noi_dung)
-          ? <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? (en ? "saved" : "đã lưu")} />
+          ? <>
+              {bai.noi_dung.chan_dung_net && <ChanDungNet d={bai.noi_dung.chan_dung_net} className="mb-6" />}
+              <BaoCaoDoiSongView bc={bai.noi_dung} ten={dong?.tieu_de.replace(/^Luận giải\s*/i, "") ?? (en ? "saved" : "đã lưu")} />
+            </>
           : laHoiDap(bai.noi_dung) ? <HoiDapDaLuu nd={bai.noi_dung} nhanBanHoi={c("bl.ban_hoi")} /> : <BaiCu noiDung={bai.noi_dung} />)}
       </div>
     );

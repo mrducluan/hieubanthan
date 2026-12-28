@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Ý2 (DANH-GIA-HYBRID-TWO-TIER mục 8) — chương "Điều bạn đã xác nhận" trong Chân dung tổng hợp: dựng từ phiếu `ca_nhan`
 của CHÍNH người xem (mã hộp, không chữ) qua lớp giao thoa; hộp giữ mã ds.giao_thoa.* + phái giao_thoa_1; < 2 phiếu Đúng →
-chỉ lời mời. Chương nằm sau "Năm nay", trước "Việc nên làm" (mở bằng Sao như mọi chương sau chương 1). Viết TRƯỚC khi nối."""
+không có chương (CD-3). Chương nằm ngay trước "Việc hợp với chính bạn"."""
 from __future__ import annotations
 
 import datetime as dt
@@ -26,23 +26,19 @@ def _ch(bc: dict, ma: str) -> dict:
 
 
 def test_vi_tri_chuong_va_khuon():
-    bc = cd.lap(TV, BT, {}, XEM)
+    bc = cd.lap(TV, BT, {}, XEM, ca_nhan=PHIEU)
     ma = [c["ma"] for c in bc["chuong"]]
-    assert ma == cd.THU_TU_CHUONG
-    assert ma.index("da_xac_nhan") == ma.index("nam_nay") + 1 and ma[-1] == "loi_khuyen"
+    assert ma == cd.THU_TU_CHUONG and ma[-2:] == ["da_xac_nhan", "loi_khuyen"]
     c = _ch(bc, "da_xac_nhan")
-    assert c["tieu_de"] and c["cau_tu_soi"] and "moi_xem" in c and c["so_xac_nhan"] == 0
+    assert c["tieu_de"] and c["cau_tu_soi"] and "moi_xem" in c
     assert kh.kiem_giong_van(bc) == []
 
 
-def test_khong_phieu_chi_loi_moi():
-    bc = cd.lap(TV, BT, {}, XEM, ca_nhan=None)
-    c = _ch(bc, "da_xac_nhan")
-    assert c["hop"] == [] and "Đúng với mình" in c["tom_tat"]
-    # một phiếu Đúng chưa đủ
-    bc1 = cd.lap(TV, BT, {}, XEM, ca_nhan={"ds.su_nghiep.thien_co.sang.thuan": "dung"})
-    c1 = _ch(bc1, "da_xac_nhan")
-    assert c1["hop"] == [] and c1["so_xac_nhan"] == 1
+def test_chua_du_phieu_thi_khong_co_chuong():
+    """CD-3: chương chỉ có lời mời thì không chiếm một chương (trước đây vẫn nằm trong phần phải mở bằng Sao)."""
+    for phieu in (None, {"ds.su_nghiep.thien_co.sang.thuan": "dung"}):
+        bc = cd.lap(TV, BT, {}, XEM, ca_nhan=phieu)
+        assert [c["ma"] for c in bc["chuong"]] == [m for m in cd.THU_TU_CHUONG if m != "da_xac_nhan"]
 
 
 def test_co_phieu_du_hop_giao_thoa_giu_ma_va_phai():

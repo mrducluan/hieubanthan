@@ -29,19 +29,18 @@ export function MinhHoaThanSo() {
 
 // CD-1: ma trận mảng × cách nhìn (3 cột, 4 dòng), ô "cùng thấy" sáng — hình tĩnh, không phải của ai.
 export function MinhHoaBaCach() {
-  // EN-ALL GĐ 8: chữ là khoá lib/chu/giao-dien.ts (moi.bc_*); bản Việt = đúng chữ cũ.
+  // CD-3: bản đồ nét (mỗi ô một cách xem, đứng về một phía của cặp nét). Chữ là khoá lib/chu/giao-dien.ts (moi.cd_*).
   const { c } = useChuGiaoDien();
-  const cot = ["bc_tu_vi", "bc_bat_tu", "bc_nhan_tuong"].map((k) => c(`moi.${k}`)), dong = ["bc_cong_viec", "bc_tien_bac", "bc_tinh_cam", "bc_suc_khoe"].map((k) => c(`moi.${k}`));
-  const o = [[1, 1, 1], [1, 2, 1], [2, 2, 2], [1, 3, 2]];   // 1 thuận · 2 cân bằng · 3 lưu ý (minh hoạ)
-  const mau = ["", "fill-jade/25 stroke-jade/70", "fill-gold/15 stroke-gold/60", "fill-fg-faint/15 stroke-fg-faint"];
+  const dong: [string, string, number, number][] = [["cd_nhanh", "cd_chac", 3, 1], ["cd_mo", "cd_kin", 1, 2], ["cd_doi", "cd_ben", 2, 2], ["cd_thang", "cd_kheo", 0, 3]];
   return (
-    <svg viewBox="0 0 240 150" className="w-full max-w-sm" aria-hidden>
-      {cot.map((t, i) => <text key={t} x={92 + i * 48} y={14} textAnchor="middle" className="fill-fg-muted text-[8.5px]">{t}</text>)}
-      {dong.map((t, r) => (
-        <g key={t}>
-          <text x={4} y={38 + r * 30} className="fill-fg text-[9px]">{t}</text>
-          {o[r]!.map((v, i) => <rect key={i} x={72 + i * 48} y={24 + r * 30} width={40} height={20} rx={10} className={mau[v]} strokeWidth={0.8} />)}
-          {new Set(o[r]).size === 1 && <text x={230} y={38 + r * 30} textAnchor="end" className="fill-jade-chu text-[8px]">{c("moi.bc_cung_thay")}</text>}
+    <svg viewBox="0 0 240 128" className="w-full max-w-sm" aria-hidden>
+      <line x1={120} y1={6} x2={120} y2={122} className="stroke-gold/60" strokeWidth={1.2} />
+      {dong.map(([a, b, so, sp], r) => (
+        <g key={a}>
+          <text x={4} y={24 + r * 30} className={cn("text-[9px]", so > sp ? "fill-fg font-semibold" : "fill-fg-muted")}>{c(`moi.${a}`)}</text>
+          <text x={236} y={24 + r * 30} textAnchor="end" className={cn("text-[9px]", sp > so ? "fill-fg font-semibold" : "fill-fg-muted")}>{c(`moi.${b}`)}</text>
+          {Array.from({ length: so }, (_, i) => <rect key={`t${i}`} x={104 - i * 14} y={14 + r * 30} width={11} height={14} rx={3} className={so >= sp ? "fill-gold/35 stroke-gold" : "fill-surface stroke-line"} strokeWidth={0.8} />)}
+          {Array.from({ length: sp }, (_, i) => <rect key={`p${i}`} x={125 + i * 14} y={14 + r * 30} width={11} height={14} rx={3} className={sp >= so ? "fill-gold/35 stroke-gold" : "fill-surface stroke-line"} strokeWidth={0.8} />)}
         </g>
       ))}
     </svg>

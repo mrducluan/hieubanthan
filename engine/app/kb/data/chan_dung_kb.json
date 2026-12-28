@@ -1,116 +1,50 @@
 {
   "_meta": {
-    "source_id": "hbt_bien_tap_chan_dung_v1",
+    "source_id": "hbt_bien_tap_chan_dung_v2",
     "school_id": "lien_mon",
     "trang_thai": "nhap_ai",
-    "ghi_chu": "CD-1 — lời cho lớp 'Chân dung tổng hợp' (luangiai/chan_dung_tong_hop.py): ghép mức ba báo cáo đời sống (Tử vi · Bát tự · Nhân tướng) theo mảng đời. Chỉ ghép mức đã chấm; không điểm số, không phán môn nào đúng, không đổi mức môn nào. Ý2 (2026-11-09): chương 'da_xac_nhan' dựng từ phiếu của chính người xem qua luangiai/giao_thoa (mã ds.giao_thoa.*). Ý4: câu 'hiem_trung' chỉ thêm vào hộp 'khác nhau' khi kappa Tử vi–Bát tự của mảng < 0,1 trên lá số mẫu (kb/data/dong_thuan_thong_ke.json)."
+    "ghi_chu": "CD-3 (2026-12-28, thay CD-1) — tên chương, câu hỏi, câu tự soi và phần phụ (mức sáu mảng đời) của bài 'Chân dung tổng hợp' (luangiai/chan_dung_tong_hop.py). Lời về con người (nét, ba lớp, hai mặt) ở chan_dung_net_kb.json. Không điểm số, không phán môn nào đúng. Chương 'da_xac_nhan' dựng từ phiếu của chính người xem qua luangiai/giao_thoa (mã ds.giao_thoa.*)."
   },
   "mon": {
-    "tuvi": {"ten": "Tử vi", "mat": "nhìn hoàn cảnh quanh bạn: việc, tiền, nhà, người"},
-    "battu": {"ten": "Bát tự", "mat": "nhìn sức của chính bạn: hành đang nhiều, hành đang thiếu"},
-    "nhantuong": {"ten": "Nhân tướng", "mat": "nhìn điều bạn đang thấy ở mình bây giờ: nét mặt, sắc, dáng"}
+    "tuvi": {"ten": "Tử vi"},
+    "battu": {"ten": "Bát tự"},
+    "nhantuong": {"ten": "Nhân tướng"}
   },
   "mang": {
-    "cong_viec": {"ten": "Công việc", "ngan": "công việc"},
-    "tien_bac": {"ten": "Tiền bạc", "ngan": "tiền bạc"},
-    "tinh_cam": {"ten": "Tình cảm", "ngan": "tình cảm"},
-    "gia_dinh": {"ten": "Gia đình", "ngan": "gia đình"},
-    "suc_khoe": {"ten": "Sức khoẻ", "ngan": "sức khoẻ"},
-    "nam_nay": {"ten": "Năm nay", "ngan": "năm nay"}
-  },
-  "cung": {
-    "thuan": {
-      "tieu_de": "{mang}: {so} cách xem cùng thấy thuận",
-      "noi_dung": "{noi} — mỗi cách nhìn một mặt khác nhau — cùng xếp mảng {ngan} ở mức thuận lợi. Chỗ dễ vấp của mảng thuận là chủ quan, làm quá đà."
-    },
-    "can_bang": {
-      "tieu_de": "{mang}: {so} cách xem cùng thấy nhịp đều",
-      "noi_dung": "{noi} cùng thấy mảng {ngan} không có cú hích lớn, cũng không có chỗ vấp lớn. Kết quả nằm ở nhịp làm đều tay của bạn hơn là ở thời điểm."
-    },
-    "can_chu_dong": {
-      "tieu_de": "{mang}: {so} cách xem cùng nhắc đi chậm",
-      "noi_dung": "{noi} cùng thấy mảng {ngan} cần bạn chủ động hơn thường lệ. Đây là lời nhắc sắp việc cẩn thận, không phải điềm gì."
-    }
-  },
-  "khac": {
-    "tieu_de": "{mang}: các cách xem nhìn khác nhau",
-    "noi_dung": "{mat}. Mỗi cách nhìn một mặt của cùng một mảng nên mức có thể khác.",
-    "da_so": "Hai trong ba cách thấy {muc_da_so}; {mon_le} thấy {muc_le}.",
-    "hiem_trung": "Trên lá số mẫu, Tử vi và Bát tự trùng mức ở mảng {ngan} khoảng {ti_le}% số lần, ngang với trùng ngẫu nhiên — khác nhau là chuyện thường.",
-    "can_cu_thong_ke": "Trên {n} lá số mẫu, Tử vi và Bát tự cùng mức ở mảng này {ti_le}% (trùng ngẫu nhiên đã khoảng {ngau_nhien}%)."
-  },
-  "viec": {
-    "cong_viec": {
-      "thuan": {"lam": "Chọn một việc bạn đã chuẩn bị lâu, nhận hoặc đề xuất ngay trong tháng này.", "buoc_dau": "Viết ra một việc bạn muốn nhận thêm và nói với người quyết được trong tuần này"},
-      "can_bang": {"lam": "Đặt một mục tiêu công việc cho quý này và xem lại đúng hẹn.", "buoc_dau": "Mỗi sáng chọn một việc phải xong trong ngày và làm việc ấy trước, giữ nếp này đủ 21 ngày"},
-      "can_chu_dong": {"lam": "Việc lớn chia thành từng phần; hỏi rõ phạm vi và hạn trước khi nhận.", "buoc_dau": "Kê ra các việc đang ôm, chọn một việc để hoãn lại hoặc nhờ người làm cùng"}
-    },
-    "tien_bac": {
-      "thuan": {"lam": "Tăng khoản để dành trong lúc đang thuận, rồi mới tính việc lớn.", "buoc_dau": "Có tiền về thì chuyển phần để dành đi trước, rồi mới chi việc khác"},
-      "can_bang": {"lam": "Giữ một khoản để dành cố định mỗi tháng, dù nhỏ.", "buoc_dau": "Ghi lại mọi khoản chi trong 21 ngày rồi xem khoản nào bớt được"},
-      "can_chu_dong": {"lam": "Khoản lớn để qua vài ngày rồi quyết; giấy tờ đọc hai lần trước khi ký.", "buoc_dau": "Kê ra các khoản đang vay và đang cho mượn, ghi ngày hẹn trả cạnh từng khoản"}
-    },
-    "tinh_cam": {
-      "thuan": {"lam": "Dành một buổi trong tuần chỉ cho người mình thương; đang một mình thì dành buổi ấy để gặp người mới.", "buoc_dau": "Hẹn trước một bữa ăn hoặc một buổi đi chơi với người bạn muốn gần hơn"},
-      "can_bang": {"lam": "Nói ra điều mình cần, thay vì chờ người kia tự đoán.", "buoc_dau": "Mỗi tuần một lần, gọi hỏi thăm người bạn quý mà không kèm việc gì"},
-      "can_chu_dong": {"lam": "Chuyện khó nói thì chọn lúc cả hai bình tĩnh, nói từng việc một.", "buoc_dau": "Khi thấy mình sắp nóng, xin dừng lại và hẹn nói tiếp vào hôm sau"}
-    },
-    "gia_dinh": {
-      "thuan": {"lam": "Rủ cả nhà làm một việc chung bạn đã định từ lâu.", "buoc_dau": "Chốt ngày cho một việc cả nhà cùng làm và báo mọi người trong tuần này"},
-      "can_bang": {"lam": "Giữ một bữa ăn chung cố định mỗi tuần.", "buoc_dau": "Chia lại việc nhà, mỗi người nhận một việc, sau 21 ngày ngồi xem lại"},
-      "can_chu_dong": {"lam": "Chuyện dễ căng thì nói riêng với từng người trước, chưa vội quyết ngay.", "buoc_dau": "Chọn một người trong nhà dạo này bạn ít nói chuyện, dành 15 phút nghe người ấy trước"}
-    },
-    "suc_khoe": {
-      "thuan": {"lam": "Giữ nếp ngủ, ăn, vận động đang có và vẫn khám định kỳ.", "buoc_dau": "Xem lần khám định kỳ gần nhất là khi nào, rồi ghi sẵn ngày khám tới vào lịch"},
-      "can_bang": {"lam": "Chọn một thói quen nhỏ như đi bộ hoặc ngủ đúng giờ, giữ đủ ba tháng; vẫn khám định kỳ.", "buoc_dau": "Đi bộ 20 phút mỗi ngày, hoặc tắt màn hình 30 phút trước khi ngủ: chọn một và giữ 21 ngày"},
-      "can_chu_dong": {"lam": "Bớt việc trong tuần, ngủ đủ và sắp xếp đi khám tổng quát sớm; có triệu chứng thì đi khám ngay.", "buoc_dau": "Đặt lịch khám tổng quát trong tuần này, và ghi lại những lúc thấy mệt để nói với bác sĩ"}
-    },
-    "nam_nay": {
-      "thuan": {"buoc_dau": "Viết ra việc quan trọng nhất năm nay và làm bước đầu tiên trong tuần này"},
-      "can_bang": {"buoc_dau": "Chọn một việc chính cho ba tháng tới, viết ra và dán ở chỗ ngày nào cũng thấy"},
-      "can_chu_dong": {"buoc_dau": "Kê các việc lớn còn lại của năm; việc nào chưa gấp thì dời tới khi chuẩn bị xong"}
-    }
+    "cong_viec": {"ten": "Công việc"},
+    "tien_bac": {"ten": "Tiền bạc"},
+    "tinh_cam": {"ten": "Tình cảm"},
+    "gia_dinh": {"ten": "Gia đình"},
+    "suc_khoe": {"ten": "Sức khoẻ"},
+    "nam_nay": {"ten": "Năm nay"}
   },
   "tong_quan": {
-    "mo_dau": "Ba cách nhìn độc lập — lá số Tử vi (hoàn cảnh quanh bạn), lá số Bát tự (sức của chính bạn) và điều bạn tự quan sát trên gương mặt (con người bạn lúc này) — đặt cạnh nhau theo từng mảng đời. {so_cung} mảng các cách cùng một mức, {so_khac} mảng nhìn khác nhau.",
-    "mo_dau_hai_mon": "Hai lá số độc lập — Tử vi (hoàn cảnh quanh bạn) và Bát tự (sức của chính bạn) — đặt cạnh nhau theo từng mảng đời. {so_cung} mảng hai cách cùng một mức, {so_khac} mảng nhìn khác nhau. Thêm khảo sát gương mặt để có cách nhìn thứ ba.",
-    "cach_doc": "Mảng nào nhiều cách cùng thấy thì nên xem trước, nhưng trùng nhau chưa có nghĩa là đúng — hãy đối chiếu với chuyện thật của bạn. Mảng nào khác nhau thì không phải sai, mà là mỗi cách đang soi một mặt. Không cách nào chấm điểm bạn.",
-    "ket": "Chân dung này ghép từ các cách xem có sẵn của bạn, không thêm dữ kiện mới. Điều gì bạn thấy chưa đúng, bấm “Chưa đúng” ở hộp đó — phiếu đi về đúng cách xem đã nói câu ấy."
+    "cach_doc": "Mỗi cách xem soi một mặt nên mức có thể khác nhau, và không cách nào chấm điểm bạn. Hãy đối chiếu với chuyện thật của mình.",
+    "ket": "Chân dung này ghép từ những câu các cách xem đã nói về bạn, không thêm dữ kiện mới. Hộp nào bạn thấy chưa đúng thì bấm “Chưa đúng” để ban biên tập xem lại."
   },
   "chuong": {
-    "tong_quan": {"tieu_de": "Các cách nhìn, một con người", "cau_hoi": "Các cách xem có cùng thấy một điều về bạn không, và khác nhau ở đâu?"},
-    "con_nguoi": {"tieu_de": "Con người bạn qua các cách nhìn", "cau_hoi": "Mỗi cách xem tả bạn bằng nét nào — và nét nào bạn thấy đúng nhất?"},
-    "cong_viec_tien": {"tieu_de": "Công việc và tiền bạc", "cau_hoi": "Việc và tiền: cách nào thấy thuận, cách nào nhắc chậm, và nên làm gì trước?"},
-    "tinh_cam_gia_dinh": {"tieu_de": "Tình cảm và gia đình", "cau_hoi": "Chuyện đôi lứa và người thân: các cách xem có cùng thấy một chỗ nên để ý không?"},
-    "suc_khoe": {"tieu_de": "Sức khoẻ và nhịp sinh hoạt", "cau_hoi": "Phần cơ thể nào nên chăm trước, và nên giữ thói quen nào?"},
-    "nang_luong": {"tieu_de": "Hành lá số cần và dáng mặt", "cau_hoi": "Lá số đang cần hành gì, dáng mặt bạn mang hành gì — hai bên bù hay ngược nhau?"},
-    "nam_nay": {"tieu_de": "Năm nay qua các cách nhìn", "cau_hoi": "Năm nay hai lá số cùng thấy gì, và nhìn khác nhau ở đâu?"},
+    "tong_quan": {"tieu_de": "Bạn là người thế nào", "cau_hoi": "Nét nào nhiều cách xem cùng nhắc tới, và nét ấy hiếm hay nhiều người có?"},
+    "con_nguoi": {"tieu_de": "Ba lớp con người bạn", "cau_hoi": "Người ngoài thấy bạn thế nào, và điều gì bên trong họ chưa thấy?"},
+    "hai_mat": {"tieu_de": "Hai mặt trong bạn", "cau_hoi": "Vì sao có lúc bạn thấy mình như hai người khác nhau?"},
+    "cong_viec_tien": {"tieu_de": "Khi bạn làm việc", "cau_hoi": "Kiểu việc nào để nét của bạn thành lợi thế, kiểu việc nào làm bạn mòn?"},
+    "tinh_cam_gia_dinh": {"tieu_de": "Khi bạn thương một người, khi ở nhà", "cau_hoi": "Bạn thương người khác theo kiểu nào, và người ta dễ hiểu lầm bạn ở đâu?"},
+    "khi_met": {"tieu_de": "Khi bạn mệt, khi bị dồn", "cau_hoi": "Lúc mệt, nét mạnh nhất của bạn đổi thành điều gì?"},
+    "mang_doi": {"tieu_de": "Từng mảng đời, hai lá số trả lời", "cau_hoi": "Cùng một câu hỏi về việc, tiền, tình cảm, Tử vi và Bát tự trả lời giống hay khác nhau?"},
     "da_xac_nhan": {"tieu_de": "Điều bạn đã xác nhận — các cách xem gặp nhau ở đâu", "cau_hoi": "Từ những hộp bạn đã bấm \"Đúng với mình\", hai cách xem trở lên cùng chạm chỗ nào của đời bạn?"},
-    "loi_khuyen": {"tieu_de": "Việc nên làm, gom từ các cách xem", "cau_hoi": "Nếu chỉ chọn một việc để làm trong 21 ngày tới, nên bắt đầu từ mảng nào?"}
+    "loi_khuyen": {"tieu_de": "Việc hợp với chính bạn", "cau_hoi": "Nếu chỉ chọn một việc để làm trong 21 ngày tới, việc nào hợp với kiểu người của bạn?"}
   },
   "mau": {
-    "con_nguoi_mo": "Mỗi cách xem tả bạn theo một lối: Tử vi qua cung Mệnh, Bát tự qua ngày và tháng sinh, nhân tướng qua nét bạn tự thấy. Dưới đây là nét nổi nhất của từng cách; nét nào lặp lại ở hai cách trở lên thì xem kỹ trước.",
-    "mang_mo": "Mỗi mảng dưới đây gồm: mức theo từng cách xem, một hộp tổng hợp, rồi hộp nguyên gốc của từng cách để bạn đối chiếu và bấm “Đúng với mình” cho đúng cách đã nói.",
-    "suc_khoe_mo": "Sức khoẻ ở đây là lời nhắc phòng ngừa: phần cơ thể người xưa gắn với sao, hành, vùng mặt — và thói quen nên giữ. Không đoán bệnh, không thay lời bác sĩ.",
-    "suc_khoe_mien_tru": "Đây là lời nhắc chăm sóc từ các cách xem, không phải chẩn đoán. Có triệu chứng thì đi khám, không chờ xem lá số hay soi gương.",
-    "nang_luong_mo": "Bát tự cho biết hành lá số đang cần (có hai cách tìm, luôn trình bày cả hai); nhân tướng xếp dáng mặt theo năm hành. Hai bên hợp nhau thì nhẹ; ngược nhau thì bù bằng thói quen, không bù bằng cách đổi gương mặt.",
-    "nang_luong_thieu": "Chưa có khảo sát gương mặt — chương này cần biết dáng mặt bạn mang hành gì. Hiện chỉ có hành lá số cần theo hai cách của Bát tự.",
-    "nam_nay_mo": "Năm nay nhìn theo từng cách: Tử vi xem năm nay chạm vào những mảng nào của đời bạn, Bát tự xem năm nay đỡ hay thử sức bạn, nhân tướng chỉ vùng mặt sách xưa xem ở tuổi này.",
     "da_xac_nhan_mo": "Chương này dựng từ chính những hộp bạn đã bấm \"Đúng với mình\" ở các bài đọc (Tử vi, Bát tự, Nhân tướng, Bản đồ con số, Nhà của bạn…) khi đăng nhập — hệ thống chỉ so mảng đời và mức mà các hộp ấy đã mang, không tính lại, không đổi mức cách nào. Càng đọc và tự chấm, chương này càng nói riêng về bạn.",
-    "da_xac_nhan_khong_du": "Bạn chưa bấm \"Đúng với mình\" đủ hai hộp (hoặc chưa đăng nhập để phiếu được giữ lại). Đọc một bài bất kỳ, bấm vào hộp nào thấy đúng — lần mở sau, chương này sẽ cho biết các cách xem gặp nhau ở đâu.",
-    "da_xac_nhan_co_chua_dung": "Bạn cũng đã đánh dấu {so} hộp chưa đúng — các hộp ấy được xếp xuống cuối, và được ghi lại để ban biên tập xem lời.",
-    "loi_khuyen_mo": "Việc nên làm gom từ các hộp ở trên: mảng các cách cùng nhắc đi chậm đứng trước, rồi tới mảng nhìn khác nhau, sau cùng là mảng nhịp đều và mảng thuận. Chọn một việc, làm trong 21 ngày.",
-    "thieu_nhan_tuong": "Chưa có khảo sát gương mặt — làm Khảo sát ở trang Nhân tướng học (5 phút, không cần ảnh) để thêm cách nhìn thứ ba.",
-    "muon_hop": "Theo {mon}"
+    "da_xac_nhan_co_chua_dung": "Bạn cũng đã đánh dấu {so} hộp chưa đúng — các hộp ấy được xếp xuống cuối, và được ghi lại để ban biên tập xem lời."
   },
   "cau_tu_soi": {
-    "tong_quan": "Mảng nào các cách cùng thấy — bạn có thấy đúng với mình không?",
-    "con_nguoi": "Nét nào lặp ở hai cách trở lên — người thân thiết nhất của bạn có gật đầu không?",
-    "cong_viec_tien": "Ba tháng qua, việc hay tiền — mảng nào bạn đã dồn sức nhiều hơn, và kết quả có như lời ở trên?",
-    "tinh_cam_gia_dinh": "Tháng này bạn muốn dành thêm thời gian cho ai trong nhà?",
-    "suc_khoe": "Thói quen nào trong 30 ngày qua bạn biết đang làm mình hao sức?",
-    "nang_luong": "Thói quen nào của bạn đang bù cho hành lá số nói là cần?",
-    "nam_nay": "Việc lớn nhất năm nay của bạn rơi vào mảng nào — mảng ấy các cách thấy sao?",
+    "tong_quan": "Nếu nhờ một người thân đọc mấy nét này, người ấy gật đầu ở nét nào trước?",
+    "con_nguoi": "Lớp nào bạn ít cho người khác thấy nhất, và ai là người đã từng thấy?",
+    "hai_mat": "Lần gần nhất hai mặt ấy kéo bạn về hai phía là khi nào?",
+    "cong_viec_tien": "Việc bạn đang làm dùng được bao nhiêu phần nét mạnh của bạn?",
+    "tinh_cam_gia_dinh": "Người bạn thương có biết bạn cần gì khi buồn không?",
+    "khi_met": "Dấu hiệu đầu tiên cho thấy bạn đang mệt là gì, và ai thường nhận ra trước?",
+    "mang_doi": "Câu trả lời nào giống chuyện thật của bạn hơn?",
     "da_xac_nhan": "Trong những điều bạn đã gật đầu, điều nào bạn đã biết từ lâu — và điều nào bạn chỉ dám nhận khi có người khác nói ra?",
     "loi_khuyen": "Trong các việc ở trên, việc nào bạn làm được ngay tuần này?"
   }

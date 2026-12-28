@@ -17,8 +17,8 @@ export interface MaTran { mon: string[]; ten_mon: Record<string, string>; dong: 
   dem?: { cung: number; gan: number; nguoc: number }; tuong_it?: { so_net: number; toi_thieu: number } }
 
 const NHAN: Record<Muc, string> = { thuan: "Thuận lợi", can_bang: "Cân bằng", can_chu_dong: "Cần lưu ý" };
-/** Mảng → chương của báo cáo tổng hợp (neo `lg-<mã chương>` do BaoCaoDoiSongView đặt). */
-const CHUONG: Record<string, string> = { cong_viec: "cong_viec_tien", tien_bac: "cong_viec_tien", tinh_cam: "tinh_cam_gia_dinh", gia_dinh: "tinh_cam_gia_dinh", suc_khoe: "suc_khoe", nam_nay: "nam_nay" };
+/** CD-3: mọi mảng dẫn tới MỘT chương (hai lá số trả lời cùng một câu; neo `lg-<mã chương>` do BaoCaoDoiSongView đặt). */
+const CHUONG = "mang_doi";
 
 export function MaTranBaCach({ mt, thieu, className }: { mt: MaTran; thieu: string[]; className?: string }) {
   // EN-ALL GĐ 8: chữ theo ngôn ngữ (lib/chu/chan-dung.ts); bản Việt = đúng chữ cũ.
@@ -27,11 +27,10 @@ export function MaTranBaCach({ mt, thieu, className }: { mt: MaTran; thieu: stri
   const nhanMuc = (m: Muc) => (en ? t(`muc.${m}`) : NHAN[m]);
   // KT-2: bấm một dòng → MỞ chương của mảng ấy (sự kiện `hbt:mo-chuong` của khung báo cáo; chương còn khoá thì khung tự cuộn
   // tới phần mời mở khoá). Trước đây chỉ cuộn tới, chương vẫn gập — và chương khoá thì không có gì xảy ra.
-  const toi = (ma: string) => window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "chan_dung", ma: CHUONG[ma] ?? ma } }));
+  const toi = () => window.dispatchEvent(new CustomEvent("hbt:mo-chuong", { detail: { mo_dun: "chan_dung", ma: CHUONG } }));
   return (
-    <section aria-labelledby="ma-tran" className={cn("glass rounded-2xl p-4 sm:p-6", className)} data-testid="ma-tran-ba-cach">
-      <p className="eyebrow">{t("mt.eyebrow")}</p>
-      <h3 id="ma-tran" className="mt-1 text-2xl">{t("mt.tieu_de")}</h3>
+    <section aria-labelledby="ma-tran" className={className} data-testid="ma-tran-ba-cach">
+      <h4 id="ma-tran" className="eyebrow">{t("mt.eyebrow")}</h4>
       <p className="mt-1 text-sm text-fg-muted">{t("mt.mo_ta")}</p>
       <div className="mt-4 overflow-hidden rounded-xl border border-line/60">
         <table className="w-full text-sm">
@@ -47,8 +46,8 @@ export function MaTranBaCach({ mt, thieu, className }: { mt: MaTran; thieu: stri
               <tr key={d.ma} data-testid={`mt-${d.ma}`} data-dong-thuan={d.dong_thuan}
                 data-do-lech={d.do_lech ?? ""} tabIndex={0} role="button" aria-label={d.ten}
                 className="block cursor-pointer border-b border-line/40 px-3 py-3 last:border-0 hover:bg-surface/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[rgb(var(--jade-chu))] sm:table-row sm:p-0"
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toi(d.ma); } }}
-                onClick={() => toi(d.ma)}>
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toi(); } }}
+                onClick={toi}>
                 <th scope="row" className="block pb-1.5 text-left font-serif text-base text-fg sm:table-cell sm:px-3 sm:py-2.5 sm:align-middle">{d.ten}</th>
                 {mt.mon.map((m) => (
                   <td key={m} className="inline-block pr-2 align-middle sm:table-cell sm:px-3 sm:py-2.5">

@@ -5,6 +5,7 @@ không mang điều khai, dưới 16 tuổi không dùng; không đổi mức, m
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -50,7 +51,7 @@ def test_ma_tran_va_muc_khong_doi():
 def test_ma_kiem_chung_khong_mang_khai():
     for h in _hop(_cd({"tinh_trang": "ket_hon", **HUU})):
         for v in GIA_TRI:
-            assert v not in (h.get("ma_mau") or "")
+            assert not re.search(rf"(?<![a-z]){v}(?![a-z])", h.get("ma_mau") or "")      # trọn từ: "goa" nằm trong "ngoai"
 
 
 def test_khong_muon_hop_da_gap_va_gap_hop_lech():

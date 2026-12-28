@@ -13,7 +13,6 @@ import pytest
 from app import ngon_ngu
 from app.kb import nap
 from app.luangiai import chan_dung_tong_hop as cd
-from app.luangiai import dong_thuan_thong_ke as dtk
 from app.luangiai import giao_thoa as gt
 from app.luangiai import goi_y_cheo as gy
 from app.luangiai import thang_hai_la_so as thls
@@ -60,92 +59,17 @@ def test_khong_viec_nen_lam_nao_lap_nguyen_trong_mot_bai(bai):
         assert not lap, lap
 
 
-def test_khong_noi_ba_cach_khi_chi_co_hai(bai):
-    for tl, bc in bai:
-        if tl:
-            continue
-        s = json.dumps(bc, ensure_ascii=False)
-        assert not re.search(r"(?<!hai )\bba cách|\bcả ba\b|\b3 cách xem", s, re.I)
-
-
-def test_chuong_hanh_luon_co_noi_dung(bai):
-    """Người đã làm khảo sát mà dáng mặt là hình pha trước đây nhận 0 hộp, ít hơn người chưa làm."""
-    co_pha = 0
-    for tl, bc in bai:
-        c = next(c for c in bc["chuong"] if c["ma"] == "nang_luong")
-        assert c["hop"], tl
-        if not any(h["nguon"] == "nhantuong" for h in c["hop"]):
-            assert {h["nguon"] for h in c["hop"]} == {"battu"}
-            assert any("Cách 1 (cân sức)" in d and "cách 2" in d for d in c["doan"])
-            if tl:
-                co_pha += 1
-                assert any("hình pha" in d for d in c["doan"]) and not c.get("thieu")
-    assert co_pha >= 10
-
-
-def test_dong_dan_khong_goi_ten_mang_hai_lan(bai):
+def test_so_cach_xem_noi_dung(bai):
+    """Câu mở đếm đúng số cách xem đã dùng (không khảo sát, không họ tên vẫn có Thần số từ ngày sinh)."""
     for _, bc in bai:
-        for h in _hop(bc):
-            if h["ma_mau"].startswith("ds.chan_dung.loi_khuyen."):
-                m = re.match(r"Từ mảng ([^:]+): (.+)", h["noi_dung"])
-                assert m and not m.group(2).lower().startswith(m.group(1)) and "Năm 20" not in h["noi_dung"], h["noi_dung"]
-
-
-def test_loi_dan_mang_va_cau_ngau_nhien_chi_mot_lan(bai):
-    k = cd.kb()
-    dau = str(k["mau"]["mang_mo"])
-    for _, bc in bai:
-        assert sum(d == dau for c in bc["chuong"] for d in c["doan"]) == 1
-        assert sum("ngang với trùng ngẫu nhiên" in h["noi_dung"] for h in _hop(bc)) <= 1
-
-
-def test_nam_nay_dung_mot_hop_nhat_quan(bai):
-    """Mảng Năm nay dùng thẳng hộp của lớp nhất quán, có đúng một lần trong bài (chương 1 hoặc chương Năm nay)."""
-    o_dau = Counter()
-    for _, bc in bai:
-        assert not [h for h in _hop(bc) if h["ma_mau"].startswith(("ds.chan_dung.nam_nay.cung", "ds.chan_dung.nam_nay.khac"))]
-        cho = [c["ma"] for c in bc["chuong"] for h in c.get("hop", []) if h["ma_mau"].startswith("ds.tgt.nhat_quan.nam.")]
-        assert len(cho) == 1 and cho[0] in ("tong_quan", "nam_nay"), cho
-        o_dau[cho[0]] += 1
-    assert len(o_dau) == 2
+        n = len(bc["chan_dung_net"]["cach"])
+        assert f"ghép {n} cách xem" in bc["chuong"][0]["doan"][0]
 
 
 def test_khong_ma_noi_bo_va_so_thap_phan_kieu_anh(bai):
     for _, bc in bai:
-        cu = [x for h in _hop(bc) for x in h.get("can_cu", [])]
-        assert not [x for x in cu if re.search(r"dang_di|chua_khoi|da_qua_van_cuoi", x)]
-        assert not [x for x in cu if re.search(r"\d\.\d", x)], [x for x in cu if re.search(r"\d\.\d", x)][:2]
-
-
-# ------------------------------------------------------------------ luật đồng thuận
-def test_viec_rieng_tung_mang_tung_muc():
-    muc3 = ("thuan", "can_bang", "can_chu_dong")
-    mang = [m for m in cd.MANG_CO_MUC if m != "nam_nay"]
-    viec = [cd.dong_thuan(m, {"tuvi": v, "battu": v})["huong_xu_ly"] for m in mang for v in muc3]
-    assert len(set(viec)) == 15 and not any("{" in v for v in viec)
-    buoc = [cd._viec(m, v, buoc_dau=True) for m in cd.MANG_CO_MUC for v in muc3]
-    assert len(set(buoc)) == 18 and not set(viec) & set(buoc)
-    # khác mức → việc của mức dè dặt nhất
-    assert cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_chu_dong"})["huong_xu_ly"] == \
-        cd.dong_thuan("tien_bac", {"tuvi": "can_chu_dong", "battu": "can_chu_dong"})["huong_xu_ly"]
-    for v in muc3:
-        assert "khám" in cd.dong_thuan("suc_khoe", {"tuvi": v, "battu": v})["huong_xu_ly"]
-
-
-def test_can_cu_nhan_tuong_la_muc_chung_cho_hai_mang():
-    h = cd.dong_thuan("cong_viec", {"tuvi": "thuan", "battu": "thuan", "nhantuong": "thuan"})
-    assert any(c.startswith("Nhân tướng: mức chung cho việc và tiền") for c in h["can_cu"])
-    h = cd.dong_thuan("gia_dinh", {"tuvi": "thuan", "nhantuong": "can_bang"})
-    assert any("tình cảm và gia đình" in c for c in h["can_cu"])
-    h = cd.dong_thuan("suc_khoe", {"tuvi": "thuan", "nhantuong": "thuan"})
-    assert "Nhân tướng: sức khoẻ thuận lợi" in h["can_cu"]
-
-
-def test_kappa_khong_am_khong(monkeypatch):
-    monkeypatch.setattr(dtk, "cua_mang", lambda m: {"n": 1000, "ti_le_cung": 0.33, "ngau_nhien": 0.33, "kappa": -0.001})
-    k = {**cd.kb(), "khac": {**cd.kb()["khac"], "can_cu_thong_ke": "kappa {kappa}"}}
-    monkeypatch.setattr(cd, "kb", lambda: k)
-    assert "kappa 0,00" in cd.dong_thuan("tien_bac", {"tuvi": "thuan", "battu": "can_bang"})["can_cu"]
+        cu = [x for h in _hop(bc) for x in h.get("can_cu") or []]
+        assert not [x for x in cu if re.search(r"\d\.\d|_[a-z]+", x)], [x for x in cu if re.search(r"\d\.\d|_[a-z]+", x)][:2]
 
 
 # ------------------------------------------------------------------ Điểm giao thoa
@@ -254,7 +178,7 @@ def test_link_hop_doi_mang_quan_he_duoc_trang_doc():
 
 
 # ------------------------------------------------------------------ bản Anh
-def test_ban_anh_sach_va_khong_noi_ba_khi_co_hai():
+def test_ban_anh_sach():
     with ngon_ngu.dung("en"):
         for i in (0, 5, 10, 15, 20, 25):
             tv, bt = _sinh(_G[i])
@@ -262,7 +186,5 @@ def test_ban_anh_sach_va_khong_noi_ba_khi_co_hai():
             bc = cd.lap(tv, bt, tl, XEM)
             chu = [x for c in bc["chuong"] for x in (c["tieu_de"], *c["doan"], c.get("cau_tu_soi") or "")]
             chu += [h.get(k) or "" for h in _hop(bc) for k in ("tieu_de", "noi_dung", "huong_xu_ly")]
-            chu += [x for h in _hop(bc) if h["ma_mau"].startswith("ds.chan_dung") for x in h["can_cu"]]
+            chu += [x for h in _hop(bc) if h["ma_mau"].startswith("ds.chan_dung") for x in h.get("can_cu") or []]
             assert not [x for x in chu if _VI.search(x)], [x for x in chu if _VI.search(x)][:3]
-            if not tl:
-                assert not [x for x in chu if re.search(r"\b(all )?three (readings|methods|independent)", x)]

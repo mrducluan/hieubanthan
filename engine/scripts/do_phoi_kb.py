@@ -64,7 +64,7 @@ BO_CHAY = {
     "lich": ["hoang_lich_kb.json", "tuoi_dan_gian_kb.json", "nam_tong_quan_kb.json"],
     "gia_dinh": ["gia_dinh_kb.json"],
     "thoi_gian": ["tuoi_cao_kb.json", "thoi_gian_lop_kb.json", "ke_hoach_thang_kb.json", "nhat_quan_kb.json"],
-    "chan_dung": ["chan_dung_kb.json", "giao_thoa_kb.json", "nhat_quan_kb.json", "push_sang_nay.json"],
+    "chan_dung": ["chan_dung_kb.json", "chan_dung_net_kb.json", "giao_thoa_kb.json", "nhat_quan_kb.json", "push_sang_nay.json"],
     "hom_nay": ["goi_y_cheo_kb.json", "tuan_hai_nguoi_kb.json", "push_sang_nay.json"],
     "tra_cuu": ["tu_dien.json", "y_dinh_chung.json"],
     # DUYET-3b: hỏi đáp — chạy lại đúng các lượt hỏi đáp của golden đầu ra (`tests/_dau_ra.py`: mọi câu có nhãn trong kho

@@ -58,7 +58,7 @@ export const TEN_LOAI_KIEM_CHUNG: Record<string, string> = {
   phi_hoa: "Đường bay", nhip_3_thang: "3 tháng tới", doi_song: "Luận giải đời sống", hai_nguoi: "Xem lá số 2 người",
 };
 /** Phái ghi kèm phiếu kiểm chứng theo mô-đun của báo cáo đời sống. */
-export const PHAI_DOI_SONG: Record<string, string> = { tuvi: "nam_phai_viet", battu: "tu_binh", phongthuy: "bat_trach_huyen_khong", thanso: "pitago", nhantuong: "nhan_tuong_tong_hop", chan_dung: "tuvi_battu_nhantuong", tarot: "tarot_tong_hop", tam_tai: "tam_tai" };
+export const PHAI_DOI_SONG: Record<string, string> = { tuvi: "nam_phai_viet", battu: "tu_binh", phongthuy: "bat_trach_huyen_khong", thanso: "pitago", nhantuong: "nhan_tuong_tong_hop", chan_dung: "chan_dung_net_1", tarot: "tarot_tong_hop", tam_tai: "tam_tai" };
 /** HỌC-ĐS: chương của báo cáo "Nhà của bạn" (ds.phongthuy.*). */
 export const TEN_CHUONG_PT: Record<string, string> = {
   ban_hop_huong: "Bạn hợp hướng nào", ngoi_nha_voi_ban: "Ngôi nhà này với bạn", tung_phong: "Từng phòng",

@@ -154,7 +154,7 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
           {hop.y_bo_sung.viec && <p className="mt-1"><b className="hop-nhan font-semibold">{chu("thu")}</b> {hop.y_bo_sung.viec}</p>}
         </div>
       )}
-      {hop.lop && hop.lop.length > 0 && <CacLop lop={hop.lop} />}
+      {hop.lop && hop.lop.length > 0 && <CacLop lop={hop.lop} moSan={hop.lop_mo} />}
       {hop.an_toan && hop.an_toan.length > 1 && (
         <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-sm text-fg-muted" data-testid="hop-an-toan">{hop.an_toan.slice(1).map((x) => <li key={x}>{x}</li>)}</ul>
       )}
@@ -192,9 +192,9 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
 
 /** TG-V2: các cách xem của một tháng, mỗi cách một hàng — nhãn nhỏ (chấm màu theo nghiêng thuận / nhắc chậm, không
  *  đỏ) trên, lời dưới. Xếp dọc ở mọi cỡ màn hình để chữ không bị ép hẹp trên điện thoại. */
-function CacLop({ lop }: { lop: HangLop[] }) {
+function CacLop({ lop, moSan = false }: { lop: HangLop[]; moSan?: boolean }) {
   // EN-2 (ND-8): mỗi tháng ~6 cách xem → mặc định gập (câu "Tóm lại" + việc nên làm đã đủ để lướt 12 tháng); in thì mở.
-  const [mo, setMo] = useState(false);
+  const [mo, setMo] = useState(moSan);
   const id = useId();
   const { c: chu } = useChuBaoCao();
   return (

@@ -17,7 +17,7 @@ import { kemNgonNgu } from "@/lib/sao-client";
 import { locDong, type DongHai } from "@/lib/hai-la-so";
 import { useChuChanDung } from "./chu-chan-dung";
 
-interface Bc { ma_tran?: { mon: string[]; ten_mon: Record<string, string>; dong: { ma: string; ten: string; muc: Record<string, Muc | null> }[] }; chuong?: { doan?: string[] }[] }
+interface Bc { ma_tran?: { cach_doc?: string; mon: string[]; ten_mon: Record<string, string>; dong: { ma: string; ten: string; muc: Record<string, Muc | null> }[] } }
 
 export function HaiLaSo({ moDun }: { moDun: "tuvi" | "battu" }) {
   const { t } = useChuChanDung();
@@ -36,7 +36,7 @@ export function HaiLaSo({ moDun }: { moDun: "tuvi" | "battu" }) {
       .then((b) => {
         const dong = locDong(b?.ma_tran?.dong);
         if (!b?.ma_tran || dong.length < 2) return;
-        setKq({ khoa, dong, ten: b.ma_tran.ten_mon, cachDoc: b.chuong?.[0]?.doan?.[1] ?? null });
+        setKq({ khoa, dong, ten: b.ma_tran.ten_mon, cachDoc: b.ma_tran.cach_doc ?? null });
         ghi("chart_interacted", { mo_dun: moDun, kind: "hai_la_so_xem", muc: `${dong.filter((x) => x.kieu === "cung").length}.${dong.filter((x) => x.kieu === "khac").length}` });
       })
       .catch(() => undefined);

@@ -176,10 +176,10 @@ export const CHU_HUYEN_HOC = {
   })),
   "the.kien_thuc": { nhom: THE, nhan: "Nhãn dòng link kiến thức trong thẻ", mac_dinh: "Tra cứu", en: "Reference", toi_da: 30 },
 
-  // CD-1: khối "Chân dung tổng hợp" (ba cách nhìn cùng một con người) giữa thẻ mảng và lịch & tuổi.
-  "chan_dung.nho": { nhom: "Chân dung tổng hợp", nhan: "Dòng nhỏ trên tiêu đề khối", mac_dinh: "Ghép ba môn, không cộng điểm", en: "Three lenses, no combined score", toi_da: 60 },
-  "chan_dung.lon": { nhom: "Chân dung tổng hợp", nhan: "Tiêu đề khối", mac_dinh: "Ba cách nhìn, một con người", en: "Three perspectives, one person", toi_da: 80 },
-  "chan_dung.mo": { nhom: "Chân dung tổng hợp", nhan: "Lời dẫn", mac_dinh: "Tử vi nhìn hoàn cảnh quanh bạn, Bát tự nhìn sức của chính bạn, nhân tướng nhìn điều bạn đang thấy ở mình. Đặt ba cách cạnh nhau theo từng mảng đời: mảng nào cả ba cùng thấy, mảng nào nhìn khác nhau và vì sao.", en: "Zi Wei Dou Shu reads the life environment around you, BaZi reads your internal element balance, and Face Reading reads what shows in the mirror. Place all three side by side to see where they agree and where they diverge.", toi_da: 300 },
+  // CD-3: khối "Chân dung tổng hợp" (năm cách xem cùng một con người) giữa thẻ mảng và lịch & tuổi.
+  "chan_dung.nho": { nhom: "Chân dung tổng hợp", nhan: "Dòng nhỏ trên tiêu đề khối", mac_dinh: "Ghép năm môn, không cộng điểm", en: "Five views, no combined score", toi_da: 60 },
+  "chan_dung.lon": { nhom: "Chân dung tổng hợp", nhan: "Tiêu đề khối", mac_dinh: "Năm cách xem, một con người", en: "Five views, one person", toi_da: 80 },
+  "chan_dung.mo": { nhom: "Chân dung tổng hợp", nhan: "Lời dẫn", mac_dinh: "Tử vi, Bát tự, Thần số, Chiêm tinh và nhân tướng đều có lời về tính người. Ghép lại thì thấy nét nào nhiều cách cùng nhắc, nét ấy hiếm hay phổ biến, và chỗ nào bạn có hai mặt.", en: "Zi Wei Dou Shu, BaZi, numerology, astrology and face reading all describe character. Put together, they show which traits several of them mention, how rare those are, and where you have two sides.", toi_da: 300 },
   "chan_dung.nut": { nhom: "Chân dung tổng hợp", nhan: "Chữ nút", mac_dinh: "Xem chân dung tổng hợp", en: "Open Combined Portrait", toi_da: 40 },
   "them.nho": { nhom: "Hai lối khác", nhan: "Dòng nhỏ", mac_dinh: "Hai lối khác để bắt đầu", en: "Two more ways to begin", toi_da: 60 },
   "them.cv_ten": { nhom: "Hai lối khác", nhan: "Cố vấn — tên", mac_dinh: "Hỏi một quyết định", en: "Ask about a decision", toi_da: 60 },

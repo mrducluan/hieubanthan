@@ -53,6 +53,7 @@ export interface Hop {
   /** TG-V2 (Thời gian tới): các cách xem của MỘT tháng thành hàng — thần số · con giáp · phong thuỷ · ngày đẹp · Tử vi ·
    *  Bát tự. `noi_dung` khi có `lop` là câu "Tóm lại" ghép các lớp. */
   lop?: HangLop[];
+  /** CD-3: các hàng là phần chính của hộp (ba lớp con người) → mở sẵn. */ lop_mo?: boolean;
   /** Hộp luu_y: hướng xử lý (thường đã nằm trong noi_dung). */
   huong_xu_ly?: string;
   /** Hộp thoi_diem: mức + khoảng thời gian (chữ) hoặc khoảng tuổi. */
@@ -283,6 +284,8 @@ export interface BaoCaoDoiSong {
   luu_y_mang?: LuuYMang[];
   /** UI-D2: khối "Năm … của bạn" đầu bài (mảng thuộc chương khoá SAO-2 chỉ còn tên). */
   nam_cua_ban?: NamCuaBan;
+  /** CD-3 (Chân dung tổng hợp): câu chân dung + bản đồ sáu cặp nét đầu bài. */
+  chan_dung_net?: import("@/components/chan-dung/ChanDungNet").ChanDungNetDL;
   /** LH-1: bản đồ người quanh bạn (người thuộc chương khoá SAO-2 chỉ còn tên + mức). */
   nguoi_quanh?: NguoiQuanh[];
   /** Chặng 1: gói Ứng dụng Ngũ hành & Điều hoà Vận 9 cho chế độ 'Học thuật Cổ điển & Ngũ hành' (< 3 KB, an toàn SAO-2). */
