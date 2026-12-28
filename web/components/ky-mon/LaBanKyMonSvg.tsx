@@ -2,7 +2,7 @@
 // La bàn Kỳ Môn 8 hướng bát giác (Bắc · Khảm 1 ở đỉnh 0°, thuận chiều kim đồng hồ).
 // Bất biến bảng màu: Tuyệt đối KHÔNG dùng sắc đỏ; dùng Jade (#34D399), Slate (#94A3B8), Amber (rgb(245 170 80) / #FBBF24), Gold (#E5C76B), Moon (#7DD3FC).
 import type { BanKM, HuongKM, MucKM } from "@/lib/ky-mon";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { useChuKm } from "./chu";
 import type { DocTen } from "@/lib/ten-hien";
 
 interface CauHinhCungLaBan {
@@ -93,7 +93,7 @@ export function LaBanKyMonSvg({
   en?: boolean;
   ten?: DocTen;
 }) {
-  const t = chuKm(en);
+  const t = useChuKm();
   const nhan = (c: CauHinhCungLaBan) => `${ten("huong", c.huong)} · ${ten("quai", c.quai)} ${c.cung}`;
   const cx = 230;
   const cy = 230;
@@ -298,7 +298,7 @@ export function LaBanKyMonSvg({
             fontWeight="600"
             letterSpacing="0.04em"
           >
-            TRUNG CUNG 5
+            {t.trung_cung}
           </text>
           <text
             x={cx}

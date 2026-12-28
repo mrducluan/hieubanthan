@@ -34,6 +34,8 @@ TEP = {
                   ("thanso_ban_do.json", r"(thang_hop|nhom_viec|nam_doc_thang)\."), ("chiem_tinh_du_bao_kb.json", r"(loi|cham_tinh_chat|diem_y)\."),
                   ("chiem_tinh_goc_chieu_kb.json", r"loai_goc\.\w+\.ten$"), ("chiem_tinh_hanh_tinh_cung_kb.json", r"(hanh_tinh\.\w+\.ten$|cung_hoang_dao\.\w+\.ten$|loi\.)"),
                   ("loi/phongthuy.json", r"pt\.(thang_ten|ngay|lx|sao|huong|phuong)")],
+    # BA-4 (28/12/2026)
+    "ky_mon": ["ky_mon_kb.json", "chuyen_nghia_kb.json", "loi/ky_mon.json", ("ten_en.json", r"ky_mon\.")],
 }
 # Mã trong tệp dùng chung mà các mảng trên không đọc (khuôn câu của Tarot, Thần số; thuật ngữ của mảng khác).
 BO = {"loi_khuon.json": ("tarot", "thanso", "thanso_en", "tarot", "pt.", "kd.", "_"), "loi/khung.json": (), "ten_en.json": ("phongthuy", "kinhdich", "ky_mon", "thanso", "tarot")}
@@ -72,9 +74,9 @@ def la(goc, phu, d=()):  # (đường, câu Việt | None, câu Anh)
 def nguon(mang: str):
     for t in TEP[mang]:
         t, mau = (t, None) if isinstance(t, str) else t
-        p = nap.DATA / "en" / t
+        p = nap.DATA / "en" / t if t != "ten_en.json" else nap.DATA / t      # bảng tên: tệp gốc đã là bản Anh
         en = json.loads(p.read_text(encoding="utf-8"))
-        vi = json.loads((nap.DATA / t).read_text(encoding="utf-8")) if (nap.DATA / t).exists() else {}
+        vi = {} if t == "ten_en.json" else json.loads((nap.DATA / t).read_text(encoding="utf-8")) if (nap.DATA / t).exists() else {}
         for d, v, e in la(vi, en):
             if mau and not re.match(mau, ".".join(map(str, d))):
                 continue

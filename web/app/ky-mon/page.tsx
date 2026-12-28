@@ -9,18 +9,16 @@ import { DuongDan } from "@/components/khung/DuongDan";
 import { KhoiCms } from "@/components/cms/KhoiCms";
 import { HoiDapHien } from "@/components/seo/TraLoiNhanh";
 import { BangHuongKM, TraLoiNhanhKM } from "@/components/ky-mon/TheoGioMay";
-import { cauTraLoiKM, nhanGioKM } from "@/lib/ky-mon-tra-loi";
 import { BanKyMon } from "@/components/ky-mon/BanKyMon";
 import { KyMonCuaBan } from "@/components/ky-mon/KyMonCuaBan";
 import { goiLd, ldDuongDan, ldHoiDap, ldTrangWeb, metaTrang } from "@/lib/seo";
 import { duongDanCongCu } from "@/lib/duong-dan";
 import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
-import { DUONG_KY_MON, layKyMonHomNay, type MucDanhMucKM } from "@/lib/ky-mon";
-import { ChuHan } from "@/components/huyen-hoc/CauHan";
+import { DUONG_KY_MON, layKyMonHomNay } from "@/lib/ky-mon";
+import { CHU_GIAI_NGHIA_KM, GiaiNghiaKM } from "@/components/ky-mon/GiaiNghiaKM";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { ldDuongDanEn, metaEn } from "@/lib/en/seo";
 import { kemHreflang } from "@/lib/noi-dung-trang";
-import { tenTheo, gopTenHien } from "@/lib/ten-hien";
 import { siteUrl, urlDayDu } from "@/lib/seo";
 
 const MAC = {
@@ -60,67 +58,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return apDungSeo(kemHreflang(metaTrang({ ...MAC, duong: DUONG_KY_MON }), DUONG_KY_MON), await layNoiDungTrang(DUONG_KY_MON));
 }
 
-const CHU_TRANG = {
-  vi: {
-    khi_nao: "Khi nào có: ", nen: "Nên: ", tranh: "Tránh: ", nho: "Huyền học · chọn giờ và hướng",
-    loi_dan: "Mỗi hai tiếng, tám hướng quanh bạn đổi vai một lần. Xem giờ này hướng nào thuận, hợp việc gì, và hôm nay giờ nào hợp việc bạn định làm.",
-    tam_cua: "Tám cửa trong Kỳ Môn Độn Giáp nghĩa là gì?",
-    tam_cua_ghi: (nguon: string) => `Theo ${nguon}. Câu chữ Hán là nguyên văn; lời tiếng Việt do ban biên tập viết lại cho đời sống ngày nay.`,
-    cua: (ten: string) => `Cửa ${ten}`,
-    ngay_nay: "Sách Kỳ Môn nói chuyện ra quân — ngày nay dùng vào việc gì?",
-    ngay_nay_ghi: "Kỳ Môn xưa là phép chọn giờ, chọn hướng để hành quân. Mỗi việc trong sách có một việc tương đồng ngày nay: ra quân là mở thị trường, giữ thành là giữ khách và dòng tiền, dâng thư là trình đề xuất. Câu chữ Hán là nguyên văn; lời đời nay do ban biên tập viết.",
-    cau_sach_xem: "Câu sách: xem ", o_muc_tren: " ở mục trên — ",
-    canh_tranh: "Cạnh tranh bằng sản phẩm, giá trị và dịch vụ. Đây là cách người xưa chọn thời điểm, không phải lời khuyên đầu tư hay pháp lý; quyết định vẫn là của bạn.",
-    the: "Các thế bàn Kỳ Môn hay gặp", the_ghi: "Mỗi thế có điều kiện rõ trong sách; trang chỉ báo khi bàn của giờ có đúng điều kiện ấy.",
-    the_thuan: "Thế thuận", the_cham: "Thế nên chậm lại", sao_than: "Chín sao và tám thần",
-    doc_them: "Đọc thêm: ",
-    lien: [["/xem-ngay-tot", "Xem ngày tốt"], ["/hom-nay", "Hôm nay của bạn"], ["/phong-thuy", "Hướng nhà hợp tuổi"], ["/kinh-dich", "Gieo quẻ Kinh Dịch"]] as [string, string][],
-  },
-  en: {
-    khi_nao: "When it appears: ", nen: "Do: ", tranh: "Avoid: ", nho: "Metaphysics · choosing an hour and a direction",
-    loi_dan: "Every two hours, the eight directions around you switch roles. See which direction suits this hour, what it is good for, and which hours today suit what you plan to do.",
-    tam_cua: "What do the eight gates of Qi Men Dun Jia mean?",
-    tam_cua_ghi: (nguon: string) => `From ${nguon}. Lines in Chinese characters are quoted word for word; the English is our editors' plain reading for everyday life today.`,
-    cua: (ten: string) => `${ten} Gate`,
-    ngay_nay: "The old books talk about armies. What does that mean today?",
-    ngay_nay_ghi: "Old Qi Men was a way to choose the hour and direction for moving troops. Each task in the books has a modern counterpart: marching out is opening a new market, holding the fort is keeping customers and cash flow, presenting a petition is pitching a proposal. Lines in Chinese characters are quoted word for word; the modern reading is written by our editors.",
-    cau_sach_xem: "Book line: see ", o_muc_tren: " above — ",
-    canh_tranh: "Compete with product, value and service. This is how people of old chose their timing, not investment or legal advice; the decision is yours.",
-    the: "Common Qi Men chart patterns", the_ghi: "Each pattern has a clear condition in the books; the page only flags it when the hour's chart meets that condition.",
-    the_thuan: "Favorable patterns", the_cham: "Patterns that call for going slow", sao_than: "The nine stars and eight deities",
-    doc_them: "Also in English: ",
-    lien: [["/en/today", "Your day today"], ["/en/feng-shui", "Feng shui by birth year"], ["/en/i-ching", "I Ching reading"], ["/en/bazi", "BaZi chart"]] as [string, string][],
-  },
-};
-
-function MucGiaiNghia({ m, nhan, en = false }: { m: MucDanhMucKM; nhan?: string; en?: boolean }) {
-  const c = CHU_TRANG[en ? "en" : "vi"];
-  return (
-    <li className="rounded-xl border border-line/70 p-3">
-      <h3 className="text-base text-fg">{nhan ?? m.ten}{m.han && <span lang="zh-Hant" className="ml-2 font-serif text-sm text-fg-faint">{m.han}</span>}
-        {m.tom && <span className="ml-2 text-xs text-fg-muted">{m.tom}</span>}</h3>
-      {m.dieu_kien && <p className="mt-1 text-xs text-fg-faint">{c.khi_nao}{m.dieu_kien}</p>}
-      <p className="mt-1.5 text-sm leading-relaxed">{m.loi}</p>
-      {m.nen && <p className="mt-1 text-sm text-fg-muted">{c.nen}{m.nen}</p>}
-      {m.tranh && <p className="mt-1 text-sm text-fg-muted">{c.tranh}{m.tranh}</p>}
-      {m.sach && <p className="mt-1.5 text-xs leading-relaxed text-fg-faint">{m.sach}</p>}
-    </li>
-  );
-}
-
 export default async function Page() {
   const en = (await ngonNguMayChu()).ngonNgu === "en";
-  const c = CHU_TRANG[en ? "en" : "vi"];
+  const c = CHU_GIAI_NGHIA_KM[en ? "en" : "vi"];
   const [[ban, ngay, dm], ndVi] = await Promise.all([layKyMonHomNay(), en ? null : layNoiDungTrang(DUONG_KY_MON)]);
   const nd = ndVi ?? { dau: { h1: null, loiDan: null }, khoi: { tren: [], duoi: [], cuoi: [] } };
   const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? MAC.tieuDe;
   const dd = duongDanCongCu(DUONG_KY_MON, "Kỳ Môn Độn Giáp");
-  const ten = tenTheo(gopTenHien(ban.ten_hien, dm.ten_hien), en);
   const hoiDap = en ? HOI_DAP_EN : HOI_DAP;
-  // Cửa mà câu sách nói tới: câu mở đầu bằng tên cửa chữ Hán ("開門宜…").
-  const cuaCua = (han: string) => dm.cua.find((x) => x.han && han.startsWith(x.han));
-  // KM-TZ: HTML máy chủ theo giờ Việt Nam; trình duyệt ở múi giờ khác vẽ lại theo giờ nơi người xem (TheoGioMay).
-  const tl = cauTraLoiKM(ban, en, ten, nhanGioKM(en, ban.tuy_chon.utc, ""));
   return (
     <div className="mx-auto max-w-5xl">
       {en ? (
@@ -144,7 +89,8 @@ export default async function Page() {
       ) : <DuongDan ds={dd} className="mb-2" />}
       <TieuDeMuc cap={1} nho={c.nho} lon={h1} mo_ta={nd.dau.loiDan ?? c.loi_dan} />
       <KhoiCms ds={nd.khoi.tren} duong={DUONG_KY_MON} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanhKM banDau={ban} chuDau={tl} tenHienDm={dm.ten_hien} en={en} /></div>
+      {/* KM-TZ: HTML máy chủ theo giờ Việt Nam; trình duyệt ở múi giờ khác vẽ lại theo giờ nơi người xem. */}
+      <div className="mb-8"><TraLoiNhanhKM banDau={ban} tenHienDm={dm.ten_hien} en={en} /></div>
 
       <div className="mb-6"><KyMonCuaBan /></div>
       <BanKyMon banDau={ban} ngayDau={ngay} viec={dm.viec} />
@@ -155,60 +101,7 @@ export default async function Page() {
         <p className="mt-1 text-sm text-fg-faint">{dm.ranh_gioi}</p>
       </section>
 
-      <section aria-labelledby="km-tam-cua" className="mt-12">
-        <h2 id="km-tam-cua" className="text-2xl">{c.tam_cua}</h2>
-        <p className="mt-2 text-sm text-fg-muted">{c.tam_cua_ghi(dm.meta.nguon)}</p>
-        <ul className="mt-4 grid gap-3 md:grid-cols-2" data-testid="km-tam-cua-ds">{dm.cua.map((m) => <MucGiaiNghia key={m.ma} m={m} nhan={c.cua(m.ten)} en={en} />)}</ul>
-      </section>
-
-      {(dm.chuyen_nghia?.length ?? 0) > 0 && (
-        <section aria-labelledby="km-ngay-nay" className="mt-12" data-testid="km-ngay-nay">
-          <h2 id="km-ngay-nay" className="text-2xl">{c.ngay_nay}</h2>
-          <p className="mt-2 text-sm text-fg-muted">{c.ngay_nay_ghi}</p>
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
-            {dm.chuyen_nghia!.map((cn) => (
-              <li key={cn.ma} className="rounded-xl border border-line/70 p-3">
-                <h3 className="text-base text-fg">{cn.ten_co}</h3>
-                {/* Câu sách của tám cửa đã in ở mục "Tám cửa" phía trên → chỉ trỏ tới, không in lại (trước đây 6 cửa lặp đúng câu,
-                    2 cửa lặp hai bản chép khác nhau của cùng một câu). */}
-                {cuaCua(cn.sach.han) ? (
-                  <p className="mt-1 text-xs text-fg-faint">{c.cau_sach_xem}<a href="#km-tam-cua" className="underline decoration-dotted">{c.cua(cuaCua(cn.sach.han)!.ten)}</a>{c.o_muc_tren}{cn.sach.y}</p>
-                ) : (
-                  <p className="mt-1 text-xs text-fg-faint"><ChuHan>{cn.sach.han}</ChuHan>{cn.sach.am ? ` (${cn.sach.am})` : ""} — {cn.sach.y}</p>
-                )}
-                <p className="mt-1.5 text-sm leading-relaxed">{cn.nghia}</p>
-                <dl className="mt-2 space-y-1 text-sm">
-                  {Object.entries(cn.ung_dung).map(([lv, viec]) => (
-                    <div key={lv}><dt className="inline text-fg-muted">{dm.linh_vuc?.[lv] ?? lv}: </dt><dd className="inline">{viec}</dd></div>
-                  ))}
-                </dl>
-                {cn.sach.ham_y && <p className="mt-2 text-xs text-fg-faint">{cn.sach.ham_y}</p>}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-xs text-fg-faint">{c.canh_tranh}</p>
-          {dm.ranh_gioi_suc_khoe && <p className="mt-1 text-xs text-fg-faint" data-testid="km-ranh-gioi-suc-khoe">{dm.linh_vuc?.suc_khoe ? `${dm.linh_vuc.suc_khoe}: ` : ""}{dm.ranh_gioi_suc_khoe}</p>}
-        </section>
-      )}
-
-      <section aria-labelledby="km-the" className="mt-12">
-        <h2 id="km-the" className="text-2xl">{c.the}</h2>
-        <p className="mt-2 text-sm text-fg-muted">{c.the_ghi}</p>
-        <details className="mt-4 rounded-2xl border border-line/70 p-4" open>
-          <summary className="cursor-pointer text-fg">{c.the_thuan} ({dm.cach.filter((m) => m.loai === "cat").length})</summary>
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">{dm.cach.filter((m) => m.loai === "cat").map((m) => <MucGiaiNghia key={m.ma} m={m} en={en} />)}</ul>
-        </details>
-        <details className="mt-3 rounded-2xl border border-line/70 p-4">
-          <summary className="cursor-pointer text-fg">{c.the_cham} ({dm.cach.filter((m) => m.loai === "hung").length})</summary>
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">{dm.cach.filter((m) => m.loai === "hung").map((m) => <MucGiaiNghia key={m.ma} m={m} en={en} />)}</ul>
-        </details>
-        <details className="mt-3 rounded-2xl border border-line/70 p-4">
-          <summary className="cursor-pointer text-fg">{c.sao_than}</summary>
-          {dm.sao_chung && <p className="mt-3 text-xs text-fg-faint">{dm.sao_chung}</p>}
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">{[...dm.sao, ...dm.than].map((m) => <MucGiaiNghia key={m.ma + m.ten} m={m} en={en} />)}</ul>
-        </details>
-        {dm.cau_ket && <p className="mt-4 text-xs leading-relaxed text-fg-faint" data-testid="km-cau-ket">{dm.cau_ket}</p>}
-      </section>
+      <GiaiNghiaKM dm={dm} c={c} />
 
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG_KY_MON} viTri="duoi" className="mt-10" />
       <div className="mt-12"><HoiDapHien ds={hoiDap} {...(en ? { tieuDe: "Questions people ask" } : {})} /></div>

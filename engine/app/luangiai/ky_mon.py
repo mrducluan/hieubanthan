@@ -18,6 +18,7 @@ import datetime as dt
 from app.calc import ky_mon as km
 from app.calc import ky_mon_cach as kc
 from app.kb import chuyen_nghia as cn
+from app.kb import dinh_dang
 from app.kb import ky_mon_kb as kb
 from app.kb import ten as tn
 from app.kb.loi import L
@@ -43,11 +44,11 @@ def _g(chi: str) -> str:
 
 
 def _ds_h(ds) -> str:
-    return ", ".join(_h(p) for p in ds)
+    return dinh_dang.ke([_h(p) for p in ds])
 
 
 def _ds_can(ds) -> str:
-    return ", ".join(tn.ten("can", c) for c in ds)
+    return dinh_dang.ke([tn.ten("can", c) for c in ds])
 
 
 def khung_gio(chi: int) -> str:
@@ -126,7 +127,11 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
         # cửa không phải cửa tốt thì chính cửa giữ hướng ở mức thấp — chỉ nói tới thế của cả giờ khi cửa tốt
         vi = vuong if vuong and (vuong[0] == "vuong" or cua["loai"] == "cat") else None
         ha = {} if muc == "thuan" else _ha_loi_khen(vi, cua["ten"])
-        can_cu = [L("ky_mon.can_cu_cua", "Cửa {cua} ({cua_han}, hành {hanh}) · sao {sao} ({sao_han}) · thần {than} ({than_han})",
+        # Ngôn ngữ chữ Hán: tên hiển thị đã là chữ Hán của sách → câu gọn, không in lại trong ngoặc.
+        trung_han = cua["ten"] == cua["han"] and sao["ten"] == sao["han"]
+        can_cu = [L("ky_mon.can_cu_cua_gon", "Cửa {cua} (hành {hanh}) · sao {sao} · thần {than}",
+                    cua=cua["ten"], hanh=tn.ten("hanh", cua["hanh"]), sao=sao["ten"], than=than["ten"]) if trung_han else
+                  L("ky_mon.can_cu_cua", "Cửa {cua} ({cua_han}, hành {hanh}) · sao {sao} ({sao_han}) · thần {than} ({than_han})",
                     cua=cua["ten"], cua_han=cua["han"], hanh=tn.ten("hanh", cua["hanh"]), sao=sao["ten"], sao_han=sao["han"],
                     than=than["ten"], than_han=than["han"]),
                   L("ky_mon.can_cu_can", "Can trên {tren}{kem}, can dưới {duoi}", tren=tn.ten("can", o["thien_ban"]),
@@ -143,7 +148,8 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
             "than": {"ma": o["than_ma"], "ten": than["ten"], "tom": than["tom"], "loi": than["loi"], "sach": kb.loi_sach(than.get("sach"))},
             "ky": [x for x in (o["thien_ban"], o.get("thien_ban_ky")) if x in kc.KY],
             "cach": [_cach_ra(c) | ha for c in cat] + [_cach_ra(c) for c in hung],
-            "hop_viec": [] if muc == "cham" else [ma for ma, v in kb.phan("viec").items() if ma_cua in v["cua"]],
+            "hop_viec": [] if muc == "cham" else [ma for ma, v in kb.phan("viec").items() if ma_cua in v["cua"]
+                                                      and not (k in trong and ma in VIEC_TRONG)],
             "tom": kb.mau("huong_thuan").format(phuong=_h(o["phuong"]), cua=cua["ten"], tom=cua["tom"].lower()),
             "can_cu": can_cu,
         }
@@ -194,7 +200,7 @@ def doc_gio(ban: dict, viec: str | None = None, huong_hop: list[str] | None = No
     kq["khong_vong"] = {
         "ten": kv["ten"], "chi": list(ban["tuan_khong"]), "phuong": [km.QUE[k][1] for k in trong],
         "loi": kv["loi"].format(gio=_g(ten_gio), ds=ds), "nen": kv["nen"], "sach": kb.loi_sach(kv["sach"]),
-        "can_cu": kv["can_cu"].format(tuan=tn.ten("giap_tu", ban["tuan_thu"]), chi=", ".join(_g(c) for c in ban["tuan_khong"]), ds=ds)}
+        "can_cu": kv["can_cu"].format(tuan=tn.ten("giap_tu", ban["tuan_thu"]), chi=dinh_dang.ke([_g(c) for c in ban["tuan_khong"]]), ds=ds)}
     kq["cau_ket"] = kb.cau_ket([kv["sach"]]) if not _cau_ket_ban(huong, cach_gio) else _cau_ket_ban(huong, cach_gio)
     if huong_hop is not None:
         for h in huong:
@@ -281,7 +287,8 @@ def _doc_viec(doc: dict, viec: str) -> dict:
         ra["khong_vong"] = _viec_trong(viec, h["phuong"])
     kem = kb.mau("kem_ky").format(ky=_ds_can(h["ky"])) if h["ky"] and h["noi_bat"] else ""
     if h["muc"] == "thuan":
-        loi = kb.mau("viec_co").format(dong_tu=v["dong_tu"], gio=_g(g["chi"]), khung=g["khung"], phuong=_h(h["phuong"]),
+        # Hướng đang trống mà việc là cầu tiền / hẹn người: không nói "hợp nhất" ngay trên lời nhắc hướng trống.
+        loi = kb.mau("viec_co_trong" if ra.get("khong_vong") else "viec_co").format(dong_tu=v["dong_tu"], gio=_g(g["chi"]), khung=g["khung"], phuong=_h(h["phuong"]),
                                        cua=h["cua"]["ten"], kem=kem)
     else:
         vuong = _vuong(h["cach"], doc["cach_gio"])
@@ -341,13 +348,15 @@ def doc_ngay(ngay: dt.date, utc: float = 7, phep: str = "sach_bo", gio_ty: str =
     if viec:
         v = kb.phan("viec")[viec]
         # giờ thức (05:00–23:00) trước, trong đó giờ có «kỳ» đi cùng cửa đứng đầu; giờ đêm xếp sau
-        tot.sort(key=lambda m: (not "05" <= m["luc"][:2] < "23", not m["viec"]["noi_bat"], m["luc"]))
+        # (KM-KV: giờ mà hướng ấy đang trống đứng sau giờ không trống)
+        tot.sort(key=lambda m: (not "05" <= m["luc"][:2] < "23", bool(m["viec"].get("khong_vong")), not m["viec"]["noi_bat"], m["luc"]))
         kq["viec"] = {"ma": viec, "ten": v["ten"], "mo_ta": v["mo_ta"], "ranh_gioi": v.get("ranh_gioi"),
                       "gio_tot": [{"chi": m["chi"], "khung": m["khung"], "luc": m["luc"], **m["viec"],
                                    "ban_dem": not "05" <= m["luc"][:2] < "23",
                                    "loi": kb.mau("viec_gio").format(
                                        gio=_g(m["chi"]), khung=m["khung"], phuong=_h(m["viec"]["phuong"]), cua=m["viec"]["cua"],
-                                       kem=kb.mau("kem_ky").format(ky=_ds_can(m["viec"]["ky"])) if m["viec"]["noi_bat"] and m["viec"]["ky"] else "")}
+                                       kem=kb.mau("kem_ky").format(ky=_ds_can(m["viec"]["ky"])) if m["viec"]["noi_bat"] and m["viec"]["ky"] else "")
+                                   + (kb.mau("gio_trong") if m["viec"].get("khong_vong") else "")}
                                   for m in tot[:4]]}
         # Danh sách RIÊNG (không trộn vào `gio_tot`): Cẩm nang khai trương, Cố vấn, thông báo chỉ lấy giờ thật thuận.
         kq["viec"]["gio_vua"] = vua[:2]
@@ -384,7 +393,7 @@ def danh_muc() -> dict:
 def _khung_gon(khung: str) -> str:
     """'07:00–09:00' → '7–9h' (dòng thông báo ngắn)."""
     a, b = khung.split("–")
-    return f"{int(a[:2])}–{int(b[:2])}h"
+    return L("ky_mon.khung_gon", "{a}–{b}h", a=int(a[:2]), b=int(b[:2]))
 
 
 def gio_thuan_ngan(kq: dict, toi_da: int = 2) -> dict | None:

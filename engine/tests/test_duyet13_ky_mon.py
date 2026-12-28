@@ -134,7 +134,7 @@ def test_danh_muc_co_cau_ranh_gioi_suc_khoe():
     """SK-1: trang /ky-mon in dòng "Sức khoẻ: …" nên phải có câu không thay lời bác sĩ."""
     assert doc.danh_muc()["ranh_gioi_suc_khoe"] == cn.ranh_gioi("suc_khoe")
     assert "bác sĩ" in cn.ranh_gioi("suc_khoe")
-    trang = (_GOC / "web/app/ky-mon/page.tsx").read_text(encoding="utf-8")
+    trang = (_GOC / "web/components/ky-mon/GiaiNghiaKM.tsx").read_text(encoding="utf-8")
     assert "dm.ranh_gioi_suc_khoe" in trang
 
 

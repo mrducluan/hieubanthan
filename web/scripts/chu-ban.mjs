@@ -19,16 +19,20 @@ export const BANG = {
   bt: ["lib/chu/bat-tu.ts", "CHU_BAT_TU_UI"], tv: ["lib/chu/tu-vi.ts", "CHU_TU_VI_UI"], bao_cao: ["lib/chu/bao-cao.ts", "CHU_BAO_CAO"],
   hoi_dap: ["lib/chu/hoi-dap.ts", "CHU_HOI_DAP"], chung: ["lib/chu/chung.ts", "CHU_CHUNG"], lich: ["lib/chu/lich.ts", "CHU_LICH_UI"],
   tarot: ["lib/chu/tarot.ts", "CHU_TAROT_UI"], tarot_dau: ["lib/chu/cong-cu.ts", "CHU_TAROT"], thoi_gian: ["lib/chu/chan-dung.ts", "CHU_THOI_GIAN_UI"],
-  chan_dung: ["lib/chu/chan-dung.ts", "CHU_CHAN_DUNG_UI"], gd: ["lib/chu/giao-dien.ts", "CHU_GIAO_DIEN"],
+  chan_dung: ["lib/chu/chan-dung.ts", "CHU_CHAN_DUNG_UI"], gd: ["lib/chu/giao-dien.ts", "CHU_GIAO_DIEN"], km: ["lib/chu/ky-mon.ts", "CHU_KY_MON_UI"],
 };
-const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
+const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
 /** Trang xem ngày tốt chỉ kéo lớp chữ của nó (dựng ở máy chủ, đi cùng HTML). */
 const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"], BANG_LICH = ["lich", "gd", "chung", "ten"];
-export function lopLich(p) {
-  const cau = cauTaiCho(TRANG_LICH), ra = Object.fromEntries(BANG_LICH.map((k) => [k, p[k] ?? {}]));
+export const lopLich = (p) => lopRieng(p, TRANG_LICH, BANG_LICH);
+export const lopKm = (p) => lopRieng(p, TRANG_KM, BANG_KM);
+function lopRieng(p, trang, bang) {
+  const cau = cauTaiCho(trang), ra = Object.fromEntries(bang.map((k) => [k, p[k] ?? {}]));
   ra.cau = Object.fromEntries(Object.entries(p.cau ?? {}).filter(([k]) => cau.has(k)));
   return JSON.stringify(ra, null, 1) + "\n";
 }
+/** Trang Kỳ Môn: cũng dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
+const TRANG_KM = ["components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx"], BANG_KM = ["km", "gd", "chung", "ten"];
 const doc = (ma) => { const p = path.join(WEB, "lib/ban/phu", `${ma}.json`); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; };
 
 function doThi(goc = TRANG) {
@@ -91,6 +95,7 @@ async function main() {
     console.log(ma, Object.keys(ra).length, "tên");
   } else if (viec === "lich") {
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `lich-${ma}.json`), lopLich(doc(ma)));
+    fs.writeFileSync(path.join(WEB, "lib/ban/phu", `km-${ma}.json`), lopKm(doc(ma)));
   } else if (viec === "tach") {
     const p = doc(ma), con = ds.filter((x) => { const [k] = x.i.split("|"); return p[k]?.[x.i.slice(k.length + 1)] === undefined; });
     fs.writeFileSync(tep, "[\n" + con.map((x) => JSON.stringify(x)).join(",\n") + "\n]\n");

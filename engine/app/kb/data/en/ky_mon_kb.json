@@ -758,6 +758,8 @@
   "huong_thuan": "{phuong}: {cua} Gate — {tom}.",
   "gio_cham": "The {gio} hour has the \"{cach}\" pattern. {loi}",
   "viec_co": "To {dong_tu} during the {gio} hour ({khung}), head {phuong}: {cua} Gate{kem}.",
+  "viec_co_trong": "To {dong_tu} during the {gio} hour ({khung}): the gate that fits is {cua} Gate{kem}, to the {phuong}.",
+  "gio_trong": " This direction is empty at that hour, so treat it as a second choice.",
   "viec_binh": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but that side is caught in \"{vuong}\", so use it only for small things.",
   "viec_binh_gio": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, but the whole hour is in the \"{vuong}\" pattern, so use it only for small things.",
   "viec_vua": "The {gio} hour ({khung}) has the {cua} Gate to the {phuong}, a moderately good fit for this.",

@@ -108,9 +108,9 @@ async function goi<T>(duongVao: string, than?: unknown, nho?: number): Promise<T
   return (await r.json()) as T;
 }
 
-/** Bàn của giờ đang đi (giờ Việt Nam) + 13 khung giờ hôm nay + danh mục giải nghĩa. */
-export function layKyMonHomNay(): Promise<[BanKM, NgayKM, DanhMucKM]> {
-  return Promise.all([goi<BanKM>("/v1/ky-mon/ban", {}), goi<NgayKM>("/v1/ky-mon/ngay", {}), goi<DanhMucKM>(`/v1/ky-mon/danh-muc${BAN_DEPLOY ? `?b=${BAN_DEPLOY}` : ""}`, undefined, 60 * 60 * 6)]);
+/** Bàn của giờ đang đi (mặc định giờ Việt Nam; ba bản Hàn / Hoa truyền giờ nơi người đọc sống) + 13 khung giờ hôm nay + danh mục giải nghĩa. */
+export function layKyMonHomNay(utc?: number): Promise<[BanKM, NgayKM, DanhMucKM]> {
+  return Promise.all([goi<BanKM>("/v1/ky-mon/ban", utc === undefined ? {} : { utc }), goi<NgayKM>("/v1/ky-mon/ngay", utc === undefined ? {} : { utc }), goi<DanhMucKM>(`/v1/ky-mon/danh-muc${BAN_DEPLOY ? `?b=${BAN_DEPLOY}` : ""}`, undefined, 60 * 60 * 6)]);
 }
 
 /** Vị trí của tám hướng trên lưới 3×3, Bắc ở trên (như bản đồ): số cung Lạc Thư theo từng ô, đọc trái → phải, trên → dưới. */

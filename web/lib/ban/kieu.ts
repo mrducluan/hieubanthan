@@ -47,6 +47,10 @@ export interface ChuTrangBan {
   gioiThieu: ChuCongCu["gioiThieu"]; hoi: HoiDap[];
 }
 export interface ChuLichBan extends ChuTrangBan { /** Múi giờ quyết định "hôm nay". */ tz: string }
+export interface ChuKyMonBan extends ChuTrangBan {
+  /** Bàn máy chủ dựng theo giờ nơi người đọc sống (UTC±). */ utc: number;
+  /** Chữ quanh phần giải nghĩa; `{nguon}`, `{ten}` = chỗ chèn. */ giaiNghia: Record<"hai_cham" | "khi_nao" | "nen" | "tranh" | "tam_cua" | "tam_cua_ghi" | "cua" | "ngay_nay" | "ngay_nay_ghi" | "cau_sach_xem" | "o_muc_tren" | "canh_tranh" | "the" | "the_ghi" | "the_thuan" | "the_cham" | "sao_than", string>;
+}
 /** Chữ quanh kết quả + trang kiến thức. */
 export interface ChuKetQua { doiNgay: string; mucLuc: string; hay: string; luu: string; viec: string }
 /** Đường dẫn của bản, dạng dữ liệu thuần (gửi được xuống trình duyệt). `ma` = mã kho lời ở engine ("zh-hant"). */
@@ -54,7 +58,7 @@ export interface BanGoc { ma: string; goc: string; cum: Record<string, { ten: st
 /** Toàn bộ chữ của một bản (máy chủ). */
 export interface TuDien {
   kh: KhungBan; ngoac: [string, string];
-  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; /** BA-3. */ tarot: ChuTrangBan & { altHinh: string }; /** "{nam}" = năm engine chọn. */ namToi: ChuCongCu; kq: ChuKetQua;
+  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; /** BA-3. */ tarot: ChuTrangBan & { altHinh: string }; /** BA-4. */ kyMon: ChuKyMonBan; /** "{nam}" = năm engine chọn. */ namToi: ChuCongCu; kq: ChuKetQua;
   /** Chữ hình minh hoạ cạnh form (trước khi tải lớp chữ đầy đủ). */ phuCongCu: BanPhu["phu"];
   trangChu: {
     nhanTren: string; h1: string; quenNhan: string; quen: string[]; loiDan: string; chip: [string, string]; altHinh: string; /** Chữ trên vòng sao + bước nối. */ vong: [string, number]; tieuDeForm: string;

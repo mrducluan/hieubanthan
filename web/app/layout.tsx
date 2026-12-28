@@ -150,7 +150,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // và số giữ phông của site, chữ Hán / Hàn dùng phông có sẵn trên máy (một bộ phông Hán nặng vài MB). Không Meta Pixel.
   const kh = BAN[maNn]?.kh;
   if (kh) {
-    const phong = { "--font-display": `${display.style.fontFamily}, ${kh.phong.tieuDe}`, "--font-body": `${body.style.fontFamily}, ${kh.phong.than}`, ...(kh.lang === "ko" ? { wordBreak: "keep-all" } : {}) } as CSSProperties;
+    const phong = { "--font-display": `${display.style.fontFamily}, ${kh.phong.tieuDe}`, "--font-body": `${body.style.fontFamily}, ${kh.phong.than}`, ...(kh.lang === "ko" ? { wordBreak: "keep-all", overflowWrap: "anywhere" } : {}) } as CSSProperties;
     return (
       <html lang={kh.lang} suppressHydrationWarning className={`${display.variable} ${body.variable}`} style={phong}>
         <DauXacMinh nonce={nonce} />
