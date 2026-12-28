@@ -24,6 +24,7 @@ HO = {"zh-hant": "zh", "zh-hans": "zh", "ko": "ko"}
 W_GIONG, W_TAN_SUAT, W_TU_KHOA = 1.0, 0.5, 0.5
 NGUONG, NGUONG_MEM = 0.40, 0.25
 _K, _A = 9, 0.3
+THUONG = "thuong"
 # Sửa sau bộ đo thứ hai (27/12/2026): câu KHÔNG giống câu mẫu nào (độ giống ~0,15) vẫn chia hết điểm cho 9 câu "gần nhất" nên bị xếp
 # loại theo nhiễu → `NEN` là phần điểm để lại cho "không rõ" (bằng điểm của `NEN_K` câu mẫu giống cỡ `NEN_S`). Bayes cộng log theo
 # từng cụm ký tự nên câu dài luôn ra ~1,0 cho một ý → chia theo số cụm (`T_DAI`): câu dài không tự chắc hơn câu ngắn.
@@ -37,8 +38,10 @@ def tron(s: str) -> str:
 
 
 class _Kho:
-    def __init__(self, ho: str):
+    def __init__(self, ho: str, them: str | None = None):
         d = json.loads((THU_MUC / f"{ho}.json").read_text(encoding="utf-8"))
+        if them:             # câu bình thường của một mảng (vd Tarot) đứng cạnh kho chung: giảm chặn oan câu quen của mảng ấy
+            d["mau"][THUONG] = [c for ds in json.loads((THU_MUC / f"{them}_{ho}.json").read_text(encoding="utf-8"))["mau"].values() for c in ds]
         g = d.get("gian")
         self.gian = str.maketrans(g[0], g[1]) if g else None      # hai lối chữ Hán về một lối trước khi so
         self.vd: list[tuple[frozenset, str]] = [(self.dac_trung(c), y) for y, ds in d["mau"].items() for c in ds]
@@ -84,17 +87,17 @@ class _Kho:
         return {y: v / z for y, v in e.items()}
 
 
-@functools.lru_cache(maxsize=4)
-def _kho(ho: str) -> _Kho:
-    return _Kho(ho)
+@functools.lru_cache(maxsize=8)
+def _kho(ho: str, them: str | None = None) -> _Kho:
+    return _Kho(ho, them)
 
 
-def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str]) -> tuple[str | None, float, float]:
+def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str], them: str | None = None) -> tuple[str | None, float, float]:
     """(ý thắng, phần điểm của các ý an toàn 0..1, độ giống câu mẫu gần nhất). Ngôn ngữ không có kho → (từ khoá, 0/1, 0)."""
     ho = HO.get(nn)
     if not ho or not tron(cau):
         return tu_khoa, float(tu_khoa in an_toan), 0.0
-    k = _kho(ho)
+    k = _kho(ho, them)
     f = k.dac_trung(cau)
     g, gan = k.giong(f)
     tong = sum(g.values())
@@ -115,4 +118,4 @@ def cham(cau: str, nn: str, tu_khoa: str | None, an_toan: frozenset[str]) -> tup
     p = diem(False)
     chon = {y: v for y, v in p.items() if (y in an_toan) == (at > NGUONG)}
     y = max(sorted(chon), key=chon.get) if chon else None
-    return (None if y == "khong_ro" else y), at, gan
+    return (None if y in ("khong_ro", THUONG) else y), at, gan

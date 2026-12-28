@@ -91,7 +91,8 @@ def phan_tich_chieu_sau(ds_la: list[dict]) -> dict:
             "cau_hoi_tu_soi": card.get("cau_tu_soi", ""),
             "trich_waite_1910_nguoc": w_rev,
             "trich_mathers_1888_nguoc": None,
-            "can_cu": _can_cu_la(khung, w_rev, None),
+            # bản Hán / Hàn: lời Waite đã viết lại theo ngôn ngữ đứng thay câu tiếng Anh
+            "can_cu": [loi_rws] if (loi_rws := (((card.get("truong_phai") or {}).get("rws") or {}).get("loi") if not vi else None)) else _can_cu_la(khung, w_rev, None),
         })
 
     # Phẩm giá nguyên tố giữa hai lá liền kề — một bộ tính calc.tarot.pham_gia (Book T)

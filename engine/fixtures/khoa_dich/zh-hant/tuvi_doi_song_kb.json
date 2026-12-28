@@ -747,7 +747,7 @@
      "lam": "b16ee0a270d577"
     },
     "lon": {
-     "y": "30333840a0cd13",
+     "y": "3033384076c13d",
      "tranh": "42750ba7ca2a58",
      "lam": "e2f4034ddef26b"
     }
@@ -917,7 +917,7 @@
     "nhan": "709b75663a502b",
     "Điền Trạch": {
      "nhan": "574a2ac54593cc",
-     "mang": "29ae8b54b92da5",
+     "mang": "29ae8b54642af9",
      "y": "2e196caa18bf34",
      "lam": "330789925b777a"
     }
@@ -942,7 +942,7 @@
    },
    "tam_tai": {
     "nhan": "8ac25a7d8c3311",
-    "y": "71e5caa8561cf7",
+    "y": "71e5caa8c8c352",
     "tranh": "55e1e704741645",
     "lam": "755eba38b82646"
    }
@@ -3204,7 +3204,7 @@
    "thuan": "6dbf596d25663f",
    "can_bang": "1c9e8dd8026369",
    "can_chu_dong": "4dde536ab8986b",
-   "tuoi_nho": "5635ad2ab2933d"
+   "tuoi_nho": "5635ad2a9c7eaf"
   },
   "Thiên Di": {
    "chu_de": "c904500ae81c9d",
@@ -3222,10 +3222,10 @@
    "thuan": "dd2c8d2cd82040",
    "can_bang": "3f92bbe74c8e7a",
    "can_chu_dong": "89b683073531ce",
-   "tuoi_nho": "45636d978786f5"
+   "tuoi_nho": "45636d97ff5d0c"
   },
   "Quan Lộc": {
-   "chu_de": "2de46ac1d5c277",
+   "chu_de": "2de46ac163a6b7",
    "nen_lam": "89645eaf5c073a",
    "de_vap": "aaa49d9cc1c490",
    "thuan": "f4048d7e8cded8",

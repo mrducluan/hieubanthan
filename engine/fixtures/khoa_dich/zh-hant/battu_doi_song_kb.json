@@ -345,7 +345,7 @@
       "lam": "3d0da6fd609764"
      },
      "lon": {
-      "y": "0e2b5ec01402c3",
+      "y": "0e2b5ec07195e6",
       "tranh": "bccdb0f4203fed",
       "lam": "ff88f0c072a3bf"
      }
@@ -512,7 +512,7 @@
    },
    "tam_tai": {
     "nhan": "8ac25a7d8c3311",
-    "y": "71e5caa8561cf7",
+    "y": "71e5caa8c8c352",
     "tranh": "0cd49bd113fb71",
     "lam": "755eba38803457"
    },
@@ -1247,7 +1247,7 @@
    "nen_chu_dong": "1a4e41208f5def"
   },
   "Thất Sát": {
-   "chu_de": "eb602f5a437ea6",
+   "chu_de": "eb602f5a7507a1",
    "nen_thuan": "c71096e60afca3",
    "de_vap": "f3d7bf827a93be",
    "nen_chu_dong": "0ca93f7445647b"
@@ -1259,7 +1259,7 @@
    "nen_chu_dong": "14dc831e03947a"
   },
   "Thiên Ấn": {
-   "chu_de": "b72dd6e06abb4d",
+   "chu_de": "b72dd6e02022ac",
    "nen_thuan": "ed8cd9fed26327",
    "de_vap": "686edd4000edb8",
    "nen_chu_dong": "8551e998f60c37"
@@ -1291,7 +1291,7 @@
    "nen_chu_dong": "8f096cf86e3e2c"
   },
   "Thương Quan": {
-   "chu_de": "9d030c4129adf3",
+   "chu_de": "9d030c416e5aaf",
    "nen_thuan": "c17391c896d550",
    "de_vap": "e68adc05e079f1",
    "nen_chu_dong": "83e134c1788620"
@@ -1309,7 +1309,7 @@
    "nen_chu_dong": "f6c9a0ff239b98"
   },
   "Thất Sát": {
-   "chu_de": "75190a961754e3",
+   "chu_de": "75190a96740ae3",
    "nen_thuan": "f7b53cdf3c58aa",
    "de_vap": "c7453f0aa113f4",
    "nen_chu_dong": "50d8b06bafb596"
@@ -1335,8 +1335,8 @@
  },
  "thang": {
   "Tỷ Kiên": "fd28a0f64491c7",
-  "Kiếp Tài": "25202501e0e954",
-  "Thực Thần": "17e7e9bef4e582",
+  "Kiếp Tài": "25202501ecc4cc",
+  "Thực Thần": "17e7e9be1a83fe",
   "Thương Quan": "a79c714d79cab2",
   "Thiên Tài": "aed7e81e40f984",
   "Chính Tài": "553a0766cd4ca1",
@@ -1364,7 +1364,7 @@
    "cuoc_doi_sau": "8a69855151efad",
    "nam_nay_tieu_de": "90b12e9b814a2f",
    "nam_nay_hop": "479ed45c3f770d",
-   "nam_nay_muc": "32d9c5daac0c90",
+   "nam_nay_muc": "32d9c5da750a81",
    "nam_nay_tom": "d2a651a2803ea7"
   },
   "chua_khoi": {
@@ -1373,7 +1373,7 @@
    "cuoc_doi_dau": "c3bc07ceded1c2",
    "nam_nay_tieu_de": "ed5f0feb1969a8",
    "nam_nay_hop": "271410c93e90ba",
-   "nam_nay_muc": "c270f6015cf2e8",
+   "nam_nay_muc": "c270f601203568",
    "nam_nay_tom": "1df9e31eeafd89"
   },
   "da_qua_van_cuoi": {
@@ -1398,7 +1398,7 @@
   },
   "hinh": {
    "tieu_de": "000f21f17ae759",
-   "y": "5b0da9bad2ed1b",
+   "y": "5b0da9ba478a5d",
    "loi_khuyen": "f166de67a26c35"
   }
  },

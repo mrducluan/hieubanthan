@@ -151,7 +151,7 @@ KHOA_MA: dict[str, str | tuple[str, str]] = {
     "muc.nhan": "nhan_hinh", "ds.loai": "loai_bt",
     # EN-ALL GĐ 4 — Tử vi (lá số, vận hạn, lưu nguyệt, định giờ). Khoá "cha.con" khi tên trường chung chung (`ten`, `tu_hoa`,
     # `sao`…); khoá đơn khi tên trường chỉ Tử vi dùng. Giá trị: sao / cung / độ sáng / hoá / cục / chi theo bảng `tuvi`.
-    "cung.ten": "cung", "chinh_tinh.ten": "sao", "phu_tinh.ten": "sao", "do_sang": "do_sang", "do_sang_nam_phai": "do_sang",
+    "cung.ten": "cung", "chinh_tinh.ten": "sao", "phu_tinh.ten": "sao", "do_sang": "do_sang", "do_sang_nam_phai": "do_sang", "do_sang_doc": "do_sang",
     "chinh_tinh.tu_hoa": "hoa", "phu_tinh.tu_hoa": "hoa", "tu_hoa_goc": "hoa", "cung.tap_dieu": "sao",
     "bac_si": "sao", "tuong_tien": "sao", "tue_tien": "sao", "thai_tue_nam_phai": "sao", "do_sang_phu": ("sao", "do_sang"),
     "cung_lien_quan": "cung", "sat_hoi": "sao", "cach_cuc.nhom": "cat_hung",

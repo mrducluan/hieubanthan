@@ -64,6 +64,6 @@ test("trang lạ → 404 tiếng Hàn; sitemap riêng khai trong robots", async 
   expect((await page.goto("/ko/khong-co"))?.status()).toBe(404);
   await expect(page.getByTestId("khong-tim-thay-ko")).toBeVisible();
   const sm = await (await request.get("/sitemap-ko.xml")).text();
-  expect(sm.match(/<loc>/g)).toHaveLength(27);
+  expect(sm.match(/<loc>/g)).toHaveLength(29);   // BA-3: thêm /ko/tarot, /ko/year-ahead
   expect(await (await request.get("/robots.txt")).text()).toContain("sitemap-ko.xml");
 });

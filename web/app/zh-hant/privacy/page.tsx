@@ -18,6 +18,8 @@ export default function Page() {
       <h1 className="text-3xl">隱私說明</h1>
       <h2 className="pt-2 text-xl">排盤用到的資料</h2>
       <p>出生日期、出生時間、性別、出生地。這些資料送到我們的伺服器計算命盤，算完就丟棄，不寫入資料庫，也不留在你的裝置上。重新整理頁面後，需要再輸入一次。</p>
+      <h2 className="pt-2 text-xl">塔羅用到的資料</h2>
+      <p>你寫下的問題會送到伺服器，只用來產生這一次的回答，不會儲存。抽到的牌和問題只留在你現在用的裝置上，方便日後回頭看，在塔羅頁面隨時可以刪除。</p>
       <h2 className="pt-2 text-xl">網站統計</h2>
       <p>我們用 Google Analytics 與 PostHog 了解哪些頁面有人看、有沒有讀完。統計資料不包含你的出生資料。Google Analytics 會使用 Cookie，你可以在瀏覽器設定裡封鎖，網站功能不受影響。</p>
       <h2 className="pt-2 text-xl">伺服器與第三方</h2>

@@ -7,24 +7,25 @@ import { ChuNhan } from "@/components/cms/ChuNhan";
 import { FormBan } from "@/components/ban/FormBan";
 import { MinhHoaBatTu, MinhHoaTuVi } from "@/components/huyen-hoc/MinhHoaMoi";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
-import type { LopPhu } from "@/components/ban/BaiThat";
+import type { LopPhu, NamChon } from "@/components/ban/BaiThat";
 import type { BanGoc, ChuCongCu, ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
+import { TAI_PHU } from "@/lib/ban/tai-phu";
 import { layCho, type VaoSinh } from "@/lib/ban/cho";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { datHoSoTam } from "@/lib/hoso";
 
 type Cc = Pick<ChuCongCu, "mon" | "duong" | "ten" | "moi" | "nut">;
-type P = { cc: Cc; form: ChuForm; doiNgay: string; goc: BanGoc; noiSinh: NoiSinh[] };
+type P = { cc: Cc; form: ChuForm; doiNgay: string; goc: BanGoc; noiSinh: NoiSinh[]; nam?: NamChon };
 const napBai = () => import("@/components/ban/BaiThat");
 
-export function CongCuBan({ cc, form, doiNgay, goc, noiSinh }: P) {
+export function CongCuBan({ cc, form, doiNgay, goc, noiSinh, nam }: P) {
   const { ma } = useNgonNgu();
-  const [ra, setRa] = useState<{ vao: VaoSinh; phu: LopPhu; Bai: ComponentType<{ mon: MaMon; phu: LopPhu }>; lan: number } | null>(null);
+  const [ra, setRa] = useState<{ vao: VaoSinh; phu: LopPhu; Bai: ComponentType<{ mon: MaMon; phu: LopPhu; nam?: NamChon }>; lan: number } | null>(null);
   const [dang, setDang] = useState(false);
   const dau = useRef<HTMLDivElement>(null);
   const chay = useRef(async (vao: VaoSinh): Promise<string | null> => {
     try {
-      const { default: Bai, TAI_PHU } = await napBai();
+      const { default: Bai } = await napBai();
       const { default: phu } = await TAI_PHU[goc.ma]!();
       const [nam, thang, ngay] = vao.ngay_sinh.split("-").map(Number);
       // Hồ sơ CHỈ trong bộ nhớ của trang (không ghi xuống máy): mọi khối của trang thật đọc như hồ sơ thường.
@@ -49,7 +50,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, noiSinh }: P) {
     <div ref={dau} className="scroll-mt-28 space-y-4">
       <button type="button" onClick={() => { datHoSoTam(null); setRa(null); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:border-gold/60 hover:text-fg"><RotateCcw className="size-4" aria-hidden />{doiNgay}</button>
       <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {noiSinh.find((n) => n.ma === ra.vao.noi_sinh)?.ten}</span>
-      <ra.Bai key={ra.lan} mon={cc.mon} phu={ra.phu} />
+      <ra.Bai key={ra.lan} mon={cc.mon} phu={ra.phu} nam={nam} />
     </div>
   );
   return (

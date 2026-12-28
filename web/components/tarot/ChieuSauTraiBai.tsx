@@ -24,6 +24,7 @@ interface KetQuaChieuSau {
     id: string;
     ten: string;
     chieu_nguoc_go_mo: string;
+    /** nguyên văn + tên sách đã viết theo ngôn ngữ đang xem */ can_cu?: string[];
     trich_waite_1910_nguoc?: string | null;
     trich_mathers_1888_nguoc?: string | null;
   }[];
@@ -31,7 +32,7 @@ interface KetQuaChieuSau {
 }
 
 export function ChieuSauTraiBai({ la }: { la: LaRut[] }) {
-  const { c, en } = useChuTarot();
+  const { c, en, ban } = useChuTarot();
   const d = useDuong();
   const [kq, setKq] = useState<KetQuaChieuSau | null>(null);
 
@@ -73,7 +74,7 @@ export function ChieuSauTraiBai({ la }: { la: LaRut[] }) {
       <div className="space-y-3 px-5 pb-5">
         <p className="text-xs leading-relaxed text-fg-muted">{c("cs.dan")}</p>
         {kq.la_nguoc.map((l) => {
-          const trich = [
+          const trich = ban ? l.can_cu ?? [] : [
             l.trich_waite_1910_nguoc ? `Waite (1910): “${l.trich_waite_1910_nguoc}”` : null,
             l.trich_mathers_1888_nguoc ? `Mathers (1888): “${l.trich_mathers_1888_nguoc}”` : null,
           ].filter((x): x is string => !!x);

@@ -3,25 +3,23 @@
 // dựng ngay trên máy, không gửi gì đi, không lưu gì; chữ sự kiện là lời engine đã soạn (không tên, không câu hỏi người xem gõ).
 import { useState } from "react";
 import { CalendarPlus } from "lucide-react";
+import { D } from "@/components/khung/cau";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { ghi } from "@/lib/do-luong";
 import { dungIcs, taiTepIcs, type SuKienLich } from "@/lib/ics";
 import { appNhung } from "@/lib/trinh-duyet-nhung";
 import { cn } from "@/lib/utils";
 
-const CHU = {
-  vi: { nut: "Vào lịch", ghi_chu: "Nhịp gợi ý từ Hiểu Bản Thân để sắp việc, không phải dự báo.", xong: "Đã tải. Mở tệp để thêm vào lịch.",
-    app: "Nếu chưa tải được, hãy mở trang bằng Chrome hoặc Safari.", loi: "Chưa tải được. Hãy thử bằng Chrome hoặc Safari." },
-  en: { nut: "Add to calendar", ghi_chu: "A suggested rhythm from Hieuban to help you plan, not a prediction.", xong: "Downloaded. Open the file to add it.",
-    app: "If nothing downloaded, open this page in Chrome or Safari.", loi: "Download blocked. Please try Chrome or Safari." },
-};
+const VI = { nut: "Vào lịch", ghi_chu: "Nhịp gợi ý từ Hiểu Bản Thân để sắp việc, không phải dự báo.", xong: "Đã tải. Mở tệp để thêm vào lịch.",
+    app: "Nếu chưa tải được, hãy mở trang bằng Chrome hoặc Safari.", loi: "Chưa tải được. Hãy thử bằng Chrome hoặc Safari." };
 
 export interface MocLich { ma: string; tu: string; den?: string; gio?: SuKienLich["gio"]; ten: string; loi: string }
 
 /** `duong` = đường dẫn của trang theo đúng ngôn ngữ đang xem. */
 export function NutLich({ moc, moDun, duong, className, nhan }: { moc: MocLich[]; moDun: string; duong: string; className?: string; nhan?: string }) {
   const { ngonNgu } = useNgonNgu();
-  const t = CHU[ngonNgu === "en" ? "en" : "vi"];
+  const t = ngonNgu === "en" ? { nut: D("Add to calendar"), ghi_chu: D("A suggested rhythm from Hieuban to help you plan, not a prediction."), xong: D("Downloaded. Open the file to add it."),
+    app: D("If nothing downloaded, open this page in Chrome or Safari."), loi: D("Download blocked. Please try Chrome or Safari.") } : VI;
   const [bao, setBao] = useState<"xong" | "app" | "loi" | null>(null);
   if (!moc.length) return null;
   const tai = () => {

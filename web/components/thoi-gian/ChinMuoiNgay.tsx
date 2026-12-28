@@ -1,9 +1,10 @@
 "use client";
 // 90N — thẻ "90 ngày tới" đầu /thoi-gian-toi (vi + en): Tử vi (tháng âm), Bát tự (tháng tiết) và ngày hành tinh chạm bản đồ sao
 // trên MỘT trục ngày. Chỉ VẼ mức + ngày engine đã trả: không gộp mức, không điểm số, màu không đỏ. Lỗi / thiếu lá số → tự ẩn.
+import { D } from "@/components/khung/cau";
 import { useState } from "react";
 import { CalendarPlus, CalendarRange, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { ngayMayIso } from "@/lib/ba-la";
 import { mocThang, suKien90, viTri90, type KetQua90, type Quang90 } from "@/lib/chin-muoi-ngay";
@@ -23,13 +24,13 @@ const MAU_MOC = { em: "bg-jade", cang: "bg-[rgb(var(--chuy))]", hoi_tu: "bg-moon
 
 export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: string; laSo: Record<string, unknown> }) {
   const { t, en } = useChuThoiGian();
-  const { ngonNgu } = useNgonNgu();
+  const { ma } = useNgonNgu();
   const [ngayXem] = useState(ngayMayIso);
   const [chon, setChon] = useState<{ hang: number; doan: number }>({ hang: 0, doan: 0 });
   const [hetMoc, setHetMoc] = useState(false);
   const { data: kq, loi } = usePost<KetQua90>("/api/thoi-gian-toi/90-ngay", { ngay_sinh: ngaySinh, la_so: laSo, ngay_xem: ngayXem });
   if (loi || (kq && !kq.hang.length && !kq.moc.length)) return null;
-  const khoang = (a: string, b: string) => (en ? dinhKhoangNgay(a, b, ngonNgu, "ngay_thang_ngan") : `${ngayNgan(a, false)} – ${ngayNgan(b, false)}`);
+  const khoang = (a: string, b: string) => (en ? dinhKhoangNgay(a, b, ma, "ngay_thang_ngan") : `${ngayNgan(a, false)} – ${ngayNgan(b, false)}`);
   const h = kq?.hang[chon.hang];
   const d = h?.doan[chon.doan];
   const doi = (hang: number, doan: number) => { setChon({ hang, doan }); ghi("chart_interacted", { mo_dun: "thoi_gian", kind: "90_ngay_doan", muc: kq?.hang[hang]?.doan[doan]?.muc }); };
@@ -60,7 +61,7 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
                     const st = { left: `${v.trai}%`, width: `calc(${v.rong}% - 2px)` };
                     return v.ngay < DOAN_BAM ? <span key={o.tu} className={lop} style={st} aria-hidden /> : (
                       <button key={o.tu} type="button" className={lop} style={st} aria-pressed={dang} data-muc={o.muc} data-testid="cmn-doan"
-                        aria-label={`${x.ten}, ${khoang(o.tu, o.den)}: ${o.nhan_muc}`} onClick={() => doi(i, j)}>
+                        aria-label={`${x.ten}, ${khoang(o.tu, o.den)}${D(": ")}${o.nhan_muc}`} onClick={() => doi(i, j)}>
                         <span className={v.ngay < DOAN_CHU ? "hidden sm:inline" : undefined}>{o.nhan_muc}</span>
                       </button>
                     );
@@ -81,7 +82,7 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
           {h && d && (
             <div className={cn("rounded-xl border p-4 text-sm", lopMuc(d.muc))} data-testid="cmn-chi-tiet" aria-live="polite">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-medium text-fg">{h.ten} · {khoang(d.tu, d.den)}: {d.nhan_muc}</p>
+                <p className="font-medium text-fg">{h.ten} · {khoang(d.tu, d.den)}{D(": ")}{d.nhan_muc}</p>
                 <span className="flex shrink-0 gap-1">
                   {([[-1, ChevronLeft, "tg.cmn_truoc"], [1, ChevronRight, "tg.cmn_sau"]] as const).map(([b, Icon, nhan]) => (
                     <button key={b} type="button" aria-label={t(nhan)} disabled={!h.doan[chon.doan + b]} onClick={() => doi(chon.hang, chon.doan + b)}
@@ -116,8 +117,8 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
                 {moc.map((m, i) => (
                   <li key={i} className="flex gap-2.5" data-testid="cmn-moc">
                     <span className={cn("mt-1.5 size-2.5 shrink-0 rounded-full", MAU_MOC[m.huong])} aria-hidden />
-                    <span><b className="font-semibold text-fg">{en ? dinhNgay(m.ngay, ngonNgu, "ngay_thang") : ngayNgan(m.ngay, false)} · {m.ten}</b>
-                      <span className="block text-fg-muted">{m.loi}{m.ve ? ` ${t("tg.cmn_ve", { ve: m.ve })}` : ""}</span></span>
+                    <span><b className="font-semibold text-fg">{en ? dinhNgay(m.ngay, ma, "ngay_thang") : ngayNgan(m.ngay, false)} · {m.ten}</b>
+                      <span className="block text-fg-muted">{m.loi}{m.ve ? `${ma.startsWith("zh") ? "" : " "}${t("tg.cmn_ve", { ve: m.ve })}` : ""}</span></span>
                   </li>
                 ))}
               </ul>
@@ -141,11 +142,12 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
 
 /** Tệp .ics dựng ngay trên máy (không gửi gì lên máy chủ). Ngày chiêm tinh không tích sẵn khi đã có quãng: thường nhiều, dễ làm đầy lịch. */
 function VaoLich({ kq, t, en }: { kq: KetQua90; t: ReturnType<typeof useChuThoiGian>["t"]; en: boolean }) {
+  const dg = useDuong();
   const [quang, setQuang] = useState(true);
   const [sao, setSao] = useState(!kq.dang_de_y.length);
   const [bao, setBao] = useState<"xong" | "app" | "loi" | null>(null);
   if (!kq.dang_de_y.length && !kq.moc.length) return null;
-  const url = `https://hieuban.com${en ? "/en/year-ahead" : "/thoi-gian-toi"}`;
+  const url = `https://hieuban.com${dg("/thoi-gian-toi")}`;
   const ds = suKien90(kq, { quang, sao }, { sao: t("tg.cmn_lich_ten_sao"), ve: (ve) => t("tg.cmn_ve", { ve }), den: (n) => t("tg.cmn_lich_den", { ngay: ngayNgan(n, en) }), ghiChu: t("tg.cmn_lich_ghi") }, url);
   const tai = () => {
     const ok = taiTepIcs(dungIcs(ds, new Date(), t("tg.cmn_td_trong")), `${en ? "next-90-days" : "90-ngay-toi"}-${kq.tu}.ics`);

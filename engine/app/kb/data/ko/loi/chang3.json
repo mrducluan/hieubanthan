@@ -1,0 +1,8 @@
+{
+ "_trang_thai": "bien_tap",
+ "chang3.ngay_sinh": "생년월일은 1900년부터 오늘 사이여야 해요.",
+ "chang3.so_la": "스프레드에는 카드가 1장에서 10장까지 필요해요.",
+ "chang3.khong_la": "없는 카드예요: {ma}.",
+ "chang3.tinh_huong": "없는 상황이에요: {ma}.",
+ "chang3.gia_tri_hao": "효의 값은 정확히 6개여야 하고, 각각 6, 7, 8, 9 중 하나여야 해요."
+}

@@ -400,6 +400,11 @@
     "dieu_kien": "10ffa539d66e2e",
     "cho": "30bbf62aa9549d"
    },
+   "tieu_de_thoi_diem": {
+    "tien": "9d5b63081655ba",
+    "dieu_kien": "604e4cfa460836",
+    "cho": "29beac95a9a973"
+   },
    "tieu_de_ket_qua": {
     "tien": "4e0ef14b00a450",
     "dieu_kien": "0e909ca0adc01d",
@@ -481,7 +486,7 @@
    },
    "hai_duong": {
     "tien": {
-     "tieu_de": "f785a2e7d42e72",
+     "tieu_de": "c225025ed42e72",
      "loi": "b115b5f065c5dd"
     },
     "dieu_kien": {
@@ -489,8 +494,8 @@
      "loi": "18d58131ec1ef2"
     },
     "cho": {
-     "tieu_de": "cb08085823e062",
-     "loi": "14e738cc5135d8"
+     "tieu_de": "e5662b8f23e062",
+     "loi": "f17946635135d8"
     }
    },
    "tua": "59d48142643a16",

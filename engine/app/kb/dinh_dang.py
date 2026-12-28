@@ -53,6 +53,11 @@ def khoang_thang(m1: int, y1: int, m2: int, y2: int) -> str:
     return s["khoang_thang"].format(m=m1, m2=m2, y=y1, thang=t[m1 - 1] if t else m1, thang2=t[m2 - 1] if t else m2)
 
 
+def thang_chu() -> bool:
+    """Ngôn ngữ viết tháng bằng CHỮ ("Jan 10–19" gộp được hai ngày cùng tháng)."""
+    return bool(ngon_ngu.so()["thang"])
+
+
 def iso(s: str, *, nam: bool = True, hai_so: bool = False) -> str:
     """"2026-11-07…" (ISO) → ngày theo ngôn ngữ; `nam=False` bỏ năm."""
     y, m, d = (int(x) for x in s[:10].split("-"))
@@ -66,6 +71,17 @@ def ngay_am(d: int, m: int, nhuan: bool = False, *, tien_to: bool = True) -> str
         return None
     t = a["mau"].format(nhuan=a["nhuan"] if nhuan else "", thang=a["thang"][m - 1] if a["thang"] else m, ngay=a["ngay"][d - 1] if a["ngay"] else d)
     return (a["tien_to"] if tien_to else "") + t
+
+
+def ke(ds) -> str:
+    """Kê ngang các mục ngắn cùng loại: "A, B, C" · "A、B、C"."""
+    return ngon_ngu.so().get("ke", ", ").join(ds)
+
+
+def so_thang_am(m: int):
+    """Số tháng ÂM để ghép vào khuôn "tháng {so}": tiếng Hoa viết chữ ("農曆十二月", "正月"), ngôn ngữ khác giữ số."""
+    a = ngon_ngu.so().get("am") or {}
+    return a["thang"][int(m) - 1].removesuffix("月") if a.get("thang") else m
 
 
 def noi_ve(ve: list[str]) -> str:

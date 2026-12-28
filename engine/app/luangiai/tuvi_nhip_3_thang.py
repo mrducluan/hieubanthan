@@ -31,7 +31,7 @@ import datetime as dt
 
 from app import config
 from app.calc import lunar, tuvi_an_sao as az, tuvi_luu_nguyet as ln
-from app.kb import tuvi_phi_hoa_kb as kb
+from app.kb import dinh_dang, tuvi_phi_hoa_kb as kb
 from app.kb.loi import L
 from app.luangiai import tuvi_luu_nguyet as luan_ln
 from app.luangiai import hoan_canh as hc
@@ -209,8 +209,8 @@ def nua_sau_nhu(thang: int) -> str:
     sau". Dùng chung cho nhãn nhịp 3 tháng và hỏi đáp (`hoidap.tuvi._ten_thang`)."""
     sau = thang % 12 + 1
     if not la_viet():
-        return (L("tv2.n3.thang_nam_sau", "tháng {so} năm sau", so=sau) if sau == 1
-                else L("tv2.n3.thang_so", "tháng {so}", so=sau))
+        return (L("tv2.n3.thang_nam_sau", "tháng {so} năm sau", so=dinh_dang.so_thang_am(sau)) if sau == 1
+                else L("tv2.n3.thang_so", "tháng {so}", so=dinh_dang.so_thang_am(sau)))
     return f"tháng {sau}" + (" năm sau" if sau == 1 else "")
 
 
@@ -223,8 +223,8 @@ def nhan_thang(t: dict) -> str:
     """"tháng 9" · "tháng 6 nhuận" · "nửa đầu tháng 6 nhuận" · "nửa sau tháng 6 nhuận (tính như tháng 7)" — chữ
     thường, để ghép giữa câu. Nửa sau mang can chi THÁNG SAU, nên nhãn nói rõ để can chi in cạnh không gây hiểu lầm."""
     if not la_viet():
-        s = (L("tv2.n3.thang_nhuan", "tháng {so} nhuận", so=t["thang"]) if t["nhuan"]
-             else L("tv2.n3.thang_am", "tháng {so}", so=t["thang"]))
+        s = (L("tv2.n3.thang_nhuan", "tháng {so} nhuận", so=dinh_dang.so_thang_am(t["thang"])) if t["nhuan"]
+             else L("tv2.n3.thang_am", "tháng {so}", so=dinh_dang.so_thang_am(t["thang"])))
         if t["phan"] == "nua_sau" or tinh_thang_sau(t):
             s = L("tv2.n3.tinh_nhu", "{thang} (tính như {nhu})", thang=s, nhu=nua_sau_nhu(t["thang"]))
         if t["phan"] in ("nua_dau", "nua_sau"):

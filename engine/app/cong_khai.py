@@ -164,7 +164,8 @@ _ZH = tuple((re.compile(rf"(?<={_H}){a}(?={_H}|\d)"), b) for a, b in ((" +", "")
         (re.compile(r"(?<=[木火土金水])，(?=[木火土金水](?![\u3400-\u9fff]))"), "、"), (re.compile(r"(?<=\d), (?=(?:19|20)\d\d)"), "、"), (re.compile(r"(?<=[）)]), (?=\d)"), "、"))
 _ZH_CHAM = re.compile(r"([。！？；，]|(?<=[。！？])[）」』])\s*[.。]+(?!\d)")        # RULES cộng thêm dấu chấm Latin sau câu đã có dấu chấm Hán
 _ZH_CUOI = re.compile(r"(?<=[\u3400-\u9fff」）”’])\.(?=[\"\s」）\\\u3400-\u9fff]) *")        # câu Hoa kết bằng dấu chấm Latin
-_ZH_NGOAC = re.compile(r"(?<=[\u3400-\u9fff」\d]) ?\(([^()\"\\]*[\u3400-\u9fff][^()\"\\]*)\)")
+_ZH_NGOAC = re.compile(r"(?<=[\u3400-\u9fff」）\d]) ?\(([^()\"\\]*[\u3400-\u9fff][^()\"\\]*)\)")
+_ZH_SAU_NGOAC = re.compile(r"(?<=）)([;,:]) ?(?=[\u3400-\u9fff「『《])")
 # Tiếng Hàn: trợ từ viết hai dạng "(이/가)" trong lời → chọn theo âm cuối của chữ đứng trước.
 # Chú thích trong ngoặc không tính: "미(양)" đọc là "미" → "미(양)는".
 _JOSA = re.compile(r"(?:([^\s()]) ?\([^()\"\\]{1,24}\)|(.)(?:\)|”|’|\")?)\((이/가|을/를|은/는|와/과|과/와|으로/로|이/|아/야|이에요/예요)\)")
@@ -198,7 +199,8 @@ def _theo_loi_viet(van_ban: str) -> str:
         if nn == "zh-hant":
             van_ban = gian_phon.doi(van_ban)
         van_ban = _ZH_NGOAC.sub(r"（\1）", van_ban).replace("） ", "）")
-        van_ban = _ZH_CUOI.sub("。", _ZH_CHAM.sub(r"\1", van_ban)).replace("：。", "：").replace("。；", "。").replace("；。", "。")
+        van_ban = _ZH_SAU_NGOAC.sub(lambda m: {";": "；", ",": "，", ":": "："}[m.group(1)], van_ban)
+        van_ban = _ZH_CUOI.sub("。", _ZH_CHAM.sub(r"\1", van_ban)).replace("：。", "：").replace("。；", "。").replace("；。", "。").replace("。 ", "。")
     elif nn == "ko":
         van_ban = _NGOAC_KO.sub("(", _NAM_KO.sub(r"\1년(", _CAN_CHI_KO.sub(r"\1", van_ban)))
         for mau, thay in _PHAY_KO:

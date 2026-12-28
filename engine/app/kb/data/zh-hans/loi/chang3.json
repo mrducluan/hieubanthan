@@ -1,0 +1,8 @@
+{
+ "_trang_thai": "bien_tap",
+ "chang3.ngay_sinh": "出生日期必须介于1900年到今天之间。",
+ "chang3.so_la": "牌阵需要1到10张牌。",
+ "chang3.khong_la": "找不到这张牌：{ma}。",
+ "chang3.tinh_huong": "找不到这个情境：{ma}。",
+ "chang3.gia_tri_hao": "需要刚好6个爻值，每个都是6、7、8或9。"
+}

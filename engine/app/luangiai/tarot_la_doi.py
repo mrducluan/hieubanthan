@@ -11,7 +11,7 @@ from __future__ import annotations
 from itertools import product
 
 from app.calc import tarot as calc
-from app.kb import tarot_kb as kb
+from app.kb import dinh_dang, tarot_kb as kb
 from app.kb.loi import L
 from app.luangiai import tarot as tr
 
@@ -67,4 +67,4 @@ def doc(pt: dict, tb: dict, hc: dict, tl: dict) -> dict | None:
     return {"muc": "vung" if not k else "mong" if k == n else "treo", "so_doi": k, "ket_luan": goc, "ten_ket_luan": {x: ten_kq[x] for x in _BAC},
             "loi": loi, "la": la, "thu": thu,
             "cach_tinh": L("tarot.doi.cach_tinh", "Chỉ {n} lá ở vị trí {vt} quyết định kết luận; các lá khác nói vì sao và nên làm gì. Từng lá được đảo chiều rồi tính lại đúng như cách ra câu trả lời.",
-                           n=n, vt=", ".join(f"“{vt[i]['ten']}”" for i in vi_tri))}
+                           n=n, vt=dinh_dang.ke(f"“{vt[i]['ten']}”" for i in vi_tri))}

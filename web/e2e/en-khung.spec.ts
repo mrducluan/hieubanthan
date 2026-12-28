@@ -150,7 +150,7 @@ test.describe("trên trình duyệt", () => {
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeHidden();   // ZH-2: nằm trong bảng của nút ngôn ngữ
     await page.locator("[data-thanh-dau] [data-testid=nut-ngon-ngu]").click();
     await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-viet]")).toBeVisible();
-    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-hoa]")).toHaveAttribute("href", "/zh-hant");
+    await expect(page.locator("[data-thanh-dau] [data-testid=doi-tieng-hoa]")).toHaveAttribute("href", "/zh-hant/tarot");   // BA-3: bản phồn thể đã có Tarot
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 

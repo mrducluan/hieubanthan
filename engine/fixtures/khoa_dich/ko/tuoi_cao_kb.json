@@ -269,7 +269,7 @@
    "nen_thuan": "076d7c5ff22b3b",
    "de_vap": "485ea32f6bfad6",
    "nen_chu_dong": "2147956a77edcf",
-   "thang": "58c0774cb019c4",
+   "thang": "58c0774cada4c9",
    "mang": "9b668f08cbc618",
    "can": {
     "nhan": "80e6fa862ca810",
@@ -360,7 +360,7 @@
    }
   },
   "Thiên Ấn": {
-   "chu_de": "8452b6bad4f9d8",
+   "chu_de": "8452b6bae82a9a",
    "nen_thuan": "1cb136dc86846a",
    "de_vap": "de768764fc8525",
    "nen_chu_dong": "fc4b081db043af",
@@ -576,63 +576,63 @@
   "1": {
    "chu_de": "44bcfafb3eb271",
    "y_nghia": "575debfc707e08",
-   "nen": "ee1e4f57c268a8",
+   "nen": "ee1e4f57bf3aae",
    "tranh": "246ce1c5124eeb",
    "hay_gap": "219cca97b5790e"
   },
   "2": {
    "chu_de": "a927656b36b678",
    "y_nghia": "cb9aed42296ca1",
-   "nen": "9b4ee546305b23",
+   "nen": "9b4ee546f2ec75",
    "tranh": "75cef792580f20",
    "hay_gap": "7029b1ff90d6f1"
   },
   "3": {
    "chu_de": "9ee3e2633e1b10",
    "y_nghia": "8df6e41e65bad3",
-   "nen": "f287fd473d034e",
+   "nen": "f287fd4738ad6a",
    "tranh": "bf1d1cf8baa9ac",
    "hay_gap": "6c286e96f84377"
   },
   "4": {
    "chu_de": "4ad1f071a9dfe1",
    "y_nghia": "661904a202fcd0",
-   "nen": "57646583328d6f",
+   "nen": "57646583781acb",
    "tranh": "b37030256aa4ba",
    "hay_gap": "6e489cb21b1ff0"
   },
   "5": {
    "chu_de": "52c9d350f48216",
    "y_nghia": "e68c817b1dffa0",
-   "nen": "d5fd57ab287ea0",
+   "nen": "d5fd57ab806920",
    "tranh": "846d6588c1bd4c",
    "hay_gap": "0bec5a10a58930"
   },
   "6": {
    "chu_de": "725a1900a7234c",
    "y_nghia": "5d9c3ef4482c33",
-   "nen": "0b137bae2db0f7",
+   "nen": "0b137bae67bd79",
    "tranh": "6453fa100c7467",
    "hay_gap": "4c870a6d2303ff"
   },
   "7": {
    "chu_de": "ecc3bec36a2252",
    "y_nghia": "516688fa38354c",
-   "nen": "61657efabe5ea8",
+   "nen": "61657efab21b1b",
    "tranh": "65641fb9b3cb8b",
    "hay_gap": "241c039dea5736"
   },
   "8": {
    "chu_de": "70b2f96eefff2b",
    "y_nghia": "fe50e260967df2",
-   "nen": "a0cadea7027e35",
+   "nen": "a0cadea756e708",
    "tranh": "8dffe7b0b4c634",
    "hay_gap": "ff8f94b77b8920"
   },
   "9": {
    "chu_de": "f4c94543d14f85",
    "y_nghia": "501457a716c13e",
-   "nen": "49945ffc359cbb",
+   "nen": "49945ffce3168d",
    "tranh": "47d704f0e82144",
    "hay_gap": "e45f45be091abb"
   }
@@ -683,7 +683,7 @@
    "hop_de": [
     "b0f436b1281e32",
     "f74b0a0d69a45b",
-    "1b0a0333c5347a"
+    "1b0a033362816c"
    ]
   },
   "7": {
@@ -697,9 +697,9 @@
   "8": {
    "nhan": "5e4a39ffa08a87",
    "hop_de": [
-    "7893a861f818af",
+    "7893a861b7a8ee",
     "aefb18106ea136",
-    "8c3d1e4935e5b7"
+    "8c3d1e495951a0"
    ]
   },
   "9": {

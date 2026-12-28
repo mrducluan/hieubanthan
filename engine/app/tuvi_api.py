@@ -397,6 +397,12 @@ def _phu(s: dict) -> dict:
     return {**_sao(s), "loai": s["type"]}
 
 
+def _ds_doc(s: dict, nam_phai: str | None) -> str | None:
+    """Độ sáng dùng để ĐỌC lời: bảng Nam phái; bản Hoa / Hàn đọc theo bảng phái Trung (cùng bảng với lá số vẽ)."""
+    b = s.get("brightness")
+    return ({"Hạn": "Hãm", "Lợi": "Bình", "Bất": "Bình"}.get(b, b) or nam_phai) if ngon_ngu.do_sang_trung() else nam_phai
+
+
 def _giai_nghia_sao(ten: str, do_sang: str | None, cung: str) -> dict | None:
     """Lời đời thường cho thẻ chi tiết cung: điều thường thấy ở bạn + một việc nên làm, theo sao × cung × sáng/hãm
     (Nam phái); tên sao, độ sáng, tính chất sao ở `can_cu` (rà chung chung đợt 2)."""
@@ -516,7 +522,8 @@ def api_an_sao(inp: TuanTrietInput) -> dict:
             "la_menh": p["name"] == "Mệnh", "la_than": p["isBodyPalace"],
             "la_lai_nhan": p["isOriginalPalace"],
             "chinh_tinh": [{**_sao(x), "do_sang_nam_phai": (ds := tuvi_do_sang_vn.do_sang(x["name"], p["earthlyBranch"])),
-                            "giai_nghia": _giai_nghia_sao(x["name"], ds, p["name"]),
+                            "giai_nghia": _giai_nghia_sao(x["name"], _ds_doc(x, ds), p["name"]),
+                            **({"do_sang_doc": _ds_doc(x, ds)} if ngon_ngu.do_sang_trung() else {}),
                             "trang_sao_cung": _trang_sao_cung().get((x["name"], p["name"]))}
                            for x in p["majorStars"]],
             "phu_tinh": [{**_phu(x), "do_sang_nam_phai": tuvi_do_sang_vn.do_sang_phu(x["name"], p["earthlyBranch"])}

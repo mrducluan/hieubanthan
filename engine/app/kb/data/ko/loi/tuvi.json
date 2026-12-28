@@ -51,7 +51,7 @@
  "tuvi_ls.ln.phai.dia_chi_thang.ten": "달의 지지로",
  "tuvi_ls.ln.phai.dia_chi_thang.cach_tinh": "그달의 지지가 있는 궁이 월궁이에요. 1월은 인궁, 2월은 묘궁 순서예요. 같은 해라면 누구의 명반이든 자리가 같고, 궁 안의 별만 달라요.",
  "tuvi_ls.ln.phai.dia_chi_thang.nguon": "대만 자미두수 프로그램의 '流月地支' 옵션",
- "tuvi_ls.the.vi_tri": "{cung}의 {sao}, 밝기 {do_sang}(베트남 학파 기준)",
+ "tuvi_ls.the.vi_tri": "{cung}의 {sao}, 밝기 {do_sang}",
  "tuvi_ls.the.vi_tri_muon": "{muon_tu}의 {sao}(밝기 {do_sang})(이/가) {cung}(을/를) 비춤. 주성이 없어 빌려 봄",
  "tuvi_ls.the.chua_ro_do_sang": "밝기 정보 없음",
  "tuvi_ls.the.net_chung": "{sao}의 기본 성질({han}, 오행 {hanh}): {tinh_chat}",

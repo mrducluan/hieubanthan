@@ -21,7 +21,9 @@ test("bộ quét tìm đúng mọi chuỗi giá trị của từng file KB (so v
     const t = readFileSync(path.join(THU_MUC, f), "utf8");
     const quet = chiMucChuoi(t), that = chuoiThat(JSON.parse(t));
     expect(quet.size, f).toBe(that.size);
-    for (const [k, v] of that) expect(quet.get(k)?.giaTri, `${f} ${k}`).toBe(v);
+    // So hết mọi chuỗi rồi kiểm MỘT lần: gọi expect() cho từng chuỗi (hơn 100.000 chuỗi) làm riêng test này mất 5–19 phút.
+    const lech = [...that].filter(([k, v]) => quet.get(k)?.giaTri !== v).map(([k]) => `${f} ${k}`);
+    expect(lech.slice(0, 5)).toEqual([]);
   }
 });
 

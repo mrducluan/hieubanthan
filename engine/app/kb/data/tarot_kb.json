@@ -10731,6 +10731,11 @@
     "dieu_kien": "Có điều kiện",
     "cho": "Chưa nên vội"
    },
+   "tieu_de_thoi_diem": {
+    "tien": "Nhịp đang mở",
+    "dieu_kien": "Chưa chín hẳn",
+    "cho": "Chưa phải lúc"
+   },
    "tieu_de_ket_qua": {
     "tien": "Nghiêng về thuận",
     "dieu_kien": "Còn tuỳ cách làm",
@@ -10812,7 +10817,7 @@
    },
    "hai_duong": {
     "tien": {
-     "tieu_de": "Đường thay đổi có nhiều lá đỡ hơn",
+     "tieu_de": "Đường B có nhiều lá đỡ hơn",
      "loi": "Đặt hai đường cạnh nhau, đường B có nhiều lá đỡ hơn với {viec} — nhưng đọc kỹ 'Điều bạn chưa thấy' trước khi bước."
     },
     "dieu_kien": {
@@ -10820,8 +10825,8 @@
      "loi": "Đặt hai đường cạnh nhau, chúng gần ngang nhau với {viec} — điều quyết định nằm ở lá 'Điều bạn chưa thấy' và cách bạn làm, không ở việc chọn đường nào."
     },
     "cho": {
-     "tieu_de": "Đường giữ như cũ có nhiều lá đỡ hơn",
-     "loi": "Đặt hai đường cạnh nhau, đường A có nhiều lá đỡ hơn với {viec} — nếu vẫn muốn đổi, làm rõ 'Điều bạn chưa thấy' trước."
+     "tieu_de": "Đường A có nhiều lá đỡ hơn",
+     "loi": "Đặt hai đường cạnh nhau, đường A có nhiều lá đỡ hơn với {viec} — nếu vẫn nghiêng về đường B, làm rõ 'Điều bạn chưa thấy' trước."
     }
    },
    "tua": "Dựa vào đây: {tu_khoa}. Câu nên tự hỏi: {hoi}",
@@ -14570,6 +14575,11 @@
    "Ngủ đủ và đều giờ 7 ngày liền.",
    "Đi khám định kỳ nếu đã lâu chưa khám.",
    "Bớt một việc ra khỏi lịch tuần này. Lá bài không thay lời bác sĩ."
+  ],
+  "_lua_chon": [
+   "Kẻ hai cột: một năm nữa mỗi đường cho bạn điều gì, lấy đi điều gì.",
+   "Hỏi một người đã đi từng đường: điều gì khác với điều họ tưởng lúc đầu.",
+   "Dành một ngày sống như đã chọn đường A, hôm sau như đã chọn đường B; để ý ngày nào bạn thấy nhẹ người hơn."
   ],
   "_linh_vuc": {
    "cong_viec": [

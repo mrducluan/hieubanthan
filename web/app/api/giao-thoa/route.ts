@@ -6,7 +6,7 @@ import { z } from "zod";
 import { themHocLuanGiai } from "@/lib/hoc-tuvi";
 import { dauNguoiGoi, goiEngineDaKiem } from "@/lib/proxy";
 import { layCauHinh } from "@/lib/cau-hinh";
-import { MA_DOI_SONG } from "@/lib/kiem-chung";
+import { MA_DOI_SONG, MA_NGON_NGU_PHIEU } from "@/lib/kiem-chung";
 
 const Input = z.object({
   phieu: z.array(z.object({
@@ -14,7 +14,7 @@ const Input = z.object({
     ket_qua: z.enum(["dung", "chua_dung"]),
   }).strict()).max(200),
   // Ý7: nhận cả biến thể thị trường ("en-us") — engine chọn bản phủ, phiếu / lời theo đúng biến thể.
-  ngon_ngu: z.string().regex(/^(vi|en(-[a-z]{2})?)$/).default("vi"),
+  ngon_ngu: z.string().regex(MA_NGON_NGU_PHIEU).default("vi"),
 }).strict();
 
 export async function POST(req: Request): Promise<NextResponse> {

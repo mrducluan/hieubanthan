@@ -1,0 +1,20 @@
+{
+ "_trang_thai": "bien_tap",
+ "loai_goc": {
+  "trung_hop": {
+   "ten": "合相 (0°)"
+  },
+  "luc_hop": {
+   "ten": "六分相 (60°)"
+  },
+  "vuong_goc": {
+   "ten": "四分相 (90°)"
+  },
+  "tam_hop": {
+   "ten": "三分相 (120°)"
+  },
+  "doi_xung": {
+   "ten": "對分相 (180°)"
+  }
+ }
+}

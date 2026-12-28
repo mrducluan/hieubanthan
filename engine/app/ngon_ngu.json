@@ -3,13 +3,13 @@
   "mac_dinh": "vi",
   "ngon_ngu": {
     "vi": {
-      "ten": "Tiếng Việt", "html": "vi", "mo": true,
+      "ten": "Tiếng Việt", "mao_tu": false, "html": "vi", "mo": true,
       "noi": [", ", " và "], "noi_ve": "; ", "thap_phan": ",", "nghin": ".", "thang": null, "thang_dai": null,
       "ngay_thang": "{d}/{m}", "ngay": "{d}/{m}/{y}", "thang_nam": "{m}/{y}", "thang_nam_ngan": "T{m}/{y}", "hai_so": true,
       "thang_nam_dai": "tháng {m}/{y}", "khoang_thang": "T{m}–T{m2}/{y}"
     },
     "en": {
-      "ten": "English", "html": "en", "mo": true,
+      "ten": "English", "mao_tu": true, "html": "en", "mo": true,
       "noi": [", ", " and "], "noi_ve": " and ", "thap_phan": ".", "nghin": ",",
       "thang": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       "thang_dai": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -17,21 +17,21 @@
       "thang_nam_dai": "{thang} {y}", "khoang_thang": "{thang}–{thang2} {y}"
     },
     "zh-hant": {
-      "ten": "繁體中文", "tap_quan": "khac", "gio_lich": 8, "html": "zh-Hant", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
-      "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
+      "ten": "繁體中文", "mao_tu": false, "thu_tu_lop": ["tuvi", "battu", "con_giap", "ngay_dep", "phong_thuy", "thanso"], "tap_quan": "khac", "do_sang": "trung", "mon_chua_co": ["/v1/nhan-tuong/"], "gio_lich": 8, "html": "zh-Hant", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa", "/v1/tarot/", "/v1/thoi-gian-toi"],
+      "noi": ["、", "和"], "ke": "、", "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
       "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月",
       "am": {"mau": "{nhuan}{thang}{ngay}", "tien_to": "農曆", "nhuan": "閏", "thang": ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"], "ngay": ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"]}
     },
     "zh-hans": {
-      "ten": "简体中文", "tap_quan": "khac", "gio_lich": 8, "html": "zh-Hans", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
-      "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
+      "ten": "简体中文", "mao_tu": false, "thu_tu_lop": ["tuvi", "battu", "con_giap", "ngay_dep", "phong_thuy", "thanso"], "tap_quan": "khac", "do_sang": "trung", "mon_chua_co": ["/v1/nhan-tuong/"], "gio_lich": 8, "html": "zh-Hans", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa", "/v1/tarot/", "/v1/thoi-gian-toi"],
+      "noi": ["、", "和"], "ke": "、", "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
       "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月",
       "am": {"mau": "{nhuan}{thang}{ngay}", "tien_to": "农历", "nhuan": "闰", "thang": ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"], "ngay": ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"]}
     },
     "ko": {
-      "ten": "한국어", "tap_quan": "khac", "gio_lich": 9, "html": "ko", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
+      "ten": "한국어", "mao_tu": false, "thu_tu_lop": ["battu", "tuvi", "con_giap", "ngay_dep", "phong_thuy", "thanso"], "tap_quan": "khac", "do_sang": "trung", "mon_chua_co": ["/v1/nhan-tuong/"], "tuc_giu": ["tam_tai"], "gio_lich": 9, "html": "ko", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa", "/v1/tarot/", "/v1/thoi-gian-toi"],
       "noi": ["·", "·"], "noi_ve": "; ", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}월 {d}일", "ngay": "{y}년 {m}월 {d}일", "thang_nam": "{y}년 {m}월", "thang_nam_ngan": "{y}년 {m}월",
       "thang_nam_dai": "{y}년 {m}월", "khoang_thang": "{y}년 {m}–{m2}월",

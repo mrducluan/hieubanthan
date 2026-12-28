@@ -1,0 +1,22 @@
+{
+ "_trang_thai": "bien_tap",
+ "tarot.lap.thuong": "{n}번 뽑아서 같은 카드가 {k}번 나오는 건 흔한 일이에요. 똑같이 뽑은 사람의 절반 이상이 겪어요. 징조로 보지 말고, 다시 돌아볼 질문으로 삼아 보세요.",
+ "tarot.lap.vua": "{n}번 뽑아서 같은 카드가 {k}번 나오는 일은, 똑같이 뽑은 사람 10명 중 {m}명쯤 겪어요. 아주 드물지는 않지만 잠깐 멈춰 볼 만해요.",
+ "tarot.lap.hiem": "{n}번 뽑아서 같은 카드가 {k}번 나오는 건 드문 편이에요. 똑같이 뽑은 사람 {so}명 중 1명꼴이에요. 그래도 우연이지 징조는 아니에요. 다만 자세히 들여다볼 만해요.",
+ "tarot.lap.nguoc": "역방향",
+ "tarot.lap.xuoi": "정방향",
+ "tarot.lap.cung_chieu": "{n}번 모두 {chieu}으로 나왔어요.",
+ "tarot.lap.doi_chieu": "지난번에는 {cu}, 가장 최근에는 {moi}으로 나왔어요.",
+ "tarot.lap.hai_chieu": "정방향 {x}번, 역방향 {y}번 나왔고, 최근 두 번은 모두 {chieu}이었어요.",
+ "tarot.lap.cung_vi_tri": "나올 때마다 ‘{ten}’ 자리였어요. 내 이야기에서 늘 같은 역할을 맡은 셈이에요.",
+ "tarot.lap.cung_chuyen": "나올 때마다 {ten}에 대해 묻고 있었어요. 아직 마무리되지 않은 일일 수 있어요.",
+ "tarot.lap.khac_chuyen": "{a} 때도, {b} 때도 나왔어요. 두 이야기에 공통점이 있을까요?",
+ "tarot.lap.ten_an_chinh": "메이저 아르카나",
+ "tarot.lap.y_an_chinh": "메이저 아르카나는 일상의 한 가지 일보다 더 큰 구간을 이야기해요.",
+ "tarot.lap.ten_bo": "{ten}",
+ "tarot.lap.ten_so": "숫자 {so} 카드",
+ "tarot.lap.y_so": "이 숫자가 말하는 것: {y}.",
+ "tarot.lap.dem": "뽑은 카드 {tong}장 중 {so}장이에요. 보통은 {thuong}장 정도 나와요.",
+ "tarot.lap.cach_tinh": "스프레드를 펼칠 때마다 78장을 처음부터 다시 섞으니, 카드마다 나올 가능성은 늘 같아요. 수트나 숫자는 우연이라기에는 훨씬 많이 나왔을 때만 알려 드려요. 오늘의 카드는 세지 않아요.",
+ "tarot.lap.cung_chieu_2": "두 번 다 {chieu}으로 나왔어요."
+}

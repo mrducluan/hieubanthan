@@ -1,6 +1,6 @@
 // UI-5 — bốn loại trang của bản dùng kho lời riêng (máy chủ): trang chủ, công cụ, cụm kiến thức, một mục kiến thức. Bố cục theo bản Việt / Anh;
 // chữ giao diện ở lib/ban/<bản>.ts, lời ở engine (kb/data/ban_gon). Metadata + JSON-LD do từng trang khai.
-import { ArrowRight, BookOpen, CalendarDays, Compass, ListChecks, Sparkles, Sun, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, CalendarRange, Compass, ListChecks, Sparkles, Sun, Zap } from "lucide-react";
 import Lien from "@/components/khung/Lien";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
@@ -11,6 +11,7 @@ import { CongCuBan } from "@/components/ban/CongCuBan";
 import { FormTrangChu } from "@/components/ban/FormTrangChu";
 import { PhuThem } from "@/components/ban/PhuThem";
 import { SoSanhBan } from "@/components/ban/SoSanhBan";
+import type { NamChon } from "@/components/ban/BaiThat";
 import type { BanGoc, ChuCongCu, HoiDap, NoiSinh, TuDien } from "@/lib/ban/kieu";
 
 type MucLuc = { cum: Record<string, MucKho[]>; noi_sinh: NoiSinh[] };
@@ -45,7 +46,7 @@ export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucL
       <section aria-labelledby="cac-mon"><TieuDeMuc id="cac-mon" nho={t.mon.nho} lon={t.mon.lon} mo_ta={t.mon.moTa} />
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">{t.mon.the.map((m) => (
           <Lien key={m.href} href={m.href} hrefLang={m.en ? "en" : undefined} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
-            {m.kieu === "lich" ? <span className="grid h-14 place-items-center self-start sm:h-16"><CalendarDays className="size-11 text-gold sm:size-12" strokeWidth={1.3} aria-hidden /></span>
+            {m.kieu === "lich" || m.kieu === "nam" ? <span className="grid h-14 place-items-center self-start sm:h-16">{m.kieu === "nam" ? <CalendarRange className="size-11 text-gold sm:size-12" strokeWidth={1.3} aria-hidden /> : <CalendarDays className="size-11 text-gold sm:size-12" strokeWidth={1.3} aria-hidden />}</span>
               : <HinhMang kieu={m.kieu as KieuMang} className="h-14 origin-left self-start transition-transform duration-300 group-hover:scale-105 sm:h-16" />}
             <p className="mt-3 font-serif text-lg sm:mt-4 sm:text-xl">{m.ten}{m.en && <span className="ml-1.5 whitespace-nowrap rounded-full border border-line px-1.5 py-px align-middle font-sans text-[0.7rem] text-fg-muted">{t.mon.nhanEn}</span>}</p>
             <p className="mt-1 text-sm text-fg-muted">{m.mo}</p>
@@ -64,14 +65,14 @@ export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucL
   );
 }
 
-export function TrangCongCuBan({ td, goc, cc, ml }: { td: TuDien; goc: BanGoc; cc: ChuCongCu; ml: MucLuc }) {
-  const laTv = cc.mon === "tu-vi";
+export function TrangCongCuBan({ td, goc, cc, ml, nam }: { td: TuDien; goc: BanGoc; cc: ChuCongCu; ml: MucLuc; /** Vận năm tới: các năm chọn được (engine). */ nam?: NamChon }) {
+  const laTv = cc.mon === "tu-vi", tg = cc.mon === "thoi-gian";
   return (
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }]} />
-        <DauTrang Icon={laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} hinh={cc.mon} alt={cc.altHinh} />
-        <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} noiSinh={ml.noi_sinh} /></PhuThem>
+        <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
+        <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} noiSinh={ml.noi_sinh} nam={nam} /></PhuThem>
       </div>
       {cc.cum.map((k) => <section key={k}><TieuDeMuc nho={td.trangChu.cum.nho} lon={goc.cum[k]!.ten} mo_ta={goc.cum[k]!.dan} /><LuoiMuc goc={goc} cum={k} ds={ml.cum[k]!} /></section>)}
       <GioiThieuBan g={cc.gioiThieu} />
@@ -94,7 +95,7 @@ export function TrangCumBan({ td, goc, cc, cum, h1, ds }: { td: TuDien; goc: Ban
     <div className="space-y-12">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }, { ten: c.ten, duong: c.duong }]} />
-        <DauTrang Icon={BookOpen} nhan={`${cc.ten} · ${c.ten}`} h1={h1} loiDan={c.dan} hinh={cc.mon} alt={cc.altHinh} />
+        <DauTrang Icon={BookOpen} nhan={`${cc.ten} · ${c.ten}`} h1={h1} loiDan={c.dan} hinh={cc.mon as KieuMang} alt={cc.altHinh} />
         <LuoiMuc goc={goc} cum={cum} ds={ds} />
       </div>
       <MoiMo td={td} cc={cc} />

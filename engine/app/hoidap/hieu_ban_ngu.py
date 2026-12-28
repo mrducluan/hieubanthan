@@ -164,7 +164,7 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     tk = next((ma for ma, _ in khos[0]["an_toan"] if ma in trung), None)          # đúng thứ tự nặng → nhẹ
     k, x = next(((k, x) for k, x in sach if _y(k, x)), sach[0])
     moc = next((m for k_ in khos if (m := _moc(k_, s, hom_nay))), None)
-    y, phan_at, gan = so_mau.cham(cau, nn, tk or _y(k, x) or ("van_nam" if moc else None), _AN_TOAN)
+    y, phan_at, gan = so_mau.cham(cau, nn, tk or _y(k, x) or ("van_nam" if moc else None), _AN_TOAN, "tarot" if mang == "tarot" else None)
     if y == "benh" and "benh_nguoi_than" in trung:
         y = "benh_nguoi_than"                                       # câu nêu rõ người thân: không trả lời như hỏi bệnh của chính mình
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):

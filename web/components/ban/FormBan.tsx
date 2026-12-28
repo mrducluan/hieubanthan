@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import Lien from "@/components/khung/Lien";
 import type { ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
 import type { VaoSinh } from "@/lib/ban/cho";
+import { postJson } from "@/lib/goi-api";
 import { cn } from "@/lib/utils";
 
 const O = "min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base";
@@ -17,17 +18,24 @@ export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
   /** Trả câu báo lỗi, hoặc null khi xong. */ khiGui: (v: VaoSinh, mon?: MaMon) => Promise<string | null>;
 }) {
   const id = useId();
-  const [v, setV] = useState({ y: "", m: "", d: "", h: "", p: "0", gt: "", noi: noiSinh[0]?.ma ?? "", chinh: true, mon: mon[0]?.mon });
+  const [v, setV] = useState({ y: "", m: "", d: "", h: "", p: "0", gt: "", noi: noiSinh[0]?.ma ?? "", chinh: true, lich: "duong" as "duong" | "am" | "nhuan", mon: mon[0]?.mon });
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const dat = (o: Partial<typeof v>) => setV((c) => ({ ...c, ...o }));
 
   async function gui(e: FormEvent) {
     e.preventDefault();
-    const [y, m, d] = [Number(v.y), Number(v.m), Number(v.d)], that = new Date(Date.UTC(y, m - 1, d));
-    if (!y || y < 1920 || that.getUTCMonth() !== m - 1 || that.getUTCDate() !== d) return setLoi(chu.loiNgay);
+    let [y, m, d] = [Number(v.y), Number(v.m), Number(v.d)];
+    const that = new Date(Date.UTC(y, m - 1, d)), am = v.lich !== "duong";
+    if (!y || y < 1920 || !m || !d || (am ? d > 30 : that.getUTCMonth() !== m - 1 || that.getUTCDate() !== d)) return setLoi(chu.loiNgay);
     if (v.h === "" || !v.gt) return setLoi(chu.loiThieu);
     setDang(true); setLoi(null);
+    if (am) {                         // ngày âm: máy tính đổi sang dương, web không tự đổi
+      const k = await postJson<{ duong: { ngay: number; thang: number; nam: number } }>("/api/lich/doi", { chieu: "am_sang_duong", ngay: d, thang: m, nam: y, nhuan: v.lich === "nhuan", lich: chu.lichAm })
+        .then((r) => r.duong, () => null);
+      if (!k) { setDang(false); return setLoi(chu.lich.loi); }
+      ({ nam: y, thang: m, ngay: d } = k);
+    }
     setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, gio_sinh: `${hai(v.h)}:${hai(v.p)}`, gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.noi, ...(chu.chinhGio ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
     setDang(false);
   }
@@ -43,6 +51,9 @@ export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
           </fieldset>
         )}
         <fieldset><legend className={nhan}>{chu.ngay}</legend>
+          <div className="mb-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={chu.lich.nhan}>{([["duong", chu.lich.duong], ["am", chu.lich.am], ["nhuan", chu.lich.nhuan]] as const).map(([k, t]) => (
+            <label key={k} className={cn("flex min-h-10 cursor-pointer items-center justify-center rounded-xl border px-1 text-center text-sm", v.lich === k ? "border-jade bg-jade/10 font-semibold" : "border-line bg-surface")}>
+              <input type="radio" name={`${id}-lich`} value={k} checked={v.lich === k} onChange={() => dat({ lich: k })} className="sr-only" />{t}</label>))}</div>
           <div className="grid grid-cols-3 gap-2">
             <input aria-label={chu.nam} inputMode="numeric" maxLength={4} placeholder={chu.namGoiY} className={O} value={v.y} onChange={(e) => dat({ y: e.target.value.replace(/\D/g, "") })} />
             <select aria-label={chu.thang} className={O} value={v.m} onChange={(e) => dat({ m: e.target.value })}><option value="">{chu.thang}</option>{so(1, 12).map((n) => <option key={n} value={n}>{x(chu.thangX, n)}</option>)}</select>

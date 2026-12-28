@@ -125,6 +125,9 @@ def _hop(h: dict, khoa: tuple) -> dict | None:
     if isinstance(h.get("lop"), list):            # hộp tháng của Thời gian tới: hàng cách xem
         h = {**h, "lop": [x for x in ({**x, **{k: cau(x[k]) for k in ("loi", "tieu") if isinstance(x.get(k), str)}} for x in h["lop"])
                           if x.get("loi") or x.get("tieu")]}
+        for x in h["lop"]:                        # hàng lá số có mức mà lời việc làm vừa bị bỏ: thay bằng lời nhịp sống theo mức
+            if x.get("muc") and not x.get("loi"):
+                x["loi"] = _kb()["thang_chung"].get(x["muc"], "")
     ra = {**h, "tieu_de": td, **{k: cau(h[k]) for k in _TRUONG if isinstance(h.get(k), str)}}
     if isinstance(h.get("cau_tu_soi"), str) and con_viec(thay(h["cau_tu_soi"])):
         ra["cau_tu_soi"] = _kb()["tu_soi_chung"]

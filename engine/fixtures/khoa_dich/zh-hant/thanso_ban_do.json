@@ -1,0 +1,94 @@
+{
+ "thang_hop": {
+  "5": {
+   "hop_de": [
+    "e2bfe278c4b7e6",
+    "c6317d38992ee8",
+    "38a0ce3a312079"
+   ],
+   "nhan": "59670a013055a0"
+  },
+  "1": {
+   "hop_de": [
+    "72ee07e68a5d63",
+    "fa8a67065e2e16",
+    "88c5a86922c2ab"
+   ],
+   "nhan": "9cb1c8d5cc147e"
+  },
+  "3": {
+   "hop_de": [
+    "67691245e00fdd",
+    "a523e9e9ef9e03",
+    "f2e2e8a6687bcd"
+   ],
+   "nhan": "cc23066b68db4f"
+  },
+  "2": {
+   "hop_de": [
+    "6f4dcc27dec16b",
+    "0321747bef5120",
+    "5bc9a887bb22fd"
+   ],
+   "nhan": "ba97e64354af4e"
+  },
+  "7": {
+   "hop_de": [
+    "d55e7a3182ff2f",
+    "ba96c9b53c6ed6",
+    "faf7118f92d0f9"
+   ],
+   "nhan": "c8080848cfdf00"
+  },
+  "4": {
+   "hop_de": [
+    "c49ffd0d7f35fd",
+    "37c932ef74f95d",
+    "e6e0f1d066160c"
+   ],
+   "nhan": "d5c20759ab31a0"
+  },
+  "6": {
+   "nhan": "ac49e6e61cd94d",
+   "hop_de": [
+    "b305c98f03b95c",
+    "093991f5e23058",
+    "bdfb017db2c9fb"
+   ]
+  },
+  "8": {
+   "nhan": "4491031444203e",
+   "hop_de": [
+    "6760cae696347a",
+    "d2aee7dba5d77e",
+    "aebd829d9b27a6"
+   ]
+  },
+  "9": {
+   "nhan": "c25cd70f3615b0",
+   "hop_de": [
+    "a30d39182137d5",
+    "7e209f628b2655",
+    "069e01ce19fa14"
+   ]
+  }
+ },
+ "nhom_viec": {
+  "khoi_su": "0c5f81978a5d63",
+  "doi_viec": "b0a1e96b58ff8f",
+  "quan_he": "425836afe150c4",
+  "tien_bac": "1cc8c5f5a112d7",
+  "khep_lai": "6607b338c8cc0f"
+ },
+ "nam_doc_thang": {
+  "1": "ca11fba2fd46bb",
+  "2": "a6be76d4b0309a",
+  "3": "f8471c675cf18b",
+  "4": "e5cdfaddd4bb17",
+  "5": "5f54e0e933f952",
+  "6": "213591435b6aca",
+  "7": "43c743cb1779bb",
+  "8": "7f1cf22b59ccc7",
+  "9": "2d8ac0f2c9a113"
+ }
+}

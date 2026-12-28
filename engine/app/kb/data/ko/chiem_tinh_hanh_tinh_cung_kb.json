@@ -1,0 +1,90 @@
+{
+ "_trang_thai": "bien_tap",
+ "cung_hoang_dao": {
+  "bach_duong": {
+   "ten": "양자리"
+  },
+  "kim_nguu": {
+   "ten": "황소자리"
+  },
+  "song_tu": {
+   "ten": "쌍둥이자리"
+  },
+  "cu_giai": {
+   "ten": "게자리"
+  },
+  "su_tu": {
+   "ten": "사자자리"
+  },
+  "xu_nu": {
+   "ten": "처녀자리"
+  },
+  "thien_binh": {
+   "ten": "천칭자리"
+  },
+  "bo_cap": {
+   "ten": "전갈자리"
+  },
+  "nhan_ma": {
+   "ten": "사수자리"
+  },
+  "ma_ket": {
+   "ten": "염소자리"
+  },
+  "bao_binh": {
+   "ten": "물병자리"
+  },
+  "song_ngu": {
+   "ten": "물고기자리"
+  }
+ },
+ "hanh_tinh": {
+  "mat_troi": {
+   "ten": "태양"
+  },
+  "mat_trang": {
+   "ten": "달"
+  },
+  "thuy_tinh": {
+   "ten": "수성"
+  },
+  "kim_tinh": {
+   "ten": "금성"
+  },
+  "hoa_tinh": {
+   "ten": "화성"
+  },
+  "moc_tinh": {
+   "ten": "목성"
+  },
+  "tho_tinh": {
+   "ten": "토성"
+  },
+  "thien_vuong": {
+   "ten": "천왕성"
+  },
+  "hai_vuong": {
+   "ten": "해왕성"
+  },
+  "diem_vuong": {
+   "ten": "명왕성"
+  },
+  "la_hau": {
+   "ten": "북교점(라후)"
+  },
+  "ke_do": {
+   "ten": "남교점(케투)"
+  },
+  "chiron": {
+   "ten": "키론"
+  }
+ },
+ "loi": {
+  "ten_asc": "상승점",
+  "ten_mc": "중천",
+  "tuoi_chua_du": "자세한 출생 차트와 운의 흐름은 만 {tuoi}세 이상만 볼 수 있어요.",
+  "mat_trang_doi_cung": "태어난 시각을 몰라서 달자리가 하나로 정해지지 않아요. 이날 달은 {c0}에서 {c1}(으로/로) 넘어가요({d0}° → {d1}°). 시각을 안다면 넣어 주세요. 달자리와 12하우스를 확정할 수 있어요.",
+  "mat_trang_mot_cung": "태어난 시각을 몰라도 이날 24시간 내내 달은 {c0}에 있어요({d0}° → {d1}°).",
+  "phuong_phap_lich": "행성 위치는 천문 계산으로 구하고 오차는 0.25각분보다 작아요. 날짜, 시각, 장소가 같으면 언제나 같은 차트가 나와요. 개인 정보는 저장하지 않아요."
+ }
+}

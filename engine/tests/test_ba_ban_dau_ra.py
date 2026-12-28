@@ -78,3 +78,39 @@ def test_lich_va_hoi_dap_sach_chu(nn):
             than = {"la_so": la, "cau_hoi": c}
             soat(f"/v1/{m}/hoi «{c}»", C.post(f"/v1/{m}/hoi", json=than, headers=h), than)
     assert not loi, "\n".join(f"{v} {k}" for k, v in list(loi.items())[:40])
+
+
+CAU_TAROT = {"ko": ["이직해도 될까요?", "그 사람이 저를 어떻게 생각할까요?", "언제쯤 좋은 일이 생길까요?", "A 회사와 B 회사 중 어디가 나을까요?"],
+             "zh-hant": ["我該換工作嗎？", "他對我是什麼感覺？", "什麼時候會有好消息？", "留在台北還是回老家好？"],
+             "zh-hans": ["我该换工作吗？", "他对我是什么感觉？", "什么时候会有好消息？", "留在吉隆坡还是回老家好？"]}
+
+
+@pytest.mark.parametrize("nn", list(NOI))
+def test_thoi_gian_toi_va_tarot_sach_chu(nn):
+    """BA-3: Thời gian tới (bài đọc, việc định làm, 90 ngày) và Tarot (bộ bài, bài đọc, hỏi đáp, lá ngày) ở ba bản."""
+    r, h, loi = random.Random(23), {"x-ngon-ngu": nn}, {}
+
+    def goi(duong, than=None):
+        k = C.post(duong, json=than, headers=h) if than is not None else C.get(duong, headers=h)
+        assert k.status_code == 200, (duong, k.text[:300])
+        for e in loi_en(k.json(), than or {}) + _anh(k.json())[:8]:
+            loi.setdefault(re.sub(r"\[\d+\]", "[]", e), duong)
+        return k.json()
+
+    for i in range(SO_LA):
+        la = {**_la(r, i), "mui_gio": NOI[nn], "lich": "trung"}
+        ngay = {"ngay_sinh": la["birth_date"], "gioi_tinh": la["gender"], "ngay_xem": f"2026-{r.choice((3, 7, 12))}-20".replace("-3-", "-03-").replace("-7-", "-07-")}
+        for nam in (2026, 2027):
+            goi("/v1/thoi-gian-toi", {**ngay, "la_so": la, "nam": nam})
+        goi("/v1/thoi-gian-toi", ngay)
+        goi("/v1/thoi-gian-toi/90-ngay", {**ngay, "la_so": la})
+        for v in goi("/v1/thoi-gian-toi/ke-hoach")["viec"]:
+            goi("/v1/thoi-gian-toi/ke-hoach", {**ngay, "la_so": la, "ke_hoach": v["ma"]})
+        goi("/v1/tarot/la-ngay", {"ngay_sinh": la["birth_date"], "ngay": ngay["ngay_xem"]})
+    bo = goi("/v1/tarot/bo-bai")
+    cac_la = list(bo["la"])
+    for ma_tb, tb in bo["trai_bai"].items():
+        for cau in (None, *CAU_TAROT[nn]):
+            la_rut = [{"id": x, "nguoc": r.random() < 0.4} for x in r.sample(cac_la, len(tb["vi_tri"]))]
+            goi("/v1/tarot/doc-bai", {"trai_bai": ma_tb, "la": la_rut, "ngay_xem": "2026-12-28", **({"cau_hoi": cau} if cau else {})})
+    assert not loi, f"{len(loi)}\n" + "\n".join(f"{v} {k}" for k, v in list(loi.items())[:60])

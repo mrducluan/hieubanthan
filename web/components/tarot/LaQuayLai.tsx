@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button";
 import { useDuong } from "@/components/khung/NgonNgu";
 import { MatTruoc } from "./LaBai";
 import { slug } from "./LaNgay";
+import { D } from "@/components/khung/cau";
 import { useChuTarot } from "./chu-tarot";
 import { postJson } from "@/lib/goi-api";
+import { localeCua } from "@/lib/dinh-dang";
 import { ghi } from "@/lib/do-luong";
 import type { HoSo } from "@/lib/hoso";
 import { SO_LA, type LaGon } from "@/lib/tarot-chung";
@@ -26,7 +28,7 @@ interface KetQua {
 }
 
 export function LaQuayLai({ ds, hoSo, xinMo = 0 }: { ds: TraiBaiDaLuu[]; hoSo: HoSo | null | undefined; /** tăng lên = nơi khác trên trang xin mở */ xinMo?: number }) {
-  const { c, en, la: chuLa } = useChuTarot();
+  const { c, en, ma, ban, la: chuLa } = useChuTarot();
   const d = useDuong();
   const lan = useMemo(() => lanHopLe(ds, SO_LA), [ds]);
   const trung = useMemo(() => laTrung(lan).length, [lan]);
@@ -52,7 +54,7 @@ export function LaQuayLai({ ds, hoSo, xinMo = 0 }: { ds: TraiBaiDaLuu[]; hoSo: H
   // Dưới ba lần rút mà chưa có lá trùng thì chưa có gì để nói.
   if (lan.length < 2 || (!trung && lan.length < 3)) return null;
   const x = kq?.khoa === khoa ? kq.d : null;
-  const luc = (i: number) => (lan[i] ? new Date(lan[i]!.luc).toLocaleDateString(en ? "en-US" : "vi-VN", en ? { month: "short", day: "numeric" } : { day: "2-digit", month: "2-digit" }) : "");
+  const luc = (i: number) => (lan[i] ? new Date(lan[i]!.luc).toLocaleDateString(en ? localeCua(ma) : "vi-VN", en ? { month: "short", day: "numeric" } : { day: "2-digit", month: "2-digit" }) : "");
   return (
     <section aria-labelledby="la-quay-lai" className="glass scroll-mt-28 rounded-2xl p-5" data-testid="la-quay-lai" id="khoi-la-quay-lai">
       <h2 id="la-quay-lai" className="flex items-center gap-2 text-xl"><Repeat2 className="size-5 shrink-0 text-gold" aria-hidden /> {c("lap.tieu_de")}</h2>
@@ -78,24 +80,24 @@ export function LaQuayLai({ ds, hoSo, xinMo = 0 }: { ds: TraiBaiDaLuu[]; hoSo: H
                   <p className="mt-1 text-sm leading-relaxed text-fg">{l.nhan_xet.join(" ")}</p>
                   <ul className="mt-2 space-y-1 text-xs text-fg-muted">
                     {l.gap.map((g) => (
-                      <li key={g.lan} className="break-words"><b className="font-semibold text-fg">{luc(g.lan)}</b> · {g.vi_tri}{g.nguoc ? ` · ${c("lap.nguoc")}` : ""}{lan[g.lan]?.cau ? ` · “${lan[g.lan]!.cau}”` : ""}</li>
+                      <li key={g.lan} className="break-words"><b className="font-semibold text-fg">{luc(g.lan)}</b> · {g.vi_tri}{g.nguoc ? ` · ${c("lap.nguoc")}` : ""}{lan[g.lan]?.cau ? ` · ${D("“{0}”", lan[g.lan]!.cau)}` : ""}</li>
                     ))}
                   </ul>
                 </div>
               </div>
               {l.hai_chieu && (
                 <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-                  <div className="rounded-lg border border-line/60 px-3 py-2"><dt className="text-xs text-fg-faint">{c("lap.khi_xuoi")}</dt><dd className="text-fg">{l.hai_chieu.xuoi.join(", ")}</dd></div>
-                  <div className="rounded-lg border border-line/60 px-3 py-2"><dt className="text-xs text-fg-faint">{c("lap.khi_nguoc")}</dt><dd className="text-fg">{l.hai_chieu.nguoc.join(", ")}</dd></div>
+                  <div className="rounded-lg border border-line/60 px-3 py-2"><dt className="text-xs text-fg-faint">{c("lap.khi_xuoi")}</dt><dd className="text-fg">{l.hai_chieu.xuoi.join(D(", "))}</dd></div>
+                  <div className="rounded-lg border border-line/60 px-3 py-2"><dt className="text-xs text-fg-faint">{c("lap.khi_nguoc")}</dt><dd className="text-fg">{l.hai_chieu.nguoc.join(D(", "))}</dd></div>
                 </dl>
               )}
               <p className="mt-3 text-[0.95rem] leading-relaxed text-fg"><b className="text-gold">{c("lap.gan_nhat")}</b> {l.loi}</p>
               <p className="mt-2 text-sm text-fg"><b className="text-gold">{c("ynl.viec")}</b> {l.viec}</p>
               <p className="mt-2 text-sm italic text-fg-muted">{c("ynl.tu_hoi")} {l.cau_tu_soi}</p>
-              <p className="mt-2 text-sm"><Link href={d(`/tarot/la-bai/${slug(l.la.ten)}`)} className="inline-flex min-h-6 items-center text-gold underline-offset-4 hover:underline">{c("ynl.day_du", { ten: l.la.ten })}</Link></p>
+              {!ban && <p className="mt-2 text-sm"><Link href={d(`/tarot/la-bai/${slug(l.la.ten)}`)} className="inline-flex min-h-6 items-center text-gold underline-offset-4 hover:underline">{c("ynl.day_du", { ten: l.la.ten })}</Link></p>}
             </article>
           ))}
-          {x.con_lai.length > 0 && <p className="text-sm text-fg-muted">{c("lap.con_lai")} {x.con_lai.join(", ")}.</p>}
+          {x.con_lai.length > 0 && <p className="text-sm text-fg-muted">{c("lap.con_lai")} {x.con_lai.join(D(", "))}{D(".")}</p>}
           {x.nhom.length > 0 ? x.nhom.map((n) => (
             <div key={`${n.loai}-${n.ma}`} className="rounded-xl border border-line/60 bg-bg/40 p-4" data-testid="lap-nhom">
               <h3 className="text-base text-fg">{n.ten}</h3>

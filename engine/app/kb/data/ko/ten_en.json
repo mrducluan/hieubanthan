@@ -1,1304 +1,1333 @@
 {
-  "_trang_thai": "bien_tap",
-  "_ghi_chu": "UI-6 — tên hiển thị tiếng Hàn (đọc chữ Hán theo âm Hàn, có luật đầu từ).",
-  "tuvi": {
-    "chinh_tinh": {
-      "Tử Vi": {
-        "en": "자미",
-        "nghia": "자미"
-      },
-      "Thiên Cơ": {
-        "en": "천기",
-        "nghia": "천기"
-      },
-      "Thái Dương": {
-        "en": "태양",
-        "nghia": "태양"
-      },
-      "Vũ Khúc": {
-        "en": "무곡",
-        "nghia": "무곡"
-      },
-      "Thiên Đồng": {
-        "en": "천동",
-        "nghia": "천동"
-      },
-      "Liêm Trinh": {
-        "en": "염정",
-        "nghia": "염정"
-      },
-      "Thiên Phủ": {
-        "en": "천부",
-        "nghia": "천부"
-      },
-      "Thái Âm": {
-        "en": "태음",
-        "nghia": "태음"
-      },
-      "Tham Lang": {
-        "en": "탐랑",
-        "nghia": "탐랑"
-      },
-      "Cự Môn": {
-        "en": "거문",
-        "nghia": "거문"
-      },
-      "Thiên Tướng": {
-        "en": "천상",
-        "nghia": "천상"
-      },
-      "Thiên Lương": {
-        "en": "천량",
-        "nghia": "천량"
-      },
-      "Thất Sát": {
-        "en": "칠살",
-        "nghia": "칠살"
-      },
-      "Phá Quân": {
-        "en": "파군",
-        "nghia": "파군"
-      }
-    },
-    "phu_tinh": {
-      "Văn Xương": {
-        "en": "문창",
-        "nghia": "문창"
-      },
-      "Văn Khúc": {
-        "en": "문곡",
-        "nghia": "문곡"
-      },
-      "Tả Phù": {
-        "en": "좌보",
-        "nghia": "좌보"
-      },
-      "Hữu Bật": {
-        "en": "우필",
-        "nghia": "우필"
-      },
-      "Thiên Khôi": {
-        "en": "천괴",
-        "nghia": "천괴"
-      },
-      "Thiên Việt": {
-        "en": "천월",
-        "nghia": "천월"
-      },
-      "Lộc Tồn": {
-        "en": "녹존",
-        "nghia": "녹존"
-      },
-      "Thiên Mã": {
-        "en": "천마",
-        "nghia": "천마"
-      },
-      "Kình Dương": {
-        "en": "경양",
-        "nghia": "경양"
-      },
-      "Đà La": {
-        "en": "타라",
-        "nghia": "타라"
-      },
-      "Hỏa Tinh": {
-        "en": "화성",
-        "nghia": "화성"
-      },
-      "Linh Tinh": {
-        "en": "영성",
-        "nghia": "영성"
-      },
-      "Địa Không": {
-        "en": "지공",
-        "nghia": "지공"
-      },
-      "Địa Kiếp": {
-        "en": "지겁",
-        "nghia": "지겁"
-      }
-    },
-    "tap_dieu": {
-      "Hồng Loan": {
-        "en": "홍란",
-        "nghia": "홍란"
-      },
-      "Thiên Hỷ": {
-        "en": "천희",
-        "nghia": "천희"
-      },
-      "Thiên Hình": {
-        "en": "천형",
-        "nghia": "천형"
-      },
-      "Thiên Diêu": {
-        "en": "천요",
-        "nghia": "천요"
-      },
-      "Thiên Khốc": {
-        "en": "천곡",
-        "nghia": "천곡"
-      },
-      "Thiên Hư": {
-        "en": "천허",
-        "nghia": "천허"
-      },
-      "Cô Thần": {
-        "en": "고진",
-        "nghia": "고진"
-      },
-      "Quả Tú": {
-        "en": "과숙",
-        "nghia": "과숙"
-      },
-      "Long Trì": {
-        "en": "용지",
-        "nghia": "용지"
-      },
-      "Phụng Các": {
-        "en": "봉각",
-        "nghia": "봉각"
-      },
-      "Tam Thai": {
-        "en": "삼태",
-        "nghia": "삼태"
-      },
-      "Bát Tọa": {
-        "en": "팔좌",
-        "nghia": "팔좌"
-      },
-      "Ân Quang": {
-        "en": "은광",
-        "nghia": "은광"
-      },
-      "Thiên Quý": {
-        "en": "천귀",
-        "nghia": "천귀"
-      },
-      "Đài Phụ": {
-        "en": "태보",
-        "nghia": "태보"
-      },
-      "Phong Cáo": {
-        "en": "봉고",
-        "nghia": "봉고"
-      },
-      "Thiên Quan": {
-        "en": "천관",
-        "nghia": "천관"
-      },
-      "Thiên Phúc": {
-        "en": "천복",
-        "nghia": "천복"
-      },
-      "Thiên Trù": {
-        "en": "천주",
-        "nghia": "천주"
-      },
-      "Thiên Tài": {
-        "en": "천재",
-        "nghia": "천재"
-      },
-      "Thiên Thọ": {
-        "en": "천수",
-        "nghia": "천수"
-      },
-      "Thiên Không": {
-        "en": "천공",
-        "nghia": "천공"
-      },
-      "Thiên Thương": {
-        "en": "천상",
-        "nghia": "천상"
-      },
-      "Thiên Sứ": {
-        "en": "천사",
-        "nghia": "천사"
-      },
-      "Thiên Vu": {
-        "en": "천무",
-        "nghia": "천무"
-      },
-      "Thiên Nguyệt": {
-        "en": "천월",
-        "nghia": "천월"
-      },
-      "Âm Sát": {
-        "en": "음살",
-        "nghia": "음살"
-      },
-      "Giải Thần": {
-        "en": "해신",
-        "nghia": "해신"
-      },
-      "Niên Giải": {
-        "en": "연해",
-        "nghia": "연해"
-      },
-      "Hàm Trì": {
-        "en": "함지",
-        "nghia": "함지"
-      },
-      "Hoa Cái": {
-        "en": "화개",
-        "nghia": "화개"
-      },
-      "Phi Liêm": {
-        "en": "비렴",
-        "nghia": "비렴"
-      },
-      "Phá Toái": {
-        "en": "파쇄",
-        "nghia": "파쇄"
-      },
-      "Thiên Đức": {
-        "en": "천덕",
-        "nghia": "천덕"
-      },
-      "Nguyệt Đức": {
-        "en": "월덕",
-        "nghia": "월덕"
-      },
-      "Tuần Không": {
-        "en": "순공",
-        "nghia": "순공"
-      },
-      "Triệt Lộ": {
-        "en": "절로",
-        "nghia": "절로"
-      },
-      "Không Vong": {
-        "en": "공망",
-        "nghia": "공망"
-      }
-    },
-    "truong_sinh": {
-      "Trường Sinh": {
-        "en": "장생"
-      },
-      "Mục Dục": {
-        "en": "목욕"
-      },
-      "Quan Đới": {
-        "en": "관대"
-      },
-      "Lâm Quan": {
-        "en": "건록"
-      },
-      "Đế Vượng": {
-        "en": "제왕"
-      },
-      "Suy": {
-        "en": "쇠"
-      },
-      "Bệnh": {
-        "en": "병"
-      },
-      "Tử": {
-        "en": "사"
-      },
-      "Mộ": {
-        "en": "묘"
-      },
-      "Tuyệt": {
-        "en": "절"
-      },
-      "Thai": {
-        "en": "태"
-      },
-      "Dưỡng": {
-        "en": "양"
-      }
-    },
-    "bac_si": {
-      "Bác Sỹ": {
-        "en": "박사"
-      },
-      "Lực Sỹ": {
-        "en": "역사"
-      },
-      "Thanh Long": {
-        "en": "청룡"
-      },
-      "Tiểu Hao": {
-        "en": "소모"
-      },
-      "Tướng Quân": {
-        "en": "장군"
-      },
-      "Tấu Thư": {
-        "en": "주서"
-      },
-      "Phi Liêm": {
-        "en": "비렴"
-      },
-      "Hỷ Thần": {
-        "en": "희신"
-      },
-      "Bệnh Phù": {
-        "en": "병부"
-      },
-      "Đại Hao": {
-        "en": "대모"
-      },
-      "Phục Binh": {
-        "en": "복병"
-      },
-      "Quan Phủ": {
-        "en": "관부"
-      }
-    },
-    "tuong_tien": {
-      "Tướng Tinh": {
-        "en": "장성"
-      },
-      "Phan Án": {
-        "en": "반안"
-      },
-      "Tuế Dịch": {
-        "en": "세역"
-      },
-      "Tức Thần": {
-        "en": "식신"
-      },
-      "Hoa Cái": {
-        "en": "화개"
-      },
-      "Kiếp Sát": {
-        "en": "겁살"
-      },
-      "Tai Sát": {
-        "en": "재살"
-      },
-      "Thiên Sát": {
-        "en": "천살"
-      },
-      "Chỉ Bối": {
-        "en": "지배"
-      },
-      "Hàm Trì": {
-        "en": "함지"
-      },
-      "Nguyệt Sát": {
-        "en": "월살"
-      },
-      "Vong Thần": {
-        "en": "망신"
-      }
-    },
-    "tue_tien": {
-      "Tuế Kiện": {
-        "en": "세건"
-      },
-      "Hối Khí": {
-        "en": "회기"
-      },
-      "Tang Môn": {
-        "en": "상문"
-      },
-      "Quán Tác": {
-        "en": "관삭"
-      },
-      "Quan Phù": {
-        "en": "관부"
-      },
-      "Tiểu Hao": {
-        "en": "소모"
-      },
-      "Đại Hao": {
-        "en": "대모"
-      },
-      "Long Đức": {
-        "en": "용덕"
-      },
-      "Bạch Hổ": {
-        "en": "백호"
-      },
-      "Thiên Đức": {
-        "en": "천덕"
-      },
-      "Điếu Khách": {
-        "en": "조객"
-      },
-      "Bệnh Phù": {
-        "en": "병부"
-      }
-    },
-    "sao_luu_tien_to": {
-      "Lưu": "유년",
-      "Vận": "대한"
-    },
-    "thai_tue_vn": {
-      "Thái Tuế": {
-        "en": "태세"
-      },
-      "Thiếu Dương": {
-        "en": "소양"
-      },
-      "Tang Môn": {
-        "en": "상문"
-      },
-      "Thiếu Âm": {
-        "en": "소음"
-      },
-      "Quan Phù": {
-        "en": "관부"
-      },
-      "Tử Phù": {
-        "en": "사부"
-      },
-      "Tuế Phá": {
-        "en": "세파"
-      },
-      "Long Đức": {
-        "en": "용덕"
-      },
-      "Bạch Hổ": {
-        "en": "백호"
-      },
-      "Phúc Đức": {
-        "en": "복덕"
-      },
-      "Điếu Khách": {
-        "en": "조객"
-      },
-      "Trực Phù": {
-        "en": "직부"
-      }
-    },
-    "sao_luu": {
-      "Lưu Lộc": {
-        "en": "유록"
-      },
-      "Lưu Mã": {
-        "en": "유마"
-      },
-      "Lưu Dương": {
-        "en": "유양"
-      },
-      "Lưu Đà": {
-        "en": "유타"
-      },
-      "Lưu Xương": {
-        "en": "유창"
-      },
-      "Lưu Khúc": {
-        "en": "유곡"
-      },
-      "Lưu Khôi": {
-        "en": "유괴"
-      },
-      "Lưu Việt": {
-        "en": "유월"
-      },
-      "Lưu Loan": {
-        "en": "유란"
-      },
-      "Lưu Hỷ": {
-        "en": "유희"
-      },
-      "Vận Lộc": {
-        "en": "운록"
-      },
-      "Vận Mã": {
-        "en": "운마"
-      },
-      "Vận Dương": {
-        "en": "운양"
-      },
-      "Vận Đà": {
-        "en": "운타"
-      },
-      "Vận Xương": {
-        "en": "운창"
-      },
-      "Vận Khúc": {
-        "en": "운곡"
-      },
-      "Vận Khôi": {
-        "en": "운괴"
-      },
-      "Vận Việt": {
-        "en": "운월"
-      },
-      "Vận Loan": {
-        "en": "운란"
-      },
-      "Vận Hỷ": {
-        "en": "운희"
-      }
-    },
-    "hoa_sao": {
-      "Hóa Kỵ": {
-        "en": "화기"
-      }
-    },
-    "tuan_triet": {
-      "Tuần": {
-        "en": "순"
-      },
-      "Triệt": {
-        "en": "절"
-      }
-    },
-    "tuan_triet_kieu": {
-      "đóng trực tiếp": {
-        "en": "이 궁에 바로 들어옴"
-      },
-      "lan qua tam hợp": {
-        "en": "삼합궁에서 영향을 받음"
-      }
-    },
-    "xu_huong": {
-      "thuận hơn": {
-        "en": "순한 편"
-      },
-      "cân bằng": {
-        "en": "무난함"
-      },
-      "nhiều thử thách hơn": {
-        "en": "시험이 많은 편"
-      }
-    },
-    "cung": {
-      "Mệnh": {
-        "en": "명궁"
-      },
-      "Phụ Mẫu": {
-        "en": "부모궁"
-      },
-      "Phúc Đức": {
-        "en": "복덕궁"
-      },
-      "Điền Trạch": {
-        "en": "전택궁"
-      },
-      "Quan Lộc": {
-        "en": "관록궁"
-      },
-      "Nô Bộc": {
-        "en": "복역궁"
-      },
-      "Thiên Di": {
-        "en": "천이궁"
-      },
-      "Tật Ách": {
-        "en": "질액궁"
-      },
-      "Tài Bạch": {
-        "en": "재백궁"
-      },
-      "Tử Nữ": {
-        "en": "자녀궁"
-      },
-      "Phu Thê": {
-        "en": "부처궁"
-      },
-      "Huynh Đệ": {
-        "en": "형제궁"
-      },
-      "Thân": {
-        "en": "신궁"
-      }
-    },
-    "do_sang": {
-      "Miếu": {
-        "en": "묘"
-      },
-      "Vượng": {
-        "en": "왕"
-      },
-      "Đắc": {
-        "en": "득"
-      },
-      "Lợi": {
-        "en": "이"
-      },
-      "Bình": {
-        "en": "평"
-      },
-      "Bất": {
-        "en": "불"
-      },
-      "Hạn": {
-        "en": "함"
-      }
-    },
-    "do_sang_nam_phai": {
-      "Hãm": {
-        "en": "함"
-      }
-    },
-    "hoa": {
-      "Lộc": {
-        "en": "화록"
-      },
-      "Quyền": {
-        "en": "화권"
-      },
-      "Khoa": {
-        "en": "화과"
-      },
-      "Kỵ": {
-        "en": "화기"
-      }
-    },
-    "cuc": {
-      "Thủy Nhị Cục": {
-        "en": "수이국"
-      },
-      "Mộc Tam Cục": {
-        "en": "목삼국"
-      },
-      "Kim Tứ Cục": {
-        "en": "금사국"
-      },
-      "Thổ Ngũ Cục": {
-        "en": "토오국"
-      },
-      "Hỏa Lục Cục": {
-        "en": "화육국"
-      }
-    }
+ "_trang_thai": "bien_tap",
+ "_ghi_chu": "UI-6 — tên hiển thị tiếng Hàn (đọc chữ Hán theo âm Hàn, có luật đầu từ).",
+ "tuvi": {
+  "chinh_tinh": {
+   "Tử Vi": {
+    "en": "자미",
+    "nghia": "자미"
+   },
+   "Thiên Cơ": {
+    "en": "천기",
+    "nghia": "천기"
+   },
+   "Thái Dương": {
+    "en": "태양",
+    "nghia": "태양"
+   },
+   "Vũ Khúc": {
+    "en": "무곡",
+    "nghia": "무곡"
+   },
+   "Thiên Đồng": {
+    "en": "천동",
+    "nghia": "천동"
+   },
+   "Liêm Trinh": {
+    "en": "염정",
+    "nghia": "염정"
+   },
+   "Thiên Phủ": {
+    "en": "천부",
+    "nghia": "천부"
+   },
+   "Thái Âm": {
+    "en": "태음",
+    "nghia": "태음"
+   },
+   "Tham Lang": {
+    "en": "탐랑",
+    "nghia": "탐랑"
+   },
+   "Cự Môn": {
+    "en": "거문",
+    "nghia": "거문"
+   },
+   "Thiên Tướng": {
+    "en": "천상",
+    "nghia": "천상"
+   },
+   "Thiên Lương": {
+    "en": "천량",
+    "nghia": "천량"
+   },
+   "Thất Sát": {
+    "en": "칠살",
+    "nghia": "칠살"
+   },
+   "Phá Quân": {
+    "en": "파군",
+    "nghia": "파군"
+   }
   },
-  "can_chi": {
-    "can": {
-      "Giáp": {
-        "en": "갑",
-        "nghia": "양목"
-      },
-      "Ất": {
-        "en": "을",
-        "nghia": "음목"
-      },
-      "Bính": {
-        "en": "병",
-        "nghia": "양화"
-      },
-      "Đinh": {
-        "en": "정",
-        "nghia": "음화"
-      },
-      "Mậu": {
-        "en": "무",
-        "nghia": "양토"
-      },
-      "Kỷ": {
-        "en": "기",
-        "nghia": "음토"
-      },
-      "Canh": {
-        "en": "경",
-        "nghia": "양금"
-      },
-      "Tân": {
-        "en": "신",
-        "nghia": "음금"
-      },
-      "Nhâm": {
-        "en": "임",
-        "nghia": "양수"
-      },
-      "Quý": {
-        "en": "계",
-        "nghia": "음수"
-      }
-    },
-    "chi": {
-      "Tý": {
-        "en": "자",
-        "nghia": "쥐"
-      },
-      "Sửu": {
-        "en": "축",
-        "nghia": "소"
-      },
-      "Dần": {
-        "en": "인",
-        "nghia": "호랑이"
-      },
-      "Mão": {
-        "en": "묘",
-        "nghia": "토끼"
-      },
-      "Thìn": {
-        "en": "진",
-        "nghia": "용"
-      },
-      "Tỵ": {
-        "en": "사",
-        "nghia": "뱀"
-      },
-      "Ngọ": {
-        "en": "오",
-        "nghia": "말"
-      },
-      "Mùi": {
-        "en": "미",
-        "nghia": "양"
-      },
-      "Thân": {
-        "en": "신",
-        "nghia": "원숭이"
-      },
-      "Dậu": {
-        "en": "유",
-        "nghia": "닭"
-      },
-      "Tuất": {
-        "en": "술",
-        "nghia": "개"
-      },
-      "Hợi": {
-        "en": "해",
-        "nghia": "돼지"
-      }
-    },
-    "hanh": {
-      "Kim": {
-        "en": "금"
-      },
-      "Thủy": {
-        "en": "수"
-      },
-      "Mộc": {
-        "en": "목"
-      },
-      "Hỏa": {
-        "en": "화"
-      },
-      "Thổ": {
-        "en": "토"
-      },
-      "Thuỷ/Mộc": {
-        "en": "수/목"
-      }
-    },
-    "am_duong": {
-      "Âm": {
-        "en": "음"
-      },
-      "Dương": {
-        "en": "양"
-      }
-    }
+  "phu_tinh": {
+   "Văn Xương": {
+    "en": "문창",
+    "nghia": "문창"
+   },
+   "Văn Khúc": {
+    "en": "문곡",
+    "nghia": "문곡"
+   },
+   "Tả Phù": {
+    "en": "좌보",
+    "nghia": "좌보"
+   },
+   "Hữu Bật": {
+    "en": "우필",
+    "nghia": "우필"
+   },
+   "Thiên Khôi": {
+    "en": "천괴",
+    "nghia": "천괴"
+   },
+   "Thiên Việt": {
+    "en": "천월",
+    "nghia": "천월"
+   },
+   "Lộc Tồn": {
+    "en": "녹존",
+    "nghia": "녹존"
+   },
+   "Thiên Mã": {
+    "en": "천마",
+    "nghia": "천마"
+   },
+   "Kình Dương": {
+    "en": "경양",
+    "nghia": "경양"
+   },
+   "Đà La": {
+    "en": "타라",
+    "nghia": "타라"
+   },
+   "Hỏa Tinh": {
+    "en": "화성",
+    "nghia": "화성"
+   },
+   "Linh Tinh": {
+    "en": "영성",
+    "nghia": "영성"
+   },
+   "Địa Không": {
+    "en": "지공",
+    "nghia": "지공"
+   },
+   "Địa Kiếp": {
+    "en": "지겁",
+    "nghia": "지겁"
+   }
   },
-  "battu": {
-    "thap_than": {
-      "Tỷ Kiên": {
-        "en": "비견",
-        "nghia": "비견"
-      },
-      "Kiếp Tài": {
-        "en": "겁재"
-      },
-      "Thực Thần": {
-        "en": "식신"
-      },
-      "Thương Quan": {
-        "en": "상관"
-      },
-      "Thiên Tài": {
-        "en": "편재"
-      },
-      "Chính Tài": {
-        "en": "정재"
-      },
-      "Thất Sát": {
-        "en": "편관"
-      },
-      "Chính Quan": {
-        "en": "정관"
-      },
-      "Thiên Ấn": {
-        "en": "편인"
-      },
-      "Chính Ấn": {
-        "en": "정인"
-      },
-      "Nhật chủ": {
-        "en": "일간"
-      }
-    },
-    "tru": {
-      "năm": {
-        "en": "연주"
-      },
-      "tháng": {
-        "en": "월주"
-      },
-      "ngày": {
-        "en": "일주"
-      },
-      "giờ": {
-        "en": "시주"
-      }
-    },
-    "than_sat": {
-      "Thiên Ất Quý Nhân": {
-        "en": "천을귀인"
-      },
-      "Thái Cực Quý Nhân": {
-        "en": "태극귀인"
-      },
-      "Văn Xương": {
-        "en": "문창귀인"
-      },
-      "Lộc Thần": {
-        "en": "건록"
-      },
-      "Dương Nhận": {
-        "en": "양인살"
-      },
-      "Kim Dư": {
-        "en": "금여성"
-      },
-      "Hồng Diễm": {
-        "en": "홍염살"
-      },
-      "Thiên Đức": {
-        "en": "천덕귀인"
-      },
-      "Nguyệt Đức": {
-        "en": "월덕귀인"
-      },
-      "Đào Hoa": {
-        "en": "도화살"
-      },
-      "Dịch Mã": {
-        "en": "역마살"
-      },
-      "Hoa Cái": {
-        "en": "화개살"
-      },
-      "Tướng Tinh": {
-        "en": "장성살"
-      },
-      "Kiếp Sát": {
-        "en": "겁살"
-      },
-      "Vong Thần": {
-        "en": "망신살"
-      },
-      "Cô Thần": {
-        "en": "고신살"
-      },
-      "Quả Tú": {
-        "en": "과숙살"
-      },
-      "Khôi Cương": {
-        "en": "괴강살"
-      },
-      "Thiên Y": {
-        "en": "천의성"
-      },
-      "Học Đường": {
-        "en": "학당"
-      },
-      "Thiên La": {
-        "en": "천라"
-      },
-      "Địa Võng": {
-        "en": "지망"
-      },
-      "Thiên La Địa Võng": {
-        "en": "천라지망"
-      },
-      "Kim Thần": {
-        "en": "금신"
-      }
-    },
-    "cat_hung": {
-      "cát": {
-        "en": "길"
-      },
-      "hung": {
-        "en": "주의"
-      },
-      "trung": {
-        "en": "중립"
-      }
-    },
-    "quan_he": {
-      "lục hợp": {
-        "en": "육합"
-      },
-      "lục xung": {
-        "en": "육충"
-      },
-      "lục hại": {
-        "en": "육해"
-      },
-      "tương phá": {
-        "en": "파"
-      },
-      "tương hình": {
-        "en": "형"
-      },
-      "tự hình": {
-        "en": "자형"
-      },
-      "tam hợp": {
-        "en": "삼합"
-      },
-      "bán hợp": {
-        "en": "반합"
-      },
-      "tam hội": {
-        "en": "삼회"
-      },
-      "can ngũ hợp": {
-        "en": "천간합"
-      },
-      "can tương xung": {
-        "en": "천간충"
-      },
-      "ngũ hợp": {
-        "en": "천간합"
-      },
-      "tương xung": {
-        "en": "천간충"
-      }
-    },
-    "than_vuong": {
-      "vượng": {
-        "en": "신강"
-      },
-      "nhược": {
-        "en": "신약"
-      },
-      "trung hoà": {
-        "en": "중화"
-      }
-    },
-    "cach_cuc": {
-      "Chính Quan cách": {
-        "en": "정관격"
-      },
-      "Thất Sát cách": {
-        "en": "칠살격"
-      },
-      "Chính Tài cách": {
-        "en": "정재격"
-      },
-      "Thiên Tài cách": {
-        "en": "편재격"
-      },
-      "Chính Ấn cách": {
-        "en": "정인격"
-      },
-      "Thiên Ấn cách": {
-        "en": "편인격"
-      },
-      "Thực Thần cách": {
-        "en": "식신격"
-      },
-      "Thương Quan cách": {
-        "en": "상관격"
-      },
-      "Kiến Lộc cách": {
-        "en": "건록격"
-      },
-      "Dương Nhận cách": {
-        "en": "양인격"
-      },
-      "Nguyệt Kiếp cách": {
-        "en": "월겁격"
-      }
-    },
-    "nhom_thap_than": {
-      "Quan Sát": {
-        "en": "관성"
-      },
-      "Ấn": {
-        "en": "인성"
-      },
-      "Tỷ Kiếp": {
-        "en": "비겁"
-      },
-      "Tài": {
-        "en": "재성"
-      },
-      "Thực Thương": {
-        "en": "식상"
-      }
-    },
-    "sach": {
-      "Tam Mệnh Thông Hội": {
-        "en": "삼명통회"
-      }
-    },
-    "nap_am": {
-      "Hải Trung Kim": {
-        "en": "해중금"
-      },
-      "Lô Trung Hỏa": {
-        "en": "노중화"
-      },
-      "Đại Lâm Mộc": {
-        "en": "대림목"
-      },
-      "Lộ Bàng Thổ": {
-        "en": "노방토"
-      },
-      "Kiếm Phong Kim": {
-        "en": "검봉금"
-      },
-      "Sơn Đầu Hỏa": {
-        "en": "산두화"
-      },
-      "Giản Hạ Thủy": {
-        "en": "간하수"
-      },
-      "Thành Đầu Thổ": {
-        "en": "성두토"
-      },
-      "Bạch Lạp Kim": {
-        "en": "백랍금"
-      },
-      "Dương Liễu Mộc": {
-        "en": "양류목"
-      },
-      "Tuyền Trung Thủy": {
-        "en": "천중수"
-      },
-      "Ốc Thượng Thổ": {
-        "en": "옥상토"
-      },
-      "Tích Lịch Hỏa": {
-        "en": "벽력화"
-      },
-      "Tùng Bách Mộc": {
-        "en": "송백목"
-      },
-      "Trường Lưu Thủy": {
-        "en": "장류수"
-      },
-      "Sa Trung Kim": {
-        "en": "사중금"
-      },
-      "Sơn Hạ Hỏa": {
-        "en": "산하화"
-      },
-      "Bình Địa Mộc": {
-        "en": "평지목"
-      },
-      "Bích Thượng Thổ": {
-        "en": "벽상토"
-      },
-      "Kim Bạch Kim": {
-        "en": "금박금"
-      },
-      "Phú Đăng Hỏa": {
-        "en": "복등화"
-      },
-      "Thiên Hà Thủy": {
-        "en": "천하수"
-      },
-      "Đại Dịch Thổ": {
-        "en": "대역토"
-      },
-      "Thoa Xuyến Kim": {
-        "en": "차천금"
-      },
-      "Tang Đố Mộc": {
-        "en": "상자목"
-      },
-      "Đại Khê Thủy": {
-        "en": "대계수"
-      },
-      "Sa Trung Thổ": {
-        "en": "사중토"
-      },
-      "Thiên Thượng Hỏa": {
-        "en": "천상화"
-      },
-      "Thạch Lựu Mộc": {
-        "en": "석류목"
-      },
-      "Đại Hải Thủy": {
-        "en": "대해수"
-      }
-    },
-    "khai_niem": {
-      "nhật chủ": {
-        "en": "일간"
-      },
-      "dụng thần": {
-        "en": "용신"
-      },
-      "hỷ thần": {
-        "en": "희신"
-      },
-      "kỵ thần": {
-        "en": "기신"
-      },
-      "đại vận": {
-        "en": "대운"
-      },
-      "lưu niên": {
-        "en": "세운"
-      },
-      "lưu nguyệt": {
-        "en": "월운"
-      },
-      "tàng can": {
-        "en": "장간"
-      },
-      "thân vượng": {
-        "en": "신왕"
-      },
-      "thân nhược": {
-        "en": "신약"
-      },
-      "nạp âm": {
-        "en": "납음"
-      }
-    },
-    "truong_sinh": {
-      "Trường Sinh": {
-        "en": "장생"
-      },
-      "Mộc Dục": {
-        "en": "목욕"
-      },
-      "Quan Đới": {
-        "en": "관대"
-      },
-      "Lâm Quan": {
-        "en": "건록"
-      },
-      "Đế Vượng": {
-        "en": "제왕"
-      },
-      "Suy": {
-        "en": "쇠"
-      },
-      "Bệnh": {
-        "en": "병"
-      },
-      "Tử": {
-        "en": "사"
-      },
-      "Mộ": {
-        "en": "묘"
-      },
-      "Tuyệt": {
-        "en": "절"
-      },
-      "Thai": {
-        "en": "태"
-      },
-      "Dưỡng": {
-        "en": "양"
-      }
-    }
+  "tap_dieu": {
+   "Hồng Loan": {
+    "en": "홍란",
+    "nghia": "홍란"
+   },
+   "Thiên Hỷ": {
+    "en": "천희",
+    "nghia": "천희"
+   },
+   "Thiên Hình": {
+    "en": "천형",
+    "nghia": "천형"
+   },
+   "Thiên Diêu": {
+    "en": "천요",
+    "nghia": "천요"
+   },
+   "Thiên Khốc": {
+    "en": "천곡",
+    "nghia": "천곡"
+   },
+   "Thiên Hư": {
+    "en": "천허",
+    "nghia": "천허"
+   },
+   "Cô Thần": {
+    "en": "고진",
+    "nghia": "고진"
+   },
+   "Quả Tú": {
+    "en": "과숙",
+    "nghia": "과숙"
+   },
+   "Long Trì": {
+    "en": "용지",
+    "nghia": "용지"
+   },
+   "Phụng Các": {
+    "en": "봉각",
+    "nghia": "봉각"
+   },
+   "Tam Thai": {
+    "en": "삼태",
+    "nghia": "삼태"
+   },
+   "Bát Tọa": {
+    "en": "팔좌",
+    "nghia": "팔좌"
+   },
+   "Ân Quang": {
+    "en": "은광",
+    "nghia": "은광"
+   },
+   "Thiên Quý": {
+    "en": "천귀",
+    "nghia": "천귀"
+   },
+   "Đài Phụ": {
+    "en": "태보",
+    "nghia": "태보"
+   },
+   "Phong Cáo": {
+    "en": "봉고",
+    "nghia": "봉고"
+   },
+   "Thiên Quan": {
+    "en": "천관",
+    "nghia": "천관"
+   },
+   "Thiên Phúc": {
+    "en": "천복",
+    "nghia": "천복"
+   },
+   "Thiên Trù": {
+    "en": "천주",
+    "nghia": "천주"
+   },
+   "Thiên Tài": {
+    "en": "천재",
+    "nghia": "천재"
+   },
+   "Thiên Thọ": {
+    "en": "천수",
+    "nghia": "천수"
+   },
+   "Thiên Không": {
+    "en": "천공",
+    "nghia": "천공"
+   },
+   "Thiên Thương": {
+    "en": "천상",
+    "nghia": "천상"
+   },
+   "Thiên Sứ": {
+    "en": "천사",
+    "nghia": "천사"
+   },
+   "Thiên Vu": {
+    "en": "천무",
+    "nghia": "천무"
+   },
+   "Thiên Nguyệt": {
+    "en": "천월",
+    "nghia": "천월"
+   },
+   "Âm Sát": {
+    "en": "음살",
+    "nghia": "음살"
+   },
+   "Giải Thần": {
+    "en": "해신",
+    "nghia": "해신"
+   },
+   "Niên Giải": {
+    "en": "연해",
+    "nghia": "연해"
+   },
+   "Hàm Trì": {
+    "en": "함지",
+    "nghia": "함지"
+   },
+   "Hoa Cái": {
+    "en": "화개",
+    "nghia": "화개"
+   },
+   "Phi Liêm": {
+    "en": "비렴",
+    "nghia": "비렴"
+   },
+   "Phá Toái": {
+    "en": "파쇄",
+    "nghia": "파쇄"
+   },
+   "Thiên Đức": {
+    "en": "천덕",
+    "nghia": "천덕"
+   },
+   "Nguyệt Đức": {
+    "en": "월덕",
+    "nghia": "월덕"
+   },
+   "Tuần Không": {
+    "en": "순공",
+    "nghia": "순공"
+   },
+   "Triệt Lộ": {
+    "en": "절로",
+    "nghia": "절로"
+   },
+   "Không Vong": {
+    "en": "공망",
+    "nghia": "공망"
+   }
   },
-  "lich": {
-    "hoang_dao": {
-      "hoàng đạo": {
-        "en": "황도길일"
-      },
-      "hắc đạo": {
-        "en": "흑도일"
-      }
-    }
+  "truong_sinh": {
+   "Trường Sinh": {
+    "en": "장생"
+   },
+   "Mục Dục": {
+    "en": "목욕"
+   },
+   "Quan Đới": {
+    "en": "관대"
+   },
+   "Lâm Quan": {
+    "en": "건록"
+   },
+   "Đế Vượng": {
+    "en": "제왕"
+   },
+   "Suy": {
+    "en": "쇠"
+   },
+   "Bệnh": {
+    "en": "병"
+   },
+   "Tử": {
+    "en": "사"
+   },
+   "Mộ": {
+    "en": "묘"
+   },
+   "Tuyệt": {
+    "en": "절"
+   },
+   "Thai": {
+    "en": "태"
+   },
+   "Dưỡng": {
+    "en": "양"
+   }
   },
-  "phongthuy": {
-    "quai": {
-      "Khảm": {
-        "en": "감"
-      },
-      "Khôn": {
-        "en": "곤"
-      },
-      "Chấn": {
-        "en": "진"
-      },
-      "Tốn": {
-        "en": "손"
-      },
-      "Càn": {
-        "en": "건"
-      },
-      "Đoài": {
-        "en": "태"
-      },
-      "Cấn": {
-        "en": "간"
-      },
-      "Ly": {
-        "en": "리"
-      }
-    },
-    "du_nien": {
-      "Sinh Khí": {
-        "en": "생기"
-      },
-      "Thiên Y": {
-        "en": "천의"
-      },
-      "Diên Niên": {
-        "en": "연년"
-      },
-      "Phục Vị": {
-        "en": "복위"
-      },
-      "Hoạ Hại": {
-        "en": "화해"
-      },
-      "Lục Sát": {
-        "en": "육살"
-      },
-      "Ngũ Quỷ": {
-        "en": "오귀"
-      },
-      "Tuyệt Mệnh": {
-        "en": "절명"
-      }
-    },
-    "huong": {
-      "Bắc": {
-        "en": "북"
-      },
-      "Đông Bắc": {
-        "en": "북동"
-      },
-      "Đông": {
-        "en": "동"
-      },
-      "Đông Nam": {
-        "en": "남동"
-      },
-      "Nam": {
-        "en": "남"
-      },
-      "Tây Nam": {
-        "en": "남서"
-      },
-      "Tây": {
-        "en": "서"
-      },
-      "Tây Bắc": {
-        "en": "북서"
-      },
-      "Trung tâm": {
-        "en": "중앙"
-      }
-    },
-    "nhom": {
-      "Đông tứ mệnh": {
-        "en": "동사명"
-      },
-      "Tây tứ mệnh": {
-        "en": "서사명"
-      },
-      "Đông tứ trạch": {
-        "en": "동사택"
-      },
-      "Tây tứ trạch": {
-        "en": "서사택"
-      }
-    }
+  "bac_si": {
+   "Bác Sỹ": {
+    "en": "박사"
+   },
+   "Lực Sỹ": {
+    "en": "역사"
+   },
+   "Thanh Long": {
+    "en": "청룡"
+   },
+   "Tiểu Hao": {
+    "en": "소모"
+   },
+   "Tướng Quân": {
+    "en": "장군"
+   },
+   "Tấu Thư": {
+    "en": "주서"
+   },
+   "Phi Liêm": {
+    "en": "비렴"
+   },
+   "Hỷ Thần": {
+    "en": "희신"
+   },
+   "Bệnh Phù": {
+    "en": "병부"
+   },
+   "Đại Hao": {
+    "en": "대모"
+   },
+   "Phục Binh": {
+    "en": "복병"
+   },
+   "Quan Phủ": {
+    "en": "관부"
+   }
+  },
+  "tuong_tien": {
+   "Tướng Tinh": {
+    "en": "장성"
+   },
+   "Phan Án": {
+    "en": "반안"
+   },
+   "Tuế Dịch": {
+    "en": "세역"
+   },
+   "Tức Thần": {
+    "en": "식신"
+   },
+   "Hoa Cái": {
+    "en": "화개"
+   },
+   "Kiếp Sát": {
+    "en": "겁살"
+   },
+   "Tai Sát": {
+    "en": "재살"
+   },
+   "Thiên Sát": {
+    "en": "천살"
+   },
+   "Chỉ Bối": {
+    "en": "지배"
+   },
+   "Hàm Trì": {
+    "en": "함지"
+   },
+   "Nguyệt Sát": {
+    "en": "월살"
+   },
+   "Vong Thần": {
+    "en": "망신"
+   }
+  },
+  "tue_tien": {
+   "Tuế Kiện": {
+    "en": "세건"
+   },
+   "Hối Khí": {
+    "en": "회기"
+   },
+   "Tang Môn": {
+    "en": "상문"
+   },
+   "Quán Tác": {
+    "en": "관삭"
+   },
+   "Quan Phù": {
+    "en": "관부"
+   },
+   "Tiểu Hao": {
+    "en": "소모"
+   },
+   "Đại Hao": {
+    "en": "대모"
+   },
+   "Long Đức": {
+    "en": "용덕"
+   },
+   "Bạch Hổ": {
+    "en": "백호"
+   },
+   "Thiên Đức": {
+    "en": "천덕"
+   },
+   "Điếu Khách": {
+    "en": "조객"
+   },
+   "Bệnh Phù": {
+    "en": "병부"
+   }
+  },
+  "sao_luu_tien_to": {
+   "Lưu": "유년",
+   "Vận": "대한"
+  },
+  "thai_tue_vn": {
+   "Thái Tuế": {
+    "en": "태세"
+   },
+   "Thiếu Dương": {
+    "en": "소양"
+   },
+   "Tang Môn": {
+    "en": "상문"
+   },
+   "Thiếu Âm": {
+    "en": "소음"
+   },
+   "Quan Phù": {
+    "en": "관부"
+   },
+   "Tử Phù": {
+    "en": "사부"
+   },
+   "Tuế Phá": {
+    "en": "세파"
+   },
+   "Long Đức": {
+    "en": "용덕"
+   },
+   "Bạch Hổ": {
+    "en": "백호"
+   },
+   "Phúc Đức": {
+    "en": "복덕"
+   },
+   "Điếu Khách": {
+    "en": "조객"
+   },
+   "Trực Phù": {
+    "en": "직부"
+   }
+  },
+  "sao_luu": {
+   "Lưu Lộc": {
+    "en": "유록"
+   },
+   "Lưu Mã": {
+    "en": "유마"
+   },
+   "Lưu Dương": {
+    "en": "유양"
+   },
+   "Lưu Đà": {
+    "en": "유타"
+   },
+   "Lưu Xương": {
+    "en": "유창"
+   },
+   "Lưu Khúc": {
+    "en": "유곡"
+   },
+   "Lưu Khôi": {
+    "en": "유괴"
+   },
+   "Lưu Việt": {
+    "en": "유월"
+   },
+   "Lưu Loan": {
+    "en": "유란"
+   },
+   "Lưu Hỷ": {
+    "en": "유희"
+   },
+   "Vận Lộc": {
+    "en": "운록"
+   },
+   "Vận Mã": {
+    "en": "운마"
+   },
+   "Vận Dương": {
+    "en": "운양"
+   },
+   "Vận Đà": {
+    "en": "운타"
+   },
+   "Vận Xương": {
+    "en": "운창"
+   },
+   "Vận Khúc": {
+    "en": "운곡"
+   },
+   "Vận Khôi": {
+    "en": "운괴"
+   },
+   "Vận Việt": {
+    "en": "운월"
+   },
+   "Vận Loan": {
+    "en": "운란"
+   },
+   "Vận Hỷ": {
+    "en": "운희"
+   }
+  },
+  "hoa_sao": {
+   "Hóa Kỵ": {
+    "en": "화기"
+   }
+  },
+  "tuan_triet": {
+   "Tuần": {
+    "en": "순"
+   },
+   "Triệt": {
+    "en": "절"
+   }
+  },
+  "tuan_triet_kieu": {
+   "đóng trực tiếp": {
+    "en": "이 궁에 바로 들어옴"
+   },
+   "lan qua tam hợp": {
+    "en": "삼합궁에서 영향을 받음"
+   }
+  },
+  "xu_huong": {
+   "thuận hơn": {
+    "en": "순한 편"
+   },
+   "cân bằng": {
+    "en": "무난함"
+   },
+   "nhiều thử thách hơn": {
+    "en": "시험이 많은 편"
+   }
+  },
+  "cung": {
+   "Mệnh": {
+    "en": "명궁"
+   },
+   "Phụ Mẫu": {
+    "en": "부모궁"
+   },
+   "Phúc Đức": {
+    "en": "복덕궁"
+   },
+   "Điền Trạch": {
+    "en": "전택궁"
+   },
+   "Quan Lộc": {
+    "en": "관록궁"
+   },
+   "Nô Bộc": {
+    "en": "노복궁"
+   },
+   "Thiên Di": {
+    "en": "천이궁"
+   },
+   "Tật Ách": {
+    "en": "질액궁"
+   },
+   "Tài Bạch": {
+    "en": "재백궁"
+   },
+   "Tử Nữ": {
+    "en": "자녀궁"
+   },
+   "Phu Thê": {
+    "en": "부처궁"
+   },
+   "Huynh Đệ": {
+    "en": "형제궁"
+   },
+   "Thân": {
+    "en": "신궁"
+   }
+  },
+  "do_sang": {
+   "Miếu": {
+    "en": "묘"
+   },
+   "Vượng": {
+    "en": "왕"
+   },
+   "Đắc": {
+    "en": "득"
+   },
+   "Lợi": {
+    "en": "이"
+   },
+   "Bình": {
+    "en": "평"
+   },
+   "Bất": {
+    "en": "불"
+   },
+   "Hạn": {
+    "en": "함"
+   }
+  },
+  "do_sang_nam_phai": {
+   "Hãm": {
+    "en": "함"
+   }
+  },
+  "hoa": {
+   "Lộc": {
+    "en": "화록"
+   },
+   "Quyền": {
+    "en": "화권"
+   },
+   "Khoa": {
+    "en": "화과"
+   },
+   "Kỵ": {
+    "en": "화기"
+   }
+  },
+  "cuc": {
+   "Thủy Nhị Cục": {
+    "en": "수이국"
+   },
+   "Mộc Tam Cục": {
+    "en": "목삼국"
+   },
+   "Kim Tứ Cục": {
+    "en": "금사국"
+   },
+   "Thổ Ngũ Cục": {
+    "en": "토오국"
+   },
+   "Hỏa Lục Cục": {
+    "en": "화육국"
+   }
   }
+ },
+ "can_chi": {
+  "can": {
+   "Giáp": {
+    "en": "갑",
+    "nghia": "양목"
+   },
+   "Ất": {
+    "en": "을",
+    "nghia": "음목"
+   },
+   "Bính": {
+    "en": "병",
+    "nghia": "양화"
+   },
+   "Đinh": {
+    "en": "정",
+    "nghia": "음화"
+   },
+   "Mậu": {
+    "en": "무",
+    "nghia": "양토"
+   },
+   "Kỷ": {
+    "en": "기",
+    "nghia": "음토"
+   },
+   "Canh": {
+    "en": "경",
+    "nghia": "양금"
+   },
+   "Tân": {
+    "en": "신",
+    "nghia": "음금"
+   },
+   "Nhâm": {
+    "en": "임",
+    "nghia": "양수"
+   },
+   "Quý": {
+    "en": "계",
+    "nghia": "음수"
+   }
+  },
+  "chi": {
+   "Tý": {
+    "en": "자",
+    "nghia": "쥐"
+   },
+   "Sửu": {
+    "en": "축",
+    "nghia": "소"
+   },
+   "Dần": {
+    "en": "인",
+    "nghia": "호랑이"
+   },
+   "Mão": {
+    "en": "묘",
+    "nghia": "토끼"
+   },
+   "Thìn": {
+    "en": "진",
+    "nghia": "용"
+   },
+   "Tỵ": {
+    "en": "사",
+    "nghia": "뱀"
+   },
+   "Ngọ": {
+    "en": "오",
+    "nghia": "말"
+   },
+   "Mùi": {
+    "en": "미",
+    "nghia": "양"
+   },
+   "Thân": {
+    "en": "신",
+    "nghia": "원숭이"
+   },
+   "Dậu": {
+    "en": "유",
+    "nghia": "닭"
+   },
+   "Tuất": {
+    "en": "술",
+    "nghia": "개"
+   },
+   "Hợi": {
+    "en": "해",
+    "nghia": "돼지"
+   }
+  },
+  "hanh": {
+   "Kim": {
+    "en": "금"
+   },
+   "Thủy": {
+    "en": "수"
+   },
+   "Mộc": {
+    "en": "목"
+   },
+   "Hỏa": {
+    "en": "화"
+   },
+   "Thổ": {
+    "en": "토"
+   },
+   "Thuỷ/Mộc": {
+    "en": "수/목"
+   }
+  },
+  "am_duong": {
+   "Âm": {
+    "en": "음"
+   },
+   "Dương": {
+    "en": "양"
+   }
+  }
+ },
+ "battu": {
+  "thap_than": {
+   "Tỷ Kiên": {
+    "en": "비견",
+    "nghia": "비견"
+   },
+   "Kiếp Tài": {
+    "en": "겁재"
+   },
+   "Thực Thần": {
+    "en": "식신"
+   },
+   "Thương Quan": {
+    "en": "상관"
+   },
+   "Thiên Tài": {
+    "en": "편재"
+   },
+   "Chính Tài": {
+    "en": "정재"
+   },
+   "Thất Sát": {
+    "en": "편관"
+   },
+   "Chính Quan": {
+    "en": "정관"
+   },
+   "Thiên Ấn": {
+    "en": "편인"
+   },
+   "Chính Ấn": {
+    "en": "정인"
+   },
+   "Nhật chủ": {
+    "en": "일간"
+   }
+  },
+  "tru": {
+   "năm": {
+    "en": "연주"
+   },
+   "tháng": {
+    "en": "월주"
+   },
+   "ngày": {
+    "en": "일주"
+   },
+   "giờ": {
+    "en": "시주"
+   }
+  },
+  "than_sat": {
+   "Thiên Ất Quý Nhân": {
+    "en": "천을귀인"
+   },
+   "Thái Cực Quý Nhân": {
+    "en": "태극귀인"
+   },
+   "Văn Xương": {
+    "en": "문창귀인"
+   },
+   "Lộc Thần": {
+    "en": "건록"
+   },
+   "Dương Nhận": {
+    "en": "양인살"
+   },
+   "Kim Dư": {
+    "en": "금여성"
+   },
+   "Hồng Diễm": {
+    "en": "홍염살"
+   },
+   "Thiên Đức": {
+    "en": "천덕귀인"
+   },
+   "Nguyệt Đức": {
+    "en": "월덕귀인"
+   },
+   "Đào Hoa": {
+    "en": "도화살"
+   },
+   "Dịch Mã": {
+    "en": "역마살"
+   },
+   "Hoa Cái": {
+    "en": "화개살"
+   },
+   "Tướng Tinh": {
+    "en": "장성살"
+   },
+   "Kiếp Sát": {
+    "en": "겁살"
+   },
+   "Vong Thần": {
+    "en": "망신살"
+   },
+   "Cô Thần": {
+    "en": "고신살"
+   },
+   "Quả Tú": {
+    "en": "과숙살"
+   },
+   "Khôi Cương": {
+    "en": "괴강살"
+   },
+   "Thiên Y": {
+    "en": "천의성"
+   },
+   "Học Đường": {
+    "en": "학당"
+   },
+   "Thiên La": {
+    "en": "천라"
+   },
+   "Địa Võng": {
+    "en": "지망"
+   },
+   "Thiên La Địa Võng": {
+    "en": "천라지망"
+   },
+   "Kim Thần": {
+    "en": "금신"
+   }
+  },
+  "cat_hung": {
+   "cát": {
+    "en": "길"
+   },
+   "hung": {
+    "en": "주의"
+   },
+   "trung": {
+    "en": "중립"
+   }
+  },
+  "quan_he": {
+   "lục hợp": {
+    "en": "육합"
+   },
+   "lục xung": {
+    "en": "육충"
+   },
+   "lục hại": {
+    "en": "육해"
+   },
+   "tương phá": {
+    "en": "파"
+   },
+   "tương hình": {
+    "en": "형"
+   },
+   "tự hình": {
+    "en": "자형"
+   },
+   "tam hợp": {
+    "en": "삼합"
+   },
+   "bán hợp": {
+    "en": "반합"
+   },
+   "tam hội": {
+    "en": "삼회"
+   },
+   "can ngũ hợp": {
+    "en": "천간합"
+   },
+   "can tương xung": {
+    "en": "천간충"
+   },
+   "ngũ hợp": {
+    "en": "천간합"
+   },
+   "tương xung": {
+    "en": "천간충"
+   }
+  },
+  "than_vuong": {
+   "vượng": {
+    "en": "신강"
+   },
+   "nhược": {
+    "en": "신약"
+   },
+   "trung hoà": {
+    "en": "중화"
+   }
+  },
+  "cach_cuc": {
+   "Chính Quan cách": {
+    "en": "정관격"
+   },
+   "Thất Sát cách": {
+    "en": "칠살격"
+   },
+   "Chính Tài cách": {
+    "en": "정재격"
+   },
+   "Thiên Tài cách": {
+    "en": "편재격"
+   },
+   "Chính Ấn cách": {
+    "en": "정인격"
+   },
+   "Thiên Ấn cách": {
+    "en": "편인격"
+   },
+   "Thực Thần cách": {
+    "en": "식신격"
+   },
+   "Thương Quan cách": {
+    "en": "상관격"
+   },
+   "Kiến Lộc cách": {
+    "en": "건록격"
+   },
+   "Dương Nhận cách": {
+    "en": "양인격"
+   },
+   "Nguyệt Kiếp cách": {
+    "en": "월겁격"
+   }
+  },
+  "nhom_thap_than": {
+   "Quan Sát": {
+    "en": "관성"
+   },
+   "Ấn": {
+    "en": "인성"
+   },
+   "Tỷ Kiếp": {
+    "en": "비겁"
+   },
+   "Tài": {
+    "en": "재성"
+   },
+   "Thực Thương": {
+    "en": "식상"
+   }
+  },
+  "sach": {
+   "Tam Mệnh Thông Hội": {
+    "en": "삼명통회"
+   }
+  },
+  "nap_am": {
+   "Hải Trung Kim": {
+    "en": "해중금"
+   },
+   "Lô Trung Hỏa": {
+    "en": "노중화"
+   },
+   "Đại Lâm Mộc": {
+    "en": "대림목"
+   },
+   "Lộ Bàng Thổ": {
+    "en": "노방토"
+   },
+   "Kiếm Phong Kim": {
+    "en": "검봉금"
+   },
+   "Sơn Đầu Hỏa": {
+    "en": "산두화"
+   },
+   "Giản Hạ Thủy": {
+    "en": "간하수"
+   },
+   "Thành Đầu Thổ": {
+    "en": "성두토"
+   },
+   "Bạch Lạp Kim": {
+    "en": "백랍금"
+   },
+   "Dương Liễu Mộc": {
+    "en": "양류목"
+   },
+   "Tuyền Trung Thủy": {
+    "en": "천중수"
+   },
+   "Ốc Thượng Thổ": {
+    "en": "옥상토"
+   },
+   "Tích Lịch Hỏa": {
+    "en": "벽력화"
+   },
+   "Tùng Bách Mộc": {
+    "en": "송백목"
+   },
+   "Trường Lưu Thủy": {
+    "en": "장류수"
+   },
+   "Sa Trung Kim": {
+    "en": "사중금"
+   },
+   "Sơn Hạ Hỏa": {
+    "en": "산하화"
+   },
+   "Bình Địa Mộc": {
+    "en": "평지목"
+   },
+   "Bích Thượng Thổ": {
+    "en": "벽상토"
+   },
+   "Kim Bạch Kim": {
+    "en": "금박금"
+   },
+   "Phú Đăng Hỏa": {
+    "en": "복등화"
+   },
+   "Thiên Hà Thủy": {
+    "en": "천하수"
+   },
+   "Đại Dịch Thổ": {
+    "en": "대역토"
+   },
+   "Thoa Xuyến Kim": {
+    "en": "차천금"
+   },
+   "Tang Đố Mộc": {
+    "en": "상자목"
+   },
+   "Đại Khê Thủy": {
+    "en": "대계수"
+   },
+   "Sa Trung Thổ": {
+    "en": "사중토"
+   },
+   "Thiên Thượng Hỏa": {
+    "en": "천상화"
+   },
+   "Thạch Lựu Mộc": {
+    "en": "석류목"
+   },
+   "Đại Hải Thủy": {
+    "en": "대해수"
+   }
+  },
+  "khai_niem": {
+   "nhật chủ": {
+    "en": "일간"
+   },
+   "dụng thần": {
+    "en": "용신"
+   },
+   "hỷ thần": {
+    "en": "희신"
+   },
+   "kỵ thần": {
+    "en": "기신"
+   },
+   "đại vận": {
+    "en": "대운"
+   },
+   "lưu niên": {
+    "en": "세운"
+   },
+   "lưu nguyệt": {
+    "en": "월운"
+   },
+   "tàng can": {
+    "en": "장간"
+   },
+   "thân vượng": {
+    "en": "신왕"
+   },
+   "thân nhược": {
+    "en": "신약"
+   },
+   "nạp âm": {
+    "en": "납음"
+   }
+  },
+  "truong_sinh": {
+   "Trường Sinh": {
+    "en": "장생"
+   },
+   "Mộc Dục": {
+    "en": "목욕"
+   },
+   "Quan Đới": {
+    "en": "관대"
+   },
+   "Lâm Quan": {
+    "en": "건록"
+   },
+   "Đế Vượng": {
+    "en": "제왕"
+   },
+   "Suy": {
+    "en": "쇠"
+   },
+   "Bệnh": {
+    "en": "병"
+   },
+   "Tử": {
+    "en": "사"
+   },
+   "Mộ": {
+    "en": "묘"
+   },
+   "Tuyệt": {
+    "en": "절"
+   },
+   "Thai": {
+    "en": "태"
+   },
+   "Dưỡng": {
+    "en": "양"
+   }
+  }
+ },
+ "lich": {
+  "hoang_dao": {
+   "hoàng đạo": {
+    "en": "황도길일"
+   },
+   "hắc đạo": {
+    "en": "흑도일"
+   }
+  }
+ },
+ "phongthuy": {
+  "quai": {
+   "Khảm": {
+    "en": "감"
+   },
+   "Khôn": {
+    "en": "곤"
+   },
+   "Chấn": {
+    "en": "진"
+   },
+   "Tốn": {
+    "en": "손"
+   },
+   "Càn": {
+    "en": "건"
+   },
+   "Đoài": {
+    "en": "태"
+   },
+   "Cấn": {
+    "en": "간"
+   },
+   "Ly": {
+    "en": "리"
+   }
+  },
+  "du_nien": {
+   "Sinh Khí": {
+    "en": "생기"
+   },
+   "Thiên Y": {
+    "en": "천의"
+   },
+   "Diên Niên": {
+    "en": "연년"
+   },
+   "Phục Vị": {
+    "en": "복위"
+   },
+   "Hoạ Hại": {
+    "en": "화해"
+   },
+   "Lục Sát": {
+    "en": "육살"
+   },
+   "Ngũ Quỷ": {
+    "en": "오귀"
+   },
+   "Tuyệt Mệnh": {
+    "en": "절명"
+   }
+  },
+  "huong": {
+   "Bắc": {
+    "en": "북"
+   },
+   "Đông Bắc": {
+    "en": "북동"
+   },
+   "Đông": {
+    "en": "동"
+   },
+   "Đông Nam": {
+    "en": "남동"
+   },
+   "Nam": {
+    "en": "남"
+   },
+   "Tây Nam": {
+    "en": "남서"
+   },
+   "Tây": {
+    "en": "서"
+   },
+   "Tây Bắc": {
+    "en": "북서"
+   },
+   "Trung tâm": {
+    "en": "중앙"
+   }
+  },
+  "nhom": {
+   "Đông tứ mệnh": {
+    "en": "동사명"
+   },
+   "Tây tứ mệnh": {
+    "en": "서사명"
+   },
+   "Đông tứ trạch": {
+    "en": "동사택"
+   },
+   "Tây tứ trạch": {
+    "en": "서사택"
+   }
+  },
+  "sao_bay": {
+   "Nhất Bạch": {
+    "en": "일백"
+   },
+   "Nhị Hắc": {
+    "en": "이흑"
+   },
+   "Tam Bích": {
+    "en": "삼벽"
+   },
+   "Tứ Lục": {
+    "en": "사록"
+   },
+   "Ngũ Hoàng": {
+    "en": "오황"
+   },
+   "Lục Bạch": {
+    "en": "육백"
+   },
+   "Thất Xích": {
+    "en": "칠적"
+   },
+   "Bát Bạch": {
+    "en": "팔백"
+   },
+   "Cửu Tử": {
+    "en": "구자"
+   }
+  }
+ }
 }

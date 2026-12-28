@@ -1247,7 +1247,7 @@
    "nen_chu_dong": "1a4e412005a2d0"
   },
   "Thất Sát": {
-   "chu_de": "eb602f5a5bd575",
+   "chu_de": "eb602f5a741ed4",
    "nen_thuan": "c71096e637c181",
    "de_vap": "f3d7bf82c1b924",
    "nen_chu_dong": "0ca93f748561c6"
@@ -1291,7 +1291,7 @@
    "nen_chu_dong": "8f096cf8ab2ce7"
   },
   "Thương Quan": {
-   "chu_de": "9d030c418c3a90",
+   "chu_de": "9d030c41b881af",
    "nen_thuan": "c17391c8815df4",
    "de_vap": "e68adc058df496",
    "nen_chu_dong": "83e134c1fdc2f8"
@@ -1335,7 +1335,7 @@
  },
  "thang": {
   "Tỷ Kiên": "fd28a0f658a895",
-  "Kiếp Tài": "25202501a2b0de",
+  "Kiếp Tài": "25202501e4655a",
   "Thực Thần": "17e7e9be9e76cb",
   "Thương Quan": "a79c714db81985",
   "Thiên Tài": "aed7e81e65375c",
@@ -1362,10 +1362,10 @@
    "cuoc_doi_tom": "0db93950cc76a0",
    "cuoc_doi_dau": "da6b6a5390610f",
    "cuoc_doi_sau": "8a6985513ce63c",
-   "nam_nay_tieu_de": "90b12e9b98289b",
-   "nam_nay_hop": "479ed45cc34f70",
-   "nam_nay_muc": "32d9c5da49c16f",
-   "nam_nay_tom": "d2a651a2108caf"
+   "nam_nay_tieu_de": "90b12e9b70a680",
+   "nam_nay_hop": "479ed45c1240fe",
+   "nam_nay_muc": "32d9c5dafa00a9",
+   "nam_nay_tom": "d2a651a28cda50"
   },
   "chua_khoi": {
    "cuoc_doi_sau": "8a6985513ce63c",
@@ -1397,8 +1397,8 @@
    "loi_khuyen": "a3dd3dda578095"
   },
   "hinh": {
-   "tieu_de": "000f21f1abc03a",
-   "y": "5b0da9bac9c136",
+   "tieu_de": "000f21f114b3a2",
+   "y": "5b0da9ba3013a1",
    "loi_khuyen": "f166de674fd0f2"
   }
  },

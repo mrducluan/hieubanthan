@@ -16,10 +16,11 @@ lấy từ `VIEC`, nhãn hai lựa chọn chỉ lấy khi khớp danh mục `LUA
 """
 from __future__ import annotations
 
+import json
 import re
 
 from app import ngon_ngu
-from app.kb import tarot_kb as kb
+from app.kb import nap, tarot_kb as kb
 
 Y_DINH = ("nguoi_khac", "lua_chon", "thoi_diem", "cach_lam", "ly_do", "quyet_dinh", "ket_qua", "hieu_minh", "tong_quat")
 
@@ -118,7 +119,8 @@ _RX_LV = {k: re.compile(rf"(?<![a-z])({v})(?![a-z])") for k, v in _LV_TU.items()
 def linh_vuc(t: str) -> str | None:
     t = re.sub(r"\b(bai hoc|moi viec|moi thu|co the nao)\b", " ", t)
     tot, diem = None, (0, 0)
-    for lv, r in (_RX_LV_EN if _la_tieng_anh() else _RX_LV).items():
+    b = rieng()
+    for lv, r in (b.linh_vuc if b else _RX_LV_EN if _la_tieng_anh() else _RX_LV).items():
         ds = [m for m in r.finditer(t)]
         if ds:
             d = (len(ds), -ds[0].start())
@@ -204,13 +206,78 @@ def _la_tieng_anh() -> bool:
     return ngon_ngu.hien_tai() == "en"
 
 
+# ------------------------------------------------------------------ BA-3: câu hỏi bằng ngôn ngữ có kho luật riêng (tiếng Hàn, tiếng Hoa)
+TEP_RIENG = "tarot_cau_hoi.json"
+
+
+class _Rieng:
+    """Bảng luật của một ngôn ngữ không tách từ bằng dấu cách: cùng danh mục mã, mẫu viết trong KB. Tiếng Hoa: hai lối chữ về một lối."""
+
+    def __init__(self, nn: str):
+        from app.hoidap import so_mau  # noqa: PLC0415
+        d = json.loads(nap.duong(TEP_RIENG, nn).read_text(encoding="utf-8"))
+        self.gian = so_mau._kho("zh").gian if nn.startswith("zh") else None  # noqa: SLF001
+        r = lambda ds: [re.compile(self.chu(x)) for x in ds]   # noqa: E731
+        self.y_dinh = {k: r(v) for k, v in d["y_dinh"].items()}
+        self.hoi, self.toi, self.nguoc = (re.compile(self.chu(d[k])) for k in ("hoi", "toi", "nguoc"))
+        nhom = {ma: lv for ma, _, lv, _ in VIEC}
+        self.viec = [(ma, nhan, nhom[ma], r(ps)) for ma, (nhan, ps) in d["viec"].items()]
+        self.nhan_viec = {ma: (nhan, nhom[ma]) for ma, (nhan, _) in d["viec"].items()}
+        self.linh_vuc = {k: re.compile(self.chu(v)) for k, v in d["linh_vuc"].items()}
+        self.tach = re.compile(self.chu(d["tach"]))
+        self.lua_chon = [(re.compile(self.chu(a)), re.compile(self.chu(b)), na, nb) for a, b, na, nb in d["lua_chon"]]
+        self.la_thu, self.so_thu = re.compile(self.chu(d["la_thu"])), {self.chu(k): v for k, v in d["so_thu"].items()}
+        self.vi_tri = [(ma, re.compile(self.chu(v))) for ma, v in d["vi_tri"].items()]
+        self.trai_bai = {k: r(v) for k, v in d["trai_bai"].items()}
+        self.khai_niem = {k: r(v) for k, v in d["khai_niem"].items()}
+        x = d["la"]
+        dem = [(f"{b}_{n}", re.compile(self.chu(rf"(?:{tb}){x['noi']}(?:{tn})(?!\d)"))) for b, tb in x["bo"].items() for n, tn in x["so"].items()]
+        dai = [(f"dai_{n}", re.compile(self.chu(rf"^(?:{t}){x['duoi']}|(?:{t}){x['duoi']}|^(?:{t})$"))) for n, t in x["dai"].items()]
+        self.la = [*dem, *dai]
+
+    def chu(self, s: str) -> str:
+        return s.translate(self.gian) if self.gian else s
+
+    def chuan(self, cau: str) -> str:
+        from app.hoidap import so_mau  # noqa: PLC0415
+        # giữ dấu hỏi cuối: câu ngắn không có trợ từ hỏi vẫn là câu hỏi
+        return self.chu(so_mau.tron(cau)) + ("?" if re.search(r"[?？]\s*$", cau or "") else "")
+
+
+@ngon_ngu.lru(maxsize=8)
+def _nap_rieng(nn: str) -> _Rieng:
+    return _Rieng(nn)
+
+
+def rieng() -> _Rieng | None:
+    nn = ngon_ngu.hien_tai()
+    nn = "zh-hant" if nn.startswith("zh") else nn        # một bảng cho cả hai lối chữ Hoa
+    return _nap_rieng(nn) if nn not in ("vi", "en") and nap.duong(TEP_RIENG, nn).exists() else None
+
+
+def nhan_viec() -> dict[str, tuple[str, str | None]]:
+    """{mã việc: (nhãn theo ngôn ngữ lượt gọi, lĩnh vực)} — cùng danh mục mã ở mọi ngôn ngữ. Nhãn đọc ở tệp của đúng ngôn ngữ (chữ giản / phồn)."""
+    if rieng():
+        nhom = {ma: lv for ma, _, lv, _ in VIEC}
+        d = json.loads(nap.duong(TEP_RIENG, ngon_ngu.hien_tai()).read_text(encoding="utf-8"))
+        return {ma: (x[0], nhom[ma]) for ma, x in d["viec"].items()}
+    return {ma: (nhan, lv) for ma, nhan, lv, _ in (VIEC_EN if _la_tieng_anh() else VIEC)}
+
+
 def _rx_y_dinh() -> dict:
+    if b := rieng():
+        return b.y_dinh
     return _RX_EN if _la_tieng_anh() else _RX
 
 
 def _chuan(cau: str) -> str:
+    if b := rieng():
+        return b.chuan(cau)
     from app.luangiai.hoi import chuan_hoa_cau  # noqa: PLC0415
     return f" {chuan_hoa_cau(cau)} "
+
+
+W_LUAT, W_DOAN = 0.8, 0.25          # điểm của luật khớp rõ / chỉ đoán theo dạng câu, cộng với kho câu mẫu
 
 
 def y_dinh(t: str) -> str:
@@ -222,6 +289,29 @@ def y_dinh_ro(t: str) -> tuple[str, bool]:
     """(ý định, khớp mẫu rõ hay chỉ đoán theo dạng câu)."""
     if not t.strip():
         return "tong_quat", False
+    if rieng():
+        return _y_dinh_kho(t)
+    return _y_dinh_luat(t)
+
+
+def _y_dinh_kho(t: str) -> tuple[str, bool]:
+    """Tiếng Hàn, tiếng Hoa: luật viết tay + kho câu mẫu (`hoidap/kho_mau/tarot_*.json`) cùng cho điểm — luật một mình học vẹt."""
+    from app.hoidap import so_mau  # noqa: PLC0415
+    luat, ro = _y_dinh_luat(t)
+    k = so_mau._kho("tarot_" + so_mau.HO[ngon_ngu.hien_tai()])  # noqa: SLF001
+    f = k.dac_trung(t)
+    g, gan = k.giong(f)
+    p = {y: so_mau.W_TAN_SUAT * v for y, v in k.tan_suat(f).items()}
+    z = sum(g.values()) or 1.0
+    for y, v in g.items():
+        p[y] += so_mau.W_GIONG * v / z
+    if ro or luat == "tong_quat":
+        p[luat] = p.get(luat, 0.0) + (W_LUAT if ro else W_DOAN)
+    y = max(sorted(p), key=p.get)
+    return y, ro or gan >= so_mau.NEN_S
+
+
+def _y_dinh_luat(t: str) -> tuple[str, bool]:
     RX = _rx_y_dinh()
     for ma in _THU_TU:
         if any(r.search(t) for r in RX[ma]):
@@ -230,6 +320,10 @@ def y_dinh_ro(t: str) -> tuple[str, bool]:
                 return ("lua_chon" if any(r.search(t) for r in RX["lua_chon"]) else "quyet_dinh"), True
             return ("nguoi_khac" if ma == "nguoi_khac_dau" else ma), True
     # Không khớp mẫu nào: câu có dạng hỏi thì vẫn đọc như câu hỏi (không rơi về "chung chung").
+    if b := rieng():
+        if b.hoi.search(t):
+            return "ket_qua", False
+        return ("ket_qua", False) if len(t) >= 14 else ("tong_quat", False)
     tu = t.split()
     if _la_tieng_anh():
         if re.search(r"^ (is|are|am|do|does|did|can|could|would|has|have) ", t) or t.strip().endswith("?"):
@@ -249,16 +343,25 @@ def y_dinh_ro(t: str) -> tuple[str, bool]:
 def viec(t: str) -> tuple[str | None, str | None, str | None]:
     """(mã việc, nhãn, lĩnh vực) — việc khớp mẫu dài nhất."""
     tot, dai = (None, None, None), 0
-    for ma, nhan, lv, rxs in (_RX_VIEC_EN if _la_tieng_anh() else _RX_VIEC):
+    b = rieng()
+    for ma, nhan, lv, rxs in (b.viec if b else _RX_VIEC_EN if _la_tieng_anh() else _RX_VIEC):
         for r in rxs:
             m = r.search(t)
             if m and len(m.group(0)) > dai:
                 tot, dai = (ma, nhan, lv), len(m.group(0))
-    return tot
+    return (tot[0], *nhan_viec()[tot[0]]) if b and tot[0] else tot
 
 
 def lua_chon(t: str) -> list[str] | None:
     """Nhãn hai phương án [đường A, đường B] nếu câu khớp một cặp trong danh mục (A = giữ như cũ, B = thay đổi)."""
+    if bg := rieng():
+        cap = json.loads(nap.duong(TEP_RIENG, ngon_ngu.hien_tai()).read_text(encoding="utf-8"))["lua_chon"]
+        for m in bg.tach.finditer(t):
+            a, b = t[max(0, m.start() - 20):m.start() + 1], t[m.end():m.end() + 20]
+            for (pa, pb, _, _), (_, _, na, nb) in zip(bg.lua_chon, cap):
+                if (pa.search(a) and pb.search(b)) or (pb.search(a) and pa.search(b)):
+                    return [na, nb]
+        return None
     m = re.search(r"(.{0,60})\b(?:or|vs|versus)\b(.{0,60})" if _la_tieng_anh() else r"(.{0,60})\b(?:hay|hoac|voi|va)\b(.{0,60})", t)
     if not m:
         return None
