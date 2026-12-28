@@ -47,6 +47,9 @@ type Buoc = "hoi" | "xao" | "rut" | "lat" | "doc";
 const CAC_BUOC: Buoc[] = ["hoi", "xao", "rut", "lat", "doc"];
 const THU_TU_TB: MaTraiBai[] = ["mot_la", "ba_la_loi_khuyen", "ba_la_thoi_gian", "hai_lua_chon", "khi_nao", "nam_la", "celtic"];
 
+/** Câu đã đủ dài để gợi ý trải bài: chữ Hán, chữ Hàn mỗi ký tự là một tiếng nên 4 ký tự đã thành câu; chữ Latin cần 6. */
+const duCau = (s: string) => s.trim().length >= (/[\u3400-\u9fff\uac00-\ud7a3]/.test(s) ? 4 : 6);
+
 export function Tarot() {
   const c = useChu();
   const { c: t, en, la: chuLa } = useChuTarot();
@@ -94,7 +97,7 @@ export function Tarot() {
   useEffect(() => {
     if (buoc !== "hoi") return;
     const q = cau.trim();
-    if (q.length < 6) { setHieu(null); return; }
+    if (q.length < 2) { setHieu(null); return; }   // câu nguy hiểm có khi rất ngắn ("想死", "tự tử") → vẫn hỏi engine
     let huy = false;
     const t = setTimeout(() => {
       postJson<HieuCau>("/api/tarot/hieu-cau", { cau_hoi: q.slice(0, 500), ...(chuDe ? { chu_de: chuDe } : {}) })
@@ -103,7 +106,7 @@ export function Tarot() {
     return () => { huy = true; clearTimeout(t); };
   }, [cau, chuDe, buoc]);
   // TR-5: engine hiểu câu → trải bài hợp nhất được chọn LUÔN (bớt một việc phải quyết); người dùng đã tự chọn thì giữ lựa chọn đó.
-  const goiYTb = hieu && !hieu.chan && cau.trim().length >= 6 && laMaTraiBai(hieu.goi_y_trai_bai) && bo?.trai_bai[hieu.goi_y_trai_bai] ? hieu.goi_y_trai_bai : null;
+  const goiYTb = hieu && !hieu.chan && duCau(cau) && laMaTraiBai(hieu.goi_y_trai_bai) && bo?.trai_bai[hieu.goi_y_trai_bai] ? hieu.goi_y_trai_bai : null;
   useEffect(() => { if (buoc === "hoi" && goiYTb && !tbTay) setMaTb(goiYTb); }, [goiYTb, tbTay, buoc]);
   const dungGoiY = () => {
     if (!hieu) return;
@@ -267,7 +270,7 @@ export function Tarot() {
           <textarea ref={refCau} id="cau-hoi-tarot" rows={2} value={cau} onChange={(e) => setCau(e.target.value.replace(/\n/g, " ").slice(0, 200))} placeholder={t("o_cau.goi_y")} data-testid="o-cau-hoi"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); batDau(); } }}
             className="mt-1 block w-full resize-none rounded-xl border border-line bg-bg/60 px-4 py-3 text-base text-fg placeholder:text-fg-faint transition-colors hover:border-gold/30 focus-visible:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30" />
-          {hieu && cau.trim().length >= 6 && (
+          {hieu && (duCau(cau) || hieu.chan === "an_toan") && (
             <div className="mt-2 rounded-xl border border-gold/30 bg-gold/5 px-3 py-2 text-sm" data-testid="goi-y-cau-hoi" aria-live="polite">
               {hieu.chan === "an_toan" && hieu.loi ? <p className="text-fg">{hieu.loi}</p> : (
                 <>

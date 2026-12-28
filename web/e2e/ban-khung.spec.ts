@@ -14,7 +14,11 @@ async function chuLa(page: Page): Promise<string[]> {
     const ds: string[] = [document.title];
     for (const e of document.querySelectorAll("body *")) {
       if (e.closest("script,style,noscript,[lang=en],[lang=vi],[data-nextjs-toast]")) continue;
-      for (const a of ["aria-label", "title", "alt", "placeholder"]) { const v = e.getAttribute(a); if (v) ds.push(v); }
+      for (const a of ["aria-label", "title", "alt", "placeholder"]) {
+        // Tên quốc tế của lá bài trong ngoặc ở alt ảnh ("權杖七 (Seven of Wands)") là chủ ý, như bản Việt — chỉ bỏ đúng phần ngoặc ấy.
+        const v = a === "alt" && e.closest("[data-mat-truoc]") ? e.getAttribute(a)?.replace(/ \([A-Z][A-Za-z ]+\)/, "") : e.getAttribute(a);
+        if (v) ds.push(v);
+      }
       for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent?.trim()) ds.push(n.textContent.trim());
     }
     return ds;

@@ -244,3 +244,11 @@ test("TR-5: chip chuyện hay hỏi điền câu mẫu → máy chọn trải b�
   // điện thoại: không tràn ngang
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
+
+test("câu nguy hiểm rất ngắn vẫn được hỗ trợ ngay khi gõ; câu thường quá ngắn thì chưa gợi ý", async ({ page }) => {
+  await page.goto("/tarot");
+  await page.getByTestId("o-cau-hoi").fill("tự tử");
+  await expect(page.getByTestId("goi-y-cau-hoi")).toContainText("rất tiếc", { timeout: 20_000 });
+  await page.getByTestId("o-cau-hoi").fill("yêu");
+  await expect(page.getByTestId("goi-y-cau-hoi")).toHaveCount(0);
+});
