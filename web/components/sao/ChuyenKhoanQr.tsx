@@ -270,6 +270,11 @@ export function ChuyenKhoanQr({ ck, quayLai, xong, nguon, tieuDeXong }: {
             <DongChep nhan="Số tiền" giaTri={String(ck.so_tien)} hien={vnd(ck.so_tien)} ma="so-tien" />
             <DongChep nhan="Nội dung (ghi đúng)" giaTri={ck.noi_dung} noiBat ma="noi-dung" />
           </div>
+          {ck.noi_dung.startsWith("HBT0") && (
+            <p className="text-[13px] leading-snug text-fg-muted" data-testid="ck-nhac-so-0">
+              Gõ tay thì sau HBT là <b className="text-fg">số 0</b>, không phải chữ O. Bấm chép cho chắc.
+            </p>
+          )}
           <p className="text-[11.5px] leading-snug text-fg-faint">
             Tiền vào tài khoản {ck.ngan_hang} của Hiểu Bản Thân, hệ thống xác nhận tự động. {chu.ghiChu}
           </p>

@@ -21,10 +21,14 @@ export function maDonQuayVe(ma: string | null, orderId: string | null): string {
 
 /** Mã đơn trong nội dung chuyển khoản ngân hàng báo về (vd "MBVCB.123.HBT0100001.CT tu …", "QR - hbt0100001 GD 7509").
  *  Ký tự lạ ngân hàng chèn (. - _ /) coi như dấu cách; sau mã phải là hết chuỗi hoặc không phải chữ số, để
- *  "HBT0100001 123456" không đọc nhầm thành mã dài hơn. Không có → null. */
+ *  "HBT0100001 123456" không đọc nhầm thành mã dài hơn. Không có → null.
+ *  Khách gõ tay hay viết chữ O thay số 0 ("HBTO100028", đơn 100028 ngày 26/12/2026 kẹt "Chờ" vì vậy): chỉ khi không có
+ *  mã viết đúng mới đọc lại, đúng 7 ký tự số / chữ O, O → 0. Đủ 7 ký tự thì dừng nên chữ O của tên ngân hàng dính liền
+ *  ("HBT0100028OCB") không thành số. Số tiền vẫn do SQL nap_sao_tu_cong so với đơn. */
 export function maDonTrongNoiDung(s: unknown): number | null {
   if (typeof s !== "string") return null;
-  const m = /HBT ?(\d{7,15})(?![0-9])/.exec(s.toUpperCase().replace(/[^0-9A-Z]+/g, " "));
-  const n = m ? Number(m[1]) : NaN;
+  const sach = s.toUpperCase().replace(/[^0-9A-Z]+/g, " ");
+  const so = /HBT ?(\d{7,15})(?![0-9])/.exec(sach)?.[1] ?? /HBT ?([0-9O]{7})(?![0-9])/.exec(sach)?.[1]?.replaceAll("O", "0");
+  const n = so ? Number(so) : NaN;
   return Number.isSafeInteger(n) && n > 0 ? n : null;
 }
