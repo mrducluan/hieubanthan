@@ -21,6 +21,7 @@ from app.kb import battu_doi_song_kb as kb_ds
 from app.kb import nap, ten as _ten
 from app.kb import tuvi_luan_hoi_kb as kb_tv
 from app.kb.loi import L
+from app.kb.loi import cau as _ghep
 from app.luangiai import chu_y_nam as cyn
 from app.luangiai import tuvi_luan_hoi as lh
 from app.luangiai.doi_song_chung import _ma, slug
@@ -148,7 +149,7 @@ def _mo_ta_ngay(pt: dict) -> str:
     else:
         # nêu trụ bên kia ("six harm with the hour branch") — chỉ in tên quan hệ thì hai trụ cùng loại ra "six harm; six harm"
         qh = list(dict.fromkeys(
-            f"{_ten.ten('quan_he', q['loai'])} with the {_TRU_EN[next((t for t in q['tru'] if t != 2), 2)]} branch"
+            _ghep("{qh} with the {tru} branch").format(qh=_ten.ten("quan_he", q["loai"]), tru=_ghep(_TRU_EN[next((t for t in q["tru"] if t != 2), 2)]))
             for q in pt["mr"]["quan_he"] if 2 in q["tru"] and not q["loai"].startswith("can ")))
         qh_str = f"; {'; '.join(qh)}" if qh else L("lh.bt.khong_qh", "; không xung, hình, hợp với trụ khác")
     return L("lh.bt.mo_ta_ngay", "Chi ngày {chi} (cung vợ chồng), bản khí là {tt}{qh}",

@@ -141,6 +141,8 @@ web ChanDungNet (câu chân dung + bản đồ sáu cặp nét) · MaTranBaCach 
 - Mã kiểm chứng `ds.chan_dung.{net,lop,hai_mat,cong_viec_tien,tinh_cam_gia_dinh,khi_met,loi_khuyen}.*`, phái `chan_dung_net_1`; ở Điểm
   giao thoa các mã này tính là "con người", không phải mức công việc / tình cảm.
 - Lời KB mới (`chan_dung_net_kb.json`, vi + en) là **nháp máy viết, chờ chủ dự án đọc duyệt** (`nhap_ai_cho_duyet`).
+- Trang chỉ mở ở bản Việt và Anh. Ba bản 繁體 · 简体 · 한국어 chỉ dùng phần mức mảng đời (khối "Hai lá số giống và khác ở đâu"); mở trang thì phải dịch
+  thêm `chan_dung_net_kb.json`.
 
 ### 7.4 Số sau khi làm (40 người ngẫu nhiên)
 

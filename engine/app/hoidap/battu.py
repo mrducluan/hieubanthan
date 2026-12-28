@@ -19,7 +19,7 @@ from app import config
 from app.calc import battu_mo_rong, battu as bt
 from app import ngon_ngu
 from app.luangiai import hoan_canh as hc  # HC-2d
-from app.hoidap import chung, en_gloss, hieu_cau, mo_dau, doi_song_muc as dsm
+from app.hoidap import chung, en_gloss, hieu_ban_ngu, hieu_cau, mo_dau, doi_song_muc as dsm
 from app.hoidap import sach_ghi_hoi as sgh
 from app.luangiai import sach_ghi_mon as sgm
 from app.kb import battu_kb as kb, ten as _ten
@@ -774,7 +774,8 @@ def _ngay_dai(iso: str) -> str:
     if ngon_ngu.la_viet() or not isinstance(iso, str) or iso.count("-") != 2:
         return iso
     y, mo, d = iso.split("-")
-    return f"{chung.ngay_ngan(int(d), int(mo))}, {y}"
+    from app.kb import dinh_dang  # noqa: PLC0415
+    return dinh_dang.ngay(int(d), int(mo), int(y))
 
 
 def _vi_tri(v: str) -> str:
@@ -836,6 +837,7 @@ def tra_loi(cau_hoi: str, sinh: dict | None = None, ngay_xem: dt.date | None = N
     EN-ALL GĐ 3c: ngôn ngữ khác tiếng Việt → phân loại MỘT lần (câu gốc), dựng câu trả lời bản Việt trước để ghi các
     quyết định dựa trên chữ (thứ tự đoạn, đoạn mở đầu, câu trùng — `doi_song_khuon.vi_quyet_dinh`), rồi dựng bản ngôn ngữ
     đó theo đúng các quyết định ấy; cuối cùng đổi chữ của lá số + gói bằng chứng sang ngôn ngữ đó (mã giữ nguyên)."""
+    cau_hoi, hbn = hieu_ban_ngu.doi(cau_hoi, "battu")   # UI-6: câu tiếng Hoa / Hàn → câu chuẩn cùng ý
     pl = phan_loai(cau_hoi)
     ngay_xem = ngay_xem or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     if ngon_ngu.la_viet():
@@ -847,6 +849,9 @@ def tra_loi(cau_hoi: str, sinh: dict | None = None, ngay_xem: dt.date | None = N
     # có số đường dây ở trường riêng `ho_tro` (web hiện TRÊN câu trả lời). Bản Việt không có trường này (golden giữ nguyên).
     if pl["xu_ly"] != "an_toan" and _at.ho_tro_mem_en(cau_hoi):
         kq["ho_tro"] = _at.loi_ho_tro_mem()
+    if hieu_ban_ngu.co_kho():
+        from app.luangiai import loi_tre  # noqa: PLC0415
+        kq = loi_tre.hoi(hieu_ban_ngu.them_ho_tro(kq, hbn), cau_hoi, (sinh or {}).get("lich"), ngay_xem)
     return kq
 
 

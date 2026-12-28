@@ -2,12 +2,13 @@
 // GN — giải nghĩa thuật ngữ bằng ngôn ngữ đời thường (chủ dự án yêu cầu 2026-10-02). Engine trả danh sách
 // thuật ngữ có trong đoạn văn (tra từ điển KB, `thuat_ngu`); web chỉ gạch chân đúng các chữ đã khớp và hiện
 // lời giải nghĩa — không tự tìm hay tự viết nghĩa.
+import { phuHien } from "@/lib/phu-hien";
 import Link from "@/components/khung/Lien";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
 import { banAnh } from "@/lib/duong-en";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_HOI_DAP } from "@/lib/chu/hoi-dap";
@@ -18,6 +19,9 @@ import { viTriNoi, type ViTri } from "@/lib/vi-tri-noi";
 /** EN-ALL: Từ điển chưa có bản Anh → bản Anh không trỏ sang trang tiếng Việt (link hiện lại khi /tu-dien mở bản Anh). */
 const coTuDien = (en: boolean) => !en || Boolean(banAnh("/tu-dien"));
 import { useChuHoiDap } from "@/components/luan-giai/chu-bao-cao";
+
+/** Tên chữ Hán đứng cạnh tên là thừa khi trang đã viết bằng chữ Hán (bản giản thể sẽ in cùng một tên hai lần). */
+const hienHan = (t: { ten: string; han: string | null }) => !!t.han && !t.ten.includes(t.han) && !/^\p{Script=Han}/u.test(t.ten);
 
 export interface ThuatNgu {
   ma: string;
@@ -37,7 +41,7 @@ function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
   const [mo, setMo] = useState(false);
   const [vt, setVt] = useState<ViTri | null>(null);
   const hd = useChuHoiDap();
-  const d = useDuong();
+  const d = useDuong(), coTrang = useCoTrang();
   const id = useId();
   const nut = useRef<HTMLButtonElement>(null);
   const hop = useRef<HTMLSpanElement>(null);
@@ -83,10 +87,10 @@ function The({ t, children }: { t: ThuatNgu; children: ReactNode }) {
         <span ref={hop} id={id} role="tooltip" data-thuat-ngu-hop={t.ma}
           style={{ left: vt?.left ?? 0, top: vt?.top ?? 0, visibility: vt ? "visible" : "hidden" }}
           className="glass-read fixed z-50 block w-72 max-w-[calc(100vw-2rem)] rounded-2xl p-3.5 text-left text-sm font-normal not-italic text-fg backdrop-blur-xl">
-          <span className="block font-semibold text-gold">{t.ten}{t.han && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}</span>
+          <span className="block font-semibold text-gold">{t.ten}{hienHan(t) && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}</span>
           <span className="mt-1 block leading-relaxed">{t.de_hieu}</span>
           {t.vi_du && <span className="mt-1 block text-fg-muted">{`${hd.c("vi_du")} `}{t.vi_du}</span>}
-          {coTuDien(hd.en) && <Link href={d(`/tu-dien#${t.ma}`)} className="mt-1.5 block text-xs text-gold underline">{hd.c("xem_tu_dien")}</Link>}
+          {coTuDien(hd.en) && coTrang("/tu-dien") && <Link href={d(`/tu-dien#${t.ma}`)} className="mt-1.5 block text-xs text-gold underline">{hd.c("xem_tu_dien")}</Link>}
         </span>,
         document.body,
       )}
@@ -120,7 +124,7 @@ export function doanCoThuatNgu(van: string, ds: ThuatNgu[] | undefined, lopDoan?
         if (id && chieu && !daGach.has(`h:${id}`)) {
           daGach.add(`h:${id}`);
           return (
-            <button key={j} type="button" onClick={() => chieu.bam(id)} data-chieu={id} aria-label={taoChu(CHU_HOI_DAP, null, maNgonNguTrang() === "vi" ? "vi" : "en")("xem_tren_hinh", { chu: manh })}
+            <button key={j} type="button" onClick={() => chieu.bam(id)} data-chieu={id} aria-label={taoChu(CHU_HOI_DAP, phuHien("hoi_dap") ?? null, maNgonNguTrang() === "vi" ? "vi" : "en")("xem_tren_hinh", { chu: manh })}
               className="rounded-sm text-fg underline decoration-jade/70 decoration-2 underline-offset-[3px] hover:bg-jade/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-jade">
               {manh}
             </button>
@@ -138,7 +142,7 @@ export function doanCoThuatNgu(van: string, ds: ThuatNgu[] | undefined, lopDoan?
 /** Khung "Giải nghĩa thuật ngữ" cuối câu trả lời / chương. */
 export function KhungGiaiNghia({ ds, moSan = false }: { ds: ThuatNgu[] | undefined; moSan?: boolean }) {
   const hd = useChuHoiDap();
-  const d = useDuong();
+  const d = useDuong(), coTrang = useCoTrang();
   if (!ds?.length) return null;
   return (
     <details open={moSan} className="group rounded-xl border border-line/70 bg-surface-2/60 px-4 py-2.5 text-sm" data-testid="giai-nghia">
@@ -151,11 +155,11 @@ export function KhungGiaiNghia({ ds, moSan = false }: { ds: ThuatNgu[] | undefin
         {ds.map((t) => (
           <div key={t.ma}>
             <dt className="font-semibold text-fg">
-              {t.ten}{t.han && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}
+              {t.ten}{hienHan(t) && <ChuHan className="ml-1.5 font-normal text-fg-faint">{t.han}</ChuHan>}
             </dt>
             <dd className="leading-relaxed text-fg-muted">
               {t.de_hieu}{t.vi_du && <> <span className="text-fg-faint">{`${hd.c("vi_du")} `}{t.vi_du}</span></>}
-              {coTuDien(hd.en) && <>{" "}<Link href={d(`/tu-dien#${t.ma}`)} className="text-xs text-gold underline">{hd.c("tu_dien")}</Link></>}
+              {coTuDien(hd.en) && coTrang("/tu-dien") && <>{" "}<Link href={d(`/tu-dien#${t.ma}`)} className="text-xs text-gold underline">{hd.c("tu_dien")}</Link></>}
             </dd>
           </div>
         ))}

@@ -16,6 +16,7 @@ import re
 import unicodedata
 
 from app import ngon_ngu as _nn
+from app.kb.loi import tach_cau as _tach
 from app.kb.loi import L
 from app.luangiai.hoi import _co
 
@@ -447,7 +448,7 @@ def cau(s: str | None, n: int = 1) -> str:
     s = (s or "").strip()
     if not s:
         return ""
-    ds = [c.strip() for c in re.split(r"(?<=[.!?])\s+", s) if c.strip()][:n]
+    ds = [c.strip() for c in _tach(s) if c.strip()][:n]
     r = " ".join(ds)
     return r if r.endswith((".", "!", "?", ":")) else r + "."
 
@@ -513,7 +514,7 @@ def _chuan(c: str) -> str:
 
 
 def _cac_cau(van: str) -> list[str]:
-    return [c for c in re.split(r"(?<=[.!?])\s+", van or "") if c.strip()]
+    return [c for c in _tach(van or "") if c.strip()]
 
 
 _CHAN = (r"^Câu hỏi để tự soi", r"^Đây là góc nhìn tham khảo", r"^Bát trạch là một trường phái", r"^Lưu ý",

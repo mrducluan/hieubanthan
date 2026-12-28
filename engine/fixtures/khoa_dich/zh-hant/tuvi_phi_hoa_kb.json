@@ -1,0 +1,1428 @@
+{
+ "nhip_3_thang": {
+  "cung_thang": {
+   "Tài Bạch": {
+    "nhan": "67656289129a13",
+    "nhan_ngan": "a85a0d28129a13",
+    "nhan_ngan_nho": "221c1b7c6379f0",
+    "chu_de": "ddb12918022160",
+    "tu_soi": [
+     "de200634f184ab",
+     "b31dd389644d40"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "680f081018ce53",
+      "viec": "40ef2bd74b30cb",
+      "nen_lam": "8162a93fc693a9",
+      "nho": {
+       "ket_luan": "5ccbb42d6d0eea",
+       "viec": "95f709d530e0b4",
+       "nen_lam": "d1f0a218e6de47"
+      }
+     },
+     "binh": {
+      "ket_luan": "e56fecbb63b139",
+      "viec": "20caf80bc4390d",
+      "nen_lam": "5d2ca66619672b",
+      "nho": {
+       "ket_luan": "801d4b664c4b21",
+       "viec": "a7ea20a74b22d8",
+       "nen_lam": "23e45315159e93"
+      }
+     },
+     "can_than": {
+      "ket_luan": "6a27a89975c461",
+      "viec": "0dea9d20fca5df",
+      "nen_lam": "f446bbd9d63f15",
+      "nho": {
+       "ket_luan": "ecfedf40166855",
+       "viec": "7f8a26f8601cf2",
+       "nen_lam": "73e97daf9dce08"
+      }
+     }
+    }
+   },
+   "Quan Lộc": {
+    "nhan": "00c8f865bc62d1",
+    "nhan_ngan": "ff84cbe7bc62d1",
+    "nhan_ngan_nho": "20d21608e54b10",
+    "chu_de": "8b79df30af45f1",
+    "tu_soi": [
+     "bebd107a40ecc6",
+     "d3f010f5f19060"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "f2e1468949ac4f",
+      "viec": "d8ca5ac1a3b8e7",
+      "nen_lam": "339fc4bfb0ed7f",
+      "nho": {
+       "ket_luan": "511017d4c97370",
+       "viec": "7eac125dd10abb",
+       "nen_lam": "4e835cc3d6ec94"
+      }
+     },
+     "binh": {
+      "ket_luan": "9b0bdeab1a7118",
+      "viec": "619de432094cdb",
+      "nen_lam": "f9dce6df2b78b9",
+      "nho": {
+       "ket_luan": "78b77101ef720c",
+       "viec": "e953f689f1250f",
+       "nen_lam": "7883d3683e1a51"
+      }
+     },
+     "can_than": {
+      "ket_luan": "af5a0704e6102a",
+      "viec": "afa15780ee39b2",
+      "nen_lam": "0b49d99c048c7c",
+      "nho": {
+       "ket_luan": "88784801c3d4da",
+       "viec": "9cabe6eaa13604",
+       "nen_lam": "508a0ecc6d21c9"
+      }
+     }
+    }
+   },
+   "Điền Trạch": {
+    "nhan": "5ad92c4ca38b06",
+    "nhan_ngan": "cd4db121b573d5",
+    "chu_de": "cd5e8c980eeb00",
+    "tu_soi": [
+     "b087564ac364c1",
+     "06d5c6db769692"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "793e2407417cd4",
+      "viec": "d358f052c227be",
+      "nen_lam": "bfbbbfbd92f74f",
+      "nho": {
+       "ket_luan": "ec11a85654cef0",
+       "viec": "4fd855fcf281cb",
+       "nen_lam": "c92f2b8498b769"
+      }
+     },
+     "binh": {
+      "ket_luan": "12c2ef03f1e6bf",
+      "viec": "f580dad47195f6",
+      "nen_lam": "44f0ee42644e84",
+      "nho": {
+       "ket_luan": "6055763bca4eee",
+       "viec": "745e34bea34ed7",
+       "nen_lam": "352d0d37a295bd"
+      }
+     },
+     "can_than": {
+      "ket_luan": "a95bf110d2a1db",
+      "viec": "7529530c136bea",
+      "nen_lam": "06e197c68a2337",
+      "nho": {
+       "ket_luan": "fd5394bc0d81fb",
+       "viec": "d60d5ba4ce4aab",
+       "nen_lam": "916337f7f67bdd"
+      }
+     }
+    }
+   },
+   "Tử Nữ": {
+    "nhan_ngan": "c5cc569626468c",
+    "nhan": "7594f0cf25baaf",
+    "nhan_ngan_nho": "588750fc151075",
+    "chu_de": "95ecad3f38a68c",
+    "tu_soi": [
+     "a59b53e7cc88bb",
+     "575ab5e02f309f"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "6b0af4d39e89a8",
+      "viec": "e4f702df0b6c15",
+      "nen_lam": "0967fbab55a9cb"
+     },
+     "binh": {
+      "ket_luan": "7ccb1405285950",
+      "viec": "5048a71dec22d4",
+      "nen_lam": "533ffed2bc936a"
+     },
+     "can_than": {
+      "ket_luan": "b554f869dfa005",
+      "viec": "7048c396db1fe4",
+      "nen_lam": "196cec320a9d55"
+     }
+    }
+   },
+   "Mệnh": {
+    "nhan": "20d24840c684f3",
+    "nhan_ngan": "2c461d97fb4335",
+    "chu_de": "5a00d918639c04",
+    "tu_soi": [
+     "b0d1c2b6d927a7",
+     "0ce9a6cf10effd"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "bc95338e8047a3",
+      "viec": "37ee4392155bc2",
+      "nen_lam": "8a6fc18f18592b"
+     },
+     "binh": {
+      "ket_luan": "f0185fb2ca2b8c",
+      "viec": "1bbfd208b1816a",
+      "nen_lam": "108010be37f210"
+     },
+     "can_than": {
+      "ket_luan": "66138ba0f4fa5b",
+      "viec": "2ec02d222cd241",
+      "nen_lam": "f9f383183fb35b"
+     }
+    }
+   },
+   "Huynh Đệ": {
+    "nhan": "49cc33dba5b99d",
+    "nhan_ngan": "57a0634262f878",
+    "chu_de": "b2246869b64009",
+    "tu_soi": [
+     "f69005fc9f665e",
+     "37fb12e9901364"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "fecff3b0a4adae",
+      "viec": "6f92c8a33e52a3",
+      "nen_lam": "d7163ca406a117"
+     },
+     "binh": {
+      "ket_luan": "d134a25ddd62b9",
+      "viec": "c107500d115cd4",
+      "nen_lam": "55e3d11d73a26b"
+     },
+     "can_than": {
+      "ket_luan": "8ed23b04bca966",
+      "viec": "2ffd14e0b5a309",
+      "nen_lam": "144e19efed14aa",
+      "nho": {
+       "nen_lam": "34dcba60e31ed2"
+      }
+     }
+    }
+   },
+   "Phu Thê": {
+    "nhan": "9bab434a0f6950",
+    "nhan_ngan": "a89370885bec26",
+    "nhan_ngan_nho": "38f1b81ce93d7e",
+    "chu_de": "59b713fceef8a8",
+    "tu_soi": [
+     "32ca8d057b0ff4",
+     "2d1dabfb315860"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "24c01aed666f6c",
+      "viec": "81490036eb761f",
+      "nen_lam": "84b1b571cd076b"
+     },
+     "binh": {
+      "ket_luan": "d3910cd4cecf1f",
+      "viec": "f5403159f3ed43",
+      "nen_lam": "fffe1b6d543983"
+     },
+     "can_than": {
+      "ket_luan": "e0202b80b8d128",
+      "viec": "ce48963217c5fd",
+      "nen_lam": "add727c1b3a79f"
+     }
+    }
+   },
+   "Tật Ách": {
+    "nhan": "40de2003943320",
+    "nhan_ngan": "3c61e84eaa18b6",
+    "chu_de": "e9a3263dd791af",
+    "tu_soi": [
+     "edda559a55794a",
+     "7313b78e06ba4b"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "43e08b47424113",
+      "viec": "47768814ae1a16",
+      "nen_lam": "7c26e6f06e8253"
+     },
+     "binh": {
+      "ket_luan": "72cc20ad968e6d",
+      "viec": "a4c5cff0735f44",
+      "nen_lam": "3b201484f87c51"
+     },
+     "can_than": {
+      "ket_luan": "c0300546eda642",
+      "viec": "4e9e38ce8aeb71",
+      "nen_lam": "eaf48c0a667a34"
+     }
+    }
+   },
+   "Thiên Di": {
+    "nhan": "57b8f4d2048ae3",
+    "nhan_ngan": "0270b5083f70f0",
+    "chu_de": "5895cb0d4c12ec",
+    "tu_soi": [
+     "25b024b8cc8f7f",
+     "4af1727e782ddc"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "37b82f5ebac9d7",
+      "viec": "607dc7e6d6aa74",
+      "nen_lam": "fb2a76982336cd",
+      "nho": {
+       "nen_lam": "f5d46c742a5c45"
+      }
+     },
+     "binh": {
+      "ket_luan": "1a5b9b295014ba",
+      "viec": "3eec8d1db514a5",
+      "nen_lam": "674df10a77c094",
+      "nho": {
+       "nen_lam": "5e5bee1ee24624"
+      }
+     },
+     "can_than": {
+      "ket_luan": "a4c718851a08af",
+      "viec": "fee8b8a4f7b9c7",
+      "nen_lam": "7230ea0abd7b4d",
+      "nho": {
+       "nen_lam": "dd2e5a7b1fe674"
+      }
+     }
+    }
+   },
+   "Nô Bộc": {
+    "nhan": "f4c78a875a2cbf",
+    "nhan_ngan": "0d466a6e677aad",
+    "chu_de": "391230e6d64d75",
+    "tu_soi": [
+     "eda99a12ca4124",
+     "4722ea0d64b7e5"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "bcf2050520cb0b",
+      "viec": "def676d76c730f",
+      "nen_lam": "a15e342386e336"
+     },
+     "binh": {
+      "ket_luan": "86cd41f3d0cd96",
+      "viec": "fd2f7aa371da8b",
+      "nen_lam": "29badf68df951f"
+     },
+     "can_than": {
+      "ket_luan": "dd256e5c426596",
+      "viec": "412b48a4a73a97",
+      "nen_lam": "54721fd7f498b2",
+      "nho": {
+       "nen_lam": "c1033e942c0ca0"
+      }
+     }
+    }
+   },
+   "Phúc Đức": {
+    "nhan": "c7c27ffeff1e4e",
+    "nhan_ngan": "1e963eec28f5b8",
+    "chu_de": "210e8d8531d7b5",
+    "tu_soi": [
+     "79bf8ff30cdced",
+     "275c1c20ab1789"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "ef3cd4edd668b4",
+      "viec": "30199cba9a0680",
+      "nen_lam": "893f3eba2b4ab5"
+     },
+     "binh": {
+      "ket_luan": "9f1efbee258660",
+      "viec": "7c0622f35b8ace",
+      "nen_lam": "ce61e037ed202b"
+     },
+     "can_than": {
+      "ket_luan": "9507e586ad6226",
+      "viec": "4f3d8f402d6fa1",
+      "nen_lam": "bf361469c2cf43"
+     }
+    }
+   },
+   "Phụ Mẫu": {
+    "nhan": "dd3dcd8a0c6ce5",
+    "nhan_ngan": "6bb7da9737042c",
+    "chu_de": "5a593f0b8e62fe",
+    "tu_soi": [
+     "8808ffa35f965c",
+     "c201a092f173ab"
+    ],
+    "muc": {
+     "thuan": {
+      "ket_luan": "3b92a1f861163b",
+      "viec": "155e0a65194a91",
+      "nen_lam": "81d2f0f76ecab1",
+      "nho": {
+       "ket_luan": "bb3892245f4c30",
+       "nen_lam": "79e18ab30623c2"
+      }
+     },
+     "binh": {
+      "ket_luan": "713acb5022364a",
+      "viec": "30f755e61c488e",
+      "nen_lam": "e7975a9caf8dbb"
+     },
+     "can_than": {
+      "ket_luan": "d8453fe9d3026a",
+      "viec": "fa25bebb256467",
+      "nen_lam": "0ab9d104c043c0",
+      "nho": {
+       "nen_lam": "db5783108dfa54"
+      }
+     }
+    },
+    "chu_de_nho": "1b3f0be6b6bdce"
+   }
+  },
+  "muc": {
+   "thuan": {
+    "nhan": "5bdc6399a8efd7",
+    "mo_ta": "1d1d76f6196a63"
+   },
+   "binh": {
+    "nhan": "14c469062527ec",
+    "mo_ta": "1bc28a12d23c14"
+   },
+   "can_than": {
+    "nhan": "90e56b88a13c7f",
+    "mo_ta": "177344b2e90ba8"
+   }
+  },
+  "ly_do": {
+   "chong_ky": "dc22228ec2c127",
+   "song_loc": "b9c4bc681248dd",
+   "loc_nhap_cung_chinh": "3026ef6b179575",
+   "ky_xung_cung_chinh": "e014eb244164e9",
+   "ky_nhap_cung_chinh": "3b93eb86a9e1f4",
+   "khoa_giai": "48ff44d666cacc"
+  },
+  "loc_dich": {
+   "Mệnh": {
+    "tieu_de": "b6eeeb93db56fa",
+    "noi_dung": "418063890403e4"
+   },
+   "Huynh Đệ": {
+    "tieu_de": "d871b97fd319d2",
+    "noi_dung": "672411f54dec64"
+   },
+   "Phu Thê": {
+    "tieu_de": "37fdf3f9ecda28",
+    "noi_dung": "7bd58df3456aac"
+   },
+   "Tử Nữ": {
+    "tieu_de": "9cd75a36f0cd9c",
+    "noi_dung": "f6124c753e678b"
+   },
+   "Tài Bạch": {
+    "tieu_de": "a083396c545626",
+    "noi_dung": "28df71069c763f"
+   },
+   "Tật Ách": {
+    "tieu_de": "813acf2458c54e",
+    "noi_dung": "90e3cae6f62e9f"
+   },
+   "Thiên Di": {
+    "tieu_de": "4cfa890e671664",
+    "noi_dung": "6651be29128dd9"
+   },
+   "Nô Bộc": {
+    "tieu_de": "9cec7b66681958",
+    "noi_dung": "c545aea794f1d7"
+   },
+   "Quan Lộc": {
+    "tieu_de": "4aa7a5a29e1560",
+    "noi_dung": "f5520f4c05eef7"
+   },
+   "Điền Trạch": {
+    "tieu_de": "f228ff77d76d36",
+    "noi_dung": "8ff509c3af34bc"
+   },
+   "Phúc Đức": {
+    "tieu_de": "7fe4ada7d75518",
+    "noi_dung": "c839812ad8026d"
+   },
+   "Phụ Mẫu": {
+    "tieu_de": "dc7579f1191af9",
+    "noi_dung": "58554030fd509c",
+    "nho": {
+     "tieu_de": "35b7ea49585a0d",
+     "noi_dung": "26f9ce213e5ced"
+    }
+   }
+  },
+  "ky_dich": {
+   "Mệnh": {
+    "tieu_de": "1d57f22a244b10",
+    "noi_dung": "01dba13b770148",
+    "huong_xu_ly": "f08a9d8ee12b59"
+   },
+   "Huynh Đệ": {
+    "tieu_de": "cc69aa2dd63511",
+    "noi_dung": "80194a305ae2c8",
+    "huong_xu_ly": "406dd387a02ba6"
+   },
+   "Phu Thê": {
+    "tieu_de": "57d46778d7a2c4",
+    "noi_dung": "ecb8f4d109a9ea",
+    "huong_xu_ly": "be5a304db851bd"
+   },
+   "Tử Nữ": {
+    "tieu_de": "3569aba3ac3238",
+    "noi_dung": "3faceb5adce76c",
+    "huong_xu_ly": "15983c149b5d41"
+   },
+   "Tài Bạch": {
+    "tieu_de": "bdc584fb193b05",
+    "noi_dung": "1f0aaddf707222",
+    "huong_xu_ly": "3b3056b4825130"
+   },
+   "Tật Ách": {
+    "tieu_de": "345f051b520db5",
+    "noi_dung": "8a3530d819a2f0",
+    "huong_xu_ly": "3a899b8835ed7f"
+   },
+   "Thiên Di": {
+    "tieu_de": "33fa70ba6d3d6b",
+    "noi_dung": "8909f484339454",
+    "huong_xu_ly": "fe8383ad0cfde3"
+   },
+   "Nô Bộc": {
+    "tieu_de": "9206ad1792e795",
+    "noi_dung": "097b7033e12a04",
+    "huong_xu_ly": "5eec37f35d89d2",
+    "nho": {
+     "huong_xu_ly": "e6bcf23116468e"
+    }
+   },
+   "Quan Lộc": {
+    "tieu_de": "0a27707016a630",
+    "noi_dung": "8440c0e31065b5",
+    "huong_xu_ly": "c8264de4d1a4f2"
+   },
+   "Điền Trạch": {
+    "tieu_de": "80fdb432f0208b",
+    "noi_dung": "5f2c96678511df",
+    "huong_xu_ly": "08565876605a38"
+   },
+   "Phúc Đức": {
+    "tieu_de": "3ea9618595ce4a",
+    "noi_dung": "e4080f9a39f088",
+    "huong_xu_ly": "f0df899c916658"
+   },
+   "Phụ Mẫu": {
+    "tieu_de": "6b1314af527b65",
+    "noi_dung": "7d120f94f4c118",
+    "huong_xu_ly": "e874863c134d15",
+    "nho": {
+     "noi_dung": "e418108aea95e1"
+    }
+   }
+  },
+  "ky_xung": {
+   "Mệnh": "68ad918ee67577",
+   "Tài Bạch": "cb37ce983d94f8",
+   "Quan Lộc": "a4932f8b0d26cd"
+  },
+  "quyen_dich": {
+   "Mệnh": "c1369ee4c936b5",
+   "Huynh Đệ": "c9f8fd0df41072",
+   "Phu Thê": "45a3103a330053",
+   "Tử Nữ": "a9f6404b493f76",
+   "Tài Bạch": "e513d3b2997b91",
+   "Tật Ách": "c28fc88b95eb75",
+   "Thiên Di": "42476a80ba6e50",
+   "Nô Bộc": "27bbf307706cf9",
+   "Quan Lộc": "07cfd2789e8d03",
+   "Điền Trạch": "e9f0146d44dacc",
+   "Phúc Đức": "46dda7ce5aef80",
+   "Phụ Mẫu": "08512d5f513d94"
+  },
+  "khoa_dich": {
+   "Mệnh": "9e447f7253be81",
+   "Huynh Đệ": "d569e61db19361",
+   "Phu Thê": "84b5979724b8f9",
+   "Tử Nữ": "b527041311ea1a",
+   "Tài Bạch": "e15958a882bb78",
+   "Tật Ách": "e245ce29162228",
+   "Thiên Di": "2941566af5f840",
+   "Nô Bộc": "a91faceabfa296",
+   "Quan Lộc": "e6b39add2c1383",
+   "Điền Trạch": "d2cc3acaad3f24",
+   "Phúc Đức": "0f8fc12eda7b5c",
+   "Phụ Mẫu": "8144dbddc46af0"
+  },
+  "bo_sung": {
+   "song_loc": "61ea1b5a625bf7",
+   "loc_vao_thang": "cfe6d3479051d0",
+   "chong_ky": "5290e4a22203ae",
+   "ky_vao_thang": "9867410c57724c",
+   "khoa_giai": "fff8c13939311b",
+   "loc_ky_cung": "7332434edf7b60",
+   "lap_lai_loc": "396de136e66e06",
+   "lap_lai_ky": "080e1f2da3a055",
+   "trung_dai_han": "7d0a85e452e695",
+   "trung_luu_nien": "66397e3bdc98a0",
+   "trung_tieu_han": "a5f24f412d03c6",
+   "cung_lap": "e88656e365c44c",
+   "chon_thang": "229692142850c2",
+   "khong_thuan": "b4d4d701f0ff1d",
+   "ca_ba_can_than": "4f6df51c8998a6",
+   "khong_diem_sang": "d18c235e142a9b",
+   "tieu_de_tiep": "e326dd18c887cf",
+   "tieu_de_lap": "050a9618cfc737",
+   "them": "5112001ac69cb2"
+  },
+  "noi_tiep": {
+   "ket_luan": "71adcb91f3699b",
+   "viec": "ca438524830ccb",
+   "nen_lam": "1345620fcfe23e",
+   "tu_soi": "fd46c431edb2ce"
+  }
+ },
+ "khai_niem": {
+  "phi_hoa": {
+   "ten": "aa78a31e1d3737",
+   "giai_thich": "9c3087898fee2c"
+  },
+  "tu_hoa": {
+   "ten": "a900e1a3b1b7e9",
+   "giai_thich": "db229d04554872"
+  },
+  "lai_nhan": {
+   "ten": "ad5077cc90f0e8",
+   "giai_thich": "cc3564b953410f"
+  },
+  "xung_chieu": {
+   "ten": "473a001904716b",
+   "giai_thich": "5bcb232e4a1edd"
+  },
+  "hop_tham": {
+   "ten": "21e85e7ac9a685",
+   "giai_thich": "8349ccef600bb4"
+  },
+  "dinh_gio": {
+   "ten": "fb2af127cba425",
+   "giai_thich": "630bf9a116b9d7"
+  },
+  "nhip_3_thang": {
+   "ten": "5bb083c85866dc",
+   "giai_thich": "6438ce72beb214"
+  }
+ },
+ "hoa": {
+  "Lộc": {
+   "y": "5d15f685cd0748"
+  },
+  "Quyền": {
+   "y": "7e3cb45f28abce"
+  },
+  "Khoa": {
+   "y": "edc38cad0de1f7"
+  },
+  "Kỵ": {
+   "y": "0105915ba438e2"
+  }
+ },
+ "phi_vao_cung": {
+  "Lộc": {
+   "Mệnh": {
+    "y": "45f7d336c832fa",
+    "viec_nen_lam": "3ad7d2619c2b41"
+   },
+   "Huynh Đệ": {
+    "y": "c07e3c89cc678f",
+    "viec_nen_lam": "9d3f51a46109c0",
+    "can_cu": "2c0a6f8bd7947e"
+   },
+   "Phu Thê": {
+    "y": "b8fe4eeefcf352",
+    "viec_nen_lam": "0ea83fbf9064b4"
+   },
+   "Tử Nữ": {
+    "y": "4bdf62d55c0a60",
+    "viec_nen_lam": "495c07f17d96ae"
+   },
+   "Tài Bạch": {
+    "y": "fac9edf260bd3e",
+    "viec_nen_lam": "b1a6afa11a3343"
+   },
+   "Tật Ách": {
+    "y": "f07e057c72f3fa",
+    "viec_nen_lam": "e88c1db768e437"
+   },
+   "Thiên Di": {
+    "y": "0d274e96fa27c0",
+    "viec_nen_lam": "d5191b3e808578"
+   },
+   "Nô Bộc": {
+    "y": "136fb07b1548d9",
+    "viec_nen_lam": "4b03422214213d"
+   },
+   "Quan Lộc": {
+    "y": "8d264c570a7a47",
+    "viec_nen_lam": "a83fd6bef4e7b0"
+   },
+   "Điền Trạch": {
+    "y": "5afa1d0326fbbb",
+    "viec_nen_lam": "5239c5ada7c137"
+   },
+   "Phúc Đức": {
+    "y": "f2e3483bee6bc3",
+    "viec_nen_lam": "df4aa24dd06d5d"
+   },
+   "Phụ Mẫu": {
+    "y": "869b3ea7c7e7c9",
+    "viec_nen_lam": "b0534d1b9d2a7f"
+   }
+  },
+  "Quyền": {
+   "Mệnh": {
+    "y": "52fde2b2d7cb84",
+    "viec_nen_lam": "baa6872c00b8c1"
+   },
+   "Huynh Đệ": {
+    "y": "6d90ca5b17b68f",
+    "viec_nen_lam": "2f99d36e63ad96"
+   },
+   "Phu Thê": {
+    "y": "81be4db417ab94",
+    "viec_nen_lam": "27915b47124757"
+   },
+   "Tử Nữ": {
+    "y": "67a2afb8e83d09",
+    "viec_nen_lam": "aa00d7ff312fd1"
+   },
+   "Tài Bạch": {
+    "y": "290eed219de975",
+    "viec_nen_lam": "9be5b324d832f8"
+   },
+   "Tật Ách": {
+    "y": "e7bb85105bba79",
+    "viec_nen_lam": "a05a36812d3031"
+   },
+   "Thiên Di": {
+    "y": "0d8586366777ac",
+    "viec_nen_lam": "14f9db58292e31"
+   },
+   "Nô Bộc": {
+    "y": "aa9d0bac444c52",
+    "viec_nen_lam": "16976dad34cefc"
+   },
+   "Quan Lộc": {
+    "y": "7d368e5c32dcc2",
+    "viec_nen_lam": "852b2368e429f9"
+   },
+   "Điền Trạch": {
+    "y": "039084552eadfa",
+    "viec_nen_lam": "b8534261d89ea4"
+   },
+   "Phúc Đức": {
+    "y": "84c32cf6e0bb42",
+    "viec_nen_lam": "498c74d8bad000"
+   },
+   "Phụ Mẫu": {
+    "y": "e4879c1bc93462",
+    "viec_nen_lam": "ee55100d0d59e5"
+   }
+  },
+  "Khoa": {
+   "Mệnh": {
+    "y": "b4dc737639b61c",
+    "viec_nen_lam": "ec6d68bd87cb99"
+   },
+   "Huynh Đệ": {
+    "y": "8085abb7287418",
+    "viec_nen_lam": "2a23aad792c126"
+   },
+   "Phu Thê": {
+    "y": "4761ea777c9bce",
+    "viec_nen_lam": "0802a43bc5f91e"
+   },
+   "Tử Nữ": {
+    "y": "434966876b77bd",
+    "viec_nen_lam": "00e764a1afcd61"
+   },
+   "Tài Bạch": {
+    "y": "1bd44d867ebd9a",
+    "viec_nen_lam": "a945ce64ab6c88"
+   },
+   "Tật Ách": {
+    "y": "d9bb92be5d50ac",
+    "viec_nen_lam": "15d48f17e673b7"
+   },
+   "Thiên Di": {
+    "y": "343e2d13e2bbef",
+    "viec_nen_lam": "c16c3f8f3bd45c"
+   },
+   "Nô Bộc": {
+    "y": "b9ba1278336850",
+    "viec_nen_lam": "f94e4c311bd34f"
+   },
+   "Quan Lộc": {
+    "y": "ae3f445638e7a8",
+    "viec_nen_lam": "ba23dc9a1ac1e9"
+   },
+   "Điền Trạch": {
+    "y": "4fe1389c57302e",
+    "viec_nen_lam": "98bc1d1d74ab34"
+   },
+   "Phúc Đức": {
+    "y": "d8cd55d474b1d3",
+    "viec_nen_lam": "23bd048ee20968"
+   },
+   "Phụ Mẫu": {
+    "y": "f7bca5917694b0",
+    "viec_nen_lam": "d7e983e222c128"
+   }
+  },
+  "Kỵ": {
+   "Mệnh": {
+    "y": "20e0d1a744822b",
+    "viec_nen_lam": "90d8ad5d2416d9"
+   },
+   "Huynh Đệ": {
+    "y": "30f3998c3e1f56",
+    "viec_nen_lam": "02a44ddfdf3599"
+   },
+   "Phu Thê": {
+    "y": "cb19a4f001386b",
+    "viec_nen_lam": "26dcaf6bb70e60"
+   },
+   "Tử Nữ": {
+    "y": "e6fc980506edf1",
+    "viec_nen_lam": "6ecc9e6f4d9fdc"
+   },
+   "Tài Bạch": {
+    "y": "54bbbffa205fd2",
+    "viec_nen_lam": "8d1951d650d3ab"
+   },
+   "Tật Ách": {
+    "y": "7cf6adc757ce41",
+    "viec_nen_lam": "3423414eb20653"
+   },
+   "Thiên Di": {
+    "y": "faba508ff3c030",
+    "viec_nen_lam": "1ed9000a025f2e",
+    "can_cu": "c51bfe8c5e891f"
+   },
+   "Nô Bộc": {
+    "y": "1d6eac318f0090",
+    "viec_nen_lam": "0517b2f9921884"
+   },
+   "Quan Lộc": {
+    "y": "74aa1775299ce3",
+    "viec_nen_lam": "9eba8c23d18923"
+   },
+   "Điền Trạch": {
+    "y": "20dad1b0f898c6",
+    "viec_nen_lam": "9652df638b2fee"
+   },
+   "Phúc Đức": {
+    "y": "a1bde741b713ef",
+    "viec_nen_lam": "5c934726f7a694"
+   },
+   "Phụ Mẫu": {
+    "y": "4e23ca2ff1ba52",
+    "viec_nen_lam": "202f79d047ac2d"
+   }
+  }
+ },
+ "mau_duong_bay": [
+  {
+   "tieu_de": "bf0f70aa2ab92c",
+   "nghia": "3d9ca1ae6cb28a",
+   "viec_nen_lam": "426944eda6a0d5",
+   "cau_tu_soi": "6b2aa0bea59abd"
+  },
+  {
+   "tieu_de": "de8242f9c3d819",
+   "nghia": "f25ac3b0040bad",
+   "viec_nen_lam": "ec30e8851bda58",
+   "cau_tu_soi": "59fa2a0b38e22d"
+  },
+  {
+   "tieu_de": "fa5d3f376e867d",
+   "nghia": "75cc5923f6c955",
+   "viec_nen_lam": "10c9fca0fb9564",
+   "cau_tu_soi": "547c917e62ee5f"
+  },
+  {
+   "tieu_de": "c36871445c6d8d",
+   "nghia": "5bfa07a11d62e0",
+   "viec_nen_lam": "0335f6cfd1aebc",
+   "cau_tu_soi": "1910dc99edd51a"
+  },
+  {
+   "viec_nen_lam": "d7e983e222c128",
+   "tieu_de": "4f4459d73046ea",
+   "nghia": "439cebe0e1a92d",
+   "cau_tu_soi": "02b1b0bdb38148",
+   "theo_cung_phat": {
+    "Mệnh": {
+     "tieu_de": "d54ca4daefd45a",
+     "nghia": "4ae4b3a15f4f92",
+     "viec_nen_lam": "026c630f003f9d",
+     "cau_tu_soi": "4be5de11a2d85f"
+    },
+    "Huynh Đệ": {
+     "tieu_de": "e248d6bef96a69",
+     "nghia": "ae8d6c13b4692d",
+     "viec_nen_lam": "5d1a0894c23efa",
+     "cau_tu_soi": "36cb79ee62b428"
+    },
+    "Phu Thê": {
+     "tieu_de": "545275709098e7",
+     "nghia": "8b5ea0c3536ff6",
+     "viec_nen_lam": "a71f220bca988e",
+     "cau_tu_soi": "1b0ca031be9d0c"
+    },
+    "Tử Nữ": {
+     "tieu_de": "84cdec695e265b",
+     "nghia": "d620e2b6bcc609",
+     "viec_nen_lam": "a04ff864d5f8a2",
+     "cau_tu_soi": "9e24f52d7c8dda"
+    },
+    "Tài Bạch": {
+     "tieu_de": "c87f917970bbd7",
+     "nghia": "6f82272a504d36",
+     "viec_nen_lam": "0d42399f6f11e1",
+     "cau_tu_soi": "c972256142d570"
+    },
+    "Tật Ách": {
+     "tieu_de": "5f6fee47cfab88",
+     "nghia": "e5d2076875261f",
+     "viec_nen_lam": "4a6fbaf23b5a66",
+     "cau_tu_soi": "42616c0ede77dd"
+    },
+    "Thiên Di": {
+     "tieu_de": "c45a15681339e8",
+     "nghia": "738eef02579c43",
+     "viec_nen_lam": "cbbd67d6020ecf",
+     "cau_tu_soi": "e69ddffaeb9d03"
+    },
+    "Nô Bộc": {
+     "tieu_de": "910adbffe8d282",
+     "nghia": "e33e814afeebaa",
+     "viec_nen_lam": "08b8bf022c8e3d",
+     "cau_tu_soi": "cc138941fc2b2a"
+    },
+    "Quan Lộc": {
+     "tieu_de": "159e449d272f98",
+     "nghia": "ef51a2aa2aa1e6",
+     "viec_nen_lam": "3f5cc1b2082404",
+     "cau_tu_soi": "03971ea8e31735"
+    },
+    "Điền Trạch": {
+     "tieu_de": "22f8c8171afc4a",
+     "nghia": "ee6ebe5b4f1108",
+     "viec_nen_lam": "5d1b0629bf133d",
+     "cau_tu_soi": "e48644f011a93b"
+    },
+    "Phúc Đức": {
+     "tieu_de": "c62c8da5c2c797",
+     "nghia": "192ee499fb8918",
+     "viec_nen_lam": "ae61c51efc7ec8",
+     "cau_tu_soi": "bf6c6d7b13021d"
+    }
+   }
+  },
+  {
+   "viec_nen_lam": "1ed9000a025f2e",
+   "can_cu": "c51bfe8c5e891f",
+   "tieu_de": "6e683ade757998",
+   "nghia": "9266028aaa5a07",
+   "cau_tu_soi": "844d5bbace0be9",
+   "theo_cung_phat": {
+    "Mệnh": {
+     "tieu_de": "14df645c10d47d",
+     "nghia": "9df9355ff46610",
+     "viec_nen_lam": "b09187d0de9dc4",
+     "cau_tu_soi": "4565d8d75c824c"
+    },
+    "Huynh Đệ": {
+     "tieu_de": "50c8e9c72ac016",
+     "nghia": "0450f05566d254",
+     "viec_nen_lam": "2dbee08d418a60",
+     "cau_tu_soi": "0e8957ae073524"
+    },
+    "Phu Thê": {
+     "tieu_de": "958d11ecc0ca51",
+     "nghia": "b377adeff43c25",
+     "viec_nen_lam": "cf0cab615af746",
+     "cau_tu_soi": "02ebed1152ff2d"
+    },
+    "Tử Nữ": {
+     "tieu_de": "d9e60de832f9da",
+     "nghia": "c96a2849e12dfd",
+     "viec_nen_lam": "e7e4497c760795",
+     "cau_tu_soi": "00adb1d176b696"
+    },
+    "Tài Bạch": {
+     "tieu_de": "4f9adf16a9669b",
+     "nghia": "b05c213f37f8ff",
+     "viec_nen_lam": "5fd43cd8549fb9",
+     "cau_tu_soi": "1668286b7109a0"
+    },
+    "Tật Ách": {
+     "tieu_de": "615a9b8a226d26",
+     "nghia": "6673f9791c14d2",
+     "viec_nen_lam": "597758c53f91de",
+     "cau_tu_soi": "c1af4d91301c74"
+    },
+    "Nô Bộc": {
+     "tieu_de": "85d58ef2144060",
+     "nghia": "ef9cb2d898aefb",
+     "viec_nen_lam": "37f5e0e0dd8e90",
+     "cau_tu_soi": "d1679a0667f0c7"
+    },
+    "Quan Lộc": {
+     "tieu_de": "d18875ac241da8",
+     "nghia": "f03306b8390607",
+     "viec_nen_lam": "34c30ef74e238b",
+     "cau_tu_soi": "ebe7388669328e"
+    },
+    "Điền Trạch": {
+     "tieu_de": "582305ec34d743",
+     "nghia": "37b3a24545a0c7",
+     "viec_nen_lam": "9abf9dcae401a1",
+     "cau_tu_soi": "5c92c47d3a1d17"
+    },
+    "Phúc Đức": {
+     "tieu_de": "4eef8841448b5f",
+     "nghia": "d805b38775ffd6",
+     "viec_nen_lam": "bf34d73d992e1d",
+     "cau_tu_soi": "1090b37b9a169e"
+    },
+    "Phụ Mẫu": {
+     "tieu_de": "27b64602415605",
+     "nghia": "95fdbbcb047769",
+     "viec_nen_lam": "d9c6ce9ab2801f",
+     "cau_tu_soi": "260d12d08ea480"
+    }
+   }
+  },
+  {
+   "tieu_de": "247b22a43e801c",
+   "nghia": "e56a447c7239e3",
+   "viec_nen_lam": "357a2d2c3d743d",
+   "cau_tu_soi": "a64f8aa4ddd4b3"
+  },
+  {
+   "tieu_de": "7731a07e32c3fa",
+   "nghia": "5a9bf46bb60e94",
+   "viec_nen_lam": "70d1e937071a5a",
+   "cau_tu_soi": "3198d9b2174ec8"
+  },
+  {
+   "tieu_de": "d9490223b7a0b8",
+   "nghia": "adb6ac1d2ef2d6",
+   "viec_nen_lam": "eee4ea44e651b7",
+   "cau_tu_soi": "0836e4fb03f852"
+  },
+  {
+   "tieu_de": "1608e514658741",
+   "nghia": "d1d5766eb52c79",
+   "viec_nen_lam": "a600acc578c2e1",
+   "cau_tu_soi": "731970ca23e8d2"
+  },
+  {
+   "tieu_de": "976262f1f31dac",
+   "nghia": "4883165d28b443",
+   "viec_nen_lam": "c5b29db539503f",
+   "cau_tu_soi": "992f222164dbc4"
+  },
+  {
+   "tieu_de": "9d6ad0f507c230",
+   "nghia": "b0fae8f5292f5a",
+   "viec_nen_lam": "3708974d5148ab",
+   "cau_tu_soi": "861a9b6743e369"
+  },
+  {
+   "tieu_de": "562cfc592d848f",
+   "nghia": "fc1cb59c17dcbb",
+   "viec_nen_lam": "0b9dfba7e6fef7",
+   "cau_tu_soi": "f2e0c0a37447d0"
+  },
+  {
+   "tieu_de": "bd79afe70c46c1",
+   "nghia": "1adcb95176c80e",
+   "viec_nen_lam": "d7d87b1bad42a1",
+   "cau_tu_soi": "0f83e9f55ae945"
+  },
+  {
+   "tieu_de": "66916bbc17348b",
+   "nghia": "1847502ffb1b1a",
+   "viec_nen_lam": "e096b9a0111db1",
+   "cau_tu_soi": "922e445881f9c2"
+  },
+  {
+   "tieu_de": "f89e93441614b0",
+   "nghia": "1036fed89457e2",
+   "viec_nen_lam": "f05d848b96be0e",
+   "cau_tu_soi": "2fba8dadb1cfdd"
+  },
+  {
+   "tieu_de": "df2a573b7a4b09",
+   "nghia": "b82bb6aa29d943",
+   "viec_nen_lam": "206e9757f90f26",
+   "cau_tu_soi": "d37a172b1e9cc4"
+  },
+  {
+   "tieu_de": "5a67458298097b",
+   "nghia": "014f5e62215fd8",
+   "viec_nen_lam": "2ad039a28df9e7",
+   "cau_tu_soi": "815e2f02313b93"
+  },
+  {
+   "tieu_de": "b8de48ddb16e0a",
+   "nghia": "f07e51ac741102",
+   "viec_nen_lam": "237589046be976",
+   "cau_tu_soi": "b6ae8b7bd1fb65"
+  },
+  {
+   "tieu_de": "f92a624ca8feb6",
+   "nghia": "af9dbf57098046",
+   "viec_nen_lam": "a26be10e119823",
+   "cau_tu_soi": "1a50dd3c99e06d"
+  }
+ ],
+ "ky_chieu": {
+  "Mệnh": "748f28a1e2aeea",
+  "Huynh Đệ": "12ff2235cd9024",
+  "Phu Thê": "d95f25d90e5319",
+  "Tử Nữ": "667c714e11479a",
+  "Tài Bạch": "8eb42ea7fdbcad",
+  "Tật Ách": "5ab0aefa61534a",
+  "Thiên Di": "2205885725c24c",
+  "Nô Bộc": "90cf8490578a14",
+  "Quan Lộc": "54b8356488d426",
+  "Điền Trạch": "599d16241e4f77",
+  "Phúc Đức": "1b6dc2ace773e8",
+  "Phụ Mẫu": "3267872eebf5a9"
+ },
+ "tu_hoa_cung": {
+  "Lộc": {
+   "tieu_de": "463df5b0e9403d",
+   "y": "8ddbec275dc87f",
+   "viec_nen_lam": "4bb257376f27fb",
+   "cau_tu_soi": "edec0459c6f66d"
+  },
+  "Quyền": {
+   "tieu_de": "577e34f5189581",
+   "y": "c1697286df3d30",
+   "viec_nen_lam": "182fe445837848",
+   "cau_tu_soi": "743d002b333d68"
+  },
+  "Khoa": {
+   "tieu_de": "dc7d4c9f430afd",
+   "y": "ef505ed1f3b2ca",
+   "viec_nen_lam": "9a4a16904e867e",
+   "cau_tu_soi": "e4654a5002efae"
+  },
+  "Kỵ": {
+   "tieu_de": "24f09785d11501",
+   "y": "88b2f5015f03d1",
+   "viec_nen_lam": "67ea867d7cbcaa",
+   "cau_tu_soi": "421c18cb90ea1e"
+  }
+ },
+ "tuan_triet_ghi_chu": {
+  "y": "47ecbe467e7c13"
+ },
+ "hop_tham": {
+  "quan_he": {
+   "ban_be": "0d466a6e677aad",
+   "nguoi_yeu": "841ad581292709",
+   "vo_chong": "31c34a8f3a4bf2",
+   "dong_nghiep": "5f3ed5686ae62a",
+   "doi_tac": "586ee0e82c4273",
+   "sep": "da7144ef0e9a45",
+   "cha_me_con": "b666b18313d7f9",
+   "gia_dinh": "7c13643d9baff1"
+  },
+  "hoa": {
+   "Lộc": "906bf1c96fb07c",
+   "Quyền": "79c0941f4a1dca",
+   "Khoa": "608e1da947bc57",
+   "Kỵ": "c553648c8d3517"
+  },
+  "luu_y": [
+   "40b4b8296eb30f",
+   "fdfe1aa830f19a",
+   "48b9064bc2a15a",
+   "117d9a26bb5d82"
+  ]
+ },
+ "dinh_gio": {
+  "cau_hoi": {
+   "Mệnh": "d2a8dc062e2e1f",
+   "Phụ Mẫu": "6420b300e91179",
+   "Phúc Đức": "2fe3fbbbdfdd3b",
+   "Điền Trạch": "fd48c7a6feb2df",
+   "Quan Lộc": "92a1d2e3605d86",
+   "Nô Bộc": "076200ab3a25be",
+   "Thiên Di": "975dc3c1411326",
+   "Tật Ách": "9eef3e829b93ce",
+   "Tài Bạch": "f6fac6c708fd94",
+   "Tử Nữ": "abda04d8ed5efc",
+   "Phu Thê": "1763eac07a9980",
+   "Huynh Đệ": "7affa4cb8b310c"
+  },
+  "loi_dan": "33ea1289dc80b9",
+  "luu_y": [
+   "2d62d127c8ab9a",
+   "79cb80723e7670",
+   "f3a6a097601403",
+   "a3b9c8e68cd4be"
+  ]
+ },
+ "vai_tro_sao": {
+  "Tử Vi": {
+   "vai_tro": "ccfa73563bb050",
+   "the_manh": "250a3e77ce7c57",
+   "can_luu_y": "30449f86b88719",
+   "goi_y": "4fd26c05faf5e6"
+  },
+  "Thiên Cơ": {
+   "vai_tro": "374306a57cd171",
+   "the_manh": "69f103a83c2910",
+   "can_luu_y": "5f0f62ee9bfa2c",
+   "goi_y": "7e6a49514e9d5e"
+  },
+  "Thái Dương": {
+   "vai_tro": "0efc421b343674",
+   "the_manh": "d0975d83dadc06",
+   "can_luu_y": "acd8fd205d7099",
+   "goi_y": "dbb5cfd3d345cf"
+  },
+  "Vũ Khúc": {
+   "vai_tro": "80b37399ab7b9a",
+   "the_manh": "cb77825731ea8b",
+   "can_luu_y": "12bf6d2ad5b7d3",
+   "goi_y": "52401380dac63d"
+  },
+  "Thiên Đồng": {
+   "vai_tro": "c1e2a6b2b7d090",
+   "the_manh": "bf573618cbf82e",
+   "can_luu_y": "f72e2a457ba4d2",
+   "goi_y": "fc6d04a13457a4"
+  },
+  "Liêm Trinh": {
+   "vai_tro": "852f22786d3e61",
+   "the_manh": "259ab87a284c1c",
+   "can_luu_y": "cbf08bdc26213b",
+   "goi_y": "4a5971ca15825d"
+  },
+  "Thiên Phủ": {
+   "vai_tro": "8a4b935e6d51ad",
+   "the_manh": "18597bc100df4d",
+   "can_luu_y": "cadcd0e1e80201",
+   "goi_y": "b8ee33acaa39ab"
+  },
+  "Thái Âm": {
+   "vai_tro": "0098efa3ac909d",
+   "the_manh": "ee18909e411963",
+   "can_luu_y": "51e14375960c95",
+   "goi_y": "227f0e89f63619"
+  },
+  "Tham Lang": {
+   "vai_tro": "60e34c4fb58a59",
+   "the_manh": "c0f8c30dde82e2",
+   "can_luu_y": "5f943546ff6545",
+   "goi_y": "5eff692a364d4b"
+  },
+  "Cự Môn": {
+   "vai_tro": "e1a930dbad13c0",
+   "the_manh": "6b85f4cb0978cc",
+   "can_luu_y": "ea6114061d5f1d",
+   "goi_y": "efbb0673c04229"
+  },
+  "Thiên Tướng": {
+   "vai_tro": "d9138d64914339",
+   "the_manh": "c2c195737468c8",
+   "can_luu_y": "9fc0ecf0d514b3",
+   "goi_y": "74d8043065a31e"
+  },
+  "Thiên Lương": {
+   "vai_tro": "f0f7926db2c43d",
+   "the_manh": "cdb771ea203cb1",
+   "can_luu_y": "9d0ac28fad5ec7",
+   "goi_y": "62a450e256d3b9"
+  },
+  "Thất Sát": {
+   "vai_tro": "0815a329f16d51",
+   "the_manh": "3d393cf2dc790f",
+   "can_luu_y": "2b35b41020526e",
+   "goi_y": "1a6d9159c5bd02"
+  },
+  "Phá Quân": {
+   "vai_tro": "55594779f47ea0",
+   "the_manh": "a384e20103cf5e",
+   "can_luu_y": "88a4364396ab40",
+   "goi_y": "3981db326e5efb"
+  },
+  "Tuần Không - Triệt Lộ": {
+   "vai_tro": "bd4d7e9726cdfd",
+   "the_manh": "8e04477f13395c",
+   "can_luu_y": "1987e42b1f9c11",
+   "goi_y": "fb8db7a86e0b90"
+  },
+  "Địa Không - Địa Kiếp": {
+   "vai_tro": "fd883c5f04697a",
+   "the_manh": "c9baf195c8669f",
+   "can_luu_y": "37aa4bb620cd31",
+   "goi_y": "dd7cbe82176387"
+  },
+  "Kình Dương - Đà La": {
+   "vai_tro": "718554667a6d01",
+   "the_manh": "2eeab6bc30fee4",
+   "can_luu_y": "ab28b530a7232a",
+   "goi_y": "ebe591809dbe26"
+  },
+  "Văn Xương - Văn Khúc": {
+   "vai_tro": "c493bad1b310f5",
+   "the_manh": "1e0bb8d9ad8fde",
+   "can_luu_y": "090dc2ac994056",
+   "goi_y": "ad2a500c78b675"
+  },
+  "Lộc Tồn - Thiên Mã": {
+   "vai_tro": "605ce1c3cf7ae6",
+   "the_manh": "2b405334177c31",
+   "can_luu_y": "f272dac52763f5",
+   "goi_y": "d51031d5dce686"
+  }
+ },
+ "phoi_hop_phai": [
+  {
+   "ten": "aabcf82e6179e2",
+   "noi_dung": "2869a244fb26ad"
+  },
+  {
+   "ten": "a4c5241e130089",
+   "noi_dung": "986dd32534b0f0"
+  },
+  {
+   "ten": "0036e496ed1523",
+   "noi_dung": "9a65d4fe9dbc64"
+  },
+  {
+   "ten": "57768dfacfb8ad",
+   "noi_dung": "cb3abee3eaaf53"
+  }
+ ],
+ "y_dinh_hoi": [
+  {
+   "ten": "efbddeeaa6b5e6",
+   "phi_tinh_xem": [
+    "26172e6730df3a",
+    "880da67b2af35d",
+    "6a97f92ebc71da",
+    "b3f7f84d492533"
+   ],
+   "cach_ghep": "72d187824cf270"
+  },
+  {
+   "ten": "b1bdf9236ca8aa",
+   "phi_tinh_xem": [
+    "01684030dd5a86",
+    "9243c6b74f6700",
+    "4c7ed3a0f9c98b",
+    "633aa15051535a"
+   ],
+   "cach_ghep": "bad6e82468d7e8"
+  },
+  {
+   "ten": "ee60da7ceea47d",
+   "phi_tinh_xem": [
+    "ba4fdf35cf3b24",
+    "85bdbab3891c89",
+    "69b2ef4ea01b5f"
+   ],
+   "cach_ghep": "9939bc9efa93a2"
+  },
+  {
+   "ten": "65c485db319116",
+   "phi_tinh_xem": [
+    "0685aa6b447ffe",
+    "7d3a8b143585d1"
+   ],
+   "cach_ghep": "744b1d98124d9c"
+  },
+  {
+   "ten": "13152766708717",
+   "phi_tinh_xem": [
+    "9aa66df486c3f0",
+    "5ca4824f768219",
+    "39fb6121f18aa1"
+   ],
+   "cach_ghep": "ea57e36aa4bd3e"
+  },
+  {
+   "ten": "60f04b722ff8af",
+   "phi_tinh_xem": [
+    "4988ff6da54e31",
+    "633d3deb57a368"
+   ],
+   "cach_ghep": "3dd166f66ad018"
+  },
+  {
+   "phi_tinh_xem": [
+    "b3f7f84d492533",
+    "2205514ab25e9a"
+   ],
+   "ten": "b72954836c6cab",
+   "cach_ghep": "93ac26861853e3"
+  },
+  {
+   "ten": "e6bb0c4644a4e8",
+   "phi_tinh_xem": [
+    "ad5077cc90f0e8",
+    "5be3b80e60cff5",
+    "6e0ab60b52ad1a"
+   ],
+   "cach_ghep": "77e7d34019dd74"
+  }
+ ],
+ "chuoi_chuyen_ky": {
+  "ky_chuyen_ky": {
+   "tieu_de": "86e940e6926ea5",
+   "nghia": "2b0325f717f0b9",
+   "viec_nen_lam": "ca9d616d5b45fd",
+   "tieu_de_quay_ve": "2b496e7026a274",
+   "nghia_quay_ve": "991a166bd9bdc3",
+   "viec_nen_lam_quay_ve": "b159be39b916fe",
+   "can_cu": "677a3dd109e7c3"
+  },
+  "loc_chuyen_ky": {
+   "tieu_de": "0e448b44114153",
+   "nghia": "57736878da6ec6",
+   "viec_nen_lam": "ea19f6e6ac15ea",
+   "tieu_de_quay_ve": "280a8452d8f5fd",
+   "nghia_quay_ve": "4f9ac1f3a8e2dc",
+   "viec_nen_lam_quay_ve": "a71aaaefb0a2ef",
+   "can_cu": "6a491ac5bfc4a4"
+  }
+ },
+ "source": {
+  "phi_tinh_trung_chau": "7b432f152c05e9",
+  "tu_vi_dau_so_toan_thu": "ee8a900e500378",
+  "khung_nam_phai": "d842e6d6bfedc8",
+  "hbt_tong_hop": "e174722eb82b24"
+ },
+ "school": {
+  "phi_tinh": "909173726a50da",
+  "nam_phai": "7d7c2d07dac213"
+ }
+}

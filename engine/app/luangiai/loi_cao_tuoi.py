@@ -107,7 +107,7 @@ def cau(s: str) -> str:
     s = thay(s)
     if not con_viec(s):
         return s
-    return " ".join(c for c in re.split(r"(?<=[.!?])\s+", s) if not con_viec(c))
+    return " ".join(c for c in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", s) if not con_viec(c))
 
 
 def _giu(khoa: tuple, s: str) -> str:
@@ -136,10 +136,10 @@ def _hop(h: dict, khoa: tuple) -> dict | None:
         ra["y_bo_sung"] = (ds[0] if ds else None) if isinstance(y, dict) else ds
         if not ra["y_bo_sung"]:
             ra.pop("y_bo_sung")
-    dau = re.split(r"(?<=[.!?])\s+", thay(h.get("noi_dung") or ""))[0]      # câu mở đã nói chuyện việc làm → phần sau mất chỗ dựa
+    dau = re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", thay(h.get("noi_dung") or ""))[0]      # câu mở đã nói chuyện việc làm → phần sau mất chỗ dựa
     mat = con_viec(dau) and not (h.get("loai") in ("diem_manh", "cot_loi") and ra.get("noi_dung") is not None and td and not con_viec(td) and len(td) > 40)
     if h.get("loai") == "luu_y" and h.get("noi_dung") and not ra.get("huong_xu_ly"):   # việc nên làm bị bỏ: còn từ hai câu
-        con = [x for x in re.split(r"(?<=[.!?])\s+", ra.get("noi_dung") or "") if x and x.rstrip(". ") != td.rstrip(". ")]
+        con = [x for x in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", ra.get("noi_dung") or "") if x and x.rstrip(". ") != td.rstrip(". ")]
         if len(con) >= 2:                                                              # thì câu cuối là lời dặn, không thì bỏ hộp
             ra["huong_xu_ly"] = con[-1]
         else:

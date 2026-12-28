@@ -27,7 +27,7 @@ const MAU_TS: Record<string, string> = { "cát": "var(--ls-cat)", "hung": "var(-
 /** `phuChu`: chữ nhỏ cạnh can / chi (bản tiếng Hàn: chữ Hán bên cạnh chữ Hangul). `dao`: xếp giờ → năm từ trái sang như sách Hàn. */
 export function BangTuTru({ ls, phuChu, dao = false }: { ls: LaSoBatTu; phuChu?: Record<string, string>; dao?: boolean }) {
   const m = ls.mo_rong;
-  const { c, tru, en } = useChuBatTu();
+  const { c, tru, anh } = useChuBatTu();
   const ten = useTen();
   const hc = (c: string) => m?.bang_hanh.can[c];
   const hz = (c: string) => m?.bang_hanh.chi[c];
@@ -61,7 +61,7 @@ export function BangTuTru({ ls, phuChu, dao = false }: { ls: LaSoBatTu; phuChu?:
           <span key={i} className="relative flex flex-col items-center">
             <span className="font-serif text-4xl leading-none sm:text-5xl" style={{ color: mau(hz(t.chi)) }}>{ten("chi", t.chi)}{phuChu?.[t.chi] && <span className="ml-1 text-lg opacity-80 max-sm:ml-0 max-sm:mt-1 max-sm:block sm:text-xl"><ChuHan>{phuChu[t.chi]}</ChuHan></span>}</span>
             <span className="mt-1.5 text-[0.7rem] text-[var(--ls-mo)]">
-              {en && CHI_EN[t.chi] ? `${CHI_EN[t.chi]} · ` : ""}{ten("hanh", hz(t.chi))}{m?.khong_vong.ngay.includes(t.chi) && i !== 2 ? <b className="ml-1 rounded bg-[var(--ls-tt-nen)] px-1 text-[var(--ls-tt-chu)]" title={c("kv.title")}>{c("kv")}</b> : null}
+              {anh && CHI_EN[t.chi] ? `${CHI_EN[t.chi]} · ` : ""}{ten("hanh", hz(t.chi))}{m?.khong_vong.ngay.includes(t.chi) && i !== 2 ? <b className="ml-1 rounded bg-[var(--ls-tt-nen)] px-1 text-[var(--ls-tt-chu)]" title={c("kv.title")}>{c("kv")}</b> : null}
             </span>
           </span>
         ))}
@@ -231,7 +231,7 @@ export function NguGiacNguHanh({ ls }: { ls: LaSoBatTu }) {
     return [C + r * Math.cos(a), C + 12 + r * Math.sin(a)];
   };
   const nc = ls.nhat_chu.ngu_hanh;
-  const { c, en } = useChuBatTu();
+  const { c, anh } = useChuBatTu();
   const ten = useTen();
   return (
     <figure className="space-y-3">
@@ -270,7 +270,7 @@ export function NguGiacNguHanh({ ls }: { ls: LaSoBatTu }) {
             <g key={h}>
               {laNc && <circle cx={x} cy={y} r={r + 7} fill="none" stroke="var(--ls-nhan)" strokeWidth={2} strokeDasharray="3 3" />}
               <circle cx={x} cy={y} r={r} fill={mau(h)} fillOpacity={d ? 0.85 : 0.12} stroke={mau(h)} strokeWidth={1.5} />
-              <text x={x} y={y + 4.5} textAnchor="middle" fontSize={en ? 11 : 13} fontWeight={700} fill={d ? "var(--ls-nen)" : mau(h)}>{ten("hanh", h)}</text>
+              <text x={x} y={y + 4.5} textAnchor="middle" fontSize={anh ? 11 : 13} fontWeight={700} fill={d ? "var(--ls-nen)" : mau(h)}>{ten("hanh", h)}</text>
               <text x={x} y={nhanY} textAnchor="middle" fontSize={11.5} fill="var(--ls-chu)">
                 {Math.round((d / tong) * 100)}%{m?.vai_tro_hanh[h] ? <tspan fill="var(--ls-mo)"> · {laNc ? c("nhat_chu") : boChuGiai(ten("nhom_thap_than", m.vai_tro_hanh[h]))}</tspan> : null}
               </text>

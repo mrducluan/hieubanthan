@@ -1,7 +1,7 @@
 // EN-ALL mục 3.1 — định dạng ngày, giờ, số, tiền, danh sách, số thứ tự, số nhiều theo ngôn ngữ bằng `Intl.*` có sẵn (không
 // thư viện). Bản Anh KHÔNG ghép "ngày/tháng/năm" thủ công: mọi ngày hiển thị đi qua đây. Thuần hàm (máy chủ + trình duyệt).
 // `ma` = mã ngôn ngữ trang ("vi", "en", "en-us", "en-gb"): "en" / "en-us" = Mỹ (November 10, 2026, 12 giờ), "en-gb" = Anh (10 November 2026, 24 giờ).
-const LOCALE: Record<string, string> = { vi: "vi-VN", en: "en-US", "en-us": "en-US", "en-gb": "en-GB", ko: "ko-KR", "zh-hant": "zh-TW", "zh-hans": "zh-SG" };
+const LOCALE: Record<string, string> = { vi: "vi-VN", en: "en-US", "en-us": "en-US", "en-gb": "en-GB", ko: "ko-KR", "zh-hant": "zh-TW", "zh-hans": "zh-CN" };
 export const localeCua = (ma: string) => LOCALE[ma.toLowerCase()] ?? (ma.toLowerCase().startsWith("en") ? "en-US" : "vi-VN");
 
 /** Ngày lịch (không múi giờ) từ "yyyy-mm-dd" | Date | {nam, thang, ngay} — dựng ở UTC để không lệch ngày theo máy. */
@@ -63,13 +63,19 @@ export function soNhieu(n: number, ma: string, mau: { one?: string; other: strin
   return (loai === "one" && mau.one ? mau.one : mau.other).replace(/\{n\}/g, dinhSo(n, ma));
 }
 
+/** Mã ngôn ngữ của trang đang mở ở trình duyệt; máy chủ → "en" (chỉ gọi ở nhánh không phải bản Việt). */
+const maHtml = () => (typeof document === "undefined" ? "en" : document.documentElement.lang.toLowerCase() || "en");
+
 /** Ngày dương ngắn từ "yyyy-mm-dd": vi "9/12" · en "Dec 9" (không bao giờ "9/12" ở bản Anh — người Mỹ đọc thành 12 tháng 9). */
 export function ngayNgan(iso: string, en: boolean): string {
   const [, m, d] = iso.slice(0, 10).split("-");
-  return en ? dinhNgay(iso, "en", "ngay_thang_ngan") : `${Number(d)}/${Number(m)}`;
+  return en ? dinhNgay(iso, maHtml(), "ngay_thang_ngan") : `${Number(d)}/${Number(m)}`;
 }
 
 /** Ngày âm: vi "14/5 (nhuận)/1992" theo `nhuan` nơi gọi truyền · en "month 5, day 14, 1992" (tháng âm chỉ có số thứ tự). */
 export function ngayAmEn(am: { ngay: number; thang: number; nam: number; nhuan?: boolean | number }): string {
+  const ma = maHtml();
+  if (ma === "ko") return `음력 ${am.nam}년 ${am.nhuan ? "윤" : ""}${am.thang}월 ${am.ngay}일`;
+  if (ma.startsWith("zh")) return `農曆${am.nam}年${am.nhuan ? "閏" : ""}${am.thang}月${am.ngay}日`.replace("農曆", ma === "zh-hans" ? "农历" : "農曆").replace("閏", ma === "zh-hans" ? "闰" : "閏");
   return `${am.nhuan ? "leap month" : "month"} ${am.thang}, day ${am.ngay}, ${am.nam}`;
 }

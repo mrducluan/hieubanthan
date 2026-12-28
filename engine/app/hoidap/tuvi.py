@@ -20,7 +20,7 @@ from app import config, ngon_ngu
 from app.calc import lunar, tuan_triet_vendor, tuvi_an_sao as az, tuvi_cach_cuc, tuvi_do_sang_vn
 from app.calc import tuvi_luu_nguyet as ln
 from app.luangiai import hoan_canh as hc  # HC-2d
-from app.hoidap import chung, en_gloss, hieu_cau, mo_dau, doi_song_muc as dsm
+from app.hoidap import chung, en_gloss, hieu_ban_ngu, hieu_cau, mo_dau, doi_song_muc as dsm
 from app.hoidap import tuvi_y_bo_sung as ybs
 from app.hoidap import sach_ghi_hoi as sgh
 from app.kb import tuvi_doi_song_kb as kds
@@ -1714,12 +1714,14 @@ def tra_loi(cau_hoi: str, che_do: str = "tham_khao", sinh: dict | None = None,
             nguoi_than: bool = False) -> dict:
     """`nguoi_than` (EN-ALL GĐ 4): lá số gửi lên là của NGƯỜI THÂN (web: mục "Đang xem" người thân) → lời hệ thống ngôi thứ
     ba + một dòng mở đầu nói rõ lá số của ai. Không gửi → như cũ (golden bản Việt không đổi)."""
+    cau_hoi, hbn = hieu_ban_ngu.doi(cau_hoi, "tuvi")   # UI-6: câu tiếng Hoa / Hàn → câu chuẩn cùng ý (ngôn ngữ khác: giữ nguyên)
     tok = NGUOI_THAN.set(bool(nguoi_than))
     try:
         kq = _tra_loi_ngon_ngu(cau_hoi, che_do, sinh, ngay_xem, dung_llm, y_dinh_goi_y)
     finally:
         NGUOI_THAN.reset(tok)
     from app.luangiai import loi_tre  # noqa: PLC0415
+    kq = hieu_ban_ngu.them_ho_tro(kq, hbn)
     return loi_tre.hoi(kq, cau_hoi, (sinh or {}).get("ngay"), ngay_xem or config.hom_nay_vn(),
                        (kq.get("phan_loai") or {}).get("cung"))
 

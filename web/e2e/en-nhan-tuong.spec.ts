@@ -9,9 +9,8 @@ import { CHU_NHAN_TUONG_UI } from "../lib/chu/nhan-tuong";
 import { CHU_CHAN_DUNG_UI, CHU_THOI_GIAN_UI } from "../lib/chu/chan-dung";
 import { CHU_CHAN_DUNG, CHU_NHAN_TUONG, CHU_THOI_GIAN_TOI } from "../lib/chu/cong-cu";
 import { khoaThieuEn } from "../lib/chu-trang";
+import { mienPhiTheoMa } from "../lib/mien-phi-ban";
 import { CUM_EN, SO_TRANG_EN } from "../lib/so-trang-en";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { napHoSo } from "./_hoso";
 
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
@@ -91,10 +90,8 @@ test.describe("catalog GĐ 8 (Nhân tướng, Chân dung, Thời gian tới)", (
     expect(x.tieu_de_seo.length).toBeLessThanOrEqual(70);
     expect(x.mo_ta.length).toBeLessThanOrEqual(160);
     expect(JSON.stringify(x)).not.toMatch(VIET);
-    // lib/proxy.ts kéo theo next/server → đọc chữ nguồn thay vì import.
-    const luan = readFileSync(path.join(__dirname, "../lib/proxy.ts"), "utf8").match(/luan_giai: new Set\(\[([^\]]*)\]/)?.[1] ?? "";
-    expect(luan).toContain('"chan_dung"');
-    expect(luan).toContain('"thoi_gian"');
+    expect(mienPhiTheoMa("en", "luan_giai", "chan_dung")).toBe(true);
+    expect(mienPhiTheoMa("en", "luan_giai", "thoi_gian")).toBe(true);
   });
 });
 

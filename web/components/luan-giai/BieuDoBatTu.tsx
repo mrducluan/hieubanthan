@@ -8,6 +8,7 @@
 // SVG / div nội dòng (hợp CSP), `motion` sẵn có; tôn trọng prefers-reduced-motion (không chạy hiệu ứng). Điện thoại
 // 360px: mọi khối co theo bề ngang, không cuộn ngang.
 import { motion, useReducedMotion } from "motion/react";
+import { D } from "@/components/khung/cau";
 import { cn } from "@/lib/utils";
 import { ChanQr } from "@/components/khung/ChanQr";
 import { type BieuDoNguHanh as BieuDoT, type HaiCach, type MocDaiHan, type Muc, type ThanDo } from "./kieu";

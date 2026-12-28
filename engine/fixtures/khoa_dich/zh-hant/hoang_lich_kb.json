@@ -1,0 +1,1599 @@
+{
+ "nghi_ky": {
+  "祭祀": {
+   "ten": "533e4c62b56b16",
+   "nghia": "edb51092f10c2c",
+   "ten_goc": "22d2fa5db56b16"
+  },
+  "祈福": {
+   "ten": "3a53f1b205dcd7",
+   "nghia": "38d030e3c88aca"
+  },
+  "求嗣": {
+   "ten": "5936bc49a00246",
+   "nghia": "80c324cc6c0882"
+  },
+  "开光": {
+   "ten": "cb2990e2b1df30",
+   "nghia": "701d75c71564f1"
+  },
+  "塑绘": {
+   "ten": "20cbd24ef31ac0",
+   "nghia": "e49533a51f8388",
+   "ten_goc": "eb8e566bf31ac0"
+  },
+  "齐醮": {
+   "ten": "3aec59ca82f570",
+   "nghia": "7af78218e1a5fd",
+   "ten_goc": "455bf0b582f570"
+  },
+  "斋醮": {
+   "ten": "3aec59ca82f570",
+   "nghia": "7af78218e1a5fd",
+   "ten_goc": "455bf0b582f570"
+  },
+  "沐浴": {
+   "ten": "3c8e1a622a6614",
+   "nghia": "421d06cff695bd"
+  },
+  "酬神": {
+   "ten": "d04cec350d3af6",
+   "nghia": "56359db25a7192"
+  },
+  "造庙": {
+   "ten": "986456c4c775c7",
+   "nghia": "56dc3281c22f9c",
+   "ten_goc": "61ba7400c775c7"
+  },
+  "祀灶": {
+   "ten": "caa9596b267fbb",
+   "nghia": "32f026f90ec68b"
+  },
+  "焚香": {
+   "ten": "8464f57337cd9b",
+   "nghia": "5925d715098913"
+  },
+  "谢土": {
+   "ten": "1ebc67d53c7bf3",
+   "nghia": "ab567f51cf2f15",
+   "ten_goc": "377469733c7bf3"
+  },
+  "出火": {
+   "ten": "710444dcf2d4c5",
+   "nghia": "078f94f95a8dc6"
+  },
+  "雕刻": {
+   "ten": "30a95561d2574e",
+   "nghia": "03a24001f79168"
+  },
+  "嫁娶": {
+   "ten": "5a25e80f4ed721",
+   "nghia": "efb5c89a45ccf0"
+  },
+  "订婚": {
+   "ten": "b077e9b287a821",
+   "nghia": "5af47fc46fa551",
+   "ten_goc": "4fe970ec87a821"
+  },
+  "纳采": {
+   "ten": "4e66794ccdf06b",
+   "nghia": "f48564e29f258d",
+   "ten_goc": "2d462026cdf06b"
+  },
+  "问名": {
+   "ten": "770ee41b6cde30",
+   "nghia": "fb360f052307d2",
+   "ten_goc": "6aa251076cde30"
+  },
+  "纳婿": {
+   "ten": "13df9c89dc9676",
+   "nghia": "352b1b0f52243f",
+   "ten_goc": "463de21bdc9676"
+  },
+  "归宁": {
+   "ten": "ed96675455a756",
+   "nghia": "9bf2c14282cab8"
+  },
+  "安床": {
+   "ten": "12646cbc848b37",
+   "nghia": "273e1e92b71638"
+  },
+  "合帐": {
+   "ten": "b2acf6edb77304",
+   "nghia": "23f09abdd945d1",
+   "ten_goc": "e9ca383fb77304"
+  },
+  "冠笄": {
+   "ten": "92e2fbdc3bd87b",
+   "nghia": "26f23d05b0edb0"
+  },
+  "订盟": {
+   "ten": "c7fcbe44dd335b",
+   "nghia": "5c36d375c81b53",
+   "ten_goc": "29057b7bdd335b"
+  },
+  "进人口": {
+   "ten": "c785272b46a482",
+   "nghia": "2b19c00d60e880",
+   "ten_goc": "3b7fc1a046a482"
+  },
+  "裁衣": {
+   "ten": "65dd347d003dfa",
+   "nghia": "08319be23d2eb8",
+   "ten_goc": "d5305265003dfa"
+  },
+  "挽面": {
+   "ten": "be5ccb03fb3afe",
+   "nghia": "a9a4e7babe3f12",
+   "ten_goc": "5f773a66fb3afe"
+  },
+  "开容": {
+   "ten": "63967576d7a04c",
+   "nghia": "ee9ebedf5d25ce",
+   "ten_goc": "c9f9f76ed7a04c"
+  },
+  "修坟": {
+   "ten": "3ffd9e816f7758",
+   "nghia": "26f9a41e141324"
+  },
+  "启钻": {
+   "ten": "9b7c94adc81b9e",
+   "nghia": "36e6692bce500f"
+  },
+  "破土": {
+   "ten": "8104f35f3ce40f",
+   "nghia": "8cfbd9ee2aedd9",
+   "ten_goc": "67b7d9183ce40f"
+  },
+  "安葬": {
+   "ten": "0b0ecaac1fcf74",
+   "nghia": "ed7c25210738d2"
+  },
+  "立碑": {
+   "ten": "c366246ab45c76",
+   "nghia": "ed64db899cb3a0"
+  },
+  "成服": {
+   "ten": "884a46b6c08538",
+   "nghia": "7732f592889259",
+   "ten_goc": "a9e3746fc08538"
+  },
+  "除服": {
+   "ten": "5d4774ddeed981",
+   "nghia": "25295a69f36884",
+   "ten_goc": "8c542c13eed981"
+  },
+  "开生坟": {
+   "ten": "2b2ec27cf7f48a",
+   "nghia": "49d91499152e75",
+   "ten_goc": "d640c459f7f48a"
+  },
+  "合寿木": {
+   "ten": "15703a5bf1d227",
+   "nghia": "09a3b4508a1876"
+  },
+  "入殓": {
+   "ten": "72114d11eb935b",
+   "nghia": "e1ccd6aedee05e"
+  },
+  "移柩": {
+   "ten": "aa4971c576ad46",
+   "nghia": "87ac93d99bbc18",
+   "ten_goc": "da5eecd476ad46"
+  },
+  "普渡": {
+   "ten": "cdf9ecb5100046",
+   "nghia": "1f073056668382",
+   "ten_goc": "179c7a1d100046"
+  },
+  "入宅": {
+   "ten": "7b77ca828d46f6",
+   "nghia": "065c19bfd54f2f",
+   "ten_goc": "22f9b15d8d46f6"
+  },
+  "安香": {
+   "ten": "6fc14228114505",
+   "nghia": "b4328cac53fd14"
+  },
+  "安门": {
+   "ten": "64fe52b79f51e2",
+   "nghia": "457a73bfd2e165"
+  },
+  "修造": {
+   "ten": "08db653df891d2",
+   "nghia": "96aabd251b8f41"
+  },
+  "起基": {
+   "ten": "0d7eb5090de4f5",
+   "nghia": "9fe24483b969e1"
+  },
+  "动土": {
+   "ten": "7adb801148bc17",
+   "nghia": "8619e62655be31"
+  },
+  "上梁": {
+   "ten": "383036c9d4524b",
+   "nghia": "aa979894657a50"
+  },
+  "竖柱": {
+   "ten": "f9fb4c330fc424",
+   "nghia": "7c2987378472d4"
+  },
+  "开井开池": {
+   "ten": "bcf0df005b2980",
+   "nghia": "b44edb7f202deb",
+   "ten_goc": "420afdbf5b2980"
+  },
+  "作陂放水": {
+   "ten": "e05b19a807a087",
+   "nghia": "51de01fbabf545",
+   "ten_goc": "d2a57a0007a087"
+  },
+  "拆卸": {
+   "ten": "f13bb895df62ba",
+   "nghia": "79b41fd095b5cf"
+  },
+  "破屋": {
+   "ten": "5bb1df93e568d3",
+   "nghia": "94539027c9cc38"
+  },
+  "坏垣": {
+   "ten": "c6ab02ec8e064c",
+   "nghia": "96481a964f319d"
+  },
+  "补垣": {
+   "ten": "f72ee68955aed6",
+   "nghia": "957a9af8516b2a"
+  },
+  "伐木做梁": {
+   "ten": "0ded134b509c2e",
+   "nghia": "42d990c5d514ff",
+   "ten_goc": "3aa18465509c2e"
+  },
+  "作灶": {
+   "ten": "5589192607cef1",
+   "nghia": "dc837dcfd51415"
+  },
+  "解除": {
+   "ten": "72131268ccdebb",
+   "nghia": "f1636baa31927b",
+   "ten_goc": "02544e55ccdebb"
+  },
+  "开柱眼": {
+   "ten": "f9d951630ca24e",
+   "nghia": "51215ce17bb6ec",
+   "ten_goc": "826c87bf0ca24e"
+  },
+  "穿屏扇架": {
+   "ten": "d1c13bdc01cce6",
+   "nghia": "3f96ff9a57336e",
+   "ten_goc": "c4bc37c001cce6"
+  },
+  "盖屋合脊": {
+   "ten": "85f147f7ebc9d0",
+   "nghia": "c4e65bd14cc36a"
+  },
+  "开厕": {
+   "ten": "f252e54bd9ce51",
+   "nghia": "c69816cd4a5a6e"
+  },
+  "作厕": {
+   "ten": "f252e54bd9ce51",
+   "nghia": "c69816cd4a5a6e"
+  },
+  "造仓": {
+   "ten": "5a928301f5dbce",
+   "nghia": "48426702e4bd7f"
+  },
+  "造仓库": {
+   "ten": "5a928301f5dbce",
+   "nghia": "48426702e4bd7f"
+  },
+  "塞穴": {
+   "ten": "7857bdf10d32b9",
+   "nghia": "0c63b6c95a07a2",
+   "ten_goc": "1288fbf30d32b9"
+  },
+  "平治道涂": {
+   "ten": "a1e4c1dab0615c",
+   "nghia": "68d4e4baaef769",
+   "ten_goc": "21f6dd97b0615c"
+  },
+  "造桥": {
+   "ten": "bd891863253050",
+   "nghia": "79d5379dcffe52"
+  },
+  "筑堤": {
+   "ten": "75a60ac21adc6d",
+   "nghia": "62b1038b149d3f"
+  },
+  "开池": {
+   "ten": "97e572f5071cf7",
+   "nghia": "3644f29b4bc367"
+  },
+  "伐木": {
+   "ten": "a551154de92807",
+   "nghia": "aac048ff6f6b83"
+  },
+  "开渠": {
+   "ten": "195473d3b184bc",
+   "nghia": "1ed5f6e93f3297",
+   "ten_goc": "ecbd6ac6b184bc"
+  },
+  "掘井": {
+   "ten": "e2fbc61d0f68c3",
+   "nghia": "87089240a3e519",
+   "ten_goc": "dcd3cfaf0f68c3"
+  },
+  "扫舍": {
+   "ten": "ce17643c153aef",
+   "nghia": "ecea7b86d2dc7c",
+   "ten_goc": "032fee27153aef"
+  },
+  "放水": {
+   "ten": "636ffc2e011600",
+   "nghia": "fd401ccf3a8aa2"
+  },
+  "造屋": {
+   "ten": "ae720154c8898f",
+   "nghia": "edadf04b5271ab"
+  },
+  "合脊": {
+   "ten": "def38278de7d8a",
+   "nghia": "f1e470f18930b3"
+  },
+  "造畜稠": {
+   "ten": "feeb310d2ff3b7",
+   "nghia": "5e02c6bf26a716",
+   "ten_goc": "6ffa6c482ff3b7"
+  },
+  "修门": {
+   "ten": "5d33af67eeec78",
+   "nghia": "317ba57826b401"
+  },
+  "定磉": {
+   "ten": "8e0e8c7f355e07",
+   "nghia": "63a706e41baee7",
+   "ten_goc": "5ee85567355e07"
+  },
+  "作梁": {
+   "ten": "ddf3ebbb94e6a5",
+   "nghia": "50ea05cdb33d4c"
+  },
+  "修饰垣墙": {
+   "ten": "805a9b05b4d823",
+   "nghia": "3472ab8139a43c",
+   "ten_goc": "595ee754b4d823"
+  },
+  "架马": {
+   "ten": "c8dde0549c7f1b",
+   "nghia": "079e7e7cb80af6",
+   "ten_goc": "4178c45c9c7f1b"
+  },
+  "开市": {
+   "ten": "21edf140118cdb",
+   "nghia": "caef7bcd5967ee"
+  },
+  "挂匾": {
+   "ten": "74bea189451ab3",
+   "nghia": "610082f7fccf0c"
+  },
+  "纳财": {
+   "ten": "a45b5caf192dec",
+   "nghia": "fecd4a62bd297f",
+   "ten_goc": "66f8c6d8192dec"
+  },
+  "求财": {
+   "ten": "7825de111e2462",
+   "nghia": "7fd6764542c02c",
+   "ten_goc": "72a31ab91e2462"
+  },
+  "开仓": {
+   "ten": "2aa1fa0d3269af",
+   "nghia": "3a6b0257289b20",
+   "ten_goc": "3f42b52e3269af"
+  },
+  "买车": {
+   "ten": "c15dc33637758c",
+   "nghia": "e16b3036b35fdd"
+  },
+  "置产": {
+   "ten": "2ce0b7da0e718a",
+   "nghia": "732d5ad05f4c6c"
+  },
+  "雇佣": {
+   "ten": "0c5d7f31734221",
+   "nghia": "b14780910830be"
+  },
+  "出货财": {
+   "ten": "ecfd64fcd7652a",
+   "nghia": "e8fc5f08047562",
+   "ten_goc": "c0fb1fb3d7652a"
+  },
+  "安机械": {
+   "ten": "c91fafbac21cac",
+   "nghia": "40e3b4c21b1a75"
+  },
+  "安机": {
+   "ten": "c91fafbac21cac",
+   "nghia": "40e3b4c21b1a75"
+  },
+  "造车器": {
+   "ten": "112cb154322312",
+   "nghia": "fc76d95a61d39b",
+   "ten_goc": "b7c0a057322312"
+  },
+  "经络": {
+   "ten": "74cec2b4b7969e",
+   "nghia": "172fe99e5e7eaa",
+   "ten_goc": "10071b5db7969e"
+  },
+  "酝酿": {
+   "ten": "152fe8470a5a91",
+   "nghia": "fb5d64d777795c",
+   "ten_goc": "171e996e0a5a91"
+  },
+  "作染": {
+   "ten": "46bee01c367689",
+   "nghia": "75dbeab2f54fbb",
+   "ten_goc": "4d34df63367689"
+  },
+  "鼓铸": {
+   "ten": "9110359cfc2fe4",
+   "nghia": "5e3e678e59cbb5",
+   "ten_goc": "204a4544fc2fe4"
+  },
+  "造船": {
+   "ten": "736790948dd8cc",
+   "nghia": "ae8824ae0794cc"
+  },
+  "割蜜": {
+   "ten": "35b6f773bff269",
+   "nghia": "c46f867312f413",
+   "ten_goc": "f03a40ebbff269"
+  },
+  "栽种": {
+   "ten": "dc98b4391165ec",
+   "nghia": "0122145d44da8c",
+   "ten_goc": "4bfacf291165ec"
+  },
+  "取渔": {
+   "ten": "e3df3b0aed9f90",
+   "nghia": "79b32c320fb5d5",
+   "ten_goc": "31f19147ed9f90"
+  },
+  "结网": {
+   "ten": "7e86a0c77b7f5e",
+   "nghia": "37004784c99e19",
+   "ten_goc": "82962b2c7b7f5e"
+  },
+  "牧养": {
+   "ten": "746cf90d5ebe37",
+   "nghia": "9c3a25ba5fdd64"
+  },
+  "安碓磑": {
+   "ten": "5c4ff286383199",
+   "nghia": "c59604109db26f",
+   "ten_goc": "ceea6f68383199"
+  },
+  "习艺": {
+   "ten": "9c42bda345f080",
+   "nghia": "1fed195061b266"
+  },
+  "入学": {
+   "ten": "6fafb1ba78c696",
+   "nghia": "d9f64ea7f4857c"
+  },
+  "理发": {
+   "ten": "64a7cd031887b7",
+   "nghia": "2186c4ddc1e406"
+  },
+  "探病": {
+   "ten": "1babb1af8c88c2",
+   "nghia": "85a2be96e75fd4"
+  },
+  "见贵": {
+   "ten": "18f7f3965f28ff",
+   "nghia": "ad9cb487700a8a",
+   "ten_goc": "92a518265f28ff"
+  },
+  "乘船": {
+   "ten": "c4ebd8ba8e9ff8",
+   "nghia": "a1cf73059bac8e",
+   "ten_goc": "e49be68f8e9ff8"
+  },
+  "渡水": {
+   "ten": "bea6060fbcdd34",
+   "nghia": "fbcde77bf1088d",
+   "ten_goc": "61b67d2bbcdd34"
+  },
+  "针灸": {
+   "ten": "fc252818ce165b",
+   "nghia": "264e0a51a3097b",
+   "luu_y": "879a97008bd773"
+  },
+  "求医": {
+   "luu_y": "879a97008bd773",
+   "ten": "bae6073d6a46d9",
+   "nghia": "111ef4b0ae24b3",
+   "ten_goc": "2651e7756a46d9"
+  },
+  "治病": {
+   "luu_y": "879a97008bd773",
+   "ten": "d19d33c172464e",
+   "nghia": "58728123ed59c7"
+  },
+  "求医疗病": {
+   "luu_y": "879a97008bd773",
+   "ten": "bae6073d6a46d9",
+   "nghia": "111ef4b0ae24b3",
+   "ten_goc": "57c6bd028d8176"
+  },
+  "出行": {
+   "ten": "afde5133927fd4",
+   "nghia": "7ae5dcfdb714ce"
+  },
+  "移徙": {
+   "ten": "1a7bcffe17601e",
+   "nghia": "944f9e4c85a4c6"
+  },
+  "分居": {
+   "ten": "be6bf15fc6fcd5",
+   "nghia": "cd96de50cd50c8"
+  },
+  "剃头": {
+   "ten": "17ed8613ed9b56",
+   "nghia": "3b078c746bfdb1",
+   "ten_goc": "d6c765b4ed9b56"
+  },
+  "整手足甲": {
+   "ten": "6d67020b691249",
+   "nghia": "94ce12461a3a18"
+  },
+  "纳畜": {
+   "ten": "6046b66d35623b",
+   "nghia": "1df08b179fb8ce",
+   "ten_goc": "1e6ad1ae35623b"
+  },
+  "捕捉": {
+   "ten": "7f4e9a0d999ead",
+   "nghia": "9ee979ab4a786d",
+   "ten_goc": "c14c4c58999ead"
+  },
+  "畋猎": {
+   "ten": "55867d53c3cdac",
+   "nghia": "2a186592a673bf",
+   "ten_goc": "46431a01c3cdac"
+  },
+  "教牛马": {
+   "ten": "704aede89baf82",
+   "nghia": "dc0f3eac8ef39f",
+   "ten_goc": "20ce93109baf82"
+  },
+  "会亲友": {
+   "ten": "2524c5150d0681",
+   "nghia": "b9501fd62fd4fe"
+  },
+  "赴任": {
+   "ten": "88ea07e71c0c23",
+   "nghia": "aafc6cb784245a",
+   "ten_goc": "5f3a582a1c0c23"
+  },
+  "词讼": {
+   "ten": "b3d080a22c7ca8",
+   "nghia": "d3ae716cb0f183",
+   "ten_goc": "8a2c882c2c7ca8",
+   "luu_y": "f185ae4f0910e6"
+  },
+  "起基动土": {
+   "ten": "7de94397901157",
+   "nghia": "39c99ffcb63b7b"
+  },
+  "破屋坏垣": {
+   "ten": "2755258625600b",
+   "nghia": "ee228e82284e45"
+  },
+  "盖屋": {
+   "ten": "fa319c2e5a3c24",
+   "nghia": "e8ac49c6e0d181"
+  },
+  "立券交易": {
+   "ten": "b93c1e9877c1cd",
+   "nghia": "81cb9750963b1a"
+  },
+  "交易": {
+   "ten": "ca5e075b919ddb",
+   "nghia": "9df85868c20205"
+  },
+  "立券": {
+   "ten": "baef55c41b164c",
+   "nghia": "0b9bf02653b503",
+   "ten_goc": "fed2cd0e1b164c"
+  },
+  "会友": {
+   "ten": "9fbe12dead7451",
+   "nghia": "06c5d269f00cf0"
+  },
+  "诸事不宜": {
+   "ten": "df3e233c10f538",
+   "nghia": "8bda32111de173"
+  },
+  "馀事勿取": {
+   "ten": "9e0205272d4773",
+   "nghia": "0067de78b73da3"
+  },
+  "行丧": {
+   "ten": "749a9287aea10d",
+   "nghia": "62b9c6fc74670d"
+  },
+  "断蚁": {
+   "ten": "f2659c691c1509",
+   "nghia": "286adc9f18da8e",
+   "ten_goc": "324469601c1509"
+  },
+  "归岫": {
+   "ten": "7f882365f47e28",
+   "nghia": "69b42925a6b3b6",
+   "ten_goc": "92412c37f47e28"
+  },
+  "无": {
+   "ten": "bda05058bda050"
+  }
+ },
+ "viec": [
+  {
+   "ten": "5a25e80f4ed721"
+  },
+  {
+   "ten": "21edf140118cdb"
+  },
+  {
+   "ten": "7b77ca828d46f6"
+  },
+  {
+   "ten": "8b5d66cb8586e8"
+  },
+  {
+   "ten": "afde5133927fd4"
+  },
+  {
+   "ten": "b93c1e9877c1cd"
+  },
+  {
+   "ten": "d91d3e3ae98100"
+  },
+  {
+   "ten": "afafc0f26847eb"
+  },
+  {
+   "ten": "23c4a48546d2d1"
+  },
+  {
+   "ten": "64a7cd031887b7"
+  },
+  {
+   "ten": "faf248268a1934"
+  }
+ ],
+ "truc": {
+  "建": {
+   "ten": "81f50a29bbfd39",
+   "y": "1121956b1a95e1",
+   "hop": "f0f21ac0e14a5c",
+   "tranh": "22a544b0830536"
+  },
+  "除": {
+   "ten": "cd9d22fdd213ae",
+   "y": "d1edd05fedbd9b",
+   "hop": "1d4d55b0fff30e",
+   "tranh": "5dd38135d4895a"
+  },
+  "满": {
+   "ten": "e6438764557954",
+   "y": "df0c9af641baa2",
+   "hop": "064564a7d74162",
+   "tranh": "b71026d05a7de9"
+  },
+  "平": {
+   "ten": "14c469062527ec",
+   "y": "46765693d3db59",
+   "hop": "4fdd80c9dd424e",
+   "tranh": "dbb2bc38a7bd41"
+  },
+  "定": {
+   "ten": "f4c78de3a07140",
+   "y": "dfb34b9c176c27",
+   "hop": "53948733b99c48",
+   "tranh": "5c1c4bd32297cc"
+  },
+  "执": {
+   "ten": "115c598f19cf0b",
+   "y": "6e2aa9f7ca1527",
+   "hop": "dd2ed383182155",
+   "tranh": "752dbda1399f0e"
+  },
+  "破": {
+   "ten": "729cd89161795d",
+   "y": "68226d1f334df3",
+   "hop": "8eaca85ecb48b2",
+   "tranh": "9f01a32b5023fb"
+  },
+  "危": {
+   "ten": "78d609c5f9a49f",
+   "y": "b2e11b2b8abf75",
+   "hop": "70811685caab17",
+   "tranh": "80cfc0a7ed5784"
+  },
+  "成": {
+   "ten": "5d80a51155466f",
+   "y": "8d7ff20e52b0e1",
+   "hop": "d500a869b9d286",
+   "tranh": "53a4a7092c7ca8"
+  },
+  "收": {
+   "ten": "7da11212339bac",
+   "y": "727261bb6923ce",
+   "hop": "0559a183024d30",
+   "tranh": "502f4589d1136b"
+  },
+  "开": {
+   "ten": "64fb4486320d1a",
+   "y": "e5e229f9d57366",
+   "hop": "7c95e1094a5b7c",
+   "tranh": "826e79bb19b615"
+  },
+  "闭": {
+   "ten": "7203930404012b",
+   "y": "ed2010f4c7fddd",
+   "hop": "54095e6d822210",
+   "tranh": "d331ff17e37f37"
+  }
+ },
+ "than": {
+  "青龙": {
+   "ten": "b0581f8ff09fcb"
+  },
+  "明堂": {
+   "ten": "91c1f9c7c2126d"
+  },
+  "天刑": {
+   "ten": "5dfe0ad8afdb72"
+  },
+  "朱雀": {
+   "ten": "8a74b8f9eed186"
+  },
+  "金匮": {
+   "ten": "2aa87533dbfc24"
+  },
+  "天德": {
+   "ten": "ff9c1e9c6a6a3f"
+  },
+  "白虎": {
+   "ten": "0efbc9b96c64bc"
+  },
+  "玉堂": {
+   "ten": "f413b55c70757f"
+  },
+  "天牢": {
+   "ten": "13483c422c79c9"
+  },
+  "玄武": {
+   "ten": "66cde2031065da"
+  },
+  "司命": {
+   "ten": "e6d7edd1397ed8"
+  },
+  "勾陈": {
+   "ten": "00a1ca0f028879"
+  }
+ },
+ "ly_thuan_phong": {
+  "dai_an": {
+   "ten": "ac5c0f2840117d",
+   "nghia": "8681841658f030"
+  },
+  "luu_lien": {
+   "ten": "fc71d3e9184e96",
+   "nghia": "9bb52091f0dfbc"
+  },
+  "toc_hy": {
+   "ten": "ea90c9611830e4",
+   "nghia": "a79bcfb2c451c3"
+  },
+  "xich_khau": {
+   "ten": "f98c403bcbe986",
+   "nghia": "557e36c82dd73f"
+  },
+  "tieu_cat": {
+   "ten": "8630d786ec9133",
+   "nghia": "135439f68f4bd3"
+  },
+  "khong_vong": {
+   "ten": "7b5e0f3fd30af9",
+   "nghia": "2eb41c8b26f7f0"
+  }
+ },
+ "ky_dan_gian": {
+  "tam_nuong": {
+   "ten": "e240215f9f2d13",
+   "nghia": "9fb396da9d62de"
+  },
+  "nguyet_ky": {
+   "ten": "c7190268751479",
+   "nghia": "a660c93eaafc37"
+  },
+  "duong_cong": {
+   "ten": "80f0b1809235ce",
+   "nghia": "e2e02ed65b60c4"
+  }
+ },
+ "quan_he_tuoi": {
+  "xung": {
+   "ten": "0b8974a93df094",
+   "nghia": "0e844db48f3c8b"
+  },
+  "tam_hop": {
+   "ten": "62803819e9de93",
+   "nghia": "4584d34f2dc075"
+  },
+  "luc_hop": {
+   "ten": "eadebf1ac86c8c",
+   "nghia": "5bae866d8a6b92"
+  },
+  "hai": {
+   "ten": "8826d8adbcd707",
+   "nghia": "2e62ead978cec7"
+  },
+  "trung": {
+   "ten": "2f096c3cbcbc70",
+   "nghia": "8f2b597ed57f54"
+  }
+ },
+ "nhan_tap_quan": {
+  "tue_pha": {
+   "ten": "dea4df5ed66c73",
+   "nghia": "dfa53c5eeccb04",
+   "nguon": "e1f1b4a728cfff",
+   "luu_y": "7928ab0e6315ed"
+  },
+  "thu_tu": {
+   "luu_y": "7928ab0e6315ed",
+   "ten": "c43a8c7a5b4b7f",
+   "nghia": "d2f31dd344abe6",
+   "nguon": "fee35e97127571"
+  }
+ },
+ "than_sat": {
+  "天恩": {
+   "ten": "4a66d66c6bf76c",
+   "nghia": "abdccaf929ea4b"
+  },
+  "鸣吠": {
+   "ten": "993b58d5f26edd"
+  },
+  "母仓": {
+   "ten": "c3069f1672262c",
+   "nghia": "93b857b32d3157"
+  },
+  "不将": {
+   "ten": "1f395388f7893d"
+  },
+  "四相": {
+   "ten": "7851918568c5c0"
+  },
+  "鸣吠对": {
+   "ten": "c7cd80eebb728c"
+  },
+  "五合": {
+   "ten": "1c313457637be2"
+  },
+  "三合": {
+   "ten": "e8bc46b8e9de93",
+   "nghia": "dc25a93af867a0"
+  },
+  "除神": {
+   "ten": "e730954508bb1d"
+  },
+  "月德": {
+   "ten": "1dfae60130c381",
+   "nghia": "4b4c43f19d8e66"
+  },
+  "月空": {
+   "ten": "69afb83d4c74bb"
+  },
+  "月德合": {
+   "ten": "518ac6b774fcde"
+  },
+  "月恩": {
+   "ten": "a65e3db2a745bc",
+   "nghia": "b2c3d176882dfa"
+  },
+  "时阴": {
+   "ten": "bd4872371e88e2"
+  },
+  "五富": {
+   "ten": "964206567ce6ae"
+  },
+  "生气": {
+   "ten": "fdb25464eb5d6b",
+   "nghia": "f2828a65fe4299"
+  },
+  "金匮": {
+   "ten": "2aa87533dbfc24"
+  },
+  "相日": {
+   "ten": "3038263c5b4446"
+  },
+  "阴德": {
+   "ten": "f644722a33341c"
+  },
+  "六合": {
+   "ten": "a27034afc86c8c",
+   "nghia": "146daae0e3f683"
+  },
+  "益后": {
+   "ten": "bfdba82b9034f3"
+  },
+  "青龙": {
+   "ten": "b0581f8ff09fcb"
+  },
+  "续世": {
+   "ten": "b3a10d3465ab8c"
+  },
+  "明堂": {
+   "ten": "91c1f9c7c2126d"
+  },
+  "王日": {
+   "ten": "91e043634e5703"
+  },
+  "要安": {
+   "ten": "6686d8962df46d"
+  },
+  "官日": {
+   "ten": "a5ebab4333d08b"
+  },
+  "吉期": {
+   "ten": "1e617085332141"
+  },
+  "福德": {
+   "ten": "77e44fafbb1aaf"
+  },
+  "六仪": {
+   "ten": "cb5a2a0b01f0fc"
+  },
+  "金堂": {
+   "ten": "407c43c26077a9"
+  },
+  "宝光": {
+   "ten": "8e8726809b7811"
+  },
+  "民日": {
+   "ten": "cfe7d6c4ffcfc5"
+  },
+  "临日": {
+   "ten": "397f0f0881c0e6"
+  },
+  "天马": {
+   "ten": "87ac2f0f2d5965",
+   "nghia": "4aafc4ec67084e"
+  },
+  "敬安": {
+   "ten": "d1736bbb3ddb9b"
+  },
+  "普护": {
+   "ten": "ebd65577805322"
+  },
+  "驿马": {
+   "ten": "162859b074c25e",
+   "nghia": "c40f25a0dc5906"
+  },
+  "天后": {
+   "ten": "88e480480d3847"
+  },
+  "阳德": {
+   "ten": "670e6e1e7209a3"
+  },
+  "天喜": {
+   "ten": "7d74c9c724796c",
+   "nghia": "29577225dd00e8"
+  },
+  "天医": {
+   "ten": "d8a6357ae14123",
+   "nghia": "6bd2861c23182b"
+  },
+  "司命": {
+   "ten": "e6d7edd1397ed8"
+  },
+  "圣心": {
+   "ten": "fbf682c6f1c4bd"
+  },
+  "玉宇": {
+   "ten": "9342263ca3a744"
+  },
+  "守日": {
+   "ten": "a49b10c19d2b43"
+  },
+  "时德": {
+   "ten": "bfceb3e2b93e0a"
+  },
+  "解神": {
+   "ten": "7381b3f68dc8f1"
+  },
+  "时阳": {
+   "ten": "452014ecd96518"
+  },
+  "天仓": {
+   "ten": "088815fd089382"
+  },
+  "天巫": {
+   "ten": "f2eb27cfb5fb62"
+  },
+  "玉堂": {
+   "ten": "f413b55c70757f"
+  },
+  "福生": {
+   "ten": "a9ee185546cad6"
+  },
+  "天德": {
+   "ten": "ff9c1e9c6a6a3f",
+   "nghia": "cdda080b8e08bc"
+  },
+  "天德合": {
+   "ten": "4a51f59248147e"
+  },
+  "天愿": {
+   "ten": "4e56e5a64b60ca"
+  },
+  "天赦": {
+   "ten": "d039c0fbba2439",
+   "nghia": "0accca74b78425"
+  },
+  "天符": {
+   "ten": "b33aecd8812c30"
+  },
+  "阴神": {
+   "ten": "14e6dbd59b6ca2"
+  },
+  "解除": {
+   "ten": "8ca36dafccdebb"
+  },
+  "五虚": {
+   "ten": "d84725b8f033b6"
+  },
+  "五离": {
+   "ten": "7d1782c41714c6"
+  },
+  "重日": {
+   "ten": "79c822403773d1"
+  },
+  "复日": {
+   "ten": "0fb2589c0554f5"
+  },
+  "血支": {
+   "ten": "731567dd0a528f"
+  },
+  "天贼": {
+   "ten": "7746fc4e1d11f8"
+  },
+  "土符": {
+   "ten": "72de8f51387f80"
+  },
+  "游祸": {
+   "ten": "6e0ec6fc1f379a"
+  },
+  "白虎": {
+   "ten": "0efbc9b96c64bc",
+   "nghia": "a08d5544f6b5c8"
+  },
+  "小耗": {
+   "ten": "6bfe86aad128d0",
+   "nghia": "ae17d570880405"
+  },
+  "致死": {
+   "ten": "d23a0039a53315"
+  },
+  "河魁": {
+   "ten": "00ecbb40d524e9"
+  },
+  "劫煞": {
+   "ten": "280b32c9403325",
+   "nghia": "2a3bcf9b5de31c"
+  },
+  "月煞": {
+   "ten": "150ca9d7d5e5bf",
+   "nghia": "8187484da3af4f"
+  },
+  "月建": {
+   "ten": "346c3b82b15936"
+  },
+  "往亡": {
+   "ten": "c8c28eda0fc96d",
+   "nghia": "e1b4b984b69c01"
+  },
+  "大时": {
+   "ten": "562fb3765024a4"
+  },
+  "大败": {
+   "ten": "2e19f604d30cbf"
+  },
+  "咸池": {
+   "ten": "83a420e6e1ce39"
+  },
+  "厌对": {
+   "ten": "6603712a81f493"
+  },
+  "招摇": {
+   "ten": "06d621e5a1c4fe"
+  },
+  "九坎": {
+   "ten": "4d9bcf103d2ba3"
+  },
+  "九焦": {
+   "ten": "8d1e6438c89b02"
+  },
+  "天罡": {
+   "ten": "2345b9bfe68b9a"
+  },
+  "死神": {
+   "ten": "dde47b03875de0"
+  },
+  "月害": {
+   "ten": "3e4e0b42284699"
+  },
+  "死气": {
+   "ten": "e063009728b996"
+  },
+  "月破": {
+   "ten": "ef4d2f04d2057c",
+   "nghia": "de21d17a87107f"
+  },
+  "大耗": {
+   "ten": "f1ce8edd99ed78",
+   "nghia": "32c924c4efafab"
+  },
+  "天牢": {
+   "ten": "13483c422c79c9",
+   "nghia": "8a377e7c45486e"
+  },
+  "元武": {
+   "ten": "8d0fc1be50a9c8",
+   "nghia": "f6de85febf9e34"
+  },
+  "月厌": {
+   "ten": "f709d4449f8e1f"
+  },
+  "月虚": {
+   "ten": "b3eb34ff816bcb"
+  },
+  "归忌": {
+   "ten": "943f5a66385067",
+   "nghia": "f69bbbe6e1f18e"
+  },
+  "小时": {
+   "ten": "536e972e507ac2"
+  },
+  "天刑": {
+   "ten": "5dfe0ad8afdb72",
+   "nghia": "409e03bcab52d8"
+  },
+  "朱雀": {
+   "ten": "8a74b8f9eed186",
+   "nghia": "9c88c9ef808d9d"
+  },
+  "九空": {
+   "ten": "64bb7427998b0f"
+  },
+  "天吏": {
+   "ten": "62a7bb6886d470"
+  },
+  "地火": {
+   "ten": "24bc136d5cb699",
+   "nghia": "ff5329b35394bc"
+  },
+  "四击": {
+   "ten": "4bfbc5a1821334"
+  },
+  "大煞": {
+   "ten": "087ff437a0152e"
+  },
+  "勾陈": {
+   "ten": "00a1ca0f028879",
+   "nghia": "80fd4059c4cc53"
+  },
+  "八专": {
+   "ten": "d729354906777a"
+  },
+  "灾煞": {
+   "ten": "ba8d457b441d84",
+   "nghia": "b437e5061768b4"
+  },
+  "天火": {
+   "ten": "092fd63b8e7ade",
+   "nghia": "493a60019e5d59"
+  },
+  "血忌": {
+   "ten": "7124331367b416",
+   "nghia": "186d1e2f2dc714"
+  },
+  "土府": {
+   "ten": "303389f2228d6d"
+  },
+  "月刑": {
+   "ten": "64422269c36fc8"
+  },
+  "触水龙": {
+   "ten": "662093128a9ab9"
+  },
+  "地囊": {
+   "ten": "13b0fe02b5166b"
+  },
+  "八风": {
+   "ten": "c21e036e5db4e4"
+  },
+  "四废": {
+   "ten": "ed9db82b834c7d",
+   "nghia": "a93e6633afacd5"
+  },
+  "四忌": {
+   "ten": "fee3c80d873cb9"
+  },
+  "四穷": {
+   "ten": "56f2b0f0172b15"
+  },
+  "五墓": {
+   "ten": "1d6513cd57f062"
+  },
+  "阴错": {
+   "ten": "daac42a9baa144"
+  },
+  "四耗": {
+   "ten": "a5194a33ea7419"
+  },
+  "阳错": {
+   "ten": "76e568f55ef722"
+  },
+  "孤辰": {
+   "ten": "56addbee49b262"
+  },
+  "小会": {
+   "ten": "94636acef06aaa"
+  },
+  "大会": {
+   "ten": "b32395a6b58332"
+  },
+  "八龙": {
+   "ten": "9a49eb0d26597c"
+  },
+  "七鸟": {
+   "ten": "7d4a26b782a2c0"
+  },
+  "九虎": {
+   "ten": "d05cc3bfbf6b15"
+  },
+  "六蛇": {
+   "ten": "4a011d776ff7c2"
+  },
+  "天狗": {
+   "ten": "8b8d0429ae3ad9"
+  },
+  "行狠": {
+   "ten": "1f9cd2241a4ef0"
+  },
+  "了戾": {
+   "ten": "1b1cac574a7b3c"
+  },
+  "岁薄": {
+   "ten": "bdb46ed8cc9905"
+  },
+  "逐阵": {
+   "ten": "3ebf03db550143"
+  },
+  "三丧": {
+   "ten": "f1f2c1586d6edc"
+  },
+  "三阴": {
+   "ten": "ebd93c289f7388"
+  },
+  "阴道冲阳": {
+   "ten": "0229e2d10aba9f"
+  },
+  "阴位": {
+   "ten": "6c3d948115cbf9"
+  },
+  "阴阳交破": {
+   "ten": "cab11b00c36151"
+  },
+  "阴阳俱错": {
+   "ten": "23aaebd1600e04"
+  },
+  "阴阳击冲": {
+   "ten": "33d704b7012c68"
+  },
+  "鬼哭": {
+   "ten": "9fa9e5b74f99c0"
+  },
+  "单阴": {
+   "ten": "b96da709672336"
+  },
+  "绝阴": {
+   "ten": "d307288d6f9f3a"
+  },
+  "纯阳": {
+   "ten": "2b8851ab817f45"
+  },
+  "阳错阴冲": {
+   "ten": "d0ba7271526f6f"
+  },
+  "七符": {
+   "ten": "ba59448e4f0c27"
+  },
+  "成日": {
+   "ten": "83f91f50e4b1d2"
+  },
+  "孤阳": {
+   "ten": "9a5b7f1394b7fe"
+  },
+  "绝阳": {
+   "ten": "dc52eda1742221"
+  },
+  "纯阴": {
+   "ten": "1b31d5d9957414"
+  },
+  "大退": {
+   "ten": "ad979825713b36"
+  },
+  "四离": {
+   "ten": "5f41a7d183cb54",
+   "nghia": "775e49bbf27a85"
+  },
+  "阳破阴冲": {
+   "ten": "cbf44f437268d2"
+  }
+ },
+ "tu": {
+  "角": "f964bc85beddda",
+  "亢": "c87e5952fd862d",
+  "氐": "3d15c835f6c935",
+  "房": "f4d4a958a50a43",
+  "心": "064008bf082c4a",
+  "尾": "e4196566c05110",
+  "箕": "b3d680e5921896",
+  "斗": "053465c829498d",
+  "牛": "882e06cda7bee3",
+  "女": "c717a6d00ab461",
+  "虚": "cdb319fcea65fd",
+  "危": "78d609c5f9a49f",
+  "室": "df1fcd87a9eb9a",
+  "壁": "425cb266b5f0f7",
+  "奎": "9b0cfc552ed70c",
+  "娄": "1c52775763aaed",
+  "胃": "b8ba5704f31f69",
+  "昴": "4588cb2827ec6f",
+  "毕": "9a16841ace0f93",
+  "觜": "6232d36e79878a",
+  "参": "5da58be741008c",
+  "井": "4272d173fa0f04",
+  "鬼": "02f64f9e319949",
+  "柳": "b4a80a73ee222b",
+  "星": "da843eb283e9c5",
+  "张": "d863d2f7976ce1",
+  "翼": "f372185ed665e5",
+  "轸": "4b55b908e28a48"
+ },
+ "banh_to": {
+  "甲": "09f5807d7cd109",
+  "乙": "7777791ddc0c38",
+  "丙": "ebdd5d3741ac3a",
+  "丁": "eb7d4529ed7058",
+  "戊": "73632aa72c1281",
+  "己": "f682fb68ed0881",
+  "庚": "eb3b1ca306085b",
+  "辛": "cd0564dc1aa928",
+  "壬": "befe4f3e15f5f0",
+  "癸": "da8a031c48879a",
+  "子": "4484045ef21bdd",
+  "丑": "0da3833683a8b6",
+  "寅": "d9218c31db7227",
+  "卯": "6100dd49603ebe",
+  "辰": "a0e2e66e9821b1",
+  "巳": "5faf89dce0c32b",
+  "午": "54d9c7b65b3b20",
+  "未": "06ce0be76bd8fb",
+  "申": "cd348a9b2a1d47",
+  "酉": "02f09f09eef86b",
+  "戌": "6656348ae0ea38",
+  "亥": "bbb8886dbe91f1"
+ },
+ "phuong": {
+  "坎": "49877a1c01bc01",
+  "北": "49877a1c01bc01",
+  "艮": "d6ecdec773445f",
+  "东北": "d6ecdec773445f",
+  "震": "9ca0eea8469e00",
+  "东": "9ca0eea8469e00",
+  "巽": "677a8a0a27a4fe",
+  "东南": "677a8a0a27a4fe",
+  "离": "22dd59c8b2f94b",
+  "南": "22dd59c8b2f94b",
+  "坤": "aa7cd3d534d888",
+  "西南": "aa7cd3d534d888",
+  "兑": "db43cff9b9f0c8",
+  "西": "db43cff9b9f0c8",
+  "乾": "aa2ead5133cb2d",
+  "西北": "aa2ead5133cb2d",
+  "中": "e5a1a82ad0dd47",
+  "正东": "307b215e356c7a",
+  "正西": "e6acff6bbbf563",
+  "正南": "4b40bd2606ba79",
+  "正北": "067dad53ecfa34"
+ },
+ "thai_chu": {
+  "北": "49877a1c01bc01",
+  "东": "9ca0eea8469e00",
+  "南": "22dd59c8b2f94b",
+  "西": "db43cff9b9f0c8",
+  "门": "75316c7c7a4c7a",
+  "碓": "fb0d0c451779a5",
+  "磨": "827d05799cbf32",
+  "厕": "8699c32cbd6404",
+  "厨": "01430863a5bdc5",
+  "厨灶": "01430863a5bdc5",
+  "灶": "2e9ebdb185e54d",
+  "炉": "2dc4fa4f4b8e63",
+  "房": "c3a6fc5aa50a43",
+  "床": "ff0899d05cfd73",
+  "户": "77b25e909f3d1d",
+  "窗": "ae207570a10722",
+  "堂": "c2624bae634336",
+  "仓": "2412edbbb036d4",
+  "库": "2412edbbb036d4",
+  "仓库": "2412edbbb036d4",
+  "栖": "450efade8febb6",
+  "外": "dcc6fa720e8260",
+  "内": "f7e631359ff7d3",
+  "鸡": "41fe48e56f355d",
+  "大门": "a18cd9e3350d3b",
+  "正": "e481c02dd657ee",
+  "房床": "13dbfdbcc3e4a5",
+  "碓磨": "a6db1e6f2949e5",
+  "门房": "a03c3546cae127",
+  "床仓": "ee2256bd1713e4"
+ },
+ "tiet_khi": {
+  "315": {
+   "ten": "7dc5683e32a9c2",
+   "nghia": "49fc5feb92a17c",
+   "loai": "a70dbf38a70dbf"
+  },
+  "345": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "b3b057e6f48aef",
+   "nghia": "35698c449f446c"
+  },
+  "15": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "2d0bf5a265e441",
+   "nghia": "863db4070e79c6"
+  },
+  "45": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "d4217dbc371164",
+   "nghia": "bcbb3d5d373b7c"
+  },
+  "75": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "7097bf55fa43a2",
+   "nghia": "77db0ffd93279e"
+  },
+  "105": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "2f68edba7c5924",
+   "nghia": "127feb2fb35e07"
+  },
+  "135": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "7ecd277933f3ba",
+   "nghia": "e2f536d57aaf01"
+  },
+  "165": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "2ed3cb72de6015",
+   "nghia": "d447782d9a7619"
+  },
+  "195": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "e3866ffb8f0d87",
+   "nghia": "0fc1dee465df46"
+  },
+  "225": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "514dff3f3b0761",
+   "nghia": "d800326c906acc"
+  },
+  "255": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "dffe93d7bc4e5a",
+   "nghia": "e5f96596316a55"
+  },
+  "285": {
+   "loai": "a70dbf38a70dbf",
+   "ten": "960e3eaebb25d3",
+   "nghia": "449195b1e7d13d"
+  },
+  "330": {
+   "ten": "ef4d752f0c2594",
+   "nghia": "70f03a9cf3ebbe",
+   "loai": "3c6e7cf93c6e7c"
+  },
+  "0": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "a6a86985c917ec",
+   "nghia": "7e1aa21be2725f"
+  },
+  "30": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "d19982bc3423e2",
+   "nghia": "f728e2f565a927"
+  },
+  "60": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "7676ef1e3d62c5",
+   "nghia": "ca4ffb851c6ea3"
+  },
+  "90": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "e5e7d97f63b8a2",
+   "nghia": "2f257e5a4696b9"
+  },
+  "120": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "bbd2f36b60f176",
+   "nghia": "d5e52d69713c0b"
+  },
+  "150": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "2f9ead0478f179",
+   "nghia": "4658d8f279f4e2"
+  },
+  "180": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "c777bd72dc0e9b",
+   "nghia": "737a51800fda6b"
+  },
+  "210": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "92479183cefe57",
+   "nghia": "ac89f368b45c54"
+  },
+  "240": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "db341eb81232c8",
+   "nghia": "572d103be1a2ad"
+  },
+  "270": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "ae9cf38611128a",
+   "nghia": "71c2f9f77c2358"
+  },
+  "300": {
+   "loai": "3c6e7cf93c6e7c",
+   "ten": "c653eb7a66b5af",
+   "nghia": "4f4504d892dbc6"
+  }
+ },
+ "le_duong": {
+  "01-01": "d27ade13d3da90",
+  "02-14": "cbf27cb1124396",
+  "03-08": "f772aca9b325c1",
+  "04-30": "13c29148c2ff39",
+  "05-01": "44358f45acdcac",
+  "06-01": "08f3e6014d8c98",
+  "09-02": "283dd7dbebad67",
+  "10-20": "4d7101aea3f76a",
+  "11-20": "5a5bb8bc81b29b",
+  "12-24": "3f2a4c6130262c"
+ },
+ "source": {
+  "ten": "cdaa9a681a09a3"
+ }
+}

@@ -8,6 +8,7 @@ bản xứ duyệt) và nằm trong git như KB. Mã kiểm chứng (`ma_mau`) K
 """
 from __future__ import annotations
 
+import re
 import json
 import logging
 from typing import Any
@@ -71,6 +72,18 @@ def L(ma: str, vi: str, /, **slot) -> str:  # noqa: N802 — tên ngắn cố ý
         except (KeyError, IndexError, ValueError):
             return vi.format(**slot) if s is not vi else s
     return s
+
+
+def cau(en: str) -> str:
+    """UI-6: câu tiếng Anh ghép sẵn trong mã (nhánh "không phải bản Việt"). Bản Anh trả nguyên; ngôn ngữ khác tra khoá `en|<câu>`."""
+    return bang().get("en|" + en, en)
+
+
+def tach_cau(van: str) -> list[str]:
+    """Tách câu theo lối viết của ngôn ngữ: tiếng Hoa không có dấu cách sau "。"; ngôn ngữ khác giữ luật cũ (câu Hán trích trong lời
+    tiếng Việt không bị cắt đôi)."""
+    from app import ngon_ngu  # noqa: PLC0415
+    return re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*" if ngon_ngu.hien_tai().startswith("zh") else r"(?<=[.!?])\s+", van)
 
 
 def xoa_nho() -> None:

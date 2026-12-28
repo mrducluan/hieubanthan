@@ -9,8 +9,8 @@ import { CalendarHeart, Plus, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ghi } from "@/lib/do-luong";
 import { dinhNgay } from "@/lib/dinh-dang";
-import { congNgay, duongNgay, type ChonNgayNhieuKq, type NgayNhieu, type ThangGiaThu } from "@/lib/hoang-lich";
-import { useChuLich } from "./chu-lich";
+import { congNgay, type ChonNgayNhieuKq, type NgayNhieu, type ThangGiaThu } from "@/lib/hoang-lich";
+import { useChuLich, useLinkLich } from "./chu-lich";
 import { useDuongCong } from "@/lib/truong-phai";
 import { DongDiemKhac } from "@/components/truong-phai/TruongPhaiLich";
 
@@ -46,10 +46,10 @@ function NhanLuuY({ ds }: { ds: string[] }) {
 }
 
 function DongNgay({ n, nhan }: { n: NgayNhieu; nhan?: ThangGiaThu["nhan"] }) {
-  const { c, en, ngay } = useChuLich();
+  const { c, en, ngay } = useChuLich(), lk = useLinkLich();
   return (
     <li>
-      <Link href={duongNgay(n.ngay, en)} className="block rounded-xl border border-line/70 px-3 py-2 hover:border-gold/50">
+      <Link href={lk.ngay(n.ngay)} className="block rounded-xl border border-line/70 px-3 py-2 hover:border-gold/50">
         <span className="flex flex-wrap items-baseline justify-between gap-2">
           {en ? <span><b>{ngay(n.ngay)}</b> <span className="text-sm text-fg-muted">{c("tim.am", { am: n.am, can_chi: n.can_chi })}</span></span>
             : <span><b>{dmy(n.ngay)}</b> <span className="text-sm text-fg-muted">({n.am} âm · {n.can_chi})</span></span>}
@@ -75,7 +75,7 @@ function DongNgay({ n, nhan }: { n: NgayNhieu; nhan?: ThangGiaThu["nhan"] }) {
 
 export function ChonNgayNhieu({ tu, dsViec }: { tu: string; dsViec: { ma: string; ten: string }[] }) {
   const VIEC = MA_VIEC.flatMap((ma) => dsViec.filter((v) => v.ma === ma));
-  const { c, en, ma, thangNam } = useChuLich();
+  const { c, en, ma, thangNam } = useChuLich(), lk = useLinkLich();
   const ten = (nhom: "v" | "r", x: { ma: string; ten: string }) => (en ? c(`nhieu.${nhom}.${x.ma}`) : x.ten);
   const [viec, setViec] = useState("cuoi_hoi");
   const [dong, setDong] = useState<Dong[]>(macDinh("cuoi_hoi"));
@@ -208,7 +208,7 @@ export function ChonNgayNhieu({ tu, dsViec }: { tu: string; dsViec: { ma: string
                     </p>
                     {m.ngay.length > 0 && (
                       <p className="mt-1 flex flex-wrap gap-1.5 text-sm">
-                        {m.ngay.map((n) => <Link key={n.ngay} href={duongNgay(n.ngay, en)} className="text-gold hover:underline">{en ? dinhNgay(n.ngay, ma, "ngay_thang_ngan") : dmy(n.ngay).slice(0, 5)}</Link>)}
+                        {m.ngay.map((n) => <Link key={n.ngay} href={lk.ngay(n.ngay)} className="text-gold hover:underline">{en ? dinhNgay(n.ngay, ma, "ngay_thang_ngan") : dmy(n.ngay).slice(0, 5)}</Link>)}
                       </p>
                     )}
                     {m.luu_y.length > 0 && <NhanLuuY ds={m.luu_y} />}

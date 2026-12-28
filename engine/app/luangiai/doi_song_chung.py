@@ -52,7 +52,7 @@ def _luat_tieu_de() -> tuple[re.Pattern, re.Pattern, set[str]]:
 def _tieu_de(s: str, mac_dinh: str) -> str:
     """Tiêu đề hộp (≤ 60 ký tự) từ câu đầu: vế đầu; vế dẫn ngắn ("Trong công việc", "Lúc nóng") ghép thêm vế sau;
     quá dài thì cắt TRƯỚC một từ nối (hay/và/khi…) — không cắt giữa cụm, không để "…"; không cắt được → `mac_dinh`."""
-    cau = re.split(r"(?<=[.!?…])\s", (s or "").strip(), maxsplit=1)[0].rstrip(".!?… ")
+    cau = re.split(r"(?<=[.!?…])\s|(?<=[。！？])\s*", (s or "").strip(), maxsplit=1)[0].rstrip(".!?… ")
     phan = [p for p in re.split(r"\s*[,;:—–(]\s*", cau) if p]
     v = phan[0] if phan else ""
     dan, noi, treo = _luat_tieu_de()
@@ -112,7 +112,7 @@ def _sap(cand: list[dict]) -> list[dict]:
 
 def _cac_cau(s: str) -> list[str]:
     """Tách câu (theo ". ", "! ", "? ") — đơn vị so trùng giữa thân bài và hộp."""
-    return [c.strip() for c in re.split(r"(?<=[.!?])\s+", s or "") if c.strip()]
+    return [c.strip() for c in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", s or "") if c.strip()]
 
 
 def _sach(x):

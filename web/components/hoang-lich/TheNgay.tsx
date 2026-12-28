@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { CalendarHeart, Clock, Compass, MoonStar, Sparkles, Sunrise, ThumbsDown, ThumbsUp, UserRound } from "lucide-react";
 import type { GioNgay, MucNghiKy, NgayTot } from "@/lib/hoang-lich";
-import { duongNgay, duongViecThang, homNayVN } from "@/lib/hoang-lich";
+import { homNayVN } from "@/lib/hoang-lich";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { VongGio, canhGioHienTai } from "./VongGio";
-import { useChuLich } from "./chu-lich";
+import { useTenTu } from "@/components/khung/TenHien";
+import { useChuLich, useLinkLich } from "./chu-lich";
 import { homNayMay, muiGioMay, nhanMuiGio, utcMay, UTC_VN } from "@/lib/mui-gio-may";
-import { tenTheo, type TenHien } from "@/lib/ten-hien";
+import type { TenHien } from "@/lib/ten-hien";
 
 /** Giờ hiện tại (phút trong ngày, đồng hồ máy) + canh giờ của NGÀY ĐANG XEM (dùng chung với vòng giờ; 23:xx = 12, đã qua). */
 function canhGioMay(d: Date): { i: number; phut: number } {
@@ -72,13 +73,13 @@ function Chip({ ten, nghia, tone }: { ten: string; nghia?: string; tone: "tot" |
 
 
 export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
-  const { c, en, ma, ngay: hienNgay } = useChuLich();
+  const { c, en, ma, ngay: hienNgay } = useChuLich(), lk = useLinkLich();
   const laHomNay = d.ngay === homNayVN();
   const nhanNgay = d.hoang_dao ? c("the.hoang_dao") : c("the.hac_dao");
   // SEO-O2: heading mang ngày cụ thể → mỗi mục tự đứng được khi Google / AI trích riêng (trước "Giờ hoàng đạo", "Xuất hành"…).
   const nd = hienNgay(d.ngay);
   // EN-ALL GĐ 8: mã chi (giờ) bản Anh đọc qua `ten_hien` engine trả; bản Việt giữ nguyên mã.
-  const tenChi = (x: string) => tenTheo((d as NgayTot & { ten_hien?: TenHien }).ten_hien, en)("chi", x);
+  const docTen = useTenTu((d as NgayTot & { ten_hien?: TenHien }).ten_hien), tenChi = (x: string) => docTen("chi", x);
   const mauTuoi = d.tuoi ? MAU_CON_GIAP[d.tuoi.quan_he.ma ?? ""] : undefined;
   return (
     <div className="space-y-4" data-testid="the-ngay">
@@ -234,7 +235,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Link href={duongNgay(d.ngay_mai.ngay, en)} className="glass flex items-start gap-3 rounded-2xl p-4 hover:border-jade/50" data-testid="ngay-mai">
+        <Link href={lk.ngay(d.ngay_mai.ngay)} className="glass flex items-start gap-3 rounded-2xl p-4 hover:border-jade/50" data-testid="ngay-mai">
           <Sunrise className={`mt-0.5 size-5 shrink-0 ${d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-moon"}`} aria-hidden />
           {en ? <span className="text-sm"><span className="text-fg-muted">{c("the.ngay_mai", { am: d.ngay_mai.am })}</span>{" "}
             {c("the.ngay_mai_dao", { dao: d.ngay_mai.hoang_dao ? c("the.hoang_dao_ngan") : c("the.hac_dao_ngan"), truc: d.ngay_mai.truc })}
@@ -244,7 +245,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
             {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${d.ngay_mai.ky_dan_gian.join(", ")}`}</span>}
         </Link>
         {d.ngay_tot_gan && (
-          <Link href={duongNgay(d.ngay_tot_gan.ngay, en)} className="the-tot flex items-start gap-3 rounded-2xl border p-4 transition" data-testid="ngay-tot-gan">
+          <Link href={lk.ngay(d.ngay_tot_gan.ngay)} className="the-tot flex items-start gap-3 rounded-2xl border p-4 transition" data-testid="ngay-tot-gan">
             <CalendarHeart className="mt-0.5 size-5 shrink-0 text-[rgb(var(--tot-chu))]" aria-hidden />
             {en ? <span className="text-sm"><span className="text-fg-muted">{c("the.ngay_tot_gan", { tuoi: d.tuoi ? c("the.ngay_tot_gan_tuoi") : "" })}</span>{" "}
               {c("the.ngay_tot_gan_con", { ngay: hienNgay(d.ngay_tot_gan.ngay), so: String(d.ngay_tot_gan.con_ngay), than: d.ngay_tot_gan.than, truc: d.ngay_tot_gan.truc })}</span>
@@ -297,7 +298,7 @@ function ConGiap({ d }: { d: NgayTot }) {
 /** 6b-1 — 6 việc lớn chấm bằng ĐÚNG luật của trang "ngày tốt {việc} tháng": sách ghi Nên mà vướng mục Kiêng (vd nên cưới
  *  gả nhưng kiêng Dạm ngõ) thì không gọi là ngày tốt — hai trang nói cùng một kết luận. Engine chấm, web chỉ hiển thị. */
 function ViecLon({ d }: { d: NgayTot }) {
-  const { c, en, ngay: hienNgay } = useChuLich();
+  const { c, en, ngay: hienNgay } = useChuLich(), lk = useLinkLich();
   const m = Number(d.ngay.slice(5, 7)), y = Number(d.ngay.slice(0, 4));
   return (
     <section aria-labelledby="viec-lon" className="glass rounded-2xl p-5" data-testid="viec-lon">
@@ -305,7 +306,7 @@ function ViecLon({ d }: { d: NgayTot }) {
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {d.viec_lon!.map((v) => (
           <li key={v.ma} data-danh-gia={v.danh_gia}>
-            <Link href={duongViecThang(v.slug, y, m, en)} className={`block rounded-xl border px-3 py-2 text-sm transition ${v.danh_gia === "tot" ? "the-tot" : v.danh_gia === "tranh" ? "the-chuy" : "border-line/70 bg-surface hover:border-gold/50"}`}>
+            <Link href={lk.viecThang(v.slug, y, m)} className={`block rounded-xl border px-3 py-2 text-sm transition ${v.danh_gia === "tot" ? "the-tot" : v.danh_gia === "tranh" ? "the-chuy" : "border-line/70 bg-surface hover:border-gold/50"}`}>
               <b>{v.ten}</b>{" "}
               <span className={v.danh_gia === "tot" ? "font-semibold text-[rgb(var(--tot-chu))]" : v.danh_gia === "tranh" ? "font-semibold text-[rgb(var(--chuy-chu))]" : "text-fg-muted"}>· {c(NHAN_VIEC[v.danh_gia])}</span>
               <span className="mt-0.5 block text-xs text-fg-muted">{v.chu.charAt(0).toUpperCase() + v.chu.slice(1)}.</span>

@@ -1,6 +1,7 @@
 [
  ["/", "/en", "/zh-hant", "/ko"],
- ["/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei"],
+ ["/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei", "/ko/jamidusu"],
+ ["/xem-ngay-tot", "/en/auspicious-dates", "/zh-hant/auspicious-dates", "/ko/auspicious-dates"],
  ["/bat-tu", "/en/bazi", "/zh-hant/bazi", "/ko/saju"],
  ["/bat-tu/thap-than", "/en/bazi/ten-gods", "/zh-hant/bazi/ten-gods", "/ko/saju/ten-gods"],
  ["/bat-tu/thap-than/ty-kien", "/en/bazi/ten-gods/friend", "/zh-hant/bazi/ten-gods/bi-jian", "/ko/saju/ten-gods/bi-gyeon"],

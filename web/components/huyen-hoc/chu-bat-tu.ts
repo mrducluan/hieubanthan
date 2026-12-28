@@ -11,7 +11,8 @@ export function useChuBatTu() {
     const c = taoChu(CHU_BAT_TU_UI, ban?.phu.bt, ngonNgu);
     const ma = ["nam", "thang", "ngay", "gio"] as const;
     return {
-      c, en: ngonNgu === "en" && !ban,   // UI-5: bản chữ Hán / Hàn viết ngắn như bản Việt, không cần chú giải con giáp tiếng Anh
+      c, en: ngonNgu === "en",
+      /** UI-6: chỉ bản tiếng Anh — cột rộng hơn + chú giải con giáp tiếng Anh; bản chữ Hán / Hàn viết ngắn như bản Việt. */ anh: ngonNgu === "en" && !ban,
       /** Tên trụ theo chỉ số 0..3: "Năm"/"Year"… (`kieu`: ngan = nhãn ngắn, thuong = chữ thường trong câu, tru = cột bảng). */
       tru: (i: number, kieu: "ngan" | "thuong" | "tru" = "ngan") => (ma[i] ? c(`${kieu === "tru" ? "tru" : kieu === "thuong" ? "tru_thuong" : "tru_ngan"}.${ma[i]}`) : ""),
     };

@@ -189,3 +189,10 @@ def test_ban_anh_sach_va_cung_quyet_dinh(ds_bai):
         assert not [x for x in chu if _VI.search(x)], [x for x in chu if _VI.search(x)][:3]
     with ngon_ngu.dung("en"):
         assert net.kb()["mon"]["thanso"] == "Numerology"
+
+
+def test_phieu_chan_dung_o_giao_thoa_la_con_nguoi():
+    """Bấm "Đúng" ở hộp "Khi bạn làm việc" là xác nhận một NÉT, không phải xác nhận mảng công việc thuận hay không."""
+    from app.luangiai import giao_thoa as gt
+    for ma in ("ds.chan_dung.cong_viec_tien.nhanh", "ds.chan_dung.tinh_cam_gia_dinh.do", "ds.chan_dung.net.nhanh.3"):
+        assert gt.phan_tich_ma(ma)["mang"] == "con_nguoi", ma

@@ -76,6 +76,17 @@ test("báo cáo: khách đọc chương 1 → mở khoá → đăng nhập OTP �
   const theKhach = (await (await page.request.post("/api/tuvi/luan-giai/cach-doc", { data: thanLaSo })).json()) as { chuong: { ma: string }[] };
   expect(theKhach.chuong.length).toBeGreaterThan(0);                      // chương miễn phí vẫn có thẻ
   for (const c of theKhach.chuong) expect(maKhoa.has(c.ma)).toBe(false);
+  // UI-6 (lỗi soát PR 590): mã ngôn ngữ của ba bản 繁體 · 简体 · 한국어 KHÔNG mở khoá môn engine chưa có lời bằng tiếng ấy — gửi kèm
+  // header vẫn nhận đúng số chương khoá như bản Việt; Tử vi (đã có bản Hàn) thì miễn phí, trả lời bằng tiếng Hàn.
+  const soKhoa = async (duong: string, data: unknown, nn?: string) => {
+    const r = await page.request.post(duong, { data, headers: nn ? { "x-ngon-ngu": nn } : {} });
+    expect(r.status(), `${duong} ${nn}`).toBe(200);
+    return ((await r.json()) as { chuong: { khoa?: boolean }[] }).chuong.filter((c) => c.khoa).length;
+  };
+  const thanSo = { ho_ten: ["Nguyen Van A"], ngay: 17, thang: 5, nam: 1990 };
+  const khoaVi = await soKhoa("/api/thanso/ban-do-con-so", thanSo);
+  for (const nn of ["ko", "zh-hant", "zh-hans"]) expect(await soKhoa("/api/thanso/ban-do-con-so", thanSo, nn), nn).toBe(khoaVi);
+  expect(await soKhoa("/api/tuvi/luan-giai", thanLaSo, "ko")).toBe(0);
 
   // 2. Chưa đăng nhập → bấm "Mở toàn bộ" đi thẳng tới /dang-nhap (không qua hộp thoại), mở ở đầu trang.
   await page.getByTestId("lg-mo-khoa").click();

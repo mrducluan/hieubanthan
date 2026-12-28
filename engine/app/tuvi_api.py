@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app import config, loi_http, ngon_ngu
 from app.narrative import phan_loai_en
+from app.kb import ban_gon
 from app.kb import ten as _ten
 from app.kb.loi import L
 from app.kb import tu_dien
@@ -97,6 +98,9 @@ class TuanTrietInput(BaseModel):
     # TRỜI THỰC tại kinh độ nơi sinh (tỉnh Việt Nam / thành phố nước ngoài) — một công tắc "trường phái", người dùng chọn.
     # Cần kinh độ: không có (nước ngoài chỉ khai múi giờ / mục "khác") → 422. Mặc định không đổi → không tăng ENGINE_VERSION.
     gio_sinh: Literal["dong_ho", "mat_troi"] = "dong_ho"
+    # UI-6: chỉ bù theo KINH ĐỘ nơi sinh, không tính phương trình thời gian (thói quen lập 사주 ở Hàn: Seoul chậm ~32 phút). Dời cả giờ
+    # lẫn múi giờ của khung lịch nên thời điểm so với tiết khí giữ nguyên. Nơi sinh không có kinh độ → bỏ qua. `mat_troi` thắng.
+    chinh_kinh_do: bool = False
     # HTT-2 H1 (chỉ Bát tự): lớp điều hậu đọc theo mùa thực nơi sinh — chỉ có tác dụng khi nơi sinh ở ngoài chí tuyến Nam
     # (vĩ độ ≤ −23,44°: Sydney, Melbourne, Auckland, São Paulo, Johannesburg…); mặc định theo lịch tiết khí (Bắc bán cầu).
     dieu_hau: Literal["bac_ban_cau", "noi_sinh"] = "bac_ban_cau"
@@ -176,6 +180,8 @@ class _DauVao:
         # độ danh nghĩa 16° (không cần toạ độ từng tỉnh); thành phố nước ngoài lấy từ `mui_gio.json`.
         self.vi_do = (16.0 if tinh else None) if not nuoc_ngoai else (self.thanh_pho or {}).get("vi_do")
         self.ten_noi = (tinh["ten"] if tinh else None) if not nuoc_ngoai else (self.thanh_pho or {}).get("ten_en") or (self.thanh_pho or {}).get("ten")
+        if nuoc_ngoai and ngon_ngu.hien_tai() in ban_gon.cac_ma():      # tên nơi sinh bằng tiếng của bản (danh sách của form bản ấy)
+            self.ten_noi = next((n["ten"].split("·")[0] for n in ban_gon.doc(ngon_ngu.hien_tai(), "chung")["noi_sinh"] if n["ma"] == inp.mui_gio), self.ten_noi)
         self.doi_mat_troi: int | None = None   # phút đã dịch khi gio_sinh = "mat_troi" (so với giờ chuẩn của khung lịch)
         self.gio_chuan_truoc: _dt.datetime | None = None
         if inp.gio_sinh == "mat_troi" and self.kinh_do is None:
@@ -201,6 +207,11 @@ class _DauVao:
             self.gio_chuan_truoc = tb.calendar_dt
             moi, self.doi_mat_troi = _dich_mat_troi(tb.calendar_dt, self.utc_lich, self.kinh_do)
             tb = timebase.CalendarTime(calendar_dt=moi, clock_offset=tb.clock_offset, tz_disputed=tb.tz_disputed)
+        self.doi_kinh_do: int | None = None
+        if inp.chinh_kinh_do and inp.gio_sinh != "mat_troi" and self.kinh_do is not None:
+            self.doi_kinh_do = round(self.kinh_do * 4 - self.utc_lich * 60)
+            self.utc_lich += self.doi_kinh_do / 60
+            tb = timebase.CalendarTime(calendar_dt=tb.calendar_dt + _dt.timedelta(minutes=self.doi_kinh_do), clock_offset=tb.clock_offset, tz_disputed=tb.tz_disputed)
         ngay_kinh_tuyen = tb.calendar_dt.date()
 
         # ---- 2. Lịch âm + can chi năm ------------------------------------
@@ -288,6 +299,10 @@ class _DauVao:
                 "đồng hồ — đổi lại ở khung Trường phái."), noi=_ten.ten("tinh", self.ten_noi or ""), gio=tb.calendar_dt.strftime("%H:%M"),
                 lech=f"{'+' if self.doi_mat_troi >= 0 else '−'}{abs(self.doi_mat_troi)}", gio_chuan=self.gio_chuan_truoc.strftime("%H:%M"),
                 chi=_ten.ten("chi", _CHI[timebase.chi_gio(tb.calendar_dt)]))})
+        elif self.doi_kinh_do is not None:
+            flags.append({"loai": "gio_kinh_do", "chi_tiet": L("co.gio_kinh_do", (
+                f"Giờ sinh đã chỉnh theo kinh độ {self.ten_noi}: {'+' if self.doi_kinh_do >= 0 else '−'}{abs(self.doi_kinh_do)} phút, thành {tb.calendar_dt.strftime('%H:%M')}."),
+                noi=_ten.ten("tinh", self.ten_noi or ""), lech=f"{'+' if self.doi_kinh_do >= 0 else '−'}{abs(self.doi_kinh_do)}", gio=tb.calendar_dt.strftime("%H:%M"))})
         elif self.kinh_do is not None:
             # Khung của tb.calendar_dt: trong nước = kinh tuyến lịch 105°Đ; nước ngoài = giờ chuẩn địa phương (UTC + utc_lich).
             # HTT-1: cảnh báo cho cả thành phố nước ngoài; cùng một phép tính với công tắc (_dich_mat_troi, VSOP87).
@@ -602,7 +617,7 @@ class HoiTVInput(BaseModel):
     """Hỏi đáp Tử vi (HH-2). `la_so` tuỳ chọn: câu hỏi chung (sao × cung, thuật ngữ) không cần."""
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
     che_do: Literal["tham_khao", "chi_tiet"] = "tham_khao"
     la_so: TuanTrietInput | None = None
     ngay_xem: _dt.date | None = Field(default=None, description="Ngày xem hạn; mặc định hôm nay (giờ VN)")

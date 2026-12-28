@@ -2,6 +2,7 @@
 // LG-ĐS — hộp đóng khung trong Luận giải Tử vi đời sống (docs/LUAN-GIAI-DOI-SONG.md mục 2.3). Màu theo loại
 // (app/globals.css `.hop-nb`): Điều quan trọng (vàng) · Điểm mạnh (lục) · Nên để ý (hổ phách, KHÔNG đỏ) · Lời khuyên
 // (tím) · Thời điểm (lam). "Vì sao nói vậy" mở căn cứ (thuật ngữ, sao, cung) — lời chính không chứa thuật ngữ.
+import { ketCau } from "@/components/khung/cau";
 import { createContext, useContext, useEffect, useId, useState } from "react";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { CalendarClock, ChevronDown, Eye, Lightbulb, Sprout, Star, type LucideIcon } from "lucide-react";
@@ -78,7 +79,7 @@ export function ViSao({ canCu, thuatNgu, nho = false, sach, canCuSach, cauHan }:
               {x.trang && <span className="rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">{x.trang}</span>}
             </div>
             <p className="mt-1 font-semibold text-fg">{x.ten}</p>
-            <p className="mt-0.5 text-fg">{x.su_kien}.</p>
+            <p className="mt-0.5 text-fg">{ketCau(x.su_kien)}</p>
             {x.loi && <div className="mt-1 leading-relaxed">{doanCoThuatNgu(x.loi, thuatNgu)}</div>}
             <p className="mt-1 text-[10px] text-fg-faint">{c("doc.tom_y_bbt")}</p>
           </div>

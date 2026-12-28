@@ -16,7 +16,7 @@ const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
 const LaSo = LaSoVao;
 
 const Input = z.object({
-  cau_hoi: z.string().min(3).max(500),
+  cau_hoi: z.string().min(2).max(500),
   la_so: LaSo.optional(),
 }).strict();
 

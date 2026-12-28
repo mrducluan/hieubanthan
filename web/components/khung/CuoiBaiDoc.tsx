@@ -33,7 +33,7 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
   maYDinh?: string | null; goiMo?: GoiMo | null; khongCta?: boolean;
 }) {
   const { c } = useChuGiaoDien();
-  const en = useNgonNgu().ngonNgu === "en";
+  const { ngonNgu, ban } = useNgonNgu(), en = ngonNgu === "en";
   return (
     <section aria-label={c("cuoi.gop_y")} className="mt-10 space-y-6">
       {!khongMoc && <MocDocXong moDun={moDun} />}
@@ -44,7 +44,8 @@ export function CuoiBaiDoc({ moDun, cauHoi, chiaSe, maYDinh, goiMo, khongCta = f
           Mảng chưa có trong CTA-1 → khối KC-5 cũ (CtaCuoiBai). Không hiện hai lưới gợi ý chồng nhau. */}
       {!khongCta && !en && (goiMo || maYDinh) && MANG_TU_MO_DUN[moDun] && <GoiMoCheo goiMo={goiMo} moDun={moDun} ma={goiMo ? undefined : maYDinh} />}
       {/* CT-EN mục 2: "Đọc tiếp về bạn" có bản Anh (thẻ chỉ dẫn tới trang đã mở bản Anh); KC-5 cũ vẫn chỉ bản Việt. */}
-      {!khongCta && (MANG_TU_MO_DUN[moDun]
+      {/* UI-6: ba bản Hán / Hàn có hàng thẻ riêng của bản ở cuối trang — thẻ ở đây dẫn sang trang chỉ có tiếng Việt / Anh. */}
+      {!khongCta && !ban && (MANG_TU_MO_DUN[moDun]
         ? <CuoiPhanXem mang={MANG_TU_MO_DUN[moDun]} />
         : !en && <CtaCuoiBai moDun={moDun} maYDinh={maYDinh} goiMo={goiMo} />)}
     </section>

@@ -141,6 +141,9 @@ interface Props {
 
 // Mỗi mảng một khung chat (chủ dự án chốt): lịch sử trong phiên, gợi ý câu hỏi, không lưu phía server
 // ngoài nhật ký ẩn danh đã lọc (0004/0005).
+/** Câu ngắn nhất được gửi: chữ Hán, chữ Hàn hai ký tự đã đủ ý ("想死" phải tới được bộ hỗ trợ), chữ Latin ba. */
+const toiThieu = (c: string) => (/[\u3400-\u9fff\uac00-\ud7a3]/.test(c) ? 2 : 3);
+
 export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiYO, cauNgoai, cauDienSan, moDun, className,
                             chipDienSan = false, dieuKhienDuoi, onCauDoi }: Props) {
   const cc = useChuChung();
@@ -258,7 +261,7 @@ export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiY
 
   async function hoi(q: string) {
     const c = q.trim();
-    if (c.length < 3 || dang) return;
+    if (c.length < toiThieu(c) || dang) return;
     setCau("");
     setTin((t) => [...t, { id: ++soId.current, ai: "ban", van: c }]);
     setDang(true);
@@ -354,7 +357,7 @@ export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiY
             onChange={(e) => { setCau(e.target.value); onCauDoi?.(e.target.value); }}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void hoi(cau); } }}
             className="max-h-40 min-h-[4.5rem] [field-sizing:content] sm:min-h-12" />
-          <Button type="submit" size="icon" className="shrink-0" disabled={dang || cau.trim().length < 3} aria-label={hd.c("gui")}>
+          <Button type="submit" size="icon" className="shrink-0" disabled={dang || cau.trim().length < toiThieu(cau.trim())} aria-label={hd.c("gui")}>
             <Send aria-hidden />
           </Button>
         </form>

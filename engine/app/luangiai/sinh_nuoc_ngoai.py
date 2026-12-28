@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from app import config
 from app.calc import lunar, mui_gio
-from app.kb import nap
+from app.kb import dinh_dang, nap
 from app.kb.loi import L
 
 KB = "sinh_nuoc_ngoai_kb.json"
@@ -50,6 +50,8 @@ def _ten_ngan(t: dict) -> str:
 
 def _dmy(d: dt.date) -> str:
     if not ngon_ngu.la_viet():   # "Feb 17, 2026" — chuẩn Mỹ, không "17/02/2026"
+        if ngon_ngu.hien_tai() != "en":
+            return dinh_dang.ngay(d.day, d.month, d.year)
         return f"{L(f'pt.thang_ten.{d.month}', str(d.month))} {d.day}, {d.year}"
     return f"{d.day:02d}/{d.month:02d}/{d.year}"
 
@@ -60,6 +62,8 @@ def _sang(he: bool) -> str:
 
 def _am(v) -> str:
     if not ngon_ngu.la_viet():
+        if (rieng := dinh_dang.ngay_am(v[0], v[1], bool(v[3]))) is not None:
+            return rieng
         return f"Lunar {L(f'pt.thang_ten.{v[1]}', str(v[1]))} {v[0]}" + (L("snn.nhuan", " nhuận") if v[3] else "")
     return f"{v[0]}/{v[1]}" + (L("snn.nhuan", " nhuận") if v[3] else "")
 

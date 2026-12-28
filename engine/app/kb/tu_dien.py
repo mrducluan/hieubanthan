@@ -50,6 +50,9 @@ def tat_ca(mo_dun: str | None = None) -> list[dict]:
     return [m for m in _d()["muc"] if mo_dun is None or m["mo_dun"] == mo_dun]
 
 
+_CJK = re.compile(r"[\u3400-\u9fff\uac00-\ud7a3]")
+
+
 @nap.nho
 def _mau(mo_dun: str) -> list[tuple[re.Pattern, dict]]:
     ds = []
@@ -59,6 +62,10 @@ def _mau(mo_dun: str) -> list[tuple[re.Pattern, dict]]:
         # KHÔNG lặp qua `set`: thứ tự set của chuỗi đổi theo hạt băm tiến trình (PYTHONHASHSEED) → thứ tự mẫu cùng độ dài,
         # rồi thứ tự `khop` trong đầu ra, khác nhau giữa hai tiến trình. Tên chính trước, biến thể theo thứ tự trong KB.
         for f in dict.fromkeys([m["ten"], *m["bien_the"]]):
+            if _CJK.search(f):       # tiếng Hoa / Hàn không có dấu cách quanh từ (Hàn còn dính trợ từ) → khớp chuỗi trần, từ 2 chữ
+                if len(f) >= 2:
+                    ds.append((len(f), re.compile(re.escape(_chuan(f))), m))
+                continue
             if len(f) < 3 or f in _BO_BIEN_THE or f.isdigit():
                 continue
             co = re.IGNORECASE if len(f) >= 6 else 0          # tên ngắn: phân biệt hoa thường (tránh "mệnh" thường)

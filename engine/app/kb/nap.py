@@ -85,6 +85,15 @@ def doc(ten: str) -> Any:
     return _NHO[k]
 
 
+def rieng(ten: str) -> dict:
+    """UI-6: kho CHỈ có ở một ngôn ngữ (vd ngày lễ, tập quán của nơi người đọc sống) — không phải bản phủ của kho tiếng Việt. Không có → {}."""
+    p, k = duong(ten, ngon_ngu.hien_tai()), ("rieng:" + ten, ngon_ngu.hien_tai(), None)
+    if k not in _NHO:
+        with _KHOA:
+            _NHO.setdefault(k, _doc_tho(p) if ngon_ngu.hien_tai() != ngon_ngu.MAC_DINH and p.exists() else {})
+    return _NHO[k]
+
+
 def trang_thai_phu(ten: str) -> str | None:
     """`_trang_thai` của bản phủ ngôn ngữ hiện tại (`nhap_may` / `da_duyet`), None khi đọc tiếng Việt hoặc chưa có bản phủ."""
     nn = ngon_ngu.hien_tai()

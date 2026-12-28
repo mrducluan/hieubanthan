@@ -2,6 +2,8 @@
 // BT-DC — "Cách nào đúng với mình?" (Bát tự). Engine đã chấm mức của HAI cách lấy dụng thần cho từng năm đã qua; ở đây
 // chỉ ghi câu trả lời người dùng và SO MÃ (trả lời trùng mức của cách nào → cách ấy được một điểm) theo `luat` engine
 // trả. Lưu TRÊN MÁY (localStorage) theo từng lá số; không gửi câu trả lời, không gửi năm lên máy chủ hay PostHog.
+import { bam } from "./bai-xoay";
+import { laHoSoTam } from "./ho-so-tam";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type Cach = "cach_1" | "cach_2";
@@ -48,22 +50,28 @@ export function khoaLaSo(laSo: { birth_date?: string; birth_time?: string | null
   return laSo?.birth_date ? `${laSo.birth_date}|${laSo.birth_time ?? ""}|${laSo.gender ?? ""}` : null;
 }
 
+const tamGiu: Record<string, MotLa> = {};
+/** Tên ngăn trong localStorage: mã băm, để ngày sinh không nằm lại dạng đọc được (tối đa 8 ngăn nên 32 bit là đủ tách). */
+const ngan = (khoa: string) => `h${bam(khoa).toString(36)}`;
 function docTat(): Record<string, MotLa> {
+  if (laHoSoTam()) return tamGiu;
   try {
     const v = JSON.parse(localStorage.getItem(KHOA) ?? "null");
-    return v && typeof v === "object" ? v : {};
+    // Máy lưu trước 2026-12-27 dùng thẳng ngày sinh làm tên ngăn → đổi sang mã băm lúc đọc, lần ghi sau là hết.
+    return v && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, MotLa>).map(([k, x]) => [k.includes("|") ? ngan(k) : k, x])) : {};
   } catch { return {}; }
 }
 
 export function docLa(khoa: string | null): MotLa {
-  const v = khoa ? docTat()[khoa] : undefined;
+  const v = khoa ? docTat()[ngan(khoa)] : undefined;
   return { tra_loi: v?.tra_loi && typeof v.tra_loi === "object" ? v.tra_loi : {}, ...(v?.chinh ? { chinh: v.chinh } : {}) };
 }
 
 export function ghiLa(khoa: string, moi: MotLa) {
-  const tat = { ...docTat(), [khoa]: moi };
+  if (laHoSoTam()) { tamGiu[ngan(khoa)] = moi; return; }     // khoá mang ngày sinh: hồ sơ tạm chỉ nhớ trong trang
+  const tat = { ...docTat(), [ngan(khoa)]: moi };
   const ds = Object.keys(tat);
-  if (ds.length > 8 && ds[0] !== khoa) delete tat[ds[0]!];   // giữ tối đa 8 lá số trên máy
+  if (ds.length > 8 && ds[0] !== ngan(khoa)) delete tat[ds[0]!];   // giữ tối đa 8 lá số trên máy
   try { localStorage.setItem(KHOA, JSON.stringify(tat)); } catch { /* chế độ riêng tư: chỉ nhớ trong phiên */ }
   window.dispatchEvent(new CustomEvent(SU_KIEN, { detail: { khoa, moi } }));
 }

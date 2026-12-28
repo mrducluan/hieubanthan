@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import { ngonNguMayChu } from "@/lib/ngon-ngu-may-chu";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_LICH_UI } from "@/lib/chu/lich";
+import { hreflangBa } from "@/lib/zh/hreflang";
 
-/** Gắn hreflang vi ↔ en (bản Việt là x-default) vào metadata của trang Việt. */
+/** Gắn hreflang vi ↔ en (+ bản Hán / Hàn khi có trang) (bản Việt là x-default) vào metadata của trang Việt. */
 export function voiHreflang<M extends Metadata>(meta: M, vi: string, en: string): M {
-  return { ...meta, alternates: { ...meta.alternates, languages: { vi, en, "x-default": vi } } };
+  return { ...meta, alternates: { ...meta.alternates, languages: hreflangBa(vi, en) } };
 }
 
 /** Ngôn ngữ lượt tải + hàm chữ của bảng lịch. */

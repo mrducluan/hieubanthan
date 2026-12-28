@@ -1,6 +1,6 @@
 // UI-5 — bốn loại trang của bản dùng kho lời riêng (máy chủ): trang chủ, công cụ, cụm kiến thức, một mục kiến thức. Bố cục theo bản Việt / Anh;
 // chữ giao diện ở lib/ban/<bản>.ts, lời ở engine (kb/data/ban_gon). Metadata + JSON-LD do từng trang khai.
-import { ArrowRight, BookOpen, Compass, ListChecks, Sparkles, Sun, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Compass, ListChecks, Sparkles, Sun, Zap } from "lucide-react";
 import Lien from "@/components/khung/Lien";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
@@ -9,6 +9,7 @@ import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { CacBuoc, DauTrang, DuongDanBan, GioiThieuBan, HoiDapBan, LuoiMuc, type Cap, type MucKho } from "@/components/ban/Chung";
 import { CongCuBan } from "@/components/ban/CongCuBan";
 import { FormTrangChu } from "@/components/ban/FormTrangChu";
+import { PhuThem } from "@/components/ban/PhuThem";
 import { SoSanhBan } from "@/components/ban/SoSanhBan";
 import type { BanGoc, ChuCongCu, HoiDap, NoiSinh, TuDien } from "@/lib/ban/kieu";
 
@@ -44,7 +45,8 @@ export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucL
       <section aria-labelledby="cac-mon"><TieuDeMuc id="cac-mon" nho={t.mon.nho} lon={t.mon.lon} mo_ta={t.mon.moTa} />
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">{t.mon.the.map((m) => (
           <Lien key={m.href} href={m.href} hrefLang={m.en ? "en" : undefined} className="glass group flex flex-col rounded-3xl p-4 hover:border-jade/55 sm:p-5">
-            <HinhMang kieu={m.kieu as KieuMang} className="h-14 origin-left self-start transition-transform duration-300 group-hover:scale-105 sm:h-16" />
+            {m.kieu === "lich" ? <span className="grid h-14 place-items-center self-start sm:h-16"><CalendarDays className="size-11 text-gold sm:size-12" strokeWidth={1.3} aria-hidden /></span>
+              : <HinhMang kieu={m.kieu as KieuMang} className="h-14 origin-left self-start transition-transform duration-300 group-hover:scale-105 sm:h-16" />}
             <p className="mt-3 font-serif text-lg sm:mt-4 sm:text-xl">{m.ten}{m.en && <span className="ml-1.5 whitespace-nowrap rounded-full border border-line px-1.5 py-px align-middle font-sans text-[0.7rem] text-fg-muted">{t.mon.nhanEn}</span>}</p>
             <p className="mt-1 text-sm text-fg-muted">{m.mo}</p>
             <span className="mt-auto block pt-4"><ArrowRight className="size-4 text-fg-faint transition-transform group-hover:translate-x-1 group-hover:text-jade" aria-hidden /></span>
@@ -63,14 +65,13 @@ export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucL
 }
 
 export function TrangCongCuBan({ td, goc, cc, ml }: { td: TuDien; goc: BanGoc; cc: ChuCongCu; ml: MucLuc }) {
-  const { bt, tv, ...chung } = td.kq, laTv = cc.mon === "tu-vi";
+  const laTv = cc.mon === "tu-vi";
   return (
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }]} />
         <DauTrang Icon={laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} hinh={cc.mon} alt={cc.altHinh} />
-        <CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} chu={{ ...chung, ...(laTv ? { tv } : { bt }) }} goc={goc} noiSinh={ml.noi_sinh}
-          phu={{ gd: td.phuCongCu.gd, ...(laTv ? { tv: td.phuCongCu.tv } : { bt: td.phuCongCu.bt }) }} />
+        <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} noiSinh={ml.noi_sinh} /></PhuThem>
       </div>
       {cc.cum.map((k) => <section key={k}><TieuDeMuc nho={td.trangChu.cum.nho} lon={goc.cum[k]!.ten} mo_ta={goc.cum[k]!.dan} /><LuoiMuc goc={goc} cum={k} ds={ml.cum[k]!} /></section>)}
       <GioiThieuBan g={cc.gioiThieu} />

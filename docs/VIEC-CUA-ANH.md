@@ -16,6 +16,11 @@
 - [ ] Mở `/chan-dung` với hồ sơ của anh và một người thân: câu chân dung đầu trang có đúng người không, nét nào sai thì bấm "Chưa đúng".
 
 ---
+## UI-6 (27/12/2026) — ba bản Hoa / Hàn đủ bài luận 13 chương, hỏi đáp, lịch ngày tốt
+- Deploy **engine trước web**. Không migration, không env bắt buộc. Báo cáo: `docs/soat/2026-12-ui-6.md`.
+- [ ] **UI-6a.** Tìm một người Malaysia / Singapore và một người Hàn đọc thử 1 bài (lời hiện do máy viết, máy đọc duyệt).
+- [ ] **UI-6b.** Gọi thử các số đường dây hỗ trợ in trên trang nếu có người quen ở đó: Malaysia Befrienders 03-7627 2929, Talian Kasih 15999; Singapore SOS 1767; Đài Loan 1925; Hàn Quốc 109.
+- [ ] **UI-6c.** Chọn môn tiếp theo mở cho ba bản (em đề xuất: Hôm nay + Thời gian tới, vì dùng lại kho đã có).
 
 ## ZH-1 + ZH-2 (27/12/2026) — bản phồn thể `/zh-hant` (55 trang, miễn phí), đã mở cho Google
 - Deploy **engine trước web**. Không migration, không env bắt buộc.

@@ -123,7 +123,7 @@ def _cau(s: str) -> str:
     """Bỏ câu (theo dấu chấm) còn chuyện người lớn."""
     if not con_nguoi_lon(s):
         return s
-    cau = re.split(r"(?<=[.!?])\s+", s)
+    cau = re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", s)
     return " ".join(c for c in cau if not con_nguoi_lon(c))
 
 
@@ -227,7 +227,9 @@ def hoi(kq: dict, cau_hoi: str, d_sinh, ngay_xem, cung: list[str] | None = None)
     nhân, con cái, tiền, công việc — hoặc phân loại rơi vào cung Phu Thê / Tử Nữ) → lời cho cha mẹ, không đọc mảng ấy.
     Câu đặc biệt (khủng hoảng, từ chối, dẫn hướng) giữ nguyên lời an toàn."""
     from app.luangiai import hoan_canh as hc  # noqa: PLC0415
-    if not d_sinh or not ngon_ngu.la_viet() or (kq.get("phan_loai") or {}).get("xu_ly") in ("an_toan", "tu_choi_nhe", "dan_huong"):
+    from app.hoidap import hieu_ban_ngu  # noqa: PLC0415
+    from app.kb.loi import L  # noqa: PLC0415
+    if not d_sinh or not (ngon_ngu.la_viet() or hieu_ban_ngu.co_kho()) or (kq.get("phan_loai") or {}).get("xu_ly") in ("an_toan", "tu_choi_nhe", "dan_huong"):
         return kq
     d = d_sinh.date() if hasattr(d_sinh, "date") and callable(d_sinh.date) else d_sinh
     tuoi = hc.tuoi_tron(d, ngay_xem)
@@ -237,8 +239,10 @@ def hoi(kq: dict, cau_hoi: str, d_sinh, ngay_xem, cung: list[str] | None = None)
     if not m and not (set(cung or []) & {"Phu Thê", "Tử Nữ"}):
         return kq
     w = m.group(1).lower() if m else ""
-    chu_de = ("con cái" if w in ("con cái", "sinh con") else
-              "tiền bạc, công việc" if w in ("đầu tư", "vay", "lương", "sếp", "kinh doanh", "làm ăn", "công việc", "sự nghiệp",
-                                             "làm giàu", "tiền bạc", "thăng tiến") else "tình cảm, hôn nhân")
+    ma = ("con_cai" if w in ("con cái", "sinh con") else
+          "tien_viec" if w in ("đầu tư", "vay", "lương", "sếp", "kinh doanh", "làm ăn", "công việc", "sự nghiệp",
+                                      "làm giàu", "tiền bạc", "thăng tiến") else "tinh_cam")
+    chu_de = {"con_cai": L("hoi.tre.con_cai", "con cái"), "tien_viec": L("hoi.tre.tien_viec", "tiền bạc, công việc"),
+              "tinh_cam": L("hoi.tre.tinh_cam", "tình cảm, hôn nhân")}[ma]
     return {**kq, "cau_tra_loi": _kb()["hoi_tra_loi"].format(tuoi=config.TUOI_NGUOI_LON, chu_de=chu_de),
             "truc_quan": [], "hoi_tiep": list(_kb()["hoi_tiep"]), "cua_tre": True}

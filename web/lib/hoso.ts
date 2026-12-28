@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { tenGoiTu } from "./ten-chao";
+import { datCoTam, laHoSoTam } from "./ho-so-tam";
 
 export const KHOA_HO_SO = "hbt.hoso.v1";
 
@@ -37,6 +38,7 @@ export const HoSo = z.object({
    *  16 tuổi, chỉ gửi kèm luận giải toàn bộ (`kemTinhTrang`). "co_doi", "tung_ket_hon" của tình trạng là giá trị cũ, giữ để đọc được máy đã lưu. */
   con_cai: z.enum(["chua_co", "con_nho", "con_lon"]).optional(),
   cong_viec: z.enum(["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"]).optional(),
+  /** UI-6: chỉ bù kinh độ nơi sinh (thói quen lập 사주 ở Hàn; form bản /ko). */ chinh_kinh_do: z.boolean().optional(),
   /** Người dùng nhập theo lịch nào; ngày/tháng/năm ở trên LUÔN là dương lịch (engine đổi). */
   lich_nhap: z.enum(["duong", "am"]).optional(),
   /** TP-LICH: ngày âm nhập theo âm lịch Việt Nam (mặc định) hay Trung Quốc (sổ tử vi / lịch Trung Quốc). */
@@ -70,10 +72,21 @@ function bao() {
   nghe.forEach((f) => f());
 }
 
+/** Tên để hiện; hồ sơ tạm không hỏi tên → undefined (nơi gọi dùng câu không tên). */
+export const tenThat = (h: Pick<HoSo, "ho_ten"> | null | undefined) => (h && !laHoSoTam() ? h.ho_ten : undefined);
+/** UI-6: hồ sơ CHỈ trong bộ nhớ của trang (bản /ko, /zh-* không lưu ngày sinh trên máy) — mọi khối đọc `useHoSo()` chạy như thường, tải lại là mất. */
+export function datHoSoTam(h: Omit<HoSo, "v" | "tao_luc"> | null): void {
+  hienTai = h && HoSo.parse({ ...h, v: 1, tao_luc: new Date().toISOString() });
+  daDoc = true;
+  datCoTam(h !== null);
+  bao();
+}
+
 export function luuHoSo(h: Omit<HoSo, "v" | "tao_luc"> & { tao_luc?: string }): HoSo {
   const moi = HoSo.parse({ ...h, v: 1, tao_luc: h.tao_luc ?? new Date().toISOString() });
   hienTai = moi;
   daDoc = true;
+  if (laHoSoTam()) { bao(); return moi; }
   try {
     window.localStorage.setItem(KHOA_HO_SO, JSON.stringify(moi));
   } catch {
@@ -182,7 +195,7 @@ export const NUOC_NGOAI = "nuoc_ngoai";
 /** Đầu vào lá số (Tử vi / Bát tự) từ hồ sơ — null nếu thiếu giờ sinh, giới tính hoặc nơi sinh. */
 export function laSoTuHoSo(h: HoSo | null | undefined): {
   birth_date: string; birth_time: string; gender: "nam" | "nu"; noi_sinh: string;
-  vung?: "north" | "south"; gio_mua_he?: boolean; utc_noi_sinh?: number; mui_gio?: string; do_tin_gio?: "exact" | "approx" | "unknown";
+  vung?: "north" | "south"; gio_mua_he?: boolean; utc_noi_sinh?: number; mui_gio?: string; do_tin_gio?: "exact" | "approx" | "unknown"; chinh_kinh_do?: boolean;
 } | null {
   if (!h?.gio || !h.gioi_tinh || !h.noi_sinh) return null;
   const nuocNgoai = h.noi_sinh === NUOC_NGOAI;
@@ -194,6 +207,7 @@ export function laSoTuHoSo(h: HoSo | null | undefined): {
     ...(nuocNgoai && typeof h.utc_noi_sinh === "number" ? { utc_noi_sinh: h.utc_noi_sinh } : {}),
     ...(nuocNgoai && h.mui_gio ? { mui_gio: h.mui_gio } : {}),
     ...(h.do_tin_gio ? { do_tin_gio: h.do_tin_gio } : {}),
+    ...(h.chinh_kinh_do ? { chinh_kinh_do: true } : {}),
   };
 }
 

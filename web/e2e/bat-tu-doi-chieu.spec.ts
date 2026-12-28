@@ -45,6 +45,16 @@ test("kể lại các năm đã qua trên Bản đồ theo đúng cách 2 → k�
   await page.reload();
   await expect(page.getByTestId("ban-do-bat-tu").getByTestId("bd-ket-luan")).toBeVisible();
   await expect(page.getByTestId("ban-do-bat-tu").getByTestId("bd-cach_2")).toContainText("cách chính của bạn");
+
+  // Tên ngăn là mã băm (không để ngày sinh đọc được trên máy); máy lưu bản cũ (ngày sinh làm tên ngăn) vẫn đọc được
+  const kho = () => page.evaluate(() => JSON.parse(localStorage.getItem("hbt.battu.doi_chieu.v1")!) as Record<string, unknown>);
+  const [ngan, ...them] = Object.entries(await kho());
+  expect(them).toEqual([]);
+  expect(ngan![0]).toMatch(/^h[0-9a-z]+$/);
+  await page.evaluate(([k, v]) => localStorage.setItem("hbt.battu.doi_chieu.v1", JSON.stringify({ [k as string]: v })),
+    [`${LA_SO.birth_date}|${LA_SO.birth_time}|${LA_SO.gender}`, ngan![1]]);
+  await page.reload();
+  await expect(page.getByTestId("ban-do-bat-tu").getByTestId("bd-cach_2")).toContainText("cách chính của bạn");
 });
 
 test("không nhớ rõ thì không tính; người còn ít năm đã qua thấy lời giải thích thay cho câu hỏi", async ({ request }) => {

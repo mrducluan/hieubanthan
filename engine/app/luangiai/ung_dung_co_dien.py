@@ -21,7 +21,7 @@ from app import config, ngon_ngu
 from app.calc import battu as bt_calc, battu_mo_rong as bt_mr, can_chi as cc_calc, huyen_khong as hk, lunar, phongthuy as pt, tuvi_an_sao as az, tuvi_cach_cuc as tv_cc, tuvi_phi_hoa as ph_calc
 from app.hoidap import tuvi as hd_tv
 from app.kb import battu_kb, nap, ten as _ten
-from app.kb.loi import danh_sach
+from app.kb.loi import cau, danh_sach
 from app.luangiai import sach_xua as sx
 
 _TEP = "ung_dung_co_dien_kb.json"
@@ -106,7 +106,7 @@ def tu_bao_cao_battu(bc: dict, sinh: dict | None = None) -> dict | None:
                 if ten_tra and ten_tra != ten_kb:
                     ten_cc = ten_tra
                 elif cc_raw.get("thap_than"):
-                    ten_cc = f"{_ten.ten('thap_than', cc_raw['thap_than'])} Pattern"
+                    ten_cc = cau("{ten} Pattern").format(ten=_ten.ten("thap_than", cc_raw["thap_than"]))
                 else:
                     ten_cc = ten_kb
             if ten_cc:
