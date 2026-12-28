@@ -1,0 +1,89 @@
+{
+ "cung_hoang_dao": {
+  "bach_duong": {
+   "ten": "41ddc7f62a104c"
+  },
+  "kim_nguu": {
+   "ten": "1d5f45872a1eb8"
+  },
+  "song_tu": {
+   "ten": "929f09103da4f1"
+  },
+  "cu_giai": {
+   "ten": "5960e193b6b688"
+  },
+  "su_tu": {
+   "ten": "dff5bc2db4c4ca"
+  },
+  "xu_nu": {
+   "ten": "aa874b2580f295"
+  },
+  "thien_binh": {
+   "ten": "acb13f4f862584"
+  },
+  "bo_cap": {
+   "ten": "f983fa9c3a72d3"
+  },
+  "nhan_ma": {
+   "ten": "093d1ddb652487"
+  },
+  "ma_ket": {
+   "ten": "e18af2aac4b0f1"
+  },
+  "bao_binh": {
+   "ten": "056c703e61fda8"
+  },
+  "song_ngu": {
+   "ten": "c0ca069183c0e5"
+  }
+ },
+ "hanh_tinh": {
+  "mat_troi": {
+   "ten": "2d89a2c9add8d7"
+  },
+  "mat_trang": {
+   "ten": "747d33362a4de2"
+  },
+  "thuy_tinh": {
+   "ten": "ab8775d12d375a"
+  },
+  "kim_tinh": {
+   "ten": "0869c79c61e033"
+  },
+  "hoa_tinh": {
+   "ten": "65651a1205af6a"
+  },
+  "moc_tinh": {
+   "ten": "dfe7e39106564f"
+  },
+  "tho_tinh": {
+   "ten": "f11665aafd7a7d"
+  },
+  "thien_vuong": {
+   "ten": "639e7bfbfcef75"
+  },
+  "hai_vuong": {
+   "ten": "9a4e319ab2a73e"
+  },
+  "diem_vuong": {
+   "ten": "a70de4ebc543e9"
+  },
+  "la_hau": {
+   "ten": "732a88260f1263"
+  },
+  "ke_do": {
+   "ten": "73f18b353c4de6"
+  },
+  "chiron": {
+   "ten": "c85bf88bed2fa8"
+  }
+ },
+ "loi": {
+  "ten_asc": "f418ccf2d999e8",
+  "ten_mc": "a5bbf77a29d28d",
+  "tuoi_chua_du": "8f544e8cfb157d",
+  "mat_trang_doi_cung": "2725a825d09f35",
+  "mat_trang_mot_cung": "8626dccf52831f",
+  "phuong_phap_lich": "8be26f8dd5b4bd"
+ }
+}

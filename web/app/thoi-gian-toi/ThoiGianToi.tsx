@@ -10,6 +10,7 @@ import { LuanGiaiToanBo } from "@/components/huyen-hoc/LuanGiaiToanBo";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { kemTinhTrang, laSoTuHoSo, ngaySinhIso, tenGoi, useHoSo } from "@/lib/hoso";
 import { ghi } from "@/lib/do-luong";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { Dam } from "@/components/nhan-tuong/chu-nhan-tuong";
 import { ChinMuoiNgay } from "@/components/thoi-gian/ChinMuoiNgay";
@@ -20,6 +21,7 @@ import { KeHoachThang } from "@/components/thoi-gian/KeHoachThang";
 export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam= hợp lệ, không thì năm mặc định engine trả. */ namBanDau: number | null }) {
   const { t, en } = useChuThoiGian();
   const hs = useHoSo();
+  const { ban } = useNgonNgu();
   const [nam, setNam] = useState<number | null>(namBanDau && cacNam.includes(namBanDau) ? namBanDau : null);
   const [boSung, setBoSung] = useState(false);
   useBatDauDoc("thoi_gian", Boolean(hs));
@@ -37,7 +39,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
   return (
     <div className="space-y-5" data-testid="thoi-gian-toi">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("tg.chon_nam")}>
-        <span className="text-sm text-fg-muted">{en ? t("tg.xem_cho", { ten: tenGoi(hs) }) : <>Xem cho {tenGoi(hs)} ·</>}</span>
+        <span className="text-sm text-fg-muted">{ban ? t("tg.chon_nam") : en ? t("tg.xem_cho", { ten: tenGoi(hs) }) : <>Xem cho {tenGoi(hs)} ·</>}</span>
         {cacNam.map((n, i) => {
           const dang = nam === n;
           return (
@@ -57,7 +59,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
         </div>
       )}
       {/* 90N: ba cách xem trên một trục ngày — miễn phí, cả hai ngôn ngữ. */}
-      {laSo && <ChinMuoiNgay key={JSON.stringify(laSo)} ten={tenGoi(hs)} ngaySinh={ngaySinhIso(hs)} laSo={laSo} />}
+      {laSo && <ChinMuoiNgay key={JSON.stringify(laSo)} ten={ban ? "" : tenGoi(hs)} ngaySinh={ngaySinhIso(hs)} laSo={laSo} />}
       {/* KH-1: câu người ta mang tới nhất — "việc tôi định làm thì tháng nào hợp?" — trả lời ngay, miễn phí, trước bài đọc. */}
       {!en && <KeHoachThang ten={tenGoi(hs)} than={than} />}
       <div id="bai-doc-thoi-gian" className="scroll-mt-24" />

@@ -36,6 +36,9 @@ export function maNhip(t: { muc: string; ly_do: { ma: string }[] }): string {
   return `${maChu(t.muc)}.${ly.length ? ly.join("+") : "-"}`;
 }
 
+/** Ngôn ngữ của trang người bấm: bản Việt, bản Anh (kèm biến thể "en-us") và ba bản 繁體 · 简体 · 한국어. */
+export const MA_NGON_NGU_PHIEU = /^(vi|en(-[a-z]{2})?|ko|zh-han[ts])$/;
+
 /** LG-ĐS: mã hộp luận giải đời sống do engine dựng — `ds.{chương}.{…}` (vd `ds.su_nghiep.thien_co.sang.manh`),
  *  ≤ 60 ký tự, chữ thường/số/`_.+-`. Web không tự dựng mã này, chỉ chuyển nguyên văn. BT-ĐS: Bát tự dùng `ds.bt.{chương}.{…}`
  *  (cùng loại `doi_song`, đi qua ràng buộc của migration 0017 — không cần migration mới). */

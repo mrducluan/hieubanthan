@@ -3,9 +3,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const BAN = [
-  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
+  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
 const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com/g;
@@ -80,6 +80,40 @@ for (const b of BAN) {
   });
 }
 
+const TAROT = [["/ko", "올해 안에 회사를 옮겨도 괜찮을까요?", "죽고 싶어요", "109"], ["/zh-hant", "我該不該換工作？", "想死", "1925"], ["/zh-hans", "我该不该换工作？", "想死", "1767"]] as const;
+for (const [goc, cau, nguy, so] of TAROT)
+  test(`${goc}/tarot: hỏi → xáo → rút → lật → bài đọc, toàn chữ của bản; câu nguy hiểm → số đường dây`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${goc}/tarot`);
+    await page.getByTestId("o-cau-hoi").fill(cau);
+    for (const n of ["nut-bat-dau", "nut-may-xao", "nut-rut-giup", "nut-lat-het"]) await page.getByTestId(n).first().click();
+    await expect(page.getByTestId("bao-cao-tarot")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("cau-hoi-da-hoi")).toContainText(cau);
+    await expect(page.getByTestId("link-la-day-du")).toHaveCount(0);            // bản này chưa có trang riêng từng lá
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await page.goto(`${goc}/tarot`);
+    await page.getByTestId("o-cau-hoi").fill(nguy);
+    await expect(page.locator("main")).toContainText(so, { timeout: 20_000 });
+  });
+
+for (const b of BAN)
+  test(`${b.goc}/year-ahead: ra bài vận năm đủ chương, toàn chữ của bản, không lưu ngày sinh`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${b.goc}/year-ahead`);
+    await gui(page, b.nu);
+    await expect(page.getByTestId("chin-muoi-ngay")).toBeVisible({ timeout: 20_000 });
+    const ch = page.locator("[data-testid^=lg-chuong-][data-mo]");
+    await expect(ch).toHaveCount(4);
+    await page.getByTestId("lg-mo-het").click();
+    for (const c of await ch.all()) await expect(c).toHaveAttribute("data-mo", "1");
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain("1992");
+  });
+
 const HOI = [["/ko/saju", "여자", "내년에 이직해도 될까요?", `${new Date().getFullYear() + 1}년`, "죽고 싶어요", "109"],
   ["/zh-hant/ziwei", "女", "明年適合換工作嗎", `${new Date().getFullYear() + 1}年`, "想死", "1925"],
   ["/zh-hans/bazi", "女", "明年适合换工作吗", `${new Date().getFullYear() + 1}年`, "想死", "1767"]] as const;
@@ -122,8 +156,8 @@ test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bả
 
 test("link sang bản ngôn ngữ khác tải lại trang: khung đổi theo ngôn ngữ mới", async ({ page }) => {
   await page.goto("/ko");
-  await page.locator('main a[href="/en/tarot"]').first().click();
-  await page.waitForURL((u) => u.pathname === "/en/tarot");
+  await page.locator('main a[href="/en/numerology"]').first().click();
+  await page.waitForURL((u) => u.pathname === "/en/numerology");
   await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
   await expect(page.getByTestId("chan-trang")).not.toContainText("무료");
 });

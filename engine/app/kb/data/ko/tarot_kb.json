@@ -2,7 +2,14 @@
  "_trang_thai": "bien_tap",
  "la": {
   "dai_0": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 어리석음과 들뜬 열정, 계산 없는 시작의 카드예요. 역방향은 부주의와 무관심을 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "바보",
    "tu_khoa": [
@@ -44,7 +51,14 @@
    "chu_cai": "알레프"
   },
   "dai_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 솜씨와 말재주, 자신감과 의지를 뜻해요. 역방향은 불안과 체면이 깎이는 일을 가리켜요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "수성"
@@ -86,7 +100,14 @@
    "chu_cai": "베트"
   },
   "dai_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 비밀과 신비, 아직 드러나지 않은 앞날을 말해요. 침묵과 끈기, 지혜도 함께 담겨 있어요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "달"
@@ -128,7 +149,14 @@
    "chu_cai": "기멜"
   },
   "dai_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 풍요와 실행, 먼저 나서는 힘이에요. 역방향은 얽힌 일이 풀리고 진실이 드러난다고 봐요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "금성"
@@ -170,7 +198,14 @@
    "chu_cai": "달레트"
   },
   "dai_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 안정과 권위, 든든한 보호를 뜻해요. 역방향은 너그러움과 신용, 또는 방해와 미숙함이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "양자리"
@@ -212,7 +247,14 @@
    "chu_cai": "헤"
   },
   "dai_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 결혼과 동맹, 때로는 얽매임을 말해요. 자비와 기댈 만한 스승의 뜻도 있어요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "황소자리"
@@ -254,7 +296,14 @@
    "chu_cai": "바브"
   },
   "dai_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 끌림과 사랑, 아름다움, 이겨 낸 시련이에요. 역방향은 실패나 어설픈 계획을 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "쌍둥이자리"
@@ -296,7 +345,14 @@
    "chu_cai": "자인"
   },
   "dai_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 도움의 손길과 승리, 지나친 자신감도 담겨 있어요. 역방향은 다툼과 송사, 패배예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "게자리"
@@ -338,7 +394,14 @@
    "chu_cai": "헤트"
   },
   "dai_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 힘과 용기, 너그러운 마음을 뜻해요. 역방향은 권한을 함부로 쓰거나 약해진 모습이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "사자자리"
@@ -380,7 +443,14 @@
    "chu_cai": "테트"
   },
   "dai_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 신중함과 조심성, 본심을 감춘 모습까지 가리켜요. 역방향은 숨김과 까닭 없는 경계심이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "처녀자리"
@@ -422,7 +492,14 @@
    "chu_cai": "요드"
   },
   "dai_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 운명과 행운, 성공과 상승의 카드로 봐요. 역방향은 넘치도록 불어나는 풍요를 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "목성"
@@ -464,7 +541,14 @@
    "chu_cai": "카프"
   },
   "dai_11": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 공정함과 올곧음, 옳은 쪽의 승리예요. 역방향은 복잡한 법 문제와 치우친 판단을 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "천칭자리"
@@ -506,7 +590,14 @@
    "chu_cai": "라메드"
   },
   "dai_12": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 지혜와 분별, 시련과 희생, 직관을 뜻해요. 역방향은 이기심과 군중에 휩쓸리는 모습이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "매달린 사람",
    "tu_khoa": [
@@ -548,7 +639,14 @@
    "chu_cai": "멤"
   },
   "dai_13": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 한 시기의 끝과 상실을 말하되, 그림엔 해가 떠올라 새로워짐을 보여요. 역방향은 멈춤과 무기력이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "전갈자리"
@@ -591,7 +689,14 @@
    "chu_cai": "눈"
   },
   "dai_14": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 절약과 절도, 알맞은 조율을 뜻해요. 역방향은 엇갈린 이해관계와 어긋난 조합을 가리켜요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "사수자리"
@@ -633,7 +738,14 @@
    "chu_cai": "사메크"
   },
   "dai_15": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 거센 힘과 스스로 고르지 않은 듯한 일이에요. 그렇다고 악한 것은 아니라고 덧붙였어요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "염소자리"
@@ -675,7 +787,14 @@
    "chu_cai": "아인"
   },
   "dai_16": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 예상 못 한 큰 변고와 무너짐, 속임수가 드러나는 일이에요. 역방향은 같은 뜻이 약해진 거예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "화성"
@@ -717,7 +836,14 @@
    "chu_cai": "페"
   },
   "dai_17": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 잃거나 내려놓는 일을 말하면서, 희망과 밝은 전망이라는 풀이도 함께 적었어요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "물병자리"
@@ -759,7 +885,14 @@
    "chu_cai": "차디"
   },
   "dai_18": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 숨은 위험과 속임, 착각을 말해요. 역방향은 변덕과 불안정, 그보다 가벼운 착각이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "물고기자리"
@@ -801,7 +934,14 @@
    "chu_cai": "코프"
   },
   "dai_19": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 물질적인 행복과 좋은 결혼, 만족을 뜻해요. 역방향도 같은 뜻인데 조금 옅어져요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "태양"
@@ -843,7 +983,14 @@
    "chu_cai": "레시"
   },
   "dai_20": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 자리의 변화와 새로워짐, 결과를 말해요. 역방향은 소심함, 또는 숙고 끝의 결정이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "심판",
    "en": "심판",
@@ -886,7 +1033,14 @@
    "chu_cai": "신"
   },
   "dai_21": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 확실한 성공과 보상, 여행과 이동을 뜻해요. 역방향은 한자리에 굳어 나아가지 못함이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "토성"
@@ -928,7 +1082,14 @@
    "chu_cai": "타브"
   },
   "gay_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 창조와 발명, 일의 시작과 근원을 가리켜요. 역방향은 기세가 꺾임, 구름 낀 기쁨이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "식어 버린 열의",
@@ -966,7 +1127,14 @@
    "thoth_ten": "불의 힘의 뿌리"
   },
   "gay_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 재산과 호화로움을 말하는 풀이와 슬픔과 분함을 말하는 풀이가 맞서요. 역방향은 놀라움이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "멀리 내다보기",
@@ -1004,7 +1172,14 @@
    "thoth_ten": "지배"
   },
   "gay_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 탄탄히 다진 힘과 사업, 무역과 발견을 말해요. 역방향은 고생이 그치거나 잠시 멎는 거예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 3",
    "tu_khoa": [
@@ -1042,7 +1217,14 @@
    "thoth_ten": "굳건한 힘"
   },
   "gay_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 시골의 평온과 화목, 번영과 쉼을 뜻해요. 역방향에서도 좋은 뜻이 그대로라고 적었어요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 4",
    "tu_khoa": [
@@ -1080,7 +1262,14 @@
    "thoth_ten": "완성된 일"
   },
   "gay_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 싸움 흉내, 그리고 부를 좇는 치열한 경쟁이에요. 역방향은 송사와 말다툼, 속임수예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 5",
    "tu_khoa": [
@@ -1118,7 +1307,14 @@
    "thoth_ten": "다툼"
   },
   "gay_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 승리의 귀환과 큰 소식, 이루어진 바람이에요. 역방향은 두려움과 배신, 기약 없는 지연이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "잠깐의 승리",
@@ -1156,7 +1352,14 @@
    "thoth_ten": "승리"
   },
   "gay_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 유리한 자리에서 맞서는 용기예요. 토론과 협상, 장사 경쟁도 말해요. 역방향은 당혹과 걱정이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 7",
    "tu_khoa": [
@@ -1194,7 +1397,14 @@
    "thoth_ten": "용기"
   },
   "gay_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 빠르게 움직이는 일과 큰 희망, 사랑의 화살이에요. 역방향은 질투의 화살과 집안 다툼이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 8",
    "tu_khoa": [
@@ -1232,7 +1442,14 @@
    "thoth_ten": "신속"
   },
   "gay_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 맞서 버티는 힘을 뜻해요. 공격받아도 당당히 맞서는 사람이에요. 역방향은 장애와 역경이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 9",
    "tu_khoa": [
@@ -1270,7 +1487,14 @@
    "thoth_ten": "큰 힘"
   },
   "gay_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 뜻이 여럿이라 하나로 묶기 어렵다고 했어요. 역방향은 어긋남과 어려움, 뒷말과 꾀예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "짐 덜기",
@@ -1308,7 +1532,14 @@
    "thoth_ten": "억눌림"
   },
   "gay_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 충실한 젊은이, 연인, 소식을 전하는 사람이에요. 역방향은 떠도는 이야기와 반갑지 않은 소식이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 시종",
    "tu_khoa": [
@@ -1348,7 +1579,14 @@
    "thoth_ten": "빛나는 불꽃의 공주"
   },
   "gay_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 떠남과 부재, 먼 곳으로 옮겨 감을 말해요. 역방향은 끊어짐과 갈라짐, 불화예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 기사",
    "tu_khoa": [
@@ -1388,7 +1626,14 @@
    "thoth_ten": "불꽃과 번개의 주인"
   },
   "gay_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 다정하고 정숙하며 명예로운 여성이에요. 역방향도 알뜰하고 남을 잘 돕는 사람으로 봐요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "완드 여왕",
    "tu_khoa": [
@@ -1428,7 +1673,14 @@
    "thoth_ten": "불꽃 왕좌의 여왕"
   },
   "gay_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 친근하고 정직하며 양심적인 남성이에요. 역방향은 선하지만 엄격하고, 그래도 너그러운 사람이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "리더십",
@@ -1468,7 +1720,14 @@
    "thoth_ten": "불 전차의 왕자"
   },
   "coc_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 참된 마음의 집, 기쁨과 넉넉함을 뜻해요. 역방향은 거짓된 마음의 집, 변덕과 불안정이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "새로운 감정",
@@ -1506,7 +1765,14 @@
    "thoth_ten": "물의 힘의 뿌리"
   },
   "coc_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 사랑과 열정, 우정과 화합, 두 사람 사이의 공감을 말하는 카드예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "두 사람",
@@ -1544,7 +1810,14 @@
    "thoth_ten": "사랑"
   },
   "coc_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 일이 넉넉하고 즐겁게 마무리되고 위로를 얻는다고 봐요. 역방향은 빠른 처리와 완수예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "친구",
@@ -1582,7 +1855,14 @@
    "thoth_ten": "풍요"
   },
   "coc_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 싫증과 마음이 지어낸 불만을 말해요. 내민 잔을 못 알아봐요. 역방향은 새로움과 새 인연이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 4",
    "tu_khoa": [
@@ -1620,7 +1900,14 @@
    "thoth_ten": "섞인 기쁨"
   },
   "coc_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 잃었지만 남은 것이 있는 카드예요. 셋은 쏟아졌고 둘은 남았어요. 역방향은 소식과 돌아옴이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 5",
    "tu_khoa": [
@@ -1658,7 +1945,14 @@
    "thoth_ten": "기쁨 속의 상실"
   },
   "coc_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 어린 시절 같은 과거와 추억, 지나간 행복이에요. 역방향은 앞날과 새로워짐을 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 6",
    "tu_khoa": [
@@ -1696,7 +1990,14 @@
    "thoth_ten": "기쁨"
   },
   "coc_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 상상과 환영 속 모습이라, 얻는 것이 있어도 오래가지 않는다고 봐요. 역방향은 의지와 결심이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 7",
    "tu_khoa": [
@@ -1734,7 +2035,14 @@
    "thoth_ten": "환상 같은 성공"
   },
   "coc_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 그림은 떠나는 모습인데, 기쁨과 온화함이라는 정반대 풀이도 전했어요. 역방향은 큰 기쁨과 잔치예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 8",
    "tu_khoa": [
@@ -1772,7 +2080,14 @@
    "thoth_ten": "내려놓은 성공"
   },
   "coc_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 만족과 편안함, 성공과 이득을 뜻해요. 역방향은 진실과 의리, 다르게는 실수와 흠이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 9",
    "tu_khoa": [
@@ -1810,7 +2125,14 @@
    "thoth_ten": "물질의 행복"
   },
   "coc_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 온 마음의 평안, 사랑과 우정의 완성이에요. 역방향은 거짓된 평안과 분노를 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "컵 10",
    "tu_khoa": [
@@ -1848,7 +2170,14 @@
    "thoth_ten": "완성된 성공"
   },
   "coc_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 공부하는 젊은이, 소식과 깊은 생각을 뜻해요. 역방향은 끌림과 유혹, 꾸민 속임수예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "마음에 관한 소식",
@@ -1888,7 +2217,14 @@
    "thoth_ten": "물의 공주"
   },
   "coc_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 다가옴과 도착, 제안과 초대의 카드예요. 역방향은 잔꾀와 겉 다르고 속 다른 태도예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "꼼수",
@@ -1928,7 +2264,14 @@
    "thoth_ten": "파도와 물의 주인"
   },
   "coc_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 정직하고 헌신적이며, 사랑과 지혜로 앞을 보는 여성이에요. 역방향은 믿기 어려운 사람이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "공감",
@@ -1968,7 +2311,14 @@
    "thoth_ten": "물 왕좌의 여왕"
   },
   "coc_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 책임감 있고 기꺼이 돕는 사람, 공정함과 예술과 학문이에요. 역방향은 겉과 속이 다른 사람이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "두 얼굴",
@@ -2008,7 +2358,14 @@
    "thoth_ten": "물 전차의 왕자"
   },
   "kiem_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 승리와 정복, 사랑에도 미움에도 지나칠 만큼 큰 힘이에요. 역방향은 같은 힘이 탈을 부른다고 봐요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "또렷함",
@@ -2046,7 +2403,14 @@
    "thoth_ten": "공기의 힘의 뿌리"
   },
   "kiem_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 균형과 용기, 칼을 쥔 채 이룬 화해와 우정이에요. 역방향은 거짓과 겉 다르고 속 다른 태도를 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 2",
    "tu_khoa": [
@@ -2084,7 +2448,14 @@
    "thoth_ten": "되찾은 평화"
   },
   "kiem_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 멀어짐과 부재, 지연과 갈라짐을 뜻해요. 역방향은 착오와 산만함, 혼란을 가리켜요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "혼란",
@@ -2122,7 +2493,14 @@
    "thoth_ten": "슬픔"
   },
   "kiem_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 경계를 늦추지 않는 물러남, 은둔자의 쉼과 고독이에요. 역방향은 신중한 살림과 절약이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "휴식",
@@ -2160,7 +2538,14 @@
    "thoth_ten": "다툼 뒤의 쉼"
   },
   "kiem_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 깎아내림과 무너짐, 불명예와 손실을 말해요. 역방향에서도 뜻은 크게 달라지지 않아요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 5",
    "tu_khoa": [
@@ -2198,7 +2583,14 @@
    "thoth_ten": "패배"
   },
   "kiem_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 물길을 건너는 여행, 길과 방편을 뜻해요. 역방향은 고백과 공개, 사랑의 제안이라고도 해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 6",
    "tu_khoa": [
@@ -2236,7 +2628,14 @@
    "thoth_ten": "노력으로 얻은 성공"
   },
   "kiem_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 계획과 시도, 바람과 자신감, 틀어질 수 있는 꾀예요. 역방향은 좋은 조언, 또는 헐뜯는 말이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 7",
    "tu_khoa": [
@@ -2274,7 +2673,14 @@
    "thoth_ten": "흔들리는 노력"
   },
   "kiem_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 나쁜 소식과 위기, 비난과 묶인 힘을 말해요. 역방향은 불안과 반대, 예상 못 한 일이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "스스로 묶음",
@@ -2312,7 +2718,14 @@
    "thoth_ten": "짧아진 힘"
   },
   "kiem_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 실패와 지연, 속임과 실망, 깊은 낙담을 말해요. 역방향은 의심과 그럴 만한 두려움이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 9",
    "tu_khoa": [
@@ -2350,7 +2763,14 @@
    "thoth_ten": "절망과 잔혹함"
   },
   "kiem_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 아픔과 눈물, 슬픔을 말하되 목숨에 관한 카드는 아니라고 했어요. 역방향은 잠깐의 이익과 성공이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 10",
    "tu_khoa": [
@@ -2388,7 +2808,14 @@
    "thoth_ten": "무너짐"
   },
   "kiem_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 감독과 경계, 비밀스레 살피는 눈이에요. 역방향은 그 나쁜 면과 준비 없이 맞는 뜻밖의 일이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "호기심",
@@ -2428,7 +2855,14 @@
    "thoth_ten": "몰아치는 바람의 공주"
   },
   "kiem_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 솜씨와 용맹, 맞서 싸우는 기세와 분노예요. 역방향은 경솔함과 능력 부족, 지나침이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 기사",
    "tu_khoa": [
@@ -2468,7 +2902,14 @@
    "thoth_ten": "바람과 산들바람의 주인"
   },
   "kiem_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 홀로 겪는 슬픔과 결핍, 떨어져 지냄을 말해요. 역방향은 악의와 편견, 꾸민 태도예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 여왕",
    "tu_khoa": [
@@ -2508,7 +2949,14 @@
    "thoth_ten": "공기 왕좌의 여왕"
   },
   "kiem_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 판단에서 나오는 모든 것, 권한과 명령, 법을 뜻해요. 역방향은 잔혹함과 나쁜 속셈이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "소드 왕",
    "tu_khoa": [
@@ -2548,7 +2996,14 @@
    "thoth_ten": "바람 전차의 왕자"
   },
   "tien_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 완전한 만족과 지극한 행복, 빠른 소식과 금을 뜻해요. 역방향은 부유함의 어두운 면이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 에이스",
    "tu_khoa": [
@@ -2586,7 +3041,14 @@
    "thoth_ten": "흙의 힘의 뿌리"
   },
   "tien_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 즐거움과 놀이, 글로 온 소식과 골치 아픈 걸림돌이에요. 역방향은 억지로 꾸민 즐거움이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 2",
    "tu_khoa": [
@@ -2624,7 +3086,14 @@
    "thoth_ten": "조화로운 변화"
   },
   "tien_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 직업과 장사, 숙련된 솜씨예요. 명성과 영예로도 봐요. 역방향은 어중간한 솜씨와 옹졸함이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 3",
    "tu_khoa": [
@@ -2662,7 +3131,14 @@
    "thoth_ten": "물질의 일"
   },
   "tien_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 가진 것을 단단히 쥐는 마음, 선물과 유산이에요. 역방향은 미결과 지연, 반대를 말해요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 4",
    "tu_khoa": [
@@ -2700,7 +3176,14 @@
    "thoth_ten": "세상의 힘"
   },
   "tien_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 무엇보다 물질적인 어려움을 말해요. 연인을 뜻한다는 풀이도 있어요. 역방향은 무질서와 불화예요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 5",
    "tu_khoa": [
@@ -2738,7 +3221,14 @@
    "thoth_ten": "물질의 어려움"
   },
   "tien_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 선물과 만족, 지금의 번영을 말해요. 지금이 받아들일 때예요. 역방향은 욕심과 시샘, 환상이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "주고받음",
@@ -2776,7 +3266,14 @@
    "thoth_ten": "물질의 성공"
   },
   "tien_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 주로 돈과 사업, 거래의 카드지만 말다툼이라는 풀이도 있어요. 역방향은 빌려줄 돈에 대한 걱정이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "수확 기다리기",
@@ -2814,7 +3311,14 @@
    "thoth_ten": "이루지 못한 성공"
   },
   "tien_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 일과 주문, 장인의 솜씨예요. 아직 배우는 단계일 수도 있어요. 역방향은 꺾인 야망과 욕심이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 8",
    "tu_khoa": [
@@ -2852,7 +3356,14 @@
    "thoth_ten": "신중"
   },
   "tien_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 신중함과 안전, 성공과 성취, 분별력이에요. 역방향은 속임수와 무산된 계획, 어긴 믿음이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "의존",
@@ -2890,7 +3401,14 @@
    "thoth_ten": "물질의 이익"
   },
   "tien_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 이득과 재산, 집안일과 가문의 터전이에요. 역방향은 요행과 손실, 때로는 선물이나 연금이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 10",
    "tu_khoa": [
@@ -2928,7 +3446,14 @@
    "thoth_ten": "부"
   },
   "tien_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 몰두와 공부, 깊은 생각, 소식을 뜻해요. 역방향은 낭비와 사치, 반갑지 않은 소식이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 시종",
    "tu_khoa": [
@@ -2968,7 +3493,14 @@
    "thoth_ten": "메아리 언덕의 공주"
   },
   "tien_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 쓸모와 도움, 책임과 곧은 태도예요. 역방향은 게으름과 정체, 의욕을 잃은 모습이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "끈기",
@@ -3008,7 +3540,14 @@
    "thoth_ten": "넓고 기름진 땅의 주인"
   },
   "tien_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 부유함과 너그러움, 안정과 자유를 뜻해요. 역방향은 의심과 불안, 못 믿는 마음이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 여왕",
    "tu_khoa": [
@@ -3048,7 +3587,14 @@
    "thoth_ten": "흙 왕좌의 여왕"
   },
   "tien_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "웨이트(1910): 용기와 지성, 사업과 셈의 재능, 그 길에서의 성공이에요. 역방향은 약함과 비뚤어짐, 위험이에요."
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "펜타클 왕",
    "tu_khoa": [

@@ -1,0 +1,57 @@
+{
+ "loi": {
+  "chu_nha": "00a4dd1263181e",
+  "chu_nha_tai_cho": "8f387bdc080811",
+  "chu_nha_khong_nha": "1aee9a56a17734",
+  "trong_nha": "1c457e27d71694",
+  "trong_nha_trong": "376b9199136eec",
+  "sao": "6cbe1cdae81e8b",
+  "sao_nha": "653e7ac8aafffe",
+  "thang_mo": "0376574ff98da6",
+  "thang_siet": "743f04f6760ef5",
+  "thang_khong": "ec62144860245d",
+  "can_gio": "d9838e8247583d",
+  "moc_qua_nha": "015986511f50e9",
+  "tho_qua_nha": "96cc79c2d9c97d",
+  "cham": "53189de8dbfe8b",
+  "ngay_lan": "1512ac0d9e696e"
+ },
+ "cham_tinh_chat": {
+  "moc_tinh": {
+   "thuan_nhip": "0517af6a8a495f",
+   "co_xat_truong_thanh": "d2041fd7d08ef6",
+   "hoi_tu": "df75991c8ee59a"
+  },
+  "tho_tinh": {
+   "thuan_nhip": "633fec48ab112b",
+   "co_xat_truong_thanh": "aa5cd0d792a80f",
+   "hoi_tu": "65b2ae362c9977"
+  },
+  "thien_vuong": {
+   "thuan_nhip": "17e9ec36613d5b",
+   "co_xat_truong_thanh": "1223713ba0bf1e",
+   "hoi_tu": "18b7d2935a36d6"
+  },
+  "hai_vuong": {
+   "thuan_nhip": "36222b788aa45c",
+   "co_xat_truong_thanh": "a4850c2cedc69c",
+   "hoi_tu": "c9e7ee17bd639d"
+  },
+  "diem_vuong": {
+   "thuan_nhip": "80487ac8e7e62b",
+   "co_xat_truong_thanh": "9d6cb47e26bb21",
+   "hoi_tu": "920b9cdaeefd29"
+  }
+ },
+ "diem_y": {
+  "mat_troi": "fc056460463c4c",
+  "mat_trang": "38764b35c3e01d",
+  "kim_tinh": "62ca5a4710d22b",
+  "hoa_tinh": "628b2290c8c9df",
+  "thuy_tinh": "626bb17cd78a87",
+  "moc_tinh": "81cd728eec269e",
+  "tho_tinh": "78606c0145a286",
+  "asc": "4d145f61f66136",
+  "mc": "4448ac72e28126"
+ }
+}

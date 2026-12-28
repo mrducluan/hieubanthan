@@ -92,7 +92,7 @@ def trang_la_bai(ma: str, slug: str) -> dict:
                "doan": "Cùng một lá, bốn trường phái hỏi bốn câu khác nhau — ở Hiểu Bản Thân cả bốn cùng góp vào một bài đọc.",
                "bang": {"cot": ["Trường phái", "Câu hỏi của phái", "Cách đọc lá này"],
                         "dong": [[TEN_PHAI[k], kb.truong_phai()[k]["hoi"], l["truong_phai"][k]["loi"]] for k in ("rws", "thoth", "tdm", "bota")]}}]
-             if l.get("truong_phai") else [])]
+             if (l.get("truong_phai") or {}).get("bota") else [])]
     # chiêm tinh & nhịp
     if l["loai"] == "an_chinh":
         ct = l["chiem_tinh"]
@@ -144,7 +144,7 @@ def trang_la_bai(ma: str, slug: str) -> dict:
     if l.get("truong_phai") or trich_dan:
         tp = l.get("truong_phai")
         muc.append({"tieu_de": L("trang.sach_xua", "Sách xưa nói gì"),
-                    **({"doan": f"Waite (1910): {tp['rws']['loi']} Book T: {tp['thoth']['loi']}"} if tp else {}),
+                    **({"doan": f"Waite (1910): {tp['rws']['loi']} Book T: {tp['thoth']['loi']}"} if tp and tp.get("thoth") else {}),
                     **({"trich_dan": trich_dan} if trich_dan else {})})
     muc.append({"tieu_de": L("trang_tr.viec", "Việc nên làm khi rút được lá này"),
                 "danh_sach": [L("trang_tr.viec_0", "Việc 0 đồng: {x}", x=l["viec"]), L("trang_tr.tu_soi", "Câu tự soi: {x}", x=l["cau_tu_soi"])]})

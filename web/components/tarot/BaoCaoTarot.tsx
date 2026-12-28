@@ -11,6 +11,7 @@ import { LaLamDoi } from "./LaLamDoi";
 import { YNghiaLa, type MucLa } from "./YNghiaLa";
 import { ghi } from "@/lib/do-luong";
 import { MAU_NGUYEN_TO, type BaoCaoTarot as Bc, type LaBoBai, type TraiBai } from "@/lib/tarot-chung";
+import { D } from "@/components/khung/cau";
 import { useChuTarot } from "./chu-tarot";
 
 export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb: TraiBai; boLa: Record<string, LaBoBai>; ten: string; chanTrang?: React.ReactNode;
@@ -55,7 +56,7 @@ export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb:
         </div>
         <YNghiaLa muc={muc} chon={chon} onChon={bam} className="mt-5 border-t border-line/50 pt-4" ghiChu={c("bai_doc.ghi_chu_la")} />
       </div>
-      <BaoCaoDoiSongView bc={bc} ten={en ? "tarot" : ten} nhan={c("bai_doc.nhan")} moSan={["cau_chuyen"]} sauChuong={bc.la_doi ? { tra_loi: <LaLamDoi key={vt.map((v) => `${v.id}${v.nguoc ? "-" : ""}`).join()} d={bc.la_doi} boLa={boLa} /> } : undefined}
+      <BaoCaoDoiSongView bc={bc} ten={en ? D("tarot") : ten} nhan={c("bai_doc.nhan")} moSan={["cau_chuyen"]} sauChuong={bc.la_doi ? { tra_loi: <LaLamDoi key={vt.map((v) => `${v.id}${v.nguoc ? "-" : ""}`).join()} d={bc.la_doi} boLa={boLa} /> } : undefined}
         hanhDong={<Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {c("bai_doc.in")}</Button>} chanTrang={chanTrang} />
     </div>
   );

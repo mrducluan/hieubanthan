@@ -12,6 +12,7 @@ import { Check, Layers, RotateCcw, SlidersHorizontal, Sparkles, Wand2 } from "lu
 import { useChu } from "@/components/cms/DauCms";
 import { DauMang } from "@/components/huyen-hoc/KhungMang";
 import { KhungChat } from "@/components/hoi/KhungChat";
+import { D } from "@/components/khung/cau";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { HoiSau30Ngay } from "@/components/khung/HoiSau30Ngay";
 import { NutChiaSeTarot } from "@/components/tarot/NutChiaSeTarot";
@@ -37,6 +38,7 @@ import { luuTraiBai, useBoBai, useLichSuTarot, type TraiBaiDaLuu } from "@/lib/t
 import { lanHopLe, laTrung } from "@/lib/tarot-lap-lai";
 import { SO_LA, TRAI_BAI_MAC_DINH, laMaTraiBai, type BaoCaoTarot as Bc, type HieuCau, type LaRut, type MaTraiBai } from "@/lib/tarot-chung";
 import { cn } from "@/lib/utils";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChuTarot } from "@/components/tarot/chu-tarot";
 
 // EN-ALL GĐ 7: /en/tarot là rewrite của trang này (một cây component) — chữ cố định ở lib/chu/tarot.ts (chiều `en`), tên lá /
@@ -53,6 +55,7 @@ export function Tarot() {
     { nhom: t("goi_y.nhom_cach"), cau: [t("goi_y.cach_1"), t("goi_y.cach_2"), t("goi_y.cach_3")] },
   ];
   const hoSo = useHoSo();
+  const { ban, ma: maNn } = useNgonNgu();
   const { bo, loi: loiBo, thuLai } = useBoBai(t("loi.bo_thu_lai"));
   const [lichSu, docLichSu] = useLichSuTarot();
   const [xinLap, setXinLap] = useState(0);
@@ -174,7 +177,7 @@ export function Tarot() {
             nhan: `${h0.tieu_de}${d.hieu_cau?.nhan_viec ? ` — ${d.hieu_cau.nhan_viec}` : ""}`.slice(0, 80) });
         }
       }
-      ghi("chart_interacted", { mo_dun: "tarot", kind: "doc_bai", trai_bai: maGui, an_chinh: d.da_tinh.an_chinh.so, xem_lai: Boolean(ds), y_dinh: d.hieu_cau?.y_dinh ?? "khong", nghieng: d.hieu_cau?.nghieng?.nghieng ?? "khong", ...(en ? { ngon_ngu: "en" } : {}) });
+      ghi("chart_interacted", { mo_dun: "tarot", kind: "doc_bai", trai_bai: maGui, an_chinh: d.da_tinh.an_chinh.so, xem_lai: Boolean(ds), y_dinh: d.hieu_cau?.y_dinh ?? "khong", nghieng: d.hieu_cau?.nghieng?.nghieng ?? "khong", ...(en ? { ngon_ngu: maNn } : {}) });
       setTimeout(() => refDoc.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } catch (e) { setLoi(e instanceof Error ? e.message : t("loi.doc")); } finally { setDang(false); dangDoc.current = false; }
   };
@@ -206,7 +209,8 @@ export function Tarot() {
     return bc.da_tinh.vi_tri.filter((v) => trung.has(v.id)).map((v) => bo.la[v.id]?.ten ?? "").filter(Boolean);
   }, [bc, bo, lichSu]);
 
-  const dau = (
+  // BA-3: ba bản Hán / Hàn dựng đầu trang ở máy chủ (components/ban/TrangTarotBan).
+  const dau = ban ? null : (
     <DauMang Icon={Layers} hinh="tarot" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />
   );
   if (!bo && !loiBo) return <div>{dau}<KhungTai nhan={t("tai")} /></div>;
@@ -364,18 +368,18 @@ export function Tarot() {
       {bc && tb && buoc === "doc" && (
         <section ref={refDoc} aria-labelledby="bai-doc" id="bai-doc" className="mx-auto mb-10 max-w-5xl scroll-mt-24">
           <TieuDeMuc id="bai-doc" nho={c("bai_doc.nho")} lon={c("bai_doc.lon")} />
-          <BaoCaoTarot bc={bc} tb={bo.trai_bai[bc.da_tinh.trai_bai] ?? tb} boLa={bo.la} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten.ban")} cau={cau.trim() || null} />
+          <BaoCaoTarot bc={bc} tb={bo.trai_bai[bc.da_tinh.trai_bai] ?? tb} boLa={bo.la} ten={hoSo?.ho_ten?.trim() && !ban ? hoSo.ho_ten : t("ten.ban")} cau={cau.trim() || null} />
           <ChieuSauTraiBai la={bc.da_tinh.vi_tri.map((v) => ({ id: v.id, nguoc: v.nguoc }))} />
           {laGapLai.length > 0 && (
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-fg" data-testid="la-gap-lai">
-              <span>{t(laGapLai.length === 1 ? "lap.trong_bai" : "lap.trong_bai_nhieu", { ten: laGapLai.join(", ") })}</span>
+              <span>{t(laGapLai.length === 1 ? "lap.trong_bai" : "lap.trong_bai_nhieu", { ten: laGapLai.join(D(", ")) })}</span>
               <button type="button" className="vung-cham font-semibold text-gold underline-offset-4 hover:underline" data-testid="nut-xem-gap-lai"
                 onClick={() => { setXinLap((n) => n + 1); document.getElementById("khoi-la-quay-lai")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{t("lap.xem_ngay")}</button>
             </p>
           )}
           <div className="mt-6 flex flex-wrap items-start gap-3">
             <Button variant="secondary" onClick={lamLai} data-testid="nut-trai-bai-moi"><RotateCcw aria-hidden /> {t("nut.trai_bai_moi")}</Button>
-            {bc.hieu_cau && bc.hieu_cau.co_cau && !bc.hieu_cau.chan && (
+            {!ban && bc.hieu_cau && bc.hieu_cau.co_cau && !bc.hieu_cau.chan && (
               <NutChiaSeTarot traiBai={bc.da_tinh.trai_bai} la={bc.da_tinh.vi_tri.map((v) => ({ id: v.id, nguoc: v.nguoc }))}
                 yDinh={bc.hieu_cau.y_dinh} viec={bc.hieu_cau.viec} linhVuc={bc.hieu_cau.linh_vuc}
                 nhanNghieng={bc.hieu_cau.nghieng ? (en

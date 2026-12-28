@@ -329,7 +329,7 @@
   "lg.xem_goc": "원래 글로 보기",
   "lg.in": "인쇄 / PDF 저장",
   "lg.dang_chuan_bi_in": "인쇄 준비 중…",
-  "bd.thang_diem": "공개된 기준 · 돕는 힘 {pt}%",
+  "bd.thang_diem": "계산 기준 공개 · 나를 돕는 힘 {pt}%",
   "bd.than_aria": "타고난 힘 {pt}%: {duoi}% 아래면 받쳐 줄 힘이 더 필요하고, {tren}%부터는 강한 편이에요",
   "bd.can_diem_tua": "받쳐 줄 힘 필요",
   "bd.can_bang": "균형",
@@ -796,6 +796,7 @@
   "Classical CJK Excerpts (Xie Ji Bian Fang Shu)": "고전 원문(흠정협기변방서)",
   "Full month": "큰달",
   "Short month": "작은달",
-  "1st lunar day": "초하루"
+  "1st lunar day": "초하루",
+  ", ": ", "
  }
 }

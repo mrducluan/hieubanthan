@@ -197,6 +197,9 @@ def _can_cu_phai(l: dict) -> list[str]:
         tp = (l.get("truong_phai") or {}).get(k) or {}
         if tp.get("loi"):
             loi = tp["loi"]
+            if re.match(r"^\S{2,5}[(（]1910", loi):              # bản Hán / Hàn viết sẵn tên sách trong câu
+                ra.append(loi)
+                continue
             if k == "rws":
                 loi = re.sub(r"^Waite\s*:\s*", "", loi)     # lời KB đã mở bằng "Waite:" — nhãn "Waite (RWS):" đã nói
             ra.append(f"{TEN_PHAI[k]}: {loi}")
@@ -365,7 +368,7 @@ def _can_cu_da_so(pt: dict) -> list[str]:
     for bo, c in dem.items():
         m = kb.da_so().get(bo)
         if m and c >= 3 and c * 2 > n:
-            return [L("tarot.tq.da_so_can_cu", "Book T: «{nv}»", nv=m["nguyen_van"])]
+            return [L("tarot.tq.da_so_can_cu", "Book T: «{nv}»", nv=m["nguyen_van"], nghia=m.get("nghia", ""))]
     return []
 
 
@@ -388,6 +391,8 @@ def _hop_lap_la(pt: dict) -> list[dict]:
             continue
         cau = str(m["nghia"])
         tieu_de, _, than = cau.partition(": ")
+        if not than:                       # tiếng Hoa dùng "：", tiếng Hàn viết hai câu rời
+            tieu_de, than = (re.split(r"：|(?<=[.。])\s*", cau, maxsplit=1) + [""])[:2]
         than = than[:1].upper() + than[1:]
         ra.append(kh.hop("cot_loi", tieu_de, than or cau,
                          can_cu=[L("tarot.tq.lap_la_can_cu", "Book T (Golden Dawn), bảng lá cùng số: «{nv}» Các lá: {ds}.", nv=m["nguyen_van"], ds=dinh_dang.ke(dem[so]))],

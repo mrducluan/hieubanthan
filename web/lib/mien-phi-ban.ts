@@ -8,9 +8,9 @@ export const MO_DUN_MIEN_PHI_EN: Record<Loai, ReadonlySet<string>> = {
   luan_giai: new Set(["battu", "tuvi", "thanso", "chan_dung", "thoi_gian"]),
   hoi: new Set(["battu", "kinhdich", "phongthuy", "thanso", "tuvi"]),
 };
-/** UI-6: ba bản 繁體 · 简体 · 한국어 mới có Bát tự, Tử vi (và khối hai lá số đọc bản xem trước Chân dung). */
+/** UI-6, BA-3: ba bản 繁體 · 简体 · 한국어 có Bát tự, Tử vi, Thời gian tới (và khối hai lá số đọc bản xem trước Chân dung). */
 export const MO_DUN_MIEN_PHI_BAN: Record<Loai, ReadonlySet<string>> = {
-  luan_giai: new Set(["battu", "tuvi", "chan_dung"]),
+  luan_giai: new Set(["battu", "tuvi", "chan_dung", "thoi_gian"]),
   hoi: new Set(["battu", "tuvi"]),
 };
 /** `nn` = mã ngôn ngữ ĐÃ kiểm của lượt gọi ("" = bản Việt). */

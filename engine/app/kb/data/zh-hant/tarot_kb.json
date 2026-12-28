@@ -2,7 +2,14 @@
  "_trang_thai": "bien_tap",
  "la": {
   "dai_0": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：愚者講一時的狂熱與任性揮霍。逆位則是疏忽、漫不經心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "愚者",
    "tu_khoa": [
@@ -44,7 +51,14 @@
    "chu_cai": "阿列夫"
   },
   "dai_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：魔術師代表本事、手腕、自信與意志。逆位帶著不安和名聲受損。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "水星"
@@ -86,7 +100,14 @@
    "chu_cai": "貝特"
   },
   "dai_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：女祭司守著祕密與尚未揭曉的事，也講沉默、堅持和智慧。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "月亮"
@@ -128,7 +149,14 @@
    "chu_cai": "吉梅爾"
   },
   "dai_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：皇后是豐收、行動與主動。逆位時真相漸明，糾結的事解開；另一說是猶豫。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "金星"
@@ -170,7 +198,14 @@
    "chu_cai": "達列特"
   },
   "dai_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：皇帝象徵穩定、權力與保護。逆位有寬厚的一面，也指受阻或不成熟。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "牡羊座"
@@ -212,7 +247,14 @@
    "chu_cai": "黑"
   },
   "dai_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：教皇講婚姻與結盟，也講束縛，並指你會去請教的人。逆位是好心過了頭。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "金牛座"
@@ -254,7 +296,14 @@
    "chu_cai": "瓦夫"
   },
   "dai_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：戀人是吸引、愛與美，考驗已經跨過。逆位指打算不周、事情不成。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "雙子座"
@@ -296,7 +345,14 @@
    "chu_cai": "扎因"
   },
   "dai_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：戰車有援手也有勝利，同時提醒自負與紛擾。逆位是爭吵、官司、落敗。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "巨蟹座"
@@ -338,7 +394,14 @@
    "chu_cai": "赫特"
   },
   "dai_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：力量是勇氣、行動與寬大的胸懷。逆位則濫用權力，或顯得軟弱不和。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "獅子座"
@@ -380,7 +443,14 @@
    "chu_cai": "泰特"
   },
   "dai_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：隱者講謹慎周全，也特別提到掩飾與虛假。逆位是躲藏和過度小心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "處女座"
@@ -422,7 +492,14 @@
    "chu_cai": "尤德"
   },
   "dai_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：命運之輪是際遇、好運與晉升。逆位講增加，多到有些過剩。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "木星"
@@ -464,7 +541,14 @@
    "chu_cai": "卡夫"
   },
   "dai_11": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：正義是公平、正直，有理的一方得勝。逆位指法律糾葛、偏見、過於嚴苛。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "天秤座"
@@ -506,7 +590,14 @@
    "chu_cai": "拉梅德"
   },
   "dai_12": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：吊人是智慧、考驗、犧牲與直覺。逆位偏向自私，或隨著人群走。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "吊人",
    "tu_khoa": [
@@ -548,7 +639,14 @@
    "chu_cai": "梅姆"
   },
   "dai_13": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：這張牌講一件事的結束與失去。逆位是停滯、昏沉、希望落空。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "天蠍座"
@@ -591,7 +689,14 @@
    "chu_cai": "努恩"
   },
   "dai_14": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：節制是節儉、適度、懂得調度與配合。逆位是不合，利益互相牴觸。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "射手座"
@@ -633,7 +738,14 @@
    "chu_cai": "薩梅赫"
   },
   "dai_15": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：惡魔是猛烈的力量與像注定的事，但注定不等於邪惡。逆位是軟弱、小氣、盲目。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "摩羯座"
@@ -675,7 +787,14 @@
    "chu_cai": "阿因"
   },
   "dai_16": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：高塔指沒料到的變故、困頓與顏面受損。逆位大致相同，程度較輕。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "火星"
@@ -717,7 +836,14 @@
    "chu_cai": "佩"
   },
   "dai_17": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：星星一說是失去與被丟下，另一說是希望和光明的前景。逆位是高傲、使不上力。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "水瓶座"
@@ -759,7 +885,14 @@
    "chu_cai": "察迪"
   },
   "dai_18": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：月亮指看不見的對手、欺瞞與判斷失誤。逆位是反覆不定，欺瞞的程度較輕。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "雙魚座"
@@ -801,7 +934,14 @@
    "chu_cai": "庫夫"
   },
   "dai_19": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：太陽是生活中的幸福、美滿的婚姻與知足。逆位意思一樣，只是淡一些。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "太陽"
@@ -843,7 +983,14 @@
    "chu_cai": "雷什"
   },
   "dai_20": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：審判是位置改變、更新與結果。逆位是怯懦，也指斟酌之後作出決定。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "審判",
    "en": "審判",
@@ -886,7 +1033,14 @@
    "chu_cai": "辛"
   },
   "dai_21": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：世界是穩當的成功、回報、遠行與換地方。逆位則停在原處、固定不動。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "土星"
@@ -928,7 +1082,14 @@
    "chu_cai": "塔夫"
   },
   "gay_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖一是創造、發明與事業的起點，一切由此開始。逆位的喜悅蒙上陰影。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "熱度退了",
@@ -966,7 +1127,14 @@
    "thoth_ten": "火之力量的根源"
   },
   "gay_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖二有兩種讀法，一邊是財富氣派，一邊是憂愁失意。逆位是驚訝與不安。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "放眼遠方",
@@ -1004,7 +1172,14 @@
    "thoth_ten": "支配"
   },
   "gay_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖三是站穩的實力與貿易，海上的船載著他的貨。逆位指辛苦告一段落。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖三",
    "tu_khoa": [
@@ -1042,7 +1217,14 @@
    "thoth_ten": "穩固的力量"
   },
   "gay_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖四是田園、安歇處、和睦與興旺。連逆位的意思也不變。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖四",
    "tu_khoa": [
@@ -1080,7 +1262,14 @@
    "thoth_ten": "圓滿的工作"
   },
   "gay_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖五像一場模擬的打鬥，也是求財路上的激烈競爭。逆位是爭訟與詭計。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖五",
    "tu_khoa": [
@@ -1118,7 +1307,14 @@
    "thoth_ten": "爭鬥"
   },
   "gay_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖六是凱旋，也是大好消息、心願得償。逆位是擔憂、不忠與一再拖延。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "暫時的勝利",
@@ -1156,7 +1352,14 @@
    "thoth_ten": "勝利"
   },
   "gay_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖七講勇敢，一人對六人但占著高處，也指談判與商場競爭。逆位是為難焦慮。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖七",
    "tu_khoa": [
@@ -1194,7 +1397,14 @@
    "thoth_ten": "勇氣"
   },
   "gay_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖八是進展飛快、充滿希望，也是愛情之箭。逆位是嫉妒與口角。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖八",
    "tu_khoa": [
@@ -1232,7 +1442,14 @@
    "thoth_ten": "迅速"
   },
   "gay_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖九是抵抗的力量，遇到攻擊會勇敢迎上。逆位是障礙與逆境。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖九",
    "tu_khoa": [
@@ -1270,7 +1487,14 @@
    "thoth_ten": "強大的力量"
   },
   "gay_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖十意思很多，有些讀法彼此對不上。逆位指阻礙、困難與暗中算計。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "放下一些",
@@ -1308,7 +1532,14 @@
    "thoth_ten": "壓迫"
   },
   "gay_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖侍者是忠誠的年輕人，也是使者、送信的人。逆位是傳聞與不好的消息。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖侍者",
    "tu_khoa": [
@@ -1348,7 +1579,14 @@
    "thoth_ten": "閃耀火焰的公主"
   },
   "gay_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖騎士講啟程、離開、遷居，也指友善的年輕人。逆位是分裂與中斷。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖騎士",
    "tu_khoa": [
@@ -1388,7 +1626,14 @@
    "thoth_ten": "火焰與閃電之主"
   },
   "gay_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖王后是友善、有愛心又正派的女性。逆位仍是好人，節儉而樂於幫忙。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "權杖王后",
    "tu_khoa": [
@@ -1428,7 +1673,14 @@
    "thoth_ten": "火焰寶座的女王"
   },
   "gay_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：權杖國王一定指向誠實，為人友善、有良心。逆位是善良但嚴厲，仍能包容。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "帶領",
@@ -1468,7 +1720,14 @@
    "thoth_ten": "火之戰車的王子"
   },
   "coc_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯一是真心之家，有喜悅、滋養與豐足。逆位是虛情之家，多變不穩。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "新的感情",
@@ -1506,7 +1765,14 @@
    "thoth_ten": "水之力量的根源"
   },
   "coc_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯二是愛情、熱情、友誼與投緣，兩個人心意相通。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "兩個人",
@@ -1544,7 +1810,14 @@
    "thoth_ten": "愛"
   },
   "coc_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯三是事情圓滿歡喜地收尾，帶來安慰與復原。逆位講快速辦妥、了結。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "朋友",
@@ -1582,7 +1855,14 @@
    "thoth_ten": "豐盛"
   },
   "coc_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯四是厭倦，煩惱多是想像，遞來新的一杯也不動心。逆位是新事物、新關係。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯四",
    "tu_khoa": [
@@ -1620,7 +1900,14 @@
    "thoth_ten": "摻雜的歡愉"
   },
   "coc_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯五是失去，但還有留下的：倒了三杯，還剩兩杯。逆位有消息，有人回來。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯五",
    "tu_khoa": [
@@ -1658,7 +1945,14 @@
    "thoth_ten": "歡愉中的失落"
   },
   "coc_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯六回望過去與童年，快樂多半來自從前。逆位轉向未來與更新。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯六",
    "tu_khoa": [
@@ -1696,7 +1990,14 @@
    "thoth_ten": "歡愉"
   },
   "coc_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯七是想像與鏡中影像，略有所得，卻不長久也不踏實。逆位是意志與決心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯七",
    "tu_khoa": [
@@ -1734,7 +2035,14 @@
    "thoth_ten": "虛幻的成功"
   },
   "coc_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯八的圖面就是轉身離開，也有相反的讀法，如喜悅謙和。逆位是極大的快樂。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯八",
    "tu_khoa": [
@@ -1772,7 +2080,14 @@
    "thoth_ten": "被放下的成功"
   },
   "coc_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯九是和諧滿足、身體舒適，也是成功。逆位講真誠自由，也有人讀作差錯。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯九",
    "tu_khoa": [
@@ -1810,7 +2125,14 @@
    "thoth_ten": "物質的幸福"
   },
   "coc_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯十是整顆心的安穩，愛情與友情都圓滿。逆位是虛假的平靜與憤慨。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "聖杯十",
    "tu_khoa": [
@@ -1848,7 +2170,14 @@
    "thoth_ten": "圓滿的成功"
   },
   "coc_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯侍者是好學、樂意幫忙的年輕人，也講消息與思考。逆位是迷戀、哄騙。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "感情的消息",
@@ -1888,7 +2217,14 @@
    "thoth_ten": "眾水的公主"
   },
   "coc_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯騎士是到來與靠近，帶著邀請或提議。逆位要提防花招與欺瞞。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "耍手段",
@@ -1928,7 +2264,14 @@
    "thoth_ten": "波浪與眾水之主"
   },
   "coc_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯王后誠實體貼，有愛的智慧，因此看得深。逆位說法不一，有的說不可盡信。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "同理心",
@@ -1968,7 +2311,14 @@
    "thoth_ten": "眾水寶座的女王"
   },
   "coc_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：聖杯國王可靠、願意幫你，也代表公道、藝術與學問。逆位是口是心非、不公。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "表裡不一",
@@ -2008,7 +2358,14 @@
    "thoth_ten": "水之戰車的王子"
   },
   "kiem_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍一是靠力量得勝，凡事推到極致，愛與恨都一樣強。逆位同樣強，結果不好。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "清明",
@@ -2046,7 +2403,14 @@
    "thoth_ten": "風之力量的根源"
   },
   "kiem_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍二是平衡、勇氣與友誼，手握武器仍能和睦。逆位是虛假、不忠。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍二",
    "tu_khoa": [
@@ -2084,7 +2448,14 @@
    "thoth_ten": "恢復的和平"
   },
   "kiem_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍三是離開、缺席、延誤與分裂。逆位是出錯、分心與混亂。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "心煩意亂",
@@ -2122,7 +2493,14 @@
    "thoth_ten": "悲傷"
   },
   "kiem_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍四是警醒、退隱與獨處，像隱士一樣休息。逆位是善於管理、節省、防範。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "休息",
@@ -2160,7 +2538,14 @@
    "thoth_ten": "爭鬥後的休息"
   },
   "kiem_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍五是貶低、破壞、名譽受損與損失。逆位的意思大致相同。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍五",
    "tu_khoa": [
@@ -2198,7 +2583,14 @@
    "thoth_ten": "失敗"
   },
   "kiem_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍六是走水路的旅程，是路線，也是權宜之計。逆位是表白、公開說出來。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍六",
    "tu_khoa": [
@@ -2236,7 +2628,14 @@
    "thoth_ten": "贏得的成功"
   },
   "kiem_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍七是計畫、嘗試與希望，但計畫可能不成。逆位是好建議，也有閒話。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍七",
    "tu_khoa": [
@@ -2274,7 +2673,14 @@
    "thoth_ten": "不穩的努力"
   },
   "kiem_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍八是壞消息、危機與指責，力量被綁住。逆位是不安、阻力與意外的事。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "自己綁住自己",
@@ -2312,7 +2718,14 @@
    "thoth_ten": "受限的力量"
   },
   "kiem_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍九是失敗、延誤、失望與絕望的心情。逆位是懷疑、羞愧，與有道理的擔心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍九",
    "tu_khoa": [
@@ -2350,7 +2763,14 @@
    "thoth_ten": "絕望與殘酷"
   },
   "kiem_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍十是痛苦、眼淚與悲傷，並說明不專指性命之事。逆位有利益，但不長久。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍十",
    "tu_khoa": [
@@ -2388,7 +2808,14 @@
    "thoth_ten": "毀壞"
   },
   "kiem_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍侍者是監督、警覺與暗中查看。逆位偏向這些特質的壞處，或沒有準備。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "好奇",
@@ -2428,7 +2855,14 @@
    "thoth_ten": "疾風的公主"
   },
   "kiem_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍騎士有本事又勇敢，也帶著怒氣與對抗。逆位是魯莽、能力不足。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍騎士",
    "tu_khoa": [
@@ -2468,7 +2902,14 @@
    "thoth_ten": "大風與微風之主"
   },
   "kiem_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍王后講悲傷、缺少與分離。逆位是惡意、偏執與虛偽。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍王后",
    "tu_khoa": [
@@ -2508,7 +2949,14 @@
    "thoth_ten": "風之寶座的女王"
   },
   "kiem_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：寶劍國王代表裁決，以及隨之而來的權力、命令與法律。逆位是殘酷、背信。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "寶劍國王",
    "tu_khoa": [
@@ -2548,7 +2996,14 @@
    "thoth_ten": "風之戰車的王子"
   },
   "tien_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣一是完全的滿足與幸福，也指黃金。逆位是財富不好的一面。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣一",
    "tu_khoa": [
@@ -2586,7 +3041,14 @@
    "thoth_ten": "土之力量的根源"
   },
   "tien_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣二是歡樂消遣，也讀作書信消息、阻礙與煩亂。逆位是勉強裝出來的開心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣二",
    "tu_khoa": [
@@ -2624,7 +3086,14 @@
    "thoth_ten": "和諧的變化"
   },
   "tien_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣三是手藝、行業與熟練的工作，也常指名聲。逆位是平庸、小家子氣。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣三",
    "tu_khoa": [
@@ -2662,7 +3131,14 @@
    "thoth_ten": "物質的工作"
   },
   "tien_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣四是守住擁有的東西，也指禮物與遺產。逆位是懸而未決、延誤、反對。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣四",
    "tu_khoa": [
@@ -2700,7 +3176,14 @@
    "thoth_ten": "世間的權力"
   },
   "tien_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣五首先指物質上的困難，也有人讀作愛情牌。逆位是混亂與不和。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣五",
    "tu_khoa": [
@@ -2738,7 +3221,14 @@
    "thoth_ten": "物質的困難"
   },
   "tien_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣六是餽贈與滿足，現在正是時候，眼前順遂。逆位是貪心、嫉妒與錯覺。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "給與受",
@@ -2776,7 +3266,14 @@
    "thoth_ten": "物質的成功"
   },
   "tien_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣七說法不一，主要講錢與生意，也有人讀作爭執。逆位是為借錢給人而擔心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "等待收成",
@@ -2814,7 +3311,14 @@
    "thoth_ten": "未完成的成功"
   },
   "tien_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣八是工作、受託與手藝，也許還在準備階段。逆位是抱負落空、貪心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣八",
    "tu_khoa": [
@@ -2852,7 +3356,14 @@
    "thoth_ten": "謹慎"
   },
   "tien_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣九是謹慎、安全、成就與分辨力。逆位是欺騙，或計畫落空。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "依賴他人",
@@ -2890,7 +3401,14 @@
    "thoth_ten": "物質的收穫"
   },
   "tien_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣十是收益與財富，也是家族的事與家宅。逆位是風險、損失與賭運氣。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣十",
    "tu_khoa": [
@@ -2928,7 +3446,14 @@
    "thoth_ten": "財富"
   },
   "tien_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣侍者是專心、求學與思考，也講帶來消息的人。逆位是揮霍、消息不佳。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣侍者",
    "tu_khoa": [
@@ -2968,7 +3493,14 @@
    "thoth_ten": "回聲山丘的公主"
   },
   "tien_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣騎士是實用、肯出力、負責與正直。逆位是停滯、懶散或灰心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "有恆心",
@@ -3008,7 +3540,14 @@
    "thoth_ten": "廣闊沃土之主"
   },
   "tien_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣王后是富足、大方、安穩與自由。逆位是疑心、擔憂與不信任。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣王后",
    "tu_khoa": [
@@ -3048,7 +3587,14 @@
    "thoth_ten": "土之寶座的女王"
   },
   "tien_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "偉特（1910）：錢幣國王勇敢聰明，會做生意、會算數，在這些路上有成。逆位是軟弱、偏執。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "錢幣國王",
    "tu_khoa": [

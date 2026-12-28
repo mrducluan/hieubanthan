@@ -19,7 +19,7 @@ const ngayVN = () => new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 
 const ngayMay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 export function LaNgay({ hoSo, tieuDe = "Lá của ngày" }: { hoSo: HoSo | null | undefined; tieuDe?: string }) {
-  const { c, en, la: chuLa } = useChuTarot();
+  const { c, en, ban, la: chuLa } = useChuTarot();
   const d = useDuong();
   const [kq, setKq] = useState<LaNgayKq | null>(null);
   const [lat, setLat] = useState(false);
@@ -82,7 +82,7 @@ export function LaNgay({ hoSo, tieuDe = "Lá của ngày" }: { hoSo: HoSo | null
                 {lv && <p className="mt-1.5 text-sm text-fg" aria-live="polite">{kq.la.linh_vuc!.find((x) => x.ma === lv)?.loi}</p>}
               </div>
             )}
-            <p className="mt-2 text-xs"><Link href={d(`/tarot/la-bai/${slug(kq.la.ten)}`)} className="text-gold underline-offset-4 hover:underline">{c("la_ngay.doc_ky", { ten: kq.la.ten })}</Link></p>
+            {!ban && <p className="mt-2 text-xs"><Link href={d(`/tarot/la-bai/${slug(kq.la.ten)}`)} className="text-gold underline-offset-4 hover:underline">{c("la_ngay.doc_ky", { ten: kq.la.ten })}</Link></p>}
           </>
         )}
       </div>

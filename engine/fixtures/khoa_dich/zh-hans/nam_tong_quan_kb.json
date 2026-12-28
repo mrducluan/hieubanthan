@@ -1,0 +1,107 @@
+{
+ "source": {
+  "ten": "f34cb6430a5fba"
+ },
+ "quan_he_nam": {
+  "trung": {
+   "nhan": "4e3fdad8add895",
+   "loi": "0ec2a743e2e56b"
+  },
+  "xung": {
+   "nhan": "f8de2c3d772f8c",
+   "loi": "91d6a1f2239a44"
+  },
+  "hinh": {
+   "nhan": "756c2d839d7df5",
+   "loi": "12d3fb6e654619"
+  },
+  "hai": {
+   "nhan": "09ce46ae728e8b",
+   "loi": "9cecbedf01686c"
+  },
+  "tam_hop": {
+   "nhan": "cc9383b9372463",
+   "loi": "7197acff0cce1e"
+  },
+  "luc_hop": {
+   "nhan": "b57d8253da5aa6",
+   "loi": "bf286026afe9a1"
+  },
+  "binh": {
+   "nhan": "a29bff8c9fc1a9",
+   "loi": "7eb059d8fdbeb3"
+  }
+ },
+ "tam_tai_loi": "68398ac83e7e3e",
+ "luu_y_chung": "1f1ab9b9ea437e",
+ "sinh_con": {
+  "chi": {
+   "tam_hop": "aa559036178761",
+   "luc_hop": "4a171e1140e0cc",
+   "trung": "26e55637260e9d",
+   "xung": "96ad258ed4dd0f",
+   "hinh": "dd49afcc630dbe",
+   "hai": "a3d7051736113d",
+   "binh": "349068500987e1"
+  },
+  "nhom": {
+   "binh": "349068500987e1",
+   "hop": "21eb37281b71ce",
+   "luu_y": "bf7dc2188e3fcc"
+  },
+  "nap_am": {
+   "sinh": "fd04ad06e0a738",
+   "bị sinh": "50a83a293b2898",
+   "bình hoà": "4f0cdc6ee7a03f",
+   "khắc": "c16d97d981b87a",
+   "bị khắc": "0e0e49435bb2f5"
+  },
+  "loi_nhom": {
+   "hop": "46e75f1c7ece49",
+   "binh": "8e06561a72ca35",
+   "luu_y": "1f166977a9d5af"
+  },
+  "ranh_gioi": "b120ac4cb06579"
+ },
+ "cuoi_hoi": {
+  "cach_tinh": "c249d608cb09ff",
+  "muon_tuoi": "af75a4755187a4",
+  "ranh_gioi": "af3bcefe4ede71"
+ },
+ "theo_tuoi": {
+  "chi": {
+   "tam_hop": "121aaa823fa61b",
+   "luc_hop": "6cedff94bcfc68",
+   "trung": "215953f6345c62",
+   "xung": "6384a0e5306489",
+   "hinh": "906fa80affb2cb",
+   "hai": "ad6b7bb4a09179"
+  },
+  "can": {
+   "ngu_hop": "78956ea570d96a",
+   "sinh": "1982ffec921cc0",
+   "bi_sinh": "2ec5e83cea8ab4",
+   "khac": "a6e85a9d380f50",
+   "bi_khac": "92ac9d9d5047df",
+   "binh_hoa": "ac9388a02284f9"
+  },
+  "nap_am": {
+   "sinh": "8f99520caf4dc3",
+   "bị sinh": "afcb9d78cb7432",
+   "khắc": "69aaa5ad45f50b",
+   "bị khắc": "e45bbd2ce86e9a",
+   "bình hoà": "3186234c1464d6"
+  },
+  "cau_can": {
+   "trung": "9c073317e4769e",
+   "ngu_hop": "fa06d83465e535",
+   "sinh": "e92c5e0c1ae0a6",
+   "bi_sinh": "60a570b3e39ca8",
+   "khac": "9f0abc2b6e96e1",
+   "bi_khac": "24bd470be8b3e3",
+   "binh_hoa": "482439c2142443"
+  },
+  "tu_hoa": "41c3cfc5284582",
+  "ranh_gioi": "677482768c41dd"
+ }
+}

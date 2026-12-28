@@ -7,14 +7,14 @@ import { CHU_TAROT_UI } from "@/lib/chu/tarot";
 import type { NguyenTo } from "@/lib/tarot-chung";
 
 export function useChuTarot() {
-  const { ngonNgu, ma } = useNgonNgu();
+  const { ngonNgu, ma, ban } = useNgonNgu();
   return useMemo(() => {
-    const c = taoChu(CHU_TAROT_UI, null, ngonNgu);
+    const c = taoChu(CHU_TAROT_UI, ban?.phu.tarot, ngonNgu);
     return {
-      c, en: ngonNgu === "en", ma,
+      c, en: ngonNgu === "en", ma, ban: !!ban,
       /** Chữ lá bài (LaBai / BanTraiBai) theo ngôn ngữ. */
       la: { nguoc: c("la.nguoc"), up: c("la.up"), nhan_nguoc: c("la.nhan_nguoc"), nguoc_nhan: c("la.nguoc_nhan") },
       nguyenTo: (k: NguyenTo) => c(`nt.${k}`),
     };
-  }, [ngonNgu, ma]);
+  }, [ngonNgu, ma, ban]);
 }

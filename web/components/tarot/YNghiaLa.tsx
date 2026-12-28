@@ -21,7 +21,7 @@ export interface MucLa {
 export function YNghiaLa({ muc, chon, onChon, tieuDe: tieuDeVao, ghiChu, className }: {
   muc: MucLa[]; chon: number | null; onChon: (so: number) => void; tieuDe?: string; ghiChu?: string; className?: string;
 }) {
-  const { c, la: chuLa } = useChuTarot();
+  const { c, ban, la: chuLa } = useChuTarot();
   const d = useDuong();
   const tieuDe = tieuDeVao ?? c("ynl.tieu_de");
   const refDai = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ export function YNghiaLa({ muc, chon, onChon, tieuDe: tieuDeVao, ghiChu, classNa
           <div className="min-w-0">
             <p className="eyebrow">{c("ynl.vi_tri", { so: String(dang.so + 1), ten: dang.viTri })}</p>
             <p className="text-sm text-fg-muted">{dang.hoi}</p>
-            <h4 className="mt-2 font-serif text-xl text-fg">{dang.la.ten}{dang.nguoc ? chuLa.nguoc : ""}{dang.la.en && dang.la.en !== dang.la.ten && <span className="ml-2 font-sans text-sm text-fg-faint">{dang.la.en}</span>}</h4>
+            <h4 className="mt-2 font-serif text-xl text-fg">{dang.la.ten}{dang.nguoc ? chuLa.nguoc : ""}{!ban && dang.la.en && dang.la.en !== dang.la.ten && <span className="ml-2 font-sans text-sm text-fg-faint">{dang.la.en}</span>}</h4>
             <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={c("ynl.tu_khoa")}>
               {dang.tuKhoa.map((k) => <li key={k} className="rounded-full border border-gold/30 bg-gold/5 px-2.5 py-0.5 text-xs text-fg">{k}</li>)}
             </ul>
@@ -92,11 +92,12 @@ export function YNghiaLa({ muc, chon, onChon, tieuDe: tieuDeVao, ghiChu, classNa
             )}
             {dang.viec && <p className="mt-2 text-sm text-fg"><b className="text-gold">{c("ynl.viec")}</b> {dang.viec}</p>}
             {dang.tuSoi && <p className="mt-2 text-sm italic text-fg-muted">{c("ynl.tu_hoi")} {dang.tuSoi}</p>}
-            <p className="mt-3 text-sm">
+            {/* bản Hán / Hàn chưa có trang riêng từng lá */}
+            {!ban && <p className="mt-3 text-sm">
               <Link href={d(`/tarot/la-bai/${slug(dang.la.ten)}`)} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-gold underline-offset-4 hover:underline" data-testid="link-la-day-du">
                 <BookOpen className="size-4" aria-hidden /> {c("ynl.day_du", { ten: dang.la.ten })}
               </Link>
-            </p>
+            </p>}
           </div>
         </div>
       )}

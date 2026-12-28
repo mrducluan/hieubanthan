@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { ArrowRight, Scale } from "lucide-react";
 import { MatTruoc } from "./LaBai";
+import { D } from "@/components/khung/cau";
 import { useChuTarot } from "./chu-tarot";
 import { ghi } from "@/lib/do-luong";
 import type { LaBoBai, LaDoi } from "@/lib/tarot-chung";
@@ -40,8 +41,8 @@ export function LaLamDoi({ d, boLa }: { d: LaDoi; boLa: Record<string, LaBoBai> 
                 </div>
               </div>
               <dl className="mt-3 space-y-1.5 text-sm leading-relaxed">
-                <div><dt className="inline text-fg-faint">{c("doi.dang")}: </dt><dd className="inline text-fg">{x.dang.join(", ")}</dd></div>
-                <div><dt className="inline text-fg-faint">{c("doi.khac")}: </dt><dd className="inline text-fg">{x.khi_khac}</dd></div>
+                <div><dt className="inline text-fg-faint">{c("doi.dang")}{D(": ")}</dt><dd className="inline text-fg">{x.dang.join(D(", "))}</dd></div>
+                <div><dt className="inline text-fg-faint">{c("doi.khac")}{D(": ")}</dt><dd className="inline text-fg">{x.khi_khac}</dd></div>
               </dl>
               {x.nen && <p className="mt-2 text-sm text-fg-muted">{x.nen}</p>}
               <button type="button" aria-pressed={dao[i]} aria-label={c("doi.nut_aria", { ten: x.la.ten })} onClick={() => bam(i)} data-testid="doi-nut"

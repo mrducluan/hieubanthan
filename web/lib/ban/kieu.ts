@@ -30,7 +30,7 @@ export interface ChuForm {
   chinhGio?: string; loiNgay: string; loiThieu: string; loiChung: string; dangTinh: string; dongY: string; riengTu: string; mon: string;
 }
 export interface NoiSinh { ma: string; ten: string }
-export type MaMon = "tu-vi" | "bat-tu";
+export type MaMon = "tu-vi" | "bat-tu" | "thoi-gian";
 export interface HoiDap { hoi: string; dap: string }
 /** Một trang công cụ. */
 export interface ChuCongCu {
@@ -39,11 +39,12 @@ export interface ChuCongCu {
   nut: string; cum: string[];
   gioiThieu: { nho: string; lon: string; doan: string[]; buoc: [string, string][] }; hoi: HoiDap[];
 }
-/** UI-6 — trang xem ngày tốt của bản. */
-export interface ChuLichBan {
-  duong: string; /** Múi giờ quyết định "hôm nay". */ tz: string; ten: string; dichVu: string; tieuDe: string; moTa: string; nhanTren: string; h1: string; loiDan: string; traLoi: string;
+/** Trang không cần ngày sinh (xem ngày tốt, Tarot). */
+export interface ChuTrangBan {
+  duong: string; ten: string; dichVu: string; tieuDe: string; moTa: string; nhanTren: string; h1: string; loiDan: string; traLoi: string;
   gioiThieu: ChuCongCu["gioiThieu"]; hoi: HoiDap[];
 }
+export interface ChuLichBan extends ChuTrangBan { /** Múi giờ quyết định "hôm nay". */ tz: string }
 /** Chữ quanh kết quả + trang kiến thức. */
 export interface ChuKetQua { doiNgay: string; mucLuc: string; hay: string; luu: string; viec: string }
 /** Đường dẫn của bản, dạng dữ liệu thuần (gửi được xuống trình duyệt). `ma` = mã kho lời ở engine ("zh-hant"). */
@@ -51,7 +52,7 @@ export interface BanGoc { ma: string; goc: string; cum: Record<string, { ten: st
 /** Toàn bộ chữ của một bản (máy chủ). */
 export interface TuDien {
   kh: KhungBan; ngoac: [string, string];
-  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; kq: ChuKetQua;
+  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; /** BA-3. */ tarot: ChuTrangBan & { altHinh: string }; /** "{nam}" = năm engine chọn. */ namToi: ChuCongCu; kq: ChuKetQua;
   /** Chữ hình minh hoạ cạnh form (trước khi tải lớp chữ đầy đủ). */ phuCongCu: BanPhu["phu"];
   trangChu: {
     nhanTren: string; h1: string; quenNhan: string; quen: string[]; loiDan: string; chip: [string, string]; altHinh: string; /** Chữ trên vòng sao + bước nối. */ vong: [string, number]; tieuDeForm: string;

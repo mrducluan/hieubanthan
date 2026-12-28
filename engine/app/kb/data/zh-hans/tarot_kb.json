@@ -2,7 +2,14 @@
  "_trang_thai": "bien_tap",
  "la": {
   "dai_0": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：愚者讲一时的狂热与任性挥霍。逆位则是疏忽、漫不经心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "愚者",
    "tu_khoa": [
@@ -44,7 +51,14 @@
    "chu_cai": "阿列夫"
   },
   "dai_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：魔术师代表本事、手腕、自信与意志。逆位带着不安和名声受损。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "水星"
@@ -86,7 +100,14 @@
    "chu_cai": "贝特"
   },
   "dai_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：女祭司守着秘密与尚未揭晓的事，也讲沉默、坚持和智慧。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "月亮"
@@ -128,7 +149,14 @@
    "chu_cai": "吉梅尔"
   },
   "dai_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：皇后是丰收、行动与主动。逆位时真相渐明，纠结的事解开；另一说是犹豫。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "金星"
@@ -170,7 +198,14 @@
    "chu_cai": "达列特"
   },
   "dai_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：皇帝象征稳定、权力与保护。逆位有宽厚的一面，也指受阻或不成熟。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "牡羊座"
@@ -212,7 +247,14 @@
    "chu_cai": "黑"
   },
   "dai_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：教皇讲婚姻与结盟，也讲束缚，并指你会去请教的人。逆位是好心过了头。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "金牛座"
@@ -254,7 +296,14 @@
    "chu_cai": "瓦夫"
   },
   "dai_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：恋人是吸引、爱与美，考验已经跨过。逆位指打算不周、事情不成。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "双子座"
@@ -296,7 +345,14 @@
    "chu_cai": "扎因"
   },
   "dai_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：战车有援手也有胜利，同时提醒自负与纷扰。逆位是争吵、官司、落败。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "巨蟹座"
@@ -338,7 +394,14 @@
    "chu_cai": "赫特"
   },
   "dai_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：力量是勇气、行动与宽大的胸怀。逆位则滥用权力，或显得软弱不和。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "狮子座"
@@ -380,7 +443,14 @@
    "chu_cai": "泰特"
   },
   "dai_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：隐者讲谨慎周全，也特别提到掩饰与虚假。逆位是躲藏和过度小心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "处女座"
@@ -422,7 +492,14 @@
    "chu_cai": "尤德"
   },
   "dai_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：命运之轮是际遇、好运与晋升。逆位讲增加，多到有些过剩。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "木星"
@@ -464,7 +541,14 @@
    "chu_cai": "卡夫"
   },
   "dai_11": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：正义是公平、正直，有理的一方得胜。逆位指法律纠葛、偏见、过于严苛。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "天秤座"
@@ -506,7 +590,14 @@
    "chu_cai": "拉梅德"
   },
   "dai_12": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：吊人是智慧、考验、牺牲与直觉。逆位偏向自私，或随着人群走。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "吊人",
    "tu_khoa": [
@@ -548,7 +639,14 @@
    "chu_cai": "梅姆"
   },
   "dai_13": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：这张牌讲一件事的结束与失去。逆位是停滞、昏沉、希望落空。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "天蝎座"
@@ -591,7 +689,14 @@
    "chu_cai": "努恩"
   },
   "dai_14": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：节制是节俭、适度、懂得调度与配合。逆位是不合，利益互相牴触。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "射手座"
@@ -633,7 +738,14 @@
    "chu_cai": "萨梅赫"
   },
   "dai_15": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：恶魔是猛烈的力量与像注定的事，但注定不等于邪恶。逆位是软弱、小气、盲目。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "摩羯座"
@@ -675,7 +787,14 @@
    "chu_cai": "阿因"
   },
   "dai_16": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：高塔指没料到的变故、困顿与颜面受损。逆位大致相同，程度较轻。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "火星"
@@ -717,7 +836,14 @@
    "chu_cai": "佩"
   },
   "dai_17": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：星星一说是失去与被丢下，另一说是希望和光明的前景。逆位是高傲、使不上力。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "水瓶座"
@@ -759,7 +885,14 @@
    "chu_cai": "察迪"
   },
   "dai_18": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：月亮指看不见的对手、欺瞒与判断失误。逆位是反复不定，欺瞒的程度较轻。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "双鱼座"
@@ -801,7 +934,14 @@
    "chu_cai": "库夫"
   },
   "dai_19": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：太阳是生活中的幸福、美满的婚姻与知足。逆位意思一样，只是淡一些。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "太阳"
@@ -843,7 +983,14 @@
    "chu_cai": "雷什"
   },
   "dai_20": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：审判是位置改变、更新与结果。逆位是怯懦，也指斟酌之后作出决定。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "审判",
    "en": "审判",
@@ -886,7 +1033,14 @@
    "chu_cai": "辛"
   },
   "dai_21": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：世界是稳当的成功、回报、远行与换地方。逆位则停在原处、固定不动。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "chiem_tinh": {
     "ten": "土星"
@@ -928,7 +1082,14 @@
    "chu_cai": "塔夫"
   },
   "gay_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖一是创造、发明与事业的起点，一切由此开始。逆位的喜悦蒙上阴影。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "热度退了",
@@ -966,7 +1127,14 @@
    "thoth_ten": "火之力量的根源"
   },
   "gay_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖二有两种读法，一边是财富气派，一边是忧愁失意。逆位是惊讶与不安。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "放眼远方",
@@ -1004,7 +1172,14 @@
    "thoth_ten": "支配"
   },
   "gay_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖三是站稳的实力与贸易，海上的船载着他的货。逆位指辛苦告一段落。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖三",
    "tu_khoa": [
@@ -1042,7 +1217,14 @@
    "thoth_ten": "稳固的力量"
   },
   "gay_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖四是田园、安歇处、和睦与兴旺。连逆位的意思也不变。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖四",
    "tu_khoa": [
@@ -1080,7 +1262,14 @@
    "thoth_ten": "圆满的工作"
   },
   "gay_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖五像一场模拟的打斗，也是求财路上的激烈竞争。逆位是争讼与诡计。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖五",
    "tu_khoa": [
@@ -1118,7 +1307,14 @@
    "thoth_ten": "争斗"
   },
   "gay_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖六是凯旋，也是大好消息、心愿得偿。逆位是担忧、不忠与一再拖延。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "暂时的胜利",
@@ -1156,7 +1352,14 @@
    "thoth_ten": "胜利"
   },
   "gay_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖七讲勇敢，一人对六人但占着高处，也指谈判与商场竞争。逆位是为难焦虑。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖七",
    "tu_khoa": [
@@ -1194,7 +1397,14 @@
    "thoth_ten": "勇气"
   },
   "gay_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖八是进展飞快、充满希望，也是爱情之箭。逆位是嫉妒与口角。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖八",
    "tu_khoa": [
@@ -1232,7 +1442,14 @@
    "thoth_ten": "迅速"
   },
   "gay_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖九是抵抗的力量，遇到攻击会勇敢迎上。逆位是障碍与逆境。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖九",
    "tu_khoa": [
@@ -1270,7 +1487,14 @@
    "thoth_ten": "强大的力量"
   },
   "gay_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖十意思很多，有些读法彼此对不上。逆位指阻碍、困难与暗中算计。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "放下一些",
@@ -1308,7 +1532,14 @@
    "thoth_ten": "压迫"
   },
   "gay_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖侍者是忠诚的年轻人，也是使者、送信的人。逆位是传闻与不好的消息。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖侍者",
    "tu_khoa": [
@@ -1348,7 +1579,14 @@
    "thoth_ten": "闪耀火焰的公主"
   },
   "gay_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖骑士讲启程、离开、迁居，也指友善的年轻人。逆位是分裂与中断。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖骑士",
    "tu_khoa": [
@@ -1388,7 +1626,14 @@
    "thoth_ten": "火焰与闪电之主"
   },
   "gay_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖王后是友善、有爱心又正派的女性。逆位仍是好人，节俭而乐于帮忙。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "权杖王后",
    "tu_khoa": [
@@ -1428,7 +1673,14 @@
    "thoth_ten": "火焰宝座的女王"
   },
   "gay_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：权杖国王一定指向诚实，为人友善、有良心。逆位是善良但严厉，仍能包容。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "带领",
@@ -1468,7 +1720,14 @@
    "thoth_ten": "火之战车的王子"
   },
   "coc_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯一是真心之家，有喜悦、滋养与丰足。逆位是虚情之家，多变不稳。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "新的感情",
@@ -1506,7 +1765,14 @@
    "thoth_ten": "水之力量的根源"
   },
   "coc_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯二是爱情、热情、友谊与投缘，两个人心意相通。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "两个人",
@@ -1544,7 +1810,14 @@
    "thoth_ten": "爱"
   },
   "coc_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯三是事情圆满欢喜地收尾，带来安慰与复原。逆位讲快速办妥、了结。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "朋友",
@@ -1582,7 +1855,14 @@
    "thoth_ten": "丰盛"
   },
   "coc_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯四是厌倦，烦恼多是想象，递来新的一杯也不动心。逆位是新事物、新关系。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯四",
    "tu_khoa": [
@@ -1620,7 +1900,14 @@
    "thoth_ten": "掺杂的欢愉"
   },
   "coc_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯五是失去，但还有留下的：倒了三杯，还剩两杯。逆位有消息，有人回来。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯五",
    "tu_khoa": [
@@ -1658,7 +1945,14 @@
    "thoth_ten": "欢愉中的失落"
   },
   "coc_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯六回望过去与童年，快乐多半来自从前。逆位转向未来与更新。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯六",
    "tu_khoa": [
@@ -1696,7 +1990,14 @@
    "thoth_ten": "欢愉"
   },
   "coc_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯七是想象与镜中影像，略有所得，却不长久也不踏实。逆位是意志与决心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯七",
    "tu_khoa": [
@@ -1734,7 +2035,14 @@
    "thoth_ten": "虚幻的成功"
   },
   "coc_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯八的图面就是转身离开，也有相反的读法，如喜悦谦和。逆位是极大的快乐。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯八",
    "tu_khoa": [
@@ -1772,7 +2080,14 @@
    "thoth_ten": "被放下的成功"
   },
   "coc_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯九是和谐满足、身体舒适，也是成功。逆位讲真诚自由，也有人读作差错。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯九",
    "tu_khoa": [
@@ -1810,7 +2125,14 @@
    "thoth_ten": "物质的幸福"
   },
   "coc_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯十是整颗心的安稳，爱情与友情都圆满。逆位是虚假的平静与愤慨。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "圣杯十",
    "tu_khoa": [
@@ -1848,7 +2170,14 @@
    "thoth_ten": "圆满的成功"
   },
   "coc_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯侍者是好学、乐意帮忙的年轻人，也讲消息与思考。逆位是迷恋、哄骗。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "感情的消息",
@@ -1888,7 +2217,14 @@
    "thoth_ten": "众水的公主"
   },
   "coc_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯骑士是到来与靠近，带着邀请或提议。逆位要提防花招与欺瞒。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "耍手段",
@@ -1928,7 +2264,14 @@
    "thoth_ten": "波浪与众水之主"
   },
   "coc_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯王后诚实体贴，有爱的智慧，因此看得深。逆位说法不一，有的说不可尽信。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "同理心",
@@ -1968,7 +2311,14 @@
    "thoth_ten": "众水宝座的女王"
   },
   "coc_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：圣杯国王可靠、愿意帮你，也代表公道、艺术与学问。逆位是口是心非、不公。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "表里不一",
@@ -2008,7 +2358,14 @@
    "thoth_ten": "水之战车的王子"
   },
   "kiem_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑一是靠力量得胜，凡事推到极致，爱与恨都一样强。逆位同样强，结果不好。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "清明",
@@ -2046,7 +2403,14 @@
    "thoth_ten": "风之力量的根源"
   },
   "kiem_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑二是平衡、勇气与友谊，手握武器仍能和睦。逆位是虚假、不忠。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑二",
    "tu_khoa": [
@@ -2084,7 +2448,14 @@
    "thoth_ten": "恢复的和平"
   },
   "kiem_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑三是离开、缺席、延误与分裂。逆位是出错、分心与混乱。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "心烦意乱",
@@ -2122,7 +2493,14 @@
    "thoth_ten": "悲伤"
   },
   "kiem_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑四是警醒、退隐与独处，像隐士一样休息。逆位是善于管理、节省、防范。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "休息",
@@ -2160,7 +2538,14 @@
    "thoth_ten": "争斗后的休息"
   },
   "kiem_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑五是贬低、破坏、名誉受损与损失。逆位的意思大致相同。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑五",
    "tu_khoa": [
@@ -2198,7 +2583,14 @@
    "thoth_ten": "失败"
   },
   "kiem_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑六是走水路的旅程，是路线，也是权宜之计。逆位是表白、公开说出来。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑六",
    "tu_khoa": [
@@ -2236,7 +2628,14 @@
    "thoth_ten": "赢得的成功"
   },
   "kiem_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑七是计划、尝试与希望，但计划可能不成。逆位是好建议，也有闲话。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑七",
    "tu_khoa": [
@@ -2274,7 +2673,14 @@
    "thoth_ten": "不稳的努力"
   },
   "kiem_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑八是坏消息、危机与指责，力量被绑住。逆位是不安、阻力与意外的事。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "自己绑住自己",
@@ -2312,7 +2718,14 @@
    "thoth_ten": "受限的力量"
   },
   "kiem_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑九是失败、延误、失望与绝望的心情。逆位是怀疑、羞愧，与有道理的担心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑九",
    "tu_khoa": [
@@ -2350,7 +2763,14 @@
    "thoth_ten": "绝望与残酷"
   },
   "kiem_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑十是痛苦、眼泪与悲伤，并说明不专指性命之事。逆位有利益，但不长久。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑十",
    "tu_khoa": [
@@ -2388,7 +2808,14 @@
    "thoth_ten": "毁坏"
   },
   "kiem_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑侍者是监督、警觉与暗中查看。逆位偏向这些特质的坏处，或没有准备。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "好奇",
@@ -2428,7 +2855,14 @@
    "thoth_ten": "疾风的公主"
   },
   "kiem_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑骑士有本事又勇敢，也带着怒气与对抗。逆位是鲁莽、能力不足。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑骑士",
    "tu_khoa": [
@@ -2468,7 +2902,14 @@
    "thoth_ten": "大风与微风之主"
   },
   "kiem_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑王后讲悲伤、缺少与分离。逆位是恶意、偏执与虚伪。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑王后",
    "tu_khoa": [
@@ -2508,7 +2949,14 @@
    "thoth_ten": "风之宝座的女王"
   },
   "kiem_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：宝剑国王代表裁决，以及随之而来的权力、命令与法律。逆位是残酷、背信。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "宝剑国王",
    "tu_khoa": [
@@ -2548,7 +2996,14 @@
    "thoth_ten": "风之战车的王子"
   },
   "tien_1": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币一是完全的满足与幸福，也指黄金。逆位是财富不好的一面。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币一",
    "tu_khoa": [
@@ -2586,7 +3041,14 @@
    "thoth_ten": "土之力量的根源"
   },
   "tien_2": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币二是欢乐消遣，也读作书信消息、阻碍与烦乱。逆位是勉强装出来的开心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币二",
    "tu_khoa": [
@@ -2624,7 +3086,14 @@
    "thoth_ten": "和谐的变化"
   },
   "tien_3": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币三是手艺、行业与熟练的工作，也常指名声。逆位是平庸、小家子气。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币三",
    "tu_khoa": [
@@ -2662,7 +3131,14 @@
    "thoth_ten": "物质的工作"
   },
   "tien_4": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币四是守住拥有的东西，也指礼物与遗产。逆位是悬而未决、延误、反对。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币四",
    "tu_khoa": [
@@ -2700,7 +3176,14 @@
    "thoth_ten": "世间的权力"
   },
   "tien_5": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币五首先指物质上的困难，也有人读作爱情牌。逆位是混乱与不和。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币五",
    "tu_khoa": [
@@ -2738,7 +3221,14 @@
    "thoth_ten": "物质的困难"
   },
   "tien_6": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币六是馈赠与满足，现在正是时候，眼前顺遂。逆位是贪心、嫉妒与错觉。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "给与受",
@@ -2776,7 +3266,14 @@
    "thoth_ten": "物质的成功"
   },
   "tien_7": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币七说法不一，主要讲钱与生意，也有人读作争执。逆位是为借钱给人而担心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "等待收成",
@@ -2814,7 +3311,14 @@
    "thoth_ten": "未完成的成功"
   },
   "tien_8": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币八是工作、受托与手艺，也许还在准备阶段。逆位是抱负落空、贪心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币八",
    "tu_khoa": [
@@ -2852,7 +3356,14 @@
    "thoth_ten": "谨慎"
   },
   "tien_9": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币九是谨慎、安全、成就与分辨力。逆位是欺骗，或计划落空。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa_nguoc": [
     "依赖他人",
@@ -2890,7 +3401,14 @@
    "thoth_ten": "物质的收获"
   },
   "tien_10": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币十是收益与财富，也是家族的事与家宅。逆位是风险、损失与赌运气。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币十",
    "tu_khoa": [
@@ -2928,7 +3446,14 @@
    "thoth_ten": "财富"
   },
   "tien_tieu_dong": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币侍者是专心、求学与思考，也讲带来消息的人。逆位是挥霍、消息不佳。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币侍者",
    "tu_khoa": [
@@ -2968,7 +3493,14 @@
    "thoth_ten": "回声山丘的公主"
   },
   "tien_hiep_si": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币骑士是实用、肯出力、负责与正直。逆位是停滞、懒散或灰心。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "tu_khoa": [
     "有恒心",
@@ -3008,7 +3540,14 @@
    "thoth_ten": "广阔沃土之主"
   },
   "tien_hoang_hau": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币王后是富足、大方、安稳与自由。逆位是疑心、担忧与不信任。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币王后",
    "tu_khoa": [
@@ -3048,7 +3587,14 @@
    "thoth_ten": "土之宝座的女王"
   },
   "tien_vua": {
-   "truong_phai": null,
+   "truong_phai": {
+    "rws": {
+     "loi": "伟特（1910）：钱币国王勇敢聪明，会做生意、会算数，在这些路上有成。逆位是软弱、偏执。"
+    },
+    "thoth": null,
+    "tdm": null,
+    "bota": null
+   },
    "viec_lv": null,
    "ten": "钱币国王",
    "tu_khoa": [
