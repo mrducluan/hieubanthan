@@ -8,23 +8,48 @@
  "chieu_tuong_tac": {
   "mat_troi_mat_trang": {
    "ten": "55b51d5ee69828",
-   "goi_y": "7f776249054a6f"
+   "goi_y": "7f776249054a6f",
+   "theo_goc": {
+    "thuan_nhip": "5d3b3d16fbfec4",
+    "co_xat_truong_thanh": "c8f8c8f0b862f7",
+    "hoi_tu": "d7dc02efda95dd"
+   }
   },
   "kim_tinh_hoa_tinh": {
    "ten": "045bc8f4766652",
-   "goi_y": "55b2488df4e7b7"
+   "goi_y": "55b2488df4e7b7",
+   "theo_goc": {
+    "thuan_nhip": "9c2fe273196bcf",
+    "co_xat_truong_thanh": "a9edd4a80dba6b",
+    "hoi_tu": "c7610528f7124c"
+   }
   },
   "thuy_tinh_giao_tiep": {
    "ten": "6d7f148dea28bd",
-   "goi_y": "b9f6bb85a73715"
+   "goi_y": "b9f6bb85a73715",
+   "theo_goc": {
+    "thuan_nhip": "4343f7f068e29c",
+    "co_xat_truong_thanh": "f569d6d86b392b",
+    "hoi_tu": "a0069c12b707e8"
+   }
   },
   "tho_tinh_cam_ket": {
    "ten": "ce0db3acc32e42",
-   "goi_y": "617820c82c3645"
+   "goi_y": "617820c82c3645",
+   "theo_goc": {
+    "thuan_nhip": "32663d6aced32a",
+    "co_xat_truong_thanh": "b665e4281645cb",
+    "hoi_tu": "0fb32c1302879b"
+   }
   },
   "asc_an_tuong_dau": {
    "ten": "aea84b56f05aa6",
-   "goi_y": "8aca02cd5b5a47"
+   "goi_y": "8aca02cd5b5a47",
+   "theo_goc": {
+    "thuan_nhip": "b8d64787bbf98c",
+    "co_xat_truong_thanh": "ad0a19c7b89e4b",
+    "hoi_tu": "09fa457971b965"
+   }
   }
  },
  "composite": {

@@ -13,31 +13,56 @@
       "ten": "Nhịp sinh hoạt & Cảm thông nền tảng (Mặt Trời – Mặt Trăng)",
       "goi_y": "Điểm tốt: hai người dễ hiểu nhịp sống của nhau khi chịu quan sát. Nên để ý: cách nghỉ ngơi, nạp lại tinh thần khác nhau dễ bị coi là thờ ơ; nên tôn trọng khoảng nghỉ riêng của mỗi người sau giờ làm.",
       "source_id": "bien_tap_chiem_tinh_2026",
-      "school_id": "chiem_tinh_tay"
+      "school_id": "chiem_tinh_tay",
+      "theo_goc": {
+        "thuan_nhip": "Ở mặt này hai người dễ bắt nhịp: người này mệt thì người kia thường nhận ra. Giữ một buổi mỗi tuần chỉ để ở cạnh nhau.",
+        "co_xat_truong_thanh": "Ở mặt này nhịp sống hai người dễ lệch: người muốn nói ngay, người cần yên. Hẹn trước giờ nào nói chuyện, giờ nào để nhau nghỉ.",
+        "hoi_tu": "Ở mặt này hai người chạm nhau rất gần: dễ thấy mình trong người kia. Nhớ hỏi người ấy muốn gì, đừng mặc định là giống mình."
+      }
     },
     "kim_tinh_hoa_tinh": {
       "ten": "Sự thu hút & Cách bày tỏ thiện chí (Kim tinh – Hoả tinh)",
       "goi_y": "Điểm tốt: có sức hút và động lực làm điều tốt cho nhau. Nên để ý: mỗi người bày tỏ quan tâm một kiểu, đoán ý dễ hụt hẫng; nên nói rõ điều mình trân trọng.",
       "source_id": "bien_tap_chiem_tinh_2026",
-      "school_id": "chiem_tinh_tay"
+      "school_id": "chiem_tinh_tay",
+      "theo_goc": {
+        "thuan_nhip": "Ở mặt này cách bày tỏ của hai người dễ gặp nhau: điều người này làm, người kia thấy vui. Cứ nói ra khi thấy vui để người ấy biết mình làm đúng.",
+        "co_xat_truong_thanh": "Ở mặt này sức hút có, mà cũng dễ chạm tự ái: người thích thẳng, người thích từ từ. Khi khó chịu, nói điều mình muốn thay vì chê cách người kia làm.",
+        "hoi_tu": "Ở mặt này lực kéo giữa hai người khá mạnh, chuyện dễ đi nhanh. Chậm lại một nhịp trước khi hứa điều lớn."
+      }
     },
     "thuy_tinh_giao_tiep": {
       "ten": "Cách trao đổi & Giải quyết việc chung (Thuỷ tinh)",
       "goi_y": "Điểm tốt: bàn bạc có thể ra nhiều ý hay. Nên để ý: cùng một chữ mỗi người hiểu một nghĩa; khi bàn việc quan trọng, tóm lại ý người kia trước khi đáp.",
       "source_id": "bien_tap_chiem_tinh_2026",
-      "school_id": "chiem_tinh_tay"
+      "school_id": "chiem_tinh_tay",
+      "theo_goc": {
+        "thuan_nhip": "Ở mặt này hai người nói chuyện khá dễ hiểu nhau, bàn việc nhanh ra ý. Ghi lại điều đã chốt để khỏi quên trong lúc vui.",
+        "co_xat_truong_thanh": "Ở mặt này hai người dễ hiểu sai ý nhau, nhất là qua tin nhắn. Việc quan trọng thì gọi hoặc gặp, rồi nhắc lại một câu cho chắc.",
+        "hoi_tu": "Ở mặt này suy nghĩ của hai người ở rất gần nhau, hay nói cùng một ý. Thử hỏi thêm người thứ ba khi quyết việc lớn, để không bỏ sót góc khác."
+      }
     },
     "tho_tinh_cam_ket": {
       "ten": "Trách nhiệm đường dài & Sự bền bỉ (Thổ tinh)",
       "goi_y": "Điểm tốt: mối quan hệ có độ bền và tinh thần trách nhiệm. Nên để ý: lo lắng dễ thành lời thúc ép; nên chia rõ phần việc và cam kết vừa sức.",
       "source_id": "bien_tap_chiem_tinh_2026",
-      "school_id": "chiem_tinh_tay"
+      "school_id": "chiem_tinh_tay",
+      "theo_goc": {
+        "thuan_nhip": "Ở mặt này hai người dễ dựa vào nhau lâu dài: người này giữ lời, người kia thấy yên tâm. Cùng lập một kế hoạch nhỏ cho một năm.",
+        "co_xat_truong_thanh": "Ở mặt này dễ có cảm giác bị nhắc nhở hay bị giữ chân. Chia việc ra giấy, ai làm phần nào thì tự quyết phần ấy.",
+        "hoi_tu": "Ở mặt này trách nhiệm giữa hai người khá nặng, một người dễ gánh thay. Mỗi tháng rà lại một lần xem việc đã chia đều chưa."
+      }
     },
     "asc_an_tuong_dau": {
       "ten": "Phong thái tiếp xúc & Phối hợp bên ngoài (Cung Mọc)",
       "goi_y": "Điểm tốt: phong cách hai người bổ trợ nhau khi cùng xuất hiện hoặc đón khách. Nên để ý: ấn tượng đầu khác nhau dễ làm một người lấn át; nên chia vai trước khi gặp người ngoài.",
       "source_id": "bien_tap_chiem_tinh_2026",
-      "school_id": "chiem_tinh_tay"
+      "school_id": "chiem_tinh_tay",
+      "theo_goc": {
+        "thuan_nhip": "Ở mặt này hai người dễ thoải mái ngay từ đầu, đi cùng nhau trông ăn ý. Hợp cùng tiếp khách, cùng làm quen chỗ mới.",
+        "co_xat_truong_thanh": "Ở mặt này cách xuất hiện của hai người khá khác: người nhanh, người cẩn thận. Trước khi gặp người ngoài, nói trước ai mở lời.",
+        "hoi_tu": "Ở mặt này người kia để lại ấn tượng rất rõ với mình. Cho nhau vài lần gặp nữa rồi hãy kết luận."
+      }
     }
   },
   "composite": {

@@ -1,0 +1,11 @@
+{
+ "_trang_thai": "nhap_may",
+ "en|Birth year must be within 1926–2049.": "태어난 해는 1926–2049년 사이여야 해요.",
+ "en|Target year must be within 1926–2049.": "볼 날짜의 해는 1926–2049년 사이여야 해요.",
+ "en|Both people must be at least 16 years old.": "두 사람 모두 만 16세 이상이어야 해요.",
+ "en|Please confirm that the other person voluntarily consented to sharing their birth date.": "상대가 생년월일을 알려 주는 데 스스로 동의했는지 확인해 주세요.",
+ "en|We could not find this birthplace. Please pick a city from the suggestions.": "태어난 곳을 찾지 못했어요. 목록에서 도시를 골라 주세요.",
+ "en|A time zone alone is not enough for a birth chart: please pick the birth city so we have coordinates.": "시간대만으로는 출생 차트를 만들 수 없어요. 좌표를 알 수 있게 태어난 도시를 골라 주세요.",
+ "en|Please give both latitude and longitude.": "위도와 경도를 모두 넣어 주세요.",
+ "en|, house {n}": ", {n}하우스"
+}

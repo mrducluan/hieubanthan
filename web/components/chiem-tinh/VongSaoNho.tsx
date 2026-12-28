@@ -4,6 +4,7 @@
 // hành tinh, chấm sáng toả quầng, cặp góc chiếu kéo dây và một đốm sáng chạy giữa hai đầu. Chỉ VẼ kinh độ engine trả
 // (cùng quy ước vòng lớn: Cung Mọc ở 9 giờ, hoàng đạo ngược chiều kim đồng hồ). Tắt mọi chuyển động khi máy bật giảm
 // chuyển động. Điện thoại: tự thu thành nút tròn sau vài giây để không che chữ; chạm là mở lại.
+import { D } from "@/components/khung/cau";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -53,7 +54,7 @@ export function VongSaoNho({ hienRa, hanhTinh, ascKinhDo, mcKinhDo, chon, cap, t
   // Hai trục (Cung Mọc, Thiên Đỉnh) cũng là một đầu của góc chiếu: thêm làm điểm để cặp "Mặt Trời — Cung Mọc" có đủ hai đầu.
   const diemTruc = useMemo(() => {
     const ds: (typeof diem)[number][] = [];
-    for (const [ma, kd, ky, ten] of [["asc", ascKinhDo, "AC", en ? "Ascendant" : "Cung Mọc"], ["mc", mcKinhDo, "MC", en ? "Midheaven" : "Thiên Đỉnh"]] as const) {
+    for (const [ma, kd, ky, ten] of [["asc", ascKinhDo, "AC", en ? D("Ascendant") : "Cung Mọc"], ["mc", mcKinhDo, "MC", en ? D("Midheaven") : "Thiên Đỉnh"]] as const) {
       if (kd == null) continue;
       const g = doiGocSvg(kd, goc0);
       ds.push({ ...(hanhTinh[0] as HanhTinhBieuDo), ma, ten, ky_hieu: ky, kinh_do: kd, cung_ten: "", do_cung: 0, nghich_hanh: false, g, ...toaDo(C, C, R_HT, g) });
@@ -82,7 +83,7 @@ export function VongSaoNho({ hienRa, hanhTinh, ascKinhDo, mcKinhDo, chon, cap, t
         <motion.div
           key="vong-sao-nho"
           role="complementary"
-          aria-label={en ? "Mini chart: where this sits on your wheel" : "Vòng sao thu nhỏ: chỗ đang chọn nằm đâu trên vòng"}
+          aria-label={en ? D("Mini chart: where this sits on your wheel") : "Vòng sao thu nhỏ: chỗ đang chọn nằm đâu trên vòng"}
           data-testid="ct-vong-sao-nho"
           initial={giam ? { opacity: 0 } : { opacity: 0, scale: 0.55, y: 28, rotate: -8 }}
           animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
@@ -95,7 +96,7 @@ export function VongSaoNho({ hienRa, hanhTinh, ascKinhDo, mcKinhDo, chon, cap, t
             <button
               type="button"
               onClick={() => setThu(false)}
-              aria-label={en ? "Open the mini chart" : "Mở vòng sao thu nhỏ"}
+              aria-label={en ? D("Open the mini chart") : "Mở vòng sao thu nhỏ"}
               className="relative grid size-14 place-items-center rounded-full border border-gold/60 bg-surface text-gold shadow-lg"
             >
               {!giam && <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-gold/50" />}
@@ -104,11 +105,11 @@ export function VongSaoNho({ hienRa, hanhTinh, ascKinhDo, mcKinhDo, chon, cap, t
           ) : (
             <div className="w-[11.5rem] overflow-hidden rounded-2xl border border-gold/50 bg-surface/95 p-2.5 shadow-[0_18px_44px_-14px_rgb(var(--gold)/0.55)] backdrop-blur sm:w-[15rem] sm:p-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="eyebrow whitespace-nowrap !text-[0.6875rem] !tracking-[0.1em] !text-gold">{en ? "On your wheel" : "Trên vòng của bạn"}</p>
+                <p className="eyebrow whitespace-nowrap !text-[0.6875rem] !tracking-[0.1em] !text-gold">{en ? D("On your wheel") : "Trên vòng của bạn"}</p>
                 <button
                   type="button"
                   onClick={onDong}
-                  aria-label={en ? "Close the mini chart" : "Đóng vòng sao thu nhỏ"}
+                  aria-label={en ? D("Close the mini chart") : "Đóng vòng sao thu nhỏ"}
                   className="vung-cham -mr-1 grid size-7 place-items-center rounded-full text-fg-muted hover:bg-bg/60 hover:text-fg"
                 >
                   <X className="size-4" aria-hidden />
@@ -226,7 +227,7 @@ export function VongSaoNho({ hienRa, hanhTinh, ascKinhDo, mcKinhDo, chon, cap, t
                 className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-gold/50 bg-gold/10 px-3 text-xs font-semibold text-gold hover:bg-gold/20"
               >
                 <Maximize2 className="size-3.5" aria-hidden />
-                {en ? "See it on the big wheel" : "Xem trên vòng lớn"}
+                {en ? D("See it on the big wheel") : "Xem trên vòng lớn"}
               </button>
             </div>
           )}

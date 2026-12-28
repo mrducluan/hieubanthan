@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from app import config
+from app import config, ngon_ngu
 from app.calc import chiem_tinh_du_bao as cdb, chiem_tinh_natal as ctn
 from app.kb import dinh_dang, nap
 
@@ -135,7 +135,7 @@ def doc_du_bao(
     ht13 = cdb.hanh_trinh_thang(natal, truoc_dau, 13)
     hanh_trinh = ht13[1:]
     qua_theo = {x["thang"]: x for x in (cdb.qua_nha_thang(natal, hn) or [])}
-    trang = [{**x, "nha": cdb.nha_cua(natal, x["kinh_do"])} for x in cdb.tuan_trang(hn)] if co_gio else []
+    trang = [{**x, "nha": cdb.nha_cua(natal, x["kinh_do"])} for x in cdb.tuan_trang(hn, gio_lech=ngon_ngu.gio_lich())] if co_gio else []
     cham = []
     for c in cham_raw:
         tc = kb_gc["loai_goc"][c["loai"]]["tinh_chat"]
@@ -166,7 +166,7 @@ def doc_du_bao(
     def _muc(ma: str, loai: str, cd: str, nhan: str, mo_dau: str) -> dict:
         k = knt["tin_hieu"][ma][cd]
         return {"ma": ma, "loai": loai, "nhan": nhan, "mo_dau": mo_dau, "tot": k["tot"], "luu_y": k["luu_y"],
-                "viec": k["viec"], "y": f"{mo_dau}: {k['tot']} {k['luu_y']}"}
+                "viec": k["viec"], "y": f"{mo_dau}{dinh_dang.hai_cham()}{k['tot']} {k['luu_y']}"}
 
     def _tin_hieu(cd: str, h: dict, h_truoc: dict) -> list[dict]:
         th = h["thang"]
@@ -175,14 +175,14 @@ def doc_du_bao(
         for c in cham:                                     # 1. mốc chạm đúng của hành tinh chậm
             if cd in c["chu_de"] and th in c["thang"]:
                 loai = _loai_cham(c)
-                ngay = ", ".join(dict.fromkeys(_ngay_ngan(n) for n in c["ngay"] if n.startswith(th)))
+                ngay = dinh_dang.ke(dict.fromkeys(_ngay_ngan(n) for n in c["ngay"] if n.startswith(th)))
                 ten_loai = c["ten_loai"].split(" (")[0].lower()
                 mo_dau = (khuon["cham"] if c["y_diem"] else khuon["cham_tron"]).format(
                     tr=c["ten_transit"], loai=ten_loai, na=c["ten_natal"], ngay=ngay, y_diem=c["y_diem"])
                 ra.append({"ma": "cham", "loai": loai,
                            "nhan": loi["cham"].format(tr=c["ten_transit"], loai=ten_loai, na=c["ten_natal"]),
                            "mo_dau": mo_dau, "tot": None if loai == "siet" else c["loi"],
-                           "luu_y": c["loi"] if loai == "siet" else None, "viec": None, "y": f"{mo_dau}: {c['loi']}"})
+                           "luu_y": c["loi"] if loai == "siet" else None, "viec": None, "y": f"{mo_dau}{dinh_dang.hai_cham()}{c['loi']}"})
         if not co_gio:
             return ra
         for ma, ma_th, loai in (("moc_tinh", "moc_vao", "mo"), ("tho_tinh", "tho_vao", "siet")):   # 2. đổi nhà
@@ -297,7 +297,7 @@ def doc_du_bao(
                 trong.append({
                     "nha": so,
                     "hanh_tinh": [{"ma": m, "ten": _ten_diem(m, kb_ht), "ky_hieu": _ky(m, kb_ht)} for m in o_nha],
-                    "loi": (loi["trong_nha"].format(so=so, ds=", ".join(_ten_diem(m, kb_ht) for m in o_nha))
+                    "loi": (loi["trong_nha"].format(so=so, ds=dinh_dang.ke(_ten_diem(m, kb_ht) for m in o_nha))
                             if o_nha else loi["trong_nha_trong"].format(so=so)),
                 })
         sao = []

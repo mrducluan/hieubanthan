@@ -4,6 +4,7 @@
 // emoji), hành tinh to, có số độ và dấu nghịch hành. Chuyển động (motion): vòng vẽ dần, cung hiện lần lượt, hành tinh bay
 // từ Cung Mọc về đúng chỗ, dây góc chiếu kéo dần, quầng sáng hành tinh đang chọn — tắt hẳn khi máy bật giảm chuyển động.
 // Bảng màu không đỏ.
+import { D } from "@/components/khung/cau";
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
@@ -33,18 +34,18 @@ export interface GocChieuCheoBieuDo {
 }
 
 export const CUNG_12: { ma: string; tenVi: string; tenEn: string }[] = [
-  { ma: "bach_duong", tenVi: "Bạch Dương", tenEn: "Aries" },
-  { ma: "kim_nguu", tenVi: "Kim Ngưu", tenEn: "Taurus" },
-  { ma: "song_tu", tenVi: "Song Tử", tenEn: "Gemini" },
-  { ma: "cu_giai", tenVi: "Cự Giải", tenEn: "Cancer" },
-  { ma: "su_tu", tenVi: "Sư Tử", tenEn: "Leo" },
-  { ma: "xu_nu", tenVi: "Xử Nữ", tenEn: "Virgo" },
-  { ma: "thien_binh", tenVi: "Thiên Bình", tenEn: "Libra" },
-  { ma: "bo_cap", tenVi: "Bọ Cạp", tenEn: "Scorpio" },
-  { ma: "nhan_ma", tenVi: "Nhân Mã", tenEn: "Sagittarius" },
-  { ma: "ma_ket", tenVi: "Ma Kết", tenEn: "Capricorn" },
-  { ma: "bao_binh", tenVi: "Bảo Bình", tenEn: "Aquarius" },
-  { ma: "song_ngu", tenVi: "Song Ngư", tenEn: "Pisces" },
+  { ma: "bach_duong", tenVi: "Bạch Dương", get tenEn() { return D("Aries"); } },
+  { ma: "kim_nguu", tenVi: "Kim Ngưu", get tenEn() { return D("Taurus"); } },
+  { ma: "song_tu", tenVi: "Song Tử", get tenEn() { return D("Gemini"); } },
+  { ma: "cu_giai", tenVi: "Cự Giải", get tenEn() { return D("Cancer"); } },
+  { ma: "su_tu", tenVi: "Sư Tử", get tenEn() { return D("Leo"); } },
+  { ma: "xu_nu", tenVi: "Xử Nữ", get tenEn() { return D("Virgo"); } },
+  { ma: "thien_binh", tenVi: "Thiên Bình", get tenEn() { return D("Libra"); } },
+  { ma: "bo_cap", tenVi: "Bọ Cạp", get tenEn() { return D("Scorpio"); } },
+  { ma: "nhan_ma", tenVi: "Nhân Mã", get tenEn() { return D("Sagittarius"); } },
+  { ma: "ma_ket", tenVi: "Ma Kết", get tenEn() { return D("Capricorn"); } },
+  { ma: "bao_binh", tenVi: "Bảo Bình", get tenEn() { return D("Aquarius"); } },
+  { ma: "song_ngu", tenVi: "Song Ngư", get tenEn() { return D("Pisces"); } },
 ];
 
 export const MAU_GOC: Record<GocChieuBieuDo["tinh_chat"], string> = {
@@ -219,7 +220,7 @@ export function BanDoSaoSvg({
         role="group"
         aria-label={
           laAnh
-            ? coVongNgoai ? "Bi-wheel astrological chart (12 zodiac signs)" : "12-sign astrological birth chart wheel"
+            ? coVongNgoai ? D("Bi-wheel astrological chart (12 zodiac signs)") : D("12-sign astrological birth chart wheel")
             : coVongNgoai ? "Vòng đôi bản đồ sao 12 cung hoàng đạo" : "Vòng tròn bản đồ sao 12 cung hoàng đạo"
         }
         className="glass-read h-auto w-full select-none rounded-full shadow-inner"
@@ -534,15 +535,15 @@ export function BanDoSaoSvg({
 /** Chú giải dưới vòng: màu nguyên tố của 12 cung + ý nghĩa nét dây góc chiếu. Chỉ chữ cố định. */
 export function ChuGiaiBanDo({ en }: { en: boolean }) {
   const nt: { k: "lua" | "dat" | "khi" | "nuoc"; vi: string; en: string }[] = [
-    { k: "lua", vi: "Lửa", en: "Fire" },
-    { k: "dat", vi: "Đất", en: "Earth" },
-    { k: "khi", vi: "Khí", en: "Air" },
-    { k: "nuoc", vi: "Nước", en: "Water" },
+    { k: "lua", vi: "Lửa", get en() { return D("Fire"); } },
+    { k: "dat", vi: "Đất", get en() { return D("Earth"); } },
+    { k: "khi", vi: "Khí", get en() { return D("Air"); } },
+    { k: "nuoc", vi: "Nước", get en() { return D("Water"); } },
   ];
   const goc: { k: GocChieuBieuDo["tinh_chat"]; vi: string; en: string; net?: string }[] = [
-    { k: "thuan_nhip", vi: "Góc êm (lục hợp, tam hợp)", en: "Easy (sextile, trine)" },
-    { k: "co_xat_truong_thanh", vi: "Góc căng (vuông, đối xung)", en: "Tense (square, opposition)", net: "5 3" },
-    { k: "hoi_tu", vi: "Trùng tụ", en: "Conjunction" },
+    { k: "thuan_nhip", vi: "Góc êm (lục hợp, tam hợp)", get en() { return D("Easy (sextile, trine)"); } },
+    { k: "co_xat_truong_thanh", vi: "Góc căng (vuông, đối xung)", get en() { return D("Tense (square, opposition)"); }, net: "5 3" },
+    { k: "hoi_tu", vi: "Trùng tụ", get en() { return D("Conjunction"); } },
   ];
   return (
     <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-fg-muted" data-testid="ct-chu-giai">
@@ -561,7 +562,7 @@ export function ChuGiaiBanDo({ en }: { en: boolean }) {
           {en ? x.en : x.vi}
         </span>
       ))}
-      <span className="inline-flex items-center gap-1"><b className="text-moon">R</b> {en ? "retrograde" : "nghịch hành"}</span>
+      <span className="inline-flex items-center gap-1"><b className="text-moon">R</b> {en ? D("retrograde") : "nghịch hành"}</span>
     </div>
   );
 }

@@ -3,12 +3,8 @@
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_KO, duongCumKo, GOC_KO, SAJU } from "@/lib/ko/goc";
 
-const Z = `${GOC_KO}/jamidusu`, L = `${GOC_KO}/auspicious-dates`, T = `${GOC_KO}/tarot`, N = `${GOC_KO}/year-ahead`, K = `${GOC_KO}/gimundungap`, I = `${GOC_KO}/juyeok`, P = `${GOC_KO}/pungsu`, G = `${GOC_KO}/gwansang`, H = `${GOC_KO}/songeum`, S = `${GOC_KO}/subihak`;
+const Z = `${GOC_KO}/jamidusu`, L = `${GOC_KO}/auspicious-dates`, T = `${GOC_KO}/tarot`, N = `${GOC_KO}/year-ahead`, K = `${GOC_KO}/gimundungap`, I = `${GOC_KO}/juyeok`, P = `${GOC_KO}/pungsu`, G = `${GOC_KO}/gwansang`, H = `${GOC_KO}/songeum`, S = `${GOC_KO}/subihak`, C = `${GOC_KO}/jeomseongsul`;
 const NC = duongCumKo("nhat_chu"), TT = duongCumKo("thap_than");
-/** Công cụ mới có giao diện tiếng Anh. */
-const EN: [string, string, string, string][] = [
-  ["/en/astrology", "서양 점성술", "출생 차트와 앞으로 열두 달", "chiem-tinh"],
-];
 const GIO = Array.from({ length: 24 }, (_, n) => (n === 0 ? "밤 12시(0시)" : n === 12 ? "낮 12시" : `${n < 12 ? "오전" : "오후"} ${n % 12}시`));
 
 export const TD: TuDien = {
@@ -26,14 +22,12 @@ export const TD: TuDien = {
         tb_nhan: "페이지 바로가기", tb_tieu_de: "바로가기", tb_mo_rong: "사이드바 펼치기", tb_thu_gon: "사이드바 접기", tb_mo_nhom: "{x} 펼치기", vi_ten: "", vi_so_du: "{x}", vi_mien_phi: "", vi_nap: "", vi_xem: "",
       },
       ben: [
-        { ma: "cong_cu", ten: "무료로 보기", en: "", muc: [{ ma: "saju", duong: SAJU, ten: "사주 보기", en: "", icon: "lop" }, { ma: "tu_vi", duong: Z, ten: "자미두수", en: "", icon: "quy_dao" }, { ma: "nam_toi", duong: N, ten: "신년운세", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "타로", en: "", icon: "bai" }, { ma: "phong_thuy", duong: P, ten: "집 풍수", en: "", icon: "nha" }, { ma: "nhan_tuong", duong: G, ten: "관상", en: "", icon: "mat" }, { ma: "chi_tay", duong: H, ten: "손금", en: "", icon: "tay" }, { ma: "than_so", duong: S, ten: "수비학", en: "", icon: "so" }, { ma: "kinh_dich", duong: I, ten: "주역점", en: "", icon: "lua" }, { ma: "ngay_tot", duong: L, ten: "택일·만세력", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "기문둔갑", en: "", icon: "la_ban" }] },
+        { ma: "cong_cu", ten: "무료로 보기", en: "", muc: [{ ma: "saju", duong: SAJU, ten: "사주 보기", en: "", icon: "lop" }, { ma: "tu_vi", duong: Z, ten: "자미두수", en: "", icon: "quy_dao" }, { ma: "nam_toi", duong: N, ten: "신년운세", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "타로", en: "", icon: "bai" }, { ma: "phong_thuy", duong: P, ten: "집 풍수", en: "", icon: "nha" }, { ma: "nhan_tuong", duong: G, ten: "관상", en: "", icon: "mat" }, { ma: "chi_tay", duong: H, ten: "손금", en: "", icon: "tay" }, { ma: "than_so", duong: S, ten: "수비학", en: "", icon: "so" }, { ma: "chiem_tinh", duong: C, ten: "서양 점성술", en: "", icon: "lap_lanh" }, { ma: "kinh_dich", duong: I, ten: "주역점", en: "", icon: "lua" }, { ma: "ngay_tot", duong: L, ten: "택일·만세력", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "기문둔갑", en: "", icon: "la_ban" }] },
         { ma: "kien_thuc", ten: "사주 읽는 법", en: "", muc: [{ ma: "nhat_chu", duong: NC, ten: CUM_KO.nhat_chu.ten, en: "", icon: "mat_troi" }, { ma: "thap_than", duong: TT, ten: CUM_KO.thap_than.ten, en: "", icon: "can" }] },
-        { ma: "tieng_anh", ten: "영어로 된 도구", en: "", muc: [
-          { ma: "en_sao", duong: "/en/astrology", ten: "서양 점성술", en: "", icon: "lap_lanh" }] },
       ],
       dem: { thap_than: 10, nhat_chu: 10 },
       thanh: [{ tru: SAJU, ma: "battu", ten: "사주", en: "", muc: [{ ma: "cong_cu", duong: SAJU, nhan: "내 사주", en: "" }, { ma: "nhat_chu", duong: NC, nhan: "일간", dem: "nhat_chu", en: "" }, { ma: "thap_than", duong: TT, nhan: "십성", dem: "thap_than", en: "" }] }],
-      duong: { "/": GOC_KO, "/bat-tu": SAJU, "/tu-vi": Z, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/kinh-dich": I, "/phong-thuy": P, "/nhan-tuong": G, "/chi-tay": H, "/than-so": S, "/chinh-sach-rieng-tu": `${GOC_KO}/privacy`, "/gioi-thieu": `${GOC_KO}/about` },
+      duong: { "/": GOC_KO, "/bat-tu": SAJU, "/tu-vi": Z, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/kinh-dich": I, "/phong-thuy": P, "/nhan-tuong": G, "/chi-tay": H, "/than-so": S, "/chiem-tinh": C, "/chinh-sach-rieng-tu": `${GOC_KO}/privacy`, "/gioi-thieu": `${GOC_KO}/about` },
       phu: {},
     },
     menu: [
@@ -42,7 +36,7 @@ export const TD: TuDien = {
       { href: N, ten: "신년운세", bieu_tuong: "la_ban", di_dong: true, con: [] },
       { href: T, ten: "타로", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: T, ten: "무료 타로", mo_ta: "질문에 맞춰 읽는 78장 카드" }, { href: I, ten: "주역점", mo_ta: "동전 세 개로 뽑는 64괘" }] },
       { href: L, ten: "택일", bieu_tuong: "lich", di_dong: true, con: [{ href: L, ten: "택일·만세력", mo_ta: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { href: K, ten: "기문둔갑", mo_ta: "지금 좋은 방향, 오늘 일에 맞는 시간" }, { href: P, ten: "집 풍수", mo_ta: "현관 방향을 재고 침대, 책상, 주방 자리 보기" }] },
-      { href: "/en", ten: "다른 도구", bieu_tuong: "la_ban", di_dong: false, con: EN.map(([href, ten, mo_ta]) => ({ href, ten: `${ten}(영어)`, mo_ta })) },
+      { href: G, ten: "다른 도구", bieu_tuong: "la_ban", di_dong: false, con: [{ href: G, ten: "관상", mo_ta: "거울을 보며 읽는 얼굴 부위와 올해의 자리" }, { href: H, ten: "손금", mo_ta: "닮은 무늬를 골라 읽는 동양과 서양 손금" }, { href: S, ten: "수비학", mo_ta: "생일과 이름으로 구하는 나의 숫자" }, { href: C, ten: "서양 점성술", mo_ta: "출생 차트와 앞으로 열두 달의 흐름" }] },
       { href: `${GOC_KO}/about`, ten: "소개", bieu_tuong: "nguoi", di_dong: false, con: [] },
     ],
     tab: [
@@ -55,9 +49,8 @@ export const TD: TuDien = {
       mienTru: "고전과 참고 도서를 바탕으로 정리한 글이에요. 나를 돌아보고 전통문화를 이해하기 위한 것으로 예언이 아니며, 의사, 상담사, 변호사, 재무 전문가의 조언을 대신하지 않아요. Hieuban 편집부.",
       ungHo: "후원하기(영어 페이지)",
       cot: [
-        { ten: "무료로 보기", ds: [[SAJU, "무료 사주 보기"], [Z, "자미두수 명반 보기"], [N, "신년운세"], [T, "무료 타로"], [I, "무료 주역점"], [G, "무료 관상 보기"], [H, "무료 손금 보기"], [S, "무료 수비학"], [P, "무료 집 풍수"], [L, "택일·오늘의 일진"], [K, "기문둔갑"]] },
+        { ten: "무료로 보기", ds: [[SAJU, "무료 사주 보기"], [Z, "자미두수 명반 보기"], [N, "신년운세"], [T, "무료 타로"], [I, "무료 주역점"], [G, "무료 관상 보기"], [H, "무료 손금 보기"], [S, "무료 수비학"], [C, "무료 출생 차트"], [P, "무료 집 풍수"], [L, "택일·오늘의 일진"], [K, "기문둔갑"]] },
         { ten: "사주 읽는 법", ds: [[NC, CUM_KO.nhat_chu.ten], [TT, CUM_KO.thap_than.ten]] },
-        { ten: "영어로 된 도구", ds: EN.map(([h, t]) => [h, t]) },
         { ten: "안내", ds: [[`${GOC_KO}/about`, "소개와 계산 방법"], [`${GOC_KO}/privacy`, "개인정보 안내"], ["/en", "English"], ["/", "Tiếng Việt"]] },
       ],
     },
@@ -220,6 +213,21 @@ export const TD: TuDien = {
       { hoi: "수비학은 잘 맞나요?", dap: "과학으로 증명된 방법은 아니에요. 스스로를 돌아보는 질문지처럼 써 보세요. 맞는 말과 아닌 말은 직접 고르실 수 있어요." },
     ],
   },
+  chiemTinh: {
+    duong: C, ten: "서양 점성술", dichVu: "무료 출생 차트", tieuDe: "무료 출생 차트: 태양·달 별자리와 상승궁 보기", moTa: "생년월일과 태어난 시각, 태어난 곳으로 네이탈 차트를 무료로 만들어 보세요. 태양과 달 별자리, 상승궁, 12하우스, 행성 사이의 각도, 앞으로 열두 달의 흐름까지 쉬운 말로 읽어 드려요.",
+    nhanTren: "서양 점성술 · 무료", h1: "무료 출생 차트: 태어난 순간의 하늘은 어땠을까요?", loiDan: "생년월일만 넣어도 태어난 날 행성이 어느 별자리에 있었는지 볼 수 있어요. 태어난 시각과 장소까지 넣으면 상승궁과 12하우스도 나와요.",
+    traLoi: "출생 차트(네이탈 차트)는 태어난 순간 태양과 달, 행성이 열두 별자리 어디에 있었는지 그린 그림이에요. 태양 별자리는 내가 나아가려는 방향, 달 별자리는 마음이 편해지는 데 필요한 것, 상승궁은 처음 만난 사람에게 보이는 내 모습을 말해요. 상승궁과 12하우스를 보려면 태어난 시각과 장소가 필요하고, 시각을 몰라도 행성의 별자리는 볼 수 있어요.", altHinh: "열두 별자리 고리 안에 행성이 놓인 출생 차트 그림",
+    gioiThieu: { nho: "이곳의 점성술", lon: "여기서는 출생 차트를 이렇게 읽어요", doan: ["생년월일은 양력으로 넣고, 태어난 곳의 시간대에 맞춰 행성의 실제 위치를 계산해요. 태어난 시각을 모르면 상승궁과 하우스를 짐작해서 채우지 않아요. 달이 그날 별자리를 옮겨 갔다면 확실하지 않다고 그대로 알려 드려요.", "원하면 사주, 자미두수와 나란히 놓고 볼 수 있어요. 서로 다른 체계라서 불, 흙, 공기, 물을 오행으로 바꾸거나 점수로 합치지 않아요. 앞으로의 흐름은 일정을 짤 때 참고하는 내용이고, 정해진 운명을 말하지 않아요."],
+      buoc: [["출생 정보 넣기.", "양력 생년월일과 태어난 곳을 넣어요. 시각은 출생증명서를 보거나 부모님께 여쭤보면 좋아요."], ["세 가지 먼저 읽기.", "태양 별자리, 달 별자리, 상승궁부터 보면 큰 그림이 잡혀요."], ["생활에 대어 보기.", "돈, 일, 사랑, 가족, 공부, 건강 가운데 궁금한 영역을 열어 좋은 점과 살필 점을 읽어요."], ["열두 달 살피기.", "넓혀 가기 좋은 달과 속도를 늦출 달을 보고, 이번 주에 해 볼 일 하나를 골라요."]] },
+    hoi: [
+      { hoi: "태어난 시각을 몰라도 출생 차트를 볼 수 있나요?", dap: "네. 태양과 행성이 어느 별자리에 있는지는 생년월일만으로도 볼 수 있어요. 다만 상승궁과 12하우스는 시각이 있어야 나와요. 달은 빨리 움직여서 하루 사이에 별자리를 옮기기도 하는데, 그런 날에 태어났다면 따로 알려 드려요." },
+      { hoi: "태양 별자리와 상승궁은 어떻게 다른가요?", dap: "태양 별자리는 흔히 말하는 ‘내 별자리’예요. 생일로 정해지고, 내가 나아가려는 방향을 말해요. 상승궁은 태어난 순간 동쪽 지평선에 떠오르던 별자리예요. 낯선 자리에 들어설 때의 태도와 첫인상을 말해요. 생일이 같아도 태어난 시각이나 장소가 다르면 상승궁이 다를 수 있어요." },
+      { hoi: "별자리가 바뀌는 날에 태어났는데 제 별자리는 뭔가요?", dap: "태양이 다음 별자리로 넘어가는 시각은 해마다 조금씩 달라요. 그래서 날짜만 적힌 표로는 헷갈릴 수 있어요. 태어난 시각과 장소를 넣으면 그 순간 태양이 있던 자리를 계산해서 어느 별자리인지 보여 드려요." },
+      { hoi: "토성 회귀는 무엇인가요?", dap: "토성이 하늘을 한 바퀴 돌아 내가 태어났을 때의 자리로 돌아오는 때예요. 한 바퀴에 약 29년 반이 걸려서 보통 28~30세, 57~60세 무렵에 와요. 점성술에서는 책임과 약속을 다시 점검하는 때로 읽어요. 나쁜 일이 생긴다는 뜻은 아니에요." },
+      { hoi: "출생 차트로 궁합도 볼 수 있나요?", dap: "네. 두 사람의 차트를 겹쳐 서로 잘 통하는 곳과 이야기로 맞춰 가야 할 곳을 보여 드려요. 두 차트의 가운데 지점으로 만든 차트도 함께 볼 수 있어요. 점수는 매기지 않아요. 상대의 동의를 먼저 받아 주세요. 상대의 생년월일은 저장하지 않아요." },
+      { hoi: "서양 점성술과 사주는 무엇이 다른가요?", dap: "서양 점성술은 태어난 순간 행성이 있던 자리를, 사주는 태어난 해, 달, 날, 시의 간지 여덟 글자를 읽어요. 점성술의 불, 흙, 공기, 물도 오행과는 다른 개념이에요. 그래서 하나로 바꾸지 않고 나란히 놓아, 어디가 같고 어디가 다른지 직접 견주어 볼 수 있어요." },
+    ],
+  },
   phongThuy: {
     duong: P, ten: "집 풍수", dichVu: "무료 집 풍수", tieuDe: "무료 집 풍수: 우리 집 방향, 나와 맞을까?", moTa: "태어난 해를 넣고 휴대폰으로 집이 바라보는 방향을 재 보세요. 나에게 맞는 네 방향, 침대와 책상과 주방 자리, 올해 조용히 둘 쪽을 쉬운 말로 알려 드려요. 물건을 사라고 권하지 않아요.",
     nhanTren: "팔택 · 현공비성 · 무료", h1: "무료 집 풍수: 우리 집은 나와 잘 맞을까요?", loiDan: "지금 사는 집도, 계약하려는 집도 좋아요. 태어난 해와 집이 바라보는 방향만 있으면 나에게 맞는 방향을 먼저 알려 드리고, 방마다 무엇부터 바꿔 보면 좋은지 이어서 알려 드려요.",
@@ -278,8 +286,8 @@ export const TD: TuDien = {
       hang: [["사주 계산", "정해진 규칙으로 계산해서 같은 정보에는 늘 같은 결과가 나와요", "짐작으로 답해서 물을 때마다 다를 수 있어요", 1], ["시각 보정", "시간대, 서머타임, 경도를 반영하고 몇 분 옮겼는지 알려 드려요", "먼저 묻지 않는 경우가 많아요", 1], ["풀이의 근거", "모든 풀이를 미리 써 두고, 고전을 인용하면 책 이름을 밝혀요", "어느 책에서 나온 말인지 알기 어려워요", 0],
         ["방법이 갈릴 때", "오행을 채우는 두 가지 방법을 나란히 보여 드려요", "답 하나만 주고 다른 방법은 말하지 않아요", 0], ["말하는 방식", "장점, 주의할 점, 해 볼 만한 일을 함께 적고 겁주지 않아요", "묻는 말에 따라 좋은 말만 하기도 해요", 1], ["내 정보", "이름도 계정도 필요 없고, 계산이 끝나면 남기지 않아요", "대화가 저장될 수 있어요", 1]],
       ket: "솔직히 말하면 글을 쓰고 다듬을 때 저희도 AI의 도움을 받아요. 하지만 계산과 규칙은 정해진 프로그램이 맡고, AI가 즉석에서 지어내지 않아요.", chuGiai: "사주를 볼 때 Hieuban과 일반 AI 챗봇의 차이", co: "있음", khong: "없음", tuy: "그때그때 다름" },
-    mon: { nho: "무료 도구", lon: "사주부터 타로까지 한국어로", moTa: "아래 열한 가지는 처음부터 끝까지 한국어로 볼 수 있어요. 다른 도구는 아직 영어 화면이지만 똑같이 무료예요.", nhanEn: "영어",
-      the: [{ kieu: "bat-tu", href: SAJU, ten: "사주", mo: "사주 원국, 오행, 십성, 대운" }, { kieu: "tu-vi", href: Z, ten: "자미두수", mo: "열두 궁으로 보는 명반과 대한" }, { kieu: "nam", href: N, ten: "신년운세", mo: "열두 달 가운데 힘쓸 달과 쉴 달" }, { kieu: "tarot", href: T, ten: "타로", mo: "질문에 맞춰 읽는 78장 카드" }, { kieu: "nhan-tuong", href: G, ten: "관상", mo: "거울을 보며 읽는 얼굴 부위와 올해의 자리" }, { kieu: "chi-tay", href: H, ten: "손금", mo: "닮은 무늬를 골라 읽는 동양과 서양 손금" }, { kieu: "than-so", href: S, ten: "수비학", mo: "생일과 이름으로 구하는 나의 숫자" }, { kieu: "kinh-dich", href: I, ten: "주역점", mo: "동전 세 개로 뽑는 64괘" }, { kieu: "lich", href: L, ten: "택일·일진", mo: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { kieu: "ky-mon", href: K, ten: "기문둔갑", mo: "지금 좋은 방향, 오늘 일에 맞는 시간" }, { kieu: "phong-thuy", href: P, ten: "집 풍수", mo: "우리 집 방향과 방 배치, 나와 맞는지" }, ...EN.slice(0, 1).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
+    mon: { nho: "무료 도구", lon: "사주부터 타로까지 한국어로", moTa: "아래 열두 가지는 처음부터 끝까지 한국어로 볼 수 있고, 모두 무료예요.", nhanEn: "영어",
+      the: [{ kieu: "bat-tu", href: SAJU, ten: "사주", mo: "사주 원국, 오행, 십성, 대운" }, { kieu: "tu-vi", href: Z, ten: "자미두수", mo: "열두 궁으로 보는 명반과 대한" }, { kieu: "nam", href: N, ten: "신년운세", mo: "열두 달 가운데 힘쓸 달과 쉴 달" }, { kieu: "tarot", href: T, ten: "타로", mo: "질문에 맞춰 읽는 78장 카드" }, { kieu: "nhan-tuong", href: G, ten: "관상", mo: "거울을 보며 읽는 얼굴 부위와 올해의 자리" }, { kieu: "chi-tay", href: H, ten: "손금", mo: "닮은 무늬를 골라 읽는 동양과 서양 손금" }, { kieu: "than-so", href: S, ten: "수비학", mo: "생일과 이름으로 구하는 나의 숫자" }, { kieu: "chiem-tinh", href: C, ten: "서양 점성술", mo: "내가 태어난 순간의 하늘 읽기" }, { kieu: "kinh-dich", href: I, ten: "주역점", mo: "동전 세 개로 뽑는 64괘" }, { kieu: "lich", href: L, ten: "택일·일진", mo: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { kieu: "ky-mon", href: K, ten: "기문둔갑", mo: "지금 좋은 방향, 오늘 일에 맞는 시간" }, { kieu: "phong-thuy", href: P, ten: "집 풍수", mo: "우리 집 방향과 방 배치, 나와 맞는지" }] },
     cum: { nho: "사주 읽는 법", lon: "사주에 나오는 말부터 알아볼까요?", moTa: "풀이를 읽다가 모르는 말이 나오면 여기서 찾아보세요. 모든 글은 결론부터 알려 드려요." },
     cachLam: { nho: "만드는 방법", lon: "풀이는 이렇게 만들어져요", buoc: [["계산.", "같은 프로그램으로 계산해서 같은 정보에는 늘 같은 결과가 나와요. 과정도 모두 보여 드려요."], ["풀이 찾기.", "일간과 십성마다 미리 써 둔 풀이가 있고, 고전을 인용한 곳에는 책 이름을 적었어요."], ["엮기.", "어떤 문단을 어떤 순서로 보여 줄지는 정해진 규칙에 따라요."], ["확인은 직접.", "장점과 주의할 점을 함께 적어요. 나와 맞는지는 나만 알 수 있어요."]] },
     hoiNho: "자주 묻는 질문", hoiLon: "시작하기 전에",

@@ -5,6 +5,7 @@
  * chờ an sao Tử vi). Chỉ VẼ: mức Tử vi · Bát tự (đã chấm) cạnh mức bản đồ sao (engine đếm dấu hiệu), quan hệ cùng thấy /
  * lệch, các dấu hiệu, và lời điểm sáng · nên để ý · việc nên làm của KB. Không điểm số, không gộp mức.
  */
+import { D, maHien } from "@/components/khung/cau";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
@@ -53,7 +54,7 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
     void _a;
     fetch(urlTheoNgonNgu("/api/chiem-tinh/cau-noi"), {
       method: "POST",
-      headers: { "content-type": "application/json", ...(en ? { "x-ngon-ngu": "en" } : {}) },
+      headers: { "content-type": "application/json", ...(en ? { "x-ngon-ngu": maHien() } : {}) },
       body: JSON.stringify(gui),
       signal: ac.signal,
     })
@@ -68,8 +69,8 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
   }, [than, en]);
 
   if (!than) return null;
-  if (loi) return <p className="text-sm text-fg-muted">{en ? "Could not load the comparison right now." : "Chưa tải được phần đối chiếu lúc này."}</p>;
-  if (!kq) return <p className="text-sm text-fg-muted" aria-live="polite">{en ? "Comparing the Eastern and Western charts…" : "Đang đối chiếu lá số phương Đông với bản đồ sao…"}</p>;
+  if (loi) return <p className="text-sm text-fg-muted">{en ? D("Could not load the comparison right now.") : "Chưa tải được phần đối chiếu lúc này."}</p>;
+  if (!kq) return <p className="text-sm text-fg-muted" aria-live="polite">{en ? D("Comparing the Eastern and Western charts…") : "Đang đối chiếu lá số phương Đông với bản đồ sao…"}</p>;
   if (kq.chuyen_huong_tuoi || !kq.truc) return null;
 
   return (
@@ -92,7 +93,7 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
                 </div>
                 {t.quan_he !== "mot_phia" && (
                   <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", cung ? "bg-jade/15 text-jade" : "bg-gold/15 text-gold")}>
-                    {cung ? (en ? "Both sides agree" : "Hai phía cùng thấy") : (en ? "Different angles" : "Mỗi phía một mặt")}
+                    {cung ? (en ? D("Both sides agree") : "Hai phía cùng thấy") : (en ? D("Different angles") : "Mỗi phía một mặt")}
                   </span>
                 )}
               </div>
@@ -113,7 +114,7 @@ export function CauNoiDongTay({ than, en }: { than: Record<string, unknown> | nu
                     onClick={() => { setMo(dangMo ? null : t.ma); if (!dangMo) ghi("chart_interacted", { mo_dun: "chiem_tinh", kind: "cau_noi_vi_sao", muc: t.ma }); }}
                     className="inline-flex min-h-9 items-center text-sm text-gold hover:underline"
                   >
-                    {dangMo ? (en ? "Hide the chart signs" : "Ẩn dấu hiệu trên bản đồ sao") : (en ? "Why the birth chart says this" : "Vì sao bản đồ sao nói vậy")}
+                    {dangMo ? (en ? D("Hide the chart signs") : "Ẩn dấu hiệu trên bản đồ sao") : (en ? D("Why the birth chart says this") : "Vì sao bản đồ sao nói vậy")}
                   </button>
                   {dangMo && (
                     <ul className="mt-1 space-y-1 text-sm text-fg-muted">

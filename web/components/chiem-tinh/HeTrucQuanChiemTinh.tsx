@@ -4,6 +4,8 @@
 //   2. Bản đồ 4 Nguyên Tố × 3 Phẩm Chất & Bảng Phẩm Giá Cổ Điển Ptolemy (Essential Dignities)
 //   3. Đường Thời Gian Chu Kỳ Đời (Jupiter / Saturn / Uranus / Chiron Return Timeline)
 // Bất biến bảng màu: 0% sắc đỏ — chỉ dùng Gold (#E5C76B), Jade (#34D399), Moon (#7DD3FC), Amber (#FBBF24), Slate (#94A3B8).
+import { useDuong } from "@/components/khung/NgonNgu";
+import { D, maHien } from "@/components/khung/cau";
 import { HaiVe, ViecLam } from "./KhungTransit";
 import { NutLich } from "@/components/khung/NutLich";
 import { useEffect, useMemo, useState } from "react";
@@ -47,7 +49,7 @@ export interface HanhTinhPhamGia {
 }
 
 /** "2037-08-29" → "08/2037". */
-const thangNam = (iso: string) => `${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+const thangNam = (iso: string) => (["vi", "en"].includes(maHien()) ? `${iso.slice(5, 7)}/${iso.slice(0, 4)}` : `${iso.slice(0, 4)}/${iso.slice(5, 7)}`);
 
 export function khoangMoc(m: MocChuKyDoi): string {
   if (!m.tu_ngay) return String(m.nam);
@@ -58,7 +60,7 @@ export function khoangMoc(m: MocChuKyDoi): string {
 
 function soLan(m: MocChuKyDoi, en: boolean): string | null {
   if (!m.so_lan_di_qua || m.so_lan_di_qua < 2) return null;
-  return en ? `passes the point ${m.so_lan_di_qua} times (retrograde)` : `đi qua điểm này ${m.so_lan_di_qua} lần (có nghịch hành)`;
+  return en ? D("passes the point {0} times (retrograde)", m.so_lan_di_qua) : `đi qua điểm này ${m.so_lan_di_qua} lần (có nghịch hành)`;
 }
 
 export interface MocChuKyDoi {
@@ -86,16 +88,16 @@ const KY_HIEU_GOC: Record<string, { ky: string; lop: string }> = {
 };
 
 const NHAN_NGUYEN_TO: Record<string, { vi: string; en: string; mau: string; thanh: string }> = {
-  lua: { vi: "Lửa (Nhiệt huyết)", en: "Fire (Initiative)", mau: "text-gold border-gold/40 bg-gold/10", thanh: "bg-gold" },
-  dat: { vi: "Đất (Thực chất)", en: "Earth (Grounded)", mau: "text-fg border-line bg-surface-2", thanh: "bg-fg-muted" },
-  khi: { vi: "Khí (Tư duy)", en: "Air (Dialogue)", mau: "text-moon border-moon/35 bg-moon/10", thanh: "bg-moon" },
-  nuoc: { vi: "Nước (Thấu cảm)", en: "Water (Empathy)", mau: "text-jade border-jade/35 bg-jade/10", thanh: "bg-jade" },
+  lua: { vi: "Lửa (Nhiệt huyết)", get en() { return D("Fire (Initiative)"); }, mau: "text-gold border-gold/40 bg-gold/10", thanh: "bg-gold" },
+  dat: { vi: "Đất (Thực chất)", get en() { return D("Earth (Grounded)"); }, mau: "text-fg border-line bg-surface-2", thanh: "bg-fg-muted" },
+  khi: { vi: "Khí (Tư duy)", get en() { return D("Air (Dialogue)"); }, mau: "text-moon border-moon/35 bg-moon/10", thanh: "bg-moon" },
+  nuoc: { vi: "Nước (Thấu cảm)", get en() { return D("Water (Empathy)"); }, mau: "text-jade border-jade/35 bg-jade/10", thanh: "bg-jade" },
 };
 
 const NHAN_PHAM_CHAT: Record<string, { vi: string; en: string }> = {
-  thong_linh: { vi: "Thống lĩnh (Khởi xướng)", en: "Cardinal (Initiating)" },
-  kien_dinh: { vi: "Kiên định (Bền gốc)", en: "Fixed (Sustaining)" },
-  linh_hoat: { vi: "Linh hoạt (Thích ứng)", en: "Mutable (Adapting)" },
+  thong_linh: { vi: "Thống lĩnh (Khởi xướng)", get en() { return D("Cardinal (Initiating)"); } },
+  kien_dinh: { vi: "Kiên định (Bền gốc)", get en() { return D("Fixed (Sustaining)"); } },
+  linh_hoat: { vi: "Linh hoạt (Thích ứng)", get en() { return D("Mutable (Adapting)"); } },
 };
 
 const satNhat = (ds: GocChieuDayDu[]) => ds.reduce<GocChieuDayDu | null>((m, g) => (!m || g.sai_so < m.sai_so ? g : m), null);
@@ -103,9 +105,9 @@ const satNhat = (ds: GocChieuDayDu[]) => ds.reduce<GocChieuDayDu | null>((m, g) 
 const COT_NGUYEN_TO = { gridTemplateColumns: "4.25rem repeat(3, minmax(0, 1fr))" } as const;
 const TUOI_TOI_DA = 90;
 const TT_MOC = {
-  dang_dien_ra: { nhan: ["Đang diễn ra", "Active now"], mau: "rgb(var(--gold))" },
-  sap_toi: { nhan: ["Sắp tới", "Upcoming"], mau: "rgb(var(--jade))" },
-  da_qua: { nhan: ["Đã qua", "Completed"], mau: "rgb(var(--fg-muted))" },
+  dang_dien_ra: { vi: "Đang diễn ra", get en() { return D("Active now"); }, mau: "rgb(var(--gold))" },
+  sap_toi: { vi: "Sắp tới", get en() { return D("Upcoming"); }, mau: "rgb(var(--jade))" },
+  da_qua: { vi: "Đã qua", get en() { return D("Completed"); }, mau: "rgb(var(--fg-muted))" },
 } as const;
 
 /** Cung đời 0–90 tuổi: mọi mốc hồi quy trên MỘT đường (máy tính), danh sách dọc có đường nối (điện thoại). Chỉ vẽ dữ liệu engine. */
@@ -126,12 +128,12 @@ function CungDoi({
   }, [ds]);
   const pct = (t: number) => `${Math.max(0, Math.min(TUOI_TOI_DA, t)) / TUOI_TOI_DA * 100}%`;
   const tt = (m: MocChuKyDoi) => TT_MOC[m.trang_thai];
-  const nhan = (m: MocChuKyDoi) => tt(m).nhan[en ? 1 : 0];
-  const tuoiTxt = (m: MocChuKyDoi) => (en ? `age ~${m.tuoi}` : `~${m.tuoi} tuổi`);
+  const nhan = (m: MocChuKyDoi) => (en ? tt(m).en : tt(m).vi);
+  const tuoiTxt = (m: MocChuKyDoi) => (en ? D("age ~{0}", m.tuoi) : `~${m.tuoi} tuổi`);
   return (
     <div data-testid="cung-doi">
       {/* Máy tính / máy tính bảng: một đường 0–90 tuổi */}
-      <div className="relative mx-3 hidden sm:block" style={{ height: 188 }} role="group" aria-label={en ? "Life arc, age 0 to 90" : "Cung đời từ 0 đến 90 tuổi"}>
+      <div className="relative mx-3 hidden sm:block" style={{ height: 188 }} role="group" aria-label={en ? D("Life arc, age 0 to 90") : "Cung đời từ 0 đến 90 tuổi"}>
         <div className="absolute inset-x-0 h-1.5 rounded-full bg-line/70" style={{ top: 132 }} />
         {tuoiHienTai != null && (
           <div className="absolute left-0 h-1.5 rounded-full bg-gold/55" style={{ top: 132, width: pct(tuoiHienTai) }} />
@@ -161,13 +163,13 @@ function CungDoi({
           <div className="absolute -translate-x-1/2" style={{ top: 126, left: pct(tuoiHienTai) }}>
             <span className="block size-4 rounded-full border-2 border-bg bg-gold" />
             <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold text-gold" style={{ top: 44 }}>
-              {en ? `You are here · ${tuoiHienTai}` : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
+              {en ? D("You are here · {0}", tuoiHienTai) : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
             </span>
           </div>
         )}
       </div>
       {/* Điện thoại: đường dọc, mỗi mốc một dòng cao ≥ 48px */}
-      <ol className="relative ml-4 border-l-2 border-line/70 sm:hidden" aria-label={en ? "Life milestones in order" : "Các mốc đời theo thứ tự"}>
+      <ol className="relative ml-4 border-l-2 border-line/70 sm:hidden" aria-label={en ? D("Life milestones in order") : "Các mốc đời theo thứ tự"}>
         {ds.map((m, i) => {
           const sel = dangXem?.ma === m.ma; const c = tt(m).mau;
           const chen = tuoiHienTai != null && (i === 0 ? tuoiHienTai < m.tuoi : ds[i - 1]!.tuoi <= tuoiHienTai && tuoiHienTai < m.tuoi);
@@ -176,7 +178,7 @@ function CungDoi({
               {chen && (
                 <p className="mb-2 flex items-center gap-2 text-xs font-bold text-gold" style={{ marginLeft: "-1.65rem" }}>
                   <span className="size-3.5 rounded-full border-2 border-bg bg-gold" aria-hidden />
-                  {en ? `You are here · ${tuoiHienTai}` : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
+                  {en ? D("You are here · {0}", tuoiHienTai) : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
                 </p>
               )}
               <span aria-hidden className="absolute top-4 size-3 rounded-full border-2 bg-bg" style={{ left: -7, borderColor: c, background: m.trang_thai === "dang_dien_ra" ? c : undefined }} />
@@ -200,7 +202,7 @@ function CungDoi({
       {tuoiHienTai != null && ds.length > 0 && tuoiHienTai >= ds[ds.length - 1]!.tuoi && (
         <p className="mt-2 flex items-center gap-2 pl-1 text-xs font-bold text-gold sm:hidden">
           <span className="size-3.5 rounded-full border-2 border-bg bg-gold" aria-hidden />
-          {en ? `You are here · ${tuoiHienTai}` : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
+          {en ? D("You are here · {0}", tuoiHienTai) : `Bạn đang ở đây · ${tuoiHienTai} tuổi`}
         </p>
       )}
     </div>
@@ -233,6 +235,7 @@ export function HeTrucQuanChiemTinh({
   onChonHanhTinh?: (ma: string) => void;
   onChonCapGoc?: (cap: [string, string] | null) => void;
 }) {
+  const d = useDuong();
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
   const [gocDangXem, setGocDangXem] = useState<GocChieuDayDu | null>(() => satNhat(tatCaGocChieu));
@@ -252,8 +255,8 @@ export function HeTrucQuanChiemTinh({
       .filter((p) => p.ma !== "ke_do")
       .map((p) => ({ ma: p.ma, ky: p.ky_hieu, ten: p.ten }));
     if (truc) {
-      ds.push({ ma: "asc", ky: "AC", ten: en ? "Ascendant" : "Cung Mọc" });
-      ds.push({ ma: "mc", ky: "MC", ten: en ? "Midheaven" : "Thiên Đỉnh" });
+      ds.push({ ma: "asc", ky: "AC", ten: en ? D("Ascendant") : "Cung Mọc" });
+      ds.push({ ma: "mc", ky: "MC", ten: en ? D("Midheaven") : "Thiên Đỉnh" });
     }
     return ds;
   }, [hanhTinh, truc, en]);
@@ -292,10 +295,10 @@ export function HeTrucQuanChiemTinh({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold">
-                {en ? "4 Elements × 3 Modalities & Classical Dignities" : "Bốn nguyên tố, ba nhịp và cung mạnh yếu"}
+                {en ? D("4 Elements × 3 Modalities & Classical Dignities") : "Bốn nguyên tố, ba nhịp và cung mạnh yếu"}
               </p>
               <h3 className="mt-0.5 font-serif text-lg text-fg">
-                {en ? "Where your 10 planets concentrate" : "10 hành tinh tập trung ở vùng khí chất nào?"}
+                {en ? D("Where your 10 planets concentrate") : "10 hành tinh tập trung ở vùng khí chất nào?"}
               </h3>
             </div>
             {phanBoPhamChat && (
@@ -339,7 +342,7 @@ export function HeTrucQuanChiemTinh({
             <div className="grid gap-1.5 text-xs font-semibold uppercase tracking-wider text-fg-faint" style={COT_NGUYEN_TO}>
               <span />
               {(["thong_linh", "kien_dinh", "linh_hoat"] as const).map((pc) => (
-                <span key={pc} className="min-w-0 px-1">{(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).split(" (")[0]}<span className="hidden sm:inline"> {(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).replace(/^[^(]*/, "")}</span></span>
+                <span key={pc} className="min-w-0 px-1">{(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).split(/\s*[(（]/)[0]}<span className="hidden sm:inline"> {(en ? NHAN_PHAM_CHAT[pc]!.en : NHAN_PHAM_CHAT[pc]!.vi).replace(/^[^(（]*/, "")}</span></span>
               ))}
             </div>
             {maTranNguyenTo.map((hang, idx) => {
@@ -349,12 +352,12 @@ export function HeTrucQuanChiemTinh({
               return (
                 <div key={idx} className="grid items-stretch gap-1.5" style={COT_NGUYEN_TO}>
                   <div className="flex flex-col justify-center">
-                    <span className={cn("text-sm font-semibold", meta.mau.split(" ")[0])}>{(en ? meta.en : meta.vi).split(" (")[0]}</span>
+                    <span className={cn("text-sm font-semibold", meta.mau.split(" ")[0])}>{(en ? meta.en : meta.vi).split(/\s*[(（]/)[0]}</span>
                     <span className="text-xs text-fg-muted">{tong}/10</span>
                   </div>
                   {hang.map((o) => (
                     <div key={o.cung_ma} className="flex flex-col gap-1 rounded-xl border border-line/60 bg-bg/45 p-1.5" style={{ minHeight: "3.25rem" }}>
-                      <span className="truncate text-xs text-fg-muted"><span className="text-gold" aria-hidden>{o.cung_ky_hieu}</span> {o.cung_ten}</span>
+                      <span className="text-xs text-fg-muted max-sm:break-words sm:truncate"><span className="text-gold" aria-hidden>{o.cung_ky_hieu}</span> {o.cung_ten}</span>
                       <span className="flex flex-wrap gap-1">
                         {o.hanh_tinh.map((p) => (
                           <button
@@ -380,7 +383,7 @@ export function HeTrucQuanChiemTinh({
           {dsPhamGia.length > 0 && (
             <div className="space-y-2 border-t border-line/50 pt-3">
               <p className="text-sm font-semibold text-fg">
-                {en ? "Classical Essential Dignities (7 Traditional Bodies)" : "Hành tinh nào đang ở cung mạnh, cung yếu"}
+                {en ? D("Classical Essential Dignities (7 Traditional Bodies)") : "Hành tinh nào đang ở cung mạnh, cung yếu"}
               </p>
               <ul className="divide-y divide-line/50 rounded-xl border border-line/60" data-testid="thang-pham-gia">
                 {dsPhamGia.map((p) => {
@@ -417,7 +420,7 @@ export function HeTrucQuanChiemTinh({
               </ul>
               {nguonPhamGia && (
                 <details className="text-xs text-fg-faint">
-                  <summary className="cursor-pointer">{en ? "Why we say this" : "Vì sao nói vậy"}</summary>
+                  <summary className="cursor-pointer">{en ? D("Why we say this") : "Vì sao nói vậy"}</summary>
                   <p className="mt-1">{nguonPhamGia}</p>
                 </details>
               )}
@@ -435,14 +438,13 @@ export function HeTrucQuanChiemTinh({
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-jade">
-              {en ? "Interactive Aspect Grid" : "Góc chiếu giữa các hành tinh"}
+              {en ? D("Interactive Aspect Grid") : "Góc chiếu giữa các hành tinh"}
             </p>
             <h3 className="mt-0.5 font-serif text-lg text-fg">
-              {en ? "The tightest aspects in your chart" : "Những góc chiếu sát nhất trong bản đồ của bạn"}
+              {en ? D("The tightest aspects in your chart") : "Những góc chiếu sát nhất trong bản đồ của bạn"}
             </h3>
             <p className="mt-1 text-sm text-fg-muted">
-              {en ? "The closer two points are to the exact angle, the more clearly they act on each other. Tap one to read it."
-                : "Hai điểm càng sát đúng góc thì càng tác động lên nhau rõ. Chạm một dòng để đọc."}
+              {en ? D("The closer two points are to the exact angle, the more clearly they act on each other. Tap one to read it.") : "Hai điểm càng sát đúng góc thì càng tác động lên nhau rõ. Chạm một dòng để đọc."}
             </p>
           </div>
 
@@ -465,7 +467,7 @@ export function HeTrucQuanChiemTinh({
 
           <details className="group" data-testid="luoi-goc-chieu">
             <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-gold">
-              {en ? "Show the full aspect grid" : "Xem cả lưới góc chiếu"}
+              {en ? D("Show the full aspect grid") : "Xem cả lưới góc chiếu"}
             </summary>
           <div className="mt-3 overflow-x-auto pb-1">
             <table className="border-collapse text-center text-xs">
@@ -504,7 +506,7 @@ export function HeTrucQuanChiemTinh({
                             type="button"
                             onClick={() => chonO(g)}
                             title={`${g.ten_diem_1} ${g.ten_loai} ${g.ten_diem_2} (${g.sai_so}°)`}
-                            aria-label={`${g.ten_diem_1} ${g.ten_loai} ${g.ten_diem_2}, ${en ? "orb" : "lệch"} ${g.sai_so}°`}
+                            aria-label={`${g.ten_diem_1} ${g.ten_loai} ${g.ten_diem_2}, ${en ? D("orb") : "lệch"} ${g.sai_so}°`}
                             className={cn(
                               "flex size-full flex-col items-center justify-center rounded border text-sm font-semibold leading-none motion-safe:transition-transform hover:scale-105",
                               kh.lop,
@@ -534,13 +536,13 @@ export function HeTrucQuanChiemTinh({
                 </p>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="rounded-full border border-line px-2 py-0.5 text-fg-muted">
-                    {en ? `orb ${gocDangXem.sai_so}°` : `lệch ${String(gocDangXem.sai_so).replace(".", ",")}°`}
+                    {en ? D("orb {0}°", gocDangXem.sai_so) : `lệch ${String(gocDangXem.sai_so).replace(".", ",")}°`}
                   </span>
                   {typeof gocDangXem.dang_hoi_vao === "boolean" && (
                     <span className="rounded-full border border-jade/40 bg-jade/10 px-2 py-0.5 text-jade">
                       {gocDangXem.dang_hoi_vao
-                        ? (en ? "Applying" : "Đang hội vào")
-                        : (en ? "Separating" : "Đang tách ra")}
+                        ? (en ? D("Applying") : "Đang hội vào")
+                        : (en ? D("Separating") : "Đang tách ra")}
                     </span>
                   )}
                 </div>
@@ -564,10 +566,10 @@ export function HeTrucQuanChiemTinh({
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-moon">
-              {en ? "Planetary Life-Cycle Milestones (1926–2049)" : "Đường thời gian Cột mốc Chu kỳ Hành tinh"}
+              {en ? D("Planetary Life-Cycle Milestones (1926–2049)") : "Đường thời gian Cột mốc Chu kỳ Hành tinh"}
             </p>
             <h3 className="mt-0.5 font-serif text-lg text-fg">
-              {en ? "Major Jupiter, Saturn, Uranus & Chiron thresholds across your timeline" : "Các ngưỡng hồi quy Mộc tinh, Thổ tinh, Thiên Vương & Chiron theo năm"}
+              {en ? D("Major Jupiter, Saturn, Uranus & Chiron thresholds across your timeline") : "Các ngưỡng hồi quy Mộc tinh, Thổ tinh, Thiên Vương & Chiron theo năm"}
             </h3>
           </div>
 
@@ -576,12 +578,12 @@ export function HeTrucQuanChiemTinh({
           {mocDangXem && (
             <div className="rounded-xl border border-moon/35 bg-moon/5 p-3.5 text-sm">
               <p className="font-semibold text-fg">
-                {mocDangXem.ky_hieu} {mocDangXem.ten} · {khoangMoc(mocDangXem)} ({en ? `from age ${mocDangXem.tuoi}` : `từ ${mocDangXem.tuoi} tuổi`})
+                {mocDangXem.ky_hieu} {mocDangXem.ten} · {khoangMoc(mocDangXem)} ({en ? D("from age {0}", mocDangXem.tuoi) : `từ ${mocDangXem.tuoi} tuổi`})
               </p>
               {soLan(mocDangXem, en) && <p className="mt-0.5 text-xs text-fg-muted">{soLan(mocDangXem, en)}</p>}
               {mocDangXem.cat_pham_vi && (
                 <p className="mt-0.5 text-xs text-gold">
-                  {en ? "Part of this window lies beyond 2049, outside the calculation range — there may be later passes." : "Một phần khoảng này nằm sau năm 2049, ngoài phạm vi lịch tính — có thể còn lần đi qua sau đó."}
+                  {en ? D("Part of this window lies beyond 2049, outside the calculation range — there may be later passes.") : "Một phần khoảng này nằm sau năm 2049, ngoài phạm vi lịch tính — có thể còn lần đi qua sau đó."}
                 </p>
               )}
               <p className="mt-1 leading-relaxed text-fg-muted">{mocDangXem.y_nghia}</p>
@@ -591,8 +593,8 @@ export function HeTrucQuanChiemTinh({
                   nhan={`${mocDangXem.ten} bắt đầu (bản đồ sao)`} duong="/chiem-tinh" />
               )}
               {en && mocDangXem.trang_thai === "sap_toi" && mocDangXem.tu_ngay && /^\d{4}-\d{2}-\d{2}$/.test(mocDangXem.tu_ngay) && (
-                <NutLich className="mt-2" moDun="chiem_tinh" duong="/en/astrology"
-                  moc={[{ ma: `ct-${mocDangXem.ma}-${mocDangXem.tu_ngay}`, tu: mocDangXem.tu_ngay, ten: `${mocDangXem.ten} begins`, loi: mocDangXem.y_nghia }]} />
+                <NutLich className="mt-2" moDun="chiem_tinh" duong={d("/chiem-tinh")}
+                  moc={[{ ma: `ct-${mocDangXem.ma}-${mocDangXem.tu_ngay}`, tu: mocDangXem.tu_ngay, ten: D("{0} begins", mocDangXem.ten), loi: mocDangXem.y_nghia }]} />
               )}
             </div>
           )}

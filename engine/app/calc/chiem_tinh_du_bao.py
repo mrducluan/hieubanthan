@@ -211,7 +211,7 @@ def cham_dinh(natal: dict, ngay_xem: dt.date, them: tuple[str, ...] = (), so_nga
             for goc, loai in ds_goc:
                 if ma_diem == ma_ht and goc == 0.0:
                     continue
-                dich = {(lon_goc + goc) % 360.0, (lon_goc - goc) % 360.0}
+                dich = {round((lon_goc + goc) % 360.0, 6), round((lon_goc - goc) % 360.0, 6)}      # 0° / 180°: hai phía là MỘT điểm (không làm tròn thì sai số số thực đếm hai lần)
                 lan: list[dt.datetime] = []
                 for lon_dich in dich:
                     lan.extend(ctt.lan_di_qua(ma_ht, lon_dich, tu, den))
@@ -234,7 +234,6 @@ def cham_dinh(natal: dict, ngay_xem: dt.date, them: tuple[str, ...] = (), so_nga
 # mỗi tháng một bộ dữ kiện riêng: hành tinh nhanh đi qua nhà gốc, trăng mới / trăng tròn, và năm hạn chia tháng.
 
 HANH_TINH_NHANH = ("mat_troi", "thuy_tinh", "kim_tinh", "hoa_tinh")
-_GIO_VN = dt.timedelta(hours=7)      # ngày của trăng mới / trăng tròn ghi theo giờ Việt Nam (khớp mùng 1 âm lịch Việt)
 
 
 def _cuoi_thang(d: dt.date) -> dt.date:
@@ -276,13 +275,14 @@ def _lech_trang(t: dt.datetime) -> float:
     return (mn - ms) % 360.0
 
 
-def tuan_trang(ngay_xem: dt.date, so_thang: int = 12) -> list[dict]:
+def tuan_trang(ngay_xem: dt.date, so_thang: int = 12, gio_lech: float = 7.0) -> list[dict]:
     """Mọi lần trăng mới (Mặt Trăng trùng Mặt Trời) và trăng tròn (đối Mặt Trời) trong `so_thang` tháng dương lịch kể từ
-    tháng của `ngay_xem` — thời điểm thật (chia đôi tới < 1 phút). `ngay`, `thang` theo giờ Việt Nam."""
+    tháng của `ngay_xem` — thời điểm thật (chia đôi tới < 1 phút). `ngay`, `thang` theo múi giờ `gio_lech` (mặc định giờ Việt Nam)."""
+    lech = dt.timedelta(hours=gio_lech)
     ds_thang = _thang_dau(ngay_xem, so_thang)
-    tu = dt.datetime(ds_thang[0].year, ds_thang[0].month, 1) - _GIO_VN
+    tu = dt.datetime(ds_thang[0].year, ds_thang[0].month, 1) - lech
     c = _cuoi_thang(ds_thang[-1])
-    den = dt.datetime(c.year, c.month, c.day) + dt.timedelta(days=1) - _GIO_VN
+    den = dt.datetime(c.year, c.month, c.day) + dt.timedelta(days=1) - lech
     ra: list[dict] = []
     t0, e0 = tu, _lech_trang(tu)
     while t0 < den:
@@ -301,7 +301,7 @@ def tuan_trang(ngay_xem: dt.date, so_thang: int = 12) -> list[dict]:
                     b = m
             tm = (a + (b - a) / 2).replace(microsecond=0)
             lon, _ = ctl.vi_tri_hanh_tinh("mat_trang", tm)
-            ng_vn = (tm + _GIO_VN).date()
+            ng_vn = (tm + lech).date()
             ra.append({
                 "loai": loai,
                 "thoi_diem_utc": tm.isoformat(),

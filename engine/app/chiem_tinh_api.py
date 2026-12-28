@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app import ngon_ngu
 from app.calc.chiem_tinh_natal import LoiNoiSinh
 from app.config import ENGINE_VERSION
+from app.kb.loi import cau
 from app.luangiai import chiem_tinh as ct, chiem_tinh_du_bao as ctdb
 
 router = APIRouter(prefix="/v1/chiem-tinh", tags=["chiem-tinh"])
@@ -34,11 +35,11 @@ _LOI_NOI_SINH = {
 
 def _loi_noi_sinh(e: LoiNoiSinh) -> HTTPException:
     vi, en = _LOI_NOI_SINH.get(e.ma, _LOI_NOI_SINH["khong_ro_noi_sinh"])
-    return HTTPException(422, detail=vi if ngon_ngu.la_viet() else en)
+    return HTTPException(422, detail=vi if ngon_ngu.la_viet() else cau(en))
 
 
 def _loi_nn(vi: str, en: str) -> HTTPException:
-    return HTTPException(422, detail=vi if ngon_ngu.la_viet() else en)
+    return HTTPException(422, detail=vi if ngon_ngu.la_viet() else cau(en))
 
 
 class BanDoSaoIn(BaseModel):

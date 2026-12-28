@@ -1,7 +1,7 @@
 {
  "loi": {
-  "chu_nha": "00a4dd1287ebd6",
-  "chu_nha_tai_cho": "8f387bdc29e5e6",
+  "chu_nha": "00a4dd1284b577",
+  "chu_nha_tai_cho": "8f387bdcaa7f2f",
   "chu_nha_khong_nha": "1aee9a563eeb17",
   "trong_nha": "1c457e2767f147",
   "trong_nha_trong": "376b9199649883",
@@ -9,8 +9,8 @@
   "sao_nha": "653e7ac807b474",
   "thang_mo": "0376574ff3ed15",
   "thang_siet": "743f04f6760ef5",
-  "thang_khong": "ec621448c12480",
-  "can_gio": "d9838e8225c1a1",
+  "thang_khong": "ec6214487b0ba3",
+  "can_gio": "d9838e828436b2",
   "moc_qua_nha": "0159865191dcca",
   "tho_qua_nha": "96cc79c2081cf4",
   "cham": "53189de8dbfe8b",
@@ -53,5 +53,160 @@
   "tho_tinh": "78606c01167b67",
   "asc": "4d145f6140ac0d",
   "mc": "4448ac721122db"
+ },
+ "nhip": {
+  "mo_rong": {
+   "ten": "4b0178b81f178b",
+   "y": "f3e7c90715287d"
+  },
+  "sap_xep": {
+   "ten": "68871aeffc1af1",
+   "y": "78693efc095acf"
+  },
+  "hai_mat": {
+   "ten": "c8e277c40c022c",
+   "y": "16d2ee6d1e70c9"
+  },
+  "binh": {
+   "ten": "a29bff8c9fc1a9",
+   "y": "9db455c56f1413"
+  }
+ },
+ "chu_de": {
+  "tien_bac": {
+   "ten": "a5d9143bb4fc7c",
+   "mo_ta": "64fa18945ba3ae",
+   "ranh_gioi": "4d791d300ed337",
+   "viec": [
+    "b6189b8fdb4f1a",
+    "5e9d36dcabdfa6",
+    "d46f504d988886"
+   ]
+  },
+  "cong_viec": {
+   "ten": "273dc4c3fab12b",
+   "mo_ta": "d5109f90022e1d",
+   "ranh_gioi": "13f6febff7f61b",
+   "viec": [
+    "8ed266ed7f09da",
+    "25498beee19955",
+    "13d6468ec48d34"
+   ]
+  },
+  "tinh_cam": {
+   "ten": "50bf5116e2ae28",
+   "mo_ta": "58a42cdbcf09dd",
+   "ranh_gioi": "c94c2402467e0f",
+   "viec": [
+    "e1ef5dcafb8294",
+    "c5f54857ebeb9d",
+    "97aebaa25d8ba2"
+   ]
+  },
+  "gia_dinh": {
+   "ten": "7823c23c5106dd",
+   "mo_ta": "d0936dec67aa1e",
+   "ranh_gioi": "684e692b9b7c51",
+   "viec": [
+    "5ad2194913696f",
+    "8c270d2e108652",
+    "d56888e2631d03"
+   ]
+  },
+  "hoc_xa": {
+   "ten": "ca57a5c56b4dcc",
+   "mo_ta": "bbb7485bd62b01",
+   "ranh_gioi": "2e6b64b0ea890f",
+   "viec": [
+    "c397d19b18ffb2",
+    "61e35100f0c9e3",
+    "e73c2020a5d966"
+   ]
+  }
+ },
+ "vai_tro": {
+  "tien_bac": {
+   "kim_tinh": "c07ea84d690814",
+   "moc_tinh": "f878709c1511a3"
+  },
+  "cong_viec": {
+   "tho_tinh": "a7d30edc961a92",
+   "mat_troi": "4effe79871e131"
+  },
+  "tinh_cam": {
+   "kim_tinh": "953e6ececd89e2",
+   "hoa_tinh": "2495dc06605365"
+  },
+  "gia_dinh": {
+   "mat_trang": "c6078ad460318c"
+  },
+  "hoc_xa": {
+   "thuy_tinh": "0d5f1d41c3aeb5",
+   "moc_tinh": "5772e287c1c51a"
+  }
+ },
+ "moc_nha": {
+  "1": "637364af9e4249",
+  "2": "576a38efa90a5e",
+  "3": "2d0096901d1f34",
+  "4": "9ea11cb8417f3f",
+  "5": "0272760ff90af2",
+  "6": "1d3a862a4c8800",
+  "7": "9b1608687c80ee",
+  "8": "1d3d59452c512a",
+  "9": "9bddee59261ee2",
+  "10": "e1d1f7ab7c48a0",
+  "11": "9919f9a98aa7c8",
+  "12": "6033aa64bd3064"
+ },
+ "tho_nha": {
+  "1": "a38922d59c6e05",
+  "2": "96975c58b6df59",
+  "3": "3bec7f3ecbee53",
+  "4": "28e70792cb8e4d",
+  "5": "879d903a27d33f",
+  "6": "17d76b6fc2e19b",
+  "7": "566090cc00ca46",
+  "8": "913969017aed3b",
+  "9": "4602c167251807",
+  "10": "2ab497e891ff6b",
+  "11": "a105bf51762ef0",
+  "12": "978ca54ec272ae"
+ },
+ "tong_quan": {
+  "tren": "512764f6be14c0",
+  "duoi": "ba60391274f429",
+  "dong": "009e3bf0870385",
+  "tay": "94cd59ef42a4bc",
+  "can_bang": "c29e19c6015b8c",
+  "goc_hai_hoa": "6768a14f8f4c08",
+  "goc_thu_thach": "736d72f40fab3f",
+  "goc_hoi_tu": "f235db1f7160c8",
+  "goc_can_bang": "277748d3f4025e"
+ },
+ "nam_han": {
+  "gioi_thieu": "df07effa98e7ad",
+  "loi": "6d0f05f283c13f",
+  "nha_ht": "4a37fb648baa46",
+  "tiep": "e1ff02a984f987",
+  "can_gio": "eee8cbb0ddc2f5",
+  "chu_nam": {
+   "mat_troi": "12eafbd238f77e",
+   "mat_trang": "ad5f077e7e9729",
+   "thuy_tinh": "a80bea6cec3b6f",
+   "kim_tinh": "82b0696c436e25",
+   "hoa_tinh": "d02370c65fddfc",
+   "moc_tinh": "e5f874caef6ee9",
+   "tho_tinh": "301fe0a177a076"
+  }
+ },
+ "diem_phuc": {
+  "nha": "4a37fb648baa46",
+  "gioi_thieu": "d87cf0a67be44a",
+  "loi": "50bdb7949a9993",
+  "ngay": "c66bd4a35be844",
+  "dem": "271f90531563f3",
+  "can_gio": "b5fc494d50a0fd",
+  "ranh_gioi": "f2536abbded01a"
  }
 }
