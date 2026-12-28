@@ -2,6 +2,7 @@
 // Bản đồ Trợ lực, Sơ đồ Mạch Hội Cung (SVG) & Dải Nhịp 5 Năm — nhúng trực tiếp trong ChiTietCung.
 // Web CHỈ vẽ dữ liệu từ POST /api/tuvi/tro-luc-cung; không tự tính trên trình duyệt.
 import { useId, useState } from "react";
+import { D } from "@/components/khung/cau";
 import { BookOpen, Compass, Eye, EyeOff, Handshake, MessageCircleQuestion, ShieldAlert, Sparkles } from "lucide-react";
 import type { ChartInputVao } from "@/app/api/tuvi/schema";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
@@ -131,7 +132,7 @@ function SoDoMachHoiSvg({
   return (
     <div className="overflow-hidden rounded-2xl border border-line/70 bg-[#0B101D]" data-testid="so-do-mach-hoi">
       <svg viewBox="0 0 640 296" className="block h-auto w-full" role="img"
-        aria-label={en ? `Support constellation for ${data.cung_xet}` : `Sơ đồ Mạch Hội Cung ${data.cung_xet}`}>
+        aria-label={en ? D("Support constellation for {0}", data.cung_xet) : `Sơ đồ Mạch Hội Cung ${data.cung_xet}`}>
         <defs>
           <radialGradient id={`core-${uid}`} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#e8c77b" stopOpacity="0.34" />
@@ -183,12 +184,12 @@ function SoDoMachHoiSvg({
             {sparkOn ? "✦" : "◎"}
           </text>
           <text x="20" y="-2" fill={sparkOn ? "#6fe0b5" : "#9c978b"} fontSize="10.5" fontWeight="650">
-            {en ? `Opposite · ${sd.xung_chieu.cung}` : `Xung chiếu · ${sd.xung_chieu.cung}`}
+            {en ? D("Opposite · {0}", sd.xung_chieu.cung) : `Xung chiếu · ${sd.xung_chieu.cung}`}
           </text>
           <text x="20" y="12" fill="#e6e2d8" fontSize="10.5">
             {sparkOn
               ? catNgan(`${kichHoatChon[0]!.sao_luu}${namDangChon ? ` (${namDangChon})` : ""} · ${kichHoatChon[0]!.nhan}`, 34)
-              : nhanPhu(sd.xung_chieu, en ? "Steady axis" : "Trục đối diện")}
+              : nhanPhu(sd.xung_chieu, en ? D("Steady axis") : "Trục đối diện")}
           </text>
         </g>
 
@@ -196,10 +197,10 @@ function SoDoMachHoiSvg({
         <g transform="translate(132,148)">
           <rect x="-106" y="-21" width="184" height="42" rx="11" fill="rgba(18,22,30,0.9)" stroke={mauVien(sd.giap_trai.loai)} />
           <text x="-14" y="-4" textAnchor="middle" fill={sd.giap_trai.loai === "giap" ? "#6fe0b5" : "#9c978b"} fontSize="9.5" fontWeight="650">
-            {en ? `FLANK -1 · ${sd.giap_trai.cung.toUpperCase()}` : `KẸP TRÁI (-1) · ${sd.giap_trai.cung.toUpperCase()}`}
+            {en ? D("FLANK -1 · {0}", sd.giap_trai.cung.toUpperCase()) : `KẸP TRÁI (-1) · ${sd.giap_trai.cung.toUpperCase()}`}
           </text>
           <text x="-14" y="12" textAnchor="middle" fill="#efeae0" fontSize="11">
-            {nhanPhu(sd.giap_trai, en ? "Neighbor palace" : "Cung kề bên")}
+            {nhanPhu(sd.giap_trai, en ? D("Neighbor palace") : "Cung kề bên")}
           </text>
         </g>
 
@@ -207,10 +208,10 @@ function SoDoMachHoiSvg({
         <g transform="translate(508,148)">
           <rect x="-78" y="-21" width="184" height="42" rx="11" fill="rgba(18,22,30,0.9)" stroke={mauVien(sd.giap_phai.loai)} />
           <text x="14" y="-4" textAnchor="middle" fill={sd.giap_phai.loai === "giap" ? "#6fe0b5" : "#9c978b"} fontSize="9.5" fontWeight="650">
-            {en ? `FLANK +1 · ${sd.giap_phai.cung.toUpperCase()}` : `KẸP PHẢI (+1) · ${sd.giap_phai.cung.toUpperCase()}`}
+            {en ? D("FLANK +1 · {0}", sd.giap_phai.cung.toUpperCase()) : `KẸP PHẢI (+1) · ${sd.giap_phai.cung.toUpperCase()}`}
           </text>
           <text x="14" y="12" textAnchor="middle" fill="#efeae0" fontSize="11">
-            {nhanPhu(sd.giap_phai, en ? "Neighbor palace" : "Cung kề bên")}
+            {nhanPhu(sd.giap_phai, en ? D("Neighbor palace") : "Cung kề bên")}
           </text>
         </g>
 
@@ -219,10 +220,10 @@ function SoDoMachHoiSvg({
           <rect x="-104" y="-21" width="208" height="42" rx="11" fill="rgba(22,25,34,0.92)"
             stroke={mauVien(th1.loai)} strokeDasharray={th1.loai === "don_le" ? "4 3" : undefined} />
           <text y="-4" textAnchor="middle" fill={th1.loai === "du_doi" ? "#e8c77b" : th1.loai === "don_le" ? "#b8c7eb" : "#9c978b"} fontSize="9.5" fontWeight="650">
-            {en ? `TRINE · ${th1.cung.toUpperCase()}` : `TAM HỢP · ${th1.cung.toUpperCase()}`}
+            {en ? D("TRINE · {0}", th1.cung.toUpperCase()) : `TAM HỢP · ${th1.cung.toUpperCase()}`}
           </text>
           <text y="12" textAnchor="middle" fill="#efeae0" fontSize="11">
-            {nhanPhu(th1, en ? "Trine support" : "Chiếu tam hợp")}
+            {nhanPhu(th1, en ? D("Trine support") : "Chiếu tam hợp")}
           </text>
         </g>
 
@@ -231,10 +232,10 @@ function SoDoMachHoiSvg({
           <rect x="-104" y="-21" width="208" height="42" rx="11" fill="rgba(22,25,34,0.92)"
             stroke={mauVien(th2.loai)} strokeDasharray={th2.loai === "don_le" ? "4 3" : undefined} />
           <text y="-4" textAnchor="middle" fill={th2.loai === "du_doi" ? "#e8c77b" : th2.loai === "don_le" ? "#b8c7eb" : "#9c978b"} fontSize="9.5" fontWeight="650">
-            {en ? `TRINE · ${th2.cung.toUpperCase()}` : `TAM HỢP · ${th2.cung.toUpperCase()}`}
+            {en ? D("TRINE · {0}", th2.cung.toUpperCase()) : `TAM HỢP · ${th2.cung.toUpperCase()}`}
           </text>
           <text y="12" textAnchor="middle" fill="#efeae0" fontSize="11">
-            {nhanPhu(th2, en ? "Trine support" : "Chiếu tam hợp")}
+            {nhanPhu(th2, en ? D("Trine support") : "Chiếu tam hợp")}
           </text>
         </g>
 
@@ -245,7 +246,7 @@ function SoDoMachHoiSvg({
             {catNgan(en ? data.cung_xet.replace(/\s*Palace$/i, "") : data.cung_xet, 12)}
           </text>
           <text y="13" textAnchor="middle" fill="#e8c77b" fontSize="10">
-            {en ? `${data.so_cap_du} pair · ${data.so_don_tinh} solo` : `${data.so_cap_du} đôi · ${data.so_don_tinh} lẻ`}
+            {en ? D("{0} pair · {1} solo", data.so_cap_du, data.so_don_tinh) : `${data.so_cap_du} đôi · ${data.so_don_tinh} lẻ`}
           </text>
         </g>
       </svg>
@@ -297,9 +298,9 @@ export function TroLucCung({
   const coNhipKichHoat = nhip.some((x) => x.kich_hoat.length > 0);
 
   const nhanTrangThai = (tt: MucTroLuc["trang_thai"]) =>
-    tt === "truc_tiep" ? (en ? "Full pair" : "Đủ đôi") :
-    tt === "giap_cung" ? (en ? "Flanking" : "Kẹp hai bên") :
-    (en ? "Borrowed axis" : "Mượn cung đối");
+    tt === "truc_tiep" ? (en ? D("Full pair") : "Đủ đôi") :
+    tt === "giap_cung" ? (en ? D("Flanking") : "Kẹp hai bên") :
+    (en ? D("Borrowed axis") : "Mượn cung đối");
 
   // Lối ra sang chương Luận giải cùng mảng đời — cùng cách mở như Bản đồ 12 cung (chưa tải báo cáo thì tải chương miễn phí).
   const moChuong = (ma: string) => {
@@ -318,7 +319,7 @@ export function TroLucCung({
     ghi("chart_interacted", { mo_dun: moDun, kind: "hoi_tro_luc_cung" });
     onHoi(
       en
-        ? `How should I use the support and solo points in my ${data.cung_xet.replace(/\s*Palace$/i, "")} palace${namHien ? ` in ${namHien}` : ""}?`
+        ? D("How should I use the support and solo points in my {0} palace{1}?", data.cung_xet.replace(/\s*Palace$/i, ""), namHien ? D(" in {0}", namHien) : "")
         : `Với cung ${data.cung_xet}${namHien ? ` năm ${namHien}` : ""}, tôi nên tận dụng trợ lực nào và tự chủ ở điểm nào?`,
     );
   };
@@ -328,18 +329,18 @@ export function TroLucCung({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Compass className="size-4 text-gold" aria-hidden />
-          <p className="eyebrow text-fg">{en ? "Support Map & 5-Year Rhythm" : "Trợ lực & Nhịp kích hoạt 5 năm"}</p>
+          <p className="eyebrow text-fg">{en ? D("Support Map & 5-Year Rhythm") : "Trợ lực & Nhịp kích hoạt 5 năm"}</p>
         </div>
         {data.co_tin_hieu && (
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
             {data.so_cap_du > 0 && (
               <span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">
-                {en ? `${data.so_cap_du} support pair${data.so_cap_du > 1 ? "s" : ""}` : `${data.so_cap_du} điểm trợ lực`}
+                {en ? data.so_cap_du > 1 ? D("{0} support pairs", data.so_cap_du) : D("{0} support pair", data.so_cap_du) : `${data.so_cap_du} điểm trợ lực`}
               </span>
             )}
             {kichHoatHien.length > 0 && namHien && (
               <span className="rounded-full border border-jade/40 bg-jade/15 px-2.5 py-0.5 font-medium text-jade">
-                {en ? `Activated in ${namHien}` : `Kích hoạt năm ${namHien}`}
+                {en ? D("Activated in {0}", namHien) : `Kích hoạt năm ${namHien}`}
               </span>
             )}
           </div>
@@ -356,7 +357,7 @@ export function TroLucCung({
       {/* Dải Nhịp 5 Năm: chỉ hiện khi có ít nhất 1 năm trong 5 năm kích hoạt sao lưu ghép mảnh */}
       {coNhipKichHoat && nhip.length > 1 && (
         <div className="space-y-2" data-testid="nhip-5-nam">
-          <div className="grid grid-cols-5 gap-1.5" role="group" aria-label={en ? "5-year activation rhythm" : "Nhịp kích hoạt 5 năm"}>
+          <div className="grid grid-cols-5 gap-1.5" role="group" aria-label={en ? D("5-year activation rhythm") : "Nhịp kích hoạt 5 năm"}>
             {nhip.map((item) => {
               const hot = item.kich_hoat.length > 0;
               const active = item.nam === namHien;
@@ -370,7 +371,7 @@ export function TroLucCung({
                   )}>
                   <span className="block font-serif text-sm font-semibold">{item.nam}</span>
                   <span className={cn("mt-0.5 block truncate text-[10px]", hot ? "text-jade font-medium" : "text-fg-faint")}>
-                    {hot ? item.kich_hoat[0]!.sao_luu : (en ? "Steady" : "Giữ nhịp")}
+                    {hot ? item.kich_hoat[0]!.sao_luu : (en ? D("Steady") : "Giữ nhịp")}
                   </span>
                 </button>
               );
@@ -406,7 +407,7 @@ export function TroLucCung({
             <div className="space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-medium text-gold">
                 <Handshake className="size-3.5" aria-hidden />
-                {en ? "Built-in Backing" : "Điểm tựa sẵn có"}
+                {en ? D("Built-in Backing") : "Điểm tựa sẵn có"}
               </p>
               <div className={cn("grid gap-2", !caHaiCot && data.tro_luc.length > 1 && "md:grid-cols-2")}>
                 {data.tro_luc.map((m, idx) => (
@@ -440,7 +441,7 @@ export function TroLucCung({
             <div className="space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-medium text-moon">
                 <ShieldAlert className="size-3.5" aria-hidden />
-                {en ? "Where You Lead Solo" : "Chỗ dễ phải tự gánh"}
+                {en ? D("Where You Lead Solo") : "Chỗ dễ phải tự gánh"}
               </p>
               <div className={cn("grid gap-2", !caHaiCot && data.diem_tu_ganh.length > 1 && "md:grid-cols-2")}>
                 {data.diem_tu_ganh.map((m, idx) => (
@@ -454,7 +455,7 @@ export function TroLucCung({
                         "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium",
                         m.co_sat ? "border-cinnabar/40 bg-cinnabar/10 text-cinnabar" : "border-line text-fg-faint",
                       )}>
-                        {m.co_sat ? (en ? "Set boundaries" : "Cần ranh giới") : (en ? "Solo point" : "Đơn lẻ")}
+                        {m.co_sat ? (en ? D("Set boundaries") : "Cần ranh giới") : (en ? D("Solo point") : "Đơn lẻ")}
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fg-muted">{m.loi}</p>
@@ -480,7 +481,7 @@ export function TroLucCung({
               className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] text-fg-muted transition-colors hover:border-gold/50 hover:text-fg"
               data-testid="toggle-ten-sao-tro-luc">
               {hienTenSao ? <EyeOff className="size-3" aria-hidden /> : <Eye className="size-3" aria-hidden />}
-              {hienTenSao ? (en ? "Hide star names" : "Ẩn tên sao căn cứ") : (en ? "Show star names" : "Xem tên sao căn cứ")}
+              {hienTenSao ? (en ? D("Hide star names") : "Ẩn tên sao căn cứ") : (en ? D("Show star names") : "Xem tên sao căn cứ")}
             </button>
           )}
           <p className="text-[11px] text-fg-faint">{data.can_cu}</p>
@@ -495,7 +496,7 @@ export function TroLucCung({
         {onHoi && data.co_tin_hieu && (
           <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs" onClick={hoiSau} data-testid="hoi-tro-luc">
             <MessageCircleQuestion className="size-3.5" aria-hidden />
-            {en ? "Ask deeper about this palace" : "Hỏi sâu về trợ lực cung này"}
+            {en ? D("Ask deeper about this palace") : "Hỏi sâu về trợ lực cung này"}
           </Button>
         )}
         </div>

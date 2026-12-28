@@ -6,6 +6,7 @@
 // Báo cáo `phien_ban: "doi_song_1"` (Tử vi LG-ĐS + Bát tự BT-ĐS, docs/LUAN-GIAI-DOI-SONG.md) hiện bằng
 // components/luan-giai/BaoCaoDoiSong; báo cáo khác (Bản đồ con số thần số) giữ cách hiện cũ bên dưới.
 import Link from "@/components/khung/Lien";
+import { D } from "@/components/khung/cau";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BookOpenText, Clock, Gift, LockKeyhole, Printer, ShieldCheck, Sparkles } from "lucide-react";
@@ -328,15 +329,15 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
       )}
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="eyebrow">{en ? "Full reading" : "Luận giải toàn bộ"}</p>
+          <p className="eyebrow">{en ? D("Full reading") : "Luận giải toàn bộ"}</p>
           {bc.dien_dat && bc.dien_dat !== "mau" && (
             <p className="mt-1 text-xs text-fg-faint" data-testid="dien-dat-ai">
               {en
-                ? <>Automatically phrased from computed data · each chapter is checked so no extra stars, palaces, numbers, or verdicts are added{bc.dien_dat === "tron" && " (chapters that do not pass keep the original text)"}.</>
+                ? D("Automatically phrased from computed data · each chapter is checked so no extra stars, palaces, numbers, or verdicts are added.")
                 : <>Diễn đạt tự động từ dữ liệu đã tính · mỗi chương đã kiểm: không thêm sao, cung, con số hay lời phán ngoài dữ liệu{bc.dien_dat === "tron" && " (chương nào không đạt kiểm tra giữ bản gốc)"}.</>}
             </p>
           )}
-          <h2 className="mt-1 text-3xl">{en ? `${ten} reading` : `Luận giải ${ten}`}</h2>
+          <h2 className="mt-1 text-3xl">{en ? D("{0} reading", ten) : `Luận giải ${ten}`}</h2>
         </div>
         <div className="-ml-3 flex w-full flex-wrap gap-1 sm:ml-0 sm:w-auto sm:justify-end sm:gap-2 print:hidden">
           {bc.chuong.some((c) => !c.khoa && c.van_ai) && (
@@ -347,11 +348,11 @@ export function LuanGiaiToanBo({ duongDan, laSo, ten, than, moDun, tuMo = false,
           <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer aria-hidden /> {cg("lg.in")}</Button>
         </div>
       </header>
-      <nav aria-label={en ? "Contents" : "Mục lục"} className="mt-4 print:hidden">
+      <nav aria-label={en ? D("Contents") : "Mục lục"} className="mt-4 print:hidden">
         <ol className="flex flex-wrap gap-2 text-sm">
           {bc.chuong.map((c, i) => (
             <li key={c.ma}><a href={c.khoa ? "#lg-khoa" : `#lg-${c.ma}`} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-fg-muted hover:border-gold/60 hover:text-fg">
-              {c.khoa && <LockKeyhole className="size-3 text-gold" aria-label={en ? "locked" : "đang khoá"} />}{i + 1}. {c.tieu_de}</a></li>
+              {c.khoa && <LockKeyhole className="size-3 text-gold" aria-label={en ? D("locked") : "đang khoá"} />}{i + 1}. {c.tieu_de}</a></li>
           ))}
         </ol>
       </nav>
@@ -398,29 +399,29 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien, en = false }: { en?:
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
           <span className="block h-full rounded-full bg-gold" style={{ width: `${(daDoc / bc.chuong.length) * 100}%` }} />
         </span>
-        <span>{en ? `Read ${daDoc}/${bc.chuong.length} chapters` : `Đã đọc ${daDoc}/${bc.chuong.length} chương`}</span>
+        <span>{en ? D("Read {0}/{1} chapters", daDoc, bc.chuong.length) : `Đã đọc ${daDoc}/${bc.chuong.length} chương`}</span>
       </div>
       <h3 id="lg-khoa" className="mt-5 font-serif text-2xl">
-        {en ? `${khoa.length} more ${khoa.length === 1 ? "chapter" : "chapters"} written for your chart` : `Còn ${khoa.length} chương viết riêng cho lá số của bạn`}
+        {en ? D("{0} more {1} written for your chart", khoa.length, khoa.length === 1 ? D("chapter") : D("chapters")) : `Còn ${khoa.length} chương viết riêng cho lá số của bạn`}
       </h3>
       <p className="mt-1 text-sm text-fg-muted" data-testid="lg-khoa-dan">
         {en
-          ? <>About {phut} min read · {soCau > 0 ? `direct answers to ${soCau} common questions with practical guidance per area` : "each chapter stays grounded in your computed data with a self-reflection prompt"}.</>
+          ? (soCau > 0 ? D("About {0} min read · direct answers to {1} common questions with practical guidance per area.", phut, soCau) : D("About {0} min read · each chapter stays grounded in your computed data with a self-reflection prompt.", phut))
           : <>Khoảng {phut} phút đọc · {soCau > 0 ? `trả lời thẳng ${soCau} câu bạn hay hỏi, kèm hướng hoá giải từng mảng` : "mỗi chương bám đúng dữ liệu đã tính, có câu hỏi để bạn tự soi"}.</>}
       </p>
       <ol className="mt-5 space-y-3">
         {khoa.map((c) => (
           <li key={c.ma} id={`lg-${c.ma}`} className="neo-chuong relative overflow-hidden rounded-2xl border border-line/70 p-4 sm:p-5" data-testid="lg-chuong-khoa">
             <div className="flex items-center gap-2 text-xs text-fg-faint">
-              <LockKeyhole className="size-3.5 text-gold" aria-hidden /> {en ? `Chapter ${bc.chuong.indexOf(c) + 1}` : `Chương ${bc.chuong.indexOf(c) + 1}`}
-              <span className="ml-auto inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />~{c.moi_xem.phut_doc} {en ? "min" : "phút"}</span>
+              <LockKeyhole className="size-3.5 text-gold" aria-hidden /> {en ? D("Chapter {0}", bc.chuong.indexOf(c) + 1) : `Chương ${bc.chuong.indexOf(c) + 1}`}
+              <span className="ml-auto inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />~{c.moi_xem.phut_doc} {en ? D("min") : "phút"}</span>
             </div>
             <p className="mt-1 font-serif text-xl">{c.tieu_de}</p>
             {c.moi_xem.diem_nhan && <p className="mt-2 text-sm text-gold/90">{c.moi_xem.diem_nhan}</p>}
             <p className="mt-2 text-[0.95rem] italic text-fg">{c.moi_xem.cau_hoi}</p>
             {c.moi_xem.cau_tra_loi && c.moi_xem.cau_tra_loi.length > 0 && (
               <div className="mt-3" data-testid="lg-khoa-cau">
-                <p className="text-xs font-semibold uppercase tracking-wider text-fg-faint">{en ? "This chapter answers" : "Chương này trả lời"}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-faint">{en ? D("This chapter answers") : "Chương này trả lời"}</p>
                 <ul className="mt-1.5 grid grid-cols-1 gap-x-6 gap-y-1 text-sm text-fg-muted sm:grid-cols-2">
                   {c.moi_xem.cau_tra_loi.map((q) => (
                     <li key={q.ma}>
@@ -435,7 +436,7 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien, en = false }: { en?:
                 </ul>
                 {(c.moi_xem.so_nguoi ?? 0) > 0 && (
                   <p className="mt-1.5 text-xs text-fg-faint">
-                    {en ? `Includes profiles of ${c.moi_xem.so_nguoi} key people and tailored guidance for this area.` : `Kèm chân dung ${c.moi_xem.so_nguoi} người liên quan và hướng hoá giải cho mảng này.`}
+                    {en ? D("Includes profiles of {0} key people and tailored guidance for this area.", c.moi_xem.so_nguoi) : `Kèm chân dung ${c.moi_xem.so_nguoi} người liên quan và hướng hoá giải cho mảng này.`}
                   </p>
                 )}
               </div>
@@ -461,19 +462,19 @@ function PhanKhoa({ bc, dang, loi, moKhoa, lamMoi, hoiVien, en = false }: { en?:
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1 text-sm">
               <p className="font-medium leading-snug text-fg">
-                {en ? `Read ${khoa.length} more ${khoa.length === 1 ? "chapter" : "chapters"}` : <>Đọc tiếp {khoa.length} chương<span className="hidden sm:inline"> còn lại</span></>}{" "}
+                {en ? D("Read {0} more {1}", khoa.length, khoa.length === 1 ? D("chapter") : D("chapters")) : <>Đọc tiếp {khoa.length} chương<span className="hidden sm:inline"> còn lại</span></>}{" "}
                 {ud ? <span className="whitespace-nowrap">
-                  <span className="font-semibold text-gold">{sao} {en ? "Stars" : "Sao"}</span>{" "}
-                  <s className="font-normal text-fg-faint" aria-label={en ? `Regular price ${ud.gia_goc} Stars` : `Giá thường ${ud.gia_goc} Sao`}>{ud.gia_goc} {en ? "Stars" : "Sao"}</s>{" "}
+                  <span className="font-semibold text-gold">{sao} {en ? D("Stars") : "Sao"}</span>{" "}
+                  <s className="font-normal text-fg-faint" aria-label={en ? D("Regular price {0} Stars", ud.gia_goc) : `Giá thường ${ud.gia_goc} Sao`}>{ud.gia_goc} {en ? D("Stars") : "Sao"}</s>{" "}
                   <span className="ud-nhan inline-block rounded-full bg-cinnabar/15 px-1.5 py-0.5 text-xs font-semibold text-cinnabar">−{ud.giam_pt}%</span>
-                </span> : <span className="whitespace-nowrap font-normal text-fg-muted">· {sao} {en ? "Stars" : "Sao"}</span>}
+                </span> : <span className="whitespace-nowrap font-normal text-fg-muted">· {sao} {en ? D("Stars") : "Sao"}</span>}
                 {!en && <>{" "}<span className="whitespace-nowrap text-xs font-normal text-fg-faint" data-testid="lg-gia-vnd">≈ {giaVnd(sao)}</span></>}
               </p>
               {!en && ud && <p className="mt-0.5 hidden text-xs text-gold/90 sm:block" data-testid="lg-tiet-kiem">{loiTietKiem(ud)}</p>}
               {!en && <p className="mt-0.5 flex items-start gap-1.5 text-xs leading-snug text-fg-muted sm:text-sm" data-testid="lg-goi-y">{!dang_nhap && <Gift className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />}{goiY}</p>}
             </div>
             <Button onClick={moKhoa} disabled={dang} data-testid="lg-mo-khoa" className="nut-sang shrink-0 px-4">
-              <Sparkles aria-hidden /> {dang ? (en ? "Unlocking…" : "Đang mở…") : en ? <>Unlock<span className="hidden sm:inline"> all · {sao} Stars</span></> : <>Mở<span className="hidden sm:inline"> toàn bộ · {sao} Sao</span></>}
+              <Sparkles aria-hidden /> {dang ? (en ? D("Unlocking…") : "Đang mở…") : en ? <>Unlock<span className="hidden sm:inline"> all · {sao} Stars</span></> : <>Mở<span className="hidden sm:inline"> toàn bộ · {sao} Sao</span></>}
             </Button>
           </div>
           {loi && <p role="alert" className="mt-2 text-sm text-cinnabar">{loi}</p>}

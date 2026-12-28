@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 
+from app.kb.loi import tach_cau as _tach
 from app.kb.loi import L
 
 NHAN_MUC = {"thuan": "thuận lợi", "can_bang": "cân bằng", "can_chu_dong": "cần lưu ý"}
@@ -98,7 +99,7 @@ def _chuan(c: str) -> str:
 
 
 def _cau(van: str) -> list[str]:
-    return [c.strip() for c in re.split(r"(?<=[.!?])\s+", van or "") if c.strip()]
+    return [c.strip() for c in _tach(van or "") if c.strip()]
 
 
 def doan_doi_song(m: dict, da_noi: str = "", khoa: tuple | None = None) -> str:

@@ -1,0 +1,437 @@
+{
+ "diem": [
+  {
+   "ten": "8ffe1a32bec44f",
+   "mo_ta": "dcf877a73d0d02",
+   "lua_chon": [
+    {
+     "ten": "a93d0dd4f9101b",
+     "mo_ta": "7e93634aadf2f6",
+     "nguon": {
+      "sach": "e26eb84d4294f5"
+     }
+    },
+    {
+     "ten": "5da6b0fa141f25",
+     "mo_ta": "eaef32bfa9824b",
+     "nguon": {
+      "sach": "e2867c263154fb"
+     }
+    }
+   ],
+   "loi_khac": {
+    "lich_viet.co": "ecc18e9bad68a6",
+    "lich_viet.khong": "47928a5fbfa64d",
+    "hiep_ky.co": "d43c15599af3ad",
+    "hiep_ky.khong": "897578ba97a8ad",
+    "them": "3b71fbbb4fff57",
+    "bot": "4b9965cb156007",
+    "nut.hiep_ky": "abe329ed1f1992",
+    "nut.lich_viet": "019b8ad697f2d2",
+    "khoang.hiep_ky": "533c0d0ecffc2b",
+    "khoang.lich_viet": "bea08b27f98201"
+   }
+  },
+  {
+   "ten": "c6b9d16741dfb4",
+   "mo_ta": "aa31ff72384371",
+   "lua_chon": [
+    {
+     "ten": "39b22ffbc8dcb9",
+     "mo_ta": "d2ae421c7b6b5a",
+     "nguon": {
+      "sach": "d923bdcac3b5d3"
+     }
+    },
+    {
+     "ten": "05f3a77930a667",
+     "mo_ta": "2cc04ad62dd17c",
+     "nguon": {
+      "sach": "07785f7e30a667"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "cfaa44ff38297e",
+   "mo_ta": "76772fac508924",
+   "lua_chon": [
+    {
+     "ten": "a8b5b2fbe2aa9f",
+     "mo_ta": "d387a8396a4078",
+     "nguon": {
+      "sach": "3020d63ccb44f4"
+     }
+    },
+    {
+     "ten": "44a2eb29d11016",
+     "mo_ta": "3bb8a654da13a9",
+     "nguon": {
+      "sach": "d921943a102e28"
+     }
+    }
+   ]
+  },
+  {
+   "lua_chon": [
+    {
+     "nguon": {
+      "sach": "3020d63ccb44f4"
+     },
+     "ten": "ef8a94391270c4",
+     "mo_ta": "0d411c41dfb79b"
+    },
+    {
+     "nguon": {
+      "sach": "d921943a102e28"
+     },
+     "ten": "cd72784019d92b",
+     "mo_ta": "0f8c7d8f2a02d3"
+    }
+   ],
+   "ten": "db81a871a069fa",
+   "mo_ta": "51c84dcc6f7c0a"
+  },
+  {
+   "lua_chon": [
+    {
+     "nguon": {
+      "sach": "3020d63ccb44f4"
+     },
+     "ten": "277ae18f8b2be8",
+     "mo_ta": "14e470e430d8ef"
+    },
+    {
+     "ten": "feff6d3e31ad38",
+     "mo_ta": "6f2b30da06685f",
+     "nguon": {
+      "sach": "482e8c9b797f69"
+     }
+    },
+    {
+     "nguon": {
+      "sach": "482e8c9b797f69"
+     },
+     "ten": "1c65d0337cc50a",
+     "mo_ta": "4a4103e0f0bc9e"
+    }
+   ],
+   "ten": "9abcf652825ddc",
+   "mo_ta": "5f3b0a7c33bb3b"
+  },
+  {
+   "lua_chon": [
+    {
+     "ten": "f265b9689f2ab0",
+     "mo_ta": "141d99de652b67",
+     "nguon": {
+      "sach": "a553c47e8a5e1f"
+     }
+    },
+    {
+     "ten": "8f8236c77984cb",
+     "mo_ta": "c7e8f352342199",
+     "nguon": {
+      "sach": "fcc36d6018b3fe"
+     }
+    },
+    {
+     "nguon": {
+      "sach": "fcc36d6018b3fe"
+     },
+     "ten": "3f7d4ac7b6f00d",
+     "mo_ta": "1183256f70ff92"
+    },
+    {
+     "nguon": {
+      "sach": "482e8c9b797f69"
+     },
+     "ten": "802ef0839fe4a2",
+     "mo_ta": "f8ec4413930e37"
+    },
+    {
+     "nguon": {
+      "sach": "482e8c9b797f69"
+     },
+     "ten": "e4d29078112086",
+     "mo_ta": "730a3edcc89de7"
+    }
+   ],
+   "ten": "3fb44aa98a1a14",
+   "mo_ta": "82325a478ac5cb"
+  },
+  {
+   "lua_chon": [
+    {
+     "nguon": {
+      "sach": "3020d63ccb44f4"
+     },
+     "ten": "fc46455a1581a2",
+     "mo_ta": "b0f982bc49d1f4"
+    },
+    {
+     "ten": "22c4b499610251",
+     "mo_ta": "9066b2964db961",
+     "nguon": {
+      "sach": "78b8d233274284"
+     }
+    }
+   ],
+   "ten": "69dc7e2599dde6",
+   "mo_ta": "ec0d14ad879cbd"
+  },
+  {
+   "ten": "35c54519d22366",
+   "mo_ta": "c17992d6eac66e",
+   "lua_chon": [
+    {
+     "ten": "4cc43c06de7a2a",
+     "mo_ta": "fd6d86bb4f4f3d",
+     "nguon": {
+      "sach": "6bb6968c421af2"
+     }
+    },
+    {
+     "ten": "3ad7ea00f19e7e",
+     "mo_ta": "82558491f544b6",
+     "nguon": {
+      "sach": "58b8316c3a790b"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "0a0d64397a24f9",
+   "mo_ta": "ce3d9df84620f4",
+   "lua_chon": [
+    {
+     "ten": "4e114277b30373",
+     "mo_ta": "6faf261eb22943",
+     "nguon": {
+      "sach": "fae307b34751b0"
+     }
+    },
+    {
+     "ten": "360fb5629ad93e",
+     "mo_ta": "9719366c7eac98",
+     "nguon": {
+      "sach": "c664253fd94dac"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "71d1a26edad181",
+   "mo_ta": "191912167dd366",
+   "lua_chon": [
+    {
+     "ten": "3ff0b04832fc47",
+     "mo_ta": "39da06b7c58f33",
+     "nguon": {
+      "sach": "08cfb7684459be"
+     }
+    },
+    {
+     "ten": "13b98d1aad2957",
+     "mo_ta": "2202ac2b52c56d",
+     "nguon": {
+      "sach": "9ab23eea31a2ab"
+     }
+    }
+   ]
+  },
+  {
+   "mo_ta": "ec0d14ad879cbd",
+   "lua_chon": [
+    {
+     "ten": "fc46455a1581a2",
+     "mo_ta": "b0f982bc49d1f4",
+     "nguon": {
+      "sach": "d71bef54f27b98"
+     }
+    },
+    {
+     "ten": "22c4b499610251",
+     "mo_ta": "9066b2964db961",
+     "nguon": {
+      "sach": "78b8d233274284"
+     }
+    }
+   ],
+   "ten": "1f4f8ac1fb3579"
+  },
+  {
+   "lua_chon": [
+    {
+     "ten": "7dc5683e32a9c2",
+     "mo_ta": "388682157001a6",
+     "nguon": {
+      "sach": "69380c4871b651"
+     }
+    },
+    {
+     "ten": "a0e56cdd10ad35",
+     "mo_ta": "f59d6eab655465",
+     "nguon": {
+      "sach": "88168901cbe6ab"
+     }
+    },
+    {
+     "nguon": {
+      "sach": "07785f7e30a667"
+     },
+     "ten": "ac270e53d2013a",
+     "mo_ta": "5ebd3c5a04ed60"
+    }
+   ],
+   "ten": "3936fb721e0d78",
+   "mo_ta": "d9e037a1a510ca"
+  },
+  {
+   "ten": "c862d032d37c15",
+   "mo_ta": "fac26e7a0c84e3",
+   "lua_chon": [
+    {
+     "ten": "53a4f89e222130",
+     "mo_ta": "b9517334d67bb2",
+     "nguon": {
+      "sach": "6a9a8bddc5e294"
+     }
+    },
+    {
+     "ten": "039a788742e358",
+     "mo_ta": "1faf3561313cc7",
+     "nguon": {
+      "sach": "5e19cb67738a90"
+     }
+    },
+    {
+     "ten": "d2b4ad16dd4207",
+     "mo_ta": "c1e5aab42edfe4",
+     "nguon": {
+      "sach": "f55bd5245eddce"
+     }
+    },
+    {
+     "ten": "644f765e54b574",
+     "mo_ta": "d899496d7527ef",
+     "nguon": {
+      "sach": "a7e4770bdcbde1"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "30dd19226c36a7",
+   "mo_ta": "0460682b53c996",
+   "lua_chon": [
+    {
+     "ten": "e040b0d370e00b",
+     "mo_ta": "1aef3b6f669904",
+     "nguon": {
+      "sach": "4e1d3a1f01c995"
+     }
+    },
+    {
+     "ten": "fff480e85407f7",
+     "mo_ta": "ceb14192660296",
+     "nguon": {
+      "sach": "29723181bbcf4e"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "a78c71a30a667c",
+   "mo_ta": "d38f9e2caa7aeb",
+   "lua_chon": [
+    {
+     "ten": "894b247f71c604",
+     "mo_ta": "18c4bdc437643d",
+     "nguon": {
+      "sach": "2ef5ebd48e596c"
+     }
+    },
+    {
+     "ten": "f0a7fc9a2cc5af",
+     "mo_ta": "400df029da0513",
+     "nguon": {
+      "sach": "286f52aa9718f3"
+     }
+    }
+   ]
+  },
+  {
+   "lua_chon": [
+    {
+     "ten": "4e114277b30373",
+     "mo_ta": "135d35b050a823",
+     "nguon": {
+      "sach": "8be60154453b33"
+     }
+    },
+    {
+     "ten": "360fb5629ad93e",
+     "mo_ta": "b83180710e5c86",
+     "nguon": {
+      "sach": "2774343650f6ae"
+     }
+    }
+   ],
+   "ten": "de6c7a70a34a2e",
+   "mo_ta": "d57d4122f17425"
+  },
+  {
+   "ten": "a007d6e1159cbd",
+   "mo_ta": "7387804c11b966",
+   "lua_chon": [
+    {
+     "ten": "6eb6b8c61c874c",
+     "mo_ta": "e259fdc64cc9af",
+     "nguon": {
+      "sach": "13009919a014e3"
+     }
+    },
+    {
+     "ten": "e1e0fec258199a",
+     "mo_ta": "814552c7d9a568",
+     "nguon": {
+      "sach": "42bc1802a191d6"
+     }
+    },
+    {
+     "ten": "0115474b0290e5",
+     "mo_ta": "de0f80d31f6906",
+     "nguon": {
+      "sach": "14137e25eb8b48"
+     }
+    }
+   ]
+  },
+  {
+   "ten": "8f51bec3f57645",
+   "mo_ta": "55ed989eaa36e4",
+   "lua_chon": [
+    {
+     "ten": "c3c2587630f783",
+     "mo_ta": "659837ff4eebe3",
+     "nguon": {
+      "sach": "87dbe66ef42cea"
+     }
+    },
+    {
+     "ten": "fe69772dea9775",
+     "mo_ta": "32be5706d31a03",
+     "nguon": {
+      "sach": "02fc006f8d38e4"
+     }
+    }
+   ]
+  }
+ ],
+ "nguyen_tac": [
+  "ab84a5a99d700e",
+  "f0b20979334f09",
+  "f2a7bcdb50c43a"
+ ]
+}

@@ -13,7 +13,6 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.calc import hoang_lich as hl, lunar
-from app.config import CALENDAR_MERIDIAN_TZ
 
 KB = json.loads((Path(__file__).parents[1] / "kb" / "data" / "hoang_lich_kb.json").read_text(encoding="utf-8"))
 _CAN = dict(zip(hl.GAN, lunar.CAN))
@@ -106,7 +105,7 @@ def tuoi(nam_sinh: int | None, thang_sinh: int | None = None, ngay_sinh: int | N
         return None
     nam_am = nam_sinh
     if thang_sinh and ngay_sinh:
-        nam_am = lunar.solar_to_lunar(ngay_sinh, thang_sinh, nam_sinh, tz_lich or CALENDAR_MERIDIAN_TZ)[2]
+        nam_am = lunar.solar_to_lunar(ngay_sinh, thang_sinh, nam_sinh, tz_lich or ngon_ngu.gio_lich())[2]
     can, chi = lunar.can_chi_nam(nam_am)
     return {"nam_am": nam_am, "can_chi": f"{can} {chi}", "han": hl.ZHI[lunar.CHI.index(chi)],
             "uoc_luong": not (thang_sinh and ngay_sinh)}
@@ -136,7 +135,7 @@ def _danh_gia_viec(c: dict, viec: dict) -> str:
 @ngon_ngu.lru(maxsize=2048)
 def _calc(d: dt.date) -> dict:
     # TP-1: phái Dương Công của lượt gọi (ngữ cảnh — query / header); bộ nhớ đệm khoá kèm phái (`ngon_ngu.lru`).
-    return hl.ngay(d, duong_cong=truong_phai.hien_tai("duong_cong"))
+    return hl.ngay(d, tz=ngon_ngu.gio_lich(), duong_cong=truong_phai.hien_tai("duong_cong"))
 
 
 # ---- TP-1 đợt 3: `diem_khac` — chỗ cách kia (phái Dương Công còn lại) làm khác kết quả này --------------------------
@@ -377,8 +376,8 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
 
 
 def _thang_am(nam: int, thang_: int, den: dt.date) -> str:
-    l0 = lunar.solar_to_lunar(1, thang_, nam, CALENDAR_MERIDIAN_TZ)
-    l1 = lunar.solar_to_lunar(den.day, thang_, nam, CALENDAR_MERIDIAN_TZ)
+    l0 = lunar.solar_to_lunar(1, thang_, nam, ngon_ngu.gio_lich())
+    l1 = lunar.solar_to_lunar(den.day, thang_, nam, ngon_ngu.gio_lich())
     return f"từ {l0[0]}/{l0[1]}{' nhuận' if l0[3] else ''} đến {l1[0]}/{l1[1]}{' nhuận' if l1[3] else ''} âm lịch"
 
 

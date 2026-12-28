@@ -1,14 +1,14 @@
-// UI-5 — ba bản dùng kho lời riêng (繁體 · 简体 · 한국어) phải có CÙNG khung và cùng loại khối với bản Việt / Anh, và không lộ một chữ Việt / Anh
+// UI-5, UI-6 — ba bản (繁體 · 简体 · 한국어) phải có CÙNG khung và cùng loại khối với bản Việt / Anh, và không lộ một chữ Việt / Anh
 // nào của component dùng chung (thiếu chữ phủ thì component rơi về tiếng Anh — bộ quét dưới đây bắt).
 import { expect, test, type Page } from "@playwright/test";
 
 const BAN = [
-  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/about"], cc: ["/ziwei", "/bazi"], nu: "女", soMenu: 4, soForm: 2 },
-  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/about"], cc: ["/ziwei", "/bazi"], nu: "女", soMenu: 4, soForm: 2 },
-  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/about"], cc: ["/saju"], nu: "여자", soMenu: 3, soForm: 0 },
+  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
-const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b/g;
+const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com/g;
 async function chuLa(page: Page): Promise<string[]> {
   const s = await page.evaluate(() => {
     const ds: string[] = [document.title];
@@ -56,15 +56,14 @@ for (const b of BAN) {
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto(b.goc + d);
       await gui(page, b.nu);
-      const tv = d === "/ziwei", kq = page.getByTestId(tv ? "kq-tuvi" : "kq-battu");
-      await expect(kq).toBeVisible();
-      await expect(kq.getByTestId(tv ? "la-so-tu-vi" : "tu-tru")).toBeVisible();
-      if (tv) await expect(kq.getByTestId("dong-hoa-han")).toBeVisible();
-      const ch = kq.getByTestId("chuong-ban");
-      await expect(ch).toHaveCount(tv ? 8 : 5);
+      const tv = d !== "/bazi" && d !== "/saju";
+      await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible();
+      await expect(page.getByTestId(tv ? "la-so-tu-vi" : "battu-tu-tru-tom").first()).toBeVisible();
+      await expect(page.getByTestId(tv ? "ban-do-tu-vi" : "ban-do-bat-tu")).toBeVisible();
+      const ch = page.locator("[data-testid^=lg-chuong-][data-mo]");       // bài luận đủ 13 chương như bản Việt / Anh
+      await expect(ch).toHaveCount(13);
       await expect(ch.first()).toHaveAttribute("data-mo", "1");
-      await expect(ch.nth(1)).toHaveAttribute("data-mo", "0");
-      await kq.getByTestId("bai-doc-ban").getByRole("navigation").getByRole("button").last().click();   // mở hết
+      await page.getByTestId("lg-mo-het").click();
       for (const c of await ch.all()) await expect(c).toHaveAttribute("data-mo", "1");
       expect(await chuLa(page), `${w} ${d}`).toEqual([]);
       expect(await tran(page), `${w} ${d}`).toBeLessThanOrEqual(0);
@@ -75,21 +74,39 @@ for (const b of BAN) {
     await page.goto(b.goc);
     await gui(page, b.nu);
     await page.waitForURL((u) => u.pathname === b.goc + b.cc[0]);
-    await expect(page.locator("[data-testid^=kq-]").first()).toBeVisible();
+    await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible();
     expect(page.url()).not.toMatch(/1992|\?/);
     expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain("1992");
   });
 }
 
-test("đại vận / đại hạn: bấm một giai đoạn → lá số đổi sang năm của giai đoạn ấy", async ({ page }) => {
-  await page.goto("/zh-hant/bazi");
-  await gui(page, "女");
-  await page.getByTestId("tu-tru").getByRole("button").filter({ hasText: "2034–2043" }).click();
-  await expect(page.getByTestId("luu-nien-bat-tu")).toContainText("2034 年流年");
-  await page.goto("/zh-hant/ziwei");
-  await gui(page, "女");
-  await page.getByTestId("dai-han-nhay").getByRole("button").filter({ hasText: "2047" }).click();
-  await expect(page.getByTestId("dong-hoa-han")).toContainText("2047 年");
+const HOI = [["/ko/saju", "여자", "내년에 이직해도 될까요?", `${new Date().getFullYear() + 1}년`, "죽고 싶어요", "109"],
+  ["/zh-hant/ziwei", "女", "明年適合換工作嗎", `${new Date().getFullYear() + 1}年`, "想死", "1925"],
+  ["/zh-hans/bazi", "女", "明年适合换工作吗", `${new Date().getFullYear() + 1}年`, "想死", "1767"]] as const;
+for (const [duong, nu, cau, nam, nguy, so] of HOI)
+  test(`${duong}: gõ câu hỏi bằng tiếng bản ngữ → trả lời đúng năm; câu nguy hiểm → số đường dây`, async ({ page }) => {
+    await page.goto(duong);
+    await gui(page, nu);
+    await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible();
+    const o = page.locator("#hoi-dap form, form:has(textarea)").last().locator("textarea, input").last();
+    for (const [q, co] of [[cau, nam], [nguy, so]] as const) {
+      await o.fill(q);
+      await o.press("Enter");
+      await expect(page.getByTestId("cau-tra-loi").last()).toContainText(co, { timeout: 20_000 });
+    }
+    expect(await chuLa(page)).toEqual([]);
+  });
+
+test("lịch ngày tốt: đổi việc, tìm ngày ra kết quả bằng chữ của bản; trang 손 없는 날 chỉ có ở bản Hàn", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const g of ["/ko", "/zh-hant", "/zh-hans"]) {
+    await page.goto(`${g}/auspicious-dates`);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await chuLa(page), g).toEqual([]);
+    expect(await tran(page), g).toBeLessThanOrEqual(0);
+  }
+  await page.goto("/ko/auspicious-dates");
+  await expect(page.locator("main")).toContainText("손 없는 날");
 });
 
 test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bản phồn thể dùng quả địa cầu", async ({ page, request }) => {
@@ -97,7 +114,7 @@ test("bảng chọn ngôn ngữ: bốn lá cờ là tệp ảnh có thật, bả
     await page.goto(d);
     await expect(async () => { if (!(await page.getByTestId("bang-ngon-ngu").isVisible())) await page.getByTestId("nut-ngon-ngu").click(); await expect(page.getByTestId("bang-ngon-ngu")).toBeVisible({ timeout: 500 }); }).toPass();
     const co = page.getByTestId("bang-ngon-ngu").locator("img");
-    await expect(co, d).toHaveCount(4);
+    await expect(co, d).toHaveCount(5);
     await expect(page.getByTestId("bang-ngon-ngu").getByTestId("dia-cau-zh"), d).toBeVisible();
     for (const s of await co.evaluateAll((ds) => ds.map((x) => x.getAttribute("src")!))) expect((await request.get(s)).headers()["content-type"], s).toContain("svg");
   }

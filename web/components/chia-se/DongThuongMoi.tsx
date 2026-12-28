@@ -1,6 +1,7 @@
 "use client";
 // SAO-V — dòng nhỏ dưới nút chia sẻ nói rõ điều kiện thưởng mời (và hoa hồng nạp Sao khi bật).
 import Link from "@/components/khung/Lien";
+import { D } from "@/components/khung/cau";
 import { usePathname } from "next/navigation";
 import { Gift } from "lucide-react";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
@@ -22,7 +23,7 @@ export function DongThuongMoi({ dangNhap }: { dangNhap: boolean | undefined }) {
     <p className="flex gap-1.5 text-xs text-fg-faint" data-testid="dong-thuong-moi" data-dang-nhap={dangNhap ? "1" : "0"}>
       <Gift className="mt-px size-3.5 shrink-0 text-gold" aria-hidden />
       {dangNhap ? <span>{chu}</span> : (
-        <Link href={signInHref} className="text-gold underline">{en ? "Sign in so your share link rewards both you and your friend with Stars" : DONG_KHACH}</Link>
+        <Link href={signInHref} className="text-gold underline">{en ? D("Sign in so your share link rewards both you and your friend with Stars") : DONG_KHACH}</Link>
       )}
     </p>
   );

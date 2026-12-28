@@ -1,0 +1,712 @@
+{
+ "muc": [
+  {
+   "ten": "0ff501022baa9f",
+   "de_hieu": "67b21007d3cf30",
+   "vi_du": "d12ff16643921c"
+  },
+  {
+   "ten": "0d8f79e2af2659",
+   "de_hieu": "f4011f8c195ca2",
+   "vi_du": "759f4e7c7f424f"
+  },
+  {
+   "ten": "8620701f70df53",
+   "de_hieu": "1eb0891c2b7cf2"
+  },
+  {
+   "ten": "e00fda10c9e351",
+   "de_hieu": "f3fcb955661254"
+  },
+  {
+   "ten": "3995026c91b596",
+   "de_hieu": "5ee0e765adf913"
+  },
+  {
+   "ten": "f5c60789fa1c1a",
+   "de_hieu": "39bf9b0f1d3bc5"
+  },
+  {
+   "ten": "293140418653e4",
+   "de_hieu": "9d295e78a7c259"
+  },
+  {
+   "ten": "d1496c8bf407be",
+   "de_hieu": "3947079f58878e"
+  },
+  {
+   "ten": "31550fa9565372",
+   "de_hieu": "4aaf486631dd47"
+  },
+  {
+   "ten": "47bdd91ebf4541",
+   "de_hieu": "bc16a0daa6e5d3"
+  },
+  {
+   "ten": "7dab77b9a3a208",
+   "de_hieu": "575dd378e93ccb"
+  },
+  {
+   "ten": "c80c8e49bd9c1c",
+   "de_hieu": "5d7fb24adf9fc2"
+  },
+  {
+   "ten": "a5625c6d97a1e3",
+   "de_hieu": "7c2046b44ff009"
+  },
+  {
+   "ten": "8ce160775f9b65",
+   "de_hieu": "27808f4ec4e574"
+  },
+  {
+   "ten": "77e44faf6ee0f0",
+   "de_hieu": "ca1bec61bdbff2"
+  },
+  {
+   "ten": "021bb0a3b3c7b3",
+   "de_hieu": "ad3bc3024c55eb"
+  },
+  {
+   "ten": "4ac8e36825a292",
+   "de_hieu": "4bbb08dd35dc5d",
+   "vi_du": "34df6c462816e0"
+  },
+  {
+   "ten": "8abaf7dae8e5ec",
+   "de_hieu": "64b5d3cad7a60b"
+  },
+  {
+   "ten": "4dd1c3fc6bc06c",
+   "de_hieu": "eea78055eabfb2"
+  },
+  {
+   "ten": "9af3eb856239af",
+   "de_hieu": "1b49490406f417"
+  },
+  {
+   "ten": "66ee8ed07338d8",
+   "de_hieu": "21187db9a24c46",
+   "vi_du": "eb04b4efed68c6"
+  },
+  {
+   "ten": "ca9fba0486ec8e",
+   "de_hieu": "f82851c4aaa992"
+  },
+  {
+   "ten": "e9910d557fc584",
+   "de_hieu": "d99ab1129f089b"
+  },
+  {
+   "ten": "5b15efecd0671a",
+   "de_hieu": "308ac41fba6c2d",
+   "vi_du": "a39e783ae623df"
+  },
+  {
+   "ten": "d5f3d259bd3a8f",
+   "de_hieu": "38a6c96c3544a7"
+  },
+  {
+   "ten": "ad5077cc935c60",
+   "de_hieu": "439e757f3196f0"
+  },
+  {
+   "ten": "6abacaf152e36d",
+   "de_hieu": "265c531ef7298b"
+  },
+  {
+   "ten": "0a606b6ce04d70",
+   "de_hieu": "a20e42870c6ebf"
+  },
+  {
+   "ten": "fbe8a5bff8eff1",
+   "de_hieu": "6cd247ea6daf11"
+  },
+  {
+   "ten": "c322781d71b1ed",
+   "de_hieu": "4a2d0404cc16ee"
+  },
+  {
+   "ten": "14c469062527ec",
+   "de_hieu": "76f04ed7968532"
+  },
+  {
+   "ten": "894f035764cd69",
+   "de_hieu": "36458641304903"
+  },
+  {
+   "ten": "9544dbed02ac8c",
+   "de_hieu": "314e430a50ef4f"
+  },
+  {
+   "ten": "e6cdc6c319d92b",
+   "de_hieu": "088a2ea3270ce4"
+  },
+  {
+   "ten": "284366db26dc6f",
+   "de_hieu": "af23abe3ef70c8"
+  },
+  {
+   "ten": "a3eae2d5671c45",
+   "de_hieu": "7e7a03e71d9fbe"
+  },
+  {
+   "ten": "7aae0aae879720",
+   "de_hieu": "44163ebd796438"
+  },
+  {
+   "ten": "291a36484cd270",
+   "de_hieu": "246d8194e42ec8"
+  },
+  {
+   "ten": "2536e8f945738a",
+   "de_hieu": "427fb5c32ec1f0"
+  },
+  {
+   "ten": "8e928d219a07de",
+   "de_hieu": "68edbae35b24f7"
+  },
+  {
+   "ten": "9630badb103931",
+   "de_hieu": "9ff7c3fe5b6c02"
+  },
+  {
+   "ten": "485325a9e0dba2",
+   "de_hieu": "ccd6d1ad854e91"
+  },
+  {
+   "ten": "261e9592048ad6",
+   "de_hieu": "5d74385932fba0"
+  },
+  {
+   "ten": "a6ef3096d368fe",
+   "de_hieu": "012df08f158754"
+  },
+  {
+   "ten": "280acc92b3095b",
+   "de_hieu": "4c85eba88195e2"
+  },
+  {
+   "ten": "3abc0f05fd8d6b",
+   "de_hieu": "19d3051e9081d9",
+   "vi_du": "d5df85f89ebe86"
+  },
+  {
+   "ten": "bd6ea6a59803f8",
+   "de_hieu": "aaa3debbadeb88"
+  },
+  {
+   "ten": "805a722019ec8a",
+   "de_hieu": "57d485bb209a36"
+  },
+  {
+   "ten": "cb14d0f5b873d4",
+   "de_hieu": "e6e37e98f92c51"
+  },
+  {
+   "ten": "27057b5f3fd5e9",
+   "de_hieu": "03d1af804c93d8"
+  },
+  {
+   "ten": "2a23ad9ba7712a",
+   "de_hieu": "4c7cbec66e17fd"
+  },
+  {
+   "ten": "c44e119f4eaf95",
+   "de_hieu": "196c1d38aafba4"
+  },
+  {
+   "ten": "eaf7e7dd26cb0f",
+   "de_hieu": "dd106204f3d347"
+  },
+  {
+   "ten": "625dc9b35c3136",
+   "de_hieu": "7f0ba294bff06e"
+  },
+  {
+   "ten": "32eff940419304",
+   "de_hieu": "913b79af2e9f84"
+  },
+  {
+   "ten": "2b9bb3a0abfd09",
+   "de_hieu": "5fb527037a09e3"
+  },
+  {
+   "ten": "9c0b2b2e5dbeda",
+   "de_hieu": "c328a72e258749"
+  },
+  {
+   "ten": "6f12a41082bb5b",
+   "de_hieu": "8ba3d6d4dfd094"
+  },
+  {
+   "ten": "3efb3b64548e9f",
+   "de_hieu": "e902c794d3bd7a"
+  },
+  {
+   "ten": "ca0c60cf96ef04",
+   "de_hieu": "14bd12d7ab9107"
+  },
+  {
+   "ten": "3321cea7b5c6d0",
+   "de_hieu": "d1489857ea1253"
+  },
+  {
+   "ten": "de09ecdf5f9074",
+   "de_hieu": "fa6062dfdf3cba"
+  },
+  {
+   "ten": "61774145df15e0",
+   "de_hieu": "dc46412a0ac71b"
+  },
+  {
+   "ten": "e4cff084c41125",
+   "de_hieu": "49add1f4037a6f"
+  },
+  {
+   "ten": "eca03ca32484bb",
+   "de_hieu": "01374727b7c537"
+  },
+  {
+   "ten": "65ecda7db808c9",
+   "de_hieu": "ae81089d4fdf2c"
+  },
+  {
+   "ten": "7b8617c40a3635",
+   "de_hieu": "0dfd8a3cdb9c3c"
+  },
+  {
+   "ten": "65a84bdbdf4e4d",
+   "de_hieu": "1f98410a96e815"
+  },
+  {
+   "ten": "12b1a9d5b1a3b3",
+   "de_hieu": "6c59574d88d506"
+  },
+  {
+   "ten": "a1a11b4659548d",
+   "de_hieu": "3226693fb7904e"
+  },
+  {
+   "ten": "b578bcefd7b2af",
+   "de_hieu": "181972f89ebcbc"
+  },
+  {
+   "ten": "83bd47a28abaa7",
+   "de_hieu": "80702dff36c415"
+  },
+  {
+   "ten": "87ac2f0f7b88c3",
+   "de_hieu": "250285bd73d20e"
+  },
+  {
+   "ten": "b77689aad2b49c",
+   "de_hieu": "43b727c9367f25"
+  },
+  {
+   "ten": "bbb09ca26e3547",
+   "de_hieu": "dfa218a44b3ad2"
+  },
+  {
+   "ten": "5191796ddfbd8b",
+   "de_hieu": "2a536c03547aec"
+  },
+  {
+   "ten": "96dd628776b459",
+   "de_hieu": "329fab8e746b0a"
+  },
+  {
+   "ten": "920bdeeaea29e8",
+   "de_hieu": "1600e1313d7010"
+  },
+  {
+   "ten": "fe62540f6d07fa",
+   "de_hieu": "bf48635915514d"
+  },
+  {
+   "ten": "f93824fdff53fe",
+   "de_hieu": "54b661cce8aaf6"
+  },
+  {
+   "ten": "7d74c9c724796c",
+   "de_hieu": "0e844e3a218fbe"
+  },
+  {
+   "ten": "c03958b3f5c627",
+   "de_hieu": "bf3d175e063a79"
+  },
+  {
+   "ten": "5dfe0ad8afdb72",
+   "de_hieu": "ad51f0647e445a"
+  },
+  {
+   "ten": "52350148634f56",
+   "de_hieu": "5f794cf421dd7f"
+  },
+  {
+   "ten": "3c73290a035eff",
+   "de_hieu": "41de0a70f0d253"
+  },
+  {
+   "ten": "cd7e5d8e8648c2",
+   "de_hieu": "87d5cd5a3e65bb"
+  },
+  {
+   "ten": "f1ce8edd99ed78",
+   "de_hieu": "82614aa42a3154"
+  },
+  {
+   "ten": "6bfe86aad128d0",
+   "de_hieu": "51413693d563e7"
+  },
+  {
+   "ten": "70a45b78c99afb",
+   "de_hieu": "a86a7f763837c5"
+  },
+  {
+   "ten": "b51c42b2eb3377",
+   "de_hieu": "14d72481d03f47"
+  },
+  {
+   "ten": "10a26a3bce1e6a",
+   "de_hieu": "bc6790f30797ee"
+  },
+  {
+   "ten": "b5cafc77d6c6ec",
+   "de_hieu": "7917980bd25b36"
+  },
+  {
+   "ten": "543768442a0e38",
+   "de_hieu": "c394f04143c206"
+  },
+  {
+   "ten": "5c653df4683264",
+   "de_hieu": "8f8283f5d041ae"
+  },
+  {
+   "ten": "56addbee49b262",
+   "de_hieu": "ebf750fba5954b"
+  },
+  {
+   "ten": "61a9f4259e4124",
+   "de_hieu": "5924306d07b228"
+  },
+  {
+   "ten": "22bf47494dfa91",
+   "de_hieu": "5480efb482e692"
+  },
+  {
+   "ten": "84f46e5ab96008",
+   "de_hieu": "03020049a06a57"
+  },
+  {
+   "ten": "cb683a8476be2e",
+   "de_hieu": "c85e42b6973bc6"
+  },
+  {
+   "ten": "663f0cd95aad9d",
+   "de_hieu": "553e128a7e66ea"
+  },
+  {
+   "ten": "2eaf1d34536bb1",
+   "de_hieu": "98d9511457d73a"
+  },
+  {
+   "ten": "6eff94ef7a8250",
+   "de_hieu": "20bd376cd0c6a9"
+  },
+  {
+   "ten": "268e37dbc330ba",
+   "de_hieu": "a69440d8cd2e6c"
+  },
+  {
+   "ten": "08891d6e912da9",
+   "de_hieu": "b0cfa36d8aba28",
+   "vi_du": "af36374bc3296c"
+  },
+  {
+   "ten": "5b697018f7324c",
+   "de_hieu": "4b81c08555c89c"
+  },
+  {
+   "ten": "8dfdf7cf3a26f8",
+   "de_hieu": "072102d11e1ae1"
+  },
+  {
+   "ten": "bc0bb2a3dad984",
+   "de_hieu": "3219f51ee1c74a"
+  },
+  {
+   "ten": "15a3035cfe520a",
+   "de_hieu": "aa0255de5db79b",
+   "vi_du": "633384a5969f76"
+  },
+  {
+   "ten": "6f3d5dd5af06ee",
+   "de_hieu": "ba3a1ac79b2b1b",
+   "vi_du": "46ebdfce888364"
+  },
+  {
+   "ten": "e04daf087d008b",
+   "de_hieu": "b34de91d4e476c"
+  },
+  {
+   "ten": "f8e9f57f4a74a6",
+   "de_hieu": "62bef156d461b0"
+  },
+  {
+   "ten": "3fada57ada17b1",
+   "de_hieu": "1b4978bbfdb918"
+  },
+  {
+   "ten": "a5b8ae8ca47c3b",
+   "de_hieu": "0cc3030c49e011"
+  },
+  {
+   "ten": "879b71074aaa99",
+   "de_hieu": "c1a31b2c8cce55"
+  },
+  {
+   "ten": "7b9300d5f77baa",
+   "de_hieu": "41bbe30ee96ab8"
+  },
+  {
+   "ten": "370d3bf559175a",
+   "de_hieu": "0308e34e46e7de"
+  },
+  {
+   "ten": "7bc97ec8989024",
+   "de_hieu": "dec8e1c31069a1"
+  },
+  {
+   "ten": "d887202fd82821",
+   "de_hieu": "19094f0399f5ee"
+  },
+  {
+   "ten": "411d7fbf1c4f25",
+   "de_hieu": "cd83a51707e65a"
+  },
+  {
+   "ten": "e9a31907f2a7df",
+   "de_hieu": "5d99cf23108ad6"
+  },
+  {
+   "ten": "6264b3e5abccae",
+   "de_hieu": "ed485f22fcd0c1"
+  },
+  {
+   "ten": "e616b5b66a79be",
+   "de_hieu": "ad7cdaba208d46"
+  },
+  {
+   "ten": "e4cff084c41125",
+   "de_hieu": "6d0abf0ed7d396"
+  },
+  {
+   "ten": "ba0e1e5a35c637",
+   "de_hieu": "8be5f345a0aa6a"
+  },
+  {
+   "ten": "0515cc1618d075",
+   "de_hieu": "9efeab392b4a60"
+  },
+  {
+   "ten": "ab8c49e7e8e1ea",
+   "de_hieu": "16422a0c5c8110"
+  },
+  {
+   "ten": "e1c185428143bb",
+   "de_hieu": "64d34b0c03114a"
+  },
+  {
+   "ten": "9e31f5ae73d985",
+   "de_hieu": "d6a3d591e0042b"
+  },
+  {
+   "ten": "660246bdde633d",
+   "de_hieu": "a0926d51132a38"
+  },
+  {
+   "ten": "ce2460b626f98a",
+   "de_hieu": "e917840804adda"
+  },
+  {
+   "ten": "e030016d31776d",
+   "de_hieu": "f695fb4d0539e1"
+  },
+  {
+   "ten": "3e956495d3cbe1",
+   "de_hieu": "3d98d857d0d7cc"
+  },
+  {
+   "ten": "9ea8b661b74aef",
+   "de_hieu": "ef0d0dba40af42"
+  },
+  {
+   "ten": "7b069cd4d30af9",
+   "de_hieu": "4b99a665d61121"
+  },
+  {
+   "ten": "137d116361eb0a",
+   "de_hieu": "3b71f885fd3bb6"
+  },
+  {
+   "ten": "5a9af134635e25",
+   "de_hieu": "77ed58022f121c"
+  },
+  {
+   "ten": "162859b0051706",
+   "de_hieu": "d2ff18f06b0f16"
+  },
+  {
+   "ten": "3ab8951674accd",
+   "de_hieu": "6e0cc9b1f8bfce"
+  },
+  {
+   "ten": "55530e3a772266",
+   "de_hieu": "f5c9c1f78ec204"
+  },
+  {
+   "ten": "eadebf1ac86c8c",
+   "de_hieu": "22dc49169bf2e8"
+  },
+  {
+   "ten": "0b8974a9e4f6c2",
+   "de_hieu": "ceb0b7477c789c"
+  },
+  {
+   "ten": "62803819e9de93",
+   "de_hieu": "8426e35ffcc8e2"
+  },
+  {
+   "ten": "d128e63197b267",
+   "de_hieu": "39f9715d7838d9"
+  },
+  {
+   "ten": "979f7d6c0c5582",
+   "de_hieu": "0a4d020e4a05de"
+  },
+  {
+   "ten": "7dc5683e32a9c2",
+   "de_hieu": "fa55ce6cd925c4"
+  },
+  {
+   "ten": "08cfb76836d29f",
+   "de_hieu": "654e3def0666e0"
+  },
+  {
+   "ten": "65681f8332a342",
+   "de_hieu": "aedd6857dffcaf"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {
+   "ten": "13e0f2d48655e7",
+   "de_hieu": "3e42ecea12ef0e",
+   "vi_du": "2e30f64cdbd6f1"
+  },
+  {
+   "ten": "d4bc4d22a1a35c",
+   "de_hieu": "c37b9a022b7637",
+   "vi_du": "3f19fb43254448"
+  },
+  {
+   "ten": "901c59789ce516",
+   "de_hieu": "ebf57b1b924578",
+   "vi_du": "dcdf384b20657b"
+  },
+  {
+   "ten": "c86a24cb5eb956",
+   "de_hieu": "0ed9f0b73536eb"
+  },
+  {
+   "ten": "805a722019ec8a",
+   "de_hieu": "ecbc34aeb1cc19",
+   "vi_du": "ed1f434bd2edd6"
+  },
+  {},
+  {},
+  {},
+  {},
+  {
+   "ten": "485325a93c6878",
+   "de_hieu": "72f31c3b80cfe8",
+   "vi_du": "98cada5f90f767"
+  }
+ ]
+}

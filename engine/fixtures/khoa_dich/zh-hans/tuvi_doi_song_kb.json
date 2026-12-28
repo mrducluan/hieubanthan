@@ -1,0 +1,3265 @@
+{
+ "muc": {
+  "thuan": "00f61d3b550a7d",
+  "can_bang": "41b3b12a608b64",
+  "can_chu_dong": "d7be935f0153bd"
+ },
+ "cach_cuc_doi_thuong": {
+  "tu_phu_dong_cung": "618c79030625a5",
+  "tu_phu_vu_tuong": "3c0cd47989bd22",
+  "phu_tuong_trieu_vien": "ad1cb62686ab25",
+  "co_nguyet_dong_luong": "df36a25c6db86c",
+  "sat_pha_tham": "db7d5839209f52",
+  "cuc_huong_ly_minh": "699ae4d55e7cb4",
+  "that_sat_trieu_dau": "2e9244c6c4fbc0",
+  "that_sat_nguong_dau": "f44297e54e2bda",
+  "hung_tu_can_nguyen": "069078c389e5c1",
+  "nhat_le_trung_thien": "33b90db45c4d21",
+  "nguyet_lang_thien_mon": "dcb3f4dfe25cb3",
+  "tho_tinh_nhap_mieu": "454fbb8a7db7c5",
+  "anh_tinh_nhap_mieu": "f00d8d4a0c2976",
+  "thach_trung_an_ngoc": "a8a13f6e35c9bb",
+  "cu_nhat_dong_cung": "002e5de6b6e27e",
+  "cu_co_dong_lam": "ba5f382a7fe74f",
+  "tham_vu_dong_hanh": "9c03bdc301c704",
+  "nhat_nguyet_dong_lam": "924a57ade39c99",
+  "minh_chau_xuat_hai": "f70fcf15486ad2",
+  "tam_ky_gia_hoi": "62df444969da77",
+  "song_loc": "f088b8cf21d2ac",
+  "loc_ma_giao_tri": "911859e253d469",
+  "ta_huu_dong_cung": "5ef088f7e890da",
+  "xuong_khuc_dong_cung": "9f04d7892a7b98",
+  "ta_huu_giap_menh": "07decc7aa75a41",
+  "xuong_khuc_giap_menh": "4fa8a034015d48",
+  "khoi_viet_hoi_menh": "162df23776b7eb",
+  "hoa_tham": "fc016ce337eee5",
+  "linh_tham": "41514e4007afa2",
+  "dao_hoa_pham_chu": "5885aca315a230",
+  "kinh_da_giap_menh": "31be74ad4fee9a",
+  "hoa_linh_giap_menh": "a49c379dc3b04a",
+  "khong_kiep_giap_menh": "ec1333c0542374",
+  "ma_dau_doi_kiem": "13989ca7e4acaa",
+  "hoa_ky_thu_menh": "981a526ce6a028",
+  "menh_vo_chinh_dieu": "8940d17bac0151",
+  "than_menh_dong_cung": "806ff3b036ec5e",
+  "quan_than_khanh_hoi": "031a97886751db",
+  "duong_luong_xuong_loc": "d3fe07d008d792",
+  "liem_trinh_van_vu": "e61d5e0475461b",
+  "dan_tri_que_tri": "d8395e7f4eba8b",
+  "nhat_chieu_loi_mon": "06fb5492cd1d09",
+  "nhat_nguyet_tinh_minh": "7050373710548c",
+  "nguyet_sinh_thuong_hai": "2a707693dcf941",
+  "nhat_nguyet_chieu_bich": "6fa29336ea2f91",
+  "co_luong_gia_hoi": "e8827d3a3bcc7c",
+  "van_luong_chan_ky": "009ff54ff8be1d",
+  "phu_cung_van_tinh": "d670b022dd5bce",
+  "tuong_tinh_dac_dia": "8b2e35a585e52e",
+  "hoa_tinh_phan_quy": "6f992da68bfe26",
+  "quyen_loc_hoi_menh": "b2430c2989c66a",
+  "loc_hop_uyen_uong": "a028ee5799c9b9",
+  "loc_ma_boi_an": "4aa61fb04390a0",
+  "minh_loc_am_loc": "a5c5fdd062e3f0",
+  "khoa_minh_loc_am": "135dd23661ff62",
+  "khoa_quyen_loc_giap": "7e3ebc335d548e",
+  "song_loc_giap_menh": "5a80601a12fa9f",
+  "tai_loc_giap_ma": "5fc418f812d936",
+  "quy_tinh_giap_menh": "b2e2f48ee2e4ad",
+  "quyen_sat_hoa_loc": "fabd10a0bcaa0f",
+  "cu_phung_tu_sat": "8901064abf37f4",
+  "menh_ly_phung_khong": "8b9fe091fa2142",
+  "dong_luong_dan_than": "73b6a4aab2d081",
+  "liem_tuong_dong_cung": "0a01f8eecbe797",
+  "vu_sat_dong_cung": "0e65d28d2fc5de",
+  "tu_vi_co_quan": "2b7e38eeeaa5e3",
+  "hoa_ky_thien_di": "5466cf63766e02",
+  "liem_sat_duong": "99c4bd4d4e002c",
+  "cu_hoa_duong": "c4e3c12b51901f",
+  "linh_xuong_da_vu": "044cf09ef5741e",
+  "loc_ton_thu_menh": "840edf1586a6d3",
+  "loc_ton_thu_than": "a68c4d9b00e722",
+  "thien_ma_menh_di": "260b9b26ee61e1",
+  "khoa_quyen_hoi_menh": "232ee0ae6f764c",
+  "co_nguyet_dong_luong_ba": "f9188d767b36bd",
+  "phu_bat_cung_chu": "317ae8ea8deaec"
+ },
+ "tuan_triet": {
+  "Mệnh": {
+   "tuan": "49a5c68778095a",
+   "triet": "66ad478ef07453",
+   "loi_khuyen": "3d78e6d8f32e0e",
+   "loi_khuyen_triet": "6506b8df770cf3"
+  },
+  "Huynh Đệ": {
+   "tuan": "667def4a462df4",
+   "triet": "37d69edb02d972",
+   "loi_khuyen": "bc2659de6fd06e",
+   "loi_khuyen_triet": "5b6f3594e26067"
+  },
+  "Phu Thê": {
+   "tuan": "9a3b6cb72d8c48",
+   "triet": "fe65d6df6e6d57",
+   "loi_khuyen": "9be87ee51cddfc",
+   "loi_khuyen_triet": "56acfd56a1e1c7"
+  },
+  "Tử Nữ": {
+   "tuan": "01c705ae09899e",
+   "triet": "6729881e6d66f3",
+   "loi_khuyen": "f81199db88668f",
+   "loi_khuyen_triet": "317995244f5e92"
+  },
+  "Tài Bạch": {
+   "tuan": "ed399a7c7eef4b",
+   "triet": "6a9439fce0f988",
+   "loi_khuyen": "ab9ffd083cc61d",
+   "loi_khuyen_triet": "04ed16091f99e7"
+  },
+  "Tật Ách": {
+   "tuan": "8621c20172ee8f",
+   "triet": "407c5b8784d80a",
+   "loi_khuyen": "d8ef56e56ba455",
+   "loi_khuyen_triet": "646acdb880ad4d"
+  },
+  "Thiên Di": {
+   "tuan": "c54c552616e173",
+   "triet": "064cca5d61a399",
+   "loi_khuyen": "eb9165383d2569",
+   "loi_khuyen_triet": "11ef4394850b78"
+  },
+  "Nô Bộc": {
+   "tuan": "e5af6658085902",
+   "triet": "9fbb7a6c4caa06",
+   "loi_khuyen": "b787caf0549d2f",
+   "loi_khuyen_triet": "fa6e6b65eb11a8"
+  },
+  "Quan Lộc": {
+   "tuan": "a44e369ee538be",
+   "triet": "0ebe006f8b0c5e",
+   "loi_khuyen": "a031384eed3570",
+   "loi_khuyen_triet": "e12dfe12b77f56"
+  },
+  "Điền Trạch": {
+   "tuan": "ea03563d95052a",
+   "triet": "7878df62861c9b",
+   "loi_khuyen": "01b57c9f981585",
+   "loi_khuyen_triet": "647d77128bf1b8"
+  },
+  "Phúc Đức": {
+   "tuan": "580dc860c63d68",
+   "triet": "18b1324896e536",
+   "loi_khuyen": "83638dd668d11b",
+   "loi_khuyen_triet": "ad700ac9ff5ff4"
+  },
+  "Phụ Mẫu": {
+   "tuan": "0b1f259b44213d",
+   "triet": "ed0805f544b6db",
+   "loi_khuyen": "605e6b3cc4fadb",
+   "loi_khuyen_triet": "4c315c72543241"
+  }
+ },
+ "than_cu": {
+  "Phu Thê": {
+   "y": "25934ca1dc5305",
+   "loi_khuyen": "d63eaf325113ca"
+  },
+  "Tài Bạch": {
+   "y": "113d1eaca2b5ca",
+   "loi_khuyen": "398739dff0f41e"
+  },
+  "Quan Lộc": {
+   "y": "00c2c477ab1a66",
+   "loi_khuyen": "781b9e903cdbcf"
+  },
+  "Thiên Di": {
+   "y": "8afbdd32d1ad83",
+   "loi_khuyen": "d79831078c0000"
+  },
+  "Phúc Đức": {
+   "y": "9cbbe803340f06",
+   "loi_khuyen": "38e4f3b8580bbf"
+  },
+  "Mệnh": {
+   "y": "63921f8b45d27b",
+   "loi_khuyen": "f7dbb1cec7938d"
+  }
+ },
+ "nhom_sao_chi_tiet": {
+  "Lộc Tồn": "df82b3954b73ac",
+  "Tả Phù": "235a5c79ebfef4",
+  "Hữu Bật": "235a5c79ebfef4",
+  "Văn Xương": "f38224ab2540dc",
+  "Văn Khúc": "f38224ab2540dc",
+  "Thiên Khôi": "5b9e4fa131e12e",
+  "Thiên Việt": "5b9e4fa131e12e",
+  "Kình Dương": "d48d31f91e1e7d",
+  "Đà La": "3d0040d028f234",
+  "Hỏa Tinh": "f01e8e8a26c43d",
+  "Linh Tinh": "46f0fce89be912",
+  "Địa Không": "47852d042c5c66",
+  "Địa Kiếp": "fd9eea56639bdd"
+ },
+ "sat_loi_khuyen": {
+  "Mệnh": {
+   "kinh_da": "4b0b19ff659de9",
+   "hoa_linh": "06fa9f0b40fb96",
+   "khong_kiep": "d387e59900c73d"
+  },
+  "Huynh Đệ": {
+   "kinh_da": "e130a0fbd974b7",
+   "hoa_linh": "08b93350e66344",
+   "khong_kiep": "46435dce8d241f"
+  },
+  "Phu Thê": {
+   "kinh_da": "c7570ef67ee219",
+   "hoa_linh": "0a8a3f94851264",
+   "khong_kiep": "de9cfe15d9d62c"
+  },
+  "Tử Nữ": {
+   "kinh_da": "475b5e5806cc60",
+   "hoa_linh": "5395cf76e720c8",
+   "khong_kiep": "ec520e30b9666c"
+  },
+  "Tài Bạch": {
+   "kinh_da": "36d9416df36012",
+   "hoa_linh": "e1fac70f5380b2",
+   "khong_kiep": "b43182201743c9"
+  },
+  "Thiên Di": {
+   "kinh_da": "550b650cc418b3",
+   "hoa_linh": "068db54e8e7ab5",
+   "khong_kiep": "4810045c4d59ae"
+  },
+  "Nô Bộc": {
+   "kinh_da": "b2efbb93a084df",
+   "hoa_linh": "f82c9bc80024f8",
+   "khong_kiep": "b07aa9e6435154"
+  },
+  "Quan Lộc": {
+   "kinh_da": "0d541eadfa462c",
+   "hoa_linh": "f51d4a3ce57695",
+   "khong_kiep": "6b6327db1ef420"
+  },
+  "Điền Trạch": {
+   "kinh_da": "d8e8e7ed950210",
+   "hoa_linh": "19605d62196eb7",
+   "khong_kiep": "9d7137f63872fe"
+  },
+  "Phúc Đức": {
+   "kinh_da": "d0e0a9985bc242",
+   "hoa_linh": "cb1f92050eda6e",
+   "khong_kiep": "fa8d10a65e0f91"
+  },
+  "Phụ Mẫu": {
+   "kinh_da": "0ebda9b2cef992",
+   "hoa_linh": "b92cd220434510",
+   "khong_kiep": "3cf80cd33dffaa"
+  }
+ },
+ "nhom_sao_linh_vuc": {
+  "sat": {
+   "Phu Thê": {
+    "loi_khuyen": "0a8a3f94851264",
+    "y": "9918e37925ea4d"
+   },
+   "Tài Bạch": {
+    "loi_khuyen": "e1fac70f5380b2",
+    "y": "a722ce97a2a628"
+   },
+   "Quan Lộc": {
+    "loi_khuyen": "6b6327db1ef420",
+    "y": "8620b082be264a"
+   },
+   "Mệnh": {
+    "y": "09546fefa1776a",
+    "loi_khuyen": "a2b3e83166d703"
+   },
+   "Huynh Đệ": {
+    "y": "2887f6aca15372",
+    "loi_khuyen": "287cfe111ef83e"
+   },
+   "Tử Nữ": {
+    "y": "1dbb6bbcc5e148",
+    "loi_khuyen": "60a1846598b626"
+   },
+   "Tật Ách": {
+    "y": "e26c10349a7f02",
+    "loi_khuyen": "948ca82c696e21"
+   },
+   "Thiên Di": {
+    "y": "09705ff1a27556",
+    "loi_khuyen": "3158b602ed8ace"
+   },
+   "Nô Bộc": {
+    "y": "d0a47bc5a56dff",
+    "loi_khuyen": "79779d8fed4872"
+   },
+   "Điền Trạch": {
+    "y": "a44293ed12a75f",
+    "loi_khuyen": "a0dee5cdfc1953"
+   },
+   "Phúc Đức": {
+    "y": "50885434a82708",
+    "loi_khuyen": "cc0805ed303cd3"
+   },
+   "Phụ Mẫu": {
+    "y": "2b40318b61de5e",
+    "loi_khuyen": "c33d24d76955dc"
+   }
+  },
+  "cat": {
+   "Mệnh": {
+    "y": "443263d269d06d",
+    "loi_khuyen": "0304a9ef66b5b9"
+   },
+   "Huynh Đệ": {
+    "y": "ac0d4a983b33e1",
+    "loi_khuyen": "2ed553b3fb1249"
+   },
+   "Phu Thê": {
+    "y": "ee161b6aa362c8",
+    "loi_khuyen": "0b9cf3b4a355b3"
+   },
+   "Tử Nữ": {
+    "y": "4eb2d57b589703",
+    "loi_khuyen": "20cbac47e9ec8a"
+   },
+   "Tài Bạch": {
+    "y": "e71a37ac0704f9",
+    "loi_khuyen": "27975ea11af7f0"
+   },
+   "Tật Ách": {
+    "y": "32c903ecc28eb7",
+    "loi_khuyen": "feead55d91687b"
+   },
+   "Thiên Di": {
+    "y": "2403f007925fe2",
+    "loi_khuyen": "2cbf901907629e"
+   },
+   "Nô Bộc": {
+    "y": "d2405e26735332",
+    "loi_khuyen": "c357897968db68"
+   },
+   "Quan Lộc": {
+    "y": "13867c8c2391be",
+    "loi_khuyen": "a4c0418ead8deb"
+   },
+   "Điền Trạch": {
+    "y": "e8d9e31a5c29ec",
+    "loi_khuyen": "ed494a473cbc43"
+   },
+   "Phúc Đức": {
+    "y": "20981cb8d943cb",
+    "loi_khuyen": "9c88eac475daf9"
+   },
+   "Phụ Mẫu": {
+    "y": "dc22a582d73849",
+    "loi_khuyen": "b855f682979951"
+   }
+  },
+  "dao_hoa": {
+   "Mệnh": {
+    "y": "2daa473bb0ea6a",
+    "loi_khuyen": "490d7074afe62f"
+   },
+   "Huynh Đệ": {
+    "y": "1921dd6f707a10",
+    "loi_khuyen": "7acff66e971a32"
+   },
+   "Phu Thê": {
+    "y": "a9b0b10cbcab6b",
+    "loi_khuyen": "07bae0192894d6"
+   },
+   "Tử Nữ": {
+    "y": "b40dd988979d08",
+    "loi_khuyen": "f1942840075e4a"
+   },
+   "Tài Bạch": {
+    "y": "e362fb83e98906",
+    "loi_khuyen": "f4843657ae386e"
+   },
+   "Tật Ách": {
+    "y": "e56b21cee8efc9",
+    "loi_khuyen": "8c8e81a88c708e"
+   },
+   "Thiên Di": {
+    "y": "523cdc61a69844",
+    "loi_khuyen": "381d7507900b71"
+   },
+   "Nô Bộc": {
+    "y": "bb9c2352dadfda",
+    "loi_khuyen": "2bcb79667fa062"
+   },
+   "Quan Lộc": {
+    "y": "57ee2a1780e5db",
+    "loi_khuyen": "75be5385ced220"
+   },
+   "Điền Trạch": {
+    "y": "72b5466bededcc",
+    "loi_khuyen": "363e5a42c146cc"
+   },
+   "Phúc Đức": {
+    "y": "4a72345bd2a6fb",
+    "loi_khuyen": "8b1421a230bcfb"
+   },
+   "Phụ Mẫu": {
+    "y": "cb9aa267da0275",
+    "loi_khuyen": "66aee36d4feead"
+   }
+  }
+ },
+ "hoa_linh_vuc": {
+  "Lộc": {
+   "Mệnh": {
+    "y": "91bb33a5773fa6",
+    "loi_khuyen": "2c1e8de01e4dc4"
+   },
+   "Huynh Đệ": {
+    "y": "98d79e676d47ae",
+    "loi_khuyen": "ca729abf3abd7d"
+   },
+   "Phu Thê": {
+    "y": "bc729da791b1fb",
+    "loi_khuyen": "1d0e1285d7b0a8"
+   },
+   "Tử Nữ": {
+    "y": "24b1c2377ece91",
+    "loi_khuyen": "5b48acb3ba3481"
+   },
+   "Tài Bạch": {
+    "y": "fdbf4355724228",
+    "loi_khuyen": "31a8522cd8dab0"
+   },
+   "Tật Ách": {
+    "y": "95dcc75549b8bc",
+    "loi_khuyen": "a16187afce9114"
+   },
+   "Thiên Di": {
+    "y": "12c57789f1bc3e",
+    "loi_khuyen": "a5d1538a01bb89"
+   },
+   "Nô Bộc": {
+    "y": "c2055e92700bc2",
+    "loi_khuyen": "9819e252786eb1"
+   },
+   "Quan Lộc": {
+    "y": "530ed62aa875a1",
+    "loi_khuyen": "745df30084f1fb"
+   },
+   "Điền Trạch": {
+    "y": "19602025dee9b7",
+    "loi_khuyen": "45d11c8811e2a0"
+   },
+   "Phúc Đức": {
+    "y": "9ff31b40282c80",
+    "loi_khuyen": "d860592a08b871"
+   },
+   "Phụ Mẫu": {
+    "y": "fd056ef65eb83e",
+    "loi_khuyen": "bee61c94a55a23"
+   }
+  },
+  "Quyền": {
+   "Mệnh": {
+    "y": "087287acd7aa9a",
+    "loi_khuyen": "d0adea499a4488"
+   },
+   "Huynh Đệ": {
+    "y": "fe06c621aeae8f",
+    "loi_khuyen": "5ee2198e31d18a"
+   },
+   "Phu Thê": {
+    "y": "c8fa29c864151c",
+    "loi_khuyen": "0ce1914da68bd1"
+   },
+   "Tử Nữ": {
+    "y": "f5f921bd9ec6d9",
+    "loi_khuyen": "b71cd4c5dbffc2"
+   },
+   "Tài Bạch": {
+    "y": "24db2d998382e1",
+    "loi_khuyen": "4ebb04bd5f6232"
+   },
+   "Tật Ách": {
+    "y": "b0fa7db88c3bed",
+    "loi_khuyen": "20453d1818374b"
+   },
+   "Thiên Di": {
+    "y": "8a6108386aa114",
+    "loi_khuyen": "98fb3f27684974"
+   },
+   "Nô Bộc": {
+    "y": "aaf8d68a629345",
+    "loi_khuyen": "a82b5e8adbe2c4"
+   },
+   "Quan Lộc": {
+    "y": "395c6a8a75df0d",
+    "loi_khuyen": "871cb39af5f357"
+   },
+   "Điền Trạch": {
+    "y": "e6d7d752150b5b",
+    "loi_khuyen": "e89bf3dcea2fb3"
+   },
+   "Phúc Đức": {
+    "y": "9e365863bb50a8",
+    "loi_khuyen": "3a7f4c36fcbb9f"
+   },
+   "Phụ Mẫu": {
+    "y": "997e8ca9ce90c0",
+    "loi_khuyen": "3ab1d1da1154bc"
+   }
+  },
+  "Khoa": {
+   "Mệnh": {
+    "y": "001123ad202589",
+    "loi_khuyen": "3479a29ff27c5c"
+   },
+   "Huynh Đệ": {
+    "y": "a23b2a5e4e4c86",
+    "loi_khuyen": "38385742ed73f0"
+   },
+   "Phu Thê": {
+    "y": "c76c4e5f2ec105",
+    "loi_khuyen": "2954cbe240ebc6"
+   },
+   "Tử Nữ": {
+    "y": "15f79b755c5f5b",
+    "loi_khuyen": "24e312ff39ffad"
+   },
+   "Tài Bạch": {
+    "y": "e221110b5ba931",
+    "loi_khuyen": "74c93f612f5261"
+   },
+   "Tật Ách": {
+    "y": "3d84827d548db5",
+    "loi_khuyen": "df9c49265bc3d9"
+   },
+   "Thiên Di": {
+    "y": "82e6c596c5d39f",
+    "loi_khuyen": "627f39ad922e23"
+   },
+   "Nô Bộc": {
+    "y": "0210f4cd49d18e",
+    "loi_khuyen": "3b1c833c492748"
+   },
+   "Quan Lộc": {
+    "y": "73b7fda6c01a24",
+    "loi_khuyen": "141202258b378b"
+   },
+   "Điền Trạch": {
+    "y": "d83d5384e972c6",
+    "loi_khuyen": "ac71928fdc7990"
+   },
+   "Phúc Đức": {
+    "y": "5803576b8c2ef1",
+    "loi_khuyen": "61e4ae2e416d14"
+   },
+   "Phụ Mẫu": {
+    "y": "45324b4bdf27a0",
+    "loi_khuyen": "bad25237dbdad8"
+   }
+  },
+  "Kỵ": {
+   "Mệnh": {
+    "y": "fcd4209276a76d",
+    "loi_khuyen": "a27509c3b8559c"
+   },
+   "Huynh Đệ": {
+    "y": "91baea5230dae0",
+    "loi_khuyen": "7cee1d1ba78beb"
+   },
+   "Phu Thê": {
+    "y": "94c7d28f3d0415",
+    "loi_khuyen": "038a240de4c441"
+   },
+   "Tử Nữ": {
+    "y": "33a386d3f371a0",
+    "loi_khuyen": "adfd50c5b29444"
+   },
+   "Tài Bạch": {
+    "y": "0dc8f7f1e50b43",
+    "loi_khuyen": "63ec9eecbb1437"
+   },
+   "Tật Ách": {
+    "y": "fee01f2ad68bc3",
+    "loi_khuyen": "f158449df96e15"
+   },
+   "Thiên Di": {
+    "y": "10fd964a882434",
+    "loi_khuyen": "06f405c8bf3009"
+   },
+   "Nô Bộc": {
+    "y": "1096aaa1009963",
+    "loi_khuyen": "c0ff3e83d19682"
+   },
+   "Quan Lộc": {
+    "y": "07ce17e1a46ce3",
+    "loi_khuyen": "1ce8f80d585a3e"
+   },
+   "Điền Trạch": {
+    "y": "5d0bfbed7e0e44",
+    "loi_khuyen": "1229b52fc0a2dc"
+   },
+   "Phúc Đức": {
+    "y": "206602a1774414",
+    "loi_khuyen": "bbe81c1f006256"
+   },
+   "Phụ Mẫu": {
+    "y": "5251c8329f6189",
+    "loi_khuyen": "3c4797cbd5c8b6"
+   }
+  }
+ },
+ "luu_y_mang": {
+  "tien_bac": {
+   "thuan": {
+    "luu_y": "4269cab62bdc71",
+    "viec": "7164720571954f"
+   },
+   "can_bang": {
+    "luu_y": "db1a5fc532ca90",
+    "viec": "a252f86233e138"
+   },
+   "can_chu_dong": {
+    "luu_y": "be13ffe0d08e12",
+    "viec": "8f6d83877974aa"
+   }
+  },
+  "cong_viec": {
+   "thuan": {
+    "luu_y": "37a7ee54013323",
+    "viec": "32ee8fb49e5775"
+   },
+   "can_bang": {
+    "luu_y": "53dfa382fee1c4",
+    "viec": "52f7a90a60c783"
+   },
+   "can_chu_dong": {
+    "luu_y": "6a279340d4ce31",
+    "viec": "76a7d8bd0b8e64"
+   }
+  },
+  "tinh_cam": {
+   "thuan": {
+    "luu_y": "5b89036906842a",
+    "viec": "36141d0c04b543"
+   },
+   "can_bang": {
+    "luu_y": "0e4ebb14d297be",
+    "viec": "103ea90ebc5bea"
+   },
+   "can_chu_dong": {
+    "luu_y": "67a2ef9d36a0db",
+    "viec": "52238bde1c4a67"
+   }
+  },
+  "con_cai": {
+   "thuan": {
+    "luu_y": "fff4596acca270",
+    "viec": "50baec585c044a"
+   },
+   "can_bang": {
+    "luu_y": "1b396cff59d12b",
+    "viec": "4ec284f14914a6"
+   },
+   "can_chu_dong": {
+    "luu_y": "b0bee6a58b9fbe",
+    "viec": "ece27f3bcc4f11"
+   }
+  },
+  "di_lai": {
+   "thuan": {
+    "luu_y": "74444f3281cdce",
+    "viec": "268574a1efbb4f"
+   },
+   "can_bang": {
+    "luu_y": "c427fa25815895",
+    "viec": "56bc2c64943eb1"
+   },
+   "can_chu_dong": {
+    "luu_y": "51e8445008ca44",
+    "viec": "688a893525b3e2"
+   }
+  },
+  "giay_to": {
+   "thuan": {
+    "luu_y": "f512b17d2a9ac7",
+    "viec": "02b45daa038c0e"
+   },
+   "can_bang": {
+    "luu_y": "9faf8597e84b46",
+    "viec": "37c5a3d82b02c7"
+   },
+   "can_chu_dong": {
+    "luu_y": "4688f6bdc0e852",
+    "viec": "9f2fe3e998d13a"
+   }
+  },
+  "suc_khoe": {
+   "thuan": {
+    "luu_y": "58c9b521412377",
+    "viec": "f4a6f13aa15833"
+   },
+   "can_bang": {
+    "luu_y": "b05951bd99914a",
+    "viec": "90102bb02019ef"
+   },
+   "can_chu_dong": {
+    "luu_y": "1bebc9931187d9",
+    "viec": "8fd78a086ca930"
+   }
+  }
+ },
+ "van_han": {
+  "ky_nhap": {
+   "Mệnh": {
+    "lon": {
+     "y": "1bebc9931187d9",
+     "tranh": "b08128a1256b6a",
+     "lam": "bf332412caa261"
+    },
+    "nhan": "e98c19dc36a58c",
+    "mang": "2a0caa637eff4b",
+    "tre": {
+     "y": "739aa89af2cdb4",
+     "tranh": "c3f94ab54f08e4",
+     "lam": "8143ebea2426b3"
+    }
+   },
+   "Tài Bạch": {
+    "nhan": "52e528df287973",
+    "mang": "676562895ca468",
+    "tre": {
+     "y": "4bf4ab8660c5ce",
+     "tranh": "abff018c921bde",
+     "lam": "b4444805fb76e0"
+    },
+    "lon": {
+     "y": "4ee28d135c41a2",
+     "tranh": "d067bc377e116c",
+     "lam": "a472472925cdc6"
+    }
+   },
+   "Quan Lộc": {
+    "nhan": "068172c217a30d",
+    "mang": "00c8f865bc62d1",
+    "tre": {
+     "y": "6a5eca63e13785",
+     "tranh": "fbac77482ce593",
+     "lam": "b16ee0a2a4d2dc"
+    },
+    "lon": {
+     "y": "30333840601d19",
+     "tranh": "42750ba7b3dda7",
+     "lam": "e2f4034d22c16e"
+    }
+   },
+   "Phu Thê": {
+    "nhan": "9ee5e2b0024291",
+    "mang": "c865eeb8b44e93",
+    "tre": {
+     "y": "11f636e1ed0981",
+     "tranh": "070a7ffe78265b",
+     "lam": "f6e236169aed4b"
+    },
+    "lon": {
+     "y": "e9f1cde400b59b",
+     "tranh": "1676556574ad3a",
+     "lam": "afd58c31703bb1"
+    }
+   },
+   "Điền Trạch": {
+    "nhan": "32fd45660cf894",
+    "mang": "f9ea6116dda9bf",
+    "tre": {
+     "y": "403d1374b09010",
+     "tranh": "f87008e575ffa7",
+     "lam": "3c962d92953c7f"
+    },
+    "lon": {
+     "y": "81e415ce1b8127",
+     "tranh": "d28433676b35d7",
+     "lam": "b4ce2dceec3102"
+    }
+   }
+  },
+  "loc_nhap": {
+   "Tài Bạch": {
+    "mang": "676562895ca468",
+    "nhan": "c9f32123323989",
+    "y": "9378b21bbcf88c",
+    "lam": "38e936e462abcf"
+   },
+   "Quan Lộc": {
+    "mang": "00c8f865bc62d1",
+    "nhan": "8c52e1b5f07bf7",
+    "y": "aba5cef42da1d2",
+    "lam": "8e0a9eaafcd217"
+   },
+   "Phu Thê": {
+    "mang": "40c132095bec26",
+    "nhan": "4bca899b70d10a",
+    "y": "5139dcf5387d35",
+    "lam": "a00f755bb1f79e"
+   },
+   "Điền Trạch": {
+    "mang": "5ad92c4ca38b06",
+    "nhan": "8969dd6f0f104e",
+    "y": "1956ab2aacdef6",
+    "lam": "446036406c7f2f"
+   },
+   "Mệnh": {
+    "nhan": "dea13de642c4c5",
+    "mang": "85af6fe7d5f06f",
+    "y": "049654fe50b9c1",
+    "lam": "8ec3e2aa1d5fa3"
+   }
+  },
+  "ky_chieu": {
+   "Quan Lộc": {
+    "mang": "00c8f865bc62d1",
+    "nhan": "4ed1055ea4f200",
+    "y": "b585bae24075b0",
+    "tranh": "2d56ce725d3ee5",
+    "lam": "b745e8f5978227"
+   },
+   "Mệnh": {
+    "nhan": "3128a4cc2b38fb",
+    "mang": "d816c1e09c141f",
+    "y": "77f2139afea54e",
+    "tranh": "9b0fd74816d4c1",
+    "lam": "0deb1013054ca3"
+   },
+   "Tài Bạch": {
+    "nhan": "086ba5f5d480d5",
+    "mang": "c4a693e01622d5",
+    "y": "5e44ad76bc0c66",
+    "tranh": "fca2bbd2738c35",
+    "lam": "8c1e833a616d25"
+   },
+   "Phu Thê": {
+    "nhan": "aeef83a874f9cd",
+    "mang": "40c132095bec26",
+    "y": "8dceeb9b6e50ae",
+    "tranh": "579728c3ba7ec0",
+    "lam": "e313da978bfb6f"
+   },
+   "Điền Trạch": {
+    "nhan": "cebf155214b0b9",
+    "mang": "5ad92c4ca38b06",
+    "y": "05bad2f9fb3c36",
+    "tranh": "16f5e304f6692f",
+    "lam": "437bceb8ecc9e5"
+   }
+  },
+  "nho": {
+   "ky": {
+    "nhan": "138fd5315a38e0",
+    "Mệnh": {
+     "nhan": "883afffe2188da",
+     "mang": "ba3c0e4b6bd110",
+     "y": "fd2c5279218672",
+     "tranh": "cafddb2f9be4ba",
+     "lam": "3419086827a2ed"
+    },
+    "Tài Bạch": {
+     "nhan": "b204aa46166391",
+     "mang": "70bdc4897698e2",
+     "y": "9537b32013c80f",
+     "tranh": "53d20f7bbb36bf",
+     "lam": "3315896f30ea72"
+    },
+    "Quan Lộc": {
+     "nhan": "d66678b7c5d0ab",
+     "mang": "1b9582786bb8f3",
+     "y": "c1babe067c21da",
+     "tranh": "0513a3ca5d03cb",
+     "lam": "9f04f02d94b364"
+    },
+    "Phu Thê": {
+     "nhan": "03fb9534695f44",
+     "mang": "f63fac984785d5",
+     "y": "8098256a62c85f",
+     "tranh": "58abcd68608bce",
+     "lam": "2db7219be6daa9"
+    },
+    "Điền Trạch": {
+     "nhan": "6c919696d65d67",
+     "mang": "4f413e0004f432",
+     "y": "429311ddfe6aa9",
+     "tranh": "53ba556a95c658",
+     "lam": "89c3cf0282ccb3"
+    }
+   },
+   "loc": {
+    "Mệnh": {
+     "mang": "ba3c0e4b6bd110",
+     "nhan": "bf91445418adc7",
+     "y": "b9b03cfe33c490",
+     "lam": "5ccf160049699a"
+    },
+    "Tài Bạch": {
+     "mang": "70bdc4897698e2",
+     "nhan": "7b77ed95f4c571",
+     "y": "e982fc669c19a8",
+     "lam": "15cb8e983fca36"
+    },
+    "Quan Lộc": {
+     "mang": "1b9582786bb8f3",
+     "nhan": "7d3200424aa977",
+     "y": "599aab5cdb0f65",
+     "lam": "9b8fba861e4f8b"
+    },
+    "Phu Thê": {
+     "mang": "f63fac984785d5",
+     "nhan": "cacfad563d16f4",
+     "y": "28bce0148e126f",
+     "lam": "4b3e3ebefd48f8"
+    },
+    "nhan": "709b75665dd315",
+    "Điền Trạch": {
+     "nhan": "574a2ac5dc26cc",
+     "mang": "29ae8b54fc7afe",
+     "y": "2e196caae76e7f",
+     "lam": "33078992ab3e2d"
+    }
+   }
+  },
+  "co": {
+   "nam_tuoi": {
+    "nhan": "0c878dffadd895",
+    "y": "1882fdfc66b0e7",
+    "tranh": "b926e5cbd481ef",
+    "lam": "de35dfafe391b9"
+   },
+   "xung_tuoi": {
+    "nhan": "072391b2e545fa",
+    "y": "1551c65d429ac8",
+    "tranh": "e6d9466dd57dfb",
+    "lam": "711ac0e7433a66"
+   },
+   "va_tuoi": {
+    "nhan": "2a3fec350cf024",
+    "y": "796aab531b7978"
+   },
+   "tam_tai": {
+    "nhan": "8ac25a7d9eeca5",
+    "y": "71e5caa8c13bd0",
+    "tranh": "55e1e70422da36",
+    "lam": "755eba38fa7be1"
+   }
+  }
+ },
+ "linh_vuc": {
+  "Mệnh": {
+   "ten_doi_thuong": "826bfb01c8e970",
+   "mo_ta": "43ba87bb72da63"
+  },
+  "Huynh Đệ": {
+   "ten_doi_thuong": "129bb41f8d85fc",
+   "mo_ta": "09b3beddb5f6d2"
+  },
+  "Phu Thê": {
+   "ten_doi_thuong": "c865eeb8e2ae28",
+   "mo_ta": "ec4830cff275e8"
+  },
+  "Tử Nữ": {
+   "ten_doi_thuong": "9ae1261e5f8874",
+   "mo_ta": "a8b6662a2cc0ac"
+  },
+  "Tài Bạch": {
+   "ten_doi_thuong": "676562895ca468",
+   "mo_ta": "c967f76e4f0e8e"
+  },
+  "Tật Ách": {
+   "ten_doi_thuong": "6b0e09eaaa18b6",
+   "mo_ta": "ed0176b6f4962b"
+  },
+  "Thiên Di": {
+   "ten_doi_thuong": "f7b74b1f3dae27",
+   "mo_ta": "4c557ad06a0684"
+  },
+  "Nô Bộc": {
+   "ten_doi_thuong": "f4c78a870cd556",
+   "mo_ta": "e1cdd914567d8e"
+  },
+  "Quan Lộc": {
+   "ten_doi_thuong": "00c8f865bc62d1",
+   "mo_ta": "4e0c12f7082862"
+  },
+  "Điền Trạch": {
+   "ten_doi_thuong": "5ad92c4c76a9d5",
+   "mo_ta": "77ccccdf240846"
+  },
+  "Phúc Đức": {
+   "ten_doi_thuong": "da2e0108e7f7bd",
+   "mo_ta": "e0028d39e16a46"
+  },
+  "Phụ Mẫu": {
+   "ten_doi_thuong": "04c6f89f37042c",
+   "mo_ta": "b8ac655ecfb4a7"
+  }
+ },
+ "sao_linh_vuc": {
+  "Tử Vi": {
+   "Mệnh": {
+    "sang": {
+     "manh": "392d7941d50d04",
+     "de_vap": "0f136101e2c6bc",
+     "loi_khuyen": "1b4aa9a6e083c8"
+    },
+    "ham": {
+     "manh": "8ca36fe22fd406",
+     "de_vap": "a3185fbc8eaef2",
+     "loi_khuyen": "c0197a7e183719"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "002c6410a2bdd5",
+     "de_vap": "6705fd6300d95b",
+     "loi_khuyen": "1b3b57add04385"
+    },
+    "ham": {
+     "manh": "e4ff243eb75dd8",
+     "de_vap": "36880ca6652c04",
+     "loi_khuyen": "838a256b2d3c77"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "bd8767206f2cfc",
+     "de_vap": "5ffbbbd224d850",
+     "loi_khuyen": "e8e5fb7f61e74e"
+    },
+    "ham": {
+     "manh": "6fe1f3ea702fef",
+     "de_vap": "7e63710f7987f0",
+     "loi_khuyen": "bd9af65ad264f4"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "06ab209ea65793",
+     "de_vap": "e873b6d57e4438",
+     "loi_khuyen": "56b61a0998932d"
+    },
+    "ham": {
+     "manh": "feed932d3844ad",
+     "de_vap": "d5e53a68ce2037",
+     "loi_khuyen": "6d51f34b0ad5cf"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "02532a3d450bf7",
+     "de_vap": "ca63b9f7e5e307",
+     "loi_khuyen": "2a1ca638069100"
+    },
+    "ham": {
+     "manh": "6cbcf1653d14ea",
+     "de_vap": "8287e8dd6ef9f6",
+     "loi_khuyen": "9f3af0fddcd43d"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "ee12c79692d04d",
+     "de_vap": "a1fc73a6a3a62e",
+     "loi_khuyen": "4f7ffb41953872"
+    },
+    "ham": {
+     "manh": "c11adf28b8e818",
+     "de_vap": "63c49abfc0161c",
+     "loi_khuyen": "1d0a96104bcaf7"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "ce98440477ade7",
+     "de_vap": "d55766ca58a12b",
+     "loi_khuyen": "6e8a95ee25cdec"
+    },
+    "ham": {
+     "manh": "640beecf6c7632",
+     "de_vap": "3f635532d309e0",
+     "loi_khuyen": "6b19937c2084b3"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "5b0722a03a8f5e",
+     "de_vap": "d6b67f760d0c2f",
+     "loi_khuyen": "ac20740722c996"
+    },
+    "ham": {
+     "manh": "17934458fdc8ae",
+     "de_vap": "2e3307203d0c7a",
+     "loi_khuyen": "2e74d5e41c3f61"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "647dbd5c155cea",
+     "de_vap": "3ec87fd268529c",
+     "loi_khuyen": "ae702fa66b58ba"
+    },
+    "ham": {
+     "manh": "258605184a7f76",
+     "de_vap": "05afe1ea55d254",
+     "loi_khuyen": "118ed033a9cb49"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "ac9d66b8acfbe4",
+     "de_vap": "ff65dad661d53c",
+     "loi_khuyen": "985ac9a42ac959"
+    },
+    "ham": {
+     "manh": "39c24d8328b91d",
+     "de_vap": "0bb327253c0fb2",
+     "loi_khuyen": "2ae5dab6542939"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "d58f5e0b233838",
+     "de_vap": "5848a9a5d52755",
+     "loi_khuyen": "88c1b0c650e161"
+    },
+    "ham": {
+     "manh": "d7f9f2be6d6a1e",
+     "de_vap": "56866f11a6909b",
+     "loi_khuyen": "a2559ba3143c42"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "9b6999a5f1b608",
+     "de_vap": "0b571ca1a310bf",
+     "loi_khuyen": "d794aba76f87f5"
+    },
+    "ham": {
+     "manh": "55c46818c3b1ec",
+     "de_vap": "dbc36b24382a40",
+     "loi_khuyen": "5f2f0feee9bad2"
+    }
+   }
+  },
+  "Thiên Cơ": {
+   "Mệnh": {
+    "sang": {
+     "manh": "ba944949b25bb1",
+     "de_vap": "43764dcad11543",
+     "loi_khuyen": "517dd161775784"
+    },
+    "ham": {
+     "manh": "d11780cd05254d",
+     "de_vap": "3858cac239f11a",
+     "loi_khuyen": "f077b8854db8b5"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "722523162bf762",
+     "de_vap": "344891cdf63f61",
+     "loi_khuyen": "606c2f1f267247"
+    },
+    "ham": {
+     "manh": "ba6fa7e2fc12d4",
+     "de_vap": "57c92fb1efe3e9",
+     "loi_khuyen": "3a3d51f50ad37e"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "056ce751e54f28",
+     "de_vap": "ca95db473813d9",
+     "loi_khuyen": "c4030f54698fcc"
+    },
+    "ham": {
+     "manh": "347307e1325abd",
+     "de_vap": "b148d2f359b0b0",
+     "loi_khuyen": "b652ecf89032c7"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "4fbf2836d98d9d",
+     "de_vap": "d6f740ebd3eafe",
+     "loi_khuyen": "6219f0f208cf5e"
+    },
+    "ham": {
+     "manh": "7ae717c6ebc97f",
+     "de_vap": "67795c1c3114db",
+     "loi_khuyen": "4587fc36eb84ee"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "d1709a0d8276ab",
+     "de_vap": "842277c5f1e955",
+     "loi_khuyen": "88fb6befa93337"
+    },
+    "ham": {
+     "manh": "e018617abca987",
+     "de_vap": "e0d1d0385f007d",
+     "loi_khuyen": "59bcc64377636a"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "72ea9391e712fc",
+     "de_vap": "eb95eb19d60f74",
+     "loi_khuyen": "a87d8b77f83158"
+    },
+    "ham": {
+     "manh": "8da9f785e03248",
+     "de_vap": "d5badfc313234f",
+     "loi_khuyen": "118e14f30c2e84"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "1abe2e1b4a83ee",
+     "de_vap": "d203a44dfc836e",
+     "loi_khuyen": "9d12d07c68733d"
+    },
+    "ham": {
+     "manh": "7d99c862c262fd",
+     "de_vap": "0164ac01ad9b1d",
+     "loi_khuyen": "50ab18ca41f5b2"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "b23e18828c855b",
+     "de_vap": "719c86b698fe30",
+     "loi_khuyen": "63b2b767595865"
+    },
+    "ham": {
+     "manh": "15092ee693060e",
+     "de_vap": "263bbe9368249c",
+     "loi_khuyen": "fb828ca124ad57"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "3dc1fada0a40a8",
+     "de_vap": "f66fe120b4d48b",
+     "loi_khuyen": "c96b8e4e7d4536"
+    },
+    "ham": {
+     "manh": "4074fce4ff7ed4",
+     "de_vap": "b4dca364060b63",
+     "loi_khuyen": "86f9d1a2a5cfff"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "fa9ee8e78c52db",
+     "de_vap": "0a56620ba4d353",
+     "loi_khuyen": "1aebd974e43790"
+    },
+    "ham": {
+     "manh": "840f14a7c9cc3a",
+     "de_vap": "534454a9694be3",
+     "loi_khuyen": "55312a7ba34329"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "3cb70cde9f0c20",
+     "de_vap": "986f0a865f9783",
+     "loi_khuyen": "c5a3f9ff01ea2b"
+    },
+    "ham": {
+     "manh": "5664563b3b7873",
+     "de_vap": "2c7cec21afd603",
+     "loi_khuyen": "4b0df2951a0f51"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "b33dda37ec3945",
+     "de_vap": "ed060a78b8fe29",
+     "loi_khuyen": "2537089635b633"
+    },
+    "ham": {
+     "manh": "df4f2e9154a6aa",
+     "de_vap": "fbdc96d1e80d4b",
+     "loi_khuyen": "98bdb2a3e39783"
+    }
+   }
+  },
+  "Thái Dương": {
+   "Mệnh": {
+    "sang": {
+     "manh": "f96b7dfe3245d2",
+     "de_vap": "f6a39996154322",
+     "loi_khuyen": "fea8fdcec9d97b"
+    },
+    "ham": {
+     "manh": "df7283258bcc38",
+     "de_vap": "ee7fe178ff01c5",
+     "loi_khuyen": "3d29c9f2e5e871"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "28c5aae42009a6",
+     "de_vap": "f376e285a93b99",
+     "loi_khuyen": "157b2eac643c35"
+    },
+    "ham": {
+     "manh": "448529f21a9601",
+     "de_vap": "2194fdf3f5976a",
+     "loi_khuyen": "28181f344407c6"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "e3184b81002b08",
+     "de_vap": "219336f5c4d9e9",
+     "loi_khuyen": "8c2d4b951e6367"
+    },
+    "ham": {
+     "manh": "bb0f8e9fefb080",
+     "de_vap": "d591aced025e3e",
+     "loi_khuyen": "1f7f315ba8ffc1"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "fa7bd5bd929ead",
+     "de_vap": "9ec531752621e8",
+     "loi_khuyen": "e6616f8c0d572b"
+    },
+    "ham": {
+     "manh": "77d65c6611ddd3",
+     "de_vap": "925bda11053f3c",
+     "loi_khuyen": "a7bc12a896db75"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "7c4474de9ff6c8",
+     "de_vap": "c8e8a27a885681",
+     "loi_khuyen": "24070534bfaa52"
+    },
+    "ham": {
+     "manh": "98849ad6e62e93",
+     "de_vap": "cf509ef1542d12",
+     "loi_khuyen": "1346a01c4f9b0a"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "a21ce407a1c5bb",
+     "de_vap": "cf8a064cbee466",
+     "loi_khuyen": "95f951f00a2541"
+    },
+    "ham": {
+     "manh": "b6d96a9c2141fa",
+     "de_vap": "1188e34015ccbc",
+     "loi_khuyen": "9ad805076861d0"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "2b8311371982f1",
+     "de_vap": "8e3fba50d5bee4",
+     "loi_khuyen": "912377bd6d1ff6"
+    },
+    "ham": {
+     "manh": "c67924f4464bca",
+     "de_vap": "25ba629f6b3859",
+     "loi_khuyen": "d030123ab75f5e"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "9a8a5117cd7f2b",
+     "de_vap": "2e84f70d26cc6b",
+     "loi_khuyen": "1b1e84633cf7cd"
+    },
+    "ham": {
+     "manh": "374d278fe58f4b",
+     "de_vap": "bb2db5f76fe350",
+     "loi_khuyen": "e7c5b4dfb69c09"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "2f7ec1285a6a1a",
+     "de_vap": "547fe227a65677",
+     "loi_khuyen": "1f60d307e6e460"
+    },
+    "ham": {
+     "manh": "52f4917d9d245e",
+     "de_vap": "475c60d18c5422",
+     "loi_khuyen": "cb0af81cda315b"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "c7347e78f9ad5f",
+     "de_vap": "77b11ad7d34fbd",
+     "loi_khuyen": "ddc1beab82faf9"
+    },
+    "ham": {
+     "manh": "9e865c81c66973",
+     "de_vap": "a2d14169e9e00f",
+     "loi_khuyen": "7e55c3db17277e"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "02ca47371dd8d9",
+     "de_vap": "b5fa7da8b3d126",
+     "loi_khuyen": "09b59df35353c7"
+    },
+    "ham": {
+     "manh": "2ba14fd319d850",
+     "de_vap": "9764187f4f9ded",
+     "loi_khuyen": "8b3e409ac1cf7e"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "5c4e503c8c6770",
+     "de_vap": "0da5a18459c30e",
+     "loi_khuyen": "a91a49763ff29e"
+    },
+    "ham": {
+     "manh": "5c1030a72a00f1",
+     "de_vap": "95d1bc3cf8588d",
+     "loi_khuyen": "8948db4a195c9f"
+    }
+   }
+  },
+  "Vũ Khúc": {
+   "Mệnh": {
+    "sang": {
+     "manh": "bc21cc0b313bdc",
+     "de_vap": "d378e05c85a48b",
+     "loi_khuyen": "cea54206c41f0a"
+    },
+    "ham": {
+     "manh": "5d97e90748079c",
+     "de_vap": "3fc2f0a8fac06e",
+     "loi_khuyen": "707798e079386d"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "a964664ef9d035",
+     "de_vap": "4cce5ac7625978",
+     "loi_khuyen": "5ece30261714d6"
+    },
+    "ham": {
+     "manh": "7f0981ce52150d",
+     "de_vap": "c39bd1618f17e3",
+     "loi_khuyen": "e4fecd70dcab36"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "a2ce45f43cdf51",
+     "de_vap": "b39205a2d7e7a0",
+     "loi_khuyen": "fc69b7cf39909d"
+    },
+    "ham": {
+     "manh": "361612cf890b11",
+     "de_vap": "967bb36b961632",
+     "loi_khuyen": "776b79351a50c0"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "50d420c08f71f2",
+     "de_vap": "d60cd18c196411",
+     "loi_khuyen": "d242da7cf39d6f"
+    },
+    "ham": {
+     "manh": "ba6419991e115f",
+     "de_vap": "4c35ebca7f80b9",
+     "loi_khuyen": "1630e28d49ee2e"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "662a47389eb879",
+     "de_vap": "73aee88a5a1932",
+     "loi_khuyen": "1201e80cf3d173"
+    },
+    "ham": {
+     "manh": "74df8cb6a8efac",
+     "de_vap": "66aee5262a1d23",
+     "loi_khuyen": "4cda64e58ebc34"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "0b8c45c865da9d",
+     "de_vap": "c0ba55c3acd83e",
+     "loi_khuyen": "5c550d36383ab2"
+    },
+    "ham": {
+     "manh": "e6204d6a73a6bf",
+     "de_vap": "60b44569b6fd3e",
+     "loi_khuyen": "e00e2cc8f80648"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "9861b77122d0b7",
+     "de_vap": "a032c6c329023b",
+     "loi_khuyen": "39d8f528c38bb6"
+    },
+    "ham": {
+     "manh": "3735f4025c1ab9",
+     "de_vap": "bf6e2f917e713d",
+     "loi_khuyen": "cb416f7b7d2c96"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "0dfad2a46a18b1",
+     "de_vap": "ef74ae4728ad49",
+     "loi_khuyen": "63de5bd8e0a3d6"
+    },
+    "ham": {
+     "manh": "f9372b0aa75ec1",
+     "de_vap": "d3447a5c6c7f71",
+     "loi_khuyen": "8180756b2ea091"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "bfd96697eff0e6",
+     "de_vap": "b1a899f78da04f",
+     "loi_khuyen": "74d6c992d880b8"
+    },
+    "ham": {
+     "manh": "7307b1005a26d0",
+     "de_vap": "a9548cdd7f3358",
+     "loi_khuyen": "5f61e0af751dbb"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "6a4cc488e73ded",
+     "de_vap": "b6a58368c4acbb",
+     "loi_khuyen": "5ec541e26ec297"
+    },
+    "ham": {
+     "manh": "d8e867be5092a3",
+     "de_vap": "9d68a9803d30c2",
+     "loi_khuyen": "086d33e0cf70cc"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "30bcd3536b0110",
+     "de_vap": "e4e027d7c9deb8",
+     "loi_khuyen": "d2f718d4fbc483"
+    },
+    "ham": {
+     "manh": "d96d2d221ca2e2",
+     "de_vap": "26b70f6bf6c39b",
+     "loi_khuyen": "9a583d097f5299"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "b13ba4e207b553",
+     "de_vap": "286d741cb944f1",
+     "loi_khuyen": "1a8af1520b3af5"
+    },
+    "ham": {
+     "manh": "3054f3ef65b8fc",
+     "de_vap": "22e4a26cdfceb7",
+     "loi_khuyen": "1555021f6d714a"
+    }
+   }
+  },
+  "Thiên Đồng": {
+   "Mệnh": {
+    "sang": {
+     "manh": "0ffe6c1906591d",
+     "de_vap": "560ca9f84dd8cb",
+     "loi_khuyen": "ad00a5e62126a9"
+    },
+    "ham": {
+     "manh": "296e3f3e1eabae",
+     "de_vap": "2762fb1a769adf",
+     "loi_khuyen": "36a57f72d1bb9f"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "2f7437f4a35220",
+     "de_vap": "e89aa71aa6d7ca",
+     "loi_khuyen": "3f326c88dc9361"
+    },
+    "ham": {
+     "manh": "24ab26316d7286",
+     "de_vap": "9cd7937b2056bc",
+     "loi_khuyen": "c8e7d52b705fda"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "cd889866c7580a",
+     "de_vap": "02ab29c3860237",
+     "loi_khuyen": "64b1fe4ef17c5a"
+    },
+    "ham": {
+     "manh": "e065fe02b9e9fd",
+     "de_vap": "a9490bbce8705f",
+     "loi_khuyen": "57b6a094f16070"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "1c6c6a27ef238a",
+     "de_vap": "6d0c151a78eeee",
+     "loi_khuyen": "1f75ad996d5128"
+    },
+    "ham": {
+     "manh": "11a33c74549530",
+     "de_vap": "832e190fb68069",
+     "loi_khuyen": "26556eef3fb155"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "a7b6ce3550ae51",
+     "de_vap": "478fcc3d808fcf",
+     "loi_khuyen": "420c2486f258b2"
+    },
+    "ham": {
+     "manh": "818ad90f836110",
+     "de_vap": "789b32d731599a",
+     "loi_khuyen": "378c8f08439589"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "8339c80e8a3e15",
+     "de_vap": "63186efe09c781",
+     "loi_khuyen": "b9682276563de3"
+    },
+    "ham": {
+     "manh": "e6185f93e200c9",
+     "de_vap": "abff206e8886e9",
+     "loi_khuyen": "6930e6f63263fc"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "2de718756c688d",
+     "de_vap": "b633d53dd58875",
+     "loi_khuyen": "bf57cf221693a6"
+    },
+    "ham": {
+     "manh": "e970e3e4aee4fd",
+     "de_vap": "465e9c3d421f8e",
+     "loi_khuyen": "36ac0502529225"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "c9c5c05219aef2",
+     "de_vap": "33546f5fd97787",
+     "loi_khuyen": "882c27d5007dbe"
+    },
+    "ham": {
+     "manh": "981f78cd3ad85e",
+     "de_vap": "6b1b64db7dafc9",
+     "loi_khuyen": "46d6e51ff7dc86"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "6fe151cbe99c97",
+     "de_vap": "3868718631ae15",
+     "loi_khuyen": "03f7dbcd2beff4"
+    },
+    "ham": {
+     "manh": "21528a6f622e85",
+     "de_vap": "7c73900186c935",
+     "loi_khuyen": "dbd038e1e9c88e"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "d5856e6e8d0ea0",
+     "de_vap": "479bd5176024b4",
+     "loi_khuyen": "04e0fc224dc77a"
+    },
+    "ham": {
+     "manh": "f9785c3d047786",
+     "de_vap": "5caede70a83580",
+     "loi_khuyen": "2fb64dd34f1471"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "564ef51f7b6bf3",
+     "de_vap": "c92d85130e4019",
+     "loi_khuyen": "7d7b05104d53ff"
+    },
+    "ham": {
+     "manh": "8a4423304605b0",
+     "de_vap": "dfd6f9870d2d4b",
+     "loi_khuyen": "635817a308a4a4"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "89fb9f62c19ef2",
+     "de_vap": "ad5b6093edaf6d",
+     "loi_khuyen": "48b27895e5039f"
+    },
+    "ham": {
+     "manh": "d82f68effe48e2",
+     "de_vap": "f63c97becf2f1b",
+     "loi_khuyen": "61c5a85825c968"
+    }
+   }
+  },
+  "Liêm Trinh": {
+   "Mệnh": {
+    "sang": {
+     "manh": "6617b193cdce72",
+     "de_vap": "71f48c84a1c8e9",
+     "loi_khuyen": "6c528ff0bfc4a4"
+    },
+    "ham": {
+     "manh": "13b15bf0eb4ad0",
+     "de_vap": "3404ae9931c3e2",
+     "loi_khuyen": "363f8e79e58a3b"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "e5e894008694d8",
+     "de_vap": "b306d5b6f48b72",
+     "loi_khuyen": "b90a49e9f2e0c2"
+    },
+    "ham": {
+     "manh": "3e9face9e436ed",
+     "de_vap": "e75d958d5b6d41",
+     "loi_khuyen": "b83fccbded767b"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "d9fcb84696c141",
+     "de_vap": "e2a5524febad26",
+     "loi_khuyen": "c1a0623d98194a"
+    },
+    "ham": {
+     "manh": "30f23ac9da2ac2",
+     "de_vap": "6f5f217c049f38",
+     "loi_khuyen": "0c6b0380094014"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "69fc193740206a",
+     "de_vap": "1fe5ce496106ea",
+     "loi_khuyen": "c84dda254113bb"
+    },
+    "ham": {
+     "manh": "bee6132ebb5683",
+     "de_vap": "f4aa31a431af76",
+     "loi_khuyen": "ea243e467e022b"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "8730fe03bf2332",
+     "de_vap": "069ec6f5b0f519",
+     "loi_khuyen": "774fd6987b444e"
+    },
+    "ham": {
+     "manh": "6c156c9b298297",
+     "de_vap": "8676241a8982cf",
+     "loi_khuyen": "9dce9101c57c00"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "39f775fce34003",
+     "de_vap": "8fb1ed38cfd7e4",
+     "loi_khuyen": "dffd736b3464d8"
+    },
+    "ham": {
+     "manh": "676b7205f7a4fe",
+     "de_vap": "26f82a36b5b06f",
+     "loi_khuyen": "42bd0d26d952b5"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "66b7e00684102f",
+     "de_vap": "caa1c0255ca3f6",
+     "loi_khuyen": "bcef59c6ff97fc"
+    },
+    "ham": {
+     "manh": "3871913a500e0c",
+     "de_vap": "f97f399a879624",
+     "loi_khuyen": "25b9587d97a2a6"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "de8fa731133148",
+     "de_vap": "768d7a204c7501",
+     "loi_khuyen": "1cee15e6b62235"
+    },
+    "ham": {
+     "manh": "67c81165aa2d74",
+     "de_vap": "b2231e9030c5a3",
+     "loi_khuyen": "28c4d332879247"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "96315f6b6f3e80",
+     "de_vap": "d9356bbd5cc87c",
+     "loi_khuyen": "80ee30752ae1b2"
+    },
+    "ham": {
+     "manh": "4d4008511b7121",
+     "de_vap": "98f868e4a7089c",
+     "loi_khuyen": "99a2a06c356186"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "0e58d8c180cdf9",
+     "de_vap": "4ae35be0bd52fa",
+     "loi_khuyen": "ccc5b717ffa177"
+    },
+    "ham": {
+     "manh": "7fc5a74ecfbe7d",
+     "de_vap": "7d9d6f90b8a7cf",
+     "loi_khuyen": "14589534f17b7a"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "7cc72c2bd28789",
+     "de_vap": "ffbcce23109d5a",
+     "loi_khuyen": "9cd98424d5329b"
+    },
+    "ham": {
+     "manh": "930e0e67a4b787",
+     "de_vap": "5511e2e0b7705b",
+     "loi_khuyen": "70f2478f22f2df"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "57c71aa38266e1",
+     "de_vap": "c7c3f5a7d38a9c",
+     "loi_khuyen": "1e92fe12332824"
+    },
+    "ham": {
+     "manh": "a794a6a30866d6",
+     "de_vap": "9a350838383a88",
+     "loi_khuyen": "d7368d2db1ff4d"
+    }
+   }
+  },
+  "Thiên Phủ": {
+   "Mệnh": {
+    "sang": {
+     "manh": "a72fe744ebc383",
+     "de_vap": "893044749fa9bd",
+     "loi_khuyen": "46f1441d2fd9d2"
+    },
+    "ham": {
+     "manh": "11d756465d5001",
+     "de_vap": "445501c917683b",
+     "loi_khuyen": "1b2022e1a123d0"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "bc496213f5084d",
+     "de_vap": "fb04c752be9089",
+     "loi_khuyen": "5930f45de3fedc"
+    },
+    "ham": {
+     "manh": "f63f9835327a45",
+     "de_vap": "b02efb65c16bcb",
+     "loi_khuyen": "65828cf9578ab9"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "0c59795bb6b25e",
+     "de_vap": "5aa09477039b3b",
+     "loi_khuyen": "9485a831f58ae5"
+    },
+    "ham": {
+     "manh": "5f1f1307a21d45",
+     "de_vap": "86663834e71bae",
+     "loi_khuyen": "c70135e54122ab"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "6d8b4240b4011e",
+     "de_vap": "40921fcb5469a3",
+     "loi_khuyen": "9d6b55a367c3a2"
+    },
+    "ham": {
+     "manh": "8c8ea54b140212",
+     "de_vap": "d6b35157ad290d",
+     "loi_khuyen": "726b5b3fd3df7f"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "569f1c818b7443",
+     "de_vap": "914888ed5eb982",
+     "loi_khuyen": "223b246377a05b"
+    },
+    "ham": {
+     "manh": "a81f88da936baa",
+     "de_vap": "79a9d2c2bde705",
+     "loi_khuyen": "0abb25fd3eeefa"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "b62481613f1c40",
+     "de_vap": "698626b549d3d2",
+     "loi_khuyen": "271e00934f7f8e"
+    },
+    "ham": {
+     "manh": "25034c7f4969f6",
+     "de_vap": "529948cf20d7c1",
+     "loi_khuyen": "81342a723baaa4"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "53da545f1ec29f",
+     "de_vap": "5577e5f8d35435",
+     "loi_khuyen": "19e2ebc7231087"
+    },
+    "ham": {
+     "manh": "68763536cb7f2c",
+     "de_vap": "97f82d25c7edfb",
+     "loi_khuyen": "672401ae81ff51"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "b54995797f7334",
+     "de_vap": "b1c668f49254ac",
+     "loi_khuyen": "03ffbaf01c1bdf"
+    },
+    "ham": {
+     "manh": "8473d501259f2e",
+     "de_vap": "b11884a67abff1",
+     "loi_khuyen": "cc1465500bff0d"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "5a9a517a80cb49",
+     "de_vap": "5ca8a2d506d108",
+     "loi_khuyen": "3921d1d4fe761c"
+    },
+    "ham": {
+     "manh": "0f823c7db496c9",
+     "de_vap": "a7829318db7318",
+     "loi_khuyen": "6f88819d2404bc"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "0eeaa034c38c21",
+     "de_vap": "802912c7e90ce8",
+     "loi_khuyen": "c1bc189e20a2a8"
+    },
+    "ham": {
+     "manh": "660c00751c5698",
+     "de_vap": "ea755bf3926381",
+     "loi_khuyen": "938da6071c2574"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "77d0fc16626ac4",
+     "de_vap": "69c0cbee12d5b2",
+     "loi_khuyen": "9114a31932e895"
+    },
+    "ham": {
+     "manh": "780ca3ad8e3732",
+     "de_vap": "00d9971aaedebf",
+     "loi_khuyen": "38000cd9bbd8a3"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "6bc0539e9a8936",
+     "de_vap": "52792d2bc4d289",
+     "loi_khuyen": "2d4dfe966ffbea"
+    },
+    "ham": {
+     "manh": "7bc5126c628b50",
+     "de_vap": "c7b9350f1dad13",
+     "loi_khuyen": "b7fcf481ae1a2d"
+    }
+   }
+  },
+  "Thái Âm": {
+   "Mệnh": {
+    "sang": {
+     "manh": "6a7c8b91cea2d6",
+     "de_vap": "8c0f983e8c5cc8",
+     "loi_khuyen": "a3fa660adb8fbf"
+    },
+    "ham": {
+     "manh": "3e525d927612d2",
+     "de_vap": "aef5af982a2624",
+     "loi_khuyen": "34c33b2b7346ff"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "86fb7ffd2deb44",
+     "de_vap": "59571a59373890",
+     "loi_khuyen": "18c38cb7f92293"
+    },
+    "ham": {
+     "manh": "d067430930092d",
+     "de_vap": "755fd4bd8c6726",
+     "loi_khuyen": "f7ba9d68efb2d6"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "cea180215adbd3",
+     "de_vap": "f22198b4fec022",
+     "loi_khuyen": "5663dd02c48fa5"
+    },
+    "ham": {
+     "manh": "bf8ee34a585ed8",
+     "de_vap": "da3330c91ec3f2",
+     "loi_khuyen": "48d0963fde4f43"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "91f0c0f99aac42",
+     "de_vap": "a686dd2e98fea6",
+     "loi_khuyen": "b8240bd6596c9b"
+    },
+    "ham": {
+     "manh": "6967507da706cd",
+     "de_vap": "401ed9e8baa210",
+     "loi_khuyen": "ce7e199ae21a9c"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "7c4ce5a4829e71",
+     "de_vap": "9a3543514a5d03",
+     "loi_khuyen": "cfb63e3e718eaa"
+    },
+    "ham": {
+     "manh": "86f3e9d6e1489f",
+     "de_vap": "77befdc39fb6f7",
+     "loi_khuyen": "c1ae07937ae91b"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "80dd12fa9a9035",
+     "de_vap": "84771b1e8121b2",
+     "loi_khuyen": "49cd161fea71f3"
+    },
+    "ham": {
+     "manh": "9b858df99684ad",
+     "de_vap": "230ff6e8fe2c2c",
+     "loi_khuyen": "f7135198ddc20d"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "d94bbba224d4a1",
+     "de_vap": "c8ba6d5e3addf8",
+     "loi_khuyen": "c7cef880234d12"
+    },
+    "ham": {
+     "manh": "c6552d8f6cbc0c",
+     "de_vap": "bcd30e1de43ca9",
+     "loi_khuyen": "73feeecfea370f"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "ef533288535201",
+     "de_vap": "f7b342d639c1b1",
+     "loi_khuyen": "b279d2aa10dac7"
+    },
+    "ham": {
+     "manh": "b73e73050dba4f",
+     "de_vap": "42c770cb5e393e",
+     "loi_khuyen": "6a7eee2f966e5f"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "6082088733b4fa",
+     "de_vap": "04ec3ae1fd16de",
+     "loi_khuyen": "519b8aa608655e"
+    },
+    "ham": {
+     "manh": "97233f668499fb",
+     "de_vap": "eebfbbcbb12e1e",
+     "loi_khuyen": "f8d8ef736f1d0f"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "e60d1ee0188082",
+     "de_vap": "f79d999ee808f7",
+     "loi_khuyen": "80b2c8f718b511"
+    },
+    "ham": {
+     "manh": "00a2c3968da1f6",
+     "de_vap": "20e3582ab21b6c",
+     "loi_khuyen": "620bfd35ff0982"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "f855c52ed0b045",
+     "de_vap": "fb40ae1db71e3f",
+     "loi_khuyen": "231706faae5ec6"
+    },
+    "ham": {
+     "manh": "f8977aa1be61a4",
+     "de_vap": "23739a9cec19f9",
+     "loi_khuyen": "aa4545c259dc52"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "310eea1db67138",
+     "de_vap": "82db121dd04a2e",
+     "loi_khuyen": "88ff1829195eaf"
+    },
+    "ham": {
+     "manh": "9ad1799ec57a2e",
+     "de_vap": "2b883c07f530bd",
+     "loi_khuyen": "9c4b252c1ff498"
+    }
+   }
+  },
+  "Tham Lang": {
+   "Mệnh": {
+    "sang": {
+     "manh": "06d0415e96daaf",
+     "de_vap": "32d6c9f7be0fe7",
+     "loi_khuyen": "c4b59a75f8efaa"
+    },
+    "ham": {
+     "manh": "77a05288f32d2f",
+     "de_vap": "cc6310327cc3e2",
+     "loi_khuyen": "dee25ee692ec44"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "481ea87ca58b76",
+     "de_vap": "a1f12a415b922b",
+     "loi_khuyen": "6b22d5fbf8b5b3"
+    },
+    "ham": {
+     "manh": "d30e0c98a01d82",
+     "de_vap": "e2d875c30ac0b8",
+     "loi_khuyen": "2083d3c338ea89"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "56547094d477b3",
+     "de_vap": "426c8f46fa5292",
+     "loi_khuyen": "a31fe74d89552c"
+    },
+    "ham": {
+     "manh": "39da6e49107bc0",
+     "de_vap": "90b2a0cac0072a",
+     "loi_khuyen": "a5f571a1b5d5dd"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "bfb4223ffa1eed",
+     "de_vap": "ff03278f4b79d1",
+     "loi_khuyen": "6c95a5ad1dd895"
+    },
+    "ham": {
+     "manh": "e3e3529001bdd9",
+     "de_vap": "3e2fca6acc1707",
+     "loi_khuyen": "d060d3ba1a7c65"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "fd46b008f8cb80",
+     "de_vap": "48b0fde2c11527",
+     "loi_khuyen": "7fb9df05576526"
+    },
+    "ham": {
+     "manh": "f45adcd5f6e063",
+     "de_vap": "386df56563e94b",
+     "loi_khuyen": "f154631cc2013d"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "54bd02b0c30c18",
+     "de_vap": "fc94795a1e7263",
+     "loi_khuyen": "202702691cc082"
+    },
+    "ham": {
+     "manh": "b4df987367e838",
+     "de_vap": "3b98780c5ebe38",
+     "loi_khuyen": "cbe0be0347f453"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "0a926bd7f143f0",
+     "de_vap": "e1dece36b166dc",
+     "loi_khuyen": "18053014d31b05"
+    },
+    "ham": {
+     "manh": "90f54bc7a0810c",
+     "de_vap": "0be5ec15044cfb",
+     "loi_khuyen": "0120636230cef3"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "a75c8d04708e5a",
+     "de_vap": "e86219a9795c3f",
+     "loi_khuyen": "7c1ab074f63eb2"
+    },
+    "ham": {
+     "manh": "611cb53ac19074",
+     "de_vap": "7f1fb88360cae9",
+     "loi_khuyen": "0abce5842c9b87"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "e715872f46fcb1",
+     "de_vap": "a3f6ddc4d7f42f",
+     "loi_khuyen": "16477817738a7b"
+    },
+    "ham": {
+     "manh": "cff2f05ad51491",
+     "de_vap": "202760841f9b69",
+     "loi_khuyen": "fc937ffbdb24e1"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "a9a5349eb9cc7b",
+     "de_vap": "c740c2a1378e4d",
+     "loi_khuyen": "5ea27c1208ad5a"
+    },
+    "ham": {
+     "manh": "577a7b24a7e88e",
+     "de_vap": "c7579dbd69f9f3",
+     "loi_khuyen": "499e17910a88a6"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "3192a2447c3fc3",
+     "de_vap": "f96b40c24bf272",
+     "loi_khuyen": "e0c87b381dac68"
+    },
+    "ham": {
+     "manh": "678d5a2d9c1c47",
+     "de_vap": "90dbbfc6ef55c3",
+     "loi_khuyen": "b7c197e8212dab"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "cd6316e6f8fcf6",
+     "de_vap": "9a44f6ceb33de0",
+     "loi_khuyen": "1433d7df2b4d1d"
+    },
+    "ham": {
+     "manh": "fe4c3681894577",
+     "de_vap": "06484f3e2dfc45",
+     "loi_khuyen": "0a38abcb68b146"
+    }
+   }
+  },
+  "Cự Môn": {
+   "Mệnh": {
+    "sang": {
+     "manh": "d80fd3ceef525d",
+     "de_vap": "32995319602b0d",
+     "loi_khuyen": "451014c30a01c2"
+    },
+    "ham": {
+     "manh": "dec23ffc50c068",
+     "de_vap": "e7cd39e3ed6429",
+     "loi_khuyen": "2d145d833c9dda"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "c95c0a905c31cd",
+     "de_vap": "8b64369ec84718",
+     "loi_khuyen": "91cdadf5cc12be"
+    },
+    "ham": {
+     "manh": "c24cf3d8dcc7f6",
+     "de_vap": "c029b42a26e8d5",
+     "loi_khuyen": "22f01634fdffb7"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "e58dce071b8637",
+     "de_vap": "74382335131028",
+     "loi_khuyen": "e76f0960908183"
+    },
+    "ham": {
+     "manh": "2d4024dc2a8c77",
+     "de_vap": "6b22774a6b0f67",
+     "loi_khuyen": "022232484d490b"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "22f51a573a9722",
+     "de_vap": "1a18859aec2fa8",
+     "loi_khuyen": "7205d7af7b2636"
+    },
+    "ham": {
+     "manh": "18c83e96324425",
+     "de_vap": "3ad06e7a166a7b",
+     "loi_khuyen": "09ea6b80fcb576"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "6051cab9df0558",
+     "de_vap": "9910e69aedd646",
+     "loi_khuyen": "17449a341d3b63"
+    },
+    "ham": {
+     "manh": "c0eb92e9dc83c3",
+     "de_vap": "ac734f1fa354db",
+     "loi_khuyen": "dca863425b5798"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "81632baedd294d",
+     "de_vap": "6cd30c4109a705",
+     "loi_khuyen": "fb6816fd01f973"
+    },
+    "ham": {
+     "manh": "8e642df6f46a98",
+     "de_vap": "17a6e2503b2680",
+     "loi_khuyen": "96b22444d218ca"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "2b71d2a2b516f7",
+     "de_vap": "e1d8d581234742",
+     "loi_khuyen": "0f19199f8c2379"
+    },
+    "ham": {
+     "manh": "88458a1a962f8c",
+     "de_vap": "77f5f0add31c6c",
+     "loi_khuyen": "86d2cffef489d6"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "8f35ec5cd93845",
+     "de_vap": "54057d3101112d",
+     "loi_khuyen": "f0e60115d00308"
+    },
+    "ham": {
+     "manh": "9d7202ff9806ab",
+     "de_vap": "23afdd7216d5d2",
+     "loi_khuyen": "bb18977511a491"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "b282a7fca4c019",
+     "de_vap": "52fec8135d83f8",
+     "loi_khuyen": "0298372e2bb06a"
+    },
+    "ham": {
+     "manh": "72f5b8b81824f7",
+     "de_vap": "b45301cab2d13c",
+     "loi_khuyen": "d2d7584a811f56"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "92cb6acf070002",
+     "de_vap": "2ccc7537045225",
+     "loi_khuyen": "c690f003935774"
+    },
+    "ham": {
+     "manh": "365f1f70a6cae0",
+     "de_vap": "29e7aa98b26f60",
+     "loi_khuyen": "778a0819daf218"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "daa454cec0ce1d",
+     "de_vap": "dce93d5518b4d0",
+     "loi_khuyen": "3bc3837933fef1"
+    },
+    "ham": {
+     "manh": "153b583deaad1f",
+     "de_vap": "8437891a272bf3",
+     "loi_khuyen": "1add924bed6f6f"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "56aa80168c4e54",
+     "de_vap": "f2fb1adfc21118",
+     "loi_khuyen": "eaaca83ccfec1b"
+    },
+    "ham": {
+     "manh": "3d2682b64bb667",
+     "de_vap": "2c573101b1edd6",
+     "loi_khuyen": "c9c99e9aa3f6d2"
+    }
+   }
+  },
+  "Thiên Tướng": {
+   "Mệnh": {
+    "sang": {
+     "manh": "e3936f263a9bdc",
+     "de_vap": "a43804ec726cec",
+     "loi_khuyen": "ba5462949c543c"
+    },
+    "ham": {
+     "manh": "442b7a19b00720",
+     "de_vap": "7c1caef9b5b93a",
+     "loi_khuyen": "4bf0c46a604d3f"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "948a7095313f00",
+     "de_vap": "97d81ef6496570",
+     "loi_khuyen": "a4fc54a1934925"
+    },
+    "ham": {
+     "manh": "629fb3e226cc18",
+     "de_vap": "6162fc606e1ccf",
+     "loi_khuyen": "a0b746e62bd057"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "f4f8f588c6ef61",
+     "de_vap": "702ae5852f264a",
+     "loi_khuyen": "975b96e431c5d2"
+    },
+    "ham": {
+     "manh": "a8a07550243dec",
+     "de_vap": "cfaf9f751a0a1c",
+     "loi_khuyen": "71e191172648e3"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "68693a236455bb",
+     "de_vap": "8053d6ec00c440",
+     "loi_khuyen": "b83d5e72791528"
+    },
+    "ham": {
+     "manh": "7d1a9a6e10f0f0",
+     "de_vap": "d936ade1e5f61b",
+     "loi_khuyen": "289703521c8beb"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "999ae39804041e",
+     "de_vap": "f3e5f61454297e",
+     "loi_khuyen": "8a97ef23ee4737"
+    },
+    "ham": {
+     "manh": "d244a6604aa322",
+     "de_vap": "bf8bfce2b17c2d",
+     "loi_khuyen": "9e8096c3ae5524"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "85983f2ce1e0d0",
+     "de_vap": "4c6dc576bb4697",
+     "loi_khuyen": "b54635a42d8a27"
+    },
+    "ham": {
+     "manh": "c3a4e5867ee72c",
+     "de_vap": "d61d8206cb0e55",
+     "loi_khuyen": "ffaa2b0b5472ec"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "399d497e62bf03",
+     "de_vap": "18bc58ffb6385e",
+     "loi_khuyen": "f04feec7fdd2c8"
+    },
+    "ham": {
+     "manh": "9f321a80c6c065",
+     "de_vap": "e21fa5f359a81c",
+     "loi_khuyen": "f0abb90e6f36ec"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "f410c658deceaa",
+     "de_vap": "9daa8863cc5d49",
+     "loi_khuyen": "52cf28a7d24329"
+    },
+    "ham": {
+     "manh": "3bb01c53abeb01",
+     "de_vap": "c7504e9b2edc93",
+     "loi_khuyen": "e9e2665e46029c"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "88c6591ad0fdd9",
+     "de_vap": "19fab156fb6db0",
+     "loi_khuyen": "4ef0fa173e3a79"
+    },
+    "ham": {
+     "manh": "bd2464d05b635a",
+     "de_vap": "5eae6b5638cbb1",
+     "loi_khuyen": "16de93b38a8c70"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "b97e678a29f3f5",
+     "de_vap": "bd0c26c3520b0b",
+     "loi_khuyen": "999863a88f629c"
+    },
+    "ham": {
+     "manh": "1d3ddbe21f28b9",
+     "de_vap": "1a6a7b9acd1534",
+     "loi_khuyen": "6aef1f5ef7ee27"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "5324bab6507e2c",
+     "de_vap": "f94b83cf7dd6de",
+     "loi_khuyen": "3815b7e7a9765d"
+    },
+    "ham": {
+     "manh": "969e457bb1f4b2",
+     "de_vap": "e02a1132808adf",
+     "loi_khuyen": "841302c3d9a337"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "202506894ea4bb",
+     "de_vap": "c0d53ee0736484",
+     "loi_khuyen": "33b2cfc44468f3"
+    },
+    "ham": {
+     "manh": "4059a317335311",
+     "de_vap": "9f10216f961ae9",
+     "loi_khuyen": "c560f8358e279c"
+    }
+   }
+  },
+  "Thiên Lương": {
+   "Mệnh": {
+    "sang": {
+     "manh": "ddf584a2e32ebb",
+     "de_vap": "5bc3bddc080841",
+     "loi_khuyen": "72991e1d67f14a"
+    },
+    "ham": {
+     "manh": "97882a55a59d7d",
+     "de_vap": "e31c041bd6a98b",
+     "loi_khuyen": "48fc5816a74c7c"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "dfdfd2c682fba1",
+     "de_vap": "ff5f00183d45a9",
+     "loi_khuyen": "89146a68d978d8"
+    },
+    "ham": {
+     "manh": "e95a86345d36f2",
+     "de_vap": "77e4a071c996dc",
+     "loi_khuyen": "19f4e1fbd7c0c4"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "b7d5387fc313cc",
+     "de_vap": "1c0594047f1796",
+     "loi_khuyen": "93135e773c5615"
+    },
+    "ham": {
+     "manh": "9636ab6ad24f3c",
+     "de_vap": "7b79d0fbedf558",
+     "loi_khuyen": "b7d23f1f7be955"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "a452774bf6b639",
+     "de_vap": "f87939ecbeae74",
+     "loi_khuyen": "fe578674f00b39"
+    },
+    "ham": {
+     "manh": "6bf4bb85582f5b",
+     "de_vap": "a91f97a45b58f6",
+     "loi_khuyen": "8ea81a550b1272"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "6727df38e75b51",
+     "de_vap": "930b80d4818744",
+     "loi_khuyen": "4fd2fd1a4cfad3"
+    },
+    "ham": {
+     "manh": "877eb5be45585b",
+     "de_vap": "2869f323ed6dbf",
+     "loi_khuyen": "1d5464e755fa98"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "a55e0fde23c5ef",
+     "de_vap": "6ce6a5027e4d31",
+     "loi_khuyen": "dd16009718c7de"
+    },
+    "ham": {
+     "manh": "327d2eac7dff13",
+     "de_vap": "623a92a6607f00",
+     "loi_khuyen": "59bbd0bde2e8ac"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "6ac141fb6e3370",
+     "de_vap": "f5fe27c6284aa2",
+     "loi_khuyen": "6ef8eb3ce6939a"
+    },
+    "ham": {
+     "manh": "f6982fd2b71bce",
+     "de_vap": "02b88958ef258e",
+     "loi_khuyen": "ff6fc817a34c5d"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "e5d6413586a058",
+     "de_vap": "0d2767ec98fa94",
+     "loi_khuyen": "a5bb4c4843fdc1"
+    },
+    "ham": {
+     "manh": "1be58f5f272780",
+     "de_vap": "8dd405d1acbc3a",
+     "loi_khuyen": "ddbdcab806bd45"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "5d87535e202ee0",
+     "de_vap": "35ae24f084c7eb",
+     "loi_khuyen": "c665184f5f01ea"
+    },
+    "ham": {
+     "manh": "ab8b646090f029",
+     "de_vap": "fa4694e87f10bd",
+     "loi_khuyen": "1ef6f1bf10b903"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "729632bffd1f2c",
+     "de_vap": "7285c523cfc40c",
+     "loi_khuyen": "83cc538858df88"
+    },
+    "ham": {
+     "manh": "be5780c9d01b63",
+     "de_vap": "2ec2de463cc45e",
+     "loi_khuyen": "2ece04334b8d83"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "9b0c334e6f4e90",
+     "de_vap": "104e628a7377aa",
+     "loi_khuyen": "9341cbfce3a7f8"
+    },
+    "ham": {
+     "manh": "c3d2a81ef12c0a",
+     "de_vap": "e7c1d8aab548d2",
+     "loi_khuyen": "c5ed0dd657bd25"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "874d6179da52a9",
+     "de_vap": "4345b84dd1a048",
+     "loi_khuyen": "a64a72d59be7c1"
+    },
+    "ham": {
+     "manh": "fff1f37194535f",
+     "de_vap": "860bc15b0ddb8c",
+     "loi_khuyen": "a816749c3d65b3"
+    }
+   }
+  },
+  "Thất Sát": {
+   "Mệnh": {
+    "sang": {
+     "manh": "e6fef6360965c8",
+     "de_vap": "ea93cc1a38fed4",
+     "loi_khuyen": "38c490e8a82c9f"
+    },
+    "ham": {
+     "manh": "b585cef589d575",
+     "de_vap": "9063122cba63f6",
+     "loi_khuyen": "c245ca5936dffd"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "5606e74e8eb8a7",
+     "de_vap": "6e6cff22615826",
+     "loi_khuyen": "675b534d51e481"
+    },
+    "ham": {
+     "manh": "78d5aed46d3990",
+     "de_vap": "03fda8b7a69739",
+     "loi_khuyen": "66d64d1d92b76e"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "ebb7dc003832ed",
+     "de_vap": "3572ea0d2e1b45",
+     "loi_khuyen": "6eb62b6f9ba3e6"
+    },
+    "ham": {
+     "manh": "e2017f65bab782",
+     "de_vap": "1b93aad0b1db52",
+     "loi_khuyen": "a9cf7ed03d47ac"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "380b026036c586",
+     "de_vap": "c837fd77330fed",
+     "loi_khuyen": "059fae950d6bf3"
+    },
+    "ham": {
+     "manh": "8004832886e7f5",
+     "de_vap": "4e2f4f21426b6e",
+     "loi_khuyen": "9dcd033871dc45"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "5b9dbfb8b50c05",
+     "de_vap": "865293e9c0dae8",
+     "loi_khuyen": "cedd4d3e0a3574"
+    },
+    "ham": {
+     "manh": "12bf459b663aac",
+     "de_vap": "1e7bfe947edfea",
+     "loi_khuyen": "d483a087913ff4"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "175a66e8a8e374",
+     "de_vap": "0297fc736621ea",
+     "loi_khuyen": "4166d8988c9c4e"
+    },
+    "ham": {
+     "manh": "41e1e67c46817b",
+     "de_vap": "a8b6e3a286254d",
+     "loi_khuyen": "e31f84efa01e7f"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "c79c135e256296",
+     "de_vap": "aa07056d2df98e",
+     "loi_khuyen": "efea30630f7351"
+    },
+    "ham": {
+     "manh": "f75bedc6f2ccb5",
+     "de_vap": "b6f7cf1929b108",
+     "loi_khuyen": "e42280a6626728"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "69f264a439fa30",
+     "de_vap": "7f5091f91193a5",
+     "loi_khuyen": "afb6dfdbe09aaf"
+    },
+    "ham": {
+     "manh": "c538aecf0071ee",
+     "de_vap": "2a58dc888a09b8",
+     "loi_khuyen": "9cdcd4870b23fd"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "e89bb37ce25480",
+     "de_vap": "f30a87f4c159e3",
+     "loi_khuyen": "3afbc96c3d636c"
+    },
+    "ham": {
+     "manh": "7ee141b7d896bf",
+     "de_vap": "e626e725565e12",
+     "loi_khuyen": "6d1e0bdcb7803e"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "f607120b7af9cc",
+     "de_vap": "cc45587ed561fc",
+     "loi_khuyen": "01c97037b67e7b"
+    },
+    "ham": {
+     "manh": "bbadbb67660994",
+     "de_vap": "4d32f82fe787d8",
+     "loi_khuyen": "bfad094d50bdfe"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "24f6b334f12d3a",
+     "de_vap": "5772af2aad87ab",
+     "loi_khuyen": "5a4a84477806fa"
+    },
+    "ham": {
+     "manh": "f7fd9f9f6a7bac",
+     "de_vap": "55a7263a4c7aaf",
+     "loi_khuyen": "5b1d5bc2b57b89"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "a8c59f8bae7a0c",
+     "de_vap": "f291bdd3b1ac12",
+     "loi_khuyen": "133e037e4082b3"
+    },
+    "ham": {
+     "manh": "9f437cd4bd78bd",
+     "de_vap": "5223b98a8485e5",
+     "loi_khuyen": "d8015d944defcb"
+    }
+   }
+  },
+  "Phá Quân": {
+   "Mệnh": {
+    "sang": {
+     "manh": "fa901d16c8574e",
+     "de_vap": "3d1fd27d84b3ed",
+     "loi_khuyen": "c8bbf02f35b673"
+    },
+    "ham": {
+     "manh": "1b3ba34479ebb4",
+     "de_vap": "b965fa8051022b",
+     "loi_khuyen": "3a9655046d6565"
+    }
+   },
+   "Huynh Đệ": {
+    "sang": {
+     "manh": "28d2f417575d8a",
+     "de_vap": "be1fbe3e9989cc",
+     "loi_khuyen": "7631039fc85b54"
+    },
+    "ham": {
+     "manh": "d32db210e39b57",
+     "de_vap": "96a7fee1fb0765",
+     "loi_khuyen": "db535b46a0ff29"
+    }
+   },
+   "Phu Thê": {
+    "sang": {
+     "manh": "4464cac9a25b07",
+     "de_vap": "12cffb66855a29",
+     "loi_khuyen": "c185305585fe15"
+    },
+    "ham": {
+     "manh": "1c19585d08c681",
+     "de_vap": "b6154217602c88",
+     "loi_khuyen": "71e83dcd47021e"
+    }
+   },
+   "Tử Nữ": {
+    "sang": {
+     "manh": "36094db773d8f4",
+     "de_vap": "b579ad4fbfc0ce",
+     "loi_khuyen": "8a44e811b3b72d"
+    },
+    "ham": {
+     "manh": "874a42ac5481a0",
+     "de_vap": "84c416df6cd528",
+     "loi_khuyen": "1ec39dba943cda"
+    }
+   },
+   "Tài Bạch": {
+    "sang": {
+     "manh": "7646bb733f441a",
+     "de_vap": "e3ba4b60ae62a8",
+     "loi_khuyen": "471aab986ccbb0"
+    },
+    "ham": {
+     "manh": "ef3a9d2c90560a",
+     "de_vap": "1534b56ac70b1b",
+     "loi_khuyen": "cf16c5da4ad6f2"
+    }
+   },
+   "Tật Ách": {
+    "sang": {
+     "manh": "cf1c5b8b5c6879",
+     "de_vap": "44452e8bff20ee",
+     "loi_khuyen": "3a2fad88c51c38"
+    },
+    "ham": {
+     "manh": "8fc212a404dda7",
+     "de_vap": "52564c18e6f1eb",
+     "loi_khuyen": "8a1dd20ec446b0"
+    }
+   },
+   "Thiên Di": {
+    "sang": {
+     "manh": "a1efe6ebb69af1",
+     "de_vap": "17602004252627",
+     "loi_khuyen": "f1cf3e65643bd2"
+    },
+    "ham": {
+     "manh": "2fc5360d7ab6d1",
+     "de_vap": "14343ec538a063",
+     "loi_khuyen": "fc1db4584a0a24"
+    }
+   },
+   "Nô Bộc": {
+    "sang": {
+     "manh": "488688eabd776f",
+     "de_vap": "c91018e8f9523d",
+     "loi_khuyen": "bab2387601cf73"
+    },
+    "ham": {
+     "manh": "a556a515bda34a",
+     "de_vap": "ba7aa37a12f292",
+     "loi_khuyen": "723c0f113d556f"
+    }
+   },
+   "Quan Lộc": {
+    "sang": {
+     "manh": "493c66e5c9d2b6",
+     "de_vap": "fa99e9e0def4a5",
+     "loi_khuyen": "28545b2a95b8a6"
+    },
+    "ham": {
+     "manh": "f3381987230cf4",
+     "de_vap": "a21ebde0788639",
+     "loi_khuyen": "c032d6906b2cfe"
+    }
+   },
+   "Điền Trạch": {
+    "sang": {
+     "manh": "e58fdba8d72e49",
+     "de_vap": "95ae8d2b20752b",
+     "loi_khuyen": "07b6d8679178bb"
+    },
+    "ham": {
+     "manh": "9be12e56a0d3fd",
+     "de_vap": "ac5472ae1d09e6",
+     "loi_khuyen": "fa1c298a7a177b"
+    }
+   },
+   "Phúc Đức": {
+    "sang": {
+     "manh": "71ac1da947d8b5",
+     "de_vap": "809aa471dbc0b2",
+     "loi_khuyen": "aa1ced609ff98c"
+    },
+    "ham": {
+     "manh": "5b88a4786fae83",
+     "de_vap": "4123cc32e050f3",
+     "loi_khuyen": "46983e322f2375"
+    }
+   },
+   "Phụ Mẫu": {
+    "sang": {
+     "manh": "ff9f961bf5369a",
+     "de_vap": "4e3e60206a228e",
+     "loi_khuyen": "e7e67490126fdd"
+    },
+    "ham": {
+     "manh": "bca6a44677892c",
+     "de_vap": "fc221d48e7e076",
+     "loi_khuyen": "d09b13e1ca1562"
+    }
+   }
+  }
+ },
+ "suc_khoe": {
+  "Tử Vi": {
+   "bo_phan": "425db7abfedf50",
+   "thoi_quen": "604241f4b6837a",
+   "loi_khuyen": "4abea634840d17"
+  },
+  "Thiên Cơ": {
+   "bo_phan": "0f52ec802f1aa8",
+   "thoi_quen": "01ac4e14c83d91",
+   "loi_khuyen": "9383f62d7c6fea"
+  },
+  "Thái Dương": {
+   "bo_phan": "f8394a82ae1b90",
+   "thoi_quen": "9439f0426578dc",
+   "loi_khuyen": "703b8687857f0a"
+  },
+  "Vũ Khúc": {
+   "bo_phan": "84b889a15d2a70",
+   "thoi_quen": "04c4a9eae66c5d",
+   "loi_khuyen": "b23ae219125d57"
+  },
+  "Thiên Đồng": {
+   "bo_phan": "ec184a0dd49680",
+   "thoi_quen": "004d5c4f8e1abd",
+   "loi_khuyen": "a36d0f771b4dcb"
+  },
+  "Liêm Trinh": {
+   "bo_phan": "e732c3b7030c67",
+   "thoi_quen": "b5b6a0687ea35c",
+   "loi_khuyen": "00b49e581ea443"
+  },
+  "Thiên Phủ": {
+   "bo_phan": "8aacbcdf339eac",
+   "thoi_quen": "d24300111c4dcc",
+   "loi_khuyen": "9d2ba328b155ac"
+  },
+  "Thái Âm": {
+   "bo_phan": "96ffd38247f346",
+   "thoi_quen": "fe6c998f3502a3",
+   "loi_khuyen": "18549b0406b7ad"
+  },
+  "Tham Lang": {
+   "bo_phan": "4c6f9a39c02030",
+   "thoi_quen": "b1fcf01a660571",
+   "loi_khuyen": "2793d0639fc8a5"
+  },
+  "Cự Môn": {
+   "bo_phan": "e270e95d39c15f",
+   "thoi_quen": "55b836ba74b382",
+   "loi_khuyen": "7766a2d5ef0830"
+  },
+  "Thiên Tướng": {
+   "bo_phan": "9419d2038be970",
+   "thoi_quen": "a59b4c2f084482",
+   "loi_khuyen": "cb7f14d74a7313"
+  },
+  "Thiên Lương": {
+   "bo_phan": "c4ebec954d5bfb",
+   "thoi_quen": "674dff225ec8a7",
+   "loi_khuyen": "68d4f967e74536"
+  },
+  "Thất Sát": {
+   "bo_phan": "e4fc2dcd238a9c",
+   "thoi_quen": "69b534a93e18c9",
+   "loi_khuyen": "8daf9d70e79404"
+  },
+  "Phá Quân": {
+   "bo_phan": "08a35f5332b8b7",
+   "thoi_quen": "1b254808b5e870",
+   "loi_khuyen": "21fddac4a3ade8"
+  },
+  "sat": {
+   "thoi_quen": "7c9dd8cb7619b5",
+   "loi_khuyen": "209875b51819c8"
+  },
+  "chung": "ee0eca9cfd36dc",
+  "vo_chinh_dieu": "92610608c4bfc7",
+  "sat_sao": {
+   "Kình Dương": {
+    "thoi_quen": "d3f648ee3c57f8",
+    "loi_khuyen": "199781ff31c0d4"
+   },
+   "Đà La": {
+    "thoi_quen": "c0a9a25ea2c02d",
+    "loi_khuyen": "02304d781af209"
+   },
+   "Hỏa Tinh": {
+    "thoi_quen": "0e1521af8f722a",
+    "loi_khuyen": "2e600923ad2696"
+   },
+   "Linh Tinh": {
+    "thoi_quen": "09a3cca518de5e",
+    "loi_khuyen": "b571c6ba6df16b"
+   },
+   "Địa Không": {
+    "thoi_quen": "c6c67989213294",
+    "loi_khuyen": "d8c4a2455cffe6"
+   },
+   "Địa Kiếp": {
+    "thoi_quen": "558546f85c5299",
+    "loi_khuyen": "656356990c8814"
+   }
+  }
+ },
+ "dai_han": {
+  "Mệnh": {
+   "chu_de": "9f3d0c06148225",
+   "nen_lam": "da60f0cbf581dc",
+   "de_vap": "e2b308ea0f9672",
+   "thuan": "b959ae2b914d79",
+   "can_bang": "81eb5222704ed7",
+   "can_chu_dong": "57926488c38206",
+   "tuoi_nho": "75feeac98e0d4c"
+  },
+  "Huynh Đệ": {
+   "chu_de": "3340f26420a4bd",
+   "nen_lam": "8c6d8fb0fd11f1",
+   "de_vap": "8535a748eedd43",
+   "thuan": "df2e4b39a0c6be",
+   "can_bang": "fd614683971b56",
+   "can_chu_dong": "fa32f96707e564",
+   "tuoi_nho": "0a3fc52fc90fda"
+  },
+  "Phu Thê": {
+   "chu_de": "f1b48341708efa",
+   "nen_lam": "34d40834dab972",
+   "de_vap": "4e5782883749c9",
+   "thuan": "9d008ebd79816d",
+   "can_bang": "43bccc40b4a77d",
+   "can_chu_dong": "4046e160de0855",
+   "tuoi_nho": "cbad2f5dbc70a9",
+   "chu_de_nho": "41288b28ffda1a"
+  },
+  "Tử Nữ": {
+   "chu_de": "a52e47416959a4",
+   "nen_lam": "f2d3eef6f3a08f",
+   "de_vap": "768258fa27bd11",
+   "thuan": "68e04ac4eba0f8",
+   "can_bang": "505fe8f3567e13",
+   "can_chu_dong": "357931d51d088f",
+   "tuoi_nho": "923de201232cee",
+   "chu_de_nho": "ab51b7980d2b52"
+  },
+  "Tài Bạch": {
+   "chu_de": "87854d52efe32c",
+   "nen_lam": "a6caf20599fea7",
+   "de_vap": "dddb48b4fcc326",
+   "thuan": "7550e4413120a9",
+   "can_bang": "10050923cb1add",
+   "can_chu_dong": "e667f998f800ac",
+   "tuoi_nho": "2244c0ee37674b",
+   "chu_de_nho": "212835ab46bd46"
+  },
+  "Tật Ách": {
+   "chu_de": "58642c0227fc5d",
+   "nen_lam": "5c94da4befd233",
+   "de_vap": "2ce219cb583784",
+   "thuan": "6dbf596d301495",
+   "can_bang": "1c9e8dd808839c",
+   "can_chu_dong": "4dde536a20b3f9",
+   "tuoi_nho": "5635ad2aeeb034"
+  },
+  "Thiên Di": {
+   "chu_de": "c904500aa3e821",
+   "nen_lam": "e6c7cc9ffe3af4",
+   "de_vap": "ee1a3f5a167756",
+   "thuan": "3337e1a9781eba",
+   "can_bang": "5f10243da69379",
+   "can_chu_dong": "697b21b38dfe8b",
+   "tuoi_nho": "f1f487311555e0"
+  },
+  "Nô Bộc": {
+   "chu_de": "b8898f89ba43f2",
+   "nen_lam": "3ec339eb7f8009",
+   "de_vap": "2b43fbd178f492",
+   "thuan": "dd2c8d2c33ada4",
+   "can_bang": "3f92bbe784392b",
+   "can_chu_dong": "89b683074b0a3b",
+   "tuoi_nho": "45636d97874bdc"
+  },
+  "Quan Lộc": {
+   "chu_de": "2de46ac1f0340e",
+   "nen_lam": "89645eafbf0c45",
+   "de_vap": "aaa49d9cde7d5b",
+   "thuan": "f4048d7e23582d",
+   "can_bang": "766bc98cf715ad",
+   "can_chu_dong": "6a088e4814f04b",
+   "tuoi_nho": "037750999ee9ce",
+   "chu_de_nho": "1ac23de4404bd3"
+  },
+  "Điền Trạch": {
+   "chu_de": "c2704665cb82ca",
+   "nen_lam": "2fdc17f211bfbe",
+   "de_vap": "a341268cf96df8",
+   "thuan": "ec2e5a36106fa3",
+   "can_bang": "a163a1d6f76be5",
+   "can_chu_dong": "a7e24defd6fe72",
+   "tuoi_nho": "c62c95a3baaebb"
+  },
+  "Phúc Đức": {
+   "chu_de": "e31efd80263419",
+   "nen_lam": "e9b0611c7c88e0",
+   "de_vap": "e0459626f9a090",
+   "thuan": "5dbcf0fcde4b03",
+   "can_bang": "1dea14e1972f82",
+   "can_chu_dong": "ead9540e9b456f",
+   "tuoi_nho": "c33f8d80bc85b2"
+  },
+  "Phụ Mẫu": {
+   "chu_de": "255ad8a0b6d85e",
+   "nen_lam": "38fc8632feb99d",
+   "de_vap": "0c79dc152fdf2d",
+   "thuan": "d031f9adeeea3f",
+   "can_bang": "9f48a25819c637",
+   "can_chu_dong": "7450d8b6b45df6",
+   "tuoi_nho": "7252f8c700022f"
+  }
+ }
+}

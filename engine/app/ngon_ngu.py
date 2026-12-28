@@ -47,9 +47,10 @@ def dang_mo(ma: str) -> bool:
     return bool(SO.get(ma, {}).get("mo")) or ma in {chuan(x) for x in os.environ.get("NGON_NGU_THU", "").split(",") if x.strip()}
 
 
-def tu_yeu_cau(gia_tri: str | None) -> str | None:
-    """Mã ngôn ngữ do NGƯỜI NGOÀI gửi (header / query): ngôn ngữ chưa mở coi như không gửi gì."""
-    return gia_tri if dang_mo(chuan(gia_tri)) else None
+def tu_yeu_cau(gia_tri: str | None, duong: str = "") -> str | None:
+    """Mã ngôn ngữ do NGƯỜI NGOÀI gửi (header / query): ngôn ngữ chưa mở coi như không gửi gì, trừ mảng đã mở riêng (`duong_mo`)."""
+    ma = chuan(gia_tri)
+    return gia_tri if dang_mo(ma) or duong.startswith(tuple(SO[ma].get("duong_mo", ()))) else None
 
 
 def hien_tai() -> str:
@@ -115,6 +116,12 @@ def theo_viet(fn):
 
 
 _TP = None
+
+
+def gio_lich() -> float:
+    """Múi giờ của âm lịch + tiết khí ở lịch ngày (Xem ngày tốt, lịch năm âm) theo người đọc — sổ `gio_lich`; mặc định giờ Việt Nam."""
+    from app.config import CALENDAR_MERIDIAN_TZ  # noqa: PLC0415
+    return float(so().get("gio_lich", CALENDAR_MERIDIAN_TZ))
 
 
 def _khoa_truong_phai() -> tuple:

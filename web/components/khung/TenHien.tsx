@@ -16,6 +16,12 @@ export function TenHienProvider({ ten, children }: { ten: (TenHien | null | unde
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 }
 
+/** Đọc tên từ một bảng `ten_hien` cho trước (hoặc chỉ bảng dự phòng) — dùng ở khối dựng ở máy chủ của mọi bản. */
+export function useTenTu(th?: TenHien | null): DocTen {
+  const { ngonNgu, ban } = useNgonNgu();
+  return useMemo(() => tenTheo(th, ngonNgu === "en", ban?.phu.ten), [th, ngonNgu, ban]);
+}
+
 export function useTen(): DocTen {
   const th = useContext(Ctx);
   const { ngonNgu } = useNgonNgu();

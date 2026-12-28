@@ -1,0 +1,18 @@
+{
+ "_trang_thai": "bien_tap",
+ "_ghi": "综合人像的繁体中文句型。",
+ "cd.can_cu_mon": "{mon}：{mang}，{muc}",
+ "cd.can_cu_chung": "{mon}：{mang}共用一个评等，{muc}",
+ "cd.chung.cong_viec_tien": "工作和金钱",
+ "cd.chung.tinh_cam_gia_dinh": "感情和家庭",
+ "cd.lech.nguoc": "在看法不同的 {so_khac} 个方面里，有 {so_gan} 个只差一级；看法完全相反的是{ds}，建议先细读那一章。",
+ "cd.lech.gan": "看法不同的 {so_khac} 个方面都只差一级，没有哪个方面是完全相反的。",
+ "cd.mat": "{mon}（{mat}）认为{muc}",
+ "cd.chua_co": "还没有",
+ "cd.thieu.khao_sat": "还没填面相问卷。",
+ "cd.thieu.can_khao_sat": "需要先填面相问卷。",
+ "cd.hai_cach": " 方法一（看强弱）：{c1}；方法二（看出生月份）：{c2}。",
+ "cd.chua_ro": "还不明确",
+ "cd.tu_mang": "来自{mang}：{td}。",
+ "cd.nguon": "越南南派紫微斗数 · 子平八字 · 面相（麻衣、神相全编），合并来看，没有加入新的资料"
+}

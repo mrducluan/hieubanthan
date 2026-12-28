@@ -73,7 +73,7 @@ def _muc_thap(ds: list[str | None]) -> str:
 
 def _cau_dau(s: str, toi_da: int = 320) -> str:
     """Một–hai câu đầu của một đoạn (≤ `toi_da` ký tự), kết thúc bằng dấu chấm."""
-    cau = [c.strip() for c in re.split(r"(?<=[.!?])\s+", s.strip()) if c.strip()]
+    cau = [c.strip() for c in re.split(r"(?<=[.!?])\s+|(?<=[。！？])\s*", s.strip()) if c.strip()]
     ra = ""
     for c in cau:
         if ra and len(ra) + len(c) + 1 > toi_da:

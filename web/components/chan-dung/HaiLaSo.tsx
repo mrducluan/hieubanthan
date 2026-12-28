@@ -10,7 +10,7 @@ import Link from "@/components/khung/Lien";
 import { ChipMuc } from "@/components/luan-giai/BaoCaoDoiSong";
 import type { Muc } from "@/components/luan-giai/kieu";
 import { useGan } from "@/components/blog/TaiKhiGan";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
 import { ghi } from "@/lib/do-luong";
 import { laSoTuHoSo, useHoSo } from "@/lib/hoso";
 import { kemNgonNgu } from "@/lib/sao-client";
@@ -21,7 +21,7 @@ interface Bc { ma_tran?: { mon: string[]; ten_mon: Record<string, string>; dong:
 
 export function HaiLaSo({ moDun }: { moDun: "tuvi" | "battu" }) {
   const { t } = useChuChanDung();
-  const d = useDuong();
+  const d = useDuong(), coTrang = useCoTrang();
   const hs = useHoSo();
   const laSo = laSoTuHoSo(hs);
   const khoa = laSo ? JSON.stringify(laSo) : null;
@@ -71,10 +71,10 @@ export function HaiLaSo({ moDun }: { moDun: "tuvi" | "battu" }) {
             ))}
           </ul>
           {hien.cachDoc && <p className="mt-3 text-sm leading-relaxed text-fg-muted">{hien.cachDoc}</p>}
-          <Link href={d("/chan-dung")} data-testid="hai-la-so-link" onClick={() => ghi("cross_cta_clicked", { tu: `${moDun}_hai_la_so`, den: "chan_dung" })}
+          {coTrang("/chan-dung") && <Link href={d("/chan-dung")} data-testid="hai-la-so-link" onClick={() => ghi("cross_cta_clicked", { tu: `${moDun}_hai_la_so`, den: "chan_dung" })}
             className="vung-cham mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-gold underline underline-offset-4">
             {t("hl.doc_tiep")} <ArrowRight className="size-4" aria-hidden />
-          </Link>
+          </Link>}
         </section>
       )}
     </div>

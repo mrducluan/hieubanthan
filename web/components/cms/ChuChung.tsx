@@ -15,6 +15,6 @@ export function ChuChung({ chu, children }: { chu: ChuCms; children: ReactNode }
 /** EN-ALL: đọc theo ngôn ngữ của trang (bản Anh đọc chiều `en` của bảng — không bao giờ rơi về chữ Việt). */
 export function useChuChung() {
   const chu = useContext(Ctx);
-  const { ngonNgu } = useNgonNgu();
-  return useMemo(() => taoChu(CHU_CHUNG, chu, ngonNgu), [chu, ngonNgu]);
+  const { ngonNgu, ban } = useNgonNgu();
+  return useMemo(() => taoChu(CHU_CHUNG, ban?.phu.chung ?? chu, ngonNgu), [chu, ngonNgu, ban]);
 }

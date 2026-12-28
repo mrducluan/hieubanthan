@@ -4,7 +4,7 @@
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_ZH, duongCum, GOC_ZH, type MaCum } from "@/lib/zh-hans/goc";
 
-const Z = `${GOC_ZH}/ziwei`, B = `${GOC_ZH}/bazi`;
+const Z = `${GOC_ZH}/ziwei`, B = `${GOC_ZH}/bazi`, L = `${GOC_ZH}/auspicious-dates`;
 const cum = (c: MaCum) => [duongCum(c), CUM_ZH[c].ten] as const;
 const lien = (c: MaCum, mo_ta: string) => ({ href: duongCum(c), ten: CUM_ZH[c].ten, mo_ta });
 /** Công cụ mới có giao diện tiếng Anh. */
@@ -12,7 +12,7 @@ const EN: [string, string, string, string][] = [
   ["/en/numerology", "生命灵数", "生日与姓名里的四个核心数字", "than-so"], ["/en/tarot", "塔罗牌", "想一个问题，抽牌找方向", "tarot"],
   ["/en/i-ching", "易经占卦", "掷三枚硬币，看卦象怎么说", "kinh-dich"], ["/en/feng-shui", "居家风水", "门、床、炉灶适合朝哪边", "phong-thuy"],
   ["/en/astrology", "西洋占星", "本命盘、宫位与未来十二个月", "chiem-tinh"], ["/en/face-reading", "面相", "十二宫部位与流年部位", "nhan-tuong"],
-  ["/en/qi-men", "奇门遁甲", "哪个时辰、往哪个方向比较顺", "ky-mon"], ["/en/auspicious-dates", "黄历择日", "找适合办事的日子", "lich"],
+  ["/en/qi-men", "奇门遁甲", "哪个时辰、往哪个方向比较顺", "ky-mon"],
 ];
 
 export const TD: TuDien = {
@@ -24,14 +24,14 @@ export const TD: TuDien = {
       ma: "hans", goc: GOC_ZH, vuaXem: "最近看过",
       k: {
         ten_site: "Hieuban", ve_trang_chu: "Hieuban 首页", dieu_huong: "主菜单", mo_menu: "打开选单", mo_menu_con: "打开“{x}”选单", menu: "选单", menu_day_du: "完整选单", cac_muc: "{x}的各页",
-        trang: " 页", lien_ket_cuoi: "页尾连结", mang_xa_hoi: "社群账号", tren: "Hieuban 的 {x}", ma_so: "登记号码", bo_cong_thuong: "已向越南工商部登记", ban_quyen: "© {x} Hieuban（hieuban.com）版权所有。",
+        trang: " 页", lien_ket_cuoi: "页尾链接", mang_xa_hoi: "社群账号", tren: "Hieuban 的 {x}", ma_so: "登记号码", bo_cong_thuong: "已向越南工商部登记", ban_quyen: "© {x} Hieuban（hieuban.com）版权所有。",
         tuy_chon_cookie: "Cookie 设定", doi_ngon_ngu: "", cookie_hoi: "是否同意使用分析用 Cookie", cookie_loi: "我们想用 Google Analytics 的 Cookie 了解哪些页面对大家有帮助。不会送出姓名或出生资料，也不拿来投放个人化广告。之后随时可以在页尾更改。",
         cookie_chi_tiet: "了解更多", cookie_tu_choi: "不同意", cookie_dong_y: "同意", sang_nen_sang: "切换成浅色", sang_nen_toi: "切换成深色", menu_giao_dien: "外观",
         tb_nhan: "快速切换页面", tb_tieu_de: "快速前往", tb_mo_rong: "展开侧边栏", tb_thu_gon: "收起侧边栏", tb_mo_nhom: "展开“{x}”", vi_ten: "", vi_so_du: "{x}", vi_mien_phi: "", vi_nap: "", vi_xem: "",
       },
       ben: [
         { ma: "cong_cu", ten: "免费排盘", en: "", muc: [
-          { ma: "tu_vi", duong: Z, ten: "紫微斗数", en: "", icon: "quy_dao" }, { ma: "bat_tu", duong: B, ten: "八字排盘", en: "", icon: "lop" }] },
+          { ma: "tu_vi", duong: Z, ten: "紫微斗数", en: "", icon: "quy_dao" }, { ma: "bat_tu", duong: B, ten: "八字排盘", en: "", icon: "lop" }, { ma: "ngay_tot", duong: L, ten: "黄历择日", en: "", icon: "lich" }] },
         { ma: "kien_thuc", ten: "认识命盘", en: "", muc: [
           { ma: "sao", duong: duongCum("sao"), ten: CUM_ZH.sao.ten, en: "", icon: "sao" }, { ma: "cung", duong: duongCum("cung"), ten: CUM_ZH.cung.ten, en: "", icon: "la_ban" },
           { ma: "thap_than", duong: duongCum("thap_than"), ten: CUM_ZH.thap_than.ten, en: "", icon: "can" }, { ma: "nhat_chu", duong: duongCum("nhat_chu"), ten: CUM_ZH.nhat_chu.ten, en: "", icon: "mat_troi" }] },
@@ -45,18 +45,19 @@ export const TD: TuDien = {
         { tru: Z, ma: "tuvi", ten: "紫微斗数", en: "", muc: [{ ma: "cong_cu", duong: Z, nhan: "我的命盘", en: "" }, { ma: "sao", duong: duongCum("sao"), nhan: CUM_ZH.sao.ten, dem: "sao", en: "" }, { ma: "cung", duong: duongCum("cung"), nhan: CUM_ZH.cung.ten, dem: "cung", en: "" }] },
         { tru: B, ma: "battu", ten: "八字", en: "", muc: [{ ma: "cong_cu", duong: B, nhan: "我的八字", en: "" }, { ma: "thap_than", duong: duongCum("thap_than"), nhan: CUM_ZH.thap_than.ten, dem: "thap_than", en: "" }, { ma: "nhat_chu", duong: duongCum("nhat_chu"), nhan: CUM_ZH.nhat_chu.ten, dem: "nhat_chu", en: "" }] },
       ],
-      duong: { "/": GOC_ZH, "/tu-vi": Z, "/bat-tu": B, "/chinh-sach-rieng-tu": `${GOC_ZH}/privacy`, "/gioi-thieu": `${GOC_ZH}/about` },
+      duong: { "/": GOC_ZH, "/tu-vi": Z, "/bat-tu": B, "/xem-ngay-tot": L, "/chinh-sach-rieng-tu": `${GOC_ZH}/privacy`, "/gioi-thieu": `${GOC_ZH}/about` },
       phu: {},
     },
     menu: [
       { href: Z, ten: "紫微斗数", bieu_tuong: "sao", di_dong: true, con: [{ href: Z, ten: "免费排盘", mo_ta: "十二宫命盘、大限与流年" }, lien("sao", "每颗星的个性、长处与该留意的地方"), lien("cung", "感情、工作、金钱各看哪一宫")] },
       { href: B, ten: "八字", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: B, ten: "免费排盘", mo_ta: "四柱、五行强弱、大运与流年" }, lien("thap_than", "你跟人相处、用钱、守规矩的方式"), lien("nhat_chu", "出生那天的天干，代表你自己")] },
+      { href: L, ten: "黄历", bieu_tuong: "lich", di_dong: true, con: [] },
       { href: "/en", ten: "更多工具", bieu_tuong: "la_ban", di_dong: false, con: EN.map(([href, ten, mo_ta]) => ({ href, ten: `${ten}（英文）`, mo_ta })) },
       { href: `${GOC_ZH}/about`, ten: "关于我们", bieu_tuong: "nguoi", di_dong: false, con: [] },
     ],
     tab: [
       { href: Z, ten: "紫微", bieu_tuong: "sao", di_dong: true, con: [] }, { href: B, ten: "八字", bieu_tuong: "lap_lanh", di_dong: true, con: [] },
-      { href: duongCum("sao"), ten: "主星", bieu_tuong: "sach", di_dong: true, con: [] }, { href: duongCum("cung"), ten: "宫位", bieu_tuong: "la_ban", di_dong: true, con: [] },
+      { href: L, ten: "黄历", bieu_tuong: "lich", di_dong: true, con: [] }, { href: duongCum("sao"), ten: "主星", bieu_tuong: "sach", di_dong: true, con: [] },
       { href: duongCum("thap_than"), ten: "十神", bieu_tuong: "trai_tim", di_dong: true, con: [] },
     ],
     chanTrang: {
@@ -65,7 +66,7 @@ export const TD: TuDien = {
       mienTru: "内容依古籍与参考书整理，供你认识自己、了解传统文化，不是预言，也不能代替医生、心理咨询师、律师或理财顾问的意见。Hieuban 编辑部整理。",
       ungHo: "赞助我们（英文页面）",
       cot: [
-        { ten: "免费排盘", ds: [[Z, "紫微斗数排盘"], [B, "八字排盘"]] },
+        { ten: "免费排盘", ds: [[Z, "紫微斗数排盘"], [B, "八字排盘"], [L, "黄历择日"]] },
         { ten: "认识命盘", ds: [[...cum("sao")], [...cum("cung")], [...cum("thap_than")], [...cum("nhat_chu")]] },
         { ten: "英文版工具", ds: EN.map(([h, t]) => [h, t]) },
         { ten: "关于", ds: [[`${GOC_ZH}/about`, "关于我们与推算方式"], [`${GOC_ZH}/privacy`, "隐私说明"], ["/en", "English"], ["/", "Tiếng Việt"]] },
@@ -117,43 +118,22 @@ export const TD: TuDien = {
       ],
     },
   ],
-  kq: {
-    doiNgay: "换一组出生资料", mucLuc: "这一页的内容", muc: { tongQuan: "总览", baiDoc: "白话解读", laSo: "命盘", van: "大运流年" }, giaoDien: "命盘样式", dem: "夜空", giay: "古书",
-    hay: "长处", luu: "留意", viec: "试试看", thoiDiem: "时间", hoa: "四化", docThem: "完整说明", docChuong: "看这一章", moHet: "全部展开", thuGon: "收起", chuongX: "第 {x} 章", cacChuong: "各章", tiep: "下一章",
-    baiDocNho: "白话解读", baiDocLon: "一章一章看", cachTinh: "这张命盘怎么排的", laSoNho: "完整命盘", laSoLon: "把八个字摊开来看", laSoMoTa: "给想看细节的人：藏干、纳音、十二长生、神煞、合冲刑害都在这里。", tenLaSoTv: "十二宫命盘", dangTai: "载入中…",
-    bt: { nhatChu: "你的日主是{x}", nhatChuTre: "孩子的日主是{x}", phu: "四柱", nguGiac: "五行相生相克", vong: "干支合冲刑害", ch: { con_nguoi: "你的个性与底子", ngu_hanh: "五行强弱，哪一行对你比较有帮助", thap_than: "你最明显的十神", dai_van: "目前这十年", nam: "今年和明年" }, hanhNhieu: "五行比例", viecMau: "{hanh}（{tu}）：{loi}", canBu: "哪一行对你比较有帮助", tru: "四柱",
-      cauTinh: "月柱以节气交接的时刻为准，依出生地的时区换算。" },
-    tv: { menh: "你的命宫：{x}", menhTre: "孩子的命宫：{x}", muonMenh: "命宫是空宫，借对宫的{x}", bamCung: "点任何一个宫位，看那里的星在说什么。", hanTieuDe: "十二个大限：点一个，看那十年", phuTinh: "同宫的辅星与煞星", daiHanCung: "大限虚岁 {x}",
-      ch: [{ ma: "con_nguoi", ten: "你的个性与内心", cung: ["Mệnh", "Phúc Đức"] }, { ma: "cong_viec", ten: "工作与事业", cung: ["Quan Lộc"] }, { ma: "tien", ten: "金钱与居住", cung: ["Tài Bạch", "Điền Trạch"] }, { ma: "tinh_cam", ten: "感情与伴侣", cung: ["Phu Thê"] },
-        { ma: "gia_dinh", ten: "父母、手足与孩子", cung: ["Phụ Mẫu", "Huynh Đệ", "Tử Nữ"] }, { ma: "ban_be", ten: "朋友与出外", cung: ["Nô Bộc", "Thiên Di"] }, { ma: "suc_khoe", ten: "健康与作息", cung: ["Tật Ách"] }], chNam: "目前大限与流年",
-      cauTinh: "依农历排盘，四化照年干：戊年化科用右弼，庚年用太阳、武曲、太阴、天同，壬年化科用左辅；火星、铃星依年支与出生时辰起；闰月十六日起算下个月。" },
+  lich: {
+    duong: L, tz: "Asia/Singapore", ten: "黄历择日", dichVu: "黄历择日", tieuDe: "今日黄历：宜忌、吉时与择日查询", moTa: "查今天的黄历：宜什么、忌什么、吉时、冲煞、建除十二神。也可以替结婚、搬家、开市、出行找适合的日子，全家人的生肖一起看。",
+    nhanTren: "黄历 · 免费", h1: "今天是好日子吗？今日黄历与择日", loiDan: "先看今天宜什么、忌什么、哪几个时辰比较顺，再替结婚、搬家、开市挑日子。每一条都告诉你为什么。",
+    traLoi: "看黄历先看三样：当天的“宜”和“忌”有没有你要办的事、建除十二神合不合、有没有冲到当事人的生肖。三样都过关，再挑一个吉时就够了。",
+    gioiThieu: { nho: "关于这本黄历", lon: "宜忌从哪里来、好日子怎么挑", doan: ["宜忌、神煞和建除依清代《钦定协纪辨方书》的表格，月份依节气交接来换。农历日期和节气用 UTC+8 时区计算，台湾、香港、马来西亚、新加坡都通用。",
+      "“好日子”的标准写得很清楚：你要办的事列在“宜”、不在“忌”，建除日合适，也没有碰到民间忌日。黄历是传统习俗，家人方便、场地订得到，往往比日子更重要。"],
+      buoc: [["看当天。", "宜忌、黄道黑道、建除、冲哪个生肖、方位和吉时都在同一张卡片上。"], ["找日子。", "选一件事和一段时间，我们列出符合条件的日子，并写出理由。"], ["全家一起看。", "输入几个人的出生年，避开冲到任何一个人的日子。"], ["你来决定。", "看病、签约、打官司该什么时候做就什么时候做，不必等好日子。"]] },
+    hoi: [
+      { hoi: "黄道日就一定是好日子吗？", dap: "不一定。黄道、黑道只看当天的值神。你要办的事还要列在“宜”、不在“忌”，建除也要合适。所以有些黄道日不适合搬家，有些黑道日反而适合收尾、还愿这类事。" },
+      { hoi: "冲生肖是什么意思？要避开吗？", dap: "每天的地支会跟某个生肖相冲，例如子日冲马。民间习惯是当事人的生肖被冲时，大事另外挑日子。日常的事不必在意。" },
+      { hoi: "为什么不同的黄历写的宜忌不一样？", dap: "各家黄历依据的书不同，有的加了地方习俗，有的删掉重复的项目。这里统一采用《钦定协纪辨方书》的表，并把民间忌日另外标出来，方便你对照。" },
+      { hoi: "急着看病或签约，刚好是不宜的日子怎么办？", dap: "直接去。身体不舒服就马上看医生，合同看条款和期限，官司听律师的建议。黄历只适合用在时间有弹性的事情上。" },
+    ],
   },
-  phuCongCu: {
-    gd: {
-      "moi.tv_menh": "命宫", "moi.tv_phu_mau": "父母", "moi.tv_phuc_duc": "福德", "moi.tv_dien_trach": "田宅", "moi.tv_quan_loc": "官禄", "moi.tv_no_boc": "仆役", "moi.tv_thien_di": "迁移", "moi.tv_tat_ach": "疾厄", "moi.tv_tai_bach": "财帛", "moi.tv_tu_tuc": "子女", "moi.tv_phu_the": "夫妻", "moi.tv_huynh_de": "兄弟",
-      "moi.tv_giua": "十二宫命盘", "moi.tv_giua_phu": "生日 · 时辰 · 出生地", "moi.mh_nam": "年", "moi.mh_thang": "月", "moi.mh_ngay": "日", "moi.mh_gio": "时", "moi.mh_kim": "金", "moi.mh_moc": "木", "moi.mh_thuy": "水", "moi.mh_hoa": "火", "moi.mh_tho": "土",
-      "qr.aria": "扫描后打开 {url} 的 QR 码", "qr.la_so": "扫描看你自己的命盘",
-    },
-    bt: {
-      "bang.aria": "四柱表", "bang.muc": "项目", "tru.nam": "年柱", "tru.thang": "月柱", "tru.ngay": "日柱", "tru.gio": "时柱", "tru_ngan.nam": "年", "tru_ngan.thang": "月", "tru_ngan.ngay": "日", "tru_ngan.gio": "时",
-      "y_tru.nam": "祖上 · 根源", "y_tru.thang": "父母 · 环境", "y_tru.ngay": "自己 · 伴侣", "y_tru.gio": "子女 · 晚年", "hang.thap_than": "十神", "hang.thien_can": "天干", "hang.dia_chi": "地支", "hang.tang_can": "藏干", "hang.nap_am": "纳音", "hang.tinh_van": "星运", "hang.tinh_van_goi_y": "日主在各地支的十二长生",
-      "hang.tu_toa": "自坐", "hang.tu_toa_goi_y": "各柱天干坐在自己地支上的状态", "hang.than_sat": "神煞", "kv": "空", "kv.title": "空亡（依日柱所在的旬）", "nhat_chu": "日主",
-      "qh.luc_hop": "六合", "qh.tam_hop": "三合", "qh.ban_hop": "半合", "qh.tam_hoi": "三会", "qh.luc_xung": "六冲", "qh.tuong_hinh": "相刑", "qh.tu_hinh": "自刑", "qh.luc_hai": "六害", "qh.tuong_pha": "相破", "qh.can_ngu_hop": "天干五合", "qh.can_tuong_xung": "天干相冲",
-      "vong.aria": "十二地支图：{ds}", "vong.giua": "十二地支", "vong.khong_co": "四柱之间没有合冲", "vong.trong": "四柱之间没有明显的合、冲、刑、害。",
-      "ng.aria": "五行图：{ds}；日主属{nc}", "ng.chu_thich": "→ 实线", "ng.sinh": "：相生 · ", "ng.net_dut": "⇢ 虚线", "ng.khac": "：相克 · 圈越大分数越高", "ng.thieu": " · 缺{ds}", "than.nhuoc": "身弱", "than.trung_hoa": "中和", "than.vuong": "身强", "than.ket": "*{ket}* · 生助日主的力量 {pt}%",
-      "dv.tieu_de": "大运 · 每步十年", "dv.khoi": "出生后 {nam} 年 {thang} 个月起运 · {chieu}", "dv.thuan": "顺行", "dv.nghich": "逆行", "dv.aria": "各步大运", "dv.tu_tuoi": "满 {tuoi} 岁起",
-      "ln.tieu_de": "{nam} 年流年", "ln.chi": "/ 地支{tt}", "ln.nhat_chu": "{nap} · 星运 {ts}", "ln.trong_van": "在{can}{chi}大运（{tt}）里", "ln.thang_tieu_de": "十二流月（以节气分月，寅月为第一个月）", "ln.thang": "{chi}月",
-    },
-    tv: {
-      "han.aria": "{tu} 到 {den} 岁，{cung}，{nam} 年开始", "han.cung": "{cung}", "han.dai_han": "大限", "han.dong_han": "童限", "han.nam": "{nam} 年", "han.nhan_dh": "{loai} 虚岁 {tu}–{den}", "han.sao_hoa": "{sao}{hoa}", "han.tuoi": "虚岁 {tu}–{den}",
-      "khung.gon_goi_y": "目前是精简版：只显示宫名和主星。按“放大”看辅星，再左右滑动；点一个宫位看说明。", "khung.phong": "放大", "khung.phong_goi_y": "左右滑动看整张命盘，点一个宫位看说明。", "khung.thu": "缩回屏幕宽度",
-      "ls.am_duong_ly": "{nhan} · 大限{ly}", "ls.aria_cung": "{cung}{than}，{can}{chi}，大限 {tu} 到 {den} 岁：{chinh}{han}", "ls.aria_han": "；大限、流年四化：{ds}", "ls.aria_han_muc": "{lop}{sao}{hoa}", "ls.aria_dh": "大限", "ls.aria_ln": "流年", "ls.aria_hoa": "{hoa}", "ls.aria_than": "（身宫）",
-      "ls.chu_giai_ds_1": "亮度：庙 · 旺 · 得（得地） · 利（利益）", "ls.chu_giai_ds_2": "平（平和） · 不（不得地） · 陷", "ls.cua": "（{ten}）", "ls.dai_han": "大限", "ls.dong_han": "童限", "ls.hoa": "{hoa}", "ls.huy_dh": "限", "ls.huy_ln": "年", "ls.luu_nien": "流年", "ls.nam_xem_chu": "{nam} {can_chi} · 虚岁 {tuoi}",
-      "ls.trang_tri": "紫微斗数", "ls.nhan_giua": "紫微斗数命盘", "ls.nhuan": "（闰）", "ls.than": "身宫", "ls.than_chu": "{menh} · 身主 {than}", "ls.than_gon": " · 身", "ls.them_sao": "还有 {so} 颗", "ls.tien_to_dh": "限·", "ls.tien_to_ln": "年·", "ls.tieu_de": "紫微斗数十二宫命盘{cua}", "ls.tieu_han": "小限", "ls.triet": "截路", "ls.tuan": "旬空", "ls.tuan_triet": "旬空 · 截路", "ls.vo_chinh_dieu": "空宫",
-      "ls.duong_lich": "公历", "ls.am_lich": "农历", "ls.am_lich_chu": "{nam} 年{nhuan} {thang} 月 {ngay} 日 {gio}时", "ls.am_duong": "阴阳", "ls.ban_menh": "纳音", "ls.cuc": "五行局", "ls.menh_chu": "命主", "ls.than_cu": "身宫在", "ls.nam_xem": "流年", "ls.tru_nam": "年柱", "ls.tru_thang": "月柱", "ls.tru_ngay": "日柱", "ls.tru_gio": "时柱",
-      "tat.mieu": "庙", "tat.vuong": "旺", "tat.dac": "得", "tat.loi": "利", "tat.binh": "平", "tat.bat": "不", "tat.ham": "陷",
-    },
-  },
+  kq: { doiNgay: "换一组出生资料", mucLuc: "这一页的内容", hay: "长处", luu: "留意", viec: "试试看" },
+  phuCongCu: { gd: { "moi.mh_nam": "年", "moi.mh_thang": "月", "moi.mh_ngay": "日", "moi.mh_gio": "时", "moi.mh_kim": "金", "moi.mh_moc": "木", "moi.mh_thuy": "水", "moi.mh_hoa": "火", "moi.mh_tho": "土", "moi.tv_menh": "命宫", "moi.tv_phu_mau": "父母", "moi.tv_phuc_duc": "福德", "moi.tv_dien_trach": "田宅", "moi.tv_quan_loc": "官禄", "moi.tv_no_boc": "仆役", "moi.tv_thien_di": "迁移", "moi.tv_tat_ach": "疾厄", "moi.tv_tai_bach": "财帛", "moi.tv_tu_tuc": "子女", "moi.tv_phu_the": "夫妻", "moi.tv_huynh_de": "兄弟", "moi.tv_giua": "你的命盘", "moi.tv_giua_phu": "十二宫 · 生活各方面" } },
   trangChu: {
     nhanTren: "Hieuban · 免费 · 免注册", h1: "你的*命宫主星*是哪一颗？", quenNhan: "有没有说中你？",
     quen: ["别人的事一口答应，自己的事一拖再拖。", "明明想好了，要开口又先问大家的意见。", "计划写得很漂亮，第三天就换新的。", "钱赚得到，就是不知道花到哪里去。", "嘴上说没关系，心里记了三年。", "什么都自己来，累了才说没人帮。"],
@@ -162,8 +142,8 @@ export const TD: TuDien = {
       hang: [["命盘推算", "程式照固定规则排盘，同一份资料每次结果都一样", "不一定真的照规则排，问两次可能得到两张不同的盘", 1], ["时区与夏令时", "依出生地自动换算，并告诉你调整了多少时间", "多半不会主动问", 1], ["说明的来源", "每段说明事先写好，古籍引文附书名", "常说不清楚出自哪一本书", 0],
         ["派别不同时", "用哪一种排法写清楚；补五行的两种看法并列", "多半只给一个答案，很少提到还有别的算法", 0], ["说话的方式", "长处、该留意的、可以做的都会写，不吓人", "看你怎么问，有时一味说好话", 1], ["你的资料", "不用姓名和账号，算完就丢", "对话可能被留下来", 1]],
       ket: "老实说：我们也用 AI 帮忙写和检查文字，但排盘和规则都是固定的程式，不会让 AI 自己编。", chuGiai: "Hieuban 与一般 AI 聊天机器人在排命盘时的比较", co: "有", khong: "没有", tuy: "不一定" },
-    mon: { nho: "免费工具", lon: "两套命盘，一份出生资料", moTa: "紫微斗数和八字已经有完整中文。其他工具目前是英文界面，一样免费。", nhanEn: "英文",
-      the: [{ kieu: "tu-vi", href: Z, ten: "紫微斗数", mo: "十二宫命盘、大限与流年" }, { kieu: "bat-tu", href: B, ten: "八字", mo: "四柱、五行强弱、十神与大运" }, ...EN.slice(0, 6).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
+    mon: { nho: "免费工具", lon: "两套命盘，一本黄历", moTa: "紫微斗数、八字和黄历择日都有完整中文。其他工具目前是英文界面，一样免费。", nhanEn: "英文",
+      the: [{ kieu: "tu-vi", href: Z, ten: "紫微斗数", mo: "十二宫命盘、大限与流年" }, { kieu: "bat-tu", href: B, ten: "八字", mo: "四柱、五行强弱、十神与大运" }, { kieu: "lich", href: L, ten: "黄历择日", mo: "今天宜什么、忌什么，哪天适合办事" }, ...EN.slice(0, 5).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
     cum: { nho: "认识命盘", lon: "先弄懂这些名词", moTa: "看命盘时遇到不懂的名词，来这里查。每一页都先说结论，再慢慢解释。" },
     cachLam: { nho: "我们的做法", lon: "一份解读是怎么来的", buoc: [["推算。", "同一套程式排盘，同样的出生资料永远得到同样的结果，每一步都看得到。"], ["查对。", "每颗星、每个十神都有事先写好的说明，引用古籍的地方附上书名。"], ["组合。", "由固定规则决定哪些段落出现、怎么排顺序。"], ["你来确认。", "每一段都写长处，也写该留意的地方。像不像你，只有你知道。"]] },
     hoiNho: "常见问题", hoiLon: "开始之前",

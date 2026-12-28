@@ -380,9 +380,9 @@ function HinhCungHoangDao({ so, ten, ky_hieu, nguyen_to, c }: { so: number; ten:
 }
 
 /** `en` + `ten`: trang Anh (EN-ALL) — chữ hình theo bảng chiều `en`, mã engine qua `ten_hien`. Mặc định bản Việt. */
-export function MinhHoa({ mh, duong, gon = false, en = false, ten = MA }: { mh?: MinhHoaDuLieu | null; duong?: string; gon?: boolean; en?: boolean; ten?: DocTen }) {
+export function MinhHoa({ mh, duong, gon = false, en = false, ten = MA, chu }: { mh?: MinhHoaDuLieu | null; duong?: string; gon?: boolean; en?: boolean; ten?: DocTen; /** lớp chữ phủ của bản Hoa / Hàn */ chu?: Record<string, string> }) {
   if (!mh) return null;
-  const c = taoChu(CHU_KIEN_THUC, null, en ? "en" : "vi");
+  const c = taoChu(CHU_KIEN_THUC, chu ?? null, en ? "en" : "vi");
   const hinh = (() => {
     switch (mh.kieu) {
       case "so": return <HinhSo {...mh} c={c} />;

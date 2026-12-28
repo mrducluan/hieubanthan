@@ -191,7 +191,7 @@ def test_dau_vao_sai_tra_loi_chu_han():
 def test_mo_ban_thu_khong_mo_ca_ngon_ngu():
     from app import ngon_ngu
     assert not ngon_ngu.SO["zh-hant"]["mo"]
-    assert json.dumps(C.get("/v1/tuvi/la-so-mau", headers={"x-ngon-ngu": "zh-hant"}).json()) == json.dumps(C.get("/v1/tuvi/la-so-mau").json())
+    assert json.dumps(C.get("/v1/nam/2027", headers={"x-ngon-ngu": "zh-hant"}).json()) == json.dumps(C.get("/v1/nam/2027").json())
 
 
 def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
@@ -199,8 +199,9 @@ def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
     from app.kb import slug_en, trang
     cum = {"thap_than": ("bat-tu/thap-than", "bazi/ten-gods", "bazi/ten-gods"), "nhat_chu": ("bat-tu/nhat-chu", "bazi/day-masters", "bazi/day-masters"),
            "sao": ("tu-vi/chinh-tinh", "zi-wei-dou-shu/stars", "ziwei/stars"), "cung": ("tu-vi/cung", "zi-wei-dou-shu/palaces", "ziwei/palaces")}
-    # Cột thứ tư (tiếng Hàn) chỉ có ở trang chủ + Bát tự.
-    dung = {("/", "/en", "/zh-hant", "/ko"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi", "/ko/saju")}
+    # Cột thứ tư (tiếng Hàn) có ở trang chủ, ba công cụ và cụm Bát tự.
+    dung = {("/", "/en", "/zh-hant", "/ko"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei", "/ko/jamidusu"),
+            ("/xem-ngay-tot", "/en/auspicious-dates", "/zh-hant/auspicious-dates", "/ko/auspicious-dates"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi", "/ko/saju")}
     for loai, (v, e, z) in cum.items():
         han = loai in kho.cum("ko")
         k_ = "ko/saju/" + z.split("/")[1]

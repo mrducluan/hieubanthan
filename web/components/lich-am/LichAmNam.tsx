@@ -7,31 +7,30 @@
 // (`/v1/lich/nam-ngay/{năm}`): web chỉ vẽ, không tự đổi lịch. `homNay` do máy chủ truyền (giờ Việt Nam) → không lệch hydrate.
 // Đo: chart_interacted{mo_dun: "lich_am", kind: chon_thang | xem_nam | chon_ngay | tra_ngay | hom_nay | mo_ngay}.
 import { useMemo, useRef, useState, type ReactNode } from "react";
+import { D, maHien } from "@/components/khung/cau";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "@/components/khung/Lien";
-import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
+import { dinhNgay } from "@/lib/dinh-dang";
 import { ghi } from "@/lib/do-luong";
-import { duongNgay } from "@/lib/hoang-lich";
+import { useLinkLich } from "@/components/hoang-lich/chu-lich";
 import type { LichNgay, NgayAm, ThangAmNgay } from "@/lib/lich-am";
 
 const THU = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-const THU_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const THU_DAI = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"];
-const THU_DAI_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const THANG_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** Tên thứ theo ngôn ngữ trang (0 = thứ Hai) — chỉ bản khác tiếng Việt. */
+const tenThu = (i: number, kieu: "short" | "long") => new Intl.DateTimeFormat(maHien() === "en" ? "en-US" : maHien(), { weekday: kieu, timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + i));
+const BAY = [0, 1, 2, 3, 4, 5, 6];
 const dmy = (iso: string, en = false) => {
-  if (!en) return iso.split("-").reverse().join("/");
-  const [, m, dd] = iso.split("-");
-  const y = iso.slice(0, 4);
-  return `${THANG_EN[Number(m) - 1] ?? m} ${Number(dd)}, ${y}`;
+  return en ? dinhNgay(iso, maHien(), "ngan") : iso.split("-").reverse().join("/");
 };
 const dm = (iso: string, en = false) => {
   const m = Number(iso.slice(5, 7)), dd = Number(iso.slice(8));
-  return en ? `${THANG_EN[m - 1] ?? m} ${dd}` : `${dd}/${m}`;
+  return en ? dinhNgay(iso, maHien(), "ngay_thang_ngan") : `${dd}/${m}`;
 };
-const tenNgan = (t: ThangAmNgay, en = false) => (en ? `M${t.thang}` : t.thang === 1 ? "Giêng" : t.thang === 12 ? "Chạp" : String(t.thang));
-const ngayAmChu = (a: number, en = false) => (en ? `Day ${a}` : a <= 10 ? `Mùng ${a}` : a === 15 ? "Rằm" : `Ngày ${a}`);
-const tenThangEn = (t: ThangAmNgay) => `${t.nhuan ? "Leap " : ""}Lunar Month ${t.thang}`;
+const tenNgan = (t: ThangAmNgay, en = false) => (en ? D("M{0}", t.thang) : t.thang === 1 ? "Giêng" : t.thang === 12 ? "Chạp" : String(t.thang));
+const ngayAmChu = (a: number, en = false) => (en ? D("Day {0}", a) : a <= 10 ? `Mùng ${a}` : a === 15 ? "Rằm" : `Ngày ${a}`);
+const tenThangEn = (t: ThangAmNgay) => (t.nhuan ? D("Leap Lunar Month {0}", t.thang) : D("Lunar Month {0}", t.thang));
 /** Tên lễ gọn cho chip / thẻ năm: bỏ phần trong ngoặc ("Tết Nguyên đán (mùng 1 Tết)" → "Tết Nguyên đán"). */
 const leGon = (s: string) => s.replace(/\s*\(.*\)$/, "");
 const ghiDo = (kind: string, them: Record<string, unknown> = {}) => ghi("chart_interacted", { mo_dun: "lich_am", kind, ...them });
@@ -47,7 +46,7 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
 }) {
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const thuNgan = en ? THU_EN : THU;
+  const thuNgan = en ? BAY.map((i) => tenThu(i, "short")) : THU;
   const viTri = useMemo(() => {
     const m = new Map<string, Vi>();
     d.thang.forEach((t, i) => t.ngay.forEach((n, j) => m.set(n.d, { t: i, n: j })));
@@ -83,19 +82,19 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" aria-hidden />
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1 basis-60">
-          <h2 id="lich-am-nam" className="font-serif text-2xl leading-tight">{en ? `Lunar Calendar ${d.nam} (${d.can_chi})` : `Lịch âm năm ${d.can_chi} ${d.nam}`}</h2>
+          <h2 id="lich-am-nam" className="font-serif text-2xl leading-tight">{en ? D("Lunar Calendar {0} ({1})", d.nam, d.can_chi) : `Lịch âm năm ${d.can_chi} ${d.nam}`}</h2>
           <p className="mt-1 text-xs tabular-nums text-fg-faint">
-            {dmy(d.tet, en)} → {dmy(d.thang[d.thang.length - 1]!.cuoi, en)} · {en ? `${d.so_ngay} days · ${d.thang.length} lunar months` : `${d.so_ngay} ngày · ${d.thang.length} tháng âm`}
-            {d.thang_nhuan ? (en ? ` · leap month ${d.thang_nhuan}` : ` · nhuận tháng ${d.thang_nhuan}`) : ""}
+            {dmy(d.tet, en)} → {dmy(d.thang[d.thang.length - 1]!.cuoi, en)} · {en ? D("{0} days · {1} lunar months", d.so_ngay, d.thang.length) : `${d.so_ngay} ngày · ${d.thang.length} tháng âm`}
+            {d.thang_nhuan ? (en ? D(" · leap month {0}", d.thang_nhuan) : ` · nhuận tháng ${d.thang_nhuan}`) : ""}
           </p>
         </div>
         <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
           {anNutChe ? (che === "thang" && cheBanDau === "nam" && (
             <button type="button" onClick={() => { setChe("nam"); ghiDo("xem_nam"); }} data-testid="lich-am-ve-ca-nam"
-              className="min-h-11 whitespace-nowrap rounded-full border border-line px-4 text-sm text-fg-muted hover:text-fg">{en ? "← Full year" : "← Cả năm"}</button>
+              className="min-h-11 whitespace-nowrap rounded-full border border-line px-4 text-sm text-fg-muted hover:text-fg">{en ? D("← Full year") : "← Cả năm"}</button>
           )) : (
-          <div className="inline-flex rounded-full border border-line bg-bg/60 p-[3px]" role="group" aria-label={en ? "Calendar view" : "Cách xem lịch"}>
-            {([[ "thang", en ? "Month" : "Tháng" ], [ "nam", en ? "Year" : "Cả năm" ]] as const).map(([k, ten]) => (
+          <div className="inline-flex rounded-full border border-line bg-bg/60 p-[3px]" role="group" aria-label={en ? D("Calendar view") : "Cách xem lịch"}>
+            {([[ "thang", en ? D("Month") : "Tháng" ], [ "nam", en ? D("Year") : "Cả năm" ]] as const).map(([k, ten]) => (
               <button key={k} type="button" aria-pressed={che === k} data-testid={`lich-am-che-${k}`}
                 onClick={() => { setChe(k); if (k === "nam") ghiDo("xem_nam"); }}
                 className={`min-h-11 rounded-full px-4 text-sm sm:min-h-9 ${che === k ? "bg-surface-2 text-fg shadow-[inset_0_0_0_1px_rgb(var(--gold)/0.45)]" : "text-fg-muted hover:text-fg"}`}>{ten}</button>
@@ -104,23 +103,23 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
           )}
           {coHomNay && (
             <button type="button" onClick={() => { const v = viTri.get(homNay)!; chon(v, "hom_nay"); }} data-testid="lich-am-hom-nay"
-              className="min-h-11 whitespace-nowrap rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">{en ? "Today" : "Hôm nay"}</button>
+              className="min-h-11 whitespace-nowrap rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">{en ? D("Today") : "Hôm nay"}</button>
           )}
         </div>
       </div>
 
       {/* Thanh tháng âm: Giêng … Chạp (đủ / thiếu / nhuận) — có ở cả hai cách xem. */}
-      <div ref={dai} className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto px-3 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6" role="group" aria-label={en ? "Select lunar month" : "Chọn tháng âm"}>
+      <div ref={dai} className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto px-3 pb-2 [scrollbar-width:thin] sm:-mx-6 sm:px-6" role="group" aria-label={en ? D("Select lunar month") : "Chọn tháng âm"}>
         {d.thang.map((t, i) => {
           const dang = che === "thang" && i === vi.t, nay = coHomNay && viTri.get(homNay)!.t === i;
           const tenT = en ? tenThangEn(t) : t.ten;
           return (
             <button key={`${t.thang}${t.nhuan ? "n" : ""}`} type="button" data-thang={i} aria-pressed={dang} onClick={() => chonThang(i)}
-              aria-label={en ? `${tenT}, ${t.so_ngay}-day month, starts ${dmy(t.mung_mot, true)}${nay ? ", current month" : ""}` : `${t.ten}, ${t.so_ngay === 30 ? "tháng đủ" : "tháng thiếu"}, từ ${dmy(t.mung_mot)}${nay ? ", tháng này" : ""}`}
+              aria-label={en ? D("{0}, {1}-day month, starts {2}{3}", tenT, t.so_ngay, dmy(t.mung_mot, true), nay ? D(", current month") : "") : `${t.ten}, ${t.so_ngay === 30 ? "tháng đủ" : "tháng thiếu"}, từ ${dmy(t.mung_mot)}${nay ? ", tháng này" : ""}`}
               className={`flex min-h-[3.1rem] min-w-[3.1rem] shrink-0 flex-col items-center justify-center rounded-2xl border px-2 ${dang ? "border-gold/55 bg-surface-2 text-gold" : "border-transparent text-fg-muted hover:border-line"}`}>
               <span className="font-serif text-base leading-tight">{tenNgan(t, en)}{nay && <span className="ml-1 inline-block size-[5px] rounded-full bg-gold align-middle" aria-hidden />}</span>
               <span className={`text-[11px] leading-tight ${t.nhuan ? "text-moon" : "text-fg-faint"}`}>
-                {en ? (t.nhuan ? "leap" : `${t.so_ngay}d`) : (t.nhuan ? "nhuận" : t.so_ngay === 30 ? "đủ" : "thiếu")}
+                {en ? (t.nhuan ? D("leap") : D("{0}d", t.so_ngay)) : (t.nhuan ? "nhuận" : t.so_ngay === 30 ? "đủ" : "thiếu")}
               </span>
             </button>
           );
@@ -130,31 +129,31 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
       {che === "thang" ? (
         <div data-testid="lich-am-thang">
           <div className="mt-2 flex items-start gap-2.5">
-            <button type="button" onClick={() => chonThang(vi.t - 1)} disabled={vi.t === 0} aria-label={en ? "Previous lunar month" : "Tháng âm trước"}
+            <button type="button" onClick={() => chonThang(vi.t - 1)} disabled={vi.t === 0} aria-label={en ? D("Previous lunar month") : "Tháng âm trước"}
               className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-fg-muted enabled:hover:border-gold/50 enabled:hover:text-gold disabled:opacity-30"><ChevronLeft className="size-5" aria-hidden /></button>
             <div className="min-w-0 flex-1 text-center">
               <h3 className="font-serif text-[1.6rem] leading-tight" aria-live="polite">{en ? tenThangEn(thang) : thang.ten} <span className="text-gold">· {thang.can_chi}</span></h3>
-              <p className="mt-1 text-[13px] tabular-nums text-fg-muted">{en ? `Solar ${dmy(thang.mung_mot, true)} – ${dmy(thang.cuoi, true)}` : `Dương lịch ${dmy(thang.mung_mot)} – ${dmy(thang.cuoi)}`}</p>
+              <p className="mt-1 text-[13px] tabular-nums text-fg-muted">{en ? D("Solar {0} – {1}", dmy(thang.mung_mot, true), dmy(thang.cuoi, true)) : `Dương lịch ${dmy(thang.mung_mot)} – ${dmy(thang.cuoi)}`}</p>
             </div>
-            <button type="button" onClick={() => chonThang(vi.t + 1)} disabled={vi.t === d.thang.length - 1} aria-label={en ? "Next lunar month" : "Tháng âm sau"}
+            <button type="button" onClick={() => chonThang(vi.t + 1)} disabled={vi.t === d.thang.length - 1} aria-label={en ? D("Next lunar month") : "Tháng âm sau"}
               className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-fg-muted enabled:hover:border-gold/50 enabled:hover:text-gold disabled:opacity-30"><ChevronRight className="size-5" aria-hidden /></button>
           </div>
           <p className="mt-3 flex flex-wrap justify-center gap-1.5 text-xs">
             <span className={`rounded-full border px-2.5 py-0.5 ${thang.so_ngay === 30 ? "border-gold/40 text-gold" : "border-line text-fg-muted"}`}>
-              {en ? `${thang.so_ngay === 30 ? "Full month" : "Short month"} · ${thang.so_ngay} days` : (thang.so_ngay === 30 ? "Tháng đủ · 30 ngày" : "Tháng thiếu · 29 ngày")}
+              {en ? D("{0} · {1} days", thang.so_ngay === 30 ? D("Full month") : D("Short month"), thang.so_ngay) : (thang.so_ngay === 30 ? "Tháng đủ · 30 ngày" : "Tháng thiếu · 29 ngày")}
             </span>
-            {thang.nhuan && <span className="rounded-full border border-moon/45 px-2.5 py-0.5 text-moon">{en ? "Leap month" : "Tháng nhuận"}</span>}
-            <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2.5 py-0.5 text-fg-muted"><b className="text-[rgb(var(--tot-chu))]">{thang.so_hoang_dao}</b> {en ? "Yellow Path days" : "ngày hoàng đạo"}</span>
-            {thang.so_dep > 0 && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">✦ {en ? `${thang.so_dep} auspicious days` : `${thang.so_dep} ngày đẹp`}</span>}
+            {thang.nhuan && <span className="rounded-full border border-moon/45 px-2.5 py-0.5 text-moon">{en ? D("Leap month") : "Tháng nhuận"}</span>}
+            <span className="rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-2.5 py-0.5 text-fg-muted"><b className="text-[rgb(var(--tot-chu))]">{thang.so_hoang_dao}</b> {en ? D("Yellow Path days") : "ngày hoàng đạo"}</span>
+            {thang.so_dep > 0 && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">✦ {en ? D("{0} auspicious days", thang.so_dep) : `${thang.so_dep} ngày đẹp`}</span>}
           </p>
           {suKien.length > 0 && (
             <ul className="-mx-3 mt-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
-              aria-label={en ? `Holidays and solar terms in ${tenThangEn(thang)}` : `Ngày lễ và tiết khí trong ${thang.ten.replace(/^Tháng/, "tháng")}`}>
+              aria-label={en ? D("Holidays and solar terms in {0}", tenThangEn(thang)) : `Ngày lễ và tiết khí trong ${thang.ten.replace(/^Tháng/, "tháng")}`}>
               {suKien.map((n) => (
                 <li key={n.d} className="shrink-0">
                   <button type="button" onClick={() => chon({ t: vi.t, n: n.a - 1 }, "chon_ngay")}
                     className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-xl border border-line bg-surface-2/70 px-3 text-[13px] hover:border-gold/50 sm:min-h-8">
-                    <span className={`tabular-nums ${n.le?.length ? "text-gold" : "text-moon"}`}>{en ? `Day ${n.a}` : (n.a <= 10 ? `Mùng ${n.a}` : `Ngày ${n.a}`)}</span>
+                    <span className={`tabular-nums ${n.le?.length ? "text-gold" : "text-moon"}`}>{en ? D("Day {0}", n.a) : (n.a <= 10 ? `Mùng ${n.a}` : `Ngày ${n.a}`)}</span>
                     <span>{[...(n.le ?? []).map(leGon), ...(n.tiet ? [en ? n.tiet : `tiết ${n.tiet}`] : [])].join(" · ")}</span>
                   </button>
                 </li>
@@ -177,19 +176,19 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line/60 pt-3 text-xs text-fg-muted">
-            <label htmlFor="lich-am-tra" className="text-fg-muted">{en ? "Look up by solar date:" : "Tra theo ngày dương lịch:"}</label>
+            <label htmlFor="lich-am-tra" className="text-fg-muted">{en ? D("Look up by solar date:") : "Tra theo ngày dương lịch:"}</label>
             <input id="lich-am-tra" type="date" min={d.tet} max={d.thang[d.thang.length - 1]!.cuoi} value={ngay.d} data-testid="lich-am-tra"
               onChange={(e) => { const v = viTri.get(e.target.value); if (v) chon(v, "tra_ngay"); }}
               className="min-h-11 rounded-lg border border-line bg-bg/60 px-2 text-sm text-fg sm:min-h-9" />
           </div>
-          <ul className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs text-fg-muted" aria-label={en ? "Legend" : "Chú thích"}>
-            <li className="inline-flex items-center gap-1.5"><span className="font-serif text-[15px] font-semibold text-[rgb(var(--tot-chu))]" aria-hidden>7</span>{en ? "Gold number: Yellow Path" : "Số xanh: hoàng đạo"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="text-gold" aria-hidden>✦</span>{en ? "Auspicious day" : "Ngày đẹp"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full border-[1.5px] border-moon" aria-hidden />{en ? "1st lunar day" : "Mùng 1"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full bg-moon" aria-hidden />{en ? "Full moon (15th)" : "Rằm"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="h-[3px] w-[11px] rounded bg-gold" aria-hidden />{en ? "Festival" : "Ngày lễ"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="h-[3px] w-[11px] rounded bg-moon" aria-hidden />{en ? "Solar term" : "Tiết khí"}</li>
-            {coHomNay && <li className="inline-flex items-center gap-1.5"><span className="size-[13px] rounded shadow-[inset_0_0_0_1.5px_rgb(var(--gold))]" aria-hidden />{en ? "Today" : "Hôm nay"}</li>}
+          <ul className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs text-fg-muted" aria-label={en ? D("Legend") : "Chú thích"}>
+            <li className="inline-flex items-center gap-1.5"><span className="font-serif text-[15px] font-semibold text-[rgb(var(--tot-chu))]" aria-hidden>7</span>{en ? D("Gold number: Yellow Path") : "Số xanh: hoàng đạo"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="text-gold" aria-hidden>✦</span>{en ? D("Auspicious day") : "Ngày đẹp"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full border-[1.5px] border-moon" aria-hidden />{en ? D("1st lunar day") : "Mùng 1"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="size-[9px] rounded-full bg-moon" aria-hidden />{en ? D("Full moon (15th)") : "Rằm"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-[3px] w-[11px] rounded bg-gold" aria-hidden />{en ? D("Festival") : "Ngày lễ"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-[3px] w-[11px] rounded bg-moon" aria-hidden />{en ? D("Solar term") : "Tiết khí"}</li>
+            {coHomNay && <li className="inline-flex items-center gap-1.5"><span className="size-[13px] rounded shadow-[inset_0_0_0_1.5px_rgb(var(--gold))]" aria-hidden />{en ? D("Today") : "Hôm nay"}</li>}
           </ul>
           <p className="mt-2 text-xs leading-relaxed text-fg-faint">{d.chu_thich}</p>
         </div>
@@ -198,12 +197,12 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
           <ul className="mt-2 grid grid-cols-2 gap-2.5 md:grid-cols-3">
             {d.thang.map((t, i) => <TheThang key={`${t.thang}${t.nhuan ? "n" : ""}`} t={t} en={en} homNay={homNay} onClick={() => chonThang(i, "chon_thang")} />)}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-x-3.5 gap-y-1.5 border-t border-line/60 pt-3 text-xs text-fg-muted" aria-label={en ? "Legend" : "Chú thích"}>
-            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-[rgb(var(--tot))]" aria-hidden />{en ? "Yellow Path" : "Hoàng đạo"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-gold" aria-hidden />{en ? "Auspicious" : "Ngày đẹp"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-fg-faint/30" aria-hidden />{en ? "Regular day" : "Ngày thường"}</li>
-            <li className="inline-flex items-center gap-1.5"><span className="size-[7px] rounded-full bg-moon" aria-hidden />{en ? "Full moon" : "Rằm"}</li>
-            <li>{en ? "Each bar is one lunar day from day 1 to month-end. Click any month to open its grid." : "Mỗi vạch là một ngày âm, từ mùng 1 tới cuối tháng. Bấm một tháng để mở tờ lịch."}</li>
+          <ul className="mt-4 flex flex-wrap gap-x-3.5 gap-y-1.5 border-t border-line/60 pt-3 text-xs text-fg-muted" aria-label={en ? D("Legend") : "Chú thích"}>
+            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-[rgb(var(--tot))]" aria-hidden />{en ? D("Yellow Path") : "Hoàng đạo"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-gold" aria-hidden />{en ? D("Auspicious") : "Ngày đẹp"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="h-3 w-[5px] rounded-sm bg-fg-faint/30" aria-hidden />{en ? D("Regular day") : "Ngày thường"}</li>
+            <li className="inline-flex items-center gap-1.5"><span className="size-[7px] rounded-full bg-moon" aria-hidden />{en ? D("Full moon") : "Rằm"}</li>
+            <li>{en ? D("Each bar is one lunar day from day 1 to month-end. Click any month to open its grid.") : "Mỗi vạch là một ngày âm, từ mùng 1 tới cuối tháng. Bấm một tháng để mở tờ lịch."}</li>
           </ul>
         </div>
       )}
@@ -213,9 +212,9 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
 
 function ONgay({ n, en, chon, nay, lienKet, onClick }: { n: NgayAm; en: boolean; chon: boolean; nay: boolean; lienKet?: boolean; onClick: () => void }) {
   const dauThangDuong = n.d.endsWith("-01");
-  const ngayUrl = useDuong()(duongNgay(n.d));
+  const ngayUrl = useLinkLich().ngay(n.d);
   const nhan = en
-    ? `Lunar ${ngayAmChu(n.a, true)}, ${THU_DAI_EN[n.thu]} ${dmy(n.d, true)}, ${n.hd ? "Yellow Path" : "Black Path"}${n.dep ? ", auspicious" : ""}${n.le?.length ? ", " + n.le.join(", ") : ""}${n.tiet ? `, solar term ${n.tiet}` : ""}${nay ? ", today" : ""}`
+    ? D("Lunar {0}, {1} {2}, {3}{4}{5}{6}{7}", ngayAmChu(n.a, true), tenThu(n.thu, "long"), dmy(n.d, true), n.hd ? D("Yellow Path") : D("Black Path"), n.dep ? D(", auspicious") : "", n.le?.length ? ", " + n.le.join(", ") : "", n.tiet ? D(", solar term {0}", n.tiet) : "", nay ? D(", today") : "")
     : `${ngayAmChu(n.a)} âm lịch, ${THU_DAI[n.thu]} ${dmy(n.d)}, ${n.hd ? "hoàng đạo" : "hắc đạo"}${n.dep ? ", ngày đẹp" : ""}`
       + `${n.le?.length ? ", " + n.le.join(", ") : ""}${n.tiet ? `, tiết ${n.tiet}` : ""}${nay ? ", hôm nay" : ""}`;
   return (
@@ -224,10 +223,10 @@ function ONgay({ n, en, chon, nay, lienKet, onClick }: { n: NgayAm; en: boolean;
         className={`relative flex min-h-[3.75rem] w-full flex-col items-center justify-center rounded-xl border px-0.5 pb-3 pt-4 transition-colors sm:min-h-[4.25rem]
           ${chon ? "border-fg bg-surface-2" : n.le?.length ? "border-gold/40 bg-gold/[0.06] hover:border-gold/70" : "border-line/55 bg-bg/30 hover:border-fg-muted/50"}
           ${nay ? "shadow-[inset_0_0_0_1.5px_rgb(var(--gold))]" : ""}`}>
-        {nay && <span className="absolute -top-[7px] left-1 rounded-md bg-gold px-1 text-[11px] font-semibold leading-[1.15] text-[rgb(var(--gold-fg))]" aria-hidden>{en ? "Today" : "Nay"}</span>}
+        {nay && <span className="absolute -top-[7px] left-1 rounded-md bg-gold px-1 text-[11px] font-semibold leading-[1.15] text-[rgb(var(--gold-fg))]" aria-hidden>{en ? D("Today") : "Nay"}</span>}
         {(n.a === 1 || n.a === 15) && <span className={`absolute left-[5px] size-[9px] rounded-full border-[1.5px] border-moon ${nay ? "top-[9px]" : "top-1"} ${n.a === 15 ? "bg-moon shadow-[0_0_8px_rgb(var(--moon)/0.7)]" : ""}`} aria-hidden />}
         <span className="absolute right-[5px] top-1 text-[11px] leading-none tabular-nums text-fg-faint" aria-hidden>
-          {en ? (dauThangDuong ? `${THANG_EN[Number(n.d.slice(5, 7)) - 1]} ${Number(n.d.slice(8))}` : Number(n.d.slice(8)))
+          {en ? (dauThangDuong ? dm(n.d, true) : Number(n.d.slice(8)))
             : <>{Number(n.d.slice(8))}<span className={dauThangDuong ? "" : "hidden sm:inline"}>/{Number(n.d.slice(5, 7))}</span></>}
         </span>
         <span className={`font-serif text-[1.3rem] leading-none sm:text-2xl ${n.hd ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-fg"}`} aria-hidden>{n.a}</span>
@@ -258,36 +257,36 @@ function TheNgayAm({ n, thang, nam, en, nay, dangXem, tiet, truoc, sau, dauNam, 
   n: NgayAm; thang: ThangAmNgay; nam: LichNgay; en: boolean; nay: boolean; dangXem?: boolean; tiet?: { ten: string; nghia: string; gio: string };
   truoc: () => void; sau: () => void; dauNam: boolean; cuoiNam: boolean;
 }) {
-  const ngayUrl = useDuong()(duongNgay(n.d));
+  const ngayUrl = useLinkLich().ngay(n.d);
   return (
     <div className="rounded-2xl border border-line/80 bg-surface-2/55 p-4" data-testid="lich-am-the-ngay" aria-live="polite">
-      <p className="text-[13px] tabular-nums text-fg-muted">{(en ? THU_DAI_EN : THU_DAI)[n.thu]}, {dmy(n.d, en)}{nay && <b className="text-gold">{en ? " · Today" : " · Hôm nay"}</b>}</p>
+      <p className="text-[13px] tabular-nums text-fg-muted">{(en ? tenThu(n.thu, "long") : THU_DAI[n.thu])}, {dmy(n.d, en)}{nay && <b className="text-gold">{en ? D(" · Today") : " · Hôm nay"}</b>}</p>
       <p className="mt-1 font-serif text-[1.55rem] leading-tight">
         {en ? <><span className="text-gold">{ngayAmChu(n.a, true)}</span>, {tenThangEn(thang)}</> : <><span className="text-gold">{ngayAmChu(n.a)}</span> {thang.ten.replace(/^Tháng/, "tháng")}</>}
       </p>
       <p className="mt-0.5 text-[13px] text-fg-muted">
-        {en ? `${n.cc} day · ${thang.can_chi} month · ${nam.can_chi} year` : `Ngày ${n.cc} · tháng ${thang.can_chi} · năm ${nam.can_chi}`}
+        {en ? D("{0} day · {1} month · {2} year", n.cc, thang.can_chi, nam.can_chi) : `Ngày ${n.cc} · tháng ${thang.can_chi} · năm ${nam.can_chi}`}
       </p>
       <p className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
-        <span className={`rounded-full border px-2.5 py-0.5 font-semibold ${n.hd ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>{en ? (n.hd ? "Yellow Path" : "Black Path") : (n.hd ? "Hoàng đạo" : "Hắc đạo")} · {n.th}</span>
-        {n.dep && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">{en ? "✦ Auspicious day" : "✦ Ngày đẹp"}</span>}
+        <span className={`rounded-full border px-2.5 py-0.5 font-semibold ${n.hd ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>{en ? (n.hd ? D("Yellow Path") : D("Black Path")) : (n.hd ? "Hoàng đạo" : "Hắc đạo")} · {n.th}</span>
+        {n.dep && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">{en ? D("✦ Auspicious day") : "✦ Ngày đẹp"}</span>}
       </p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13.5px]">
-        {n.le?.length ? <><dt className="text-fg-faint">{en ? "Festival" : "Ngày lễ"}</dt><dd className="text-gold">{n.le.join(" · ")}</dd></> : null}
-        {tiet ? <><dt className="text-fg-faint">{en ? "Solar term" : "Tiết khí"}</dt><dd><span className="text-moon">{tiet.ten}</span> <span className="tabular-nums text-fg-muted">({tiet.gio})</span>
+        {n.le?.length ? <><dt className="text-fg-faint">{en ? D("Festival") : "Ngày lễ"}</dt><dd className="text-gold">{n.le.join(" · ")}</dd></> : null}
+        {tiet ? <><dt className="text-fg-faint">{en ? D("Solar term") : "Tiết khí"}</dt><dd><span className="text-moon">{tiet.ten}</span> <span className="tabular-nums text-fg-muted">({tiet.gio})</span>
           <span className="block text-xs text-fg-muted">{tiet.nghia}</span></dd></> : null}
-        <dt className="text-fg-faint">{en ? "Officer" : "Trực"}</dt><dd>{n.tr}</dd>
-        {n.ky?.length ? <><dt className="text-fg-faint">{en ? "Folk caution" : "Dân gian kiêng"}</dt><dd className="text-[rgb(var(--chuy-chu))]">{n.ky.join(", ")}<span className="block text-xs text-fg-muted">{en ? "Traditional custom, for reference." : "Tập quán, để tham khảo."}</span></dd></> : null}
+        <dt className="text-fg-faint">{en ? D("Officer") : "Trực"}</dt><dd>{n.tr}</dd>
+        {n.ky?.length ? <><dt className="text-fg-faint">{en ? D("Folk caution") : "Dân gian kiêng"}</dt><dd className="text-[rgb(var(--chuy-chu))]">{n.ky.join(", ")}<span className="block text-xs text-fg-muted">{en ? D("Traditional custom, for reference.") : "Tập quán, để tham khảo."}</span></dd></> : null}
       </dl>
       {dangXem ? (
-        <p className="mt-3.5 flex min-h-11 items-center justify-center rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-4 text-sm font-medium text-[rgb(var(--tot-chu))]" data-testid="lich-am-dang-xem">{en ? "Viewing this date" : "Bạn đang xem ngày này"}</p>
+        <p className="mt-3.5 flex min-h-11 items-center justify-center rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-4 text-sm font-medium text-[rgb(var(--tot-chu))]" data-testid="lich-am-dang-xem">{en ? D("Viewing this date") : "Bạn đang xem ngày này"}</p>
       ) : (
         <Link href={ngayUrl} onClick={() => ghiDo("mo_ngay")} data-testid="lich-am-mo-ngay"
-          className="btn-primary-v2 mt-3.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold">{en ? "Hours & activities" : "Giờ tốt, việc nên làm"} <ArrowRight className="size-4" aria-hidden /></Link>
+          className="btn-primary-v2 mt-3.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold">{en ? D("Hours & activities") : "Giờ tốt, việc nên làm"} <ArrowRight className="size-4" aria-hidden /></Link>
       )}
       <div className="mt-2 flex gap-2">
-        <button type="button" onClick={truoc} disabled={dauNam} className="min-h-11 flex-1 rounded-full border border-line text-[13px] text-fg-muted enabled:hover:text-fg disabled:opacity-35">{en ? "‹ Prev day" : "‹ Ngày trước"}</button>
-        <button type="button" onClick={sau} disabled={cuoiNam} className="min-h-11 flex-1 rounded-full border border-line text-[13px] text-fg-muted enabled:hover:text-fg disabled:opacity-35">{en ? "Next day ›" : "Ngày sau ›"}</button>
+        <button type="button" onClick={truoc} disabled={dauNam} className="min-h-11 flex-1 rounded-full border border-line text-[13px] text-fg-muted enabled:hover:text-fg disabled:opacity-35">{en ? D("‹ Prev day") : "‹ Ngày trước"}</button>
+        <button type="button" onClick={sau} disabled={cuoiNam} className="min-h-11 flex-1 rounded-full border border-line text-[13px] text-fg-muted enabled:hover:text-fg disabled:opacity-35">{en ? D("Next day ›") : "Ngày sau ›"}</button>
       </div>
     </div>
   );
@@ -297,7 +296,7 @@ function TheNgayAm({ n, thang, nam, en, nay, dangXem, tiet, truoc, sau, dauNam, 
 function TheThang({ t, en, homNay, onClick }: { t: ThangAmNgay; en: boolean; homNay: string; onClick: () => void }) {
   const le = t.ngay.filter((n) => n.le?.length), tiet = t.ngay.filter((n) => n.tiet);
   const coNay = t.ngay.some((n) => n.d === homNay);
-  const thu = en ? THU_EN : THU;
+  const thu = en ? BAY.map((i) => tenThu(i, "short")) : THU;
   return (
     <li>
       <button type="button" onClick={onClick} data-testid="lich-am-the-thang"
@@ -305,7 +304,7 @@ function TheThang({ t, en, homNay, onClick }: { t: ThangAmNgay; en: boolean; hom
         <span className="flex items-center justify-between gap-1.5">
           <span className="whitespace-nowrap font-serif text-lg leading-tight text-fg">{en ? tenThangEn(t) : t.ten}</span>
           <span className={`whitespace-nowrap rounded-full border px-1.5 text-[11px] ${t.nhuan ? "border-moon/45 text-moon" : t.so_ngay === 30 ? "border-gold/40 text-gold" : "border-line text-fg-muted"}`}>
-            {en ? (t.nhuan ? "leap" : `${t.so_ngay}d`) : (t.so_ngay === 30 ? "đủ" : "thiếu")}
+            {en ? (t.nhuan ? D("leap") : D("{0}d", t.so_ngay)) : (t.so_ngay === 30 ? "đủ" : "thiếu")}
           </span>
         </span>
         <span className="mt-0.5 block truncate text-[11.5px] tabular-nums text-fg-faint">{t.can_chi} · {dm(t.mung_mot, en)} – {dm(t.cuoi, en)}</span>
@@ -322,7 +321,7 @@ function TheThang({ t, en, homNay, onClick }: { t: ThangAmNgay; en: boolean; hom
           {le.slice(0, 2).map((n) => <span key={n.d} className="block truncate"><span className="tabular-nums text-gold">{n.a}</span> · {leGon(n.le![0]!)} <span className="text-fg-faint">({thu[n.thu]} {dm(n.d, en)})</span></span>)}
           {le.length < 2 && tiet.slice(0, 2 - le.length).map((n) => <span key={n.d} className="block truncate"><span className="tabular-nums text-moon">{n.a}</span> · {en ? n.tiet : `tiết ${n.tiet}`} <span className="text-fg-faint">({dm(n.d, en)})</span></span>)}
         </span>
-        <span className="mt-1 block text-[11px] text-fg-faint"><b className="font-semibold text-[rgb(var(--tot-chu))]">{t.so_hoang_dao}</b> {en ? "Yellow Path" : "hoàng đạo"}{t.so_dep ? <> · <span className="text-gold">{en ? `${t.so_dep} auspicious` : `${t.so_dep} đẹp`}</span></> : null}{coNay ? (en ? " · current" : " · tháng này") : ""}</span>
+        <span className="mt-1 block text-[11px] text-fg-faint"><b className="font-semibold text-[rgb(var(--tot-chu))]">{t.so_hoang_dao}</b> {en ? D("Yellow Path") : "hoàng đạo"}{t.so_dep ? <> · <span className="text-gold">{en ? D("{0} auspicious", t.so_dep) : `${t.so_dep} đẹp`}</span></> : null}{coNay ? (en ? D(" · current") : " · tháng này") : ""}</span>
       </button>
     </li>
   );

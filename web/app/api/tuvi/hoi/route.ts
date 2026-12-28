@@ -18,7 +18,7 @@ import { catLuanHoiChat } from "@/lib/sao-xem-truoc";
 const LaSo = LaSoVao;
 
 const Input = z.object({
-  cau_hoi: z.string().min(3).max(500),
+  cau_hoi: z.string().min(2).max(500),
   che_do: z.enum(["tham_khao", "chi_tiet"]).default("tham_khao"),
   la_so: LaSo.optional(),
   /** Đang xem lá số người thân (chỉ trên máy) → engine đáp ở ngôi thứ ba ("lá số này"). Chỉ là cờ, không mang dữ liệu. */

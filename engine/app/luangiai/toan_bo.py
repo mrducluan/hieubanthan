@@ -116,7 +116,7 @@ def diem_nhan_hop(chuong: dict | None) -> str | None:
         for h in (x for x in hop if x["loai"] == loai):
             t = h["tieu_de"].strip().rstrip(".")
             nd = " ".join((h.get("noi_dung") or "").split())
-            cau = re.split(r"(?<=[.!?])\s", nd, maxsplit=1)[0].strip() if nd else ""
+            cau = re.split(r"(?<=[.!?])\s|(?<=[。！？])\s*", nd, maxsplit=1)[0].strip() if nd else ""
             # Review EN-2 (#8): tiêu đề là NHÃN CỐ ĐỊNH ("Ba điểm mạnh nên dùng", "Giai đoạn nên tận dụng" — có thân
             # riêng, tiêu đề không phải mở đầu của thân) → lấy câu đầu của thân, là chữ riêng của người đọc.
             nhan_co_dinh = bool(nd) and not nd.lower().startswith(t.lower()[:12]) and len(t) < 45

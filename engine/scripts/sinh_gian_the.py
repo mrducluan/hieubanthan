@@ -17,19 +17,20 @@ from pathlib import Path
 GOC = Path(__file__).resolve().parents[2]
 BANG = json.loads((GOC / "engine/fixtures/gian_the.json").read_text(encoding="utf-8"))
 KHO = GOC / "engine/app/kb/data/ban_gon"
+PHU = GOC / "engine/app/kb/data"                      # UI-6: bản phủ KB đầy đủ (bài luận, lịch, hỏi đáp)
 WEB = GOC / "web"
 _CUM = sorted(BANG["cum"], key=len, reverse=True)
 _RE = re.compile("|".join(map(re.escape, _CUM)))
 _SAU = re.compile("|".join(map(re.escape, sorted(BANG["sau"], key=len, reverse=True))))
 _CHU = str.maketrans(BANG["chu_tu"], BANG["chu_den"])
-_KY_THUAT = {"slug", "nguon", "ma"}
+_KY_THUAT = {"slug", "nguon", "ma", "ma_mau", "source_id", "school_id"}
 # Người đọc chính của bản này: Malaysia, Singapore, người Hoa hải ngoại → nơi sinh xếp theo thứ tự ấy.
 _NOI = ["my-kuala_lumpur", "sg-singapore", "cn-shanghai", "hk-hong_kong", "mo-macau", "tw-taipei"]
 # (tệp / thư mục phồn thể, tệp / thư mục giản thể)
 _WEB = [("app/zh-hant", "app/zh-hans"), ("lib/ban/zh-hant.ts", "lib/ban/zh-hans.ts"), ("lib/zh/goc.ts", "lib/zh-hans/goc.ts"),
         ("lib/zh/engine.ts", "lib/zh-hans/engine.ts"), ("app/sitemap-zh-hant.xml/route.ts", "app/sitemap-zh-hans.xml/route.ts")]
 _MA = [("zh-hant", "zh-hans"), ("zh-Hant", "zh-Hans"), ("zh_TW", "zh_SG"), ("ZH_HANT", "ZH_HANS"), ("ZhHant", "ZhHans"), ("@/lib/ban/zh-hant", "@/lib/ban/zh-hans"),
-       ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ('ma: "zh"', 'ma: "hans"'), ("phồn thể", "giản thể"),
+       ("lich-zh-hant", "lich-zh-hans"), ("Asia/Taipei", "Asia/Singapore"), ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ('ma: "zh"', 'ma: "hans"'), ("phồn thể", "giản thể"),
        ("PingFang TC", "PingFang SC"), ("Noto Sans TC", "Noto Sans SC"), ("Microsoft JhengHei", "Microsoft YaHei"), ("Heiti TC", "Heiti SC"),
        ("Noto Serif TC", "Noto Serif SC"), ("Songti TC", "Songti SC"), ("Source Han Serif TC", "Source Han Serif SC")]
 
@@ -47,12 +48,12 @@ def doi_nguyen_van(s: str) -> str:
     return s.translate(_CHU)
 
 
-def _json(x, khoa: str = ""):
+def _json(x, khoa: str = "", ky_thuat: frozenset[str] | set[str] = _KY_THUAT):
     if isinstance(x, dict):
-        return {k: _json(v, k) for k, v in x.items()}
+        return {k: _json(v, k, ky_thuat) for k, v in x.items()}
     if isinstance(x, list):
-        return [_json(v, khoa) for v in x]
-    if not isinstance(x, str) or khoa in _KY_THUAT:
+        return [_json(v, khoa, ky_thuat) for v in x]
+    if not isinstance(x, str) or khoa in ky_thuat:
         return x
     return doi_nguyen_van(x) if khoa == "han" else doi(x)
 
@@ -109,6 +110,12 @@ def sinh() -> dict[Path, str]:
                 for k in ("nguoi_lon", "viec_lam"):
                     m[k] = list(dict.fromkeys(m[k] + [doi_nguyen_van(x) for x in d[k]]))   # lời có chỗ giữ từ gốc (主管)
         ra[KHO / "zh-hans" / p.name] = json.dumps(m, ensure_ascii=False, indent=1) + "\n"
+    for p in sorted((PHU / "zh-hant").rglob("*.json")):
+        m = _json(json.loads(p.read_text(encoding="utf-8")), ky_thuat=_KY_THUAT - {"nguon"})        # ở bản phủ, `nguon` là câu người đọc thấy
+        ra[PHU / "zh-hans" / p.relative_to(PHU / "zh-hant")] = json.dumps(m, ensure_ascii=False, indent=1) + "\n"
+    for t in ("zh-hant", "lich-zh-hant"):
+        p = WEB / "lib/ban/phu" / f"{t}.json"
+        ra[p.with_name(t.replace("hant", "hans") + ".json")] = json.dumps(_json(json.loads(p.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1) + "\n"
     for a, b in _WEB:
         g = WEB / a
         for p in ([g] if g.is_file() else sorted(x for x in g.rglob("*") if x.is_file())):
@@ -122,7 +129,7 @@ def sinh() -> dict[Path, str]:
 
 def lech() -> list[str]:
     ds = sinh()
-    co = {p for d in (KHO / "zh-hans", WEB / "app/zh-hans", WEB / "lib/zh-hans") for p in d.rglob("*") if p.is_file()}
+    co = {p for d in (KHO / "zh-hans", PHU / "zh-hans", WEB / "app/zh-hans", WEB / "lib/zh-hans") for p in d.rglob("*") if p.is_file()}
     sai = [p for p, s in ds.items() if not p.is_file() or p.read_text(encoding="utf-8") != s] + sorted(co - set(ds))
     return [p.relative_to(GOC).as_posix() for p in sai]
 

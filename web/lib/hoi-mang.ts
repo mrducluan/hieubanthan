@@ -2,11 +2,12 @@
 import { fetchSao } from "@/lib/sao-client";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_HOI_DAP } from "@/lib/chu/hoi-dap";
+import { phuHien } from "@/lib/phu-hien";
 import { maNgonNguTrang } from "@/lib/ngon-ngu";
 import { tenTheo, type TenHien } from "@/lib/ten-hien";
 
 /** EN-ALL GĐ 3d: chữ khung hỏi đáp theo ngôn ngữ trang đang mở (bản Việt = chữ cũ). */
-const chuHoi = () => taoChu(CHU_HOI_DAP, null, maNgonNguTrang() === "vi" ? "vi" : "en");
+const chuHoi = () => taoChu(CHU_HOI_DAP, phuHien("hoi_dap") ?? null, maNgonNguTrang() === "vi" ? "vi" : "en");
 import type { DoiSongLienKetChat, GoNutDoiSongChat, KetQuaHoi, LuanHoiChat } from "@/components/hoi/KhungChat";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import type { KhoiTrucQuan } from "@/components/hoi/TrucQuan";

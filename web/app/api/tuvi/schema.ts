@@ -33,6 +33,7 @@ export const ChartInput = z.object({
   lich: z.enum(["viet", "trung"]).optional(),
   /** TV-LN — phái tính lưu nguyệt (tháng hạn). */
   luu_nguyet: z.enum(PHAI_LUU_NGUYET).optional(),
+  /** UI-6 — chỉ bù kinh độ nơi sinh (bản /ko). */ chinh_kinh_do: z.boolean().optional(),
 });
 export type ChartInputT = z.infer<typeof ChartInput>;
 /** Đầu vào phía trình duyệt (trước khi zod điền mặc định) — dùng cho component gửi `la_so`. */

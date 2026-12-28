@@ -14,6 +14,7 @@ Chương 1 (ma trận + điều các cách cùng thấy) miễn phí; các chư�
 from __future__ import annotations
 
 import datetime as dt
+import re
 from pathlib import Path
 
 from app import config, ngon_ngu
@@ -476,7 +477,7 @@ def lap(tv_sinh: dict, bt_sinh: dict, tra_loi: dict | None, ngay_xem: dt.date | 
         h = hop_mang[d["ma"]]
         if not h:
             continue
-        td = h["tieu_de"].rstrip(".").split(": ", 1)[-1]          # tiêu đề hộp mở bằng "{mảng}: " / "Năm {nam}: " — không gọi tên hai lần
+        td = re.split(r": |：", h["tieu_de"].rstrip(".。"), maxsplit=1)[-1]          # tiêu đề hộp mở bằng "{mảng}: " / "Năm {nam}: " — không gọi tên hai lần
         hop8.append(_gan(kh.hop("loi_khuyen", _viec(d["ma"], muc_viec[d["ma"]], buoc_dau=True),
                                 L("cd.tu_mang", "Từ mảng {mang}: {td}.", mang=d["ten"].lower(), td=td),
                                 can_cu=h.get("can_cu"), ma=kh.ma_mau(MO_DUN, "loi_khuyen", d["ma"])), "ba_mon"))

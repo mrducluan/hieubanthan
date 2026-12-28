@@ -1,0 +1,99 @@
+{
+ "kim_lau": {
+  "than": {
+   "ten": "6e469d7e444acc",
+   "nghia": "2f09bb7afba2e6"
+  },
+  "the": {
+   "ten": "55d2cf5673d2a4",
+   "nghia": "efb849b1402ae1"
+  },
+  "tu": {
+   "ten": "9774ec2555e27e",
+   "nghia": "2445be298e1843"
+  },
+  "luc_suc": {
+   "ten": "09c301c3931d56",
+   "nghia": "e5f0fe0373ff51"
+  }
+ },
+ "hoang_oc": {
+  "nhat_cat": {
+   "ten": "45b540961f120e",
+   "nghia": "6e6f2ee173ad1c"
+  },
+  "nhi_nghi": {
+   "ten": "fdff9b91b6ff28",
+   "nghia": "061caf20166a66"
+  },
+  "tam_dia_sat": {
+   "ten": "f9a2734165f6e1",
+   "nghia": "7a4b33e4537793"
+  },
+  "tu_tan_tai": {
+   "ten": "ee360fec320c04",
+   "nghia": "02997e3758ed2e"
+  },
+  "ngu_tho_tu": {
+   "ten": "fd0ca528e027fd",
+   "nghia": "7a4b33e4537793"
+  },
+  "luc_hoang_oc": {
+   "ten": "5fd796808fc9f8",
+   "nghia": "7a4b33e4537793"
+  }
+ },
+ "source": {
+  "ten": "7afd16eabfde76"
+ },
+ "cach_dan_gian": "7be7ef8006b93c",
+ "quan_he_chi": {
+  "tam_hop": "5d145b0c68f722",
+  "luc_hop": "36d1c4d46f7282",
+  "trung": "d77e8fd6872401",
+  "xung": "b7e513c758b6d7",
+  "hai": "06c87a7766a461",
+  "hinh": "401adb85141e93"
+ },
+ "can_voi_chu": {
+  "ngu_hop": "2c1104bae42909",
+  "sinh_chu": "0379042435fdb4",
+  "chu_sinh": "817e63ea9f3262",
+  "khac_chu": "224d89544125c4",
+  "chu_khac": "bb450c2caeb8d2",
+  "binh": "caeffde87ee6c9"
+ },
+ "nap_am": {
+  "sinh": "7d3da02b9b7dea",
+  "bình hoà": "cd13ca85c575ec",
+  "bị sinh": "39af7afab7f3fc",
+  "khắc": "8a6e96ba91ae10",
+  "bị khắc": "abf695603cadcb"
+ },
+ "tam_tai": {
+  "ten": "40efd9d51356bc",
+  "nghia": "39f526679a3247"
+ },
+ "han_nam": {
+  "thai_tue": {
+   "ten": "84f46e5afb582c",
+   "nghia": "dde2fefcff529f"
+  },
+  "tue_pha": {
+   "ten": "dea4df5e53e1e4",
+   "nghia": "1ce7069f10c557"
+  },
+  "tam_sat": {
+   "ten": "3df36d4e5582f4",
+   "nghia": "609b863fd10419"
+  },
+  "ngu_hoang": {
+   "ten": "19f72b6b122bd5",
+   "nghia": "feb4b6180cd9cd"
+  },
+  "nhi_hac": {
+   "ten": "d8fab87a69c3fa",
+   "nghia": "838fc9b688dfa4"
+  }
+ }
+}

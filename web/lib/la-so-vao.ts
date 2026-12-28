@@ -29,6 +29,7 @@ export const LaSoVao = z.object({
   cong_viec: z.enum(["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"]).optional(),
   /** HTT-1 — giờ sinh theo đồng hồ (mặc định) hay giờ mặt trời thực tại kinh độ nơi sinh (Tử vi + Bát tự, khung Trường phái). */
   gio_sinh: z.enum(["dong_ho", "mat_troi"]).optional(),
+  /** UI-6 — chỉ bù kinh độ nơi sinh, không phương trình thời gian (bản /ko). */ chinh_kinh_do: z.boolean().optional(),
   /** HTT-2 H1 — Bát tự: điều hậu theo mùa thực nơi sinh (chỉ có tác dụng khi nơi sinh ngoài chí tuyến Nam). */
   dieu_hau: z.enum(["bac_ban_cau", "noi_sinh"]).optional(),
 }).strict();

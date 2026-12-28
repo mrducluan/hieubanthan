@@ -9,6 +9,7 @@
 // Trục 1 "Bài đọc dài dễ đi" (2026-10-26): chương 1 mở, chương sau GẬP sẵn (tiêu đề + chip mức + câu tóm tắt, bấm để mở);
 // mục lục dính (MucLucChuong: thanh mảnh trên điện thoại, cột bên trên máy tính); hộp đã ở "Điều quan trọng nhất" thì
 // trong chương chỉ còn một dòng tham chiếu; cuối chương có nút "Chương tiếp". Gập chỉ là hiển thị.
+import { ketCau } from "@/components/khung/cau";
 import { Fragment, useContext, useEffect, useId, useRef, useState, type ReactNode, useMemo } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, LockKeyhole, MapPin, Star } from "lucide-react";
 import { ghi } from "@/lib/do-luong";
@@ -649,8 +650,8 @@ function KhoiNamCuaBan({ d, onMo, denKhoa }: { d: NamCuaBan; onMo: (ma: string) 
               </button>
             ) : (
               <>
-                {m.y && <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{m.y}.</p>}
-                {m.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">{chu("ncb.viec")}</b> {m.viec}.</p>}
+                {m.y && <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg-muted">{ketCau(m.y)}</p>}
+                {m.viec && <p className="mt-1 text-[0.95rem] leading-relaxed text-fg"><b className="font-semibold text-[rgb(var(--tot-chu))]">{chu("ncb.viec")}</b> {ketCau(m.viec)}</p>}
                 <button type="button" onClick={() => (m.chuong_khoa ? denKhoa() : onMo(m.chuong))} className="vung-cham mt-1.5 inline-flex items-center gap-1 text-sm text-gold underline print:hidden">
                   {m.chuong_khoa && <LockKeyhole className="size-3.5 shrink-0" aria-hidden />}{chu(m.chuong_khoa ? "ncb.doc_khoa" : "ncb.doc")}
                 </button>

@@ -1,0 +1,64 @@
+{
+ "tieu_de": {
+  "battu": "70cd74b183ad96",
+  "tuvi": "b47f35daf45ff2",
+  "phongthuy": "72963947ad0212"
+ },
+ "nguyen_tac_uu_tien": {
+  "battu": "676f206fb5d70e",
+  "tuvi": "b8bcb76e7db91d",
+  "phongthuy": "833e27233da337"
+ },
+ "battu": {
+  "nhan_cach_cuc": "e021aaefb06789",
+  "nhan_hai_cach": "6304e5ead351da",
+  "cung_can": "06f4dca180504b",
+  "khac_nhau": "57023d09f2b375",
+  "trung_hoa": "7d0437e8401599",
+  "nhan_dieu_hau": "9ff64058f92944",
+  "noi_dung_dieu_hau": "8d4a64ce29a3fa"
+ },
+ "tuvi": {
+  "nhan_lap_cuc": "ef4c7125a137cb",
+  "noi_dung_lap_cuc": "abb3e2100ec7c1",
+  "nhan_chu_than": "f47447a6ac4c96",
+  "noi_dung_chu_than": "f33d8be03df535",
+  "nhan_lai_nhan": "3250c194fc9e2a",
+  "noi_dung_lai_nhan": "76ae60148d0693"
+ },
+ "phongthuy": {
+  "chua_khai_phong": "c999877c22e5fd",
+  "ten_vi_tri": {
+   "huong_thu": "075c9d94df67e9",
+   "toa_son": "36dc28a458481d",
+   "cua_chinh": "263212e1149beb",
+   "phong_ngu_chinh": "85ea85b5f6adb0",
+   "bep": "c53f9fa58fa3d4",
+   "phong_lam_viec": "270556a4c3f3dd",
+   "ban_tho": "7d7f555361e0fc",
+   "ve_sinh": "6693a2567f8c3a"
+  },
+  "trang_thai_cap": "25cf303e7773ba",
+  "luu_nien_phu": "98ddfa6473e2b2"
+ },
+ "doi_chieu_hai_phai": {
+  "bt_thuan_hk_tinh": {
+   "tieu_de": "4af14b50185738",
+   "goc_bat_trach": "a91d864270ce27",
+   "goc_huyen_khong_van_9": "ffe73444afee17",
+   "cach_dung_hoa": {
+    "sao_tho": "bc44284b8c6340",
+    "chung": "3eaa9ff0cc5b0e"
+   }
+  },
+  "hk_vuong_bt_lech": {
+   "tieu_de": "4af14b50185738",
+   "goc_bat_trach": "53eece2594145c",
+   "goc_huyen_khong_van_9": "e93da7b54fc66e",
+   "cach_dung_hoa": {
+    "sao_9_1": "98acd4366888b2",
+    "chung": "1a5036d616c217"
+   }
+  }
+ }
+}

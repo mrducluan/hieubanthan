@@ -743,7 +743,7 @@ def hoa_giai(chuong: str, tin: list[str], dm: list[dict], nhan: dict[str, str], 
         canh.append(kb.chuoi("canh_bao", "nam").format(nam=_noi(cham), mang=_ten_mang(chuong), viec=kb.chuoi("nam_viec", chuong, "cham")))
     if thuan and not co_nam_hy:            # tình cảm: năm có duyên đã nêu ở câu trả lời — một danh sách năm, không hai
         phat.append(kb.chuoi("canh_bao", "nam_thuan").format(nam=_noi(thuan), mang=_ten_mang(chuong), viec=kb.chuoi("nam_viec", chuong, "thuan")))
-    dg = [{k: v for k, v in d.items() if k in ("loi", "duong")} for d in kb.dan_gian(chuong)
+    dg = [{k: v for k, v in d.items() if k in ("loi", "duong")} for d in (kb.dan_gian(chuong) if ngon_ngu.so().get("tap_quan", "viet") == "viet" else [])
           if d.get("khi") == "luon" or d.get("khi") in dieu_kien]
     return {"phat_huy": phat or [kb.chuoi("mac_dinh", "phat_huy", chuong)],
             # DUYET-5: chương chấm "Cần lưu ý" (mức tính cả cung chiếu) không nhận câu "không có chỗ vướng lớn"

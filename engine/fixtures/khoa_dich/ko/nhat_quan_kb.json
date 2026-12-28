@@ -1,0 +1,35 @@
+{
+ "nam": {
+  "cung": {
+   "thuan": {
+    "tieu_de": "d5a1ef0a6b8277",
+    "noi_dung": "389bce44def8ce",
+    "huong_xu_ly": "f0aba6e7a7fad5"
+   },
+   "can_bang": {
+    "tieu_de": "5c8fab22762304",
+    "noi_dung": "6708e0ea0a8824",
+    "huong_xu_ly": "1f62f5386c757a"
+   },
+   "can_chu_dong": {
+    "tieu_de": "15622e652bf28d",
+    "noi_dung": "006178b32bcc75",
+    "huong_xu_ly": "48218c2219721b"
+   }
+  },
+  "khac": {
+   "tieu_de": "bd2a5f078bc60f",
+   "noi_dung": "a18ff04bb7b819",
+   "huong_xu_ly": {
+    "can_chu_dong": "b7069baa6d946a",
+    "can_bang": "a3329530511509",
+    "thuan": "6020001ed94516"
+   }
+  },
+  "mat": {
+   "tuvi": "55e7f3ac57790d",
+   "battu": "b165e12d6b3ff8",
+   "thanso": "92f87807c23de2"
+  }
+ }
+}

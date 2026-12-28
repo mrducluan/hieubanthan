@@ -36,7 +36,7 @@ export function TrucBayGioBatTu({
   setNamXem: (fn: (n: number) => number) => void;
   onMoChiTiet: () => void;
 }) {
-  const { c: cb, en, tru } = useChuBatTu();
+  const { c: cb, en, anh, tru } = useChuBatTu();
   const ten = useTen();
   const cuaLg = useCuaLuanGiai();
   const [thangChon, setThangChon] = useState<number>(0);
@@ -98,7 +98,7 @@ export function TrucBayGioBatTu({
                   <span style={{ color: mauHanh(hanhCan(t.can)) }}>{ten("can", t.can)}</span>{" "}
                   <span style={{ color: mauHanh(hanhChi(t.chi)) }}>{ten("chi", t.chi)}</span>
                 </p>
-                {en && truEn(t.can, t.chi) && <p className="text-xs font-medium leading-snug text-fg-muted" data-testid="tru-en">{truEn(t.can, t.chi)}</p>}
+                {anh && truEn(t.can, t.chi) && <p className="text-xs font-medium leading-snug text-fg-muted" data-testid="tru-en">{truEn(t.can, t.chi)}</p>}
                 <p className="mt-0.5 text-[11px] leading-snug text-fg-faint">
                   {laNhatChu ? cb("gs.ban_than") : (ttCan ? ten("thap_than", ttCan) : "")}
                   {nap ? ` · ${ten("nap_am", nap.ten)}` : ""}
@@ -128,7 +128,7 @@ export function TrucBayGioBatTu({
             {cb("gs.kpi_dai_van")}
           </span>
           <span className="mt-1 font-serif text-base font-semibold leading-snug text-moon sm:text-lg">
-            {dvHienTai ? `${ten("can", dvHienTai.can)} ${ten("chi", dvHienTai.chi)}${en ? ` · ${truEn(dvHienTai.can, dvHienTai.chi)}` : ""}` : cb("gs.truoc_khoi_van")}
+            {dvHienTai ? `${ten("can", dvHienTai.can)} ${ten("chi", dvHienTai.chi)}${anh ? ` · ${truEn(dvHienTai.can, dvHienTai.chi)}` : ""}` : cb("gs.truoc_khoi_van")}
           </span>
           <span className="mt-0.5 text-xs leading-snug text-fg-faint tabular-nums">
             {dvHienTai
@@ -157,7 +157,7 @@ export function TrucBayGioBatTu({
             </div>
           </div>
           <span className="mt-0.5 font-serif text-base font-semibold leading-snug text-jade sm:text-lg">
-            {ln ? `${ten("can", ln.can)} ${ten("chi", ln.chi)}${en ? ` · ${truEn(ln.can, ln.chi)}` : ""}` : String(namXem)}
+            {ln ? `${ten("can", ln.can)} ${ten("chi", ln.chi)}${anh ? ` · ${truEn(ln.can, ln.chi)}` : ""}` : String(namXem)}
           </span>
           <span className="mt-0.5 text-xs leading-snug text-fg-faint">
             {ln ? `${ten("thap_than", ln.thap_than)} · ${ten("nap_am", ln.nap_am.ten)}` : "…"}

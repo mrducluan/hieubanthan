@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "SỔ NGÔN NGỮ — một nguồn cho mọi điều khác nhau giữa các ngôn ngữ mà KHÔNG phải lời luận: đã mở chưa, cách viết ngày, số, nối danh sách. Thêm ngôn ngữ = thêm một mục ở đây + thư mục kb/data/<mã>/ + khoá dịch (scripts/khoa_dich.py); không thêm nhánh `if` trong mã. `mo`: false = người ngoài gửi mã này vẫn nhận bản mặc định (chỉ test / script nội bộ dùng được, hoặc env NGON_NGU_THU trên máy thử).",
+  "_ghi_chu": "SỔ NGÔN NGỮ — một nguồn cho mọi điều khác nhau giữa các ngôn ngữ mà KHÔNG phải lời luận: đã mở chưa, cách viết ngày, số, nối danh sách. Thêm ngôn ngữ = thêm một mục ở đây + thư mục kb/data/<mã>/ + khoá dịch (scripts/khoa_dich.py); không thêm nhánh `if` trong mã. `mo`: false = người ngoài gửi mã này vẫn nhận bản mặc định (chỉ test / script nội bộ dùng được, hoặc env NGON_NGU_THU trên máy thử), TRỪ các tiền tố đường dẫn ở `duong_mo`: mảng đã có đủ lời, mở từng mảng một. `gio_lich`: múi giờ tính âm lịch + tiết khí của lịch ngày cho người đọc ngôn ngữ ấy (không ghi = giờ Việt Nam): người Hoa dùng âm lịch UTC+8, người Hàn UTC+9, có tháng lệch âm lịch Việt một ngày.",
   "mac_dinh": "vi",
   "ngon_ngu": {
     "vi": {
@@ -17,22 +17,25 @@
       "thang_nam_dai": "{thang} {y}", "khoang_thang": "{thang}–{thang2} {y}"
     },
     "zh-hant": {
-      "ten": "繁體中文", "html": "zh-Hant", "mo": false,
+      "ten": "繁體中文", "tap_quan": "khac", "gio_lich": 8, "html": "zh-Hant", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
       "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
-      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月"
+      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月",
+      "am": {"mau": "{nhuan}{thang}{ngay}", "tien_to": "農曆", "nhuan": "閏", "thang": ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"], "ngay": ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"]}
     },
     "zh-hans": {
-      "ten": "简体中文", "html": "zh-Hans", "mo": false,
+      "ten": "简体中文", "tap_quan": "khac", "gio_lich": 8, "html": "zh-Hans", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
       "noi": ["、", "和"], "noi_ve": "；", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}月{d}日", "ngay": "{y}年{m}月{d}日", "thang_nam": "{y}年{m}月", "thang_nam_ngan": "{y}年{m}月",
-      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月"
+      "thang_nam_dai": "{y}年{m}月", "khoang_thang": "{y}年{m}–{m2}月",
+      "am": {"mau": "{nhuan}{thang}{ngay}", "tien_to": "农历", "nhuan": "闰", "thang": ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"], "ngay": ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"]}
     },
     "ko": {
-      "ten": "한국어", "html": "ko", "mo": false,
+      "ten": "한국어", "tap_quan": "khac", "gio_lich": 9, "html": "ko", "mo": false, "duong_mo": ["/v1/lich/", "/v1/battu/", "/v1/tuvi/", "/v1/tu-dien", "/v1/dia-ly/", "/v1/truong-phai", "/v1/hoi/", "/v1/chan-dung", "/v1/giao-thoa"],
       "noi": ["·", "·"], "noi_ve": "; ", "thap_phan": ".", "nghin": ",", "thang": null, "thang_dai": null,
       "ngay_thang": "{m}월 {d}일", "ngay": "{y}년 {m}월 {d}일", "thang_nam": "{y}년 {m}월", "thang_nam_ngan": "{y}년 {m}월",
-      "thang_nam_dai": "{y}년 {m}월", "khoang_thang": "{y}년 {m}–{m2}월"
+      "thang_nam_dai": "{y}년 {m}월", "khoang_thang": "{y}년 {m}–{m2}월",
+      "am": {"mau": "{nhuan}{thang}월 {ngay}일", "tien_to": "음력 ", "nhuan": "윤", "thang": null, "ngay": null}
     }
   }
 }

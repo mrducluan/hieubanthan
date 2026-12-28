@@ -14,7 +14,7 @@ export interface BanPhu {
   /** Chữ của thanh bên: nhãn "vừa xem". */ vuaXem: string;
   /** Thanh mảng dưới menu + số trang từng cụm. */ thanh: ThanhMang[]; dem: Record<string, number>;
   /** Đường dẫn Việt → đường dẫn của bản (chỉ trang đã có); không có thì về trang chủ của bản. */ duong: Record<string, string>;
-  /** Lớp chữ phủ của từng bảng chữ: gd (giao-dien), bt (bat-tu), tv (tu-vi). */ phu: Partial<Record<"gd" | "bt" | "tv", Record<string, string>>>;
+  /** Lớp chữ phủ của từng bảng chữ (gd = giao-dien, bt = bat-tu, tv = tu-vi, bao_cao, hoi_dap, chung, lich…); `cau` = câu ghép tại chỗ (components/khung/cau.ts). */ phu: Partial<Record<string, Record<string, string>>>;
 }
 /** Phần khung chỉ máy chủ dùng. */
 export interface KhungBan {
@@ -39,21 +39,20 @@ export interface ChuCongCu {
   nut: string; cum: string[];
   gioiThieu: { nho: string; lon: string; doan: string[]; buoc: [string, string][] }; hoi: HoiDap[];
 }
-/** Chữ quanh kết quả (dùng ở trình duyệt). */
-export interface ChuKetQua {
-  doiNgay: string; mucLuc: string; muc: { tongQuan: string; baiDoc: string; laSo: string; van: string }; giaoDien: string; dem: string; giay: string;
-  hay: string; luu: string; viec: string; thoiDiem: string; hoa: string; docThem: string; docChuong: string; moHet: string; thuGon: string; chuongX: string; cacChuong: string; tiep: string;
-  baiDocNho: string; baiDocLon: string; cachTinh: string; laSoNho: string; laSoLon: string; laSoMoTa: string; tenLaSoTv?: string; dangTai: string;
-  bt?: { nhatChu: string; nhatChuTre: string; phu: string; nguGiac: string; vong: string; ch: { con_nguoi: string; ngu_hanh: string; thap_than: string; dai_van: string; nam: string }; hanhNhieu: string; /** Dòng việc bù hành: {hanh} {tu} {loi}. */ viecMau: string; canBu: string; tru: string; cauTinh: string };
-  tv?: { menh: string; menhTre: string; muonMenh: string; bamCung: string; hanTieuDe: string; phuTinh: string; daiHanCung: string; ch: { ma: string; ten: string; cung: string[] }[]; chNam: string; cauTinh: string };
+/** UI-6 — trang xem ngày tốt của bản. */
+export interface ChuLichBan {
+  duong: string; /** Múi giờ quyết định "hôm nay". */ tz: string; ten: string; dichVu: string; tieuDe: string; moTa: string; nhanTren: string; h1: string; loiDan: string; traLoi: string;
+  gioiThieu: ChuCongCu["gioiThieu"]; hoi: HoiDap[];
 }
+/** Chữ quanh kết quả + trang kiến thức. */
+export interface ChuKetQua { doiNgay: string; mucLuc: string; hay: string; luu: string; viec: string }
 /** Đường dẫn của bản, dạng dữ liệu thuần (gửi được xuống trình duyệt). `ma` = mã kho lời ở engine ("zh-hant"). */
 export interface BanGoc { ma: string; goc: string; cum: Record<string, { ten: string; dan: string; duong: string }> }
 /** Toàn bộ chữ của một bản (máy chủ). */
 export interface TuDien {
   kh: KhungBan; ngoac: [string, string];
-  form: ChuForm; congCu: ChuCongCu[]; kq: ChuKetQua;
-  /** Lớp chữ phủ chỉ trang công cụ cần (gửi kèm trang đó, không theo mọi trang). */ phuCongCu: BanPhu["phu"];
+  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; kq: ChuKetQua;
+  /** Chữ hình minh hoạ cạnh form (trước khi tải lớp chữ đầy đủ). */ phuCongCu: BanPhu["phu"];
   trangChu: {
     nhanTren: string; h1: string; quenNhan: string; quen: string[]; loiDan: string; chip: [string, string]; altHinh: string; /** Chữ trên vòng sao + bước nối. */ vong: [string, number]; tieuDeForm: string;
     soSanh: { nho: string; lon: string; moTa: string; cot: [string, string, string]; phu: [string, string]; huyHieu: string; hang: [string, string, string, 0 | 1][]; ket: string; chuGiai: string; co: string; khong: string; tuy: string };

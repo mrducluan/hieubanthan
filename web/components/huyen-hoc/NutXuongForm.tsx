@@ -3,6 +3,7 @@
 // (MoiLapLaSo) đang có trên trang: ô nhập đầu tiên nằm dưới màn đầu (thanh mảng + breadcrumb + H1 + lời dẫn chiếm hết
 // màn hình), khách từ quảng cáo không thấy chỗ nhập. Bấm → cuộn tới khối và đặt con trỏ vào ô đầu tiên.
 import { useEffect, useState } from "react";
+import { D } from "@/components/khung/cau";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ghi } from "@/lib/do-luong";
@@ -15,7 +16,7 @@ const CHON = '[data-testid="moi-lap-la-so"]';
 export function NutXuongForm({ moDun, nhan, chon = CHON }: { moDun: string; nhan?: string; chon?: string }) {
   // Bản Anh (LANG-6): cùng nút, nhãn mặc định tiếng Anh; nơi gọi truyền nhãn riêng thì theo nhãn ấy.
   const en = useNgonNgu().ngonNgu === "en";
-  const nhanHien = nhan ?? (en ? "Enter your birth details · see it now" : "Nhập ngày giờ sinh · xem ngay");
+  const nhanHien = nhan ?? (en ? D("Enter your birth details · see it now") : "Nhập ngày giờ sinh · xem ngay");
   const [co, setCo] = useState(false);
   useEffect(() => {
     const xet = () => setCo(Boolean(document.querySelector(chon)));

@@ -123,7 +123,7 @@ class HoiBTInput(BaseModel):
     """Hỏi đáp Bát tự (HH-3). `la_so` tuỳ chọn: câu hỏi chung (nhật chủ, thập thần, thuật ngữ) không cần."""
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
     la_so: TuanTrietInput | None = None
     ngay_xem: _dt.date | None = None
 

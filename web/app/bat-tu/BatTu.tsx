@@ -6,6 +6,7 @@
 //  Tầng 4: Bảng Tứ trụ chuyên sâu (gập sẵn, nhớ trạng thái mở) + Sách xưa
 //  Tầng 5: Hỏi đáp Bát tự chiếm trọn chiều ngang ở cuối trang.
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
+import { D } from "@/components/khung/cau";
 import { useChu } from "@/components/cms/DauCms";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -45,13 +46,13 @@ import { usePost } from "@/lib/goi-api";
 import { hoiMang } from "@/lib/hoi-mang";
 import { useGoiYDau } from "@/lib/goi-y-dau";
 import { useChuHoiDap } from "@/components/luan-giai/chu-bao-cao";
-import { kemTinhTrang, laSoTuHoSo, tenChao, tenGoiEn, useHoSo } from "@/lib/hoso";
+import { kemTinhTrang, laSoTuHoSo, tenChao, tenGoiEn, tenThat, useHoSo } from "@/lib/hoso";
 import { taiAnhHtml } from "@/lib/tai-anh-html";
 import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { TenHienProvider } from "@/components/khung/TenHien";
 import { gopTenHien, tenTheo } from "@/lib/ten-hien";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
 
 const CO_CO_LOI = new Set(["hour_confidence", "da_ty"]);
@@ -70,8 +71,9 @@ export function BatTu() {
   const cuaLg = useCuaLuanGiai();
   const hoSo = useHoSo();
   const c = useChu();
-  const { c: cb, en, tru } = useChuBatTu();
+  const { c: cb, en, anh, tru } = useChuBatTu();
   const d = useDuong();
+  const { ban } = useNgonNgu();
   const GOI_Y = useGoiYDau("battu", en, GOI_Y_KHOA.map((g) => ({ nhom: cb(g.nhom), cau: g.cau.map((k) => cb(k)) })), useChuHoiDap().c("goi_y"));
   const [gioTy, setGioTy] = useState<"da_ty" | "sang_ngay">("da_ty");
   const [gioSinh, setGioSinh] = useState<"dong_ho" | "mat_troi">("dong_ho");
@@ -109,7 +111,7 @@ export function BatTu() {
   };
 
   useBatDauDoc("battu", Boolean(ls));
-  const dau = <DauMang Icon={Layers} hinh="bat-tu" gon={Boolean(ls)} ten={cb("dau.ten")} mo_ta={cb("dau.mo_ta")}><NutXuongForm moDun="battu" /></DauMang>;
+  const dau = ban ? null : <DauMang Icon={Layers} hinh="bat-tu" gon={Boolean(ls)} ten={cb("dau.ten")} mo_ta={cb("dau.mo_ta")}><NutXuongForm moDun="battu" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   if (hoSo === undefined) return <div>{dau}<KhungTai nhan={cb("dang_tai")} /></div>;
@@ -170,7 +172,7 @@ export function BatTu() {
                     {cb("nhat_chu")} <b style={{ color: "var(--ls-nhan)" }}>{ten("can", ls.nhat_chu.can)}</b> · {ten("am_duong", ls.nhat_chu.am_duong)} {ten("hanh", ls.nhat_chu.ngu_hanh)}
                   </p>
                   {/* Bảng gọn: thu nhỏ cả bảng cho vừa khung (bốn trụ luôn thấy đủ); phóng to: cỡ thật, vuốt ngang khi hẹp. */}
-                  <div className="overflow-x-auto"><div className={cn(en ? "min-w-[42rem]" : "min-w-[30rem]", !to && (en ? "[zoom:0.5] sm:[zoom:0.58]" : "[zoom:0.68] sm:[zoom:0.8]"))}><BangTuTru ls={ls} /></div></div>
+                  <div className="overflow-x-auto"><div className={cn(anh ? "min-w-[42rem]" : "min-w-[30rem]", !to && (anh ? "[zoom:0.5] sm:[zoom:0.58]" : "[zoom:0.68] sm:[zoom:0.8]"))}><BangTuTru ls={ls} /></div></div>
                 </div>
               )}
             </LaSoNoi>
@@ -178,7 +180,7 @@ export function BatTu() {
             {/* TẦNG 1a: Lời thường về Nhật chủ (giữ nguyên thứ tự đầu tiên & hợp đồng test) */}
             <div id="guong-soi-battu" className="glass scroll-mt-24 space-y-3 rounded-2xl p-5 sm:p-6" data-testid="bat-tu-loi-thuong">
               <p className="text-sm text-fg-muted">
-                <ChuNhan lopNhan="font-bold text-gold" chu={hoSo
+                <ChuNhan lopNhan="font-bold text-gold" chu={hoSo && tenThat(hoSo)
                   ? cb("loi_thuong.co_ten", { ten: en ? tenGoiEn(hoSo) : tenChao(hoSo), hanh: ten("hanh", ls.nhat_chu.ngu_hanh) })
                   : cb("loi_thuong.khong_ten", { hanh: ten("hanh", ls.nhat_chu.ngu_hanh) })} />
                 {ls.loi_thuong?.hinh_tuong ? <ChuNhan lopNhan="font-bold text-fg" chu={cb("loi_thuong.hinh", { hinh: ls.loi_thuong.hinh_tuong })} /> : cb("loi_thuong.cham")}
@@ -315,14 +317,14 @@ export function BatTu() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <p className="text-xs uppercase tracking-[0.3em] text-[var(--ls-mo)]">{cb("tu_tru.nhan")}</p>
-                    <h2 className="font-serif text-2xl text-[var(--ls-nhan)] sm:text-3xl">{hoSo?.ho_ten ?? cb("tu_tru.ten_mac_dinh")}</h2>
+                    <h2 className="font-serif text-2xl text-[var(--ls-nhan)] sm:text-3xl">{tenThat(hoSo) ?? cb("tu_tru.ten_mac_dinh")}</h2>
                   </div>
                   <p className="text-sm text-[var(--ls-mo)]">
                     {cb("nhat_chu")} <b style={{ color: "var(--ls-nhan)" }}>{ten("can", ls.nhat_chu.can)}</b> · {ten("am_duong", ls.nhat_chu.am_duong)} {ten("hanh", ls.nhat_chu.ngu_hanh)}
                     {ls.mo_rong ? cb("khong_vong", { ds: ls.mo_rong.khong_vong.ngay.map((x) => ten("chi", x)).join(", ") }) : ""}
                   </p>
                 </div>
-                <div className="overflow-x-auto"><div className={en ? "min-w-[42rem]" : "min-w-[30rem]"}><BangTuTru ls={ls} /></div></div>
+                <div className="overflow-x-auto"><div className={anh ? "min-w-[42rem]" : "min-w-[30rem]"}><BangTuTru ls={ls} /></div></div>
 
                 <div className="grid gap-6 border-t border-[var(--ls-vien)] pt-6 md:grid-cols-2">
                   <div>
@@ -405,7 +407,7 @@ export function BatTu() {
       )}
 
       {ls && (ls.sach_xua?.length || (!en && ls.sach_ghi)) ? (
-        <section id="sach-xua" aria-label={en ? "Classical texts" : "Sách xưa"} className="mt-10 scroll-mt-24 space-y-4">
+        <section id="sach-xua" aria-label={en ? D("Classical texts") : "Sách xưa"} className="mt-10 scroll-mt-24 space-y-4">
           <SachXuaNoi ds={ls.sach_xua} moDun="battu" />
           {!en && <SachXuaGhi khoi={ls.sach_ghi} moDun="battu" tieuDe="Sách xưa ghi gì về các sao và hành của bạn" />}
         </section>

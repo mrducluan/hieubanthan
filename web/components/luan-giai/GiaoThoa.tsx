@@ -4,6 +4,7 @@
 // → engine ghép tất định theo môn · mảng · mức của chính các mã ấy. Hộp giao thoa cũng có nút kiểm chứng (mã ds.giao_thoa.*).
 // Dùng cho cả bản Việt (HopNoiBat) và bản Anh (`en`: chữ tiếng Anh, hộp gọn).
 import { useEffect, useRef, useState } from "react";
+import { D } from "@/components/khung/cau";
 import { Sparkles } from "lucide-react";
 import { HopNoiBat } from "./HopNoiBat";
 import type { Hop } from "./kieu";
@@ -69,7 +70,7 @@ export function GiaoThoa({ en = false, className }: { en?: boolean; className?: 
         setKq(d);
         if (!daDo.current && d.hop?.length) {
           daDo.current = true;
-          ghi("chart_interacted", { kind: "giao_thoa_hien", so_dung: d.so_dung, so_hop: d.hop.length, ngon_ngu: en ? "en" : "vi" });
+          ghi("chart_interacted", { kind: "giao_thoa_hien", so_dung: d.so_dung, so_hop: d.hop.length, ngon_ngu: en ? maNgonNguTrang() : "vi" });
         }
       } catch { /* mạng lỗi → không hiện, không báo */ } finally { setCho(false); }
     }, 700);
@@ -83,7 +84,7 @@ export function GiaoThoa({ en = false, className }: { en?: boolean; className?: 
   return (
     <section aria-labelledby="giao-thoa-td" data-testid="giao-thoa" data-so-dung={soDung}
       className={cn("mt-8 rounded-2xl border border-gold/40 bg-gold/5 p-5", className)}>
-      <p className="eyebrow flex items-center gap-1.5"><Sparkles className="size-3.5" aria-hidden /> {en ? "Tier 2" : "Lớp 2"}</p>
+      <p className="eyebrow flex items-center gap-1.5"><Sparkles className="size-3.5" aria-hidden /> {en ? D("Tier 2") : "Lớp 2"}</p>
       <h3 id="giao-thoa-td" className="mt-1 font-serif text-2xl">{c.tieu_de}</h3>
       <p className="mt-1 text-sm text-fg-muted">{c.dan}</p>
       {cho && hop.length === 0 && <p className="mt-3 animate-pulse text-sm text-fg-faint" role="status">{c.cho}</p>}
@@ -91,7 +92,7 @@ export function GiaoThoa({ en = false, className }: { en?: boolean; className?: 
       {kq?.van_ai && hop.length > 0 && (
         <div className="mt-3 rounded-xl border border-line/60 bg-bg-2/50 p-3" data-testid="giao-thoa-van-ai">
           <p className="whitespace-pre-line text-[15px] leading-relaxed text-fg">{kq.van_ai}</p>
-          <p className="mt-1.5 text-xs text-fg-faint">{en ? "Phrased automatically from the boxes below." : "Diễn đạt tự động từ các hộp bên dưới — không thêm dữ kiện."}</p>
+          <p className="mt-1.5 text-xs text-fg-faint">{en ? D("Phrased automatically from the boxes below.") : "Diễn đạt tự động từ các hộp bên dưới — không thêm dữ kiện."}</p>
         </div>
       )}
       {hop.length > 0 && (

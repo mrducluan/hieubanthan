@@ -16,12 +16,14 @@ export function langHtml(ma: string): string {
 }
 
 export const LA_MA_EN = /^en(-[a-z]{2})?$/;
+/** UI-6: mọi bản KHÔNG phải tiếng Việt (Anh + bản dùng lớp chữ phủ: /zh-hant, /zh-hans, /ko) — lời gọi phải mang mã ngôn ngữ tới engine. */
+export const LA_MA_KHAC_VIET = /^(?:en(?:-[a-z]{2})?|zh-hant|zh-hans|ko)$/;
 
 /** Trình duyệt: mã ngôn ngữ của trang đang mở (đọc <html lang>) để gửi kèm lời gọi API / phiếu; không phải trang /en → "vi". */
 export function maNgonNguTrang(): string {
   if (typeof document === "undefined") return "vi";
   const l = (document.documentElement.lang || "").toLowerCase();
-  return LA_MA_EN.test(l) ? l : "vi";
+  return LA_MA_KHAC_VIET.test(l) ? l : "vi";
 }
 
 /** EN-ALL GĐ 3d — route GET có đệm gọi từ trình duyệt ở trang Anh được rewrite: gắn `?ngon_ngu=<mã>` (đệm CDN khoá theo

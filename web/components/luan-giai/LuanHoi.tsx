@@ -7,12 +7,13 @@
 //   · LaBanNghe    năm hành xếp vòng, hành nổi nhất sáng lên; bấm một hành để xem nhóm ngành.
 //   · KhoiHoaGiai  Phát huy · Cần sửa · Cảnh báo · Dân gian thường làm (tập quán — ghi rõ không nằm trong phép tính).
 // Chuyển động bằng `motion`, tôn trọng prefers-reduced-motion. Người thuộc chương khoá (SAO-2) chỉ có tên + mức.
+import { ketCau } from "@/components/khung/cau";
 import { useContext, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, Landmark, LockKeyhole, Sprout, TriangleAlert, Wrench, type LucideIcon } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { useTen } from "@/components/khung/TenHien";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
 import { KiemChung } from "@/components/huyen-hoc/KiemChung";
 import type { ThuatNgu } from "@/components/hoi/ThuatNgu";
 import { ghi } from "@/lib/do-luong";
@@ -349,7 +350,7 @@ function LaBanNghe({ nghe, moDun }: { nghe: KieuLaBan; moDun: string }) {
             <span className="font-serif text-lg" style={{ color: MAU_HANH[h.hanh] }}>{chu("lh.nghe_hanh", { hanh: ten("hanh", h.hanh) })}</span>
             <span className="rounded-full border border-line px-2 text-xs text-fg-muted">{nhanCap(h.cap)}</span>
           </p>
-          <p className="mt-1 leading-relaxed text-fg-muted">{h.nganh.charAt(0).toUpperCase() + h.nganh.slice(1)}.</p>
+          <p className="mt-1 leading-relaxed text-fg-muted">{ketCau(h.nganh.charAt(0).toUpperCase() + h.nganh.slice(1))}</p>
           {nghe.cau && <p className="mt-2 leading-relaxed text-fg">{nghe.cau}</p>}
           <ViSao canCu={nghe.can_cu} nho />
         </div>
@@ -376,7 +377,7 @@ function CotHoaGiai({ nhan, Icon, ds, loai }: { nhan: string; Icon: LucideIcon; 
 
 function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
   const { c: chu } = useChuBaoCao();
-  const dg = useDuong();
+  const dg = useDuong(), coTrang = useCoTrang();
   // RIÊNG-1: chương Nghỉ ngơi & hưởng thụ (từ 60 tuổi) không có lớp hoá giải → không vẽ tiêu đề trống
   if (!hg.phat_huy.length && !hg.can_sua.length && !hg.canh_bao.length && !hg.dan_gian.length) return null;
   return (
@@ -395,7 +396,7 @@ function KhoiHoaGiai({ hg }: { hg: HoaGiai }) {
               {hg.dan_gian.map((d) => (
                 <li key={d.loi} className="flex gap-2">
                   <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-fg-faint" />
-                  <span>{d.loi}{d.duong?.startsWith("/") && (
+                  <span>{d.loi}{d.duong?.startsWith("/") && coTrang(d.duong) && (
                     <> <Link href={dg(d.duong)} className="whitespace-nowrap text-gold underline-offset-4 hover:underline print:hidden">{chu("lh.mo_cong_cu")}</Link></>
                   )}</span>
                 </li>

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { usePost } from "@/lib/goi-api";
 import { cuonToiLuanGiai, useCuaLuanGiai } from "@/lib/cta-sao";
 import { ghi } from "@/lib/do-luong";
+import { laHoSoTam } from "@/lib/ho-so-tam";
 import { docKe, ghiKe, soNam, tongKet, type BanKe, type KeNam, type MucNam, type NhinLai } from "@/lib/nhin-lai-tuvi";
 import { cn } from "@/lib/utils";
 import { useChuTuVi } from "./chu-tu-vi";
@@ -37,7 +38,7 @@ export function NhinLaiTuVi({ laSo }: { laSo: { birth_date: string; gender: stri
   useEffect(() => { setBan(docKe(khoa)); setXem(null); }, [khoa]);
   const { ke, xong } = ban;
   const kq = useMemo(() => (d ? tongKet(d, ke) : null), [d, ke]);
-  const luu = (moi: BanKe) => { setBan(moi); ghiKe(khoa, moi); };
+  const luu = (moi: BanKe) => { setBan(moi); if (!laHoSoTam()) ghiKe(khoa, moi); };   // khoá mang ngày sinh: hồ sơ tạm chỉ nhớ trong trang
   const chua = d?.cau.find((x) => !ke[x.nam])?.nam ?? null;
   const dang = d?.cau.find((x) => x.nam === (xem ?? chua)) ?? d?.cau[0] ?? null;
   const tra = (t: KeNam) => {

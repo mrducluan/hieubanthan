@@ -1,0 +1,81 @@
+{
+ "can_cu_sach": "190b6f836a7f88",
+ "cap": {
+  "ta_huu": {
+   "ten": "5762e6c7fbe04c",
+   "nhan_doi_song": "7830e6d6e52973",
+   "du_doi": "33380a83006d78",
+   "giap": "7614e5a8c4af7a",
+   "don_tinh": "2c8d0b1973253e",
+   "canh_bao_sat": "0ad1a80190a6de"
+  },
+  "khoi_viet": {
+   "ten": "ecc140140bc7b5",
+   "nhan_doi_song": "ea15201580506c",
+   "du_doi": "df74c1476b1350",
+   "giap": "d94f70384aef24",
+   "don_tinh": "a05cc3d59143d0",
+   "canh_bao_sat": "82bcff1c84c674"
+  },
+  "xuong_khuc": {
+   "ten": "ece0234665e533",
+   "nhan_doi_song": "24e12f0a4f259c",
+   "du_doi": "65373723e83b97",
+   "giap": "165d45a314d3b5",
+   "don_tinh": "c47b248f6430fb",
+   "canh_bao_sat": "fc1dc2c06ee8ad"
+  },
+  "loc_ma": {
+   "ten": "ebd0264ab429c4",
+   "nhan_doi_song": "7cc713424cb08d",
+   "du_doi": "4c02020a132f22",
+   "giap": "a0c8126aafcdd7",
+   "don_tinh": "afb3ae492ade8e",
+   "canh_bao_sat": "36e921c3de7852"
+  },
+  "thai_toa": {
+   "ten": "b3a4660447bc52",
+   "nhan_doi_song": "e2c2dfbf437fc4",
+   "du_doi": "db108cf1b1f189",
+   "giap": "eb6c6cd1246b27",
+   "don_tinh": "badac112b051b1",
+   "canh_bao_sat": "aeb569b0c7eed4"
+  },
+  "long_phuong": {
+   "ten": "7dbcbd4ce3d4e7",
+   "nhan_doi_song": "796c637b5c3a88",
+   "du_doi": "a91779ad67c7d7",
+   "giap": "c9b3b852263ad0",
+   "don_tinh": "0b009c3a19be83",
+   "canh_bao_sat": "7b99086911bc07"
+  },
+  "dai_cao": {
+   "ten": "c6e94adfe33402",
+   "nhan_doi_song": "4f9b102d719685",
+   "du_doi": "21d8130b0948e6",
+   "giap": "b29b3c53a1ef8c",
+   "don_tinh": "1d2a496905a4f7",
+   "canh_bao_sat": "80656d6a18b93e"
+  },
+  "quang_quy": {
+   "ten": "e9895aef4382e7",
+   "nhan_doi_song": "199cea46e908c2",
+   "du_doi": "83cae80d15a7a0",
+   "giap": "682af9c246827e",
+   "don_tinh": "7e41d2126622bd",
+   "canh_bao_sat": "44e4bba23548ae"
+  }
+ },
+ "kich_hoat_nam": {
+  "loc_ma": "89378a9d119e1d",
+  "khoi_viet": "fe3c153af661a5",
+  "xuong_khuc": "f0816958fba335"
+ },
+ "tong_hop": {
+  "noi_bat": "78f0b04a5207e0",
+  "can_bang": "5432500b3a2704",
+  "tu_ganh": "00f13ec25e356c",
+  "yen_tinh": "5b40c573a36d24"
+ },
+ "duoi_16": "1941e5419efa76"
+}
