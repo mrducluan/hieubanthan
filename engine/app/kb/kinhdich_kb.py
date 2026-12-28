@@ -142,7 +142,7 @@ def legge(so: int, loai: str, vi_tri: int | None = None) -> dict | None:
     """TK-2 việc 4 — bản dịch Anh của James Legge (1882, phạm vi công cộng) cho quái từ / một hào / Dụng Cửu – Dụng
     Lục. Chỉ ở bản tiếng Anh; quẻ mà bộ kiểm cấu trúc gắn `can_soat` không có trong kho → None (không gõ bù)."""
     from app import ngon_ngu
-    if ngon_ngu.la_viet():
+    if ngon_ngu.hien_tai() != "en":
         return None
     d = _legge()
     q = d["que"].get(str(so))

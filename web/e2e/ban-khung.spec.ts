@@ -3,9 +3,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const BAN = [
-  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
+  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/i-ching", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/juyeok", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
 const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com/g;
@@ -184,3 +184,29 @@ test("BA-4: Kỳ Môn ở ba bản — chọn việc, chọn hướng, đổi kh
     expect(await tran(page), d).toBeLessThanOrEqual(0);
   }
 });
+
+const QUE = [["/ko/juyeok", "이직해도 될까요?", "이직", "죽고 싶어요", "109"], ["/zh-hant/i-ching", "該不該換工作？", "換工作", "想死", "1925"], ["/zh-hans/i-ching", "该不该换工作？", "换工作", "想死", "1767"]] as const;
+for (const [duong, cau, chuDe, nguy, so] of QUE)
+  test(`BA-5: ${duong} — gõ câu hỏi, gieo quẻ, mở hết các phần, mở lại quẻ cũ đều là chữ của bản; câu nguy hiểm không gieo`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(duong);
+    const o = page.locator("main form").locator("textarea, input[type=text], input:not([type])").first();
+    await expect(o).toBeVisible();
+    await o.fill(cau);
+    await expect(page.getByTestId("tu-nhan")).toContainText(chuDe, { timeout: 15_000 });      // tự nhận việc khi đang gõ
+    await o.press("Enter");
+    await page.getByTestId("bo-qua-gieo").click();
+    await expect(page.getByTestId("doc-que")).toBeVisible({ timeout: 20_000 });
+    await page.locator("main [data-testid=ket-qua-que] button[aria-expanded=false]:not([data-thuat-ngu])").evaluateAll((ds) => ds.forEach((x) => (x as HTMLElement).click()));
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await page.reload();
+    await page.getByTestId("lich-su-que").locator("button").first().click();
+    await page.getByTestId("xem-lai").first().click();
+    await expect(page.getByTestId("doc-que")).toBeVisible({ timeout: 20_000 });
+    expect(await chuLa(page)).toEqual([]);
+    await o.fill(nguy);
+    await o.press("Enter");
+    await expect(page.locator("main")).toContainText(so, { timeout: 20_000 });
+  });

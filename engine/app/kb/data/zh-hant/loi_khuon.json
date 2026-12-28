@@ -212,5 +212,9 @@
  "tarot.tla.tieu_de_phia_ban": "你這一邊",
  "tarot.tla.phia_ban_chu_y": "關於{viec}，牌顯示了你已經有什麼，以及哪裡要留意。",
  "ts.cyn.nam_la": "{n} 年是{y}",
- "tarot.can_cu.nt_phu": "黃金黎明：{ntp}，{thoth}。"
+ "tarot.can_cu.nt_phu": "黃金黎明：{ntp}，{thoth}。",
+ "kd.sach_xua.ve": "{chuong}：書上怎麼看你問的事",
+ "kd.sach_xua.ve_lech": "關於你的卦，兩本書的說法不同",
+ "kd.sach_xua.ve_khop": "關於你的卦，兩本書都這麼說",
+ "kd.sach_xua.ve_que": "關於你占到的卦，書上這麼說"
 }

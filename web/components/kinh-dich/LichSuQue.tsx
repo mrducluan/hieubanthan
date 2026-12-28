@@ -20,7 +20,7 @@ export function LichSuQue({ lamMoi, onXemLai, dang = false, className }: {
 }) {
   const [ds, setDs] = useState<QueDaLuu[]>([]);
   const [mo, setMo] = useState(false);
-  const { c, en } = useChuKD();
+  const { c, en, ma } = useChuKD();
   // Bản Anh: tên quẻ lưu lúc gieo ở bản Anh (`ten_que_en`); quẻ gieo ở bản Việt chỉ có mã → hiện mã (tên phiên âm Hán Việt).
   const tenQ = (q: QueDaLuu) => (en && q.ten_que_en ? q.ten_que_en : q.ten_que);
   const tenB = (q: QueDaLuu) => (en && q.ten_bien_en ? q.ten_bien_en : q.ten_bien);
@@ -46,7 +46,7 @@ export function LichSuQue({ lamMoi, onXemLai, dang = false, className }: {
                     {tenQ(q)}{q.ten_bien ? <span className="text-fg-muted"> → {tenB(q)}</span> : <span className="text-xs text-fg-faint">{c("ls.khong_dong")}</span>}
                   </p>
                   <p className="truncate text-xs text-fg-muted" title={q.cau}>{q.cau}</p>
-                  <p className="text-[0.7rem] text-fg-faint">{nhanLuc(q.luc, en ? "en" : "vi")}{q.chu_de?.ten ? ` · ${q.chu_de.ten}` : ""} · {CACH.has(q.cach) ? c(`ls.cach_${q.cach}`) : q.cach}</p>
+                  <p className="text-[0.7rem] text-fg-faint">{nhanLuc(q.luc, ma)}{q.chu_de?.ten ? ` · ${q.chu_de.ten}` : ""} · {CACH.has(q.cach) ? c(`ls.cach_${q.cach}`) : q.cach}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   <Button type="button" size="sm" variant="outline" disabled={dang} onClick={() => onXemLai(q)} data-testid="xem-lai" aria-label={c("ls.xem_lai_aria", { ten: tenQ(q) })}>

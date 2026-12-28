@@ -25,10 +25,16 @@ def khoi_que(gia_tri_hao: list[int]) -> dict:
     dong = [i + 1 for i, v in enumerate(vals) if v in (6, 9)]
     bien = tuple((1 - b) if (i + 1) in dong else b for i, b in enumerate(ban))
 
+    q_ban, q_bien = _v.info(ban), _v.info(bien) if dong else None
+    if q_bien:
+        # Lục thân của quẻ biến an theo CUNG CỦA QUẺ BẢN (bảng quẻ trong Tăng San Bốc Dịch, vd 巽 → 姤: 戌土 ghi 妻財,
+        # 申金 ghi 官鬼 — theo cung Tốn), không theo cung riêng của quẻ biến.
+        for h in q_bien["hao"]:
+            h["luc_than"] = _v.luc_than(h["ngu_hanh"], q_ban["bat_cung"]["cung_ngu_hanh"])
     return {
-        "quai_ban": _v.info(ban),
+        "quai_ban": q_ban,
         "hao_dong": dong,
-        "quai_bien": _v.info(bien) if dong else None,
+        "quai_bien": q_bien,
         "quai_ho": _v.info(_v.ho_quai(ban)),
         "quai_thac": _v.info(_v.thac_quai(ban)),
         "quai_tong": _v.info(_v.tong_quai(ban)),

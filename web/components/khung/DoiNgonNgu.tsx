@@ -64,9 +64,11 @@ export function DoiNgonNguChan({ ngonNgu, banViet, ban }: { ngonNgu: NgonNgu; ba
 export function NutChonNgonNgu({ dang, href }: { dang: Ma; href?: string }) {
   const hien = useDuongKhung();
   const goc = useRef<HTMLDetailsElement>(null);
+  const cu = useRef(hien);
   useEffect(() => {
     const d = goc.current!;
-    d.open = false;
+    if (cu.current !== hien) d.open = false;      // sang trang khác thì đóng; bảng người dùng mở TRƯỚC khi trang nạp xong mã thì giữ
+    cu.current = hien;
     const dong = (e: Event) => {
       const esc = (e as KeyboardEvent).key === "Escape";
       if (!d.open || (esc ? false : e.type === "keydown" || d.contains(e.target as Node))) return;

@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from app.calc import kinhdich
+from tests._kinhdich import theo_cung_que_ban
 
 BAN_GOC = Path(__file__).parents[2] / "source-skills" / "kinh-dich" / "gieoque.py"
 
@@ -36,7 +37,7 @@ def test_vendor_khop_ban_goc_4096_to_hop() -> None:
         bien = tuple((1 - b) if (i + 1) in dong else b for i, b in enumerate(ban))
         assert out["quai_ban"] == g.info(ban)
         assert out["hao_dong"] == dong
-        assert out["quai_bien"] == (g.info(bien) if dong else None)
+        assert out["quai_bien"] == theo_cung_que_ban({"quai_ban": g.info(ban), "quai_bien": g.info(bien) if dong else None})["quai_bien"]
         assert out["quai_ho"] == g.info(g.ho_quai(ban))
         assert out["quai_thac"] == g.info(g.thac_quai(ban))
         assert out["quai_tong"] == g.info(g.tong_quai(ban))

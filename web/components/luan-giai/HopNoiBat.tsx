@@ -146,7 +146,7 @@ export function HopNoiBat({ hop, thuatNgu, className }: { hop: Hop; thuatNgu?: T
       {hop.noi_dung && <p className={cn("mt-1.5 text-[0.95rem] leading-relaxed", hop.lop?.length ? "font-medium text-fg" : "text-fg-muted")}
         data-testid={hop.lop?.length ? "hop-tom-lai" : undefined}>{hop.noi_dung}</p>}
       {hop.huong_xu_ly && !hop.noi_dung.includes(hop.huong_xu_ly) && (
-        <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg"><b className="hop-nhan font-semibold">{chu("nen")}</b> {hop.huong_xu_ly}</p>
+        <p className="mt-1.5 text-[0.95rem] leading-relaxed text-fg"><b className="hop-nhan font-semibold">{chu("nen")}</b>{/：$/.test(chu("nen")) ? "" : " "}{hop.huong_xu_ly}</p>
       )}
       {hop.y_bo_sung?.noi_dung && (
         // TV-YBS: ý bổ sung gộp vào hộp (cùng nội dung) — một câu thêm sắc thái + một việc, chữ nhỏ hơn lời chính.

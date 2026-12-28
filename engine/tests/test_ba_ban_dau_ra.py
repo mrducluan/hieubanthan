@@ -142,3 +142,34 @@ def _muc(x):
     if isinstance(x, dict):
         return [e for k, v in x.items() for e in ([v] if k == "muc" else _muc(v))]
     return [e for v in x for e in _muc(v)] if isinstance(x, list) else []
+
+
+_CAU_KD = {"ko": ["이직해도 될까요?", "그 사람은 저를 어떻게 생각할까요?", "빌려준 돈은 언제 돌려받을까요?", "이번 시험에 붙을까요?", "집을 사도 될까요?", "건괘 초구는 무슨 뜻이에요?", "이 계약에 숨은 문제가 있나요?"],
+           "zh-hant": ["該不該換工作？", "他心裡怎麼看我？", "借出去的錢什麼時候能拿回來？", "這次考試會過嗎？", "可以買這間房子嗎？", "乾卦初九是什麼意思？", "這份合約有沒有問題？"]}
+_CAU_VI = ["Tôi có nên đổi việc không?", "Người ấy nghĩ gì về tôi?", "Bao giờ đòi được tiền cho vay?", "Kỳ thi này có đỗ không?", "Có nên mua nhà này không?", "Quẻ Càn hào sơ cửu nghĩa là gì?", "Hợp đồng này có vấn đề gì không?"]
+
+
+@pytest.mark.parametrize("nn", list(NOI))
+def test_kinh_dich_sach_chu(nn):
+    """BA-5: gieo quẻ ở ba bản — mọi cách ra quẻ, mọi chủ đề không lẫn chữ Việt / Anh; cùng sáu hào, cùng chủ đề thì cùng mức với bản Việt."""
+    r, loi = random.Random(7), {}
+    goi = lambda than, n, d="/v1/kinhdich/hoi": C.post(d, json=than, headers={"x-ngon-ngu": n})      # noqa: E731
+    cd = ["chuyen_viec", "kinh_doanh", "tien_no", "mua_nha", "thi_cu", "giay_to", "hon_nhan", "gia_dinh", "con_cai", "suc_khoe", "di_xa", "mat_do", "tranh_chap", "ban_be", "xe_co", "khac"]
+    cau = _CAU_KD["ko" if nn == "ko" else "zh-hant"]
+    for i in range(SO_LA * 8):
+        k = i % len(cau)
+        than = {"che_do": r.choice(["tu_dong", "nghia_ly", "day_du"]), "thoi_diem": f"2026-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}T{r.randint(0, 23):02d}:20:00", "chu_de": cd[i % len(cd)],
+                **r.choice([{"cach_ra_que": "gieo_tay", "gia_tri_hao": [r.choice([6, 7, 7, 8, 8, 9]) for _ in range(6)]}, {"cach_ra_que": "mai_hoa_so", "so_mai_hoa": [r.randint(1, 99), r.randint(1, 99)]}])}
+        a, v = goi({**than, "cau_hoi": cau[k]}, nn), goi({**than, "cau_hoi": _CAU_VI[k]}, "vi")
+        assert a.status_code == v.status_code == 200, (than, a.text[:300])
+        a, v = a.json(), v.json()
+        for e in loi_en(a, than) + _anh(a)[:8]:
+            loi.setdefault(re.sub(r"\[\d+\]", "[]", e), str(than)[:160])
+        if a.get("doc_que") and v.get("doc_que"):
+            assert a["doc_que"]["muc"] == v["doc_que"]["muc"], (than, cau[k])
+        if i < len(cau):
+            h = goi({"cau_hoi": cau[k]}, nn, "/v1/kinhdich/hieu-cau")
+            assert h.status_code == 200
+            for e in loi_en(h.json(), {}) + _anh(h.json()):
+                loi.setdefault(e, "hieu-cau")
+    assert not loi, "\n".join(f"{v} {k}" for k, v in list(loi.items())[:40])

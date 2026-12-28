@@ -111,7 +111,21 @@
         "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 5)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Tâm thế hiện tại đang nghiêng về thoải mái, bình an hay đang gánh nhiều áp lực trách nhiệm — cần khớp đúng với mục tiêu bạn đang hỏi."
+      "nghia_doi_thuong": "Tâm thế hiện tại đang nghiêng về thoải mái, bình an hay đang gánh nhiều áp lực trách nhiệm — cần khớp đúng với mục tiêu bạn đang hỏi.",
+      "theo_loai": {
+        "tu_ton": {
+          "ten": "Tử Tôn trì Thế",
+          "nghia_doi_thuong": "Hào của bạn mang Tử Tôn — tâm thế đang nhẹ, bớt lo; hợp việc cần sự thư thả hơn là việc cần gánh vác.",
+          "mat_tich_cuc": "Khi hỏi bình an, đi xa, phòng rủi ro hay giải lo mà được Tử Tôn trì Thế vượng tướng là tượng yên ổn, ít gặp biến cố bất ngờ.",
+          "mat_tieu_cuc_can_chu_y": "Nên chú ý kẻo thấy nhẹ lòng mà chủ quan: việc đã hẹn vẫn cần làm đủ từng bước."
+        },
+        "quan_quy": {
+          "ten": "Quan Quỷ trì Thế",
+          "nghia_doi_thuong": "Hào của bạn mang Quan Quỷ — bạn đang gánh nhiều trách nhiệm và áp lực trong việc này.",
+          "mat_tich_cuc": "Khi hỏi công danh, thăng chức mà Quan Quỷ trì Thế vượng tướng là tượng tốt: vị trí ấy gắn với chính bạn.",
+          "mat_tieu_cuc_can_chu_y": "Nên chú ý: trong lòng còn nhiều lo âu, việc còn chỗ khó lường; nên phòng kỹ, hoặc cân nhắc tạm dừng nếu chưa rõ."
+        }
+      }
     },
     "phuc_than_phi_than": {
       "ten": "Phục Thần – Phi Thần (Dụng Thần ẩn phục)",
@@ -138,22 +152,24 @@
   },
   "luc_than_thuc_chien": {
     "Quan Quỷ": {
-      "mat_tich_cuc": "Hỏi công danh, xin việc, thăng chức hoặc nữ hỏi chồng: Quan Quỷ vượng tướng sinh hợp Hào Thế là tượng có vị thế, được cấp trên trọng dụng hoặc mối quan hệ có trách nhiệm.",
+      "mat_tich_cuc": "Hỏi công danh, xin việc, thăng chức: Quan Quỷ vượng tướng sinh hợp Hào Thế là tượng có vị thế, được cấp trên trọng dụng.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi sức khoẻ, bình an, kiện tụng: Quan Quỷ là tượng áp lực, bệnh tật và rắc rối pháp lý. Nếu Dụng Thần yếu lại động hoá Quan Quỷ, nên rà lại rủi ro; hỏi sức khoẻ thì sắp xếp đi khám — lời này không thay lời bác sĩ.",
       "sach_ghi": {
         "nguon": "Tăng San Bốc Dịch Bình Thích (Phần 7) & Lục Hào Phân Loại Dự Đoán Ngữ (Phần 5)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Đại diện cho công việc, chức vị, áp lực trách nhiệm hoặc người chồng trong câu hỏi tình cảm."
+      "nghia_doi_thuong": "Đại diện cho công việc, chức vị, áp lực trách nhiệm hoặc người chồng trong câu hỏi tình cảm.",
+      "mat_tich_cuc_nguoi": "Hỏi người chồng hay bạn trai: Quan Quỷ vượng tướng sinh hợp Hào Thế là tượng người ấy có trách nhiệm trong mối quan hệ."
     },
     "Thê Tài": {
-      "mat_tich_cuc": "Hỏi tiền bạc, kinh doanh, lương thưởng hoặc nam hỏi vợ: Thê Tài vượng tướng, có Tử Tôn phát động sinh phù và sinh hợp Hào Thế là tượng có nguồn thu thực tế, làm ăn có lãi.",
+      "mat_tich_cuc": "Hỏi tiền bạc, kinh doanh, lương thưởng: Thê Tài vượng tướng, có Tử Tôn phát động sinh phù và sinh hợp Hào Thế là tượng có nguồn thu thực tế, làm ăn có lãi.",
       "mat_tieu_cuc_can_chu_y": "Nên chú ý khi hỏi thi cử, học hành, xin giấy tờ: Thê Tài phát động mạnh lại khắc Phụ Mẫu, báo hiệu dễ phân tâm vì chuyện tiền bạc/tình cảm hoặc phải tốn chi phí ngoài dự tính. Nếu Thê Tài suy yếu bị Huynh Đệ khắc thì kinh doanh dễ hụt vốn.",
       "sach_ghi": {
         "nguon": "Lục Hào Phân Loại Dự Đoán Ngữ (Phần 2 & Phần 4)",
         "tom_y": true
       },
-      "nghia_doi_thuong": "Đại diện cho tiền bạc, doanh thu, khoản nợ cần thu hoặc người vợ/bạn gái trong câu hỏi tình cảm."
+      "nghia_doi_thuong": "Đại diện cho tiền bạc, doanh thu, khoản nợ cần thu hoặc người vợ/bạn gái trong câu hỏi tình cảm.",
+      "mat_tich_cuc_nguoi": "Hỏi người vợ hay bạn gái: Thê Tài vượng tướng sinh hợp Hào Thế là tượng người ấy đang hướng về bạn."
     },
     "Phụ Mẫu": {
       "mat_tich_cuc": "Hỏi thi cử, hợp đồng, giấy tờ, nhà cửa, xe cộ hoặc cha mẹ: Phụ Mẫu vượng tướng, không gặp Tuần Không hay Nguyệt Phá là tượng hồ sơ thông suốt, có người bề trên che chở.",

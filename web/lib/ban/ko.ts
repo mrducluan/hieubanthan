@@ -3,12 +3,12 @@
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_KO, duongCumKo, GOC_KO, SAJU } from "@/lib/ko/goc";
 
-const Z = `${GOC_KO}/jamidusu`, L = `${GOC_KO}/auspicious-dates`, T = `${GOC_KO}/tarot`, N = `${GOC_KO}/year-ahead`, K = `${GOC_KO}/gimundungap`;
+const Z = `${GOC_KO}/jamidusu`, L = `${GOC_KO}/auspicious-dates`, T = `${GOC_KO}/tarot`, N = `${GOC_KO}/year-ahead`, K = `${GOC_KO}/gimundungap`, I = `${GOC_KO}/juyeok`;
 const NC = duongCumKo("nhat_chu"), TT = duongCumKo("thap_than");
 /** Công cụ mới có giao diện tiếng Anh. */
 const EN: [string, string, string, string][] = [
   ["/en/numerology", "수비학", "생일과 이름에 담긴 네 가지 숫자", "than-so"],
-  ["/en/i-ching", "주역점", "동전 세 개로 괘 뽑기", "kinh-dich"], ["/en/feng-shui", "집 풍수", "문, 침대, 주방에 맞는 방향", "phong-thuy"], ["/en/astrology", "서양 점성술", "출생 차트와 앞으로 열두 달", "chiem-tinh"],
+  ["/en/feng-shui", "집 풍수", "문, 침대, 주방에 맞는 방향", "phong-thuy"], ["/en/astrology", "서양 점성술", "출생 차트와 앞으로 열두 달", "chiem-tinh"],
   ["/en/face-reading", "관상", "얼굴 부위와 나이별 운", "nhan-tuong"],
 ];
 const GIO = Array.from({ length: 24 }, (_, n) => (n === 0 ? "밤 12시(0시)" : n === 12 ? "낮 12시" : `${n < 12 ? "오전" : "오후"} ${n % 12}시`));
@@ -28,22 +28,22 @@ export const TD: TuDien = {
         tb_nhan: "페이지 바로가기", tb_tieu_de: "바로가기", tb_mo_rong: "사이드바 펼치기", tb_thu_gon: "사이드바 접기", tb_mo_nhom: "{x} 펼치기", vi_ten: "", vi_so_du: "{x}", vi_mien_phi: "", vi_nap: "", vi_xem: "",
       },
       ben: [
-        { ma: "cong_cu", ten: "무료로 보기", en: "", muc: [{ ma: "saju", duong: SAJU, ten: "사주 보기", en: "", icon: "lop" }, { ma: "tu_vi", duong: Z, ten: "자미두수", en: "", icon: "quy_dao" }, { ma: "nam_toi", duong: N, ten: "신년운세", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "타로", en: "", icon: "bai" }, { ma: "ngay_tot", duong: L, ten: "택일·만세력", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "기문둔갑", en: "", icon: "la_ban" }] },
+        { ma: "cong_cu", ten: "무료로 보기", en: "", muc: [{ ma: "saju", duong: SAJU, ten: "사주 보기", en: "", icon: "lop" }, { ma: "tu_vi", duong: Z, ten: "자미두수", en: "", icon: "quy_dao" }, { ma: "nam_toi", duong: N, ten: "신년운세", en: "", icon: "lich_nam" }, { ma: "tarot", duong: T, ten: "타로", en: "", icon: "bai" }, { ma: "kinh_dich", duong: I, ten: "주역점", en: "", icon: "lua" }, { ma: "ngay_tot", duong: L, ten: "택일·만세력", en: "", icon: "lich" }, { ma: "ky_mon", duong: K, ten: "기문둔갑", en: "", icon: "la_ban" }] },
         { ma: "kien_thuc", ten: "사주 읽는 법", en: "", muc: [{ ma: "nhat_chu", duong: NC, ten: CUM_KO.nhat_chu.ten, en: "", icon: "mat_troi" }, { ma: "thap_than", duong: TT, ten: CUM_KO.thap_than.ten, en: "", icon: "can" }] },
         { ma: "tieng_anh", ten: "영어로 된 도구", en: "", muc: [
           { ma: "en_so", duong: "/en/numerology", ten: "수비학", en: "", icon: "so" },
-          { ma: "en_dich", duong: "/en/i-ching", ten: "주역점", en: "", icon: "lua" }, { ma: "en_phong_thuy", duong: "/en/feng-shui", ten: "집 풍수", en: "", icon: "nha" }, { ma: "en_sao", duong: "/en/astrology", ten: "서양 점성술", en: "", icon: "lap_lanh" }] },
+          { ma: "en_phong_thuy", duong: "/en/feng-shui", ten: "집 풍수", en: "", icon: "nha" }, { ma: "en_sao", duong: "/en/astrology", ten: "서양 점성술", en: "", icon: "lap_lanh" }] },
       ],
       dem: { thap_than: 10, nhat_chu: 10 },
       thanh: [{ tru: SAJU, ma: "battu", ten: "사주", en: "", muc: [{ ma: "cong_cu", duong: SAJU, nhan: "내 사주", en: "" }, { ma: "nhat_chu", duong: NC, nhan: "일간", dem: "nhat_chu", en: "" }, { ma: "thap_than", duong: TT, nhan: "십성", dem: "thap_than", en: "" }] }],
-      duong: { "/": GOC_KO, "/bat-tu": SAJU, "/tu-vi": Z, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/chinh-sach-rieng-tu": `${GOC_KO}/privacy`, "/gioi-thieu": `${GOC_KO}/about` },
+      duong: { "/": GOC_KO, "/bat-tu": SAJU, "/tu-vi": Z, "/xem-ngay-tot": L, "/tarot": T, "/thoi-gian-toi": N, "/ky-mon": K, "/kinh-dich": I, "/chinh-sach-rieng-tu": `${GOC_KO}/privacy`, "/gioi-thieu": `${GOC_KO}/about` },
       phu: {},
     },
     menu: [
       { href: SAJU, ten: "사주", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: SAJU, ten: "무료 사주 보기", mo_ta: "사주 원국, 오행, 대운과 세운" }, { href: NC, ten: CUM_KO.nhat_chu.ten, mo_ta: "태어난 날의 천간이 바로 나예요" }, { href: TT, ten: CUM_KO.thap_than.ten, mo_ta: "사람, 돈, 규칙을 대하는 방식" }] },
       { href: Z, ten: "자미두수", bieu_tuong: "sao", di_dong: true, con: [] },
       { href: N, ten: "신년운세", bieu_tuong: "la_ban", di_dong: true, con: [] },
-      { href: T, ten: "타로", bieu_tuong: "lap_lanh", di_dong: true, con: [] },
+      { href: T, ten: "타로", bieu_tuong: "lap_lanh", di_dong: true, con: [{ href: T, ten: "무료 타로", mo_ta: "질문에 맞춰 읽는 78장 카드" }, { href: I, ten: "주역점", mo_ta: "동전 세 개로 뽑는 64괘" }] },
       { href: L, ten: "택일", bieu_tuong: "lich", di_dong: true, con: [{ href: L, ten: "택일·만세력", mo_ta: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { href: K, ten: "기문둔갑", mo_ta: "지금 좋은 방향, 오늘 일에 맞는 시간" }] },
       { href: "/en", ten: "다른 도구", bieu_tuong: "la_ban", di_dong: false, con: EN.map(([href, ten, mo_ta]) => ({ href, ten: `${ten}(영어)`, mo_ta })) },
       { href: `${GOC_KO}/about`, ten: "소개", bieu_tuong: "nguoi", di_dong: false, con: [] },
@@ -58,7 +58,7 @@ export const TD: TuDien = {
       mienTru: "고전과 참고 도서를 바탕으로 정리한 글이에요. 나를 돌아보고 전통문화를 이해하기 위한 것으로 예언이 아니며, 의사, 상담사, 변호사, 재무 전문가의 조언을 대신하지 않아요. Hieuban 편집부.",
       ungHo: "후원하기(영어 페이지)",
       cot: [
-        { ten: "무료로 보기", ds: [[SAJU, "무료 사주 보기"], [Z, "자미두수 명반 보기"], [N, "신년운세"], [T, "무료 타로"], [L, "택일·오늘의 일진"], [K, "기문둔갑"]] },
+        { ten: "무료로 보기", ds: [[SAJU, "무료 사주 보기"], [Z, "자미두수 명반 보기"], [N, "신년운세"], [T, "무료 타로"], [I, "무료 주역점"], [L, "택일·오늘의 일진"], [K, "기문둔갑"]] },
         { ten: "사주 읽는 법", ds: [[NC, CUM_KO.nhat_chu.ten], [TT, CUM_KO.thap_than.ten]] },
         { ten: "영어로 된 도구", ds: EN.map(([h, t]) => [h, t]) },
         { ten: "안내", ds: [[`${GOC_KO}/about`, "소개와 계산 방법"], [`${GOC_KO}/privacy`, "개인정보 안내"], ["/en", "English"], ["/", "Tiếng Việt"]] },
@@ -159,6 +159,22 @@ export const TD: TuDien = {
       sao_than: "아홉 별과 여덟 신",
     },
   },
+  kinhDich: {
+    duong: I, ten: "주역점", dichVu: "무료 주역점", tieuDe: "무료 주역점: 동전 세 개로 뽑는 오늘의 괘", moTa: "고민을 적고 동전 세 개를 여섯 번 던져 괘를 뽑아 보세요. 괘가 어느 쪽으로 기우는지 먼저 말하고, 왜 그런지, 무엇부터 해 보면 좋은지 쉬운 말로 풀어 드려요. 이직, 연애, 시험, 계약까지 무료예요.",
+    nhanTren: "주역 64괘 · 무료", h1: "무료 주역점: 어떤 일로 망설이고 있나요?", loiDan: "질문 하나를 적고 동전 세 개를 여섯 번 던져 보세요. 해도 되는지 조금 기다릴 때인지 먼저 말하고, 옛글의 뜻과 지금 해 볼 일을 이어서 알려 드려요.",
+    traLoi: "주역점은 동전이나 시초(톱풀 줄기)로 여섯 줄(효)을 얻어 64괘 가운데 하나를 찾고, 그 괘의 글로 지금 상황을 비춰 보는 방법이에요. 움직이는 효(동효)가 있으면 그 효의 글을 가장 무겁게 읽고, 바뀐 괘(지괘)로 일이 가는 방향을 봐요. 생년월일은 필요 없어요.", altHinh: "양효와 음효 여섯 줄로 이루어진 괘 그림",
+    gioiThieu: { nho: "이 주역점에 대해", lon: "여기서는 괘를 이렇게 읽어요", doan: ["괘를 읽는 길은 하나가 아니에요. 경문의 뜻으로 읽는 의리역, 물어본 달과 날로 힘을 따지는 육효점, 체와 용으로 보는 매화역수를 함께 놓고, 서로 다르게 말하면 다르다고 그대로 적어요. 어느 쪽이 맞다고 대신 정하지 않아요.",
+      "괘사와 효사는 『주역』 원문에서 옮겼고, 풀이는 요즘 말로 다시 썼어요. 내가 뽑은 괘 목록은 지금 쓰는 기기에 저장되어 나중에 다시 열어 볼 수 있고, 언제든 지울 수 있어요."],
+      buoc: [["묻기.", "이직해도 될까, 이 계약을 해도 될까처럼 한 번에 한 가지 일만 물어보세요."], ["던지기.", "동전 세 개를 여섯 번 던지면 맨 아래 효부터 차례로 쌓여요. 집에 있는 동전으로 직접 던진 결과를 넣어도 돼요."], ["읽기.", "어느 쪽으로 기우는지 먼저 보고, 이유가 궁금하면 ‘이렇게 본 이유’를 펼치세요."], ["해 보기.", "오늘 할 수 있는 작은 일 하나를 골라 바로 해 보세요."]] },
+    hoi: [
+      { hoi: "온라인으로 뽑아도 괜찮나요?", dap: "네. 컴퓨터는 옛 시초점과 같은 확률로 여섯 효를 정하고, 화면에서는 알아보기 쉽게 동전으로 보여 줘요. 손으로 던지는 쪽이 마음에 와닿는다면 집에 있는 동전을 던져 결과만 골라 넣으세요. 읽는 방법은 똑같아요." },
+      { hoi: "마음에 안 드는 괘가 나왔어요. 다시 뽑아도 되나요?", dap: "산수몽괘에 두 번 세 번 거듭 물으면 답해 주지 않는다는 말이 있어요. 상황이 달라졌거나 질문이 달라졌을 때 다시 뽑고, 그 전에는 이미 나온 괘를 조금 더 곱씹어 보세요." },
+      { hoi: "흉하다는 말이 있으면 나쁜 일이 생기나요?", dap: "그렇지 않아요. 옛글의 흉은 지금 방식 그대로 가면 어긋나기 쉽다는 경고에 가까워요. 무엇을 바꾸면 좋은지를 함께 적어 두었으니 그쪽을 봐 주세요." },
+      { hoi: "사주와 주역점은 무엇이 다른가요?", dap: "사주는 태어난 때로 나라는 사람과 긴 흐름을 보고, 주역점은 지금 묻는 일 하나를 봐요. 성격이나 한 해 운이 궁금하면 사주를, 눈앞의 결정이 고민이면 주역점을 보세요." },
+      { hoi: "육효점은 언제 보면 좋은가요?", dap: "언제쯤 되는지, 상대가 어떤 상태인지처럼 때와 힘이 궁금할 때 도움이 돼요. 물어본 달과 날의 간지로 효의 힘을 따지는 방법이라, 같은 괘라도 언제 물었는지에 따라 풀이가 달라져요." },
+      { hoi: "이걸로 미래를 알 수 있나요?", dap: "아니요. 될지 안 될지를 맞히는 것이 아니라, 지금 형편을 다른 각도에서 비춰 보고 다음 한 걸음을 고르는 데 쓰는 거예요. 건강, 법률, 큰돈이 걸린 일은 꼭 전문가와 상의하세요." },
+    ],
+  },
   tarot: {
     duong: T, ten: "타로", dichVu: "무료 타로", tieuDe: "무료 타로 보기: 질문에 맞춰 읽는 78장 타로", moTa: "궁금한 일을 적으면 질문에 맞는 스프레드를 골라 드려요. 직접 카드를 섞고 뽑은 뒤, 카드 한 장 한 장의 뜻과 질문에 대한 답을 무료로 읽어 보세요. 이직, 연애, 재회, 돈 고민까지.",
     nhanTren: "라이더 웨이트 78장 · 무료", h1: "무료 타로: 지금 무엇이 궁금하세요?", loiDan: "고민 하나를 적고 카드를 직접 섞어 뽑아 보세요. 예스인지 아직인지 먼저 말하고, 왜 그런지, 이번 주에 무엇을 해 보면 좋은지까지 읽어 드려요.",
@@ -201,8 +217,8 @@ export const TD: TuDien = {
       hang: [["사주 계산", "정해진 규칙으로 계산해서 같은 정보에는 늘 같은 결과가 나와요", "짐작으로 답해서 물을 때마다 다를 수 있어요", 1], ["시각 보정", "시간대, 서머타임, 경도를 반영하고 몇 분 옮겼는지 알려 드려요", "먼저 묻지 않는 경우가 많아요", 1], ["풀이의 근거", "모든 풀이를 미리 써 두고, 고전을 인용하면 책 이름을 밝혀요", "어느 책에서 나온 말인지 알기 어려워요", 0],
         ["방법이 갈릴 때", "오행을 채우는 두 가지 방법을 나란히 보여 드려요", "답 하나만 주고 다른 방법은 말하지 않아요", 0], ["말하는 방식", "장점, 주의할 점, 해 볼 만한 일을 함께 적고 겁주지 않아요", "묻는 말에 따라 좋은 말만 하기도 해요", 1], ["내 정보", "이름도 계정도 필요 없고, 계산이 끝나면 남기지 않아요", "대화가 저장될 수 있어요", 1]],
       ket: "솔직히 말하면 글을 쓰고 다듬을 때 저희도 AI의 도움을 받아요. 하지만 계산과 규칙은 정해진 프로그램이 맡고, AI가 즉석에서 지어내지 않아요.", chuGiai: "사주를 볼 때 Hieuban과 일반 AI 챗봇의 차이", co: "있음", khong: "없음", tuy: "그때그때 다름" },
-    mon: { nho: "무료 도구", lon: "사주부터 타로까지 한국어로", moTa: "아래 여섯 가지는 처음부터 끝까지 한국어로 볼 수 있어요. 다른 도구는 아직 영어 화면이지만 똑같이 무료예요.", nhanEn: "영어",
-      the: [{ kieu: "bat-tu", href: SAJU, ten: "사주", mo: "사주 원국, 오행, 십성, 대운" }, { kieu: "tu-vi", href: Z, ten: "자미두수", mo: "열두 궁으로 보는 명반과 대한" }, { kieu: "nam", href: N, ten: "신년운세", mo: "열두 달 가운데 힘쓸 달과 쉴 달" }, { kieu: "tarot", href: T, ten: "타로", mo: "질문에 맞춰 읽는 78장 카드" }, { kieu: "lich", href: L, ten: "택일·일진", mo: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { kieu: "ky-mon", href: K, ten: "기문둔갑", mo: "지금 좋은 방향, 오늘 일에 맞는 시간" }, ...EN.slice(0, 3).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
+    mon: { nho: "무료 도구", lon: "사주부터 타로까지 한국어로", moTa: "아래 일곱 가지는 처음부터 끝까지 한국어로 볼 수 있어요. 다른 도구는 아직 영어 화면이지만 똑같이 무료예요.", nhanEn: "영어",
+      the: [{ kieu: "bat-tu", href: SAJU, ten: "사주", mo: "사주 원국, 오행, 십성, 대운" }, { kieu: "tu-vi", href: Z, ten: "자미두수", mo: "열두 궁으로 보는 명반과 대한" }, { kieu: "nam", href: N, ten: "신년운세", mo: "열두 달 가운데 힘쓸 달과 쉴 달" }, { kieu: "tarot", href: T, ten: "타로", mo: "질문에 맞춰 읽는 78장 카드" }, { kieu: "kinh-dich", href: I, ten: "주역점", mo: "동전 세 개로 뽑는 64괘" }, { kieu: "lich", href: L, ten: "택일·일진", mo: "오늘 하면 좋은 일, 이사와 결혼 날짜" }, { kieu: "ky-mon", href: K, ten: "기문둔갑", mo: "지금 좋은 방향, 오늘 일에 맞는 시간" }, ...EN.slice(0, 2).map(([href, ten, mo, kieu]) => ({ kieu, href, ten, mo, en: true }))] },
     cum: { nho: "사주 읽는 법", lon: "사주에 나오는 말부터 알아볼까요?", moTa: "풀이를 읽다가 모르는 말이 나오면 여기서 찾아보세요. 모든 글은 결론부터 알려 드려요." },
     cachLam: { nho: "만드는 방법", lon: "풀이는 이렇게 만들어져요", buoc: [["계산.", "같은 프로그램으로 계산해서 같은 정보에는 늘 같은 결과가 나와요. 과정도 모두 보여 드려요."], ["풀이 찾기.", "일간과 십성마다 미리 써 둔 풀이가 있고, 고전을 인용한 곳에는 책 이름을 적었어요."], ["엮기.", "어떤 문단을 어떤 순서로 보여 줄지는 정해진 규칙에 따라요."], ["확인은 직접.", "장점과 주의할 점을 함께 적어요. 나와 맞는지는 나만 알 수 있어요."]] },
     hoiNho: "자주 묻는 질문", hoiLon: "시작하기 전에",

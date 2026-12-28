@@ -100,7 +100,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
 }) {
   const [nhom, setNhom] = useState(0);
   // EN-ALL GĐ 6: chữ cố định theo ngôn ngữ trang; mã (lục thân, chi, hành, lục thú, quái…) qua `ten_hien` (TenHienProvider ở nơi gọi).
-  const { c, en, ten, ngayNgan } = useChuKD();
+  const { c, en, ban, ten, ngayNgan } = useChuKD();
   const tenPhai = (k: string) => (PHAI3.has(k) ? c(`dq.phai_${k}`) : k);
   const [moPhai, setMoPhai] = useState<Record<string, boolean>>({});
   const gn = dq.goc_nhin;
@@ -184,7 +184,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
                   // Tên engine trả thường đã là "hào đại diện cho …" → không ghép thêm tiêu đề (trước lặp hai lần).
                   const tenDt = dq.tra_loi?.dung_than?.ten;
                   if (!tenDt) return c("dq.hd_td");
-                  return /^(hào đại diện|the line)/i.test(tenDt) ? tenDt : `${c("dq.hd_td")} — ${tenDt}`;
+                  return ban || /^(hào đại diện|the line)/i.test(tenDt) ? tenDt : `${c("dq.hd_td")} — ${tenDt}`;
                 })()}</p>
                 <ul className="mt-1.5 space-y-2">
                   {haoDt.map((h) => {
@@ -194,7 +194,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
                         <p className="text-fg">
                           <b>{c("dq.hd_hao", { vt: String(h.vi_tri), chi: ten("chi", h.dia_chi), hanh: ten("hanh", h.ngu_hanh) })}</b>
                           {" — "}{c("dq.hd_suc", { tong: ten("vuong_suy", h.tong) })}
-                          {h.dong ? `; ${h.hoa ? c("dq.hd_dong_hoa", { chi: ten("chi", h.hoa.dia_chi), loai: ten("hoa_hao", h.hoa.loai) }) : c("dq.hd_dong")}` : ""}.
+                          {h.dong ? `${c("dq.dau_cham_phay")}${h.hoa ? c("dq.hd_dong_hoa", { chi: ten("chi", h.hoa.dia_chi), loai: ten("hoa_hao", h.hoa.loai) }) : c("dq.hd_dong")}` : ""}{c("dq.dau_cham")}
                         </p>
                         {co.map((k) => <p key={k} className="mt-0.5 text-[rgb(var(--chuy-chu))]" data-testid="hao-trang-thai">▸ {dq.trang_thai![k]}</p>)}
                       </li>
@@ -229,12 +229,12 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
           })()}
           {gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.ung_ky && (
             <p className="mt-2.5 rounded-xl border border-moon/30 bg-moon/10 px-3 py-2 text-xs leading-relaxed text-fg" data-testid="luc-hao-ung-ky">
-              <span className="font-semibold text-moon">{c("dq.lh_ung_ky")}:</span> {gn.luc_hao.thuc_chien_luu_y.nguyen_tac.ung_ky}
+              <span className="font-semibold text-moon">{c("dq.lh_ung_ky")}{c("dq.dau_hai_cham")}</span>{gn.luc_hao.thuc_chien_luu_y.nguyen_tac.ung_ky}
             </p>
           )}
           {(gn.luc_hao.thuc_chien_luu_y.dung_than?.sach_ghi?.nguon || gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.sach_ghi?.nguon) && (
             <p className="mt-3 text-[11px] text-fg-faint">
-              {c("dq.lh_nguyen_van")}:{" "}
+              {c("dq.lh_nguyen_van")}{c("dq.dau_hai_cham")}
               {[gn.luc_hao.thuc_chien_luu_y.dung_than?.sach_ghi?.nguon, gn.luc_hao.thuc_chien_luu_y.nguyen_tac?.sach_ghi?.nguon]
                 .filter((x, i, a): x is string => !!x && a.indexOf(x) === i).join(" · ")}
             </p>
@@ -259,7 +259,7 @@ export function DocQue({ dq, thuatNgu, vanDayDu, onHoi, id, anKetLuan = false, t
         </section>
       )}
 
-      {dq.trang_que?.duong && tenQue && (
+      {dq.trang_que?.duong && tenQue && !ban && (
         <p className="text-sm" data-testid="link-trang-que">
           <Lien href={duongTheo(en ? "en" : "vi", dq.trang_que.duong)} className="text-gold underline underline-offset-4 hover:text-fg">
             {c("dq.trang_que", { ten: ten("que_ten", tenQue) })} →

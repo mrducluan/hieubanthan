@@ -18,7 +18,7 @@ import unicodedata
 from app.calc import kinhdich, kinhdich_maihoa as mh, luc_hao as lh, vuong_suy as vs
 from app.calc.kinhdich_vendor import CHI_NH, KHAC, SINH
 from app import ngon_ngu
-from app.hoidap import chung, en_gloss, en_gloss_kd, hieu_cau, mo_dau
+from app.hoidap import chung, en_gloss, en_gloss_kd, hieu_ban_ngu, hieu_cau, kd_ban_ngu, mo_dau
 from app.kb import kinhdich_kb as kb, ten as _tn
 from app.kb.loi import L
 from app.luangiai import doi_song_khuon as _dsk, kinhdich_doi_song as kd_ds, kinhdich_hien as kd_hien, truc_quan
@@ -63,7 +63,9 @@ THUAT_NGU = [r"que (bien|ho|chu|ban|thuan)", r"hao (dong|bien|the|ung|tinh)", r"
 _NGHIENG_THE = [(re.compile(r"(?i)\bquẻ nghiêng về (nên làm|có)\b"), "thế quẻ đang thuận"),
                 (re.compile(r"(?i)\bquẻ nghiêng về (chưa nên lúc này|không)\b"), "thế quẻ khuyên chậm lại lúc này"),
                 (re.compile(r"(?i)\bthe hexagram leans towards (doing it|yes)\b"), "the shape of the hexagram is favorable"),
-                (re.compile(r"(?i)\bthe hexagram leans towards not now\b"), "the shape of the hexagram says slow down for now")]
+                (re.compile(r"(?i)\bthe hexagram leans towards not now\b"), "the shape of the hexagram says slow down for now"),
+                (re.compile(r"卦象偏向(可以做|會成)"), "目前的形勢是順的"), (re.compile(r"卦象偏向現在還不要做"), "眼下的形勢提醒你慢一點"),
+                (re.compile(r"괘는 (하는|되는) 쪽으로 기울어요"), "지금 흐름은 순한 편이에요"), (re.compile(r"괘는 지금은 하지 않는 쪽으로 기울어요"), "지금은 천천히 가라는 흐름이에요")]
 
 
 def _bo_nghieng(s: str) -> str:
@@ -174,6 +176,13 @@ def phan_loai(cau_hoi: str, che_do: str = "tu_dong") -> dict:
     if en_gloss.la_cau_viet(cau_hoi):
         with ngon_ngu.dung(ngon_ngu.MAC_DINH):
             return _phan_loai(cau_hoi, che_do)
+    if kd_ban_ngu.co():         # BA-5: tiếng Hoa, tiếng Hàn
+        hb = kd_ban_ngu.hieu(cau_hoi)
+        kq = _phan_loai(hb["cum"] or "khong ro", che_do, goc=cau_hoi, tu_dien=hb["tu_dien"])
+        kq["_dich_y"], kq["_hbn"] = True, hb["h"]
+        if kq["xu_ly"] == "tra_loi" and not hb["ro"]:
+            kq["do_tin_thap"] = True
+        return kq
     cum = en_gloss_kd.gloss(cau_hoi)
     kq = _phan_loai(cum or cau_hoi, che_do, goc=cau_hoi)
     if cum:
@@ -188,7 +197,7 @@ _VAT_PHAM_EN = re.compile(r"\b(?:buy|purchase|pay for|pay)\b.{0,50}\b(?:talisman
                           r"\b(?:talisman|amulet|lucky charm)s?\b.{0,60}\b(?:fix|cure|change|cancel|undo|break)\b")
 
 
-def _phan_loai(cau_hoi: str, che_do: str = "tu_dong", goc: str | None = None) -> dict:
+def _phan_loai(cau_hoi: str, che_do: str = "tu_dong", goc: str | None = None, tu_dien: list[str] | None = None) -> dict:
     """`goc` (bản ngôn ngữ khác): câu gốc người dùng gõ — `cau_hoi` khi đó là cụm từ khoá đã dịch ý."""
     t = chung.chuan_hoa_cau(cau_hoi)
     kq = {"cau_chuan_hoa": t, "cau_goc": goc or cau_hoi, "che_do": che_do, "que_nhac": _que_nhac(cau_hoi), "hao_nhac": _hao_nhac(cau_hoi),
@@ -235,7 +244,7 @@ def _phan_loai(cau_hoi: str, che_do: str = "tu_dong", goc: str | None = None) ->
         kq["loai"] = "ky_thuat"      # EN-3c: "Quẻ biến khác quẻ hỗ thế nào" — câu kiến thức về thuật ngữ, không gieo quẻ
         kq["tu_dien"] = [m["ma"] for m in hieu_cau.tu_dien_khop(cau_hoi, "kinhdich")]   # EN-3d: trước trả lời rỗng
         return kq
-    if goc is not None and (td_en := en_gloss_kd.tu_dien_kien_thuc(goc)):
+    if goc is not None and (td_en := tu_dien or en_gloss_kd.tu_dien_kien_thuc(goc)):
         kq["loai"], kq["tu_dien"] = "ky_thuat", td_en     # GĐ 6: câu kiến thức tiếng Anh → từ điển, không gieo quẻ
         return kq
     if td := hieu_cau.la_kien_thuc_tu_dien(t, cau_hoi, "kinhdich"):
@@ -587,6 +596,7 @@ def tra_loi(cau_hoi: str, che_do: str = "tu_dong", gia_tri_hao: list[int] | None
         from app.luangiai import an_toan as _at  # noqa: PLC0415
         if pl["xu_ly"] != "an_toan" and _at.ho_tro_mem_en(cau_hoi):
             kq["ho_tro"] = _at.loi_ho_tro_mem()
+        kq = hieu_ban_ngu.them_ho_tro(kq, pl.get("_hbn"))
     return kq
 
 

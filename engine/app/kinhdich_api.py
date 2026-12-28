@@ -35,7 +35,7 @@ LUC_THAN = ("Phụ Mẫu", "Huynh Đệ", "Tử Tôn", "Thê Tài", "Quan Quỷ"
 class KhoiQueInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
     truong_phai: Literal["nghia_ly", "luc_hao", "mai_hoa"]
     phuong_phap: Literal["thi", "tien", "thi-vatly"] = "thi"
     dung_than: Literal[LUC_THAN] | None = None                 # type: ignore[valid-type]
@@ -103,14 +103,14 @@ class HoiKDInput(BaseModel):
     """Hỏi đáp Kinh Dịch. Không có trường chọn quẻ theo số (extra=forbid)."""
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
     che_do: Literal["tu_dong", "nghia_ly", "day_du"] = "tu_dong"
     cach_ra_que: Literal["may_gieo", "gieo_tay", "mai_hoa", "mai_hoa_so", "mai_hoa_phuong"] = "may_gieo"
     phuong_phap: Literal["thi", "tien", "thi-vatly"] = "thi"
     gia_tri_hao: list[int] | None = Field(default=None, min_length=6, max_length=6)
     thoi_diem: _dt.datetime | None = Field(default=None, description="Giờ Việt Nam; mặc định: bây giờ")
     # TP-LICH: âm lịch dùng cho Mai Hoa (năm/tháng/ngày âm của lúc hỏi).
-    lich: Literal["viet", "trung"] = "viet"
+    lich: Literal["viet", "trung", "han"] = "viet"
     # KD-ĐS: chủ đề (chip) chốt dụng thần + nhóm việc; Mai Hoa theo số người dùng chọn / theo phương vị.
     # Số và phương do NGƯỜI DÙNG đưa vào theo đúng phép Mai Hoa — không phải trường chọn quẻ theo ý.
     chu_de: str | None = Field(default=None, max_length=40, pattern=r"^[a-z_]+$")
@@ -190,7 +190,7 @@ class HieuCauInput(BaseModel):
     """KD-V3: hiểu câu hỏi TRƯỚC khi gieo (web gợi chủ đề + kiểu câu). Không gieo, không lưu, không ghi nhật ký."""
     model_config = ConfigDict(extra="forbid")
 
-    cau_hoi: str = Field(min_length=3, max_length=500)
+    cau_hoi: str = Field(min_length=2, max_length=500)
 
 
 @router.post("/hieu-cau")

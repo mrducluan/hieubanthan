@@ -450,7 +450,7 @@ def cau(s: str | None, n: int = 1) -> str:
         return ""
     ds = [c.strip() for c in _tach(s) if c.strip()][:n]
     r = " ".join(ds)
-    return r if r.endswith((".", "!", "?", ":")) else r + "."
+    return r if r.endswith((".", "!", "?", ":", "。", "！", "？", "：")) else r + "."
 
 
 def thuong(s: str) -> str:
@@ -483,7 +483,7 @@ def ghep(*phan: str | None) -> str:
         if not p:
             continue
         p = hoa(p)
-        out.append(p if p.endswith((".", "!", "?", ":", "…")) else p + ".")
+        out.append(p if p.endswith((".", "!", "?", ":", "…", "。", "！", "？", "：")) else p + ".")
     return " ".join(out)
 
 
@@ -1339,7 +1339,7 @@ def que_mo(dq: dict | None, t: str, raw: str | None = None, moc: str | None = No
         dieu = {**dieu, "nhan_en_thay": True}
     ten_cd = (L("hoi.kd.mo.viec_hoi", "việc bạn hỏi") if cd.get("ma") in (None, "khac")
               else L("hoi.kd.mo.chuyen", "chuyện {cd}", cd=thuong(cd["ten"].split(" (")[0])))
-    kl = (dq.get("ket_luan") or "").split(": ", 1)[-1]
+    kl = re.split(": |：", dq.get("ket_luan") or "", maxsplit=1)[-1]
     so = None
     for h in dq.get("hop") or []:
         m = re.search(r"\.q(\d+)\.", h.get("ma_mau") or "")
@@ -1357,9 +1357,9 @@ def que_mo(dq: dict | None, t: str, raw: str | None = None, moc: str | None = No
             nk = tl["nguoi_kia"]
             ai = (L("hoi.kd.mo.phia", "Phía {ai}", ai=nk["nguoi"]) if tl.get("vai") != "toi" and nk.get("nguoi")
                   else L("hoi.kd.mo.phia_kia", "Phía người kia"))
-            phan.append(f"{ai}: " + thuong(nk["loi"].rstrip(".")))
+            phan.append(f"{ai}: " + thuong(nk["loi"].rstrip(".。")))
         if tl.get("can_go"):
-            phan.append(L("hoi.kd.mo.can_go", "Điều cần gỡ trước: ") + thuong(tl["can_go"][0]["loi"].rstrip(".")))
+            phan.append(L("hoi.kd.mo.can_go", "Điều cần gỡ trước: ") + thuong(tl["can_go"][0]["loi"].rstrip(".。")))
         if viec and tl.get("vai") == "con":
             viec = L("hoi.kd.mo.cung_con", "cùng con, ") + thuong(viec)
     else:

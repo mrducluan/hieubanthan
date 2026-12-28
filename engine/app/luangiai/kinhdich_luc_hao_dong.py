@@ -84,25 +84,30 @@ VE_THEO_CHU_DE: dict[str, dict[str, frozenset]] = {
 }
 
 
+_THE_THUAN = {"tu_ton": frozenset(("suc_khoe", "di_xa", "tranh_chap", "khac", None)), "quan_quy": frozenset(("thang_tien", "chuyen_viec", None))}
+
+
 def _loc_ve(lt: dict, ten_lt: str, chu_de: str | None) -> dict:
     """Bỏ vế không khớp chủ đề; hỏi sức khoẻ thì vế còn lại luôn kèm câu không thay lời bác sĩ (SK-1)."""
-    if not chu_de:
-        return lt
     bang = VE_THEO_CHU_DE.get(ten_lt)
-    if not bang:
-        return lt
+    if not chu_de or not bang:
+        return {k: v for k, v in lt.items() if k != "mat_tich_cuc_nguoi"}
     ra = {k: v for k, v in lt.items() if k not in bang or chu_de in bang[k]}
+    # Quan Quỷ / Thê Tài: hỏi người ấy thì đọc vế nói về người, hỏi việc / tiền thì đọc vế việc — không trộn hai vế một câu
+    nguoi = ra.pop("mat_tich_cuc_nguoi", None)
+    if nguoi and "mat_tich_cuc" in ra and chu_de in (*_NAM, *_NU):
+        ra["mat_tich_cuc"] = nguoi
     if chu_de == "suc_khoe":
         from app.kb import suc_khoe_kb  # noqa: PLC0415
         mt = suc_khoe_kb.mien_tru()
         for k in bang:
             v = ra.get(k)
-            if v and "bác sĩ" not in v and "doctor" not in v.lower():
+            if v and "bác sĩ" not in v and not re.search("doctor|醫師|医生|醫生|医师|의사", v, re.I):
                 ra[k] = f"{v.rstrip()} {mt}".strip()
     return ra
 
 
-_VE_CO_DIEU_KIEN = re.compile(r"vượng|strong|prosperous", re.I)
+_VE_CO_DIEU_KIEN = re.compile(r"vượng|strong|prosperous|旺|왕|강하|힘이 있", re.I)
 
 
 def _dung_than_manh(d: dict) -> bool:
@@ -110,7 +115,11 @@ def _dung_than_manh(d: dict) -> bool:
     vt = d.get("vi_tri") or []
     if not vt:          # không có dữ kiện hào (dụng thần ẩn / nơi gọi không truyền) → không kết luận là yếu
         return True
-    return any(h.get("nguyet_lenh") in ("vượng", "tướng") or h.get("tong") == "vượng" for h in vt)
+    return any(_hao_manh(h) for h in vt)
+
+
+def _hao_manh(h: dict) -> bool:
+    return h.get("nguyet_lenh") in ("vượng", "tướng") or h.get("tong") == "vượng"
 
 
 def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None, chu_de: str | None = None) -> None:
@@ -134,8 +143,16 @@ def bo_sung_thuc_chien(pt: dict, ra: dict, que: dict | None = None, chu_de: str 
     if nt and nt.get("theo_loai") and que:
         # Một mã cho hai loại quẻ (Lục Xung / Lục Hợp) nhưng lời phải đúng loại của CHÍNH quẻ này — không giảng Lục Xung
         # cho quẻ Lục Hợp. Mã giữ nguyên (phiếu kiểm chứng, web).
-        tcq = lh.tinh_chat_que(que)
-        rieng = dict(nt["theo_loai"].get(tcq.get("loai")) or {})
+        if ma_nt == "tu_ton_quan_quy_tri_the":      # đọc đúng lục thân đang ở hào Thế, và chỉ vế hợp việc đang hỏi
+            the = next(h for h in pt["hao"] if h.get("the_ung") == "Thế")
+            loai = "tu_ton" if the["luc_than"] == "Tử Tôn" else "quan_quy"
+            rieng = dict(nt["theo_loai"].get(loai) or {})
+            if chu_de not in _THE_THUAN[loai] or not _hao_manh(the):
+                rieng["mat_tich_cuc"] = None
+            nt = {k: v for k, v in nt.items() if k != "mat_tich_cuc"}
+        else:
+            rieng = dict(nt["theo_loai"].get(lh.tinh_chat_que(que).get("loai")) or {})
+        rieng = {k: v for k, v in rieng.items() if v}
         # Ý "Lục Xung biến Lục Hợp / ngược lại" KHÔNG nhắc ở đây: dòng "Thế chung của quẻ" (KT-TT5) đã nói, "Vì sao nói vậy"
         # có câu sách — nhắc thêm lần thứ ba trong khung này là lặp (RS-5).
         nt = {**{k: v for k, v in nt.items() if k != "theo_loai"}, **rieng}

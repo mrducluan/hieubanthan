@@ -23,7 +23,7 @@ from app.calc.kinhdich_vendor import KHAC, SINH
 from app.hoidap import chung, hieu_cau as hc_chung, mo_dau
 from app.kb import kinhdich_doi_song_kb as kb_ds, kinhdich_kb as kbq, kinhdich_tra_loi_kb as kb
 from app.kb import ten as _tn
-from app.kb.loi import L
+from app.kb.loi import L, cham
 
 # chủ đề nói về NGƯỜI (khi hoà điểm với chủ đề nói về VIỆC thì việc thắng, người thành vai)
 CHU_DE_NGUOI = ("con_cai", "gia_dinh", "ban_be", "tinh_cam", "hon_nhan", "hon_nhan_tt")
@@ -327,7 +327,7 @@ def _ly_do(chinh: str, que: dict, goi: dict, gn: dict, pt: dict | None, dt: dict
         # câu hỏi đời nay (review bản Anh 2026-12-26); nguyên văn quái từ vẫn ở "Lời kinh".
         from app.luangiai.kinhdich_doi_song import hieu_don_gian  # noqa: PLC0415
         ten_q = _tn.ten("que_ten", (kbq.que(c["que"]) or {}).get("ten", ""))
-        s = (hieu_don_gian(c["que"]) or loi_que_tu(c["que"]) or "").strip().rstrip(".")
+        s = (hieu_don_gian(c["que"]) or loi_que_tu(c["que"]) or "").strip().rstrip(".。")
         if s:
             s = s[0].lower() + s[1:]
             return (L("kd.tl.loi_que_vi", "lời quẻ {que} làm chủ ví ", que=ten_q) + s) if s.startswith(nhu) \
@@ -335,7 +335,7 @@ def _ly_do(chinh: str, que: dict, goi: dict, gn: dict, pt: dict | None, dt: dict
         return kb.xu_huong(tag).get("y") or ""
     lk = next((m for m in goi.get("muc", []) if m.get("loai") == "loi_kinh" and m.get("chu")), None)
     if lk and (lk.get("nom_na") or lk.get("y")):
-        s = (lk.get("nom_na") or lk.get("y") or "").strip().rstrip(".")
+        s = (lk.get("nom_na") or lk.get("y") or "").strip().rstrip(".。")
         s = s.split(L("kd.hdg_dau", "Hiểu đơn giản:"), 1)[-1].strip()
         s = s[0].lower() + s[1:]
         return (L("kd.tl.loi_vi", "lời hào làm chủ ví ") + s) if s.startswith(nhu) else (L("kd.tl.loi_chu", "lời hào làm chủ: ") + s)
@@ -375,19 +375,17 @@ def tra_loi(que: dict, pl: dict, goi: dict, gn: dict, muc: str, *, pt: dict | No
         kieu = "ket_qua"
     mau = kb.kieu_cau(kieu).get("cau_dau") or kb.kieu_cau("tong_quat").get("cau_dau") or {}
     cau_dau = (mau.get(n) or "").format(viec=hc["nhan_viec"], ly_do=ly_do, nen=xh.get("nen", ""),
-                                         nguoi_kia=(nk or {}).get("loi", "").rstrip("."))
+                                         nguoi_kia=(nk or {}).get("loi", "").rstrip(".。"))
     cau_dau = re.sub(r"\s+", " ", cau_dau).strip()
-    if cau_dau and cau_dau[-1] not in ".!?":
-        cau_dau += "."
+    cau_dau = cham(cau_dau)
     # Câu ngắn cho hộp "cốt lõi": cùng nghiêng nhưng KHÔNG lặp lý do (lý do đã ở câu kết luận ngay trên hộp)
     m_n = mau.get(n) or ""
     if "{ly_do}" in m_n:
-        cau_ngan = re.sub(r"\s*:\s*\{ly_do\}", "", m_n).replace("{ly_do}", "").format(viec=hc["nhan_viec"], nen=xh.get("nen", ""))
+        cau_ngan = re.sub(r"\s*[:：.。]\s*\{ly_do\}", "", m_n).replace("{ly_do}", "").format(viec=hc["nhan_viec"], nen=xh.get("nen", ""))
         cau_ngan = re.sub(r"\s+", " ", cau_ngan).strip()
     else:
         cau_ngan = kb.nghieng(n)["nhan"]
-    if cau_ngan and cau_ngan[-1] not in ".!?":
-        cau_ngan += "."
+    cau_ngan = cham(cau_ngan)
     go = can_go(que, pt, dt, gn, tag)
     return {"kieu": kieu, "vai": hc["vai"], "viec": hc["viec"], "nhan_viec": hc["nhan_viec"], "dung_than": dt,
             "tag": tag, "nguon_tag": nguon_tag, "nhan_tag": xh.get("nhan"), "nghieng": n, "nhan_nghieng": kb.nghieng(n)["nhan"],
