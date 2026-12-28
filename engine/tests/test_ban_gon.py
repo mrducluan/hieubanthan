@@ -199,10 +199,11 @@ def test_bang_trang_tuong_duong_cua_web_khop_slug_engine():
     from app.kb import slug_en, trang
     cum = {"thap_than": ("bat-tu/thap-than", "bazi/ten-gods", "bazi/ten-gods"), "nhat_chu": ("bat-tu/nhat-chu", "bazi/day-masters", "bazi/day-masters"),
            "sao": ("tu-vi/chinh-tinh", "zi-wei-dou-shu/stars", "ziwei/stars"), "cung": ("tu-vi/cung", "zi-wei-dou-shu/palaces", "ziwei/palaces")}
-    # Cột thứ tư (tiếng Hàn) có ở trang chủ, năm công cụ và cụm Bát tự.
+    # Cột thứ tư (tiếng Hàn) có ở trang chủ, sáu công cụ và cụm Bát tự.
     dung = {("/", "/en", "/zh-hant", "/ko"), ("/tu-vi", "/en/zi-wei-dou-shu", "/zh-hant/ziwei", "/ko/jamidusu"),
             ("/xem-ngay-tot", "/en/auspicious-dates", "/zh-hant/auspicious-dates", "/ko/auspicious-dates"), ("/bat-tu", "/en/bazi", "/zh-hant/bazi", "/ko/saju"),
-            ("/tarot", "/en/tarot", "/zh-hant/tarot", "/ko/tarot"), ("/thoi-gian-toi", "/en/year-ahead", "/zh-hant/year-ahead", "/ko/year-ahead")}
+            ("/tarot", "/en/tarot", "/zh-hant/tarot", "/ko/tarot"), ("/thoi-gian-toi", "/en/year-ahead", "/zh-hant/year-ahead", "/ko/year-ahead"),
+            ("/ky-mon", "/en/qi-men", "/zh-hant/qi-men", "/ko/gimundungap")}
     for loai, (v, e, z) in cum.items():
         han = loai in kho.cum("ko")
         k_ = "ko/saju/" + z.split("/")[1]

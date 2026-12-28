@@ -114,3 +114,31 @@ def test_thoi_gian_toi_va_tarot_sach_chu(nn):
             la_rut = [{"id": x, "nguoc": r.random() < 0.4} for x in r.sample(cac_la, len(tb["vi_tri"]))]
             goi("/v1/tarot/doc-bai", {"trai_bai": ma_tb, "la": la_rut, "ngay_xem": "2026-12-28", **({"cau_hoi": cau} if cau else {})})
     assert not loi, f"{len(loi)}\n" + "\n".join(f"{v} {k}" for k, v in list(loi.items())[:60])
+
+
+@pytest.mark.parametrize("nn", list(NOI))
+def test_ky_mon_sach_chu(nn):
+    """BA-4: Kỳ Môn — mọi bàn, mọi khung giờ, mọi việc ở ba bản không lẫn chữ Việt / Anh, và cùng mức với bản Việt."""
+    r, loi = random.Random(31), {}
+    ma = C.get("/v1/ky-mon/danh-muc", headers={"x-ngon-ngu": nn})
+    assert ma.status_code == 200
+    phuc = [("/v1/ky-mon/danh-muc", None)]
+    for _ in range(SO_LA * 6):
+        t = f"{r.randint(2025, 2028)}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}"
+        phuc += [("/v1/ky-mon/ban", {"thoi_diem": f"{t}T{r.randint(0, 23):02d}:30", "utc": 8.0, "huong_hop": ["Đông", "Tây Bắc"]}),
+                 ("/v1/ky-mon/ngay", {"ngay": t, "utc": 9.0})]
+    for duong, than in phuc:
+        goi = lambda n: C.post(duong, json=than, headers={"x-ngon-ngu": n}) if than else C.get(duong, headers={"x-ngon-ngu": n})
+        k, v = goi(nn), goi("vi")
+        assert k.status_code == v.status_code == 200, (duong, than, k.text[:300])
+        for e in loi_en(k.json(), than or {}) + _anh(k.json())[:8]:
+            loi.setdefault(re.sub(r"\[\d+\]", "[]", e), duong)
+        assert _muc(k.json()) == _muc(v.json()), (duong, than)
+    assert not loi, "\n".join(f"{v} {k}" for k, v in list(loi.items())[:40])
+
+
+def _muc(x):
+    """Dãy mọi mức trong phản hồi — ngôn ngữ chỉ đổi chữ, không đổi mức."""
+    if isinstance(x, dict):
+        return [e for k, v in x.items() for e in ([v] if k == "muc" else _muc(v))]
+    return [e for v in x for e in _muc(v)] if isinstance(x, list) else []

@@ -3,9 +3,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const BAN = [
-  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
-  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
+  { goc: "/zh-hant", trang: ["", "/ziwei", "/bazi", "/ziwei/stars", "/ziwei/stars/zi-wei", "/bazi/day-masters/jia-mu", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/zh-hans", trang: ["", "/ziwei", "/bazi", "/ziwei/palaces", "/ziwei/palaces/fu-qi", "/auspicious-dates", "/tarot", "/year-ahead", "/qi-men", "/about"], cc: ["/ziwei", "/bazi"], nu: "女" },
+  { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
 const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com/g;
@@ -164,4 +164,23 @@ test("link sang bản ngôn ngữ khác tải lại trang: khung đổi theo ng�
   await page.waitForURL((u) => u.pathname === "/en/numerology");
   await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
   await expect(page.getByTestId("chan-trang")).not.toContainText("무료");
+});
+
+test("BA-4: Kỳ Môn ở ba bản — chọn việc, chọn hướng, đổi khung giờ, lưới giờ × hướng đều là chữ của bản", async ({ page }) => {
+  test.setTimeout(180_000);
+  for (const d of ["/zh-hant/qi-men", "/zh-hans/qi-men", "/ko/gimundungap"]) {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(d);
+    const viec = page.getByTestId("km-chon-viec").locator("button");
+    await expect(viec.first()).toBeVisible();
+    expect(await viec.count(), d).toBeGreaterThanOrEqual(11);
+    for (const i of [0, 4]) await expect(async () => {   // bấm trước khi trang nạp xong mã thì mất cú bấm → bấm lại
+      await viec.nth(i).click();
+      await expect(viec.nth(i)).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+    }).toPass();
+    await expect(page.getByTestId("km-viec"), d).toBeVisible();
+    for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+    expect(await chuLa(page), d).toEqual([]);
+    expect(await tran(page), d).toBeLessThanOrEqual(0);
+  }
 });

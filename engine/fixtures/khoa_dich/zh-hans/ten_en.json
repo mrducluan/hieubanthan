@@ -1588,5 +1588,360 @@
     "en": "4b3f98f74f97e1"
    }
   }
+ },
+ "ky_mon": {
+  "cua": {
+   "Khai": {
+    "en": "003e0c417f57bf"
+   },
+   "Hưu": {
+    "en": "0e51abf9853d44"
+   },
+   "Sinh": {
+    "en": "fb041e18c14705"
+   },
+   "Thương": {
+    "en": "83473c544936e8"
+   },
+   "Đỗ": {
+    "en": "84e966997bb58e"
+   },
+   "Cảnh": {
+    "en": "dd131d28484b5d"
+   },
+   "Tử": {
+    "en": "5f5894fc8fb395"
+   },
+   "Kinh": {
+    "en": "fc089fd810144c"
+   }
+  },
+  "sao": {
+   "Thiên Bồng": {
+    "en": "fc85c80043ee18"
+   },
+   "Thiên Nhuế": {
+    "en": "301068cf6f5040"
+   },
+   "Thiên Xung": {
+    "en": "ffeed3b3016146"
+   },
+   "Thiên Phụ": {
+    "en": "7e18a8f356e7f6"
+   },
+   "Thiên Cầm": {
+    "en": "10d546d5d2a638"
+   },
+   "Thiên Tâm": {
+    "en": "a73ed37ec6c66f"
+   },
+   "Thiên Trụ": {
+    "en": "eefd7aae138534"
+   },
+   "Thiên Nhậm": {
+    "en": "f1b135236ce464"
+   },
+   "Thiên Anh": {
+    "en": "422bfc0fe02b50"
+   }
+  },
+  "than": {
+   "Trực Phù": {
+    "en": "1c22689c0d7b65"
+   },
+   "Đằng Xà": {
+    "en": "138126aa8f32e9"
+   },
+   "Thái Âm": {
+    "en": "53ef3d0f548e9f"
+   },
+   "Lục Hợp": {
+    "en": "2754cf6cc86c8c"
+   },
+   "Câu Trần": {
+    "en": "c0a46eddd360b0"
+   },
+   "Chu Tước": {
+    "en": "51c4088aeed186"
+   },
+   "Cửu Địa": {
+    "en": "6a7572928a88dc"
+   },
+   "Cửu Thiên": {
+    "en": "a73ccd7da62fd7"
+   },
+   "Bạch Hổ": {
+    "en": "4ab1be006c64bc"
+   },
+   "Huyền Vũ": {
+    "en": "b48fcbf01065da"
+   }
+  },
+  "tiet": {
+   "Đông chí": {
+    "en": "3bd70a8311128a"
+   },
+   "Tiểu hàn": {
+    "en": "c61d6c92bb25d3"
+   },
+   "Đại hàn": {
+    "en": "e8c0a4ba66b5af"
+   },
+   "Lập xuân": {
+    "en": "5bddd99732a9c2"
+   },
+   "Vũ thuỷ": {
+    "en": "4ee0f4800c2594"
+   },
+   "Kinh trập": {
+    "en": "e80d8e154abe74"
+   },
+   "Xuân phân": {
+    "en": "313346e1c917ec"
+   },
+   "Thanh minh": {
+    "en": "9ca6f86765e441"
+   },
+   "Cốc vũ": {
+    "en": "ddd3f8ad0f83c7"
+   },
+   "Lập hạ": {
+    "en": "aa1af838371164"
+   },
+   "Tiểu mãn": {
+    "en": "a96bbf18a18e1d"
+   },
+   "Mang chủng": {
+    "en": "bbf66c31e2264e"
+   },
+   "Hạ chí": {
+    "en": "d230e13e63b8a2"
+   },
+   "Tiểu thử": {
+    "en": "fb7c4c147c5924"
+   },
+   "Đại thử": {
+    "en": "aafcc2bb60f176"
+   },
+   "Lập thu": {
+    "en": "a968d55b33f3ba"
+   },
+   "Xử thử": {
+    "en": "b32ff92d6c2563"
+   },
+   "Bạch lộ": {
+    "en": "e16485fade6015"
+   },
+   "Thu phân": {
+    "en": "a31407c7dc0e9b"
+   },
+   "Hàn lộ": {
+    "en": "519479758f0d87"
+   },
+   "Sương giáng": {
+    "en": "3c09c02ccefe57"
+   },
+   "Lập đông": {
+    "en": "880bbc2a3b0761"
+   },
+   "Tiểu tuyết": {
+    "en": "082ba4a01232c8"
+   },
+   "Đại tuyết": {
+    "en": "6abbc110bc4e5a"
+   }
+  },
+  "giap": {
+   "Giáp Tý": {
+    "en": "c811ebf3fdb214"
+   },
+   "Ất Sửu": {
+    "en": "465e2d262dc341"
+   },
+   "Bính Dần": {
+    "en": "4bee7c79fddf70"
+   },
+   "Đinh Mão": {
+    "en": "e8d858e331b6cb"
+   },
+   "Mậu Thìn": {
+    "en": "5db1b18a96a96d"
+   },
+   "Kỷ Tỵ": {
+    "en": "eef705f32a34d9"
+   },
+   "Canh Ngọ": {
+    "en": "81045566a5846b"
+   },
+   "Tân Mùi": {
+    "en": "b68edd423cdcc3"
+   },
+   "Nhâm Thân": {
+    "en": "2a0a8e7e5950de"
+   },
+   "Quý Dậu": {
+    "en": "eece41aae70182"
+   },
+   "Giáp Tuất": {
+    "en": "6ced63deaf7223"
+   },
+   "Ất Hợi": {
+    "en": "ddcdda3a7f7441"
+   },
+   "Bính Tý": {
+    "en": "caab1888cf02ad"
+   },
+   "Đinh Sửu": {
+    "en": "65f41d818e75ca"
+   },
+   "Mậu Dần": {
+    "en": "e8ac545005bc99"
+   },
+   "Kỷ Mão": {
+    "en": "cc21f1ecf09e7c"
+   },
+   "Canh Thìn": {
+    "en": "b72357021a761a"
+   },
+   "Tân Tỵ": {
+    "en": "8e760670676c22"
+   },
+   "Nhâm Ngọ": {
+    "en": "7f00f30e35f64c"
+   },
+   "Quý Mùi": {
+    "en": "62e0c1ee197512"
+   },
+   "Giáp Thân": {
+    "en": "1c1f733b1bf230"
+   },
+   "Ất Dậu": {
+    "en": "7997704f43a3e5"
+   },
+   "Bính Tuất": {
+    "en": "88caeedb6c78da"
+   },
+   "Đinh Hợi": {
+    "en": "c67881b33dac16"
+   },
+   "Mậu Tý": {
+    "en": "6ac113c8cc07ea"
+   },
+   "Kỷ Sửu": {
+    "en": "72a94cd98bb21d"
+   },
+   "Canh Dần": {
+    "en": "3cd35a32f522fc"
+   },
+   "Tân Mão": {
+    "en": "c71d8698b85c79"
+   },
+   "Nhâm Thìn": {
+    "en": "c86a37612e35af"
+   },
+   "Quý Tỵ": {
+    "en": "06420891080242"
+   },
+   "Giáp Ngọ": {
+    "en": "e41262272a7034"
+   },
+   "Ất Mùi": {
+    "en": "9269b1a692674d"
+   },
+   "Bính Thân": {
+    "en": "c6e1761296d830"
+   },
+   "Đinh Dậu": {
+    "en": "0ff0303aad4a9e"
+   },
+   "Mậu Tuất": {
+    "en": "507ce728268303"
+   },
+   "Kỷ Hợi": {
+    "en": "1add2fce254882"
+   },
+   "Canh Tý": {
+    "en": "6cd28fc66f6d64"
+   },
+   "Tân Sửu": {
+    "en": "803d3249c88cda"
+   },
+   "Nhâm Dần": {
+    "en": "5246770cbdde52"
+   },
+   "Quý Mão": {
+    "en": "f0ab1a5fcd91f9"
+   },
+   "Giáp Thìn": {
+    "en": "4f817a92e775a3"
+   },
+   "Ất Tỵ": {
+    "en": "1953c8bb94d7c6"
+   },
+   "Bính Ngọ": {
+    "en": "24ef504b7570bf"
+   },
+   "Đinh Mùi": {
+    "en": "73d6f124c99efa"
+   },
+   "Mậu Thân": {
+    "en": "6debec21b73730"
+   },
+   "Kỷ Dậu": {
+    "en": "3199943031deab"
+   },
+   "Canh Tuất": {
+    "en": "26eb4c334c28cc"
+   },
+   "Tân Hợi": {
+    "en": "6f9b3d6532054c"
+   },
+   "Nhâm Tý": {
+    "en": "6ebe4bcbe1698f"
+   },
+   "Quý Sửu": {
+    "en": "29a91a1ca8218a"
+   },
+   "Giáp Dần": {
+    "en": "729a3eb3341e76"
+   },
+   "Ất Mão": {
+    "en": "03aceccd662790"
+   },
+   "Bính Thìn": {
+    "en": "0d9756e55872ce"
+   },
+   "Đinh Tỵ": {
+    "en": "d196c705be43f1"
+   },
+   "Mậu Ngọ": {
+    "en": "2eb7ad891b6505"
+   },
+   "Kỷ Mùi": {
+    "en": "844899ef460214"
+   },
+   "Canh Thân": {
+    "en": "f8241e019df3c7"
+   },
+   "Tân Dậu": {
+    "en": "03802e2a0d7a5f"
+   },
+   "Nhâm Tuất": {
+    "en": "e9c13485dfb451"
+   },
+   "Quý Hợi": {
+    "en": "20cf9c70c51183"
+   }
+  },
+  "phuong": {
+   "Giữa": {
+    "en": "d9460674b864a6"
+   }
+  },
+  "quai": {
+   "Trung": {
+    "en": "d9460674b864a6"
+   }
+  }
  }
 }

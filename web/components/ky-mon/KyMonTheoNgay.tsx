@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { conToi, type NgayKM, type ViecKM } from "@/lib/ky-mon";
 import { LichGio } from "@/components/ky-mon/LichGio";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { useChuKm } from "./chu";
 import { tenTheo } from "@/lib/ten-hien";
 import { nhanMuiGio, muiGioMay, utcMay, UTC_VN } from "@/lib/mui-gio-may";
 
@@ -35,7 +35,7 @@ export function KyMonTheoNgay({ ngay, nhan }: { ngay: string; nhan: string }) {
   const [hong, setHong] = useState(false);
   const [lan, setLan] = useState(0);              // bấm "Thử lại" → tăng để gọi lại engine
   const { ngonNgu } = useNgonNgu();
-  const t = chuKm(ngonNgu === "en");
+  const t = useChuKm();
   const duong = useDuong();
   // KM-TZ: giờ theo múi giờ máy người xem vào ngày đã chọn (trước cố định giờ Việt Nam). Máy chủ không biết → lượt đầu
   // của trình duyệt mới gọi engine, nên không lệch hydrate.
@@ -109,7 +109,7 @@ export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo, khongLink = fals
   const khoa = huongCat.join("|");
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const t = chuKm(en);
+  const t = useChuKm();
   const duong = useDuong();
   useEffect(() => {
     let song = true;
@@ -126,7 +126,7 @@ export function KyMonHuongHop({ huongCat, tieuDe, ghiChu, maDo, khongLink = fals
       <p className="text-fg">{tieuDe ?? t.hh_tieu_de}</p>
       {con.length > 0 ? (
         <ul className="mt-2 space-y-1">
-          {con.slice(0, 4).map((g) => <li key={g.luc}>{t.hn_gio(ten("chi", g.chi))} <span className="text-fg-faint">({g.khung})</span>: {t.hn_huong(g.hop_menh!.map((p) => ten("huong", p)).join(", "))}</li>)}
+          {con.slice(0, 4).map((g) => <li key={g.luc}>{t.hn_gio(ten("chi", g.chi))} <span className="text-fg-faint">({g.khung})</span>: {t.hn_huong(g.hop_menh!.map((p) => ten("huong", p)).join(t.ke))}</li>)}
         </ul>
       ) : <p className="mt-2 text-fg-muted">{t.hh_trong}</p>}
       <p className="mt-2 text-xs text-fg-faint">{ghiChu ?? t.hh_ghi_chu} {t.hh_nhip}{" "}

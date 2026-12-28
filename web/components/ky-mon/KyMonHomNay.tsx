@@ -7,7 +7,7 @@ import Link from "@/components/khung/Lien";
 import { MucGap } from "@/components/khung/MucGap";
 import { conToi, type NgayKM } from "@/lib/ky-mon";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { useChuKm } from "./chu";
 import { tenTheo } from "@/lib/ten-hien";
 import { utcMay } from "@/lib/mui-gio-may";
 
@@ -21,7 +21,7 @@ export function KyMonHomNay({ ngay }: { ngay: string }) {
   const [gio, setGio] = useState(0);
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const t = chuKm(en);
+  const t = useChuKm();
   const duong = useDuong();
   useEffect(() => {
     const d = new Date();
@@ -36,7 +36,7 @@ export function KyMonHomNay({ ngay }: { ngay: string }) {
   const con = khungConLai(n, gio);
   const dau = con[0];
   const ten = tenTheo(n.ten_hien, en);
-  const ds = (xs: string[]) => xs.map((p) => ten("huong", p)).join(", ");
+  const ds = (xs: string[]) => xs.map((p) => ten("huong", p)).join(t.ke);
   const tom = dau ? t.hn_tom(ten("chi", dau.chi), dau.khung, ds(dau.huong_thuan)) : t.hn_tom_khong;
   return (
     <MucGap id="ky-mon" ma="ky_mon" testId="ky-mon-hom-nay" tieuDe={t.hn_tieu_de} tomTat={tom} phu={t.hn_phu}>

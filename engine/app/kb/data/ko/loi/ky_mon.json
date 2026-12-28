@@ -1,0 +1,12 @@
+{
+ "_trang_thai": "bien_tap",
+ "ky_mon.nguon": "옛 기문둔갑 책(연파조수가, 둔갑부응경, 기문둔갑통종)",
+ "ky_mon.can_cu_cua": "{cua} {cua_han}, 오행 {hanh} · 별 {sao} {sao_han} · 신 {than} {than_han}",
+ "ky_mon.can_cu_cua_gon": "{cua}({hanh}) · {sao} · {than}",
+ "ky_mon.can_cu_can": "천반 {tren}{kem} · 지반 {duoi}",
+ "ky_mon.can_cu_kem": " + {can}",
+ "ky_mon.can_cu_ten_khac": "음둔일 때 이 신을 {ten}라고 부르는 책도 있어요.",
+ "ky_mon.phep_tri_nhuan": "치윤법은 옛 책의 설명대로 계산했고, 다른 판과 맞춰 보는 확인은 아직 하지 못했어요.",
+ "ky_mon.can_kinh_do": "진태양시로 보려면 지금 있는 곳의 경도가 필요해요.",
+ "ky_mon.khung_gon": "{a}~{b}시"
+}

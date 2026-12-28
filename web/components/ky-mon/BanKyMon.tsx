@@ -13,10 +13,11 @@ import { cn } from "@/lib/utils";
 import { LUOI_BAC_TREN, type BanKM, type DanhMucKM, type GioLapKM, type GioTyKM, type HuongKM, type MucKM, type NgayKM, type PhepKM, type ViecKM } from "@/lib/ky-mon";
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { D } from "@/components/khung/cau";
+import { useChuKm } from "./chu";
 import { gopTenHien, tenTheo, type DocTen } from "@/lib/ten-hien";
 import { dinhNgay } from "@/lib/dinh-dang";
-import { datBanHien, docCheDo, docGioLap, ghiCheDo, ghiGioLap, kinhDoMay, muiGioMay, nhanMuiGio, utcMay, UTC_VN, type CheDoGio } from "@/lib/mui-gio-may";
+import { datBanHien, docCheDo, docGioLap, ghiCheDo, ghiGioLap, kinhDoMay, muiGioMay, nhanMuiGio, utcMay, type CheDoGio } from "@/lib/mui-gio-may";
 
 const MAU: Record<MucKM, { o: string; cham: string; chu: string }> = {
   thuan: { o: "the-tot", cham: "bg-[rgb(var(--tot))] ring-2 ring-jade/30", chu: "font-semibold text-[rgb(var(--tot-chu))]" },
@@ -38,7 +39,7 @@ const ngayCua = (thoiDiem: string) => thoiDiem.slice(0, 10);
 const khungCua = (thoiDiem: string) => { const h = Number(thoiDiem.slice(11, 13)); return String(h === 0 || h % 2 ? h : h - 1).padStart(2, "0"); };
 const docNgayVi = (iso: string) => { const [y, m, d] = iso.split("-"); return `${Number(d)}/${Number(m)}/${y}`; };
 /** Ngày hiển thị: bản Việt giữ d/m/yyyy như cũ; bản Anh qua Intl ("June 10, 2026"). */
-const docNgayTheo = (en: boolean) => (iso: string) => (en ? dinhNgay(iso, "en", "dai") : docNgayVi(iso));
+const docNgayTheo = (en: boolean, ma: string) => (iso: string) => (en ? dinhNgay(iso, ma, "dai") : docNgayVi(iso));
 
 export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: NgayKM; viec: DanhMucKM["viec"] }) {
   const [ban, setBan] = useState(banDau);
@@ -52,10 +53,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const [dangTai, setDangTai] = useState(false);
   const [loi, setLoi] = useState(false);
   const luot = useRef(0);
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ma, ban: banPhu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const t = chuKm(en);
-  const docNgay = docNgayTheo(en);
+  const t = useChuKm();
+  const docNgay = docNgayTheo(en, banPhu ? ma : "en");
+  // Giờ của bàn máy chủ dựng: Việt Nam; ba bản Hàn / Hoa: giờ nơi người đọc sống (sổ `gio_lich` của engine).
+  const utcNha = banDau.tuy_chon.utc;
+  const noiMay = () => (banPhu ? null : muiGioMay());   // tên nơi của máy là chữ Latin → ba bản kia chỉ ghi UTC±
 
   // KM-TZ: "may" = theo múi giờ máy người xem (mặc định), "vn" = theo giờ Việt Nam. Chưa gắn vào trang → null (bàn máy chủ).
   const [cheDo, setCheDo] = useState<CheDoGio | null>(null);
@@ -82,7 +86,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
     // KM-LUOI: bấm một ô ở bảng hướng × giờ (cuối trang) → đưa phần đọc kỹ hướng ấy vào tầm mắt.
     if (o.chonPhuong) requestAnimationFrame(() => document.querySelector('[data-testid="km-chi-tiet"]')?.scrollIntoView({ block: "center", behavior: "smooth" }));
     // Trả lời nhanh + bảng tám hướng theo giờ ĐỒNG HỒ (bàn theo giờ mặt trời chỉ vẽ ở la bàn, có dòng ghi rõ).
-    if (o.hien && !b.gio_mat_troi) datBanHien({ ban: b, utc: t.utc, iana: t.utc === UTC_VN ? null : muiGioMay() });
+    if (o.hien && !b.gio_mat_troi) datBanHien({ ban: b, utc: t.utc, iana: t.utc === utcNha ? null : noiMay() });
   }, [tc, chonViec, cheDo]);
 
   // KM-TZ — máy người xem ở múi giờ khác Việt Nam → lập lại bàn "bây giờ" theo giờ nơi họ đang ở, và báo cho Trả lời nhanh +
@@ -90,13 +94,13 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   useEffect(() => {
     const u = utcMay();
     const c = docCheDo();
-    setUtcMayNay(u); setIana(muiGioMay()); setCheDo(c);
+    setUtcMayNay(u); setIana(noiMay()); setCheDo(c);
     if (c === "may" && u !== null && u !== banDau.tuy_chon.utc) {
       const moi = { phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: u };
       setTc(moi);
       void tai({ tc: moi, hien: true }).then(() => { if (docGioLap() === "mat_troi") void batMatTroi(moi); });
     } else if (docGioLap() === "mat_troi") {
-      void batMatTroi({ phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: c === "vn" ? UTC_VN : (u ?? UTC_VN) });
+      void batMatTroi({ phep: banDau.tuy_chon.phep, gio_ty: banDau.tuy_chon.gio_ty, utc: c === "vn" ? utcNha : (u ?? utcNha) });
     }
     return () => datBanHien(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy một lần lúc gắn vào trang
@@ -126,12 +130,12 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
   const doiCheDo = (c: CheDoGio) => {
     if (utcMayNay === null) return;
     ghiCheDo(c); setCheDo(c);
-    const moi = { ...tc, utc: c === "vn" ? UTC_VN : utcMayNay };   // giữ chế độ giờ mặt trời (kinh độ không đổi)
+    const moi = { ...tc, utc: c === "vn" ? utcNha : utcMayNay };   // giữ chế độ giờ mặt trời (kinh độ không đổi)
     setTc(moi);
     ghi("chart_interacted", { mo_dun: "kymon", kind: "doi_mui_gio", muc: c });
     void tai({ tc: moi, hien: true });
   };
-  const khacVN = utcMayNay !== null && utcMayNay !== UTC_VN;
+  const khacVN = utcMayNay !== null && utcMayNay !== utcNha;
 
   const d = ban.doc;
   const ten = tenTheo(gopTenHien(ban.ten_hien, ngay.ten_hien), en);
@@ -203,7 +207,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
             </label>
           </div>
           <p className="mb-2 text-sm text-fg-muted" data-testid="km-gio">
-            {t.gio} <span className="text-fg">{ten("chi", d.gio.chi)}</span> ({d.gio.khung}) {t.ngay} {docNgay(ngayCua(tdBan))} ·{" "}
+            {t.gio} <span className="text-fg">{t.ten_gio(ten("chi", d.gio.chi))}</span> ({d.gio.khung}) {t.ngay} {docNgay(ngayCua(tdBan))} ·{" "}
             <span className={MAU[d.gio.muc].chu}>{d.gio.muc_nhan}</span>
           </p>
           {ban.gio_mat_troi && (
@@ -331,7 +335,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                       <li key={c.ma}>
                         <p className="text-fg">{c.ten_co}</p>
                         <p className="mt-0.5 text-xs text-fg-faint"><ChuHan>{c.sach.han}</ChuHan>{c.sach.am ? ` (${c.sach.am})` : ""} — {c.sach.y}</p>
-                        {c.hom_nay && <p className="mt-1">{t.ngay_nay}{c.linh_vuc_ten ? ` (${c.linh_vuc_ten.toLowerCase()})` : ""}: {c.hom_nay}</p>}
+                        {c.hom_nay && <p className="mt-1">{t.ngay_nay}{c.linh_vuc_ten ? D(" ({0}): ", c.linh_vuc_ten.toLowerCase()) : D(": ")}{c.hom_nay}</p>}
                       </li>
                     ))}
                     {d.viec.nguyen_tac && (
@@ -360,7 +364,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
               <summary className="cursor-pointer leading-relaxed text-fg"><span aria-hidden>◌ </span>{d.khong_vong.loi}</summary>
               <p className="mt-2 leading-relaxed text-fg-muted">{d.khong_vong.nen}</p>
               <p className="mt-2 text-xs text-fg-faint">{d.khong_vong.can_cu}</p>
-              {d.khong_vong.sach && <p className="mt-1 text-xs text-fg-faint" lang={en ? undefined : "vi"}>{d.khong_vong.sach}</p>}
+              {d.khong_vong.sach && <p className="mt-1 text-xs text-fg-faint" lang={ngonNgu === "vi" ? "vi" : undefined}>{d.khong_vong.sach}</p>}
             </details>
           )}
 
@@ -380,9 +384,9 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                 <button type="button" aria-current={dang ? "time" : undefined} data-muc={g.muc}
                   onClick={() => { ghi("chart_interacted", { mo_dun: "kymon", kind: "chon_gio", muc: g.muc }); void tai({ thoiDiem: `${ngay.ngay}T${g.luc}` }); }}
                   className={cn("w-full rounded-xl border p-2.5 text-left text-sm transition", MAU[g.muc].o, dang && "ring-2 ring-gold")}>
-                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{ten("chi", g.chi).replace(/ \(.*\)$/, "")}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className="text-fg">{t.ten_gio(ten("chi", g.chi).replace(/ \(.*\)$/, ""))}</span><span className="text-xs text-fg-faint">{g.khung}{g.khung_dong_ho && <span className="block text-[0.7rem]" data-testid="km-khung-dong-ho">{t.mt_khung_dh(g.khung_dong_ho)}</span>}</span></span>
                   <span className={cn("mt-1 block text-xs leading-snug", MAU[g.muc].chu)}>
-                    {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(", ") : g.luu_y[0] ?? g.muc_nhan}
+                    {g.viec ? `${ten("huong", g.viec.phuong)} · ${t.cua_ngan(g.viec.cua)}` : g.huong_thuan.length ? g.huong_thuan.map((p) => ten("huong", p)).join(t.ke) : g.luu_y[0] ?? g.muc_nhan}
                   </span>
                 </button>
               </li>
@@ -436,7 +440,8 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
 function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
   h: HuongKM; cauKet?: string; viec?: DanhMucKM["viec"]; chonViec?: ViecKM | null; doiViec?: (v: ViecKM) => void; en: boolean; ten: DocTen;
 }) {
-  const t = chuKm(en);
+  const { ngonNgu } = useNgonNgu();
+  const t = useChuKm();
   // RS-5 PR 3: engine đã tính sẵn các việc hợp cửa của hướng (`hop_viec`; hướng nên đi chậm → rỗng) — trước đây không hiện.
   const hop = (viec ?? []).filter((v) => h.hop_viec.includes(v.ma));
   return (
@@ -484,7 +489,7 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
       {h.cach.map((c) => (
         <div key={c.ma} className={cn("mt-3 rounded-xl border p-3 text-sm", c.loai === "cat" ? "the-tot" : "the-chuy")}>
           <p className={cn("font-semibold", c.loai === "cat" ? "text-[rgb(var(--tot-chu))]" : "text-[rgb(var(--chuy-chu))]")}>
-            {c.loai === "cat" ? t.diem_sang : t.nen_de_y}: <span className="text-fg">{c.ten}</span>
+            {c.loai === "cat" ? t.diem_sang : t.nen_de_y}{D(": ")}<span className="text-fg">{c.ten}</span>
           </p>
           <p className="mt-1 leading-relaxed text-fg-muted">{c.loi} {c.nen}</p>
         </div>
@@ -497,10 +502,10 @@ function ChiTietHuong({ h, cauKet, viec, chonViec, doiViec, en, ten }: {
         <summary className="cursor-pointer text-fg-muted">{t.vi_sao}</summary>
         <ul className="mt-2 space-y-1.5 text-fg-muted">
           {h.can_cu.map((c) => <li key={c}>{c}</li>)}
-          {h.cach.map((c) => <li key={c.ma}>{c.ten}{c.han ? ` (${c.han})` : ""}: {c.dieu_kien}</li>)}
-          {[h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].filter(Boolean).map((s) => <li key={s as string} lang={en ? undefined : "vi"}>{s}</li>)}
+          {h.cach.map((c) => <li key={c.ma}>{c.ten}{c.han && c.han !== c.ten ? ` (${c.han})` : ""}{D(": ")}{c.dieu_kien}</li>)}
+          {[h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].filter(Boolean).map((s) => <li key={s as string} lang={ngonNgu === "vi" ? "vi" : undefined}>{s}</li>)}
         </ul>
-        {cauKet && /nguyên văn «|word for word/.test([h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].join(" ")) && (
+        {cauKet && [h.cua.sach, h.sao.sach, h.than.sach, ...h.cach.map((c) => c.sach)].join(" ").includes(t.nguyen_van_dau) && (
           <p className="mt-2 text-xs leading-relaxed text-fg-faint" data-testid="km-cau-ket-huong">{cauKet}</p>
         )}
       </details>

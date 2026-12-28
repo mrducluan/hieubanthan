@@ -30,7 +30,7 @@ _NOI = ["my-kuala_lumpur", "sg-singapore", "cn-shanghai", "hk-hong_kong", "mo-ma
 _WEB = [("app/zh-hant", "app/zh-hans"), ("lib/ban/zh-hant.ts", "lib/ban/zh-hans.ts"), ("lib/zh/goc.ts", "lib/zh-hans/goc.ts"),
         ("lib/zh/engine.ts", "lib/zh-hans/engine.ts"), ("app/sitemap-zh-hant.xml/route.ts", "app/sitemap-zh-hans.xml/route.ts")]
 _MA = [("zh-hant", "zh-hans"), ("zh-Hant", "zh-Hans"), ("zh_TW", "zh_SG"), ("ZH_HANT", "ZH_HANS"), ("ZhHant", "ZhHans"), ("@/lib/ban/zh-hant", "@/lib/ban/zh-hans"),
-       ("lich-zh-hant", "lich-zh-hans"), ("Asia/Taipei", "Asia/Singapore"), ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ('ma: "zh"', 'ma: "hans"'), ("phồn thể", "giản thể"),
+       ("lich-zh-hant", "lich-zh-hans"), ("km-zh-hant", "km-zh-hans"), ("Asia/Taipei", "Asia/Singapore"), ("@/lib/zh/goc", "@/lib/zh-hans/goc"), ("@/lib/zh/engine", "@/lib/zh-hans/engine"), ('dang="zh"', 'dang="hans"'), ('ma: "zh"', 'ma: "hans"'), ("phồn thể", "giản thể"),
        ("PingFang TC", "PingFang SC"), ("Noto Sans TC", "Noto Sans SC"), ("Microsoft JhengHei", "Microsoft YaHei"), ("Heiti TC", "Heiti SC"),
        ("Noto Serif TC", "Noto Serif SC"), ("Songti TC", "Songti SC"), ("Source Han Serif TC", "Source Han Serif SC")]
 
@@ -113,7 +113,7 @@ def sinh() -> dict[Path, str]:
     for p in sorted((PHU / "zh-hant").rglob("*.json")):
         m = _json(json.loads(p.read_text(encoding="utf-8")), ky_thuat=_KY_THUAT - {"nguon"})        # ở bản phủ, `nguon` là câu người đọc thấy
         ra[PHU / "zh-hans" / p.relative_to(PHU / "zh-hant")] = json.dumps(m, ensure_ascii=False, indent=1) + "\n"
-    for t in ("zh-hant", "lich-zh-hant"):
+    for t in ("zh-hant", "lich-zh-hant", "km-zh-hant"):
         p = WEB / "lib/ban/phu" / f"{t}.json"
         ra[p.with_name(t.replace("hant", "hans") + ".json")] = json.dumps(_json(json.loads(p.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1) + "\n"
     for a, b in _WEB:

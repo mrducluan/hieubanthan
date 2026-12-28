@@ -25,6 +25,9 @@ NGUON = Path(__file__).resolve().parent.parent / "fixtures" / "nguon"
 NGAY = "2026-11-18"
 MA = "ky_mon_co_kim_do_thu"
 QUYEN = range(703, 715)
+# Chữ bản gõ chép nhầm, căn cứ nội tại (cùng khuôn DINH_CHINH của nap_co_kim_do_thu): (tên thiên, bản gõ, đúng, căn cứ).
+DINH_CHINH = (("奇門遁甲 · 釋飛烏跌穴", "飛烏跌穴", "飛鳥跌穴",
+               "Cùng sách, quyển 703–705 chép «丙加甲兮鳥跌穴», «名飛鳥跌穴»; Độn Giáp Diễn Nghĩa cũng chép 飛鳥跌穴. Chưa so bản chụp 1725."),)
 TONG_LUAN = (745, ("奇門遁甲總敘", "奇門布局法"))   # 《圖書編》 (Chương Hoàng, Minh) chép ở phần 總論
 
 
@@ -46,6 +49,17 @@ def _quyen(render: Path, q: int) -> tuple[str, list[tuple[str, str]]]:
     return ml, ra
 
 
+def ap_dinh_chinh(thien: list[dict]) -> list[dict]:
+    ra = []
+    for ten, cu, moi, can_cu in DINH_CHINH:
+        t = next(x for x in thien if x["ten"] == ten)
+        if cu not in t["van"]:
+            raise ValueError(f"{ten}: không còn «{cu}» (bản gõ đã đổi?)")
+        t["van"] = t["van"].replace(cu, moi)
+        ra.append({"thien": t["so"], "ban_go": cu, "dung": moi, "can_cu": can_cu})
+    return ra
+
+
 def nap(render: Path) -> dict:
     thien, muc_luc = [], {}
     for q in QUYEN:
@@ -53,6 +67,7 @@ def nap(render: Path) -> dict:
         muc_luc[str(q)] = ml
         for ten, van in ds:
             thien.append({"so": len(thien) + 1, "quyen": q, "ten": ten, "van": van})
+    dinh_chinh = ap_dinh_chinh(thien)
     q, ten_muc = TONG_LUAN
     for cap, t, van in doc_quyen((render / f"{q}.html").read_text("utf-8")):
         if t in ten_muc and van:
@@ -63,7 +78,7 @@ def nap(render: Path) -> dict:
             "ban": f"Wikisource tiếng Trung, trang {GOC}/第{QUYEN[0]}卷 … 第{QUYEN[-1]}卷 (gõ lại từ bản chụp in đồng 1725, lấy {NGAY} "
                    "qua action=render) — CHƯA đối chiếu bản chụp; đã BỎ chấm câu thời nay của Wikisource (CC BY-SA, không phải "
                    "của sách), chú nhỏ đặt trong 〔…〕, hình thay bằng 〔圖〕 (chữ trong hình bàn không có)",
-            "can_doi_chieu": True, "source_id": MA, "school_id": "ky_mon", "muc_luc": muc_luc, "thien": thien}
+            "can_doi_chieu": True, "source_id": MA, "school_id": "ky_mon", "muc_luc": muc_luc, "dinh_chinh": dinh_chinh, "thien": thien}
 
 
 if __name__ == "__main__":

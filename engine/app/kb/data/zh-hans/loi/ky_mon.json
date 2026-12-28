@@ -1,0 +1,12 @@
+{
+ "_trang_thai": "bien_tap",
+ "ky_mon.nguon": "《烟波钓叟歌》《遁甲符应经》《奇门遁甲统宗》等古书",
+ "ky_mon.can_cu_cua": "门：{cua}，五行属{hanh}；星：{sao}；神：{than}（古书写作{cua_han}、{sao_han}、{than_han}）",
+ "ky_mon.can_cu_cua_gon": "门：{cua}（{hanh}）· 星：{sao} · 神：{than}",
+ "ky_mon.can_cu_can": "天盘{tren}{kem}，地盘{duoi}",
+ "ky_mon.can_cu_kem": "（带{can}）",
+ "ky_mon.can_cu_ten_khac": "有些书在阴遁时把这个神叫作{ten}。",
+ "ky_mon.phep_tri_nhuan": "置闰法依古书所述的方法排定，我们还没能拿别处的盘来核对。",
+ "ky_mon.can_kinh_do": "用真太阳时排盘，需要你所在地的经度。",
+ "ky_mon.khung_gon": "{a}–{b}点"
+}

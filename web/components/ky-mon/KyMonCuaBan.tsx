@@ -7,7 +7,7 @@ import Link from "@/components/khung/Lien";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { KyMonHuongHop } from "./KyMonTheoNgay";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { useChuKm } from "./chu";
 import { tenTheo } from "@/lib/ten-hien";
 
 export function KyMonCuaBan() {
@@ -15,7 +15,7 @@ export function KyMonCuaBan() {
   const [huong, setHuong] = useState<string[] | null>(null);
   const { ngonNgu } = useNgonNgu();
   const en = ngonNgu === "en";
-  const t = chuKm(en);
+  const t = useChuKm();
   const duong = useDuong();
   const gt = hs?.gioi_tinh === "nam" || hs?.gioi_tinh === "nu" ? hs.gioi_tinh : null;
   const ngay = hs ? ngaySinhIso(hs) : null;
@@ -39,7 +39,7 @@ export function KyMonCuaBan() {
   }
   if (!huong) return null;
   return (
-    <KyMonHuongHop huongCat={huong} khongLink tieuDe={t.cb_tieu_de(huong.map((p) => tenTheo(null, en)("huong", p)).join(", "))}
+    <KyMonHuongHop huongCat={huong} khongLink tieuDe={t.cb_tieu_de(huong.map((p) => tenTheo(null, en)("huong", p)).join(t.ke))}
       ghiChu={t.cb_ghi_chu} />
   );
 }

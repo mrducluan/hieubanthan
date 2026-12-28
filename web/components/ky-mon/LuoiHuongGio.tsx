@@ -4,7 +4,7 @@
 // engine đã chấm cho từng (giờ, hướng) ở `/v1/ky-mon/ngay` (`huong_muc`, `huong_ngay`); không tự tính, không điểm số.
 import { cn } from "@/lib/utils";
 import type { MucKM, NgayKM } from "@/lib/ky-mon";
-import { chuKm } from "@/lib/chu/ky-mon";
+import { useChuKm } from "./chu";
 
 const O: Record<MucKM, string> = {
   thuan: "the-tot text-[rgb(var(--tot-chu))]",
@@ -18,7 +18,7 @@ export function LuoiHuongGio({ ngay, tieuDe, en, ten, dangXem, onChon }: {
   dangXem: { khung: string | null; phuong: string | null };
   onChon: (luc: string, phuong: string, muc: MucKM) => void;
 }) {
-  const t = chuKm(en);
+  const t = useChuKm();
   const dau = ngay.gio[0]?.huong_muc;
   if (!dau) return null;                           // engine cũ chưa có trường → không vẽ
   const soGio = new Map((ngay.huong_ngay ?? []).map((h) => [h.phuong, h.gio_thuan.length]));
@@ -44,7 +44,7 @@ export function LuoiHuongGio({ ngay, tieuDe, en, ten, dangXem, onChon }: {
               return (
                 <tr key={g.luc} data-dang={dongDang ? "1" : undefined}>
                   <th scope="row" className={cn("whitespace-nowrap text-left font-normal", dongDang ? "font-semibold text-gold" : "text-fg-muted")}>
-                    {ten("chi", g.chi).replace(/ \(.*\)$/, "")} <span className="text-[0.65rem] text-fg-faint">{Number(g.khung.slice(0, 2))}h</span>
+                    {t.ten_gio(ten("chi", g.chi).replace(/ \(.*\)$/, ""))} <span className="text-[0.65rem] text-fg-faint">{t.gio_ngan(Number(g.khung.slice(0, 2)))}</span>
                   </th>
                   {(g.huong_muc ?? []).map((h) => {
                     const dang = dongDang && dangXem.phuong === h.phuong;
