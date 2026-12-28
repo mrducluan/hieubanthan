@@ -118,13 +118,12 @@ def han_nam(hn: dict) -> dict:
         m = kb.get(x.get("ma")) or {}
         x["ten"], x["nghia"] = m.get("ten", x["ten"]), m.get("nghia", x.get("nghia"))
     cc = can_chi(hn["can_chi"])
-    m = re.search(r"khoảng 4/2/(\d+)\); Tết Việt năm .+? là (\d+)/(\d+)/(\d+)\.", hn.get("moc", ""))
+    m = re.search(r"khoảng 4/2/(\d{4})\); Tết Việt năm [^.]{1,40} là (\d{1,2})/(\d{1,2})/(\d{4})\.", hn.get("moc", ""))
     if m:
+        nam, d, mo, y = (int(x) for x in m.groups())
         if ngon_ngu.gio_lich() != CALENDAR_MERIDIAN_TZ:        # người đọc theo âm lịch Hoa / Hàn: Tết của họ có năm lệch Tết Việt một ngày
-            d, mo, y = lunar.lunar_to_solar(1, 1, int(m.group(4)), 0, ngon_ngu.gio_lich())
-            m = re.match(r"(\d+) (\d+) (\d+) (\d+)", f"{m.group(1)} {d} {mo} {y}")
-        hn["moc"] = L("pt.han_nam.moc", hn["moc"], nam=m.group(1), can_chi=cc, d=m.group(2), mo=m.group(3), y=m.group(4),
-                      ngay=ngay(int(m.group(4)), int(m.group(3)), int(m.group(2))))
+            d, mo, y = lunar.lunar_to_solar(1, 1, y, 0, ngon_ngu.gio_lich())
+        hn["moc"] = L("pt.han_nam.moc", hn["moc"], nam=nam, can_chi=cc, d=d, mo=mo, y=y, ngay=ngay(y, mo, d))
     hn["can_chi"] = cc
     return hn
 

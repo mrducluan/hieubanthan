@@ -6,6 +6,8 @@ import re
 
 import pytest
 
+from app import ngon_ngu
+
 from tests._dau_ra import loi_en
 from tests.test_ba_ban_dau_ra import C, NOI, SO_LA, _anh, _muc
 
@@ -80,3 +82,13 @@ def test_moi_route_sach_chu_va_cung_muc(nn):
             loi.setdefault("KHÁC MỨC với bản Việt", ten)
     assert not hong, hong
     assert not loi, f"{len(loi)}\n" + "\n".join(f"{v} {k}" for k, v in list(loi.items())[:80])
+
+
+def test_can_chi_viet_lien_va_tet_theo_lich_nguoi_doc():
+    """Chữ Hán / Hàn viết can chi liền nhau ("丁未", "정미"); mốc năm nêu Tết theo âm lịch của người đọc (Seollal 7/2/2027)."""
+    from app.luangiai import phongthuy_hien, tuoi_dan_gian
+    goc = tuoi_dan_gian.han_nam_luan(2027)
+    for nn, cc, tet in (("ko", "정미", "2027년 2월 7일"), ("zh-hant", "丁未", "2027年2月6日")):
+        with ngon_ngu.dung(nn):
+            moc = phongthuy_hien.han_nam(goc)["moc"]
+        assert cc in moc and tet in moc, moc

@@ -78,10 +78,10 @@ def ds(muc: str, ten_vi: list[str]) -> list[str]:
 
 
 def can_chi(s: str | None) -> str | None:
-    """"Canh Tý" → "Geng Zi" (mỗi chữ là can hoặc chi)."""
+    """"Canh Tý" → "Geng Zi" · "庚子" · "경자" (mỗi chữ là can hoặc chi)."""
     if not s or la_viet():
         return s
-    return " ".join(_ten.ten("can", t) if _ten.muc("can", t) else _ten.ten("chi", t) for t in s.split())
+    return (" " if ngon_ngu.so().get("mao_tu") else "").join(_ten.ten("can", t) if _ten.muc("can", t) else _ten.ten("chi", t) for t in s.split())
 
 
 def quan_he(q: dict | None) -> dict | None:
