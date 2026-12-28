@@ -1,0 +1,91 @@
+{
+ "duong_chinh": {
+  "vong_co_tay": {
+   "ten": "35631a004417db",
+   "mat_tich_cuc": "8516a18b960783",
+   "mat_tieu_cuc_can_chu_y": "3fff99ffdd42ab"
+  },
+  "hoa_tinh": {
+   "ten": "aa9fac99e38d1d",
+   "mat_tich_cuc": "8e32a6b894ee8f",
+   "mat_tieu_cuc_can_chu_y": "5612e1b384218c"
+  },
+  "sinh_dao": {
+   "ten": "59bcea8ab03452",
+   "mat_tich_cuc": "e2bca3971cee8e",
+   "mat_tieu_cuc_can_chu_y": "4743cba15352ad"
+  },
+  "tri_dao": {
+   "ten": "e0ab26020cf0d4",
+   "mat_tich_cuc": "eccfef58b90672",
+   "mat_tieu_cuc_can_chu_y": "4137fe29209c4b"
+  },
+  "tam_dao": {
+   "ten": "bad4223714662f",
+   "mat_tich_cuc": "680a6df756d55d",
+   "mat_tieu_cuc_can_chu_y": "e612d164e63663"
+  },
+  "dinh_menh": {
+   "ten": "192b7f73681ed4",
+   "mat_tich_cuc": "28c4c346690675",
+   "mat_tieu_cuc_can_chu_y": "818f2633a3578d"
+  },
+  "thai_duong": {
+   "ten": "8e4e504a7fbb3e",
+   "mat_tich_cuc": "0bbaa75469780c",
+   "mat_tieu_cuc_can_chu_y": "40f3d6587df643"
+  },
+  "thuy_tinh": {
+   "ten": "2ce6a7ee54a55a",
+   "mat_tich_cuc": "eab9c530976a78",
+   "mat_tieu_cuc_can_chu_y": "8ac6e9f2d543a7"
+  },
+  "dai_venus": {
+   "ten": "c626190de4814d",
+   "mat_tich_cuc": "82150ad973f600",
+   "mat_tieu_cuc_can_chu_y": "c932a0d9ef7dfe"
+  },
+  "hon_nhan": {
+   "ten": "9570d2aa58d148",
+   "mat_tich_cuc": "22b54d79271dd6",
+   "mat_tieu_cuc_can_chu_y": "1b5d6d1fade82d"
+  }
+ },
+ "bay_go": {
+  "moc_tinh": {
+   "ten": "d9e8118e39867a",
+   "mat_tich_cuc": "616e5e71d8606f",
+   "mat_tieu_cuc_can_chu_y": "01fbccbd184d9c"
+  },
+  "tho_tinh": {
+   "ten": "ad77e5540986a4",
+   "mat_tich_cuc": "2913d0b0cb8c95",
+   "mat_tieu_cuc_can_chu_y": "265b10f5cca7c7"
+  },
+  "thai_duong": {
+   "ten": "b519366515009f",
+   "mat_tich_cuc": "5edd42c704e6b2",
+   "mat_tieu_cuc_can_chu_y": "3feaddae606891"
+  },
+  "thuy_tinh": {
+   "ten": "23f464245869c7",
+   "mat_tich_cuc": "0bfaa8dbf605ff",
+   "mat_tieu_cuc_can_chu_y": "711c899bd26ac6"
+  },
+  "kim_tinh": {
+   "ten": "9eaaed7412a55c",
+   "mat_tich_cuc": "d23859cea40bce",
+   "mat_tieu_cuc_can_chu_y": "73e391f5ddcca9"
+  },
+  "hoa_tinh": {
+   "ten": "4b75307d2e5ef1",
+   "mat_tich_cuc": "1a5d8f052a27c1",
+   "mat_tieu_cuc_can_chu_y": "cdc53bb68adbb3"
+  },
+  "thai_am": {
+   "ten": "0d3ff73b3223a0",
+   "mat_tich_cuc": "f7bd4dcf86aafe",
+   "mat_tieu_cuc_can_chu_y": "fe71651f2ac232"
+  }
+ }
+}

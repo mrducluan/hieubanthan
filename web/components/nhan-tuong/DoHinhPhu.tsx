@@ -8,8 +8,7 @@ import Link from "@/components/khung/Lien";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { anhDoHinh, type DiemDoHinh, type DoHinh } from "@/lib/do-hinh";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuChiTay } from "@/lib/chu/chi-tay";
+import { useChuChiTay } from "@/components/chi-tay/dung-chu";
 
 const MAU_MUC: Record<string, string> = {
   A: "bg-jade/90 ring-jade/40",
@@ -19,7 +18,7 @@ const MAU_MUC: Record<string, string> = {
 
 export function DoHinhPhu({ dh }: { dh: DoHinh }) {
   const [hien, setHien] = useState(true);
-  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
+  const t = useChuChiTay();
   const [loc, setLoc] = useState<string | null>(null);
   const [chon, setChon] = useState<string | null>(null);
   const [phong, setPhong] = useState(false);
@@ -123,7 +122,7 @@ export function DoHinhPhu({ dh }: { dh: DoHinh }) {
 }
 
 function TheDiem({ p, onDong }: { p: DiemDoHinh; onDong: () => void }) {
-  const t = chuChiTay(useNgonNgu().ngonNgu === "en");
+  const t = useChuChiTay();
   return (
     <div className="rounded-xl border border-gold/40 bg-gold/[0.05] p-4" data-testid="do-hinh-the">
       <div className="flex items-start justify-between gap-3">

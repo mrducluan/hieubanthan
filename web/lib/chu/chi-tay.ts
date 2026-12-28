@@ -2,6 +2,8 @@
 // xưa), khối tự soi phương Tây, lớp phủ đồ hình tám cung. Lời luận (vân, cung, gò, đường chỉ, câu sách) do engine trả theo
 // ngôn ngữ. Bản Việt giữ nguyên từng chữ cũ. Khối chụp ảnh lòng bàn tay có bảng chữ riêng (lib/chu/chup-tay.ts).
 
+import { phuChu } from "./phu-chu";
+
 type Chu = {
   phai_aria: string;
   phai: { dong: { ten: string; mo_ta: string }; tay: { ten: string; mo_ta: string } };
@@ -14,7 +16,7 @@ type Chu = {
   khong_cau: string; bo_c_co_hs: (n: number) => string; bo_c_chua_hs: (n: number) => string;
   hoi_cuoi: string; hinh_trong_sach: string; ham_y_c: string; giong_tay: string;
   // ChonChiTayTay
-  nguyen_van: string; kinh_dien_them: (ten: string) => string; mat_manh: string;
+  nguyen_van: string; kinh_dien_them: (ten: string) => string; mat_manh: string; de_y: string;
   cac_duong: string; da_chon_tay: (n: number) => string; chon_tay: string; doc_tay: string; kq_phuong_tay: string;
   // DoHinhPhu
   nhom: Record<string, string>; ban_khac: string; hien_chu_giai: string; thu_nho: string; phong_to: string;
@@ -22,7 +24,7 @@ type Chu = {
   huong_dan_dh: string; dong: string; tuoi_mu: string; doc_ky_vung: string;
 };
 
-const VI: Chu = {
+export const CHU_CT_VI: Chu = {
   phai_aria: "Trường phái xem chỉ tay",
   phai: {
     dong: { ten: "Sách tướng xưa (phương Đông)", mo_ta: "Tám cung, hình vân tay khắc gỗ" },
@@ -48,7 +50,7 @@ const VI: Chu = {
   hinh_trong_sach: "hình khắc trong sách", ham_y_c: "Hàm ý theo ghi chép xưa: ", giong_tay: "Giống tay tôi",
   nguyen_van: "Nguyên văn",
   kinh_dien_them: (ten) => `Sách kinh điển nói thêm về ${ten}`,
-  mat_manh: "Mặt mạnh:",
+  mat_manh: "Mặt mạnh:", de_y: "Mặt khác:",
   cac_duong: "3. Các đường chỉ trên tay bạn",
   da_chon_tay: (n) => `Đã chọn ${n} điều về bàn tay.`,
   chon_tay: "Chọn dáng tay, gò hoặc đường chỉ giống tay bạn.",
@@ -62,7 +64,7 @@ const VI: Chu = {
   dong: "Đóng", tuoi_mu: "Tuổi (tuổi mụ):", doc_ky_vung: "Đọc kỹ về vùng này",
 };
 
-const EN: Chu = {
+export const CHU_CT_EN: Chu = {
   phai_aria: "Palm-reading school",
   phai: {
     dong: { ten: "Old Chinese physiognomy books", mo_ta: "Eight palaces, woodblock palm patterns" },
@@ -89,7 +91,7 @@ const EN: Chu = {
   hinh_trong_sach: "woodblock figure in the book", ham_y_c: "Its implication, per old records: ", giong_tay: "Looks like my hand",
   nguyen_van: "Original text",
   kinh_dien_them: (ten) => `The classic books add about ${ten}`,
-  mat_manh: "Strength:",
+  mat_manh: "Strength:", de_y: "The other side:",
   cac_duong: "3. The lines on your hand",
   da_chon_tay: (n) => `Selected ${n} thing${n > 1 ? "s" : ""} about your hand.`,
   chon_tay: "Pick the hand shape, mounts or lines that look like yours.",
@@ -103,6 +105,7 @@ const EN: Chu = {
   dong: "Close", tuoi_mu: "Ages (East Asian reckoning):", doc_ky_vung: "Read more about this area",
 };
 
-export function chuChiTay(en: boolean): Chu {
-  return en ? EN : VI;
+/** `phu` = lớp chữ của ba bản Hán / Hàn (BA-8), chỉ dùng khi không phải bản Việt. */
+export function chuChiTay(en: boolean, phu?: Record<string, string>): Chu {
+  return en ? phuChu(CHU_CT_EN, phu) : CHU_CT_VI;
 }

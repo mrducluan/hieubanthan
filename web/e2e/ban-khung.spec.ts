@@ -293,3 +293,27 @@ test("BA-7: /ko/gwansang chưa có ngày sinh → nút dưới bài đọc mở 
   await page.getByTestId("xoa-may").click();
   expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /hoso|nhan_tuong/.test(k)))).toEqual([]);
 });
+
+// BA-8: Chỉ tay — cùng thân trang với bản Việt: chọn vân + đường chỉ → câu sách bằng chữ của bản, đổi sang phái phương Tây cũng vậy; ba bản không có chỗ chụp ảnh tay.
+for (const duong of ["/ko/songeum", "/zh-hant/palmistry", "/zh-hans/palmistry"])
+  test(`BA-8: ${duong} — chọn vân và đường chỉ ra lời, đổi phái phương Tây ra lời, đều là chữ của bản; không có ô ảnh`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.addInitScript((h) => localStorage.setItem("hbt.hoso.v1", h), JSON.stringify(NGUOI_MAU));
+    await page.goto(duong);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("main input[type=file]")).toHaveCount(0);
+    for (const i of [0, 3, 45]) await page.getByTestId("nut-van").nth(i).click();
+    await page.getByTestId("nut-duong").first().click();
+    await page.getByTestId("doc-van-tay").click();
+    await expect(page.getByTestId("kq-van")).toHaveCount(3, { timeout: 30_000 });
+    await expect(page.getByTestId("kq-duong")).toHaveCount(1);
+    await page.getByTestId("ct-phai-nut").last().click();
+    await page.getByTestId("ct-tay-dang").first().click();
+    await page.getByTestId("ct-tay-duong").first().click();
+    await page.getByTestId("ct-tay-doc").click();
+    await expect(page.getByTestId("ct-tay-muc")).toHaveCount(2, { timeout: 30_000 });
+    for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+    expect((await chuLa(page)).filter((x) => !/(Cheiro|Benham), /.test(x))).toEqual([]);   // tên sách tiếng Anh là nguồn dẫn
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+  });

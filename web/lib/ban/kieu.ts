@@ -58,7 +58,7 @@ export interface BanGoc { ma: string; goc: string; cum: Record<string, { ten: st
 /** Toàn bộ chữ của một bản (máy chủ). */
 export interface TuDien {
   kh: KhungBan; ngoac: [string, string];
-  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; /** BA-3. */ tarot: ChuTrangBan & { altHinh: string }; /** BA-4. */ kyMon: ChuKyMonBan; /** BA-5. */ kinhDich: ChuTrangBan & { altHinh: string }; /** BA-7. */ nhanTuong: ChuTrangBan & { altHinh: string }; /** BA-6. */ phongThuy: ChuTrangBan & { altHinh: string }; /** "{nam}" = năm engine chọn. */ namToi: ChuCongCu; kq: ChuKetQua;
+  form: ChuForm; congCu: ChuCongCu[]; lich: ChuLichBan; /** BA-3. */ tarot: ChuTrangBan & { altHinh: string }; /** BA-4. */ kyMon: ChuKyMonBan; /** BA-5. */ kinhDich: ChuTrangBan & { altHinh: string }; /** BA-7. */ nhanTuong: ChuTrangBan & { altHinh: string }; /** BA-8. */ chiTay: ChuTrangBan & { altHinh: string }; /** BA-6. */ phongThuy: ChuTrangBan & { altHinh: string }; /** "{nam}" = năm engine chọn. */ namToi: ChuCongCu; kq: ChuKetQua;
   /** Chữ hình minh hoạ cạnh form (trước khi tải lớp chữ đầy đủ). */ phuCongCu: BanPhu["phu"];
   trangChu: {
     nhanTren: string; h1: string; quenNhan: string; quen: string[]; loiDan: string; chip: [string, string]; altHinh: string; /** Chữ trên vòng sao + bước nối. */ vong: [string, number]; tieuDeForm: string;

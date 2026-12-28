@@ -92,7 +92,7 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
         {nsHoSo ? (
           <p className="text-sm text-fg-muted sm:col-span-2 sm:self-end" data-testid="dctm-theo-ho-so">
             {t("dctm.theo_ho_so", { ngay: ngayHien })}
-            {gtHoSo && <>, {t("dctm.gt_theo_ho_so", { gt: t(gtHoSo === "nam" ? "dctm.nam" : "dctm.nu").toLowerCase() })}</>}
+            {gtHoSo && <>{" · "}{t("dctm.gt_theo_ho_so", { gt: t(gtHoSo === "nam" ? "dctm.nam" : "dctm.nu").toLowerCase() })}</>}
           </p>
         ) : (
           <div>

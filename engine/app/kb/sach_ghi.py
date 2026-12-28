@@ -304,7 +304,7 @@ def _loi_en(m: dict) -> str:
 
 
 _TIEN_TO_Y = re.compile(r"^\s*Sách (?:xưa )?ghi\s*[:：]\s*")
-_TIEN_TO_Y_EN = re.compile(r"^\s*The (?:old )?(?:book|classic) (?:says|notes|records)\s*:\s*")
+_TIEN_TO_Y_EN = re.compile(r"^\s*(?:The (?:old )?(?:book|classic) (?:says|notes|records)\s*:\s*|(?:古)?[書书]上?[說说記记](?:載|载)?\s*[:：，,]\s*)")
 
 
 def _bo_lap(m: dict, rx: re.Pattern = _TIEN_TO_Y) -> dict:

@@ -4,15 +4,13 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { datPhaiChiTay, usePhaiChiTay, type PhaiChiTay as Phai } from "@/lib/chi-tay-phai";
-import { useNgonNgu } from "@/components/khung/NgonNgu";
-import { chuChiTay } from "@/lib/chu/chi-tay";
+import { useChuChiTay } from "@/components/chi-tay/dung-chu";
 
 const MA: Phai[] = ["dong", "tay"];
 
 export function CongTacPhai() {
   const phai = usePhaiChiTay();
-  const { ngonNgu } = useNgonNgu();
-  const t = chuChiTay(ngonNgu === "en");
+  const t = useChuChiTay();
   const NUT = MA.map((ma) => ({ ma, ...t.phai[ma] }));
   return (
     <div className="mb-6" role="radiogroup" aria-label={t.phai_aria} data-testid="ct-phai">

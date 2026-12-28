@@ -33,6 +33,9 @@ export async function layThuVienChiTay(): Promise<ThuVienChiTay> {
   throw new Error("engine chỉ tay không phản hồi");   // trang trả 5xx, không dựng trang rỗng
 }
 
+/** Nối hai câu: sau dấu chấm chữ Hán thì không thêm dấu cách. */
+export const noiCau = (a: string, b?: string) => (b ? a + (/[。！？」』）]$/.test(a) ? "" : " ") + b : a);
+
 /** Bài thơ bảy chữ (hoặc năm chữ) tách dòng để đọc. */
 export function tachCau(han: string): string[] {
   const n = han.length % 4 === 0 && han.length / 4 >= 4 ? han.length / 4 : han.length % 7 ? 5 : 7;   // bài bốn câu
