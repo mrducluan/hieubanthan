@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   if (!duocIndexKo()) return new Response("Not Found", { status: 404 });
   const ml = await mucLucKo();
-  const ds = [GOC_KO, SAJU, `${GOC_KO}/jamidusu`, `${GOC_KO}/auspicious-dates`, `${GOC_KO}/tarot`, `${GOC_KO}/year-ahead`, `${GOC_KO}/gimundungap`, `${GOC_KO}/juyeok`, `${GOC_KO}/pungsu`, `${GOC_KO}/about`, ...CAC_CUM.map(duongCumKo), ...CAC_CUM.flatMap((c) => ml.cum[c].map((m) => duongMucKo(c, m.slug)))];
+  const ds = [GOC_KO, SAJU, `${GOC_KO}/jamidusu`, `${GOC_KO}/auspicious-dates`, `${GOC_KO}/tarot`, `${GOC_KO}/year-ahead`, `${GOC_KO}/gimundungap`, `${GOC_KO}/juyeok`, `${GOC_KO}/pungsu`, `${GOC_KO}/gwansang`, `${GOC_KO}/about`, ...CAC_CUM.map(duongCumKo), ...CAC_CUM.flatMap((c) => ml.cum[c].map((m) => duongMucKo(c, m.slug)))];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ds.map((d) => `<url><loc>${urlDayDu(d)}</loc></url>`).join("\n")}\n</urlset>\n`,
     { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }

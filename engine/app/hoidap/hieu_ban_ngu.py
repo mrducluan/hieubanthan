@@ -179,15 +179,16 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):
         y = tk                                                      # hỏi giá cả: kho câu mẫu không có, chỉ có luật từ khoá
     if y in _AN_TOAN:
-        return {"cau": CAU_AN_TOAN[y], "y": y, "an_toan": True, "mem": False}
+        return {"cau": CAU_AN_TOAN[y], "y": y, "an_toan": True, "mem": False, "luat": bool(tk)}
     if mang == "phongthuy":          # câu mẫu Tarot kéo điểm xuống: giữ đoạn hỗ trợ theo kho chung (thà nhắc thừa)
         phan_at = max(phan_at, so_mau.cham(cau, nn, y_luat, _AN_TOAN)[1] if gan < GIONG_NHA else 0.0)
-    mem = phan_at > so_mau.NGUONG_MEM or any(k_["mem"].search(s) for k_ in khos)
+    mem_luat = any(k_["mem"].search(s) for k_ in khos)
+    mem = phan_at > so_mau.NGUONG_MEM or mem_luat
     tn = next((c for k_ in khos if (c := _thuat_ngu(k_, s, mang, y == "thuat_ngu"))), None)
     if tn or y == "thuat_ngu":
-        return {"cau": tn or cau, "y": "thuat_ngu" if tn else None, "an_toan": False, "mem": mem}
+        return {"cau": tn or cau, "y": "thuat_ngu" if tn else None, "an_toan": False, "mem": mem, "mem_luat": mem_luat}
     if y is None:
-        return {"cau": cau, "y": None, "an_toan": False, "mem": mem}
+        return {"cau": cau, "y": None, "an_toan": False, "mem": mem, "mem_luat": mem_luat}
     if y in ("van_nam", "dai_van"):
         cau_v = f"{(moc or ('đại vận này' if y == 'dai_van' else 'năm nay'))} của tôi thế nào?"
     else:
@@ -196,7 +197,7 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
             thuong = _RIENG_TUVI[y]
         chon = khi if khi and not moc and k["khi_nao"].search(s) else (nen if nen and k["co_nen"].search(s) else thuong)
         cau_v = chon.replace("{t}", f"{moc} " if moc else "")
-    return {"cau": cau_v[0].upper() + cau_v[1:], "y": y, "an_toan": False, "mem": mem}
+    return {"cau": cau_v[0].upper() + cau_v[1:], "y": y, "an_toan": False, "mem": mem, "mem_luat": mem_luat}
 
 
 def doi(cau: str, mang: str, hom_nay: dt.date | None = None) -> tuple[str, dict | None]:

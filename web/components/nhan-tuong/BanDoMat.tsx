@@ -15,7 +15,9 @@ const MAU: Record<MucVung, string> = {
 const NHAN_MUC: Record<MucVung, string> = { thuan: "thuận", can_bang: "cân bằng", can_chu_dong: "nên chú ý", trung_tinh: "trung tính" };
 // EN-ALL GĐ 8: bản Anh (prop `en` — component dùng được ở máy chủ nên không đọc ngữ cảnh). Cùng chữ lib/chu/nhan-tuong.ts.
 const NHAN_MUC_EN: Record<MucVung, string> = { thuan: "favorable", can_bang: "balanced", can_chu_dong: "needs care", trung_tinh: "neutral" };
-const CHU_EN = { aria: "Face-reading map — a simplified face, nobody's face", toan_mat: "The face as a whole", chu_thich: "Color key" };
+export interface ChuBanDoMat { muc: Record<MucVung, string>; aria: string; toan_mat: string; chu_thich: string }
+const CHU_EN: ChuBanDoMat = { muc: NHAN_MUC_EN, aria: "Face-reading map — a simplified face, nobody's face", toan_mat: "The face as a whole", chu_thich: "Color key" };
+const CHU_VI: ChuBanDoMat = { muc: NHAN_MUC, aria: "Bản đồ gương mặt theo tướng pháp — gương mặt giản lược, không phải mặt của ai", toan_mat: "Khuôn mặt tổng thể", chu_thich: "Chú thích màu" };
 // Chấm màu chú thích — lớp viết đủ (Tailwind chỉ sinh lớp xuất hiện nguyên văn trong mã).
 const CHAM: Record<MucVung, string> = { thuan: "bg-jade", can_bang: "bg-gold", can_chu_dong: "bg-[rgb(var(--chuy))]", trung_tinh: "bg-moon" };
 
@@ -53,7 +55,7 @@ function ve(h: Hinh, phai: boolean, props: Record<string, unknown>) {
   return <path d={h.d} transform={g} {...props} />;
 }
 
-export function BanDoMat({ muc = {}, sang = [], chon = null, onChon, nhan = {}, tinh = false, className, chuThich = true, ghiChu, en = false }: {
+export function BanDoMat({ muc = {}, sang = [], chon = null, onChon, nhan = {}, tinh = false, className, chuThich = true, ghiChu, en = false, chu }: {
   /** Mức từng vùng (engine `da_tinh.ban_do`). */ muc?: Record<string, MucVung | null | undefined>;
   /** Vùng đang được nhấn mạnh (câu đang hỏi, vùng lưu niên năm nay…). */ sang?: string[];
   /** Vùng đang chọn (viền đậm). */ chon?: string | null;
@@ -63,14 +65,16 @@ export function BanDoMat({ muc = {}, sang = [], chon = null, onChon, nhan = {}, 
   className?: string; chuThich?: boolean;
   /** Dòng chú thích riêng dưới hình (vd "Năm nay nhìn vào Sơn Căn"). */ ghiChu?: ReactNode;
   /** EN-ALL GĐ 8: chữ cố định tiếng Anh. */ en?: boolean;
+  /** Chữ cố định của bản dùng lớp phủ (component dùng được ở máy chủ nên không tự đọc ngữ cảnh). */ chu?: ChuBanDoMat;
 }) {
-  const NM = en ? NHAN_MUC_EN : NHAN_MUC;
-  const tenTong = en ? CHU_EN.toan_mat : "Khuôn mặt tổng thể";
+  const cb = chu ?? (en ? CHU_EN : CHU_VI);
+  const NM = cb.muc;
+  const tenTong = cb.toan_mat;
   const coMuc = Object.values(muc).some(Boolean);
   const vungSang = new Set(sang.filter(laVung));
   return (
     <figure className={cn("relative", className)} data-testid="ban-do-mat">
-      <svg viewBox="0 0 300 380" role={onChon && !tinh ? "group" : "img"} aria-label={en ? CHU_EN.aria : "Bản đồ gương mặt theo tướng pháp — gương mặt giản lược, không phải mặt của ai"}
+      <svg viewBox="0 0 300 380" role={onChon && !tinh ? "group" : "img"} aria-label={cb.aria}
         className="mx-auto h-auto w-full max-w-[20rem] overflow-visible">
         <defs>
           <radialGradient id="bdm-quang" cx="50%" cy="45%" r="55%">
@@ -129,7 +133,7 @@ export function BanDoMat({ muc = {}, sang = [], chon = null, onChon, nhan = {}, 
         <figcaption className="mt-2 text-center text-xs text-fg-muted">
           {ghiChu}
           {coMuc && (
-            <span className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1" aria-label={en ? CHU_EN.chu_thich : "Chú thích màu"}>
+            <span className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1" aria-label={cb.chu_thich}>
               {(["thuan", "can_bang", "can_chu_dong", "trung_tinh"] as MucVung[]).map((k) => (
                 <span key={k} className="inline-flex items-center gap-1"><i aria-hidden className={cn("inline-block size-2.5 rounded-full", CHAM[k])} />{NM[k]}</span>
               ))}

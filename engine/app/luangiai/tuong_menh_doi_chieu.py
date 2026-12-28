@@ -9,34 +9,20 @@ Ba góc nhìn ĐỌC ĐỘC LẬP (không gộp điểm — CD-1, không chẩn 
 from __future__ import annotations
 
 import datetime as dt
+import re
 
 from app import config
 from app.calc import battu as bt_calc, huyen_khong, lunar, nhan_tuong as nt_calc, tuoi_dan_gian as tdg
-from app.config import CALENDAR_MERIDIAN_TZ
 from app.luangiai import tuoi_dan_gian as tdg_luan
 from app.kb import nap, ten as _tn
-from app.ngon_ngu import la_viet
+from app.kb.loi import L
+from app.luangiai import lich_hien
+from app import ngon_ngu
 
 _HANH_CHUAN = {"Thuỷ": "Thủy", "Hoả": "Hỏa", "Kim": "Kim", "Mộc": "Mộc", "Thủy": "Thủy", "Hỏa": "Hỏa", "Thổ": "Thổ"}
 _CAN_HANH = {
     "Giáp": "Mộc", "Ất": "Mộc", "Bính": "Hỏa", "Đinh": "Hỏa", "Mậu": "Thổ",
     "Kỷ": "Thổ", "Canh": "Kim", "Tân": "Kim", "Nhâm": "Thủy", "Quý": "Thủy",
-}
-_BO_VI_EN = {
-    "tai": "Ear zone",
-    "tran": "Forehead zone",
-    "an_duong": "Glabella (Between Brows)",
-    "may": "Eyebrow zone",
-    "mat": "Eye zone",
-    "mui": "Nose bridge & tip",
-    "go_ma": "Cheekbone zone",
-    "nhan_trung": "Philtrum",
-    "mieng": "Mouth zone",
-    "cam": "Chin & jaw zone",
-}
-_BEN_HIEN = {
-    True: {"trai": "bên trái", "phai": "bên phải", "giua": "chính giữa"},
-    False: {"trai": "left side (traditional)", "phai": "right side (traditional)", "giua": "centerline"},
 }
 MUC_SAINT_GERMAIN = ("ngon_cai", "duong_tri_dao", "duong_su_nghiep", "duong_thai_duong", "tam_giac_tu_giac")
 
@@ -84,22 +70,18 @@ def doi_chieu_tuong_menh(
     hanh_nam = _CAN_HANH[can_nam]
 
     goc_menh = {
-        "nhan": (
-            "Góc nhìn 1 · Nhịp năm trên Lá số (Bát tự)"
-            if la_viet()
-            else "Perspective 1 · Annual Natal Rhythm (BaZi)"
-        ),
+        "nhan": L("ntm.nhan1", "Góc nhìn 1 · Nhịp năm trên Lá số (Bát tự)"),
         "nam_xem": nam_lx,
-        "can_chi_nam": f"{_tn.ten('can', can_nam)} {_tn.ten('chi', chi_nam)}",
-        "nhat_chu": f"{_tn.ten('can', can_nc)} ({_tn.ten('hanh', hanh_nc)})",
+        "can_chi_nam": lich_hien.can_chi(f"{can_nam} {chi_nam}"),
+        "nhat_chu": L("ntm.nhat_chu", "{can} ({hanh})", can=_tn.ten("can", can_nc), hanh=_tn.ten("hanh", hanh_nc)),
         "co_gio_sinh": bool(gio_sinh),
         "loi_nhac_nam": kb["nhip_hanh_nam"][hanh_nam],
     }
 
     # 2. Góc Tướng lưu niên (Thần Tướng Toàn Biên)
     # Tuổi mụ theo năm âm lịch Việt (như bài đọc Nhân tướng) + vị lưu niên "nam tả nữ hữu" — một bộ tính calc.nhan_tuong.
-    tuoi_mu = tdg.tuoi_mu(tdg_luan.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day),
-                          lunar.solar_to_lunar(hn.day, hn.month, hn.year, CALENDAR_MERIDIAN_TZ)[2])
+    tuoi_mu = tdg.tuoi_mu(tdg_luan.nam_am_sinh(ngay_sinh.year, ngay_sinh.month, ngay_sinh.day, ngon_ngu.gio_lich()),
+                          lunar.solar_to_lunar(hn.day, hn.month, hn.year, ngon_ngu.gio_lich())[2])
     nt = _nt_kb()
     ln_item = nt_calc.luu_nien(tuoi_mu, gioi_tinh)
     if ln_item:
@@ -107,36 +89,20 @@ def doi_chieu_tuong_menh(
     bo_vi_ma = (ln_item or {}).get("bo_vi", "an_duong")
     ben_ma = (ln_item or {}).get("ben") or "giua"
     han = (ln_item or {}).get("han", "")
-    if la_viet():
-        bo_vi_ten_day = ((nt.get("bo_vi") or {}).get(bo_vi_ma) or {}).get("ten", bo_vi_ma)
-        bo_vi_ten = bo_vi_ten_day.split(" (")[0]          # lời hiển thị: tên thường, thuật ngữ xuống can_cu
-        ben = _BEN_HIEN[True].get(ben_ma, ben_ma)
-        loi_ln = (
-            f"Năm nay (tuổi mụ {tuoi_mu}) sách xưa xem vùng {bo_vi_ten.lower()}, {ben}: "
-            "nên giữ sắc diện vùng này sáng thoáng, ngủ đủ giấc và thả lỏng cơ mặt khi làm việc căng thẳng."
-            if ln_item
-            else f"Tuổi mụ {tuoi_mu}: nên giữ vùng giữa hai lông mày và ánh mắt thư thái, tránh thức khuya kéo dài."
-        )
-        can_cu_ln = ([f"Thần Tướng Toàn Biên, bài lưu niên: tuổi {tuoi_mu} ứng với vị «{ln_item['ten']}» ({han}) thuộc {bo_vi_ten_day}; "
-                      "nam tả nữ hữu."] if ln_item else [])
+    bo_vi_ten_day = ((nt.get("bo_vi") or {}).get(bo_vi_ma) or {}).get("ten", bo_vi_ma)
+    bo_vi_ten = re.split(r"\s*[(（]", bo_vi_ten_day)[0]          # lời hiển thị: tên thường, thuật ngữ xuống can_cu
+    ben = {"trai": L("ntm.trai", "bên trái"), "phai": L("ntm.phai", "bên phải"), "giua": L("ntm.giua", "chính giữa")}.get(ben_ma, ben_ma)
+    if ln_item:
+        loi_ln = L("ntm.loi", "Năm nay (tuổi mụ {tuoi}) sách xưa xem vùng {bv}, {ben}: nên giữ sắc diện vùng này sáng thoáng, ngủ đủ giấc và "
+                   "thả lỏng cơ mặt khi làm việc căng thẳng.", tuoi=tuoi_mu, bv=bo_vi_ten.lower(), ben=ben)
+        can_cu_ln = [L("ntm.can_cu", "Thần Tướng Toàn Biên, bài lưu niên: tuổi {tuoi} ứng với vị «{ten}» ({han}) thuộc {bv}; nam tả nữ hữu.",
+                       tuoi=tuoi_mu, ten=ln_item["ten"], han=han, bv=bo_vi_ten_day)]
     else:
-        bo_vi_ten = _BO_VI_EN.get(bo_vi_ma, "facial zone")
-        ben = _BEN_HIEN[False].get(ben_ma, ben_ma)
-        loi_ln = (
-            f"This year (traditional age {tuoi_mu}) the old texts look at the {bo_vi_ten.lower()}, {ben}: "
-            "keep facial tension relaxed and protect steady rest during busy weeks."
-            if ln_item
-            else f"Traditional age {tuoi_mu}: keep brow and eye tension relaxed through steady sleep routines."
-        )
-        can_cu_ln = ([f"Shen Xiang Quan Bian, annual-position verse: age {tuoi_mu} falls on the point {han} in the {bo_vi_ten}; "
-                      "left for men, right for women."] if ln_item else [])
+        loi_ln = L("ntm.loi_khong", "Tuổi mụ {tuoi}: nên giữ vùng giữa hai lông mày và ánh mắt thư thái, tránh thức khuya kéo dài.", tuoi=tuoi_mu)
+        can_cu_ln = []
 
     goc_tuong = {
-        "nhan": (
-            "Góc nhìn 2 · Vùng lưu niên trên gương mặt"
-            if la_viet()
-            else "Perspective 2 · This year's facial zone"
-        ),
+        "nhan": L("ntm.nhan2", "Góc nhìn 2 · Vùng lưu niên trên gương mặt"),
         "tuoi_mu": tuoi_mu,
         "bo_vi_ma": bo_vi_ma,
         "bo_vi_ten": bo_vi_ten,
@@ -153,11 +119,7 @@ def doi_chieu_tuong_menh(
     hai_tay_ma = do_lech_hai_tay if do_lech_hai_tay in kb["hai_tay"] else "can_doi"
 
     goc_chi_tay = {
-        "nhan": (
-            "Góc nhìn 3 · Chỉ tay Đông – Tây (hai bàn tay)"
-            if la_viet()
-            else "Perspective 3 · East–West palmistry (both hands)"
-        ),
+        "nhan": L("ntm.nhan3", "Góc nhìn 3 · Chỉ tay Đông – Tây (hai bàn tay)"),
         "sach_co_dien": sg_kb["sach"],
         "can_cu": [sg_kb["sach"]],
         "hai_tay_nhan_xet": kb["hai_tay"][hai_tay_ma],

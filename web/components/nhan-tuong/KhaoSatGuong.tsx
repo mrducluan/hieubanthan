@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { ghi } from "@/lib/do-luong";
 import { cn } from "@/lib/utils";
 import { BanDoMat } from "./BanDoMat";
-import { useChuNhanTuong } from "./chu-nhan-tuong";
+import { useChuBanDoMat, useChuNhanTuong } from "./chu-nhan-tuong";
 import { ChamDiemAnh } from "./ChamDiemAnh";
-import { demTraLoi, luuTraLoi, TOI_THIEU_CAU, xoaTraLoi, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
+import { ANH_MAT_BAN, demTraLoi, luuTraLoi, TOI_THIEU_CAU, xoaTraLoi, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
 
 export function KhaoSatGuong({ ks, traLoi, onXong, dangTai }: { ks: KhaoSat; traLoi: TraLoi; onXong: () => void; dangTai?: boolean }) {
-  const { t, en } = useChuNhanTuong();
+  const { t, en, ban } = useChuNhanTuong();
+  const chuBd = useChuBanDoMat();
   const [buoc, setBuoc] = useState(1);
   const [tl, setTl] = useState<TraLoi>(traLoi);
   const [cauSang, setCauSang] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function KhaoSatGuong({ ks, traLoi, onXong, dangTai }: { ks: KhaoSat; tra
   return (
     <div className="grid gap-6 lg:grid-cols-[18rem_1fr] lg:gap-8" data-testid="khao-sat-guong">
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <BanDoMat en={en} sang={vungSang ? [vungSang.bo_vi ? ks.bo_vi[vungSang.bo_vi]?.vung ?? "" : ""] : []} nhan={nhanVung} chuThich={false}
+        <BanDoMat en={en} chu={chuBd} sang={vungSang ? [vungSang.bo_vi ? ks.bo_vi[vungSang.bo_vi]?.vung ?? "" : ""] : []} nhan={nhanVung} chuThich={false}
           ghiChu={vungSang ? <span>{t("ks.dang_hoi")} <b className="text-fg">{ks.bo_vi[vungSang.bo_vi]?.ten}</b></span> : undefined} />
         <p className="mt-2 text-center text-xs text-fg-faint">{t("ks.vung_sang")}</p>
         <ol className="mt-4 hidden gap-1 lg:grid" aria-label={t("ks.cac_buoc")}>
@@ -86,7 +87,7 @@ export function KhaoSatGuong({ ks, traLoi, onXong, dangTai }: { ks: KhaoSat; tra
                   );
                 })}
               </div>
-              {c.ma === "tam_dinh" && <ChamDiemAnh onKetQua={(lua) => chon("tam_dinh", lua)} />}
+              {c.ma === "tam_dinh" && (!ban || ANH_MAT_BAN) && <ChamDiemAnh onKetQua={(lua) => chon("tam_dinh", lua)} />}
             </li>
           ))}
         </ol>

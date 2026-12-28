@@ -6,6 +6,8 @@ import type { BaoCaoDoiSong, ChuongDoiSongMo, Muc } from "@/components/luan-giai
 
 export const KHOA_NHAN_TUONG = "hbt.nhan_tuong.v1";
 export const SU_KIEN_NHAN_TUONG = "hbt-nhan-tuong";
+/** BA-7: đo gương mặt trên ảnh ở ba bản Hán / Hàn. TẮT cho tới khi chủ dự án quyết (dữ liệu gương mặt theo luật từng nước); kho lời đã có đủ. */
+export const ANH_MAT_BAN = false;
 export const TOI_THIEU_CAU = 6;   // đủ để bài đọc có nội dung; ít hơn vẫn xem được nhưng mời bổ sung
 
 export type TraLoi = Record<string, string>;

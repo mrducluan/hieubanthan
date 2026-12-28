@@ -46,7 +46,7 @@ def test_kb_du_va_khop():
         assert set(dd["chuong"]) <= set(kb.chuong())
     # mọi lựa chọn (trừ không chắc) đều có ít nhất một đặc điểm đơn → không câu nào "hỏi rồi bỏ"
     co = {(q, o) for dd in kb.dac_diem().values() if len(dd["dieu_kien"]) == 1 for q, opts in dd["dieu_kien"].items() for o in opts}
-    thieu = [(q, o) for q, opts in cau.items() for o in opts if o != "khong_chac" and (q, o) not in co]
+    thieu = [(q, o) for q, opts in cau.items() for o in opts if o not in ("khong_chac", "khong_ro") and (q, o) not in co]      # BA-7: "không rõ" không còn bị đọc thành "xương phẳng"
     assert not thieu, thieu
     assert [x["tuoi"] for x in kb.luu_nien()] == list(range(1, 101))
 

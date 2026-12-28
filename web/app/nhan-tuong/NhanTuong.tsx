@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown, Hand, ScanFace, ScanSearch } from "lucide-react";
 import { useChu } from "@/components/cms/DauCms";
 import Link from "@/components/khung/Lien";
-import { DauMang } from "@/components/huyen-hoc/KhungMang";
+import { DauMang, XinThemDuLieu } from "@/components/huyen-hoc/KhungMang";
 import { KhungChat } from "@/components/hoi/KhungChat";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { BaoLoi } from "@/components/khung/BaoLoi";
@@ -22,10 +22,11 @@ import { ghi } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
 import { hoiMang } from "@/lib/hoi-mang";
 import { laSoTuHoSo, useHoSo } from "@/lib/hoso";
-import { demTraLoi, laVung, luuTraLoi, useTraLoi, type BaoCaoNhanTuong as Bc, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
-import { Dam, useChuNhanTuong } from "@/components/nhan-tuong/chu-nhan-tuong";
+import { ANH_MAT_BAN, demTraLoi, laVung, luuTraLoi, useTraLoi, type BaoCaoNhanTuong as Bc, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
+import { Dam, useChuBanDoMat, useChuNhanTuong } from "@/components/nhan-tuong/chu-nhan-tuong";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
+import { D } from "@/components/khung/cau";
 
 // EN-ALL GĐ 8: /en/face-reading là rewrite của trang này (một cây component) — chữ cố định ở lib/chu/nhan-tuong.ts (chiều
 // `en`), câu khảo sát / bộ vị / bài đọc do engine trả theo ngôn ngữ. Bản Anh không có: khung hỏi đáp (engine chưa hiểu câu
@@ -40,10 +41,18 @@ const GOI_Y = [
   { nhom: "Tuổi", cau: ["Năm nay tuổi 35 xem ở đâu?"] },
 ];
 
+/** BA-7: câu gợi ý của ba bản Hán / Hàn — câu người bản xứ hay gõ, bộ hiểu câu của engine nhận đúng (test khoá). */
+const goiYBan = () => [
+  { nhom: D("One area"), cau: [D("What does a wide space between the brows mean?"), D("What if the bridge of the nose is low?"), D("What do the smile lines say?")] },
+  { nhom: D("Moles"), cau: [D("What does a mole on the chin mean?"), D("What about a mole hidden in the eyebrow?")] },
+  { nhom: D("Age"), cau: [D("Which part of the face should I look at this year?")] },
+];
+
 export function NhanTuong() {
   const c = useChu();
-  const { t, en } = useChuNhanTuong();
-  const d = useDuong();
+  const { t, en, ban } = useChuNhanTuong();
+  const chuBd = useChuBanDoMat();
+  const d = useDuong(), coTrang = useCoTrang();
   const hoSo = useHoSo();
   const traLoi = useTraLoi();
   const [ks, setKs] = useState<KhaoSat | null>(null);
@@ -93,6 +102,15 @@ export function NhanTuong() {
     } catch (e) { setLoi(e instanceof Error ? e.message : t("loi.doc")); } finally { setDang(false); }
   };
   const xemBaiDoc = () => void docVoi(traLoi);
+  // BA-7: vừa lưu ngày giờ sinh ngay dưới bài đọc → đọc lại để có chương "Năm nay" và "Tướng và lá số".
+  const khoaSinh = hoSo ? [hoSo.nam, hoSo.thang, hoSo.ngay, hoSo.gio, hoSo.gioi_tinh].join("|") : "";
+  const khoaDaDoc = useRef<string | null>(null);
+  useEffect(() => {
+    if (!bc) return;
+    if (khoaDaDoc.current !== null && khoaDaDoc.current !== khoaSinh) void docVoi(traLoi);
+    khoaDaDoc.current = khoaSinh;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [khoaSinh, bc]);
   // Nút 1-click "Dùng N nét và xem bài đọc": lưu lựa chọn đã xác nhận và vào thẳng bài đọc Đông – Tây không chặn modal.
   // 4 câu phi hình ảnh (giọng nói, dáng đi, cốt nhục, chẩm cốt) hiện thành lối bổ sung nhanh tuỳ chọn ngay trên báo cáo.
   const dungVaXem = (tl: TraLoi, soDo?: Record<string, unknown> | null) => {
@@ -108,22 +126,23 @@ export function NhanTuong() {
     void docVoi(gop);
   };
 
+  // BA-7: đầu trang của ba bản Hán / Hàn dựng ở máy chủ (TrangNhanTuongBan); lối sang Chỉ tay hiện khi bản ấy có trang.
   const dau = (
     <>
-      <DauMang Icon={ScanFace} hinh="nhan-tuong" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />
+      {!ban && <DauMang Icon={ScanFace} hinh="nhan-tuong" ten={t("dau.ten")} mo_ta={t("dau.mo_ta")} />}
       {/* RS-2: lối vào hai trang cùng mảng ngay đầu trang (trước chỉ có một dòng ở cuối trang). */}
-      <nav aria-label={en ? "Also in face & hand reading" : "Cùng mảng Nhân tướng"} className="mx-auto -mt-4 mb-8 flex max-w-5xl flex-wrap gap-2 text-sm" data-testid="nt-loi-vao">
-          <Link href={en ? "/en/palmistry" : "/chi-tay"} className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
-            <Hand className="size-4" aria-hidden /> {en ? "Palm reading: old Chinese books & Western palmistry" : "Xem chỉ tay theo sách xưa"}
+      {coTrang("/chi-tay") && <nav aria-label={en ? D("Also in face & hand reading") : "Cùng mảng Nhân tướng"} className="mx-auto -mt-4 mb-8 flex max-w-5xl flex-wrap gap-2 text-sm" data-testid="nt-loi-vao">
+          <Link href={d("/chi-tay")} className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
+            <Hand className="size-4" aria-hidden /> {en ? D("Palm reading: old Chinese books & Western palmistry") : "Xem chỉ tay theo sách xưa"}
           </Link>
           {!en && <Link href="/nhan-tuong/do-hinh" className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/5 px-3 py-1.5 text-gold hover:bg-gold/10">
             <BookOpen className="size-4" aria-hidden /> Đồ hình tướng mặt trên bản khắc gỗ
           </Link>}
-        </nav>
+        </nav>}
     </>
   );
   // ANH-1: tải ảnh chân dung đứng ngay dưới đầu trang (chỉ khi chưa có bài đọc); gợi ý điền vào khảo sát trên máy.
-  const anhChanDung = !bc && traLoi !== undefined && (
+  const anhChanDung = !bc && (!ban || ANH_MAT_BAN) && traLoi !== undefined && (
     <AnhChanDung ks={ks} daTraLoi={traLoi} onGoiY={luuTraLoi} onXem={xemBaiDoc} onDungVaXem={dungVaXem}
       onXongDo={(kqDo) => { setSoDoMat(kqDo.so_do as Record<string, unknown>); }}
       onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu}
@@ -134,7 +153,7 @@ export function NhanTuong() {
         <section aria-labelledby="ban-do" className="mx-auto mb-10 max-w-5xl">
           <TieuDeMuc id="ban-do" nho={c("ban_do.nho")} lon={c("ban_do.lon")} />
           <div className="glass grid gap-6 rounded-2xl p-5 sm:p-6 lg:grid-cols-[18rem_1fr] lg:items-center">
-            <BanDoMat en={en} nhan={Object.fromEntries(Object.values(ks?.bo_vi ?? {}).map((b) => [b.vung, b.ten]))} chuThich={false} sang={vungHoi} />
+            <BanDoMat en={en} chu={chuBd} nhan={Object.fromEntries(Object.values(ks?.bo_vi ?? {}).map((b) => [b.vung, b.ten]))} chuThich={false} sang={vungHoi} />
             {en ? (
               <div className="space-y-3 text-sm text-fg-muted">
                 <p><Dam s={t("ban_do.p1")} /></p>
@@ -174,7 +193,7 @@ export function NhanTuong() {
         {bc ? (
           <details className="group rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5" data-testid="khao-sat-thu-gon">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-fg">
-              <span>{en ? "Optional: Edit or inspect individual facial traits manually" : "Tuỳ chọn: Xem lại hoặc chỉnh tay từng nét trong khảo sát"}</span>
+              <span>{en ? D("Optional: Edit or inspect individual facial traits manually") : "Tuỳ chọn: Xem lại hoặc chỉnh tay từng nét trong khảo sát"}</span>
               <ChevronDown className="size-4 text-fg-faint transition-transform group-open:rotate-180" aria-hidden />
             </summary>
             <div className="mt-4">
@@ -199,6 +218,7 @@ export function NhanTuong() {
           <TieuDeMuc id="bai-doc" nho={c("bai_doc.nho")} lon={c("bai_doc.lon")} />
           <BaoCaoNhanTuong bc={bc} boVi={ks.bo_vi} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten_ban")} soDo={soDoMat}
             onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu} />
+          {(!namSinh || !hoSo?.gio) && <div className="mt-6" data-testid="nt-xin-ngay-sinh"><XinThemDuLieu hoSo={hoSo ?? null} nut={t("xin.nut")} ly_do={t("xin.ly_do")} /></div>}
           <div className="mt-6">
             <CuoiBaiDoc moDun="nhantuong" cauHoi={t("cuoi.hoi")} />
           </div>
@@ -207,21 +227,21 @@ export function NhanTuong() {
 
       <section aria-labelledby="hoi-dap" id="hoi-dap" className="mx-auto max-w-5xl scroll-mt-24">
         <TieuDeMuc id="hoi-dap" nho={c("hoi.nho")} lon={c("hoi.lon")} />
-        {en ? <p className="text-sm text-fg-muted" data-testid="nt-hoi-chua-co">
+        {en && !ban ? <p className="text-sm text-fg-muted" data-testid="nt-hoi-chua-co">
           {t("hoi.chua_co")} <Link href={d("/nhan-tuong/bo-vi")} className="text-gold underline underline-offset-2">{CUM_TEN_EN}</Link>.
         </p> : <>
-        <KhungChat moDun="nhantuong" goiY={GOI_Y}
-          loiChao={soCau ? "Hỏi về một vùng trên mặt bạn — mình đọc theo điều bạn đã tự quan sát. Nốt ruồi, tuổi lưu niên, cung nào nói về gì cũng hỏi được." : "Hỏi về một vùng trên mặt (trán, mày, mắt, mũi, miệng, cằm…), nốt ruồi hay tuổi lưu niên. Làm Khảo sát để có lời riêng. Mình không xem tướng người khác."}
+        <KhungChat moDun="nhantuong" goiY={ban ? goiYBan() : GOI_Y}
+          loiChao={ban ? D("Ask about an area of the face, a mole or your age this year. If you answered the mirror questions, the reply uses what you saw. Other people's faces are not read here.") : soCau ? "Hỏi về một vùng trên mặt bạn — mình đọc theo điều bạn đã tự quan sát. Nốt ruồi, tuổi lưu niên, cung nào nói về gì cũng hỏi được." : "Hỏi về một vùng trên mặt (trán, mày, mắt, mũi, miệng, cằm…), nốt ruồi hay tuổi lưu niên. Làm Khảo sát để có lời riêng. Mình không xem tướng người khác."}
           gui={(cau) => hoiMang<{ cau_tra_loi?: string; vung?: string[] }>("/api/nhan-tuong/hoi",
             { cau_hoi: cau, tra_loi: traLoi, ...(namSinh ? { nam_sinh: namSinh } : {}), ...(hoSo?.gioi_tinh ? { gioi_tinh: hoSo.gioi_tinh } : {}) },
             (d) => { setVungHoi((d.vung ?? []).filter(laVung)); return undefined; })} />
         {vungHoi.length > 0 && !bc && (
-          <p className="mt-2 inline-flex items-center gap-1 text-xs text-fg-faint"><ScanSearch className="size-3.5" aria-hidden /> Vùng vừa hỏi đang sáng trên bản đồ phía trên.</p>
+          <p className="mt-2 inline-flex items-center gap-1 text-xs text-fg-faint"><ScanSearch className="size-3.5" aria-hidden /> {ban ? D("The area you asked about is lit on the map above.") : "Vùng vừa hỏi đang sáng trên bản đồ phía trên."}</p>
         )}
         </>}
       </section>
 
-      {en ? <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">
+      {ban ? null : en ? <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">
         Read your hands too: <Link href="/en/palmistry" className="text-gold underline underline-offset-2">Palm reading online</Link> — photograph
         your palm (the photo never leaves your device) to see the eight palaces on your own hand, or pick the patterns that match yours.
       </p> : <p className="mx-auto mt-8 max-w-5xl text-sm text-fg-muted" data-testid="nt-den-chi-tay">

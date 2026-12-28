@@ -1,6 +1,7 @@
 "use client";
 // Thẻ hiển thị kết quả phân loại tỷ lệ đo (Ngũ Hành Gương Mặt Lillian Bridges & 4 Dạng Bàn Tay phương Tây)
 // hoàn toàn từ trường `fuzzy_bridge` do engine trả về — web không tự tính, dùng 100% theme "Đêm sao phương Đông".
+import { D } from "@/components/khung/cau";
 
 export interface FuzzyMatBridge {
   provenance?: string;
@@ -43,13 +44,13 @@ export interface FuzzyTayBridge {
   };
 }
 
-const TEN_HANH_EN: Record<string, string> = {
-  moc: "Wood Face Archetype",
-  hoa: "Fire Face Archetype",
-  tho: "Earth Face Archetype",
-  kim: "Metal Face Archetype",
-  thuy: "Water Face Archetype",
-};
+const tenHanhEn = (): Record<string, string> => ({
+  moc: D("Wood Face Archetype"),
+  hoa: D("Fire Face Archetype"),
+  tho: D("Earth Face Archetype"),
+  kim: D("Metal Face Archetype"),
+  thuy: D("Water Face Archetype"),
+});
 
 const TEN_HANH_VI: Record<string, string> = {
   moc: "Gương mặt thiên hành Mộc",
@@ -70,7 +71,7 @@ export function TheNguHanhGuongMat({
   if (!nb) return null;
   const pct = Math.round(Math.max(0, Math.min(1, nb.confidence)) * 100);
   const sachGhi = chuSachGhi(nb.sach_ghi);
-  const tieuDe = nb.ten || (en ? TEN_HANH_EN[nb.hanh] ?? nb.hanh : TEN_HANH_VI[nb.hanh] ?? nb.hanh);
+  const tieuDe = nb.ten || (en ? (tenHanhEn()[nb.hanh] ?? nb.hanh) : TEN_HANH_VI[nb.hanh] ?? nb.hanh);
 
   return (
     <div
@@ -80,12 +81,12 @@ export function TheNguHanhGuongMat({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-wider text-jade">
-            {en ? "Facial Proportion Archetype" : "Khí chất gương mặt theo tỷ lệ đo"}
+            {en ? D("Facial Proportion Archetype") : "Khí chất gương mặt theo tỷ lệ đo"}
           </p>
           <p className="mt-0.5 font-serif text-base font-medium text-fg">{tieuDe}</p>
         </div>
         <span className="rounded-full border border-jade/40 bg-jade/10 px-2.5 py-0.5 text-xs tabular-nums text-jade">
-          {en ? `Match ~${pct}%` : `Độ gần ~${pct}%`}
+          {en ? D("Match ~{0}%", pct) : `Độ gần ~${pct}%`}
         </span>
       </div>
 
@@ -97,13 +98,13 @@ export function TheNguHanhGuongMat({
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {nb.mat_tich_cuc && (
             <div className="rounded-xl border border-jade/30 bg-jade/10 p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-jade">{en ? "Strengths" : "Điểm sáng tự nhiên"}</p>
+              <p className="font-semibold text-jade">{en ? D("Strengths") : "Điểm sáng tự nhiên"}</p>
               <p className="mt-1 text-fg-muted">{nb.mat_tich_cuc}</p>
             </div>
           )}
           {nb.mat_tieu_cuc_can_chu_y && (
             <div className="the-chuy rounded-xl border p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-[rgb(var(--chuy-chu))]">{en ? "Things to watch" : "Nên chú ý"}</p>
+              <p className="font-semibold text-[rgb(var(--chuy-chu))]">{en ? D("Things to watch") : "Nên chú ý"}</p>
               <p className="mt-1 text-fg-muted">{nb.mat_tieu_cuc_can_chu_y}</p>
             </div>
           )}
@@ -113,7 +114,7 @@ export function TheNguHanhGuongMat({
       {sachGhi && (
         <details className="mt-2.5 text-xs text-fg-muted">
           <summary className="cursor-pointer text-gold hover:underline">
-            {en ? "Source note" : "Sách tham khảo ghi"}
+            {en ? D("Source note") : "Sách tham khảo ghi"}
           </summary>
           <p className="mt-1.5 italic leading-relaxed">{sachGhi}</p>
         </details>

@@ -29,7 +29,7 @@ type GioiTinh = "nam" | "nu";
 type HaiTay = "can_doi" | "thuan_troi" | "khong_thuan_troi";
 
 export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong" | "chitay" }) {
-  const { t, en } = useChuNhanTuong();
+  const { t, en, ma } = useChuNhanTuong();
   const hs = useHoSo();
   const nsHoSo = hs ? ngaySinhIso(hs) : "";
   const gtHoSo: GioiTinh | "" = hs?.gioi_tinh === "nam" || hs?.gioi_tinh === "nu" ? hs.gioi_tinh : "";
@@ -76,7 +76,7 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
     }
   }
 
-  const ngayHien = nsHoSo ? (en ? dinhNgay(nsHoSo, "en") : nsHoSo.split("-").reverse().join("/")) : "";
+  const ngayHien = nsHoSo ? (en ? dinhNgay(nsHoSo, ma) : nsHoSo.split("-").reverse().join("/")) : "";
 
   return (
     <section className="mx-auto my-8 max-w-5xl rounded-2xl border border-line/80 bg-surface/35 p-5 sm:p-6" data-testid="doi-chieu-tuong-menh">

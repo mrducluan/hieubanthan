@@ -3,6 +3,7 @@
 // Người dùng có thể trả lời nhanh trong vài giây hoặc bấm "Bỏ qua & Xem bài đọc ngay".
 import { useEffect, useState } from "react";
 import { Check, Sparkles, X } from "lucide-react";
+import { D } from "@/components/khung/cau";
 import { Button } from "@/components/ui/button";
 import type { CauHoi, TraLoi } from "@/lib/nhan-tuong";
 import { cn } from "@/lib/utils";
@@ -63,10 +64,10 @@ export function PopupCauHoiPhu({
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-gold">
               <Sparkles className="size-3.5" aria-hidden />
-              {en ? `Auto-measured ${soCauTuDong} facial traits` : `Hệ thống đã tự tính ${soCauTuDong} nét từ gương mặt`}
+              {en ? D("Auto-measured {0} facial traits", soCauTuDong) : `Hệ thống đã tự tính ${soCauTuDong} nét từ gương mặt`}
             </p>
             <h3 id="popup-phi-anh-title" className="mt-1 font-serif text-xl text-fg">
-              {en ? "Quick check: Voice & Posture (optional)" : "Bổ sung nhanh: Giọng nói & Dáng đi (tuỳ chọn)"}
+              {en ? D("Quick check: Voice & Posture (optional)") : "Bổ sung nhanh: Giọng nói & Dáng đi (tuỳ chọn)"}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-fg-muted">
               {en
@@ -77,7 +78,7 @@ export function PopupCauHoiPhu({
           <button
             type="button"
             onClick={onDong}
-            aria-label={en ? "Close" : "Đóng"}
+            aria-label={en ? D("Close") : "Đóng"}
             className="rounded-full p-1.5 text-fg-faint hover:bg-bg/60 hover:text-fg"
           >
             <X className="size-4" aria-hidden />
@@ -129,7 +130,7 @@ export function PopupCauHoiPhu({
             onClick={() => onXong({})}
             data-testid="popup-bo-qua"
           >
-            {en ? "Skip & View Reading" : "Bỏ qua & Xem bài đọc ngay"}
+            {en ? D("Skip & View Reading") : "Bỏ qua & Xem bài đọc ngay"}
           </Button>
           <Button
             type="button"
@@ -145,7 +146,7 @@ export function PopupCauHoiPhu({
             data-testid="popup-xac-nhan"
           >
             {dangTai
-              ? (en ? "Generating…" : "Đang luận giải…")
+              ? (en ? D("Generating…") : "Đang luận giải…")
               : (en
                   ? `View Reading${daTraLoi ? ` (+${daTraLoi})` : ""}`
                   : `Xem bài đọc Đông – Tây${daTraLoi ? ` (+${daTraLoi})` : ""}`)}

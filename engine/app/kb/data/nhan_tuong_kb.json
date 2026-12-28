@@ -2974,8 +2974,7 @@
    "truong_phai": "cot_phap_nhuc_phap",
    "dieu_kien": {
     "cham_cot": [
-     "phang",
-     "khong_ro"
+     "phang"
     ]
    },
    "muc": null,
@@ -6473,24 +6472,24 @@
     "tu": 35,
     "den": 35,
     "han": "三十五歲太陽位",
-    "y": "Tuổi 35 ở Thái Dương — đuôi mắt một bên."
+    "y": "Tuổi 35 ở Thái Dương — con mắt một bên."
    },
    {
     "tu": 36,
     "den": 36,
     "han": "三十六上會太陰",
-    "y": "Tuổi 36 ở Thái Âm — đuôi mắt bên kia."
+    "y": "Tuổi 36 ở Thái Âm — con mắt bên kia."
    },
    {
     "tu": 37,
     "den": 37,
-    "han": "陽正當三十七",
+    "han": "中陽正當三十七",
     "y": "Tuổi 37 ở Trung Dương."
    },
    {
     "tu": 38,
     "den": 38,
-    "han": "三十八主亨",
+    "han": "中陰三十八主亨",
     "y": "Tuổi 38 ở Trung Âm; sách ghi là năm hanh thông."
    },
    {
