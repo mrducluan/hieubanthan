@@ -29,9 +29,16 @@ def _rx() -> re.Pattern | None:
     return re.compile(g, re.I) if g else None
 
 
+@nap.nho
+def _cap_thay() -> list:
+    """Bản Việt: `thay` trong KB. Ngôn ngữ khác: danh sách RIÊNG `loi_tre_thay.json` (lời của họ khác câu chữ nên số cặp cũng khác — đi qua bản
+    phủ thì bị cắt còn đúng số cặp tiếng Việt)."""
+    return nap.rieng("loi_tre_thay.json").get("thay") or _kb().get("thay") or []
+
+
 def thay(s: str) -> str:
     """Cặp viết thường chữ đầu trong KB cũng khớp khi cụm ấy đứng đầu câu ("dồn sức…" ↔ "Dồn sức…")."""
-    for a, b in _kb().get("thay") or []:
+    for a, b in _cap_thay():
         for x, y in ((a, b), (a[:1].upper() + a[1:], b[:1].upper() + b[1:])):
             if x in s:
                 s = s.replace(x, y)
@@ -146,6 +153,18 @@ def gap_truoc(ds_chuong: list[dict], tuoi_nay: int, ns: str = "") -> None:
             c["hop"] = [_hop(h, (ns, "truoc", c.get("ma"), i)) for i, h in enumerate(c["hop"])]
 
 
+_KHOA_CHU = frozenset({"loi", "loi_chu_y", "nhom", "noi_dung", "tieu_de", "y", "viec"})
+
+
+def _nguyen_khoi(o):
+    """Nói lại mọi trường CHỮ trong một khối lồng nhau (khoá mã, tên sách, câu Hán giữ nguyên)."""
+    if isinstance(o, list):
+        return [_nguyen_khoi(x) for x in o]
+    if isinstance(o, dict):
+        return {k: thay(v) if k in _KHOA_CHU and isinstance(v, str) else _nguyen_khoi(v) if isinstance(v, (dict, list)) else v for k, v in o.items()}
+    return o
+
+
 def ap(bc: dict, tuoi_nay: int, ns: str = "") -> dict:
     """Lọc bài `doi_song_1` cho trẻ (`tuoi_nay` = tuổi tròn ở ngày xem); người đủ 16 tuổi → trả nguyên. Bản Anh: nói lại
     chỉ có ở bản Việt, còn quyết định gập / bỏ (đổi cấu trúc bài) theo đúng bản Việt (`_q`) — `ns` tách khoá giữa các
@@ -162,6 +181,9 @@ def ap(bc: dict, tuoi_nay: int, ns: str = "") -> dict:
         mx = c.get("moi_xem")
         if isinstance(mx, dict) and isinstance(mx.get("cau_hoi"), str):
             mx["cau_hoi"] = thay(mx["cau_hoi"])
+        if isinstance(mx, dict) and isinstance(mx.get("diem_nhan"), (str, list)):
+            dn = mx["diem_nhan"]
+            mx["diem_nhan"] = thay(dn) if isinstance(dn, str) else [thay(x) if isinstance(x, str) else x for x in dn]
         if isinstance(c.get("tom_tat"), str):
             c["tom_tat"] = _cau(thay(c["tom_tat"]))
         if isinstance(c.get("doan"), list):
@@ -188,6 +210,9 @@ def ap(bc: dict, tuoi_nay: int, ns: str = "") -> dict:
                 o[ds_k] = giu
                 if not giu:                     # không để khối thẻ rỗng
                     c.pop(k)
+        for k in ("can_cu_sach", "sao_luu", "bieu_do"):       # khối phụ của chương: chỉ nói lại, không bỏ
+            if c.get(k):
+                c[k] = _nguyen_khoi(c[k])
         for g in c.get("dong_nam") or []:
             if (g.get("tuoi") or 0) - 1 >= config.TUOI_NGUOI_LON:    # năm đã lớn: giữ lời
                 continue

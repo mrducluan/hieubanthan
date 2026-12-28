@@ -225,7 +225,7 @@ def _hop_tap_quan(tq: dict, nam: int, day_du: bool) -> list[dict]:
         co.append(Lo(f"tgt.qh.{tq['quan_he_nam']}", _QH_LOI[tq["quan_he_nam"]]))
         ma.append(tq["quan_he_nam"])
     if tq["tam_tai"]:
-        co.append(Lo("tgt.tam_tai", "năm thứ {n} của Tam tai", n=tq['tam_tai']))
+        co.append(Lo(f"tgt.tam_tai.{tq['tam_tai']}", Lo("tgt.tam_tai", "năm thứ {n} của Tam tai", n=tq['tam_tai'])))
         ma.append(f"tam_tai{tq['tam_tai']}")
     if tq["kim_lau"]:
         co.append(Lo("tgt.kim_lau", "Kim lâu (tuổi mụ {t})", t=tq['tuoi_mu']))      # không nêu Thân/Thê/Tử ở bài này — tên dễ gây lo
@@ -291,7 +291,9 @@ def _bt_thang(bt_sinh: dict, tu: dt.date, so: int, ls: dict | None = None) -> li
         a, b, m = bt.muc_thang(pt, th["can"], th["chi"])
         # TUOI-16 / RIÊNG-1: tính tuổi tròn theo từng tháng tiết
         goi = bt._thang_kb(th["thap_than"], dsc.tuoi_tron(d0, th["tu"])) or Lo("tgt.bt.goi", "hợp làm việc chính, giữ nhịp đều")
-        ten = Lo("tgt.bt.ten", "Tháng {chi} ({tu}–{den})", chi=_tn.ten("chi", th['chi']), tu=_ngay_ngan(th['tu']), den=_ngay_ngan(th['den']))
+        ten = Lo("tgt.bt.ten", "Tháng {chi} ({tu}–{den})", chi=_tn.ten("chi", th['chi']), han=L._han_chi(th["chi"]), tu=_ngay_ngan(th['tu']), den=_ngay_ngan(th['den']))
+        if m == "can_chu_dong":        # lời theo thập thần nghe toàn khen → tháng cần lưu ý phải nói nhịp chậm trước
+            goi = Lo("bt_ds.nn.thang_can", "nên chậm một nhịp; {goi}", goi=goi)
         ra.append(_gan(kh.hop("thoi_diem", ten, f"{bt._hoa_dau(goi)}.{bt._cau_hai_cach(a, b, Lo('tgt.bt.thang_nay', 'tháng này'))}",
                               loi=bt._hoa_dau(goi),
                               can_cu=[Lo("tgt.bt.can_cu", "Lưu nguyệt (tháng theo tiết) {can} {chi} ({tt}), từ {tu}",
@@ -384,14 +386,24 @@ def gop_thang(ts: list[dict], tv: list[dict], bt: list[dict], lop: dict[str, dic
             + (b or {}).get("can_cu", [])[:1]
         tin = L.tin_hieu(o, a and a.get("muc"), b and b.get("muc")) if o else None
         tom = L.tom_lai(tin) if tin else h["noi_dung"]
-        viec = L.viec_chinh(o, h.get("hop_de"), tin) if o else ""
+        viec = L.viec_chinh(o, h.get("hop_de"), tin, chon_ngay=h["so"] not in (7, 9)) if o else ""
         hop = _gan(kh.hop("thoi_diem", h["tieu_de"], tom, can_cu=cu,
                           ma=kh.ma_mau("tgt", "thang", f"so{h['so']}", muc or "khac"), muc=muc,
                           **({"huong_xu_ly": viec} if viec else {})),
                    "hai_la_so" if a and b else "thanso", thang=h["thang"], so=h["so"])
-        hop["lop"] = hang
+        hop["lop"] = _xep_lop(hang)
         ra.append(hop)
     return _bot_lap(ra)
+
+
+def _co_thu_tu() -> bool:
+    return bool(ngon_ngu.SO.get(ngon_ngu.NGUOI_DOC.get(), {}).get("thu_tu_lop"))
+
+
+def _xep_lop(hang: list[dict], khoa: str = "ma") -> list[dict]:
+    """Thứ tự các cách xem theo thói quen người đọc (sổ `thu_tu_lop`: người Hàn mở bằng Bát tự, người Hoa bằng Tử vi); bản Việt / Anh giữ nguyên."""
+    tt = ngon_ngu.SO.get(ngon_ngu.NGUOI_DOC.get(), {}).get("thu_tu_lop")
+    return sorted(hang, key=lambda x: tt.index(x[khoa]) if x.get(khoa) in tt else len(tt)) if tt else hang
 
 
 def _bot_lap(ds: list[dict]) -> list[dict]:
@@ -467,6 +479,16 @@ def _hop_nam(c: dict, nguon: str) -> list[dict]:
 
 # ------------------------------------------------------------------ điểm vào
 @kh.vi_quyet_dinh       # CUA-TRE: bản Anh theo quyết định gập / bỏ của bản Việt (loi_tre)
+def _bo_lap_viec(chuong: list[dict]) -> None:
+    """Câu "nên làm" đã nằm nguyên trong thân hộp thì thân bỏ câu ấy (web in cả hai ngay cạnh nhau)."""
+    for h in (h for c in chuong for h in c["hop"]):
+        v, nd = (h.get("huong_xu_ly") or "").strip(), h.get("noi_dung") or ""
+        if len(v) > 12 and v in nd:
+            con = re.sub(r"\s{2,}", " ", nd.replace(v, "")).strip()
+            if len(con) > 12 and re.search(r"[.。!?！？]$", con):
+                h["noi_dung"] = con
+
+
 def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh: str | None = None,
         tv_sinh: dict | None = None, bt_sinh: dict | None = None, trong_so: dict | None = None,
         ca_nhan: dict | None = None, khai: dict | None = None) -> dict:
@@ -553,7 +575,7 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
                           *_doi_thuong(x), can_cu=[x["tieu_de"], x["can_cu"]],
                           ma=kh.ma_mau("tgt", "con_giap", L.slug(v["can_cu"].split(":")[0]), v["loai"])), "con_giap")
               for x, v in zip(tt["diem_nhan"], tt_vi["diem_nhan"])
-              if not v["can_cu"].startswith("Cửu Diệu") and not v["tieu_de"].startswith("Năm thứ")
+              if not v["can_cu"].startswith("Cửu Diệu") and (ngon_ngu.co_tuc("kim_lau") or not v["can_cu"].startswith("Tuổi mụ")) and not v["tieu_de"].startswith("Năm thứ")
               and not (v["can_cu"].startswith("Địa chi") and v["loai"] == "luu_y")]
     pt_nam = L.phong_thuy_nam(nam, quai)
     hop_pt = [_gan(kh.hop("diem_manh" if pt_nam["goc_hop"] else "loi_khuyen",
@@ -566,10 +588,15 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
 
     # ---- chương 1: 3 tháng tới + tóm tắt năm (miễn phí) — đủ lớp như chương 12 tháng, để người đọc thấy giá trị thật
     cg1 = [h for h in cg_nam if h["loai"] == "diem_manh"][:1]
+    if _co_thu_tu():          # người Hoa / Hàn: mở bằng lá số, số học để sau
+        tom_nam = [h for h in tom_nam if h["nguon"] == "hai_la_so"] + _xep_lop([h for h in tom_nam if h["nguon"] != "hai_la_so"], "nguon")
+        if h_nq:
+            tom = h_nq["tieu_de"].rstrip(".。") + Lo("tgt.cham_cau", ".")
     hop1 = tom_nam + xep + cg1 + hop_pt + _hop_tap_quan(tq, nam, False) + thang12[:3]
-    lop_co = [Lo("tgt.lop.thanso", "thần số"), Lo("tgt.lop.con_giap", "con giáp"), Lo("tgt.lop.phong_thuy", "phong thuỷ"),
-              Lo("tgt.lop.ngay_dep", "ngày đẹp")] + ([Lo("tgt.ten.tuvi", "Tử vi")] if tv_sinh else []) \
-        + ([Lo("tgt.ten.battu", "Bát tự")] if bt_sinh else [])
+    lop_co = [("thanso", Lo("tgt.lop.thanso", "thần số")), ("con_giap", Lo("tgt.lop.con_giap", "con giáp")), ("phong_thuy", Lo("tgt.lop.phong_thuy", "phong thuỷ")),
+              ("ngay_dep", Lo("tgt.lop.ngay_dep", "ngày đẹp"))] + ([("tuvi", Lo("tgt.ten.tuvi", "Tử vi"))] if tv_sinh else []) \
+        + ([("battu", Lo("tgt.ten.battu", "Bát tự"))] if bt_sinh else [])
+    lop_co = [x["ten"] for x in _xep_lop([{"ma": a, "ten": b} for a, b in lop_co])]
     doan1 = [tom, Lo("tgt.c1.doan", "Mỗi tháng đọc theo {ds} và {cuoi}. Đây là nhịp gợi ý để sắp việc, không phải dự báo.",
                      ds=dinh_dang.ke(lop_co[:-1]), cuoi=lop_co[-1])]
     c1 = kh.chuong("tom_tat", Lo("tgt.c1.td", "Ba tháng tới & năm {nam} tóm tắt", nam=nam), doan1, hop=_khong_trung_ma(hop1), tom_tat=tom,
@@ -578,7 +605,9 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
     # ---- chương 2: 12 tháng tới
     noi_bat = thang_noi_bat(ts12 + tv12 + bt12)
     hop2 = noi_bat + thang12
-    thuan = [h["thang"] for h in ts12 if h.get("so") in (1, 8)]
+    # tháng các cách khác đã nhắc chậm (hoặc xung tuổi) thì không kể là tháng hợp khởi sự
+    cham = {t_ for h in xep if ".cham" in h["ma_mau"] for t_ in h["cac_thang"]} | {k for k, o in lop12.items() if o["con_giap"]["quan_he"] == "xung"}
+    thuan = [h["thang"] for h in ts12 if h.get("so") in (1, 8) and h["thang"] not in cham]
     hop_tuoi = [k for k, o in lop12.items() if o["con_giap"]["loai"] == "thuan"]
     doan2 = [Lo("tgt.c2.doan", "Mười hai tháng tới, mỗi tháng dương lịch một hộp ghép {n} cách xem: {ds}. "
                 "Tử vi lấy tháng âm, Bát tự và con giáp lấy tháng theo tiết chứa ngày 15 của tháng.", n=len(lop_co), ds=dinh_dang.ke(lop_co)),
@@ -703,4 +732,6 @@ def lap(ngay_sinh: dt.date, hom_nay: dt.date, nam: int | None = None, gioi_tinh:
           "ket": Lo("tgt.ket", "Đây là nhịp gợi ý để bạn tự sắp việc. Quyết định lớn vẫn dựa trên điều kiện thực tế của bạn.")}
     tuoi = hc.tuoi_tron(ngay_sinh, hom_nay)
     bc.update(dsc.vai_doc(tuoi))
-    return loi_cao_tuoi.ap(loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi), tuoi, "tgt")     # CUA-TRE: bài trẻ qua một cửa
+    bc = loi_cao_tuoi.ap(loi_tre.ap(kh.ap_hoc(bc, trong_so, ca_nhan), tuoi), tuoi, "tgt")     # CUA-TRE: bài trẻ qua một cửa
+    _bo_lap_viec(bc["chuong"])
+    return bc

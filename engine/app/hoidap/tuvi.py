@@ -41,6 +41,8 @@ from app.narrative.ngan_sach import mo_ta_loi
 CHE_DO = ("tham_khao", "chi_tiet")
 THU_TU_CUNG = ["Mệnh", "Huynh Đệ", "Phu Thê", "Tử Nữ", "Tài Bạch", "Tật Ách", "Thiên Di",
                "Nô Bộc", "Quan Lộc", "Điền Trạch", "Phúc Đức", "Phụ Mẫu"]
+# Bảng phái Trung có bảy bậc (廟旺得利平不陷); bài luận chấm theo năm bậc → 利, 不 đọc như 平 (đúng khi `ngon_ngu.do_sang_trung`).
+NAM_BAC = {"Hạn": "Hãm", "Lợi": "Bình", "Bất": "Bình"}
 DO_SANG_CHUAN = {"Hạn": "Hãm"}          # iztro vi-VN ghi "Hạn" cho 陷 (hãm)
 HOA = {"loc": "Lộc", "quyen": "Quyền", "khoa": "Khoa", "ky": "Kỵ"}
 THU_TU_HOA = ["Lộc", "Quyền", "Khoa", "Kỵ"]
@@ -520,11 +522,12 @@ def _ap_y_dinh(kq: dict, yd: str, t: str) -> None:
 def tom_tat(la: dict) -> dict:
     """Lá số thô iztro (vi-VN) → dạng gọn cho RULES: cung theo tên, sao, độ sáng, tứ hoá."""
     ten_phu = set(kb.ten_phu_tinh())
+    trung = ngon_ngu.do_sang_trung()
     cung, tu_hoa = [], []
     for p in la["palaces"]:
         # Độ sáng chính tinh: mặc định bảng Nam phái (chốt 2026-10-01); giữ bảng phái Trung (iztro) để đối chiếu.
         chinh = [{"ten": s["name"],
-                  "do_sang": tuvi_do_sang_vn.do_sang(s["name"], p["earthlyBranch"])
+                  "do_sang": (NAM_BAC.get(s["brightness"], s["brightness"]) if trung else tuvi_do_sang_vn.do_sang(s["name"], p["earthlyBranch"]))
                   or DO_SANG_CHUAN.get(s["brightness"], s["brightness"]) or None,
                   "do_sang_trung": DO_SANG_CHUAN.get(s["brightness"], s["brightness"]) or None,
                   "tu_hoa": s["mutagen"] or None} for s in p["majorStars"]]

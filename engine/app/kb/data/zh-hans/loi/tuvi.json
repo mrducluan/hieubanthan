@@ -51,7 +51,7 @@
  "tuvi_ls.ln.phai.dia_chi_thang.ten": "依月份地支",
  "tuvi_ls.ln.phai.dia_chi_thang.cach_tinh": "地支和该月相同的宫就是流月宫：正月在寅，二月在卯，依此类推。同一年里每张命盘都一样，只有宫里的星不同。",
  "tuvi_ls.ln.phai.dia_chi_thang.nguon": "台湾紫微软件的“流月地支”选项",
- "tuvi_ls.the.vi_tri": "{sao}在{cung}，亮度{do_sang}（依越南派）",
+ "tuvi_ls.the.vi_tri": "{sao}在{cung}，亮度{do_sang}",
  "tuvi_ls.the.vi_tri_muon": "{sao}在{muon_tu}（亮度{do_sang}），照到{cung}；这一宫无主星，所以借星",
  "tuvi_ls.the.chua_ro_do_sang": "亮度未定",
  "tuvi_ls.the.net_chung": "{sao}的基本性质（{han}，五行属{hanh}）：{tinh_chat}",

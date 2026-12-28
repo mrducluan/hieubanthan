@@ -28,6 +28,8 @@ export interface ChuForm {
   ngay: string; nam: string; namGoiY: string; thang: string; thangX: string; ngayO: string; ngayX: string;
   gio: string; gioO: string; gioDs: string[]; phut: string; phutX: string; gioiTinh: string; nu: string; nam_: string; noi: string;
   chinhGio?: string; loiNgay: string; loiThieu: string; loiChung: string; dangTinh: string; dongY: string; riengTu: string; mon: string;
+  /** Âm lịch theo múi giờ nơi người đọc sống. */ lichAm: "trung" | "han";
+  /** Loại lịch của ngày sinh: dương / âm / tháng nhuận âm. */ lich: { nhan: string; duong: string; am: string; nhuan: string; loi: string };
 }
 export interface NoiSinh { ma: string; ten: string }
 export type MaMon = "tu-vi" | "bat-tu" | "thoi-gian";

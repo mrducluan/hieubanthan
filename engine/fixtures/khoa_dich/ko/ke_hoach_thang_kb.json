@@ -13,12 +13,12 @@
  },
  "dau": {
   "thanso": "63af476bc5ed7c",
-  "con_giap": "382ee42d982694",
+  "con_giap": "382ee42d4ae0f7",
   "tuvi": "7781055283ddb6",
   "battu": "bc3d172a5db30c"
  },
  "cham": {
-  "con_giap": "0a89ab2525a32d",
+  "con_giap": "0a89ab257391cf",
   "tuvi": "f725b101ccffa0",
   "battu": "77bb0246766c14",
   "khong_ngay": "2b5e40e6dd64bd",
@@ -70,7 +70,7 @@
    "ten": "f52bb43b0b12a0",
    "cau_hoi": "d841298cb978e1",
    "so_hop": {
-    "8": "5c1a065d05a115",
+    "8": "5c1a065d9200d2",
     "2": "0321747bfeb365"
    },
    "viec_lam": [

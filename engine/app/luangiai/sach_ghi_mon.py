@@ -187,7 +187,7 @@ def tuvi_nhom(cung: list[dict]) -> list[tuple[str, str, list[tuple[dict, str]]]]
         hoa = {s["tu_hoa"] for s in sao_cung if s.get("tu_hoa")}
         cac: list[tuple[dict, str]] = []
         for s in sao_cung:
-            cac += chon_tuvi_sao(s["ten"], ten, s.get("do_sang_nam_phai"), ten_sao, hoa, c.get("chi"), kb)
+            cac += chon_tuvi_sao(s["ten"], ten, s.get("do_sang_doc") or s.get("do_sang_nam_phai"), ten_sao, hoa, c.get("chi"), kb)
         nhom.append((ten, f"Cung {ten}", cac))
     return nhom
 

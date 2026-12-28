@@ -80,7 +80,7 @@ export function LaQuayLai({ ds, hoSo, xinMo = 0 }: { ds: TraiBaiDaLuu[]; hoSo: H
                   <p className="mt-1 text-sm leading-relaxed text-fg">{l.nhan_xet.join(" ")}</p>
                   <ul className="mt-2 space-y-1 text-xs text-fg-muted">
                     {l.gap.map((g) => (
-                      <li key={g.lan} className="break-words"><b className="font-semibold text-fg">{luc(g.lan)}</b> · {g.vi_tri}{g.nguoc ? ` · ${c("lap.nguoc")}` : ""}{lan[g.lan]?.cau ? ` · “${lan[g.lan]!.cau}”` : ""}</li>
+                      <li key={g.lan} className="break-words"><b className="font-semibold text-fg">{luc(g.lan)}</b> · {g.vi_tri}{g.nguoc ? ` · ${c("lap.nguoc")}` : ""}{lan[g.lan]?.cau ? ` · ${D("“{0}”", lan[g.lan]!.cau)}` : ""}</li>
                     ))}
                   </ul>
                 </div>

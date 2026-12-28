@@ -22,6 +22,9 @@ SO: dict[str, dict] = _SO["ngon_ngu"]
 HO_TRO: tuple[str, ...] = tuple(SO)
 
 HIEN_TAI: ContextVar[str] = ContextVar("ngon_ngu", default=MAC_DINH)
+# BA-3: ngôn ngữ của NGƯỜI ĐỌC lượt này. Khác `HIEN_TAI` ở chỗ lượt "bản Việt quyết" (`theo_viet`) chạy lồng bên trong không đổi nó — lựa
+# chọn phép đọc theo nơi người đọc sống (bảng độ sáng sao) phải như nhau ở lượt quyết định và lượt viết lời.
+NGUOI_DOC: ContextVar[str] = ContextVar("ngon_ngu_nguoi_doc", default=MAC_DINH)
 # Ý7 (HTT-2 mục 8, 2026-11-09): biến thể theo thị trường của cùng một ngôn ngữ ("en-us", "en-au"…) — chỉ là LỚP PHỦ MỎNG
 # chồng lên bản phủ ngôn ngữ (vài mẫu câu / cách viết), KB đọc vi → en → en-us; phiếu kiểm chứng ghi đúng biến thể để
 # `lech_ngon_ngu` so A/B. Chỉ nhận biến thể CÓ thư mục `kb/data/<biến thể>/`; mã lạ → không biến thể (bản gốc của ngôn ngữ).
@@ -95,12 +98,16 @@ def la_viet() -> bool:
 @contextmanager
 def dung(ngon_ngu: str | None):
     """Đặt ngôn ngữ cho một đoạn mã (test, script, lời gọi nội bộ): `with ngon_ngu.dung("en"): …`."""
-    tok = HIEN_TAI.set(chuan(ngon_ngu))
+    ma = chuan(ngon_ngu)
+    tok = HIEN_TAI.set(ma)
+    tok_nd = NGUOI_DOC.set(ma) if ma != MAC_DINH else None
     tok_bt = BIEN_THE.set(bien_the_cua(ngon_ngu))
     try:
         yield
     finally:
         BIEN_THE.reset(tok_bt)
+        if tok_nd:
+            NGUOI_DOC.reset(tok_nd)
         HIEN_TAI.reset(tok)
 
 
@@ -125,6 +132,11 @@ def co_tuc(ma: str) -> bool:
     return s.get("tap_quan", "viet") == "viet" or ma in s.get("tuc_giu", ())
 
 
+def do_sang_trung() -> bool:
+    """Bài luận Tử vi đọc độ sáng chính tinh theo bảng phái Trung (sổ `do_sang`) — người Hoa / Hàn quen bảng ấy, và lá số vẽ cũng theo nó."""
+    return SO.get(NGUOI_DOC.get(), {}).get("do_sang") == "trung"
+
+
 def gio_lich() -> float:
     """Múi giờ của âm lịch + tiết khí ở lịch ngày (Xem ngày tốt, lịch năm âm) theo người đọc — sổ `gio_lich`; mặc định giờ Việt Nam."""
     from app.config import CALENDAR_MERIDIAN_TZ  # noqa: PLC0415
@@ -136,7 +148,7 @@ def _khoa_truong_phai() -> tuple:
     if _TP is None:
         from app import truong_phai as _m  # noqa: PLC0415 — tránh vòng import (truong_phai → kb.nap → ngon_ngu)
         _TP = _m
-    return _TP.khoa()
+    return (*_TP.khoa(), do_sang_trung())
 
 
 def lru(maxsize: int | None = 128):

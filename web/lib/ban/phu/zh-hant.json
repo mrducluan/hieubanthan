@@ -1340,7 +1340,9 @@
   "Downloaded. Open the file to add it.": "已下載，打開檔案就能加進行事曆。",
   "If nothing downloaded, open this page in Chrome or Safari.": "如果沒有下載成功，請改用手機或電腦的一般瀏覽器開啟這一頁。",
   "Download blocked. Please try Chrome or Safari.": "沒有下載成功，請改用手機或電腦的一般瀏覽器再試一次。",
-  ": ": "："
+  ": ": "：",
+  "“{0}”": "「{0}」",
+  " — ": "。"
  },
  "chung": {
   "ho_so.ho_ten": "姓名",
@@ -2158,10 +2160,10 @@
   "nut.hoi_khac": "換個問題",
   "goi_y_hoi.dan": "最近在煩惱什麼？選一個主題看看範例問題，或直接在下面寫。",
   "goi_y_hoi.aria": "關於{ten}的範例問題",
-  "o_cau.nhan": "你想問牌的事。問得越具體，解讀越貼近你的狀況（範例可以隨意修改，伺服器不會保存）",
+  "o_cau.nhan": "想問的問題。寫得越具體，解讀越貼近你的狀況（範例可以隨意修改，伺服器不會保存）",
   "o_cau.goi_y": "例如：我該接受這份新工作嗎？",
-  "hieu.hieu": "我的理解是",
-  "hieu.ve": "關於",
+  "hieu.hieu": "我的理解：",
+  "hieu.ve": "，主題是",
   "hieu.duong_a": "第一條路：",
   "hieu.duong_b": "第二條路：",
   "hieu.mo": "解讀會先回答這個問題。",

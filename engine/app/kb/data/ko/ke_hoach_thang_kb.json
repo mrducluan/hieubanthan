@@ -14,12 +14,12 @@
  },
  "dau": {
   "thanso": "개인월 {so}: {hop}에 좋음",
-  "con_giap": "{chi_thang}월이 {chi_tuoi}과 합",
+  "con_giap": "{chi_thang}월이 {chi_tuoi}와 합",
   "tuvi": "자미두수 순조로움",
   "battu": "사주 순조로움"
  },
  "cham": {
-  "con_giap": "{chi_thang}월이 {chi_tuoi}과 충",
+  "con_giap": "{chi_thang}월이 {chi_tuoi}와 충",
   "tuvi": "자미두수 살필 점 있음",
   "battu": "사주 살필 점 있음",
   "khong_ngay": "택일력에 이 일에 맞는 날이 없음",
@@ -71,7 +71,7 @@
    "ten": "계약, 연봉 협상, 큰일 매듭짓기",
    "cau_hoi": "계약하거나 연봉을 협상하기 좋은 달은 언제인가요?",
    "so_hop": {
-    "8": "계약 매듭짓기, 돈 이야기 하기",
+    "8": "계약 매듭짓기, 돈 이야기 꺼내기",
     "2": "부드럽게 협상하기"
    },
    "viec_lam": [

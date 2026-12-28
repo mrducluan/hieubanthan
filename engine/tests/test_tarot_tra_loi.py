@@ -145,7 +145,8 @@ def test_hai_lua_chon_so_hai_duong():
     bc = tr.bao_cao("hai_lua_chon", la, cau_hoi="Nên ở lại công ty cũ hay chuyển sang công ty mới?", ngay_xem=XEM)
     c = bc["chuong"][0]
     assert c["nghieng"] == "tien" and c["hop"][0]["tieu_de"] == "Đường B nghiêng hơn"
-    assert any("Đường A là ở lại / giữ như cũ; đường B là thay đổi" in d for d in c["doan"])
+    assert c["hop"][0]["noi_dung"].startswith("Đường A là ở lại / giữ như cũ; đường B là thay đổi")      # nói A / B là gì trước khi nói đường nào
+    assert any(h["tieu_de"].startswith("Đường B — thay đổi") for h in c["hop"])
     ma = [h["vi_tri"]["ma"] for h in c["hop"] if h.get("vi_tri")]
     assert "lua_chon_1" in ma and "lua_chon_2" in ma
     assert kh.kiem_giong_van(bc) == []

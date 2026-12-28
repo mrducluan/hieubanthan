@@ -695,7 +695,9 @@
   "Downloaded. Open the file to add it.": "내려받았어요. 파일을 열면 캘린더에 들어가요.",
   "If nothing downloaded, open this page in Chrome or Safari.": "내려받기가 안 되면 크롬이나 사파리에서 이 페이지를 열어 주세요.",
   "Download blocked. Please try Chrome or Safari.": "내려받지 못했어요. 크롬이나 사파리에서 다시 해 주세요.",
-  ": ": ": "
+  ": ": ": ",
+  "“{0}”": "“{0}”",
+  " — ": " · "
  },
  "tv": {
   "dau.ten": "자미두수 명반 보기: 올해 무엇을 살피면 좋을까요?",
@@ -2252,7 +2254,7 @@
   "lap.tieu_de": "자꾸 다시 나오는 카드는?",
   "lap.moi": "최근 {lan}번 뽑는 동안 두 번 이상 나온 카드가 {n}장 있어요.",
   "lap.moi_mot": "최근 {lan}번 뽑는 동안 두 번 이상 나온 카드가 한 장 있어요.",
-  "lap.moi_khong": "최근 {lan}번 뽑는 동안 다시 나온 카드는 아직 없어요. 유난히 자주 나온 슈트나 숫자가 있는지는 볼 수 있어요.",
+  "lap.moi_khong": "최근 {lan}번 뽑는 동안 다시 나온 카드는 아직 없어요. 유난히 자주 나온 수트나 숫자가 있는지는 볼 수 있어요.",
   "lap.nut": "다시 나온 카드의 뜻 보기",
   "lap.dang": "살펴보는 중…",
   "lap.rieng_tu": "버튼을 누르면 뜻을 찾기 위해 카드, 스프레드, 주제와 프로필의 생년월일(있는 경우)을 보내고 저장하지는 않아요. 질문은 이 기기에만 남아요.",
@@ -2264,7 +2266,7 @@
   "lap.khi_nguoc": "역방향일 때",
   "lap.gan_nhat": "가장 최근에 나왔을 때:",
   "lap.con_lai": "두 번 이상 나온 다른 카드:",
-  "lap.khong_nhom": "우연으로 보기 어려울 만큼 자주 나온 슈트나 숫자는 없어요.",
+  "lap.khong_nhom": "우연으로 보기 어려울 만큼 자주 나온 수트나 숫자는 없어요.",
   "lap.trong_bai": "전에도 만난 카드예요: {ten}.",
   "lap.trong_bai_nhieu": "전에도 만난 카드들이에요: {ten}.",
   "lap.xem_ngay": "지난 기록 보기",

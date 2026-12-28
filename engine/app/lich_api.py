@@ -94,7 +94,7 @@ class DoiLichInput(BaseModel):
     nhuan: bool = False                 # chỉ với am_sang_duong
     noi_sinh: str | None = Field(default=None, max_length=40)
     # TP-LICH: ngày âm người dùng nhập theo âm lịch nào (sổ tử vi/lịch Trung Quốc → "trung").
-    lich: Literal["viet", "trung"] = "viet"
+    lich: Literal["viet", "trung", "han"] = "viet"       # "han": âm lịch Hàn Quốc (UTC+9)
 
 
 def _tz_lich(d: _dt.date, noi_sinh: str | None) -> float:
@@ -112,8 +112,8 @@ def api_doi_lich(inp: DoiLichInput) -> dict:
     try:
         if inp.chieu == "am_sang_duong":
             args = (inp.ngay, inp.thang, inp.nam, 1 if inp.nhuan else 0)
-            if inp.lich == "trung":
-                tz = config.TZ_LICH_AM["trung"]
+            if inp.lich != "viet":
+                tz = config.TZ_LICH_AM[inp.lich]
                 d, m, y = lunar.lunar_to_solar(*args, tz)
             else:
                 d, m, y = lunar.lunar_to_solar(*args, config.CALENDAR_MERIDIAN_TZ)
@@ -124,7 +124,7 @@ def api_doi_lich(inp: DoiLichInput) -> dict:
             am = (inp.ngay, inp.thang, inp.nam, inp.nhuan)
         else:
             duong = _dt.date(inp.nam, inp.thang, inp.ngay)
-            tz = config.TZ_LICH_AM["trung"] if inp.lich == "trung" else _tz_lich(duong, inp.noi_sinh)
+            tz = config.TZ_LICH_AM[inp.lich] if inp.lich != "viet" else _tz_lich(duong, inp.noi_sinh)
             ld, lm, ly, leap = lunar.solar_to_lunar(duong.day, duong.month, duong.year, tz)
             am = (ld, lm, ly, bool(leap))
     except ValueError as e:

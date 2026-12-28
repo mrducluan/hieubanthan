@@ -200,7 +200,7 @@ def _theo_loi_viet(van_ban: str) -> str:
             van_ban = gian_phon.doi(van_ban)
         van_ban = _ZH_NGOAC.sub(r"（\1）", van_ban).replace("） ", "）")
         van_ban = _ZH_SAU_NGOAC.sub(lambda m: {";": "；", ",": "，", ":": "："}[m.group(1)], van_ban)
-        van_ban = _ZH_CUOI.sub("。", _ZH_CHAM.sub(r"\1", van_ban)).replace("：。", "：").replace("。；", "。").replace("；。", "。")
+        van_ban = _ZH_CUOI.sub("。", _ZH_CHAM.sub(r"\1", van_ban)).replace("：。", "：").replace("。；", "。").replace("；。", "。").replace("。 ", "。")
     elif nn == "ko":
         van_ban = _NGOAC_KO.sub("(", _NAM_KO.sub(r"\1년(", _CAN_CHI_KO.sub(r"\1", van_ban)))
         for mau, thay in _PHAY_KO:

@@ -113,7 +113,7 @@ def the_sach_xua(chuong: str, ls: dict, tuoi: int | None, da_dung: set[str]) -> 
         ten_sao = {s["ten"] for s in c["chinh_tinh"]} | set(c.get("phu_tinh") or [])
         hoa = {x["hoa"] for x in ls.get("tu_hoa") or [] if x["cung"] == cung}
         for s in c["chinh_tinh"]:
-            do_sang = s.get("do_sang_nam_phai") or s.get("do_sang")
+            do_sang = s.get("do_sang_doc") or s.get("do_sang_nam_phai") or s.get("do_sang")
             for m, ve in sm._loc(sm.chon_tuvi_sao(s["ten"], cung, do_sang, ten_sao, hoa, c.get("chi"), kb), tuoi):
                 if m["han"] in da_dung:
                     continue

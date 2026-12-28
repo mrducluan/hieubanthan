@@ -34,7 +34,7 @@ export function BaoCaoTarot({ bc, tb, boLa, ten, chanTrang, cau }: { bc: Bc; tb:
     <div data-testid="bao-cao-tarot">
       {cau && (
         <p className="mb-3 rounded-xl border border-line/60 bg-bg/40 px-4 py-2.5 text-sm text-fg-muted" data-testid="cau-hoi-da-hoi">
-          {c("hoi_gon.ban_hoi")} <span className="text-fg">“{cau}”</span>
+          {c("hoi_gon.ban_hoi")} <span className="text-fg">{D("“{0}”", cau)}</span>
         </p>
       )}
       <div className="glass mb-8 rounded-2xl p-4 sm:p-6">

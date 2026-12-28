@@ -70,7 +70,7 @@
   "noi_bat": {
     "tieu_de": "Tháng hội nhiều cách thuận nhất: {ds}",
     "loi": "Trong 12 tháng tới, đây là lúc nhiều cách xem cùng nói thuận ({ly_do}). Hợp để dành cho việc bạn muốn bắt đầu hoặc chốt.",
-    "di_cham_tieu_de": "Tháng nên đi chậm một nhịp: {ds}",
+    "di_cham_tieu_de": "Tháng nên đi chậm nhất: {ds}",
     "di_cham_loi": "Đây là lúc nhiều cách xem cùng nhắc thận trọng ({ly_do}). Việc lớn nên chuẩn bị kỹ hơn và để dư thời gian.",
     "can_cu": "Đếm theo từng lớp đã tính: con giáp hợp tuổi, sao tốt của tháng vào góc hợp mệnh, mức Tử vi / Bát tự của tháng. Không phải điểm số."
   },

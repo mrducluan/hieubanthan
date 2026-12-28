@@ -57,7 +57,7 @@
   "noi_bat": {
     "tieu_de": "Months where the most readings agree it is favorable: {ds}",
     "loi": "Over the next 12 months, this is when several readings agree it is favorable ({ly_do}). Good to keep for something you want to start or close.",
-    "di_cham_tieu_de": "Months to slow down a beat: {ds}",
+    "di_cham_tieu_de": "Months to slow down most: {ds}",
     "di_cham_loi": "This is when several readings agree on caution ({ly_do}). Prepare big plans more carefully and leave extra time.",
     "can_cu": "Counted from each layer already worked out: zodiac match with your sign, the month's good star in a corner that suits you, and the month's Zi Wei / BaZi level. Not a score."
   },

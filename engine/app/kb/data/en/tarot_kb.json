@@ -585,6 +585,11 @@
     "dieu_kien": "Yes, with a condition",
     "cho": "Not yet"
    },
+   "tieu_de_thoi_diem": {
+    "tien": "The timing is open",
+    "dieu_kien": "Not quite ripe",
+    "cho": "Not the time yet"
+   },
    "tieu_de_ket_qua": {
     "tien": "Leans favorable",
     "dieu_kien": "Depends on how you go about it",
@@ -1023,6 +1028,11 @@
    "Sleep enough at regular hours for 7 days straight.",
    "Have a checkup if it has been a while.",
    "Drop one thing from this week's schedule. Cards are not medical advice."
+  ],
+  "_lua_chon": [
+   "Draw two columns: one year from now, what each path gives you and what it takes away.",
+   "Ask someone who has walked each path what turned out different from what they expected.",
+   "Live one day as if you had chosen path A, the next as if you had chosen path B, and notice which day felt lighter."
   ],
   "_linh_vuc": {
    "cong_viec": [

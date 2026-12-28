@@ -236,7 +236,7 @@ export function Tarot() {
         {buoc !== "hoi" ? (
           <div className="glass flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl px-5 py-3 text-sm" data-testid="buoc-hoi-gon">
             <p className="min-w-0 flex-1 basis-64 text-fg-muted">
-              {cau.trim() ? <>{t("hoi_gon.ban_hoi")} <span className="text-fg">“{cau.trim()}”</span> · </> : null}{tb ? <>{t("hoi_gon.trai_bai")} <b className="text-fg">{tb.ngan}</b></> : null}
+              {cau.trim() ? <>{t("hoi_gon.ban_hoi")} <span className="text-fg">{D("“{0}”", cau.trim())}</span> · </> : null}{tb ? <>{t("hoi_gon.trai_bai")} <b className="text-fg">{tb.ngan}</b></> : null}
             </p>
             <Button variant="secondary" size="sm" onClick={lamLai} data-testid="nut-lam-lai"><RotateCcw aria-hidden /> {t("nut.hoi_khac")}</Button>
           </div>
@@ -273,7 +273,7 @@ export function Tarot() {
                 <>
                   <p className="text-fg-muted">
                     {t("hieu.hieu")} <b className="text-fg">{hieu.ten_y_dinh}</b>{hieu.nhan_viec ? <> {t("hieu.ve")} <b className="text-fg">{hieu.nhan_viec}</b></> : null}
-                    {hieu.lua_chon ? <> — {t("hieu.duong_a")} <b className="text-fg">{hieu.lua_chon[0]}</b>, {t("hieu.duong_b")} <b className="text-fg">{hieu.lua_chon[1]}</b></> : null}.
+                    {hieu.lua_chon ? <>{D(" — ")}{t("hieu.duong_a")} <b className="text-fg">{hieu.lua_chon[0]}</b>{D(", ")}{t("hieu.duong_b")} <b className="text-fg">{hieu.lua_chon[1]}</b></> : null}{D(".")}
                     {" "}{t("hieu.mo")}
                   </p>
                   {hieu.loi && <p className="mt-1 text-fg-faint">{hieu.loi}</p>}

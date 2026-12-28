@@ -214,11 +214,13 @@ async def require_engine_key(request: Request, call_next):
     # QTE-2: ngôn ngữ của lượt gọi — header `x-ngon-ngu` (web gửi) thắng query `?ngon_ngu=`; lạ → "vi". Chỉ lớp CHỮ
     # (kb.nap, kb.ten, lời RULES) đọc; phép tính không đổi theo ngôn ngữ.
     tok_nn = ngon_ngu.HIEN_TAI.set(ngon_ngu.chuan(_nn_tho))
+    tok_nd = ngon_ngu.NGUOI_DOC.set(ngon_ngu.chuan(_nn_tho))
     tok_bt = ngon_ngu.BIEN_THE.set(ngon_ngu.bien_the_cua(_nn_tho))   # Ý7: biến thể thị trường (en-us…) nếu có bản phủ
     try:
         return await call_next(request)
     finally:
         ngon_ngu.BIEN_THE.reset(tok_bt)
+        ngon_ngu.NGUOI_DOC.reset(tok_nd)
         ngon_ngu.HIEN_TAI.reset(tok_nn)
         ngan_sach.NGUOI_GOI.reset(tok)
         for _m, _t in reversed(tok_tp):

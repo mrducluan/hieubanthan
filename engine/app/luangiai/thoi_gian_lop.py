@@ -63,15 +63,16 @@ def con_giap_thang(chi_tuoi: str, chi_thang: str) -> dict:
             "loi": o["loi"]}
 
 
-def _goc(cung: dict, quai: str | None) -> tuple[dict | None, dict | None, list[str]]:
-    """(góc hợp mệnh có sao tốt, góc sao tốt nhất bất kể mệnh, các phương nên giữ yên)."""
+def _goc(cung: dict, quai: str | None, tranh: tuple | set = ()) -> tuple[dict | None, dict | None, list[str]]:
+    """(góc hợp mệnh có sao tốt, góc sao tốt nhất bất kể mệnh, các phương nên giữ yên). `tranh` = phương cả năm đã dặn giữ yên: sao
+    tháng có tốt cũng không gợi dùng góc ấy (xem năm trước, tháng sau)."""
     o = {PHUONG[k]: s for k, s in cung.items() if k != "Trung cung"}
     yen = [ph for ph, s in o.items() if s in SAO_YEN]
     bang = P.bang_huong(quai) if quai else {}
     hop = tot = None
     for s in SAO_TOT:
         ph = next((p for p, x in o.items() if x == s), None)
-        if ph is None:
+        if ph is None or ph in tranh:
             continue
         tot = tot or {"phuong": ph, "sao": s, "ten_sao": HK.SAO[s]}
         if quai and hop is None and P.du_nien(quai, ph)["cat"]:
@@ -92,7 +93,9 @@ def _loi_goc(hop, tot, khoa_hop="goc_hop", khoa_tot="goc_tot", **them) -> str:
 
 def phong_thuy_thang(giua: dt.date, quai: str | None) -> dict:
     ln = HK.luu_nguyet_tai(giua)
-    hop, tot, yen = _goc(ln["cung"], quai)
+    from app.luangiai.nam_tong_quan import _lap_xuan  # noqa: PLC0415
+    sao_nam = HK.luu_nien(giua.year if giua >= _lap_xuan(giua.year) else giua.year - 1)["cung"]
+    hop, tot, yen = _goc(ln["cung"], quai, {PHUONG[k] for k, s in sao_nam.items() if k != "Trung cung" and s in SAO_YEN})
     pt = _kb()["phong_thuy"]
     chinh = _loi_goc(hop, tot)
     ten_yen = {PHUONG[k]: HK.SAO[s] for k, s in ln["cung"].items() if k != "Trung cung" and s in SAO_YEN}
@@ -214,8 +217,13 @@ def hang_lop(o: dict, truoc: dict | None = None, da_noi: set | None = None) -> l
     ]
 
 
+def _han_chi(chi: str) -> str:
+    """Chữ Hán của một chi — tháng chi tiếng Hàn đọc trùng tháng dương ("유월" = tháng Dậu lẫn tháng 6)."""
+    return (_tn.muc("chi", chi) or {}).get("han") or ""
+
+
 def can_cu_lop(o: dict) -> list[str]:
-    return [L("tgl.can_cu_cg", "Con giáp: tháng {chi} (tháng theo tiết chứa ngày 15) – tuổi {tuoi}", chi=_c(o['chi_thang']), tuoi=ten_tuoi(o['chi_tuoi'])),
+    return [L("tgl.can_cu_cg", "Con giáp: tháng {chi} (tháng theo tiết chứa ngày 15) – tuổi {tuoi}", chi=_c(o['chi_thang']), han=_han_chi(o['chi_thang']), tuoi=ten_tuoi(o['chi_tuoi'])),
             o["phong_thuy"]["can_cu"], _kn(o)["can_cu"]]
 
 
@@ -236,7 +244,15 @@ def tin_hieu(o: dict, muc_tv: str | None, muc_bt: str | None) -> dict:
     return {"thang": o["thang"], "dau": dau, "cham": cham, "va_cham": o["con_giap"]["quan_he"] in ("hinh", "hai")}
 
 
-def viec_chinh(o: dict, hop_de: str | None = None, th: dict | None = None) -> str:
+def _ngay_hop(o: dict) -> str:
+    """Ngày đẹp để hẹn việc của tháng: ưu tiên ngày nằm TRONG tháng tiết đã chấm (tháng tiết chứa ngày 15) — ngày 1–5 dương lịch thường
+    còn thuộc tháng tiết trước, mức của nó là của tháng trước."""
+    chi = o["chi_thang"]
+    trong = [x for x in o["ngay_dep"] if HK.luu_nguyet_tai(dt.date.fromisoformat(x["ngay"]))["chi_thang"] == chi]
+    return _dm((trong or o["ngay_dep"])[0]["ngay"])
+
+
+def viec_chinh(o: dict, hop_de: str | None = None, th: dict | None = None, chon_ngay: bool = True) -> str:
     """MỘT việc nên làm của tháng (EN-2 ND-8): tháng xung tuổi → giấy tờ, chưa vội ký; có ngày đẹp → việc quan trọng đặt
     vào ngày ấy; không thì việc tháng cá nhân gợi ý. Chỉ ghép dữ kiện đã tính. DUYET-13: `th` = `tin_hieu` của tháng —
     từ hai lớp nhắc chậm (kể cả khi có lớp thuận, vì hộp "hai lá số cùng nhắc đi chậm" nói cùng tháng) thì không giục đặt
@@ -246,13 +262,12 @@ def viec_chinh(o: dict, hop_de: str | None = None, th: dict | None = None) -> st
     if th and len(th["cham"]) >= 2:
         if o["ngay_dep"]:
             return L("tgl.viec.cham_ngay", "Việc lớn dời được thì để sang tháng khác; buộc làm trong tháng thì chọn ngày {ngay}, "
-                     "chuẩn bị kỹ giấy tờ và nhờ sẵn người hỗ trợ.", ngay=_dm(o["ngay_dep"][0]["ngay"]))
+                     "chuẩn bị kỹ giấy tờ và nhờ sẵn người hỗ trợ.", ngay=_ngay_hop(o))
         return L("tgl.viec.cham", "Việc lớn dời được thì để sang tháng khác; buộc làm trong tháng thì chuẩn bị kỹ giấy tờ và "
                  "nhờ sẵn người hỗ trợ.")
-    if o["ngay_dep"]:
-        x = o["ngay_dep"][0]
-        return (L("tgl.viec.ngay_de", "Việc quan trọng nhất tháng ({de}) nên đặt vào ngày {ngay}.", de=hop_de, ngay=_dm(x['ngay'])) if hop_de
-                else L("tgl.viec.ngay", "Việc quan trọng nhất tháng nên đặt vào ngày {ngay}.", ngay=_dm(x['ngay'])))
+    if o["ngay_dep"] and (chon_ngay or not hop_de):       # nghỉ ngơi, khép việc cũ là việc của cả tháng, không đặt vào một ngày
+        return (L("tgl.viec.ngay_de", "Việc quan trọng nhất tháng ({de}) nên đặt vào ngày {ngay}.", de=hop_de, ngay=_ngay_hop(o)) if hop_de
+                else L("tgl.viec.ngay", "Việc quan trọng nhất tháng nên đặt vào ngày {ngay}.", ngay=_ngay_hop(o)))
     return L("tgl.viec.danh", "Dành tháng này cho: {de}.", de=hop_de) if hop_de else ""
 
 
