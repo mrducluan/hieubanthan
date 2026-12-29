@@ -60,7 +60,7 @@ def test_lan_cham_la_ngay_vn_cua_thoi_diem_that(ma):
         assert min(_lech(ma, d + dt.timedelta(days=i), lon) for i in (-1, 0, 1)) < 0.1
 
 
-# --- Kho transit viết lại (724 mục) ----------------------------------------------------------------------------------
+# --- Kho transit viết lại (727 mục) ----------------------------------------------------------------------------------
 import json as _json
 import re as _re
 from pathlib import Path as _Path
@@ -84,9 +84,9 @@ def _chuoi(d):
     return [s for sec in _SEC for o in d[sec].values() for s in o.values() if isinstance(s, str)]
 
 
-def test_kho_transit_du_724_muc_va_hai_ban_cung_khoa():
+def test_kho_transit_du_muc_va_hai_ban_cung_khoa():
     vi, en = _kb(), _kb("en")
-    assert (len(vi["tong_quan"]), len(vi["nha"]), len(vi["goc_chieu"])) == (10, 120, 594)
+    assert (len(vi["tong_quan"]), len(vi["nha"]), len(vi["goc_chieu"])) == (10, 120, 597)
     for sec in _SEC:
         assert set(vi[sec]) == set(en[sec])
         for k in vi[sec]:

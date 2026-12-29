@@ -468,7 +468,8 @@ def _ghep_dac_trung_3d(kq: dict, dac_trung_3d: dict[str, float]) -> dict:
         if dinh:
             kq["canh_bao"].append(k3["canh_bao_chan_toc"])
 
-    def _them(cau: str, lua: str, so: float | None = None, *, roi: bool = False, ghi_de_vua: bool = False) -> None:
+    def _them(cau: str, lua: str, so: float | None = None, *, roi: bool = False, ghi_de_vua: bool = False,
+              bieu_cam: bool = False) -> None:
         if cau not in hop_le_kb or lua not in hop_le_kb[cau]:
             return
         cu = _hien_co(cau)
@@ -480,8 +481,9 @@ def _ghep_dac_trung_3d(kq: dict, dac_trung_3d: dict[str, float]) -> dict:
         kq["goi_y"].append({
             "cau": cau, "lua_chon": lua,
             "do": loi[f"{cau}.{lua}"].format(so=_so(so) if so is not None else ""),
-            "nguon": nguon["roi" if roi else "3d"], "anh": "3d",
-            "do_tin": "thap" if roi else "trung_binh",
+            "nguon": nguon["bieu_cam" if bieu_cam else "roi" if roi else "3d"], "anh": "3d",
+            "do_tin": "thap" if roi or bieu_cam else "trung_binh",
+            **({"ly_do_tin": "bieu_cam"} if bieu_cam else {}),
         })
 
     # 1. Điền Trạch (khoảng mày – mắt)
@@ -573,11 +575,11 @@ def _ghep_dac_trung_3d(kq: dict, dac_trung_3d: dict[str, float]) -> dict:
     # 12. Nét mặt — biểu cảm của ĐÚNG tấm ảnh này (độ tin thấp: một lần chụp không phải nét mặt thường ngày)
     cuoi = d3.get("net_mat_smile")
     if cuoi is not None and cuoi >= N["net_mat"]["cuoi"]:
-        _them("net_mat", "de_gan", cuoi, roi=True)
+        _them("net_mat", "de_gan", cuoi, bieu_cam=True)
     elif cuoi is not None and cuoi <= -N["net_mat"]["cuoi"]:
-        _them("net_mat", "buon_met", cuoi, roi=True)
+        _them("net_mat", "buon_met", cuoi, bieu_cam=True)
     elif d3.get("net_mat_brow_down", 0.0) >= N["net_mat"]["cau_may"] and "net_mat_brow_down" in d3:
-        _them("net_mat", "nghiem", d3["net_mat_brow_down"], roi=True)
+        _them("net_mat", "nghiem", d3["net_mat_brow_down"], bieu_cam=True)
 
     # 13. Sắc tổng (thống kê vùng má) — chỉ trong dải sáng vừa; ngoài dải thì mời tự chọn
     if any(x in d3 for x in ("sac_da_cr", "sac_da_luma", "sac_da_cb")):

@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import random
 import re
+from pathlib import Path
 
 import pytest
 
@@ -103,10 +104,20 @@ def test_hop_doi_tre_em_va_loi(nn):
 
 
 @pytest.mark.parametrize("nn", BA_BAN)
-def test_kho_transit_chua_dich_thi_bo_trong(nn):
-    """724 mục vận hạn chưa có bản Hàn / Hoa: trả trống, không rơi về chữ Việt."""
+def test_kho_transit_du_muc_dang_hien(nn):
+    """BA-10b: mọi mục vận hạn có thể hiện (5 hành tinh chậm × 12 nhà, × 5 góc × 12 điểm gốc) có lời của chính ngôn ngữ, đủ năm
+    câu, không trùng câu, không lẫn chữ Việt / Anh. Mục của hành tinh nhanh chưa trang nào hiện nên không cần bản phủ."""
+    from app.calc.chiem_tinh_transit import HANH_TINH_NGOAI
+    vi, phu = (json.loads((Path(__file__).resolve().parents[1] / "app/kb/data" / t / "chiem_tinh_transit_kb.json").read_text("utf-8")) for t in ("", nn))
+    can = {(s, k) for s in ("nha", "goc_chieu") for k in vi[s] if k.split(":")[0] in HANH_TINH_NGOAI}
+    assert len(can) == 60 + 300
+    assert not [x for x in can if set(phu[x[0]].get(x[1], ())) != set(vi[x[0]][x[1]])]
+    cau = [c for s in ("nha", "goc_chieu") for m in phu[s].values() for c in m.values()]
+    assert len(cau) == len(set(cau))
+    assert not re.search(r"[A-Za-zÀ-ỹ]{3,}", " ".join(cau))
     k = _goi("ban-do", {**_nguoi(random.Random(1), nn, 0), "ngay_xem": XEM}, nn)
-    assert all(t["doc"] is None for t in k["van_han"]["transit_noi_bat"] + k["van_han"]["qua_nha"])
+    ds = k["van_han"]["transit_noi_bat"] + k["van_han"]["qua_nha"]
+    assert ds and all(t["doc"] for t in ds)
 
 
 def test_cham_dinh_khong_dem_mot_ngay_hai_lan():

@@ -16,6 +16,7 @@
 // Mỗi thoả thuận lưu trên máy `{ phien_ban, luc }`; đổi phiên bản khi nội dung xử lý đổi → hỏi lại (khoá localStorage giữ nguyên). `xoaHoSo()` xoá cả hai
 // (KHOA_THEO_HO_SO). Chỉ gửi mã bản lên đo lường.
 import { useSyncExternalStore } from "react";
+import { localeCua } from "@/lib/dinh-dang";
 import { ghi } from "@/lib/do-luong";
 
 export interface DongYAnhMat { phien_ban: string; luc: string }
@@ -76,11 +77,10 @@ export const KHOA_DONG_Y_CHI_TAY = "hbt.dong_y_chi_tay.v1";
 /** CT-2: đo bàn tay trên ảnh (21 điểm mốc 2D + 3D mỗi tay + tín hiệu ước lượng ba đường chỉ, không ảnh). */
 export const DONG_Y_CHI_TAY = taoDongY(KHOA_DONG_Y_CHI_TAY, "ct3");
 
-export function ngayDongYAnhMat(d: DongYAnhMat | null | undefined, ngonNgu: "vi" | "en" = "vi"): string | null {
+/** `ma`: mã ngôn ngữ của trang (vi, en, ko, zh-hant…) — ngày viết theo lối của ngôn ngữ ấy; bản Việt giữ dd/mm/yyyy. */
+export function ngayDongYAnhMat(d: DongYAnhMat | null | undefined, ma = "vi"): string | null {
   if (!d) return null;
   const t = new Date(d.luc);
-  // EN-ALL GĐ 8: bản Anh ngày kiểu Anh (16 Nov 2026); bản Việt giữ dd/mm/yyyy như cũ.
   if (Number.isNaN(t.getTime())) return null;
-  return ngonNgu === "en" ? t.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })
-    : t.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  return t.toLocaleDateString(localeCua(ma), ma === "vi" ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "short", year: "numeric" });
 }

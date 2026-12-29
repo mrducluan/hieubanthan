@@ -22,7 +22,7 @@ import { ghi } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
 import { hoiMang } from "@/lib/hoi-mang";
 import { laSoTuHoSo, useHoSo } from "@/lib/hoso";
-import { ANH_MAT_BAN, demTraLoi, laVung, luuTraLoi, useTraLoi, type BaoCaoNhanTuong as Bc, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
+import { demTraLoi, laVung, luuTraLoi, useTraLoi, type BaoCaoNhanTuong as Bc, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
 import { Dam, useChuBanDoMat, useChuNhanTuong } from "@/components/nhan-tuong/chu-nhan-tuong";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { useCoTrang, useDuong } from "@/components/khung/NgonNgu";
@@ -142,7 +142,7 @@ export function NhanTuong() {
     </>
   );
   // ANH-1: tải ảnh chân dung đứng ngay dưới đầu trang (chỉ khi chưa có bài đọc); gợi ý điền vào khảo sát trên máy.
-  const anhChanDung = !bc && (!ban || ANH_MAT_BAN) && traLoi !== undefined && (
+  const anhChanDung = !bc && traLoi !== undefined && (
     <AnhChanDung ks={ks} daTraLoi={traLoi} onGoiY={luuTraLoi} onXem={xemBaiDoc} onDungVaXem={dungVaXem}
       onXongDo={(kqDo) => { setSoDoMat(kqDo.so_do as Record<string, unknown>); }}
       onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu}

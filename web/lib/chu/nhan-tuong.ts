@@ -146,7 +146,7 @@ export const CHU_NHAN_TUONG_UI = {
   "do.sd_ham_ma": m(D, "Hàm / gò má: ", "Jaw / cheekbones: "),
   "do.sd_mat_mat": m(D, "Mắt / ngang mặt: ", "Eye / face width: "),
   "do.sd_may_khoe": m(D, "Ấn Đường / khoé mắt: ", "Yin Tang / eye corners: "),
-  "do.sd_ghi": m(D, "Sắc da, nếp nhăn, độ dày thịt, ánh mắt, giọng nói ảnh không đo được — bạn trả lời ở phần Khảo sát.", "Skin tone, lines, fullness of the flesh, the look in your eyes and your voice cannot be measured from a photo — answer those in the survey."),
+  "do.sd_ghi": m(D, "Sắc da và nếp nhăn máy chỉ ước lượng theo ánh sáng của ảnh, bạn nên kiểm lại. Độ dày thịt, ánh mắt, giọng nói thì trả lời ở phần Khảo sát.", "Skin tone and lines are only estimated from the light in the photo, so check them yourself. For fullness of the flesh, the look in your eyes and your voice, use the survey."),
   "do.rong": m(D, "Các tỉ lệ của bạn nằm trong khoảng cân đối nên hệ thống không gợi ý nét nào nổi bật — trả lời Khảo sát để có bài đọc.", "Your proportions all fall in the balanced range, so nothing stands out to suggest — answer the survey to get your reading."),
 
   // ---------------------------------------------------------------- ảnh nghiêng (ChamNghieng)
@@ -208,7 +208,7 @@ export const CHU_NHAN_TUONG_UI = {
   "gy.noi_bat": m(G, " ({so} nổi bật)", " ({so} stand out)"),
   "gy.xac_nhan": m(G, " — bạn xác nhận", " — you confirm"),
   "gy.bo_tich": m(G, "Bỏ tích nét nào bạn thấy chưa đúng; nét còn lại điền vào khảo sát, bạn vẫn sửa được ở dưới.", "Untick anything that doesn't look right to you; the rest fills in the survey, and you can still change it below."),
-  "gy.con_lai": m(G, "Ảnh không đo được {so} câu còn lại (sắc da, độ đầy thịt, nếp, ánh mắt, giọng, dáng…) — bài đọc vẫn có đủ chương,", "A photo cannot answer the other {so} questions (skin tone, fullness, lines, the look in the eyes, voice, bearing…) — the reading still has every chapter, and"),
+  "gy.con_lai": m(G, "Ảnh không đo được {so} câu còn lại (độ đầy thịt, ánh mắt, giọng, dáng…) — bài đọc vẫn có đủ chương,", "A photo cannot answer the other {so} questions (fullness, the look in the eyes, voice, bearing…) — the reading still has every chapter, and"),
   "gy.tra_loi_them": m(G, "trả lời thêm", "answering more"),
   "gy.con_lai_2": m(G, "thì chương nào cũng dày hơn.", "makes every chapter richer."),
   "gy.vua": m(G, "Nét cân đối, trong khoảng thường", "Balanced features, in the usual range"),
@@ -221,6 +221,7 @@ export const CHU_NHAN_TUONG_UI = {
   "gy.tra_loi_net": m(G, "Trả lời thêm các nét ảnh không đo được", "Answer the features a photo cannot measure"),
   "gy.badge_roi": m(G, "Ước lượng sắc ảnh · nên kiểm", "Photo estimate · verify"),
   "gy.badge_chan_toc": m(G, "Theo chân tóc máy dò · nên kiểm", "From auto hairline · verify"),
+  "gy.badge_bieu_cam": m(G, "Theo biểu cảm lúc chụp · nên kiểm", "From this photo's expression · verify"),
   "gy.badge_3d": m(G, "Ước lượng 3D · tương đối", "3D estimate · relative"),
   // Tương tác hai chiều: người dùng báo "chưa đúng" và chọn lại từng nét máy đo.
   "gy.chua_dung": m(G, "Chưa đúng — chọn lại", "Not right — change"),

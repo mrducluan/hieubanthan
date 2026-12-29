@@ -379,16 +379,16 @@ xem là KB thừa hay engine thiếu nhánh.
 
 | Tệp | Câu đo | Nhiều | Vừa | Hiếm | Không hiện | 80 % lượt hiện nằm ở | Câu ngắn (không đo) | Câu hiện trong chương trả Sao |
 |---|---|---|---|---|---|---|---|---|
-| `chi_tay_kb.json` | 326 | 77 | 108 | 0 | 141 | 93 câu | 604 | — |
+| `chi_tay_kb.json` | 326 | 70 | 115 | 0 | 141 | 93 câu | 604 | — |
 | `chi_tay_tay_kb.json` | 284 | 0 | 0 | 0 | 284 | 0 câu | 145 | — |
 | `chitay_phuong_tay_kinh_dien.json` | 67 | 0 | 0 | 0 | 67 | 0 câu | 5 | — |
 | `nhan_tuong_do_hinh.json` | 307 | 3 | 1 | 0 | 303 | 3 câu | 777 | — |
-| `nhan_tuong_kb.json` | 796 | 523 | 78 | 8 | 187 | 325 câu | 1803 | — |
+| `nhan_tuong_kb.json` | 797 | 504 | 85 | 10 | 198 | 315 câu | 1802 | — |
 | `nhan_tuong_kieu_hinh.json` | 363 | 0 | 0 | 0 | 363 | 0 câu | 586 | — |
 | `nhan_tuong_lieu_trang.json` | 442 | 3 | 3 | 0 | 436 | 2 câu | 592 | — |
 | `nhan_tuong_sach_ghi.json` | 214 | 162 | 0 | 0 | 52 | 102 câu | 245 | — |
-| `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 138 | 17 | 0 | 95 | 99 câu | 330 | — |
-| `tuong_do_anh_kb.json` | 95 | 0 | 0 | 0 | 95 | 0 câu | 24 | — |
+| `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 137 | 17 | 0 | 96 | 99 câu | 330 | — |
+| `tuong_do_anh_kb.json` | 121 | 0 | 0 | 0 | 121 | 0 câu | 24 | — |
 | `tuong_menh_doi_chieu_kb.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 0 | — |
 
 ## Trang kiến thức Nhân tướng (mỗi trang là một bài) — 25 bài (0 bài cho trẻ chưa đủ 16 tuổi)
@@ -399,12 +399,12 @@ xem là KB thừa hay engine thiếu nhánh.
 | `chi_tay_tay_kb.json` | 284 | 0 | 0 | 0 | 284 | 0 câu | 145 | — |
 | `chitay_phuong_tay_kinh_dien.json` | 67 | 0 | 0 | 0 | 67 | 0 câu | 5 | — |
 | `nhan_tuong_do_hinh.json` | 307 | 1 | 6 | 0 | 300 | 6 câu | 777 | — |
-| `nhan_tuong_kb.json` | 796 | 16 | 532 | 0 | 248 | 420 câu | 1803 | — |
+| `nhan_tuong_kb.json` | 797 | 16 | 532 | 0 | 249 | 420 câu | 1802 | — |
 | `nhan_tuong_kieu_hinh.json` | 363 | 2 | 177 | 0 | 184 | 143 câu | 586 | — |
 | `nhan_tuong_lieu_trang.json` | 442 | 0 | 25 | 0 | 417 | 20 câu | 592 | — |
 | `nhan_tuong_sach_ghi.json` | 214 | 0 | 1 | 0 | 213 | 1 câu | 245 | — |
 | `nhantuong_ngu_hanh_va_co_thu.json` | 250 | 0 | 0 | 0 | 250 | 0 câu | 330 | — |
-| `tuong_do_anh_kb.json` | 95 | 0 | 0 | 0 | 95 | 0 câu | 24 | — |
+| `tuong_do_anh_kb.json` | 121 | 0 | 0 | 0 | 121 | 0 câu | 24 | — |
 | `tuong_menh_doi_chieu_kb.json` | 28 | 0 | 0 | 0 | 28 | 0 câu | 0 | — |
 
 ## Tarot — một lượt rút bài (trải bài, lá, xuôi / ngược ngẫu nhiên có hạt giống) — 1000 bài (150 bài cho trẻ chưa đủ 16 tuổi)

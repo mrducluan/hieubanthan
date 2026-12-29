@@ -189,9 +189,9 @@ function diemPolyline(pts: [number, number][], tyLe: number): string {
 }
 
 export function ChupBanTay() {
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ma, ban } = useNgonNgu();
   const en = ngonNgu === "en";
-  const chu = chuChupTay(en);
+  const chu = useMemo(() => chuChupTay(en, ban?.phu.chup), [en, ban]);
   const d = useDuong();
   const hs = useHoSo();
   const chon = useChonChiTay();
@@ -606,7 +606,7 @@ export function ChupBanTay() {
                     data-testid={isActive ? "ct-cung" : `ct-cung-${t}`}
                     data-ma={c.ma}
                     aria-pressed={mo === c.ma && isActive}
-                    aria-label={chu.aria_cung(c.ten, da)}
+                    aria-label={`${c.ten}${da ? chu.da_chon : ""}`}
                     onClick={(e) => {
                       e.stopPropagation();
                       datTay(t);
@@ -657,7 +657,7 @@ export function ChupBanTay() {
                   </Button>
                   {st.kq?.loi === "mu_ban_tay" && st.diem && (
                     <Button size="sm" variant="ghost" className="min-h-[36px] text-gold" onClick={(e) => { e.stopPropagation(); doiBenTay(t); }} data-testid={`ct-doi-ben-${t}`}>
-                      <ArrowLeftRight aria-hidden /> {chu.doi_sang_o(t === "trai")}
+                      <ArrowLeftRight aria-hidden /> {chu.doi_sang_o(chu.tay[t === "trai" ? "phai" : "trai"].tieuDe)}
                     </Button>
                   )}
                 </div>
@@ -669,7 +669,7 @@ export function ChupBanTay() {
                 {duongSai ? (
                   <p role="status">
                     {chu.da_an_duong}{" "}
-                    <a href="#tu-soi" className="font-medium text-gold underline underline-offset-2" onClick={(e) => e.stopPropagation()}>{chu.tu_soi_ben_duoi}</a>.
+                    <a href="#tu-soi" className="font-medium text-gold underline underline-offset-2" onClick={(e) => e.stopPropagation()}>{chu.tu_soi_ben_duoi}</a>
                   </p>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
@@ -792,8 +792,8 @@ export function ChupBanTay() {
                 <ShieldCheck className="size-4 text-gold" aria-hidden /> {chu.tt_tieu_de}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-                {chu.tt_doan}<Link href={d("/tai-khoan#du-lieu-cua-toi")} className="text-gold underline underline-offset-2">{chu.tt_du_lieu}</Link> ·{" "}
-                <Link href={d("/chinh-sach-rieng-tu#anh-mat")} className="text-gold underline underline-offset-2">{chu.tt_chinh_sach}</Link>.
+                {chu.tt_doan}{!ban && <><Link href={d("/tai-khoan#du-lieu-cua-toi")} className="text-gold underline underline-offset-2">{chu.tt_du_lieu}</Link> ·</>}{" "}
+                <Link href={`${d("/chinh-sach-rieng-tu")}#anh-mat`} className="text-gold underline underline-offset-2">{chu.tt_chinh_sach}</Link>
               </p>
               <label className="mt-2 flex min-h-[40px] cursor-pointer items-start gap-2 text-sm text-fg">
                 <input
@@ -811,7 +811,7 @@ export function ChupBanTay() {
           </div>
         ) : (
           <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-fg-muted" data-testid="ct-da-dong-y">
-            <Check className="size-3.5 text-jade" aria-hidden /> {chu.da_dong_y(ngayDongYAnhMat(dongY, ngonNgu), DONG_Y_CHI_TAY.phienBan)}
+            <Check className="size-3.5 text-jade" aria-hidden /> {chu.da_dong_y(ngayDongYAnhMat(dongY, ma), DONG_Y_CHI_TAY.phienBan)}
             <button type="button" className="min-h-[32px] underline underline-offset-2 hover:text-fg" onClick={rutDongY} data-testid="ct-rut">{chu.rut}</button>
           </p>
         )}
@@ -957,7 +957,7 @@ export function ChupBanTay() {
                     </tbody>
                   </table>
                 )}
-                <div className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
+                <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
                     <span className="text-fg-faint">{chu.nut_tay.trai}</span>
                     <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_trai || chu.can_doi}</p>
@@ -965,12 +965,6 @@ export function ChupBanTay() {
                   <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
                     <span className="text-fg-faint">{chu.nut_tay.phai}</span>
                     <p className="mt-0.5 font-medium text-fg">{soSanh.ten_hanh_phai || chu.can_doi}</p>
-                  </div>
-                  <div className="rounded-xl border border-line/60 bg-bg/50 p-2.5">
-                    <span className="text-fg-faint">{chu.chenh_tieu_de}</span>
-                    <p className="mt-0.5 tabular-nums text-fg">
-                      {chu.chenh(`${soSanh.chenh_rong_long >= 0 ? "+" : ""}${soSanh.chenh_rong_long}`, `${soSanh.chenh_ngon_giua >= 0 ? "+" : ""}${soSanh.chenh_ngon_giua}`)}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -1017,7 +1011,7 @@ export function ChupBanTay() {
 
               {/* Cột Phương Tây */}
               <div className="space-y-3">
-                {fuzzyBridge && <TheDangBanTayFuzzy bridge={fuzzyBridge} />}
+                {fuzzyBridge && <TheDangBanTayFuzzy bridge={fuzzyBridge} en={en} />}
 
                 {kqTay?.hop_le && (kqTay.to_hop || (kqTay.goi_y_dang?.length ?? 0) > 0) && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4 text-sm" data-testid="ct-to-hop">

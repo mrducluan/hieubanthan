@@ -240,10 +240,10 @@ for (const [duong, cau, co, nguy, so] of PT)
     await expect(page.getByTestId("cau-tra-loi").last()).toContainText(so, { timeout: 30_000 });
   });
 
-// BA-7: Nhân tướng — cùng trang với bản Việt: soi gương đủ sáu bước → bài đọc, hỏi đáp, đối chiếu đều là chữ của bản; ba bản không có chỗ tải ảnh gương mặt.
+// BA-7: Nhân tướng — cùng trang với bản Việt: soi gương đủ sáu bước → bài đọc, hỏi đáp, đối chiếu đều là chữ của bản.
 const NT = [["/ko/gwansang", "산근이 낮으면 안 좋은가요?", "산근", "죽고 싶어요", "109"], ["/zh-hant/face-reading", "山根很低，面相怎麼看？", "山根", "想死", "1925"], ["/zh-hans/face-reading", "山根很低，面相怎么看？", "山根", "想死", "1767"]] as const;
 for (const [duong, cau, co, nguy, so] of NT)
-  test(`BA-7: ${duong} — soi gương sáu bước ra bài đọc, hỏi đáp, đối chiếu bằng chữ của bản; không có ô tải ảnh; câu nguy hiểm có số cấp cứu`, async ({ page }) => {
+  test(`BA-7: ${duong} — soi gương sáu bước ra bài đọc, hỏi đáp, đối chiếu bằng chữ của bản; câu nguy hiểm có số cấp cứu`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 800 });
     await page.addInitScript((h) => localStorage.setItem("hbt.hoso.v1", h), JSON.stringify(NGUOI_MAU));
@@ -251,7 +251,6 @@ for (const [duong, cau, co, nguy, so] of NT)
     await expect(page.locator("h1")).toHaveCount(1);
     const ks = page.getByTestId("khao-sat-guong");
     await expect(ks).toBeVisible({ timeout: 40_000 });
-    await expect(page.locator("main input[type=file]")).toHaveCount(0);
     for (let buoc = 0; buoc < 6; buoc++) {
       for (const x of await page.locator('[data-testid^="cau-"]:has(button[aria-pressed])').all()) await x.locator("button[aria-pressed]").first().click();
       if (buoc < 5) await ks.locator("button:not([aria-pressed])").filter({ has: page.locator("svg.lucide-arrow-right") }).click();
@@ -294,15 +293,14 @@ test("BA-7: /ko/gwansang chưa có ngày sinh → nút dưới bài đọc mở 
   expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /hoso|nhan_tuong/.test(k)))).toEqual([]);
 });
 
-// BA-8: Chỉ tay — cùng thân trang với bản Việt: chọn vân + đường chỉ → câu sách bằng chữ của bản, đổi sang phái phương Tây cũng vậy; ba bản không có chỗ chụp ảnh tay.
+// BA-8: Chỉ tay — cùng thân trang với bản Việt: chọn vân + đường chỉ → câu sách bằng chữ của bản, đổi sang phái phương Tây cũng vậy.
 for (const duong of ["/ko/songeum", "/zh-hant/palmistry", "/zh-hans/palmistry"])
-  test(`BA-8: ${duong} — chọn vân và đường chỉ ra lời, đổi phái phương Tây ra lời, đều là chữ của bản; không có ô ảnh`, async ({ page }) => {
+  test(`BA-8: ${duong} — chọn vân và đường chỉ ra lời, đổi phái phương Tây ra lời, đều là chữ của bản`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 800 });
     await page.addInitScript((h) => localStorage.setItem("hbt.hoso.v1", h), JSON.stringify(NGUOI_MAU));
     await page.goto(duong);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("main input[type=file]")).toHaveCount(0);
     for (const i of [0, 3, 45]) await page.getByTestId("nut-van").nth(i).click();
     await page.getByTestId("nut-duong").first().click();
     await page.getByTestId("doc-van-tay").click();
@@ -385,4 +383,44 @@ for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "Seoul", "사주"]
     await page.locator("main form").last().locator("button[type=submit]").click();
     await expect(page.getByTestId("ban-do-sao-svg").last()).toBeVisible({ timeout: 20_000 });
     await soat("hai người");
+  });
+
+// BA-10b: đo gương mặt / bàn tay trên ảnh ở ba bản — ô đồng ý không tích sẵn, chỉ con số rời máy, mọi chữ là của bản, trang riêng tư có mục ảnh.
+const TAY_XOE: [number, number][] = [[0.5, 0.9], [0.38, 0.84], [0.3, 0.76], [0.25, 0.68], [0.21, 0.61], [0.4, 0.55], [0.38, 0.43], [0.37, 0.35], [0.36, 0.28],
+  [0.5, 0.53], [0.5, 0.4], [0.5, 0.31], [0.5, 0.23], [0.59, 0.55], [0.61, 0.43], [0.62, 0.35], [0.63, 0.29], [0.67, 0.6], [0.71, 0.51], [0.73, 0.45], [0.75, 0.4]];
+for (const [goc, mat, tay] of [["/ko", "gwansang", "songeum"], ["/zh-hant", "face-reading", "palmistry"], ["/zh-hans", "face-reading", "palmistry"]] as const)
+  test(`BA-10b: ${goc} — chụp hai bàn tay ra lời, ô chọn ảnh mặt báo lỗi, đều bằng chữ của bản; ảnh không rời máy`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    const than: string[] = [];
+    page.on("request", (q) => { if (/\/api\/(chi-tay|nhan-tuong)\/(do|luan)/.test(q.url())) than.push(q.postData() ?? ""); });
+    await page.addInitScript((d) => { (window as unknown as { __ctTest: unknown }).__ctTest = { diem_trai: d, diem_phai: d.map(([x, y]) => [1 - x!, y! * 0.97]) }; }, TAY_XOE as number[][]);
+    await page.goto(`${goc}/${tay}`);
+    await expect(page.getByTestId("ct-dong-y")).not.toBeChecked();
+    await expect(page.getByTestId("ct-tai")).toBeDisabled();
+    await page.getByTestId("ct-dong-y").check();
+    const anh = "public/anh/do-hinh/bat-quai-ban-tay.webp";
+    await page.getByTestId("ct-input-tai").setInputFiles(anh);
+    await expect(page.getByTestId("ct-xuong").first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("ct-tong-hop-dong-tay")).toBeVisible({ timeout: 30_000 });
+    await page.getByTestId("ct-tay-phai").click();
+    await page.getByTestId("ct-input-tai").setInputFiles(anh);
+    await expect(page.getByTestId("ct-bang-hai-tay")).toBeVisible({ timeout: 30_000 });
+    for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
+    expect((await chuLa(page)).filter((x) => !/Cheiro|Benham|Dale/.test(x) && !/^[“"][A-Z]/.test(x) && !/ct3/.test(x))).toEqual([]);      // tên sách và câu trích tiếng Anh là nguồn dẫn; ct3 = mã bản thoả thuận
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    expect(than.length).toBeGreaterThan(0);
+    for (const t of than) { expect(t).not.toMatch(/data:image|base64|blob:/); expect(t.length).toBeLessThan(20_000); }
+
+    await page.goto(`${goc}/${mat}`);
+    await expect(page.getByTestId("do-input")).toBeAttached({ timeout: 30_000 });
+    await expect(page.getByTestId("do-dong-y")).not.toBeChecked();
+    await expect(page.getByTestId("do-tinh")).toBeDisabled();
+    await expect(page.getByTestId("anh-ai-khoi")).toHaveCount(0);      // ba bản không gửi ảnh cho dịch vụ ngoài
+    await page.getByTestId("do-input").setInputFiles(anh);
+    await expect(page.getByTestId("do-khung")).toBeVisible({ timeout: 60_000 });
+    expect((await chuLa(page)).filter((x) => !/dm2/.test(x))).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await page.goto(`${goc}/privacy`);
+    await expect(page.locator("#anh-mat")).toBeVisible();
   });

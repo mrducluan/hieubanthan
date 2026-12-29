@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { BanDoMat } from "./BanDoMat";
 import { useChuBanDoMat, useChuNhanTuong } from "./chu-nhan-tuong";
 import { ChamDiemAnh } from "./ChamDiemAnh";
-import { ANH_MAT_BAN, demTraLoi, luuTraLoi, TOI_THIEU_CAU, xoaTraLoi, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
+import { demTraLoi, luuTraLoi, TOI_THIEU_CAU, xoaTraLoi, type KhaoSat, type TraLoi } from "@/lib/nhan-tuong";
 
 export function KhaoSatGuong({ ks, traLoi, onXong, dangTai }: { ks: KhaoSat; traLoi: TraLoi; onXong: () => void; dangTai?: boolean }) {
   const { t, en, ban } = useChuNhanTuong();
@@ -87,7 +87,7 @@ export function KhaoSatGuong({ ks, traLoi, onXong, dangTai }: { ks: KhaoSat; tra
                   );
                 })}
               </div>
-              {c.ma === "tam_dinh" && (!ban || ANH_MAT_BAN) && <ChamDiemAnh onKetQua={(lua) => chon("tam_dinh", lua)} />}
+              {c.ma === "tam_dinh" && <ChamDiemAnh onKetQua={(lua) => chon("tam_dinh", lua)} />}
             </li>
           ))}
         </ol>

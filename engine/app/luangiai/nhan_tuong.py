@@ -51,7 +51,7 @@ def _phuong_tay_bridges(nh: dict, so_do_mat: dict | None = None) -> dict | None:
     ten_en = b_en.get("ten_en", "")
     ten_vi = b_kb.get("ten") or f"Tướng {TEN_HANH[hanh]}"
     ten = ten_vi if vi else ten_en
-    nghia = (tuong_fuzzy._NGHIA_DOI_THUONG_MAT_VI[hanh] if vi else tuong_fuzzy._NGHIA_DOI_THUONG_MAT_EN[hanh])
+    nghia = tuong_fuzzy.loi()["mat"][hanh]
     tich_cuc = (b_kb.get("mat_tich_cuc") or nghia) if vi else b_en.get("mat_tich_cuc", nghia)
     tieu_cuc = (b_kb.get("mat_tieu_cuc_can_chu_y") or "") if vi else b_en.get("mat_tieu_cuc", "")
 
@@ -217,16 +217,17 @@ def _chuong_tong_quan(tl: dict, khop: list[str], nh: dict, pt_bridges: dict | No
     hop_dau = [hop_nh]
     if pt_bridges:
         from app.calc import tuong_fuzzy  # noqa: PLC0415
-        vi = ngon_ngu.la_viet()
         tieu_de_dt = pt_bridges["tieu_de"]
-        noi_dung_dt = f"{pt_bridges['dong_thuan_dong_tay']} {pt_bridges['nghia_doi_thuong']} {pt_bridges['mat_tich_cuc']}".strip()
+        noi_dung_dt = f"{pt_bridges['dong_thuan_dong_tay']} {pt_bridges['nghia_doi_thuong']} {pt_bridges['mat_tich_cuc']} {pt_bridges.get('mat_tieu_cuc') or ''}".strip()
         hop_dau.append(kh.hop(
             "cot_loi", tieu_de_dt, noi_dung_dt,
-            huong_xu_ly=pt_bridges.get("mat_tieu_cuc") or None,
-            can_cu=[pt_bridges["nguon"], tuong_fuzzy.GHI_CHU_VI if vi else tuong_fuzzy.GHI_CHU_EN],
+            can_cu=[pt_bridges["nguon"], tuong_fuzzy.loi()["ghi_chu"]],
             ma=kh.ma_mau(MO_DUN, "tong_quan", "dong_tay", pt_bridges["hanh"]),
             phai=PHAI_CHUNG, bo_vi="khuon_mat", vung="toan_mat", hanh=pt_bridges["hanh"],
         ))
+    # BA-10b: ngũ hình đã ra "pha nhiều nét" thì không đọc thêm hộp "dáng cân đối, chưa vội xếp hành" (hai lời chỏi nhau).
+    if nh["hinh"] == "pha":
+        khop = [m for m in khop if m != "mat_can_doi"]
     hop, doan, muc = _chuong_tu_dac_diem("tong_quan", khop, tl, da)
     c = kb.chuong()["tong_quan"]
     so = len(tl)

@@ -78,7 +78,7 @@ export function DanhSachGoiY({ ks, goiY, luuY, daTraLoi, onGoiY, onXem, onDungVa
             {!daChinh && typeof x.do_tin === "number" && <span className="text-xs text-fg-faint"> ({Math.round(x.do_tin * 100)}%)</span>}
             {!daChinh && x.do_tin === "thap" && (
               <span className="ml-1.5 inline-block rounded-full border border-[rgb(var(--chuy)/0.55)] bg-[rgb(var(--chuy)/0.1)] px-1.5 py-0.5 align-middle text-[10px] font-semibold text-[rgb(var(--chuy-chu))]">
-                {t(x.ly_do_tin === "chan_toc" ? "gy.badge_chan_toc" : "gy.badge_roi")}
+                {t(x.ly_do_tin === "chan_toc" ? "gy.badge_chan_toc" : x.ly_do_tin === "bieu_cam" ? "gy.badge_bieu_cam" : "gy.badge_roi")}
               </span>
             )}
             {!daChinh && x.anh === "3d" && x.do_tin === "trung_binh" && (
@@ -124,7 +124,7 @@ export function DanhSachGoiY({ ks, goiY, luuY, daTraLoi, onGoiY, onXem, onDungVa
             <p className="mt-1 text-xs text-fg-muted" data-testid="goi-y-con-lai">
               {en ? <>{t("gy.con_lai", { so: String(conLai) })}{" "}
               <a href="#khao-sat" className="text-gold underline underline-offset-2">{t("gy.tra_loi_them")}</a> {t("gy.con_lai_2")}</> : <>
-              Ảnh không đo được {conLai} câu còn lại (sắc da, độ đầy thịt, nếp, ánh mắt, giọng, dáng…) — bài đọc vẫn có đủ chương,{" "}
+              Ảnh không đo được {conLai} câu còn lại (độ đầy thịt, ánh mắt, giọng, dáng…) — bài đọc vẫn có đủ chương,{" "}
               <a href="#khao-sat" className="text-gold underline underline-offset-2">trả lời thêm</a> thì chương nào cũng dày hơn.</>}
             </p>
           )}

@@ -84,7 +84,7 @@ export function DoMatTrenAnh({ ks, daTraLoi, onGoiY, onXem, onDungVaXem, onXongD
   soCauPhiAnhThieu?: number;
   dangXem?: boolean;
 }) {
-  const { t, en } = useChuNhanTuong();
+  const { t, en, ma } = useChuNhanTuong();
   const d = useDuong();
   const dsDiem: DiemDo[] = useMemo(() => ks.diem_do?.diem ?? [], [ks]);
   const batBuoc = useMemo(() => dsDiem.filter((d) => d.bat_buoc).map((d) => d.ma), [dsDiem]);
@@ -384,14 +384,14 @@ export function DoMatTrenAnh({ ks, daTraLoi, onGoiY, onXem, onDungVaXem, onXongD
         <p className="flex items-center gap-2 text-sm font-semibold text-fg"><ShieldCheck className="size-4 text-gold" aria-hidden /> {t("do.tt_tieu_de")}</p>
         {en ? <p className="mt-1.5 text-xs leading-relaxed text-fg-muted">
           <Dam s={t("do.tt_mo")} />{" "}
-          {t("do.tt_rut")} · <Link href={`${d("/chinh-sach-rieng-tu")}#anh-mat`} className="text-gold underline underline-offset-2">{t("do.tt_chinh_sach")}</Link>.
+          {t("do.tt_rut")} · <Link href={`${d("/chinh-sach-rieng-tu")}#anh-mat`} className="text-gold underline underline-offset-2">{t("do.tt_chinh_sach")}</Link>
         </p> : <p className="mt-1.5 text-xs leading-relaxed text-fg-muted">
           Ảnh <b className="text-fg">không rời máy bạn</b>. Điểm mốc do máy bạn tự tìm ngay trong trình duyệt hoặc do bạn chấm. Thứ được gửi tới máy chủ tính toán của Hiểu Bản Thân <b className="text-fg">một lượt</b> để đo theo sách tướng: toạ độ các điểm đó (ảnh chính diện, và ảnh nghiêng nếu bạn thêm), tỉ lệ khung ảnh và tối đa 40 chỉ số do máy bạn tính từ ảnh (độ nổi tương đối của mũi, gò má, trán; biểu cảm lúc chụp; thống kê màu vùng má, dưới mắt, môi; độ nét vùng trán) — chỉ con số, không có ảnh; máy chủ không lưu, không chuyển cho bên thứ ba, không dùng để nhận ra bạn. Ảnh phải là của chính bạn, bạn đủ 18 tuổi.
           Rút thoả thuận ở đây hoặc ở <Link href="/tai-khoan#du-lieu-cua-toi" className="text-gold underline underline-offset-2">Dữ liệu của tôi</Link> · <Link href="/chinh-sach-rieng-tu#anh-mat" className="text-gold underline underline-offset-2">Chính sách riêng tư</Link>.
         </p>}
         {dongY ? (
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-fg-muted" data-testid="do-da-dong-y">
-            <Check className="size-3.5 text-jade" aria-hidden /> {en ? t("do.da_dong_y", { ngay: ngayDongYAnhMat(dongY, "en") ?? "", ban: DONG_Y_DO_MAT.phienBan }) : <>Đã đồng ý ngày {ngayDongYAnhMat(dongY)} (bản {DONG_Y_DO_MAT.phienBan}).</>}
+            <Check className="size-3.5 text-jade" aria-hidden /> {en ? t("do.da_dong_y", { ngay: ngayDongYAnhMat(dongY, ma) ?? "", ban: DONG_Y_DO_MAT.phienBan }) : <>Đã đồng ý ngày {ngayDongYAnhMat(dongY)} (bản {DONG_Y_DO_MAT.phienBan}).</>}
             <button type="button" className="underline underline-offset-2 hover:text-fg" onClick={() => { DONG_Y_DO_MAT.thuHoi(); setTick(false); }}>{t("do.rut")}</button>
           </p>
         ) : (
