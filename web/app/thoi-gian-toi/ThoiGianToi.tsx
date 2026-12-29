@@ -29,7 +29,10 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
   if (hs === null) {
     return <Card data-testid="tgt-nhap"><NhapHoSo nutGui={t("tg.nut_nhap")} onXong={() => { /* useHoSo tự cập nhật */ }} /></Card>;
   }
-  const laSo = laSoTuHoSo(hs);
+  // Ba bản Hàn / Hoa: lá số Tử vi ở đây phải là ĐÚNG lá số trang Tử vi của bản ấy đang vẽ (lịch + Hoả Linh phái Trung) — thiếu hai
+  // trường này engine an theo âm lịch Việt, người sinh quanh ngày hai lịch lệch nhau nhận hai lá số khác nhau ở hai trang.
+  const laSoGoc = laSoTuHoSo(hs);
+  const laSo = laSoGoc && ban ? { ...laSoGoc, lich: "trung", hoa_linh: "trung" } : laSoGoc;
   const than = { ngay_sinh: ngaySinhIso(hs), ...(hs.gioi_tinh ? { gioi_tinh: hs.gioi_tinh } : {}), ...(laSo ? { la_so: laSo } : {}),
     ...(nam ? { nam } : {}) };
   // HC-2d: bài đọc Thời gian tới gửi kèm điều người dùng tự khai (tình trạng · con cái · công việc) — chỉ trên máy, không

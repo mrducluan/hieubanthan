@@ -78,3 +78,17 @@ def test_trang_va_noi_sinh():
         for m in ds:
             t = C.get(f"{HANS}/trang/{cum}/{m['slug']}").json()
             assert len(t["muc"]) >= 5 and not re.search(r"[A-Za-zÀ-ỹ]", json.dumps(t["muc"] + t["hoi_dap"], ensure_ascii=False).replace('"h2"', "").replace('"doan"', "").replace('"hoi"', "").replace('"dap"', ""))
+
+
+def test_que_can_khong_thanh_chu_kho():
+    """乾 có hai nghĩa: quẻ Càn (giản thể vẫn viết 乾) và "khô" (→ 干). Bảng phải giữ 乾 ở mọi chỗ là tên quẻ / cung / phương."""
+    from scripts import sinh_gian_the as g
+    for phon, gian in [("乾為天", "乾为天"), ("乾宮若再有井字紋", "乾宫若再有井字纹"), ("乾、坤、艮、兌", "乾、坤、艮、兑"), ("戌乾亥", "戌乾亥"),
+                       ("二黑飛到乾宮", "二黑飞到乾宫"), ("乾卦四德", "乾卦四德"), ("乾", "乾"), ("保持乾淨、乾燥", "保持干净、干燥"), ("土又乾又厚", "土又干又厚")]:
+        assert g.doi(phon) == gian, phon
+    assert g.doi_nguyen_van("拜相紋從乾位尋") == "拜相纹从乾位寻"
+    sai = []
+    for p in list((g.PHU / "zh-hans").rglob("*.json")) + list((g.WEB / "lib/ban").rglob("*zh-hans*")):
+        t = p.read_text(encoding="utf-8")
+        sai += [f"{p.name}: {c}" for c in ("干卦", "干宫", "干为天", "干隆", "戌干亥", "干金") if c in t]
+    assert not sai, sai

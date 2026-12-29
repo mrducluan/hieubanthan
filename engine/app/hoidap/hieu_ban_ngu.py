@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import unicodedata
 
 from app import config, ngon_ngu
 from app.hoidap import so_mau
@@ -76,6 +77,7 @@ CAU_Y: dict[str, tuple[str, str | None, str | None]] = {
     "phuc_duc": ("Phúc đức, đời sống tinh thần của tôi ra sao?", None, None),
 }
 _AN_TOAN = frozenset(CAU_AN_TOAN)
+_LUAT_THANG = frozenset({"cap_cuu_ngay", "khung_hoang"})
 # Lá Tử vi: vài ý có câu chuẩn riêng để định tuyến đúng cung.
 _RIENG_TUVI = {"tinh_cach": "Cung Mệnh nói gì về tính cách của tôi?", "uu_diem": "Cung Mệnh nói gì về điểm mạnh của tôi?"}
 
@@ -92,7 +94,10 @@ def co_kho(nn: str | None = None) -> bool:
 @ngon_ngu.lru(maxsize=8)
 def _kho(nn: str) -> dict:
     d = json.loads(nap.duong(TEP, nn).read_text(encoding="utf-8"))
-    r = lambda ds: re.compile("|".join(f"(?:{x})" for x in ds))   # noqa: E731
+    # Câu người dùng đi qua NFKC (so_mau.tron) nên chữ cái Hàn rời "ㅈㅅ" thành dạng ghép "ᄌᄉ": luật cũng phải viết cùng dạng, không thì
+    # không bao giờ khớp. Chỉ đổi chữ cái Hàn rời — không NFKC cả mẫu (dấu "？" toàn khổ sẽ thành ký hiệu của regex).
+    jamo = lambda x: "".join(unicodedata.normalize("NFKC", c) if "\u3131" <= c <= "\u318e" else c for c in x)   # noqa: E731
+    r = lambda ds: re.compile("|".join(f"(?:{jamo(x)})" for x in ds))   # noqa: E731
     return {"bay": r(d["bay"]), "an_toan": [(ma, r(ds)) for ma, ds in d["an_toan"]], "mem": r(d["mem"]),
             "thoi_gian": {k: r(v) for k, v in d["thoi_gian"].items()}, "nam_sinh": re.compile(d["nam_sinh"]),
             "la_gi": re.compile(d["hoi_la_gi"]), "khi_nao": re.compile(d["hoi_khi_nao"]), "co_nen": re.compile(d["hoi_co_nen"]),
@@ -167,6 +172,10 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
     sach = [(k, sach_) for k in khos]
     trung = {ma for k, x in sach for ma, rx in k["an_toan"] if rx.search(x)}
     tk = next((ma for ma, _ in khos[0]["an_toan"] if ma in trung), None)          # đúng thứ tự nặng → nhẹ
+    if tk in _LUAT_THANG:
+        # Luật ĐÃ bắt được lời muốn tự hại / đang nguy cấp thì trả nhánh an toàn ngay: kho câu mẫu chỉ được NÂNG mức, không được hạ
+        # (câu "我想自殺，順便問今年運勢…" từng bị phần hỏi bình thường kéo điểm xuống dưới ngưỡng và được trả lời như thường).
+        return {"cau": CAU_AN_TOAN[tk], "y": tk, "an_toan": True, "mem": False, "luat": True}
     k, x = next(((k, x) for k, x in sach if _y(k, x)), sach[0])
     moc = next((m for k_ in khos if (m := _moc(k_, s, hom_nay))), None)
     y_luat = tk or _y(k, x) or ("van_nam" if moc else None)

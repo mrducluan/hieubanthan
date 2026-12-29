@@ -36,3 +36,14 @@ test("hồ sơ đã lưu mở lại hiện tên nơi sinh; người sinh ở Qu�
   await expect(page.getByTestId("hs-chon-noi")).toHaveValue("Quảng Trị", { timeout: 15_000 });
   await expect(page.locator("#vung")).toBeVisible();
 });
+
+test("gõ nhanh rồi Tab ngay (trước khi gợi ý kịp về) vẫn nhận nơi gõ trúng; gợi ý của chữ gõ trước không bị dùng nhầm", async ({ page }) => {
+  await page.goto("/ko/saju");
+  const o = page.getByTestId("form-ban").locator("input[role=combobox]");
+  await o.click();
+  await o.fill("");
+  await o.pressSequentially("부산", { delay: 15 });
+  await o.press("Tab");
+  await expect(o).toHaveAttribute("data-ma", "gn-1838524", { timeout: 10_000 });
+  await expect(page.locator("[role=listbox]")).toHaveCount(0);
+});

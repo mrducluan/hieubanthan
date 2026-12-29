@@ -63,7 +63,7 @@
   },
   {
    "ten": "672bad138c6e3a",
-   "y": "982d60a445eaa3"
+   "y": "982d60a4e78ff6"
   },
   {
    "ten": "fd6874154d93bf",
@@ -103,7 +103,7 @@
   },
   {
    "ten": "ce3f84a34d0d7c",
-   "y": "6fc94ebcad3246"
+   "y": "6fc94ebcfb4365"
   },
   {
    "ten": "ba576066e39d0a",
@@ -227,7 +227,7 @@
   },
   {
    "ten": "01e03e6df9ff96",
-   "y": "b63cd77875f1e7"
+   "y": "b63cd778737bac"
   },
   {
    "ten": "a5a6f34e1d3b5c",
@@ -387,7 +387,7 @@
   "sach": "840bdb5aa32a1e",
   "ban_khac": "16719a777db7d2",
   "nguon_hien_thi": "78c9fba66a772b",
-  "mo_ta": "5a97fb48f026b6",
+  "mo_ta": "5a97fb488c2ffd",
   "nhom": [
    {
     "ten": "416ef5eb84cf33"
@@ -432,14 +432,14 @@
    {
     "sach_ghi": {
      "sach": "5d1cfe0be1a1df",
-     "y": "4508998c49873b"
+     "y": "4508998c028e5e"
     },
-    "ten": "7b7d47cee02ada",
-    "y": "75783faa157ba3"
+    "ten": "7b7d47ce1fef6f",
+    "y": "75783faab8c21b"
    },
    {
-    "ten": "80bc7cb1b722f5",
-    "y": "4032b67df88e0c"
+    "ten": "80bc7cb1c0384f",
+    "y": "4032b67d5cc3ad"
    },
    {
     "sach_ghi": {
@@ -808,15 +808,15 @@
      "ten": "a29bff8c91e25f"
     }
    ],
-   "ten": "c28cf39ce02ada",
+   "ten": "c28cf39c1fef6f",
    "y": "1dd847c7fe7580",
    "vai": {
-    "y": "9ce823cab45d77"
+    "y": "9ce823ca55134a"
    },
    "sach": {
     "day": [
      {
-      "y": "484966c2a47b20"
+      "y": "484966c24789e6"
      }
     ]
    }

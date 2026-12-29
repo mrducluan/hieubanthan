@@ -141,7 +141,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const duSo = d > 0 && m > 0 && nam.length === 4 && y >= 1900;
   const coTheDoi = duSo && (lich === "am" ? d <= 30 : ngayHopLe(d, m, y));
   const amChu = (am: KetQuaDoi["am"]) => (en ? `${ngayAmEn(am)} (${doi?.can_chi_nam})` : moTaAm(am, doi?.can_chi_nam));
-  const ngayChu = en && lich === "duong" && coTheDoi ? dinhNgay({ nam: y, thang: m, ngay: d }, "en-us", "day_du") : "";
+  const ngayChu = en && lich === "duong" && coTheDoi ? dinhNgay({ nam: y, thang: m, ngay: d }, /^en/.test(maHien()) ? "en-us" : maHien(), "day_du") : "";
   const yeuCauDoi = coTheDoi
     ? { chieu: lich === "am" ? "am_sang_duong" : "duong_sang_am", ngay: d, thang: m, nam: y,
         ...(lich === "am" && nhuan ? { nhuan: true } : {}), ...(lich === "am" && lichAm === "trung" ? { lich: "trung" } : {}),

@@ -283,7 +283,9 @@ class _DauVao:
                 f"giờ Tý. Bát tự và thần số vẫn giữ ngày {self.am[0]}/{self.am[1]}."),
                 ngay=al[0], thang=al[1], nam=_ten.ten("can", lunar.can_chi_nam(al[2])[0]) + " " + _ten.ten("chi", lunar.can_chi_nam(al[2])[1]),
                 ngay_goc=self.am[0], thang_goc=self.am[1])})
-        if self.lich_khac:
+        # Chuyện âm lịch Việt Nam lệch lịch Trung Quốc chỉ có nghĩa với người đọc theo tục Việt (sổ ngôn ngữ `tap_quan`): bản Hàn, Hoa an
+        # sẵn theo lịch Trung Quốc, câu nhắc này chỉ gây khó hiểu.
+        if self.lich_khac and ngon_ngu.so().get("tap_quan", "viet") == "viet":
             flags.append({"loai": "lich_viet_trung", "chi_tiet": L("co.lich_viet_trung_" + ("trung" if inp.lich == "trung" else "viet"), (
                 "Ngày sinh này rơi vào đợt âm lịch Việt Nam (UTC+7) và lịch Trung Quốc (UTC+8) lệch nhau: "
                 + ("lá số đang xem theo lịch Trung Quốc theo lựa chọn của bạn" if inp.lich == "trung"
