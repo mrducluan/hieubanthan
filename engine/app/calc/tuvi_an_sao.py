@@ -323,8 +323,14 @@ def _dat_hoa_linh_viet(la: dict, ngay: dt.date, ti: int, gioi_tinh: str, tz_lich
                 p["minorStars"].append(s)
 
 
-LICH = ("viet", "trung")
+LICH = ("viet", "trung", "han")
 TZ_TRUNG = 8.0          # lịch Trung Quốc: kinh tuyến 120°E
+_TZ_NGOAI = {k: config.TZ_LICH_AM[k] for k in ("trung", "han")}   # RS-BA2: "han" = âm lịch Hàn Quốc (UTC+9), cùng cách làm với lịch Việt
+
+
+def tz_cua(lich: str | None, viet: float = config.CALENDAR_MERIDIAN_TZ) -> float:
+    """Kinh tuyến âm lịch theo lựa chọn `lich`; "viet" → `viet` (7, hoặc 8 cho miền Nam 1960–1975)."""
+    return _TZ_NGOAI.get(lich or "viet", viet)
 
 
 def lich_khac(ngay: dt.date, tz_lich: float = config.CALENDAR_MERIDIAN_TZ) -> bool:
@@ -348,8 +354,7 @@ def an_sao_tho(ngay_duong: dt.date, ti: int, gioi_tinh: str, ngon_ngu: str = "vi
         raise ValueError("gioi_tinh phải là 'nam' hoặc 'nu'")
     if hoa_linh not in HOA_LINH or thang_nhuan not in THANG_NHUAN or lich not in LICH:
         raise ValueError("hoa_linh / thang_nhuan / lich không hợp lệ")
-    if lich == "trung":
-        tz_lich = TZ_TRUNG
+    tz_lich = tz_cua(lich, tz_lich)
     goc, ti_goc = ngay_duong, ti
     ngay_duong, ti = _ty_muon(ngay_duong, ti)
     la = json.loads(_chay(_d(ngay_duong), ti, gioi_tinh, ngon_ngu,
@@ -357,7 +362,7 @@ def an_sao_tho(ngay_duong: dt.date, ti: int, gioi_tinh: str, ngon_ngu: str = "vi
                           fix_leap=_fix_leap(thang_nhuan)))
     if ti_goc == 12:
         # nhãn hiển thị (ngày dương / âm, "Tý muộn") giữ theo ngày giờ người dùng nhập; sao, cung, tứ trụ theo ngày sau
-        nhan = json.loads(_chay(_d(goc), 12, gioi_tinh, ngon_ngu, am=_am(goc, tz_lich) if lich == "viet" else "",
+        nhan = json.loads(_chay(_d(goc), 12, gioi_tinh, ngon_ngu, am=_am(goc, tz_lich) if lich != "trung" else "",
                                 fix_leap=_fix_leap(thang_nhuan)))
         la.update({k: nhan[k] for k in ("solarDate", "lunarDate", "time", "timeRange")})
         la["ty_muon_an_ngay_sau"] = True
@@ -401,10 +406,12 @@ def van_han(ngay_duong: dt.date, ti: int, gioi_tinh: str, ngay_xem: dt.date,
     if thang_nhuan not in THANG_NHUAN:
         raise ValueError("thang_nhuan không hợp lệ")
     viet = lich != "trung"
+    if lich == "han":
+        tz_lich = tz_cua(lich)
     ngay_duong, ti = _ty_muon(ngay_duong, ti)
     la = json.loads(_chay(_d(ngay_duong), ti, gioi_tinh, "vi-VN", _d(ngay_xem),
                           am=_am_sinh(ngay_duong, tz_lich, lich, thang_nhuan),
-                          am_xem=_am(ngay_xem, config.CALENDAR_MERIDIAN_TZ) if viet else "",
+                          am_xem=_am(ngay_xem, tz_cua(lich)) if viet else "",
                           fix_leap=_fix_leap(thang_nhuan)))
     h, cung = la["horoscope"], la["palaces"]
 
@@ -497,13 +504,15 @@ def nap_truoc(ngay_duong: dt.date, ti: int, gioi_tinh: str, ds_xem: list[dt.date
     if thang_nhuan not in THANG_NHUAN:
         return
     viet = lich != "trung"
-    tz_sinh = TZ_TRUNG if lich == "trung" else tz_lich
+    tz_sinh = tz_cua(lich, tz_lich)
+    if lich == "han":
+        tz_lich = tz_sinh
     ngay, am = _d(ngay_duong), _am_sinh(ngay_duong, tz_sinh, lich, thang_nhuan)
     fix = _fix_leap(thang_nhuan)
     am_vh = _am_sinh(ngay_duong, tz_lich, lich, thang_nhuan)   # van_han dùng tz_lich (như hàm van_han)
     con = []
     for x in dict.fromkeys(ds_xem):
-        k = (ngay, ti, gioi_tinh, "vi-VN", _d(x), am_vh, _am(x, config.CALENDAR_MERIDIAN_TZ) if viet else "", fix)
+        k = (ngay, ti, gioi_tinh, "vi-VN", _d(x), am_vh, _am(x, tz_cua(lich)) if viet else "", fix)
         with _NHO_KHOA:
             if k not in _NHO:
                 con.append((x, k))
@@ -530,7 +539,7 @@ def nap_truoc(ngay_duong: dt.date, ti: int, gioi_tinh: str, ds_xem: list[dt.date
 def ngay_xem_can(sinh: dict, ngay_xem: dt.date) -> list[dt.date]:
     """Các ngày xem một báo cáo / câu hỏi Tử vi sẽ cần (ngày xem + giữa năm âm này và năm sau — mốc mà lưu nguyệt và
     nhịp 3 tháng dùng) để `nap_truoc` gọi iztro một lần."""
-    tz_xem = TZ_TRUNG if sinh.get("lich", "viet") == "trung" else config.CALENDAR_MERIDIAN_TZ
+    tz_xem = tz_cua(sinh.get("lich"))
     nam_am = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, tz_xem)[2]
     ra = [ngay_xem]
     for n in (nam_am, nam_am + 1):

@@ -668,7 +668,7 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
     ls = tom_tat(la)
     vh = az.van_han(sinh_c["ngay"], sinh_c["ti"], sinh_c["gioi_tinh"], ngay_xem, **kw)
 
-    tz_xem = az.TZ_TRUNG if kw["lich"] == "trung" else config.CALENDAR_MERIDIAN_TZ
+    tz_xem = az.tz_cua(kw["lich"])
     nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, tz_xem)[2]
     tuoi_mu = int(vh["tuoi_mu"])
     nam_am_sinh = nam_am_xem - tuoi_mu + 1

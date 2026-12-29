@@ -7,6 +7,7 @@
 // Chỉ VẼ dữ liệu đã tải sẵn từ /api/battu/la-so và /api/battu/luu-nien — 0 request tăng thêm, 100% từ điển lib/chu/bat-tu.ts.
 import { useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, Compass, Flame, TrendingUp } from "lucide-react";
+import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { useChuBatTu } from "@/components/huyen-hoc/chu-bat-tu";
 import { MAU_HANH } from "@/components/huyen-hoc/HanhVector";
 import { MoiMoKhoaGuong } from "@/components/huyen-hoc/MoiMoKhoaGuong";
@@ -27,7 +28,10 @@ export function TrucBayGioBatTu({
   setNamXem,
   mucNam,
   onMoChiTiet,
+  phuChu, dao = false, gioTam = false,
 }: {
+  /** RS-BA2 — như `BangTuTru`: chữ Hán cạnh Hangul, xếp giờ → năm (bản Hàn). */ phuChu?: Record<string, string>; dao?: boolean;
+  /** Không biết giờ sinh: trụ giờ lập tạm theo 12:00, phải ghi rõ để không đọc thành trụ thật. */ gioTam?: boolean;
   /** Mức của năm đang xem do engine chấm (bản đồ lá số — một nguồn với chương Mười năm tới); không có thì không hiện. */
   mucNam?: { muc?: string; nhan_muc?: string } | null;
   ls: LaSoBatTu;
@@ -81,27 +85,27 @@ export function TrucBayGioBatTu({
           </button>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {ls.tru.map((t, idx) => {
-            const laNhatChu = idx === 2;
+          {(dao ? [3, 2, 1, 0] : [0, 1, 2, 3]).map((idx) => {
+            const t = ls.tru[idx]!, laNhatChu = idx === 2, tam = gioTam && idx === 3;
             const ttCan = ls.thap_than_can[idx];
             const nap = m?.nap_am[idx];
             return (
               <div key={idx}
                 className={cn(
                   "min-w-0 rounded-2xl border px-2.5 py-2.5 text-center shadow-sm",
-                  laNhatChu ? "border-gold/55 bg-gold/[0.10]" : "border-line/75 bg-surface/80",
+                  laNhatChu ? "border-gold/55 bg-gold/[0.10]" : "border-line/75 bg-surface/80", tam && "border-dashed",
                 )}>
                 <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-fg-muted">
                   {tru(idx, "tru")}{laNhatChu ? " ★" : ""}
                 </p>
                 <p className="mt-1 font-serif text-lg font-semibold leading-snug sm:text-xl">
-                  <span style={{ color: mauHanh(hanhCan(t.can)) }}>{ten("can", t.can)}</span>{" "}
-                  <span style={{ color: mauHanh(hanhChi(t.chi)) }}>{ten("chi", t.chi)}</span>
+                  <span style={{ color: mauHanh(hanhCan(t.can)) }}>{ten("can", t.can)}{phuChu?.[t.can] && <ChuHan>{phuChu[t.can]!}</ChuHan>}</span>{" "}
+                  <span style={{ color: mauHanh(hanhChi(t.chi)) }}>{ten("chi", t.chi)}{phuChu?.[t.chi] && <ChuHan>{phuChu[t.chi]!}</ChuHan>}</span>
                 </p>
                 {anh && truEn(t.can, t.chi) && <p className="text-xs font-medium leading-snug text-fg-muted" data-testid="tru-en">{truEn(t.can, t.chi)}</p>}
                 <p className="mt-0.5 text-[11px] leading-snug text-fg-faint">
-                  {laNhatChu ? cb("gs.ban_than") : (ttCan ? ten("thap_than", ttCan) : "")}
-                  {nap ? ` · ${ten("nap_am", nap.ten)}` : ""}
+                  {tam ? cb("gs.gio_tam") : laNhatChu ? cb("gs.ban_than") : (ttCan ? ten("thap_than", ttCan) : "")}
+                  {nap && !tam ? ` · ${ten("nap_am", nap.ten)}` : ""}
                 </p>
               </div>
             );

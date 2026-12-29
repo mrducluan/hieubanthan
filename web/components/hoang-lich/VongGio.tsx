@@ -4,6 +4,7 @@
 // Hiệu ứng (vòng sao xoay chậm, 12 cung hiện lần lượt, tia quét quanh vòng, giờ hoàng đạo sáng luân phiên, kim chỉ
 // giờ hiện tại, rê chuột cung nổi lên) chỉ CSS và tắt khi người dùng chọn giảm chuyển động.
 // `tamGioHienTai`: lõi giữa ghi giờ đang đi (chi · thần · hoàng/hắc đạo) thay cho tiêu đề — dữ liệu vẫn của engine.
+import { keNgang, trongNgoac } from "@/components/khung/cau";
 import { useEffect, useId, useState } from "react";
 import type { GioNgay } from "@/lib/hoang-lich";
 import { boChuGiai } from "@/lib/ten-hien";
@@ -57,7 +58,7 @@ export function VongGio({ gio, laHomNay, ngay, tieuDe, phuDe, tamGioHienTai = fa
 
   return (
     <svg viewBox="0 0 220 220" role="img" className={`select-none ${className}`} data-testid="vong-gio"
-      aria-label={c("vong.aria", { ds: gio.filter((g) => g.hoang_dao).map((g) => ten(g.chi)).join(", ") })}>
+      aria-label={c("vong.aria", { ds: keNgang(gio.filter((g) => g.hoang_dao).map((g) => ten(g.chi))) })}>
       <defs>
         <radialGradient id={`nen-${id}`} cx="50%" cy="45%" r="60%">
           <stop offset="0%" stopColor="rgb(var(--tot))" stopOpacity="0.14" />
@@ -104,7 +105,7 @@ export function VongGio({ gio, laHomNay, ngay, tieuDe, phuDe, tamGioHienTai = fa
               stroke={dang ? "rgb(var(--fg))" : g.hoang_dao ? "rgb(var(--tot) / 0.95)" : "rgb(var(--moon) / 0.3)"}
               strokeWidth={dang ? 1.9 : 0.9}
               filter={g.hoang_dao ? `url(#sang-${id})` : undefined}>
-              <title>{`${ten(g.chi)} ${g.khung} — ${g.than} (${g.hoang_dao ? c("vong.hoang_dao") : c("vong.hac_dao")})`}</title>
+              <title>{`${ten(g.chi)} ${g.khung} — ${g.than}${trongNgoac(g.hoang_dao ? c("vong.hoang_dao") : c("vong.hac_dao"))}`}</title>
             </path>
             <text x={tx} y={ty + 4} textAnchor="middle" fontSize="12.5" fontWeight={g.hoang_dao ? 700 : 600}
               fill={g.hoang_dao ? "rgb(var(--cta-fg))" : "rgb(var(--fg))"} fillOpacity={g.hoang_dao ? 1 : 0.85}>{en ? boChuGiai(ten(g.chi)) : g.chi}</text>

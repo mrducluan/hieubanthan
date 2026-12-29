@@ -325,6 +325,7 @@ export const CHU_BAT_TU_UI = {
   "gs.kpi_cach_cuc": { nhom: T, nhan: "KPI Định cách", mac_dinh: "Định cách Tử Bình", en: "Structure" },
   "gs.so_tru": { nhom: T, nhan: "Số trụ ({so})", mac_dinh: "{so} trụ", en: "{so} pillars" },
   "gs.khuyet": { nhom: T, nhan: "Hành khuyết ({ds})", mac_dinh: "Khuyết: {ds}", en: "Lacks: {ds}" },
+  "gs.gio_tam": { nhom: T, nhan: "Trụ giờ khi không biết giờ sinh", mac_dinh: "Chưa biết giờ, tạm tính 12:00", en: "Birth time unknown, set to 12:00" },
   "gs.mo_bang": { nhom: T, nhan: "Mở bảng tứ trụ", mac_dinh: "Mở bảng tứ trụ ↓", en: "Full table ↓" },
   "gs.dt_tieu_de": { nhom: T, nhan: "Tiêu đề Dụng thần song song", mac_dinh: "Hai pháp Dụng thần song song (Không chọn thay)", en: "Which element helps you? Two methods" },
   "gs.dt_phu": { nhom: T, nhan: "Phụ đề Dụng thần", mac_dinh: "Phù ức · Điều hậu", en: "By strength · by season" },

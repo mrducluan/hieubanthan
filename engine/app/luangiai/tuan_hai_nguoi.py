@@ -338,8 +338,8 @@ def hai_nguoi(ngay: int, thang: int, kia_ngay: int, kia_thang: int, ngay_xem: dt
         if not kia_nam:
             raise ValueError("Ngày âm lịch cần năm sinh để đổi sang dương lịch")
         nhuan = 1 if kia_nhuan else 0
-        if kia_lich_am == "trung":
-            tz = TZ_LICH_AM["trung"]
+        if kia_lich_am in ("trung", "han"):
+            tz = TZ_LICH_AM[kia_lich_am]
         else:
             tz = CALENDAR_MERIDIAN_TZ
             if kia_vung == "south":      # ngày dương gần đúng (lịch UTC+7) chỉ để biết có rơi vào giai đoạn miền Nam dùng UTC+8 không

@@ -17,7 +17,7 @@ export const LaSoVao = z.object({
   /** TV-PHAI — chỉ Tử vi: vị trí Hoả/Linh (lối Việt / Trung Châu), nửa sau tháng nhuận (tháng sau / như tháng chính). */
   hoa_linh: z.enum(["viet", "trung"]).optional(),
   thang_nhuan: z.enum(["thang_sau", "thang_chinh", "ca_thang_sau"]).optional(),
-  lich: z.enum(["viet", "trung"]).optional(),
+  /** "han": âm lịch Hàn Quốc (UTC+9), bản /ko. */ lich: z.enum(["viet", "trung", "han"]).optional(),
   /** TV-LN — phái tính lưu nguyệt (tháng hạn), chỉ Tử vi. */
   luu_nguyet: z.enum(["dau_quan_thai_tue", "dau_quan_tieu_han", "tieu_han", "luu_nien", "dia_chi_thang"]).optional(),
   /** TP-LICH — chỉ Bát tự: sinh 23:xx giữ trụ ngày hôm đó (dạ Tý) hay đổi ngày lúc 23:00. */

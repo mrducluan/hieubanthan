@@ -616,6 +616,7 @@
    },
    "hai_duong_nhan": "Path A is {a}; path B is {b}.",
    "hai_duong_mac_dinh": "Path A is keeping things as they are; path B is making the change.",
+   "hai_duong_theo_cau": "Path A is the option you named first in your question; path B is the one you named second.",
    "chua_ro_cau": "I could not tell whether you are asking 'should I', 'when' or 'how', so this part reads the answering cards in general.",
    "thoi_diem": "Timing hint (not a forecast date): {la} in the '{vi_tri}' position points to {khoang}. {trong}",
    "suc_khoe": "This is a note about pace and habits, not medical advice. If something feels wrong, see a doctor.",

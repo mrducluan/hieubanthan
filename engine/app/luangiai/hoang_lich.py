@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.calc import hoang_lich as hl, lunar
+from app.kb import dinh_dang
 
 KB = json.loads((Path(__file__).parents[1] / "kb" / "data" / "hoang_lich_kb.json").read_text(encoding="utf-8"))
 _CAN = dict(zip(hl.GAN, lunar.CAN))
@@ -135,7 +136,9 @@ def _danh_gia_viec(c: dict, viec: dict) -> str:
 @ngon_ngu.lru(maxsize=2048)
 def _calc(d: dt.date) -> dict:
     # TP-1: phái Dương Công của lượt gọi (ngữ cảnh — query / header); bộ nhớ đệm khoá kèm phái (`ngon_ngu.lru`).
-    return hl.ngay(d, tz=ngon_ngu.gio_lich(), duong_cong=truong_phai.hien_tai("duong_cong"))
+    c = hl.ngay(d, tz=ngon_ngu.gio_lich(), duong_cong=truong_phai.hien_tai("duong_cong"))
+    # Tam nương, Nguyệt kỵ, Dương Công: tục Việt – Hoa; người Hàn không kiêng (họ xem "손 없는 날") → không tính là ngày vướng.
+    return c if ngon_ngu.co_tuc("ky_dan_gian") else {**c, "ky_dan_gian": []}
 
 
 # ---- TP-1 đợt 3: `diem_khac` — chỗ cách kia (phái Dương Công còn lại) làm khác kết quả này --------------------------
@@ -156,6 +159,8 @@ def _dc_khac(c: dict) -> bool:
 
 def diem_khac_ngay(d: dt.date) -> list[dict]:
     """[] khi hai phái cùng kết luận cho ngày này; ngược lại một mục {ma, hien, khac, loi, nut} để web hiện một dòng."""
+    if not ngon_ngu.co_tuc("ky_dan_gian"):
+        return []
     c = _calc(d)
     co = "duong_cong" in c["ky_dan_gian"]
     if co == _dc_khac(c):
@@ -320,6 +325,7 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
     xc = c["xung"]
     thu = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"][d.weekday()]
     am_chu = f"{c['am']['ngay']}/{c['am']['thang']}{' nhuận' if c['am']['nhuan'] else ''}"
+    am_dai = dinh_dang.ngay_am(c["am"]["ngay"], c["am"]["thang"], bool(c["am"]["nhuan"]))   # RS-BA2: "農曆正月十五" — chỉ ngôn ngữ có lối viết riêng trong sổ
     # SEO-M: trả lời trước — chỉ ghép trường đã tính ở trên.
     nghi_hien, ky_hien = nghi_ky_hien(c)
     nghi3 = [KB["nghi_ky"][x]["ten"].lower() for x in nghi_hien if x in KB["nghi_ky"]][:3]
@@ -346,7 +352,7 @@ def ngay_xem(d: dt.date, nam_sinh: int | None = None, thang_sinh: int | None = N
         **({"diem_khac": dk} if dk else {}),
         "tra_loi_nhanh": tra_loi,
         "ngay": d.isoformat(), "thu": thu,
-        "am": {**c["am"], "chu": am_chu},
+        "am": {**c["am"], "chu": am_chu, **({"dai": am_dai} if am_dai else {})},
         "can_chi": {"nam": _gz(c["nam_gz"]), "thang": _gz(c["thang_gz"]), "ngay": _gz(c["ngay_gz"])},
         "hoang_dao": c["hoang_dao"],
         "than": {"han": c["than"], **KB["than"][c["than"]]},

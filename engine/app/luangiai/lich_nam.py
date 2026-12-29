@@ -175,6 +175,8 @@ def lich_ngay(nam: int) -> dict:
         from app.kb import nap  # noqa: PLC0415
         nguon_le = _le_rieng().get("duong") or nap.doc(lh.TEP).get("le_duong") or hl.KB["le_duong"]
     le_duong = {k: v for k, v in nguon_le.items() if not k.startswith("_")}
+    from app.kb import nap as _nap  # noqa: PLC0415
+    ks = (_nap.rieng("lich_rieng.json") or {}).get("khong_son")      # "손 없는 날" (bản Hàn): đánh dấu ngay trên lịch
     thang = []
     for g in goc["thang"]:
         mot = dt.date.fromisoformat(g["mung_mot"])
@@ -188,6 +190,8 @@ def lich_ngay(nam: int) -> dict:
                 n["dep"] = True
             if s["ky_dan_gian"]:
                 n["ky"] = s["ky_dan_gian"]
+            if ks and n["a"] % 10 in (9, 0):
+                n["ks"] = True
             if d in tiet:
                 n["tiet"] = tiet[d]["ten"]
             ten_le = le.get(n["d"], []) + ([le_duong[k]] if (k := f"{d.month:02d}-{d.day:02d}") in le_duong else [])
@@ -203,7 +207,7 @@ def lich_ngay(nam: int) -> dict:
         for t in thang for n in t["ngay"]
     }
     return {"nam": nam, "can_chi": goc["can_chi"], "tet": goc["tet"], "tet_sau": goc["tet_sau"], "so_ngay": goc["so_ngay"],
-            "thang_nhuan": goc["thang_nhuan"], "thang": thang,
+            "thang_nhuan": goc["thang_nhuan"], "thang": thang, **({"khong_son": ks["ten"]} if ks else {}),
             "tiet_khi": [{"ten": v["ten"], "nghia": v["nghia"], "loai": v["loai"], "ngay": k.isoformat(), "gio": v["gio"],
                           "am": am[k.isoformat()]} for k, v in sorted(tiet.items())],
             "chu_thich": L("lich.nam.chu_thich",

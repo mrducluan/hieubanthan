@@ -97,6 +97,17 @@
           },
           "source_id": "lich_am_trung",
           "school_id": "tuvi_trung_chau"
+        },
+        {
+          "ma": "han",
+          "ten": "Âm lịch Hàn Quốc",
+          "mac_dinh": false,
+          "mo_ta": "Tính theo giờ Hàn Quốc; dùng ở bản tiếng Hàn.",
+          "nguon": {
+            "sach": "Âm lịch Hàn Quốc (giờ Hàn Quốc)"
+          },
+          "source_id": "lich_am_han",
+          "school_id": "tuvi_trung_chau"
         }
       ]
     },

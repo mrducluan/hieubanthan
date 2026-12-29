@@ -5,6 +5,7 @@
 //  Tầng 3: Bản đồ lá số Bát tự tương tác (Bánh xe đời & Năm hành)
 //  Tầng 4: Bảng Tứ trụ chuyên sâu (gập sẵn, nhớ trạng thái mở) + Sách xưa
 //  Tầng 5: Hỏi đáp Bát tự chiếm trọn chiều ngang ở cuối trang.
+import { CAN_CHI_HAN } from "@/lib/can-chi-han";
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { D } from "@/components/khung/cau";
 import { useChu } from "@/components/cms/DauCms";
@@ -75,6 +76,8 @@ export function BatTu() {
   const { c: cb, en, anh, tru } = useChuBatTu();
   const d = useDuong();
   const { ban } = useNgonNgu();
+  // Người Hàn đọc bảng từ trụ giờ sang trụ năm, chữ Hangul kèm chữ Hán. Không biết giờ sinh → trụ giờ ghi rõ là tạm.
+  const kieuBang = { ...(ban?.ma === "ko" ? { dao: true, phuChu: CAN_CHI_HAN } : {}), gioTam: hoSo?.do_tin_gio === "unknown" };
   const GOI_Y = useGoiYDau("battu", en, GOI_Y_KHOA.map((g) => ({ nhom: cb(g.nhom), cau: g.cau.map((k) => cb(k)) })), useChuHoiDap().c("goi_y"));
   const [gioTy, setGioTy] = useState<"da_ty" | "sang_ngay">("da_ty");
   const [gioSinh, setGioSinh] = useState<"dong_ho" | "mat_troi">("dong_ho");
@@ -173,7 +176,7 @@ export function BatTu() {
                     {cb("nhat_chu")} <b style={{ color: "var(--ls-nhan)" }}>{ten("can", ls.nhat_chu.can)}</b> · {ten("am_duong", ls.nhat_chu.am_duong)} {ten("hanh", ls.nhat_chu.ngu_hanh)}
                   </p>
                   {/* Bảng gọn: thu nhỏ cả bảng cho vừa khung (bốn trụ luôn thấy đủ); phóng to: cỡ thật, vuốt ngang khi hẹp. */}
-                  <div className="overflow-x-auto"><div className={cn(anh ? "min-w-[42rem]" : "min-w-[30rem]", !to && (anh ? "[zoom:0.5] sm:[zoom:0.58]" : "[zoom:0.68] sm:[zoom:0.8]"))}><BangTuTru ls={ls} /></div></div>
+                  <div className="overflow-x-auto"><div className={cn(anh ? "min-w-[42rem]" : "min-w-[30rem]", !to && (anh ? "[zoom:0.5] sm:[zoom:0.58]" : "[zoom:0.68] sm:[zoom:0.8]"))}><BangTuTru ls={ls} {...kieuBang} /></div></div>
                 </div>
               )}
             </LaSoNoi>
@@ -218,7 +221,7 @@ export function BatTu() {
               namXem={namXem}
               setNamXem={setNamXem}
               mucNam={bdBt?.thoi_gian?.nam?.find((n) => n.nam === namXem) ?? null}
-              onMoChiTiet={moBangChiTiet}
+              onMoChiTiet={moBangChiTiet} {...kieuBang}
             />
           </>
         )}
@@ -326,7 +329,7 @@ export function BatTu() {
                     {ls.mo_rong ? cb("khong_vong", { ds: ls.mo_rong.khong_vong.ngay.map((x) => ten("chi", x)).join(", ") }) : ""}
                   </p>
                 </div>
-                <div className="overflow-x-auto"><div className={anh ? "min-w-[42rem]" : "min-w-[30rem]"}><BangTuTru ls={ls} /></div></div>
+                <div className="overflow-x-auto"><div className={anh ? "min-w-[42rem]" : ban ? "" : "min-w-[30rem]"}><BangTuTru ls={ls} {...kieuBang} /></div></div>
 
                 <div className="grid gap-6 border-t border-[var(--ls-vien)] pt-6 md:grid-cols-2">
                   <div>

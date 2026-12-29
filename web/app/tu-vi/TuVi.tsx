@@ -6,6 +6,7 @@
 //  Tầng 4: Thiên Bàn 12 cung 4×4 + Chi tiết cung & Bản đồ Trợ lực
 //  Tầng 5: Lưu nguyệt 12 tháng + Sub-tab 4 công cụ chuyên sâu + Cách cục & Sách xưa
 //  Tầng 6: Hỏi đáp chuyên sâu chiếm trọn chiều ngang ở cuối trang.
+import { lichCuaBan, type LichLaSo } from "@/lib/ban/lich";
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { D } from "@/components/khung/cau";
 import { caoDinhTren } from "@/lib/thanh-mang";
@@ -93,12 +94,12 @@ export function TuVi() {
   const d = useDuong();
   // Bản tiếng Hoa / Hàn: người đọc quen phái Trung (âm lịch Trung Quốc, bảng độ sáng và Hoả – Linh lối Trung Châu) → mặc định của bản ấy.
   const { ban } = useNgonNgu();
-  const macDinh = ban ? { lich: "trung", sang: "trung", hoaLinh: "trung" } as const : { lich: "viet", sang: "nam", hoaLinh: "viet" } as const;
+  const macDinh = ban ? { lich: lichCuaBan(ban.ma), sang: "trung", hoaLinh: "trung" } as const : { lich: "viet", sang: "nam", hoaLinh: "viet" } as const;
   const GOI_Y = useGoiYDau("tuvi", en, GOI_Y_KHOA.map((g) => ({ nhom: ct(g.nhom), cau: g.cau.map((k) => ct(k)) })), useChuHoiDap().c("goi_y"));
   const [hoaLinh, setHoaLinh] = useState<"viet" | "trung">(macDinh.hoaLinh);
   const [gioSinh, setGioSinh] = useState<"dong_ho" | "mat_troi">("dong_ho");
   const [thangNhuan, setThangNhuan] = useState<ThangNhuan>("thang_sau");
-  const [lich, setLich] = useState<"viet" | "trung">(macDinh.lich);
+  const [lich, setLich] = useState<LichLaSo>(macDinh.lich);
   const [moPhai, setMoPhai] = useState(false);
   useEffect(() => { if (location.hash === "#truong-phai") setMoPhai(true); }, []);
   const nutHienThi = useRef<HTMLButtonElement>(null);
@@ -106,13 +107,13 @@ export function TuVi() {
   const [xemId, setXemId] = useState<string | null>(null);
   const nt = (xemId && dsNguoiThan?.find((x) => x.id === xemId)) || null;
   const lichHoSo = hoSo?.lich_am;
-  useEffect(() => { if (lichHoSo === "trung") setLich("trung"); }, [lichHoSo]);
+  useEffect(() => { if (lichHoSo && lichHoSo !== "viet") setLich(lichHoSo); }, [lichHoSo]);
   const [luuNguyet, setLuuNguyet] = useState<PhaiLuuNguyet>("dau_quan_thai_tue");
   const laSoBan = laSoTuHoSo(hoSo);
   const goc: ChartInputVao | null = nt ? laSoNguoiThan(nt) : laSoBan;
-  const laSoGoc = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thangNhuan } : {}), ...(lich === "trung" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
+  const laSoGoc = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thangNhuan } : {}), ...(lich !== "viet" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
   // Giữ đúng khoá thang_nhuan của API gốc
-  const laSoGocChuan = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thang_nhuan: thangNhuan } : {}), ...(lich === "trung" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
+  const laSoGocChuan = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thang_nhuan: thangNhuan } : {}), ...(lich !== "viet" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
   const laSo = laSoGocChuan ? { ...laSoGocChuan, ...(luuNguyet !== "dau_quan_thai_tue" ? { luu_nguyet: luuNguyet } : {}) } : null;
   const { data: ls, loi, thuLai } = usePost<LaSoOutputT>("/api/tuvi/la-so", laSoGocChuan);
   const [namXem, setNamXem] = useState(namNayVN);
@@ -220,7 +221,7 @@ export function TuVi() {
 
   const chonNguoi = (moi: NguoiThan | null) => {
     setXemId(moi?.id ?? null); setChon(null);
-    setLich((moi ? moi.lich_am : lichHoSo) === "trung" ? "trung" : "viet");
+    setLich((moi ? moi.lich_am : lichHoSo) ?? macDinh.lich);
   };
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
@@ -417,7 +418,7 @@ export function TuVi() {
                         ))}
                       </div>
                     </div>
-                    <TruongPhai
+                    <TruongPhai gon={Boolean(ban)}
                       lich={lich} setLich={setLich} lichKhac={!!ls.phai?.lich_khac}
                       phaiDoSang={phaiDoSang} setPhaiDoSang={setPhaiDoSang}
                       hoaLinh={hoaLinh} setHoaLinh={setHoaLinh}

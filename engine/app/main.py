@@ -817,7 +817,7 @@ class HomNayHaiInput(BaseModel):
     kia_lich: Literal["duong", "am"] = "duong"
     kia_nhuan: bool = False
     kia_vung: Literal["north", "south"] | None = None      # chỉ để đổi ngày âm theo đúng lịch lá số của người đó
-    kia_lich_am: Literal["viet", "trung"] | None = None
+    kia_lich_am: Literal["viet", "trung", "han"] | None = None
     quan_he: str | None = Field(default=None, pattern=r"^[a-z_]{2,20}$")
     ngay_xem: _dt.date | None = None
 

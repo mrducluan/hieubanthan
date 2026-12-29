@@ -609,3 +609,13 @@ def khop_dau(raw: str | None, t: str, rx_co_dau: list[str], rx_khong_dau: list[s
         if co_dau:
             return co(cd, rx_co_dau)
     return co(t, rx_khong_dau)
+
+
+def len_dau(van: str, doan: str | None) -> str:
+    """RS-BA2: câu hỏi thẳng một dữ kiện của lá số ("dụng thần của tôi là gì") → đoạn nói đúng dữ kiện ấy đứng đầu câu trả lời.
+    `doan` không còn nguyên văn trong `van` (đã rút câu lặp) → giữ thứ tự cũ."""
+    ds = (van or "").split("\n\n")
+    if not doan or doan not in ds or ds[0] == doan:
+        return van
+    ds.remove(doan)
+    return "\n\n".join([doan, *ds])

@@ -29,7 +29,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, nam }: P) {
       const { default: phu } = await TAI_PHU[goc.ma]!();
       const [nam, thang, ngay] = vao.ngay_sinh.split("-").map(Number);
       // Hồ sơ CHỈ trong bộ nhớ của trang (không ghi xuống máy): mọi khối của trang thật đọc như hồ sơ thường.
-      datHoSoTam({ ho_ten: "-", ngay: ngay!, thang: thang!, nam: nam!, gio: vao.gio_sinh, gioi_tinh: vao.gioi_tinh, noi_sinh: vao.noi_sinh, ...(vao.mui_gio ? { mui_gio: vao.mui_gio } : {}), lich_am: "trung",
+      datHoSoTam({ ho_ten: "-", ngay: ngay!, thang: thang!, nam: nam!, gio: vao.gio_sinh, gioi_tinh: vao.gioi_tinh, noi_sinh: vao.noi_sinh, ...(vao.mui_gio ? { mui_gio: vao.mui_gio } : {}), lich_am: form.lichAm, ...(vao.khong_ro_gio ? { do_tin_gio: "unknown" as const } : {}),
         ...(vao.gio === "noi_sinh" ? { chinh_kinh_do: true } : {}) });
       setRa((c) => ({ vao, phu, Bai, lan: (c?.lan ?? 0) + 1 }));
       return null;
@@ -49,7 +49,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, nam }: P) {
   if (ra) return (
     <div ref={dau} className="scroll-mt-28 space-y-4">
       <button type="button" onClick={() => { datHoSoTam(null); setRa(null); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:border-gold/60 hover:text-fg"><RotateCcw className="size-4" aria-hidden />{doiNgay}</button>
-      <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {ra.vao.ten_noi}</span>
+      <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.khong_ro_gio ? form.khongRoGio : ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {ra.vao.ten_noi}</span>
       <ra.Bai key={ra.lan} mon={cc.mon} phu={ra.phu} nam={nam} />
     </div>
   );

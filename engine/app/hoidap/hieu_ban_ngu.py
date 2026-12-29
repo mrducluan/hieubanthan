@@ -20,6 +20,7 @@ import unicodedata
 from app import config, ngon_ngu
 from app.hoidap import so_mau
 from app.kb import nap
+from app.kb.loi import L
 
 TEP = "hieu_hoi.json"
 # Hai lối chữ Hán đọc được của nhau: người dùng gõ giản thể ở bản phồn thể và ngược lại.
@@ -101,7 +102,12 @@ def _kho(nn: str) -> dict:
     return {"bay": r(d["bay"]), "an_toan": [(ma, r(ds)) for ma, ds in d["an_toan"]], "mem": r(d["mem"]),
             "thoi_gian": {k: r(v) for k, v in d["thoi_gian"].items()}, "nam_sinh": re.compile(d["nam_sinh"]),
             "la_gi": re.compile(d["hoi_la_gi"]), "khi_nao": re.compile(d["hoi_khi_nao"]), "co_nen": re.compile(d["hoi_co_nen"]),
-            "y": [(ma, r(ds)) for ma, ds in d["y"]], "ten": _ten(nn)}
+            "y": [(ma, r(ds)) for ma, ds in d["y"]], "ten": _ten(nn), "tra": _luat_tra(d["tra"], r), "mo_hang": re.compile(d["mo_hang"])}
+
+
+def _luat_tra(d: dict, r) -> dict:
+    return {**{k: re.compile(d[k]) for k in ("cua_toi", "dinh_nghia", "o_cung", "co_sao")}, "battu": [(ma, r(ds)) for ma, ds in d["battu"]],
+            "ten": sorted(((_tron(x), v) for x, v in d["ten"].items()), key=lambda p: -len(p[0]))}
 
 
 def _ten(nn: str) -> dict[str, list[tuple[str, str]]]:
@@ -147,6 +153,50 @@ def _thuat_ngu(k: dict, s: str, mang: str, chac: bool = False) -> str | None:
     return None
 
 
+# RS-BA2 — câu TRA một dữ kiện có sẵn trong lá số ("化忌在哪一宮", "내 용신은 뭐예요") → câu chuẩn hỏi đúng dữ kiện ấy. Trước đây các câu
+# này rơi về nghĩa từ điển hoặc một chủ đề đời sống gần giống.
+_TRA_BATTU = {"dung_than": "Dụng thần của tôi là gì?", "than_sat": "Tôi có thần sát gì?", "cach_cuc": "Cách cục của tôi là gì?",
+              "than_manh": "Thân của tôi mạnh hay yếu?", "nhat_tru": "Nhật chủ của tôi là người thế nào?",
+              "dai_van": "Đại vận này của tôi thế nào?", "menh_cung": "Mệnh cung của tôi là gì?"}
+
+
+_NGHIA_BATTU = {"dung_than": "Dụng thần là gì?", "than_sat": "Thần sát là gì?", "cach_cuc": "Cách cục là gì?", "than_manh": "Thân vượng, thân nhược là gì?",
+                "nhat_tru": "Nhật chủ là gì?", "dai_van": "Đại vận là gì?"}
+
+
+def _tra(k: dict, s: str, mang: str, moc: str | None, dinh_nghia: bool) -> str | None:
+    x, t = k["tra"], k["ten"]
+    if mang == "battu":
+        ma = next((ma for ma, rx in x["battu"] if rx.search(s)), None)
+        if not ma or moc and ma != "dai_van":
+            return None
+        return _NGHIA_BATTU.get(ma) if dinh_nghia or k["la_gi"].search(s) and not x["cua_toi"].search(s) else _TRA_BATTU[ma]
+    if mang != "tuvi" or dinh_nghia:
+        return None
+    cung, sao = _tim(x["ten"], s) or _tim(t["cung"], s), _tim(t["sao"], s)
+    if hoa := _tim(t["hoa"], s):
+        sao = f"Hoá {hoa}"
+    if sao and not cung and x["o_cung"].search(s):
+        return f"{sao} của tôi ở cung nào?"
+    if not cung and not sao and next((ma for ma, rx in x["battu"] if rx.search(s)), None) == "cach_cuc":
+        return "Lá số của tôi có cách cục gì?"
+    if cung and not sao:
+        if x["co_sao"].search(s):
+            return f"Cung {cung} của tôi có sao gì?"
+        if not k["la_gi"].search(s) or x["cua_toi"].search(s):
+            return f"Cung {cung} của tôi {moc + ' ' if moc else ''}thế nào?"
+    return None
+
+
+def _mon_khac(k: dict, s: str, mang: str) -> bool:
+    """Câu dùng thuật ngữ của môn kia: hỏi 용신 ở trang Tử vi, hỏi cung ở trang Bát tự."""
+    x, t = k["tra"], k["ten"]
+    cung = _tim(x["ten"], s) or _tim(t["cung"], s)
+    if mang == "tuvi":
+        return not cung and any(ma in ("dung_than", "than_sat", "than_manh", "nhat_tru") and rx.search(s) for ma, rx in x["battu"])
+    return bool(cung and cung not in ("Mệnh", "Thân")) or bool(_tim(t["hoa"], s) and x["o_cung"].search(s))
+
+
 def _y(k: dict, s: str) -> str | None:
     """Ý khớp nhiều chữ nhất; bằng nhau thì ý đứng trước trong kho (cụ thể trước, chung sau). "Vận thế nào" chỉ thắng khi câu
     không nêu mảng nào ("桃花運如何" là chuyện tình cảm, không phải hỏi cả năm)."""
@@ -155,7 +205,13 @@ def _y(k: dict, s: str) -> str | None:
         d = sum(len(x) for x in {m.group() for m in rx.finditer(s)})
         if d > diem and not (ma == "van_nam" and tot):
             tot, diem = ma, d
-    return tot
+    return "kinh_doanh" if tot == "doi_viec" and k["mo_hang"].search(s) else tot
+
+
+def mo_hang(cau: str) -> bool:
+    """RS-BA2: "離職自己開咖啡店", "퇴사하고 카페 차릴까" — việc được hỏi là MỞ QUÁN, nghỉ việc chỉ là bước trước."""
+    nn, s = ngon_ngu.hien_tai(), _tron(cau)
+    return any(_kho(x)["mo_hang"].search(s) for x in _CUNG_DOC.get(nn, (nn,)) if co_kho(x))
 
 
 def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
@@ -195,12 +251,20 @@ def hieu(cau: str, mang: str, hom_nay: dt.date | None = None) -> dict | None:
         y = "benh_nguoi_than"                                       # câu nêu rõ người thân: không trả lời như hỏi bệnh của chính mình
     if tk == "gia_ca" and y in (None, "dau_tu", "tien_bac", "nha_cua", "van_nam", "khong_ro"):
         y = tk                                                      # hỏi giá cả: kho câu mẫu không có, chỉ có luật từ khoá
+    if y == "doi_viec" and mo_hang(cau):
+        y = "kinh_doanh"
     if y in _AN_TOAN:
         return {"cau": CAU_AN_TOAN[y], "y": y, "an_toan": True, "mem": False, "luat": bool(tk)}
     if mang == "phongthuy":          # câu mẫu Tarot kéo điểm xuống: giữ đoạn hỗ trợ theo kho chung (thà nhắc thừa)
         phan_at = max(phan_at, so_mau.cham(cau, nn, y_luat, _AN_TOAN)[1] if gan < GIONG_NHA else 0.0)
     mem_luat = any(k_["mem"].search(s) for k_ in khos)
     mem = phan_at > so_mau.NGUONG_MEM or mem_luat
+    nghia = any(k_["tra"]["dinh_nghia"].search(s) for k_ in khos)
+    if tra := next((c for k_ in khos if (c := _tra(k_, s, mang, moc, nghia))), None):
+        # Câu tra ngắn không có chữ buồn nào thì không chèn đoạn hỗ trợ chỉ vì chữ hơi giống kho câu nguy hiểm.
+        return {"cau": tra, "y": "tra_la_so", "an_toan": False, "mem": mem_luat if len(s) <= 16 else mem, "mem_luat": mem_luat}
+    if mang in ("tuvi", "battu") and any(_mon_khac(k_, s, mang) for k_ in khos):
+        return {"cau": cau, "y": "mon_khac", "an_toan": False, "mem": mem_luat, "mem_luat": mem_luat}
     tn = next((c for k_ in khos if (c := _thuat_ngu(k_, s, mang, y == "thuat_ngu"))), None)
     if tn or y == "thuat_ngu":
         return {"cau": tn or cau, "y": "thuat_ngu" if tn else None, "an_toan": False, "mem": mem, "mem_luat": mem_luat}
@@ -221,6 +285,20 @@ def doi(cau: str, mang: str, hom_nay: dt.date | None = None) -> tuple[str, dict 
     """(câu đưa vào hỏi đáp, kết quả hiểu câu). Ngôn ngữ không có kho luật / không nhận ra → câu gốc."""
     h = hieu(cau, mang, hom_nay)
     return (h["cau"], h) if h else (cau, None)
+
+
+def tra_mon_khac(kq: dict, h: dict | None, mang: str) -> dict:
+    """Hỏi dữ kiện của môn kia → nói thẳng là xem ở đâu, không đưa một đoạn tính cách chung thay câu trả lời."""
+    if h and h["y"] == "mon_khac":
+        loi = (L("hoi.mon_khac.tuvi", "Điều bạn hỏi thuộc lá số Bát tự, không có trong lá số Tử vi. Bạn mở trang Bát tự rồi hỏi lại câu này nhé.")
+               if mang == "tuvi" else
+               L("hoi.mon_khac.battu", "Điều bạn hỏi thuộc lá số Tử vi, không có trong bốn trụ Bát tự. Bạn mở trang Tử vi rồi hỏi lại câu này nhé."))
+        for x in ("luan_hoi", "go_nut_doi_song", "thuat_ngu"):
+            kq.pop(x, None)
+        kq.update(cau_tra_loi=loi, truc_quan=[], hoi_tiep=[], hoi_lai=None, co_the_goi_y=False)
+        if "can_cu" in kq:
+            kq["can_cu"] = []
+    return kq
 
 
 def them_ho_tro(kq: dict, h: dict | None) -> dict:

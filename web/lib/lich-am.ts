@@ -56,7 +56,7 @@ export function docNamLich(s: string): number | null {
 // web chỉ vẽ. Khoá ngắn vì một lượt ~355 ngày. Engine cũ / bận → null, trang bỏ khối lịch (không 5xx).
 export interface NgayAm {
   /** dương lịch YYYY-MM-DD */ d: string; /** ngày âm 1..30 */ a: number; /** 0 = thứ Hai */ thu: number; /** can chi ngày */ cc: string;
-  /** hoàng đạo */ hd: boolean; /** thần */ th: string; /** trực */ tr: string; dep?: boolean; ky?: string[]; tiet?: string; le?: string[];
+  /** hoàng đạo */ hd: boolean; /** thần */ th: string; /** trực */ tr: string; dep?: boolean; ky?: string[]; tiet?: string; le?: string[]; /** Ngày "손 없는 날" (bản Hàn). */ ks?: boolean;
 }
 export interface ThangAmNgay {
   thang: number; nhuan: boolean; ten: string; can_chi: string; mung_mot: string; cuoi: string; so_ngay: number;
@@ -65,7 +65,7 @@ export interface ThangAmNgay {
 export interface TietKhi { ten: string; nghia: string; loai: "tiet" | "trung_khi"; ngay: string; gio: string; am: string }
 export interface LichNgay {
   nam: number; can_chi: string; tet: string; tet_sau: string; so_ngay: number; thang_nhuan: number | null;
-  thang: ThangAmNgay[]; tiet_khi: TietKhi[]; chu_thich: string;
+  thang: ThangAmNgay[]; tiet_khi: TietKhi[]; chu_thich: string; /** Tên tập quán ngày âm đuôi 9, 0 của nơi người đọc sống. */ khong_son?: string;
 }
 /** Năm âm chứa ngày dương `iso` (ngày trước Tết thuộc năm âm trước) — cho lịch trên trang Xem ngày tốt. */
 export async function lichNgayChoNgay(iso: string): Promise<LichNgay | null> {

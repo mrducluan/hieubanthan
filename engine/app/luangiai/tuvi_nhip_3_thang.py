@@ -437,7 +437,7 @@ def xep_muc(thang: dict, nam: dict, xung: dict) -> tuple[str, list[dict]]:
 
 
 def _tz_xem(sinh: dict) -> float:
-    return az.TZ_TRUNG if sinh.get("lich", "viet") == "trung" else config.CALENDAR_MERIDIAN_TZ
+    return az.tz_cua(sinh.get("lich"))
 
 
 def _tu_hoa_nam(sinh: dict, nam_am: int, ls: dict) -> dict:

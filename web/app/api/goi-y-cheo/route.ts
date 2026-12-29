@@ -23,7 +23,7 @@ const Input = z.object({
   noi_sinh: z.string().regex(/^[a-z0-9_-]{2,40}$/).optional(),
   vung: z.enum(["north", "south"]).optional(),
   gio_mua_he: z.boolean().optional(),
-  lich: z.enum(["viet", "trung"]).optional(),
+  lich: z.enum(["viet", "trung", "han"]).optional(),
   quy_uoc_duong_doi: z.enum(["tong_het", "tung_phan"]).optional(),
 }).strict();
 

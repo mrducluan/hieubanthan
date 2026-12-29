@@ -136,6 +136,10 @@
  "hoi.tv.cth.soi": "从三层运限来看：{ds}。",
  "hoi.tv.cth.khong_cham": "三层运限都没有直接碰到这一块，所以它不是这个阶段的重点，步调以上面的本命盘为主。",
  "hoi.tv.cdh": "你命盘的各个大限：{ds}。我们不替你挑“好年份”，请看每个阶段的主题。",
+ "hoi.tv.tra.sao": "{sao}（{ds}）",
+ "hoi.tv.tra.cung": "你的{cung}主星是{ds}。",
+ "hoi.tv.tra.cung_trong": "你的{cung}没有主星，要借对面{doi}的星来看：{ds}。",
+ "hoi.tv.tra.phu": "同宫的辅星：{ds}。",
  "hoi.tv.vts.khong": "你的命盘里没有{sao}（或系统还没有安这颗星）。",
  "hoi.tv.vts": "{sao}在{cung}",
  "hoi.tv.vts.mang": "（{mang}{hoa}）",
@@ -263,5 +267,6 @@
  "hoi.tv.cth.nt": "所问的事属于{mang}这一块（{cung}）；在本命盘里，这一宫有：{ct}。",
  "hoi.tv.vo.menh.nt": "这个人不容易被定型：住的地方、遇到的人不同，个性也会跟着变。",
  "hoi.tv.ban_bh.nt": "这张命盘的主星常见的样子：{bh}。",
- "hoi.tv.nt.dau": "这是你正在看的家人的命盘：下面解读里的“你”指的是那位家人，不是你本人。"
+ "hoi.tv.nt.dau": "这是你正在看的家人的命盘：下面解读里的“你”指的是那位家人，不是你本人。",
+ "hoi.mon_khac.tuvi": "你问的是八字的内容，紫微命盘里没有。请到八字页面，再问一次同样的问题。"
 }

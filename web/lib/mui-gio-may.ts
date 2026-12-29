@@ -40,6 +40,14 @@ export function nhanUtc(utc: number): string {
  *  Múi "Etc/…" hay không có tên → null (chỉ hiện UTC±). */
 export function noiTuMuiGio(iana: string | null | undefined): string | null {
   if (!iana || !iana.includes("/") || iana.startsWith("Etc/")) return null;
+  // RS-BA2: trang Hàn / Hoa gọi múi giờ bằng tên của tiếng ấy ("한국 표준시", "台北標準時間") — tên thành phố IANA là chữ Latin.
+  const nn = typeof document === "undefined" ? "" : document.documentElement.lang;
+  if (/^(ko|zh)/i.test(nn)) {
+    try {
+      const v = new Intl.DateTimeFormat(nn, { timeZone: iana, timeZoneName: "longGeneric" }).formatToParts(new Date()).find((x) => x.type === "timeZoneName")?.value;
+      return v && !/[A-Za-z]/.test(v) ? v : null;
+    } catch { return null; }
+  }
   const cuoi = iana.split("/").pop() ?? "";
   return cuoi.replace(/_/g, " ") || null;
 }

@@ -21,7 +21,7 @@ export interface TomTatNgay {
 export interface QuanHeTuoi { ma: string | null; ten: string; nghia: string }
 export interface NgayTot {
   ngay: string; thu: string;
-  am: { ngay: number; thang: number; nam: number; nhuan: boolean; chu: string };
+  am: { ngay: number; thang: number; nam: number; nhuan: boolean; chu: string; /** Ngày âm viết trọn theo lối của ngôn ngữ ("農曆正月十五"); bản Việt, Anh không có. */ dai?: string };
   can_chi: { nam: string; thang: string; ngay: string };
   hoang_dao: boolean;
   than: { ten: string; loai: string };

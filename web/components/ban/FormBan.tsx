@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import Lien from "@/components/khung/Lien";
 import { PhuThem } from "@/components/ban/PhuThem";
 import { ONoiSinh } from "@/components/hoso/ONoiSinh";
-import { NUOC_NGOAI } from "@/lib/hoso";
+import { GIO_DAI_DIEN_KHONG_BIET, NUOC_NGOAI } from "@/lib/hoso";
 import type { ChuForm, MaMon } from "@/lib/ban/kieu";
 import type { VaoSinh } from "@/lib/ban/cho";
 import { postJson } from "@/lib/goi-api";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 const O = "min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base";
 const so = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const KHONG_RO = "?";
 const hai = (n: number | string) => String(n).padStart(2, "0");
 const x = (s: string, n: number) => s.replace("{x}", String(n));
 
@@ -40,7 +41,7 @@ export function FormBan({ chu, rieng, nut, mon = [], khiGui }: {
       if (!k) { setDang(false); return setLoi(chu.lich.loi); }
       ({ nam: y, thang: m, ngay: d } = k);
     }
-    setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, gio_sinh: `${hai(v.h)}:${hai(v.p)}`, gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.tinh, ...(v.ngoai ? { mui_gio: v.ngoai } : {}), ten_noi: v.tenNoi, ...(chu.chinhGio ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
+    setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, ...(v.h === KHONG_RO ? { gio_sinh: GIO_DAI_DIEN_KHONG_BIET, khong_ro_gio: true as const } : { gio_sinh: `${hai(v.h)}:${hai(v.p)}` }), gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.tinh, ...(v.ngoai ? { mui_gio: v.ngoai } : {}), ten_noi: v.tenNoi, ...(chu.chinhGio && v.h !== KHONG_RO ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
     setDang(false);
   }
   const nhan = "mb-1 block text-sm font-medium";
@@ -66,9 +67,10 @@ export function FormBan({ chu, rieng, nut, mon = [], khiGui }: {
         </fieldset>
         <fieldset><legend className={nhan}>{chu.gio}</legend>
           <div className="grid grid-cols-2 gap-2">
-            <select aria-label={chu.gioO} className={O} value={v.h} onChange={(e) => dat({ h: e.target.value })}><option value="">{chu.gioO}</option>{chu.gioDs.map((t, n) => <option key={t} value={n}>{t}</option>)}</select>
-            <select aria-label={chu.phut} className={O} value={v.p} onChange={(e) => dat({ p: e.target.value })}>{so(0, 59).map((n) => <option key={n} value={n}>{x(chu.phutX, n)}</option>)}</select>
+            <select aria-label={chu.gioO} className={O} value={v.h} onChange={(e) => dat({ h: e.target.value })}><option value="">{chu.gioO}</option><option value={KHONG_RO}>{chu.khongRoGio}</option>{chu.gioDs.map((t, n) => <option key={t} value={n}>{t}</option>)}</select>
+            <select aria-label={chu.phut} className={cn(O, "disabled:opacity-50")} disabled={v.h === KHONG_RO} value={v.p} onChange={(e) => dat({ p: e.target.value })}>{so(0, 59).map((n) => <option key={n} value={n}>{x(chu.phutX, n)}</option>)}</select>
           </div>
+          {v.h === KHONG_RO && <p className="mt-2 text-sm leading-relaxed text-fg-muted" data-testid="khong-ro-gio">{chu.khongRoGioGhi}</p>}
         </fieldset>
         <div className="grid gap-3.5 sm:grid-cols-2">
           <fieldset><legend className={nhan}>{chu.gioiTinh}</legend>
@@ -79,7 +81,7 @@ export function FormBan({ chu, rieng, nut, mon = [], khiGui }: {
           <PhuThem phu={chu.phuNoi}><ONoiSinh id="ban" oId={`${id}-noi`} nhan={chu.noi} tinh={v.tinh} ngoai={v.ngoai} tenDau={chu.noiDau.ten} lopNhan="block text-sm font-medium"
             doi={(tinh, ngoai) => dat({ tinh, ngoai, tenNoi: ngoai.split("/").pop()!.replace(/_/g, " ") })} onNoi={(n) => n && dat({ tenNoi: n.ten })} /></PhuThem>
         </div>
-        {chu.chinhGio && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={v.chinh} onChange={(e) => dat({ chinh: e.target.checked })} className="size-5 shrink-0 accent-[rgb(var(--jade))]" />{chu.chinhGio}</label>}
+        {chu.chinhGio && v.h !== KHONG_RO && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={v.chinh} onChange={(e) => dat({ chinh: e.target.checked })} className="size-5 shrink-0 accent-[rgb(var(--jade))]" />{chu.chinhGio}</label>}
       </div>
       {loi && <p role="alert" className="mt-3 text-cinnabar">{loi}</p>}
       <button type="submit" disabled={dang} className="btn-primary-v2 mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold">{dang ? chu.dangTinh : mon.find((k) => k.mon === v.mon)?.nut ?? nut}</button>

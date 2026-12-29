@@ -122,7 +122,7 @@ def _dau_vao_la_so(h: HoSo):
     from app.tuvi_api import TuanTrietInput, _DauVao
     inp = TuanTrietInput(birth_date=dt.date(h.nam, h.thang, h.ngay), birth_time=h.gio or "12:00",
                          gender=h.gioi_tinh or "nam", noi_sinh=h.noi_sinh, vung=h.vung, gio_mua_he=h.gio_mua_he,
-                         lich=h.lich if h.lich in ("viet", "trung") else "viet")
+                         lich=h.lich if h.lich in ("viet", "trung", "han") else "viet")
     return _DauVao(inp)
 
 
