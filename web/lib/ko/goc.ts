@@ -1,5 +1,6 @@
 // KO-1 — bản thử tiếng Hàn (/ko), chỉ Bát tự (사주): đường dẫn, metadata. Kho lời ở engine `kb/data/ban_gon/ko`. Bỏ bản thử = xoá app/ko,
 // lib/ko, lib/ban/ko.ts và cột "ko" của lib/zh/cap.json. Ẩn khỏi Google: env máy chủ KO_INDEX=0 rồi Redeploy (noindex, sitemap 404, bỏ hreflang).
+import { ogBan } from "@/lib/ban/og";
 import type { Metadata } from "next";
 import type { BanGoc, ChuCongCu } from "@/lib/ban/kieu";
 import { siteUrl, urlDayDu } from "@/lib/seo";
@@ -25,12 +26,12 @@ export const duongMucKo = (c: MaCumKo, slug: string) => `${duongCumKo(c)}/${slug
 export const cumTuKo = (doan: string): MaCumKo | null => CAC_CUM.find((k) => CUM_KO[k].doan === doan) ?? null;
 
 export function metaKo({ title, description, path }: { title: string; description: string; path: string }): Metadata {
-  const day = `${title} | ${TEN_SITE_KO}`, anh = "/thuong-hieu/avatar-512.png", mo = duocIndexKo(), nhom = nhomBanGon(path);
+  const day = `${title} | ${TEN_SITE_KO}`, og = ogBan(path, title), mo = duocIndexKo(), nhom = nhomBanGon(path);
   return {
     metadataBase: new URL(siteUrl()), title: { absolute: day }, description, applicationName: TEN_SITE_KO,
     alternates: { canonical: path, ...(nhom && mo ? { languages: nhom } : {}) },
-    openGraph: { type: "website", locale: "ko_KR", siteName: TEN_SITE_KO, url: path, title: day, description, images: [{ url: anh, width: 512, height: 512, alt: TEN_SITE_KO }] },
-    twitter: { card: "summary", title: day, description, images: [anh] },
+    openGraph: { type: "website", locale: "ko_KR", siteName: TEN_SITE_KO, url: path, title: day, description, images: [og.anh] },
+    twitter: { card: og.lon ? "summary_large_image" : "summary", title: day, description, images: [og.anh.url] },
     robots: mo ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } } : { index: false, follow: true },
   };
 }

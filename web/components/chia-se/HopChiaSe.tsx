@@ -11,10 +11,10 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ChepTay, chepLink } from "@/components/chia-se/GuiLink";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { taoChu } from "@/lib/chu-trang";
-import { CHU_HOP_CHIA_SE, NHAN_KENH_EN } from "@/lib/chu/hop-chia-se";
+import { CHU_HOP_CHIA_SE, TEN_KENH, TEN_KENH_RIENG } from "@/lib/chu/hop-chia-se";
 import { ghi } from "@/lib/do-luong";
 import { appNhung, type AppNhung } from "@/lib/trinh-duyet-nhung";
-import { ghepLoiNhan, laDienThoai, thuTuKenh, urlFacebook, urlMessenger, type Kenh } from "@/lib/kenh-chia-se";
+import { ghepLoiNhan, laDienThoai, thuTuKenh, urlFacebook, urlLine, urlMessenger, urlThreads, urlWhatsApp, urlX, type Kenh, type ThiTruong } from "@/lib/kenh-chia-se";
 import type { LoiNhan } from "@/lib/loi-nhan-chia-se";
 
 export interface BangGuiProps {
@@ -30,11 +30,18 @@ export interface BangGuiProps {
   testIdAnh?: string;
   onLuuAnh?: () => void;
   onGuiDau?: () => void;
+  /** CS-BAN — thẻ vẽ tại máy: tệp ảnh có sẵn (không tải lại từ `anh`), ảnh xem trước khổ dọc, chú thích riêng. */
+  tepAnh?: File | null;
+  xemTruocDoc?: boolean;
+  chuThichAnh?: string;
   children?: ReactNode;
 }
 
-const NHAN_KENH: Record<Kenh, string> = {
-  zalo: "Zalo", messenger: "Messenger", facebook: "Facebook", anh: "Gửi ảnh", chep: "Chép lời nhắn + link", luu_anh: "Lưu ảnh", khac: "Ứng dụng khác",
+const KHOA_NHAN: Partial<Record<Kenh, "cs.k_anh" | "cs.k_chep" | "cs.k_luu_anh" | "cs.k_khac">> = { anh: "cs.k_anh", chep: "cs.k_chep", luu_anh: "cs.k_luu_anh", khac: "cs.k_khac" };
+/** Màu nhận diện của app (vòng tròn biểu tượng) — chữ trong vòng là chữ viết tắt, tên đầy đủ nằm cạnh. */
+const MAU_APP: Partial<Record<Kenh, [string, string]>> = {
+  kakao: ["bg-[#FEE500] text-[#191600]", "K"], line: ["bg-[#06C755] text-white", "L"], whatsapp: ["bg-[#25D366] text-white", "W"],
+  x: ["bg-black text-white", "X"], threads: ["bg-black text-white", "@"], wechat: ["bg-[#07C160] text-white", "W"],
 };
 
 function BieuTuong({ k }: { k: Kenh }) {
@@ -51,6 +58,7 @@ function BieuTuong({ k }: { k: Kenh }) {
     case "chep": return <span className={`${vong} border border-jade/40 bg-jade/15 text-jade`} aria-hidden><Copy className="size-4" /></span>;
     case "luu_anh": return <span className={`${vong} border border-gold/45 bg-gold/15 text-gold`} aria-hidden><Download className="size-4" /></span>;
     case "khac": return <span className={`${vong} border border-moon/45 bg-moon/15 text-moon`} aria-hidden><Share2 className="size-4" /></span>;
+    default: { const m = MAU_APP[k]; return <span className={`${vong} text-sm font-bold ${m?.[0] ?? ""}`} aria-hidden>{m?.[1]}</span>; }
   }
 }
 
@@ -74,10 +82,10 @@ function useTepAnh(src: string | null | undefined, ten: string): File | null {
 }
 
 export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.png", tieuDe, loiNhan, testIdLink = "link-chia-se",
-  testIdAnh = "luu-anh-chia-se", onLuuAnh, onGuiDau, children }: BangGuiProps) {
-  const { ngonNgu } = useNgonNgu();
-  const en = ngonNgu === "en";
-  const c = taoChu(CHU_HOP_CHIA_SE, null, ngonNgu);
+  testIdAnh = "luu-anh-chia-se", onLuuAnh, onGuiDau, tepAnh, xemTruocDoc, chuThichAnh, children }: BangGuiProps) {
+  const { ngonNgu, ban } = useNgonNgu();
+  const thiTruong: ThiTruong = ban ? ban.ma : ngonNgu === "en" ? "en" : "vi";
+  const c = taoChu(CHU_HOP_CHIA_SE, ban?.phu.cs, ngonNgu);
 
   const [chon, setChon] = useState(0);
   const [sua, setSua] = useState<string | null>(null);
@@ -89,7 +97,8 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
   const daDo = useRef(false);
   const daGui = useRef(false);
   const anhGui = anhDoc ?? anh ?? null;
-  const tep = useTepAnh(anhGui, tenTep);
+  const tepTai = useTepAnh(tepAnh ? null : anhGui, tenTep);
+  const tep = tepAnh && typeof navigator !== "undefined" && typeof navigator.canShare === "function" && navigator.canShare({ files: [tepAnh] }) ? tepAnh : tepTai;
 
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -99,12 +108,10 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
 
   const loi = loiNhan[Math.min(chon, loiNhan.length - 1)] ?? { ma: "chung", chu: "" };
   const chu = sua ?? loi.chu;
-  // Trên bản Anh bỏ kênh Zalo (chỉ thị trường Việt Nam).
-  const kenh = useMemo(() => {
-    const ds = thuTuKenh({ dienThoai: moiTruong.dienThoai, app: moiTruong.app, coGuiTep: Boolean(tep), coAnh: Boolean(anhGui) });
-    return en ? ds.filter((k) => k !== "zalo") : ds;
-  }, [moiTruong, tep, anhGui, en]);
-  const nhanKenh = en ? NHAN_KENH_EN : NHAN_KENH;
+  // Kênh theo thị trường của trang (Zalo chỉ ở bản Việt; KakaoTalk, LINE, WhatsApp… ở bản tương ứng).
+  const kenh = useMemo(() => thuTuKenh({ dienThoai: moiTruong.dienThoai, app: moiTruong.app, coGuiTep: Boolean(tep), coAnh: Boolean(anhGui), thiTruong }),
+    [moiTruong, tep, anhGui, thiTruong]);
+  const nhanKenh = (k: Kenh) => (KHOA_NHAN[k] ? c(KHOA_NHAN[k]!) : TEN_KENH_RIENG[thiTruong]?.[k] ?? TEN_KENH[k] ?? k);
 
   function baoTam(s: string) { setBao(s); window.setTimeout(() => setBao((x) => (x === s ? null : x)), 4000); }
   function doKenh(k: Kenh, ket: string) {
@@ -143,6 +150,14 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         doKenh(k, "mo_tab");
         window.open(urlFacebook(url), "_blank", "noopener,noreferrer,width=640,height=600");
         return;
+      case "line": case "whatsapp": case "x": case "threads":
+        doKenh(k, "mo_tab");
+        window.open((k === "line" ? urlLine : k === "whatsapp" ? urlWhatsApp : k === "x" ? urlX : urlThreads)(chu, url), "_blank", "noopener,noreferrer");
+        return;
+      case "kakao": case "wechat":
+        // Không có link chia sẻ công khai: điện thoại mở hộp chia sẻ của máy (app nằm sẵn trong đó), máy tính chép lời + link để dán.
+        if (moiTruong.dienThoai && moiTruong.coShare) return chiaSeMay(k);
+        return chepChu(k, c("cs.chep_dan"));
       case "anh":
         if (tep) return chiaSeMay(k, [tep]);
         return;
@@ -167,10 +182,11 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
       {anh && (
         <figure className="space-y-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- ảnh /og động, không qua bộ tối ưu ảnh */}
-          <img src={anh} alt={c("cs.xem_truoc_alt")} width={1200} height={630} loading="eager"
-            className="mx-auto aspect-[1200/630] w-full max-w-[22rem] rounded-xl border border-line bg-surface-2 object-cover sm:max-w-none" data-testid="xem-truoc-chia-se" />
+          <img src={anh} alt={xemTruocDoc ? c("cs.anh_may_alt") : c("cs.xem_truoc_alt")} width={xemTruocDoc ? 1080 : 1200} height={xemTruocDoc ? 1350 : 630} loading="eager"
+            className={xemTruocDoc ? "mx-auto aspect-[1080/1350] w-full max-w-[15rem] rounded-xl border border-line bg-surface-2 object-cover"
+              : "mx-auto aspect-[1200/630] w-full max-w-[22rem] rounded-xl border border-line bg-surface-2 object-cover sm:max-w-none"} data-testid="xem-truoc-chia-se" />
           <figcaption className="text-xs text-fg-faint">
-            {c("cs.xem_truoc_cap")}
+            {chuThichAnh ?? c("cs.xem_truoc_cap")}
             {moiTruong.dienThoai && !tep ? c("cs.nhan_giu") : ""}
           </figcaption>
         </figure>
@@ -213,13 +229,13 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         {kenh.map((k) => k === "luu_anh" && anhGui ? (
           <a key={k} href={anhGui} download={tenTep} onClick={() => { doKenh(k, "tai"); onLuuAnh?.(); }} data-testid={testIdAnh}
             className="flex min-h-12 items-center gap-2.5 rounded-xl border border-line bg-surface-2/40 px-3 py-2 text-sm font-medium text-fg hover:border-gold/50">
-            <BieuTuong k={k} /> {nhanKenh[k]}
+            <BieuTuong k={k} /> {nhanKenh(k)}
           </a>
         ) : (
           <button key={k} type="button" onClick={() => void bam(k)} data-testid={`kenh-${k}`}
             className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm font-medium text-fg hover:border-gold/50 ${
               k === kenh[0] ? "glass border-gold/55" : "border-line bg-surface-2/40"}`}>
-            <BieuTuong k={k} /> {nhanKenh[k]}
+            <BieuTuong k={k} /> {nhanKenh(k)}
           </button>
         ))}
       </div>
@@ -241,8 +257,8 @@ export function HopGui({ mo, onMoChange, tieuDeHop, moTa, dang, loi, gui, childr
   mo: boolean; onMoChange: (mo: boolean) => void; tieuDeHop: string; moTa?: string; dang?: boolean; loi?: string | null;
   gui: BangGuiProps | null; children?: ReactNode;
 }) {
-  const { ngonNgu } = useNgonNgu();
-  const c = taoChu(CHU_HOP_CHIA_SE, null, ngonNgu);
+  const { ngonNgu, ban } = useNgonNgu();
+  const c = taoChu(CHU_HOP_CHIA_SE, ban?.phu.cs, ngonNgu);
   return (
     <Sheet open={mo} onOpenChange={onMoChange}>
       <SheetContent title={tieuDeHop} description={moTa} data-testid="hop-chia-se">

@@ -28,6 +28,7 @@ import { MangBanKhoan } from "@/components/huyen-hoc/MangBanKhoan";
 import { TrucBayGioBatTu } from "@/components/huyen-hoc/TrucBayGioBatTu";
 import { ThanhMucLucNhanh, type MucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
 import { LaSoNoi } from "@/components/huyen-hoc/LaSoNoi";
+import { TheMayBatTu } from "@/components/chia-se/TheMayMon";
 import { ChanLaSo } from "@/components/huyen-hoc/ChanLaSo";
 import { SachXuaNoi } from "@/components/huyen-hoc/SachXuaNoi";
 import { SachXuaGhi } from "@/components/huyen-hoc/SachXuaGhi";
@@ -188,6 +189,7 @@ export function BatTu() {
               {ls.loi_thuong?.chan_dung && <p className="font-serif text-xl leading-snug sm:text-2xl">{ls.loi_thuong.chan_dung}</p>}
               {ls.loi_thuong?.cau_tu_soi && <p className="text-sm italic text-moon">“{ls.loi_thuong.cau_tu_soi}”</p>}
               <MangBanKhoan moDun="battu" tieuDe={cb("gs.ban_khoan")} />
+              {ban && <TheMayBatTu can={ten("can", ls.nhat_chu.can)} amDuong={ten("am_duong", ls.nhat_chu.am_duong)} hanh={ten("hanh", ls.nhat_chu.ngu_hanh)} />}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
                 <Button asChild size="lg" className="h-auto max-w-full whitespace-normal py-3 text-center">
                   <a href="#luan-giai" data-testid="bat-tu-den-luan-giai"

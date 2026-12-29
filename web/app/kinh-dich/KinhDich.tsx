@@ -21,6 +21,7 @@ import { LichSuQue } from "@/components/kinh-dich/LichSuQue";
 import { HoiSau30Ngay } from "@/components/khung/HoiSau30Ngay";
 import { ghiNhanDung } from "@/lib/kiem-chung-sau";
 import { NutChiaSeQue } from "@/components/kinh-dich/NutChiaSeQue";
+import { TheMayQue } from "@/components/chia-se/TheMayMon";
 import { type GiaTriHao, giaTriTuQue, laGiaTriHao } from "@/lib/dong-xu";
 import { luuQue, nhanLuc, type QueDaLuu } from "@/lib/lich-su-que";
 import { gioKhongMui, muiGioMay, nhanGioDoc, nhanUtc, utcMay, UTC_VN } from "@/lib/mui-gio-may";
@@ -294,6 +295,9 @@ export function KinhDich() {
             <p className="mt-1 text-xs text-fg-faint" data-testid="xem-lai-ghi-chu">
               {c("xem_lai.ghi_chu", { t: nhanLuc(laXemLai.luc, maNn), phu: tdg ? c("xem_lai.phu", { can: tn("can", tdg.can_ngay), chi: tn("chi", tdg.chi_ngay), chi_gio: tn("chi", tdg.chi_gio) }) : "" })}
             </p>
+          )}
+          {giaTri && ban && (
+            <div className="mt-3"><TheMayQue hao={giaTri} tenQue={tn("que_ten", que.quai_ban.ten)} tenBien={que.quai_bien ? tn("que_ten", que.quai_bien.ten) : null} tenChuDe={d.chu_de?.ten ?? null} /></div>
           )}
           {giaTri && !ban && (
             <div className="mt-3 flex flex-wrap items-center gap-2">

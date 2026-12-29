@@ -16,6 +16,8 @@ import { D } from "@/components/khung/cau";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { HoiSau30Ngay } from "@/components/khung/HoiSau30Ngay";
 import { NutChiaSeTarot } from "@/components/tarot/NutChiaSeTarot";
+import { TheMayTarot } from "@/components/chia-se/TheMayMon";
+import { anhLa } from "@/components/tarot/LaBai";
 import { ghiNhanDung } from "@/lib/kiem-chung-sau";
 import { BaoLoi } from "@/components/khung/BaoLoi";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
@@ -389,6 +391,11 @@ export function Tarot() {
                   ? ({ tien: "lean yes", dieu_kien: "yes, with conditions", cho: "hold and wait" } as const)
                   : ({ tien: "nên tiến", dieu_kien: "được nếu có điều kiện", cho: "nên chờ thêm" } as const))[bc.hieu_cau.nghieng.nghieng] : null}
                 nhanViec={bc.hieu_cau.nhan_viec} />
+            )}
+            {/* CS-BAN: ba bản Hàn / Hoa — thẻ vẽ tại máy (các lá đã rút + chiều nghiêng; không có câu hỏi). Câu bị chặn thì không có thẻ. */}
+            {ban && !bc.hieu_cau?.chan && (
+              <TheMayTarot tenTraiBai={bc.da_tinh.ten_trai_bai} la={bc.da_tinh.vi_tri.map((v) => ({ src: anhLa(v.id), nguoc: v.nguoc, ten: v.ten_la }))}
+                nghieng={bc.hieu_cau?.co_cau ? bc.hieu_cau.nghieng?.nghieng ?? null : null} nhanViec={bc.hieu_cau?.co_cau ? bc.hieu_cau.nhan_viec : null} />
             )}
           </div>
           <div className="mt-6"><CuoiBaiDoc moDun="tarot" cauHoi={t("cuoi.hoi")} /></div>
