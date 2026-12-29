@@ -21,8 +21,8 @@ export function KhungTaoThe({ moTestId, nhanNut, phuNut, nho, tieuDe, idTen, nha
   bangGui: (the: TheDaTao) => Omit<BangGuiProps, "url" | "tu" | "children">;
   children?: ReactNode; className?: string;
 }) {
-  const { ngonNgu } = useNgonNgu();
-  const c = taoChu(CHU_HOP_CHIA_SE, null, ngonNgu);
+  const { ngonNgu, ban } = useNgonNgu();
+  const c = taoChu(CHU_HOP_CHIA_SE, ban?.phu.cs, ngonNgu);
 
   const [mo, setMo] = useState(false);
   const [ten, setTen] = useState("");

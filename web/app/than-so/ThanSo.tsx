@@ -40,6 +40,7 @@ import { NghiThuc } from "@/components/than-so/NghiThuc";
 import { TenLatinh } from "@/components/than-so/TenLatinh";
 import { coChuCai } from "@/lib/chu-cai";
 import { SoLon, type SoLonDl } from "@/components/than-so/SoLon";
+import { TheMaySo } from "@/components/chia-se/TheMayMon";
 import { GopY } from "@/components/khung/GopY";
 import { ghiQuyUocDD, useQuyUocDD, type QuyUocDD } from "@/lib/quy-uoc-dd";
 import { docXong, ghi } from "@/lib/do-luong";
@@ -362,6 +363,7 @@ export function ThanSo() {
         soLon={hienSoLon && dl ? <SoLon dl={dl} cap="h2" dan={t(phai === "phillips" ? "so_lon.dan_phillips" : "so_lon.dan", { ten: tenGoi(hoSo) })} /> : undefined}
       />
       {dauCms.khoiTren}
+      {ban && dl && <TheMaySo so={dl.so} tuKhoa={dl.tieuDe ?? dl.cau ?? null} />}
 
       {phai === "phillips" ? <><PhillipsDoc hoSo={hoSo} du={ph} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} ghiChu={c("ban_do.noi_phai")} /><div data-testid="ph-chieu-sau">{chieuSau(true)}</div></>
         : phai === "chaldea" ? <><ChaldeaDoc hoSo={hoSo} /><BanDoConSo hoSo={hoSo} quyUoc={quyUoc} /></>

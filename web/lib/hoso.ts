@@ -140,6 +140,7 @@ export function xoaHoSo(): void {
     window.localStorage.removeItem(KHOA_NGUOI_THAN);
     window.localStorage.removeItem(KHOA_GIA_DINH);
     window.localStorage.removeItem(KHOA_SO_NHAP_KINH_DOANH);
+    window.localStorage.removeItem("kd-da-hoi");      // câu đã hỏi quẻ (Kinh Dịch nhớ để không gieo lại trong ngày)
   } catch {
     /* bỏ qua */
   }

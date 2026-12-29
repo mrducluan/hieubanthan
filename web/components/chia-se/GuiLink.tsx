@@ -48,7 +48,8 @@ function chonTuDau(el: HTMLInputElement) {
 /** Khi máy không cho chép tự động. Có `url` → hiện ô link (chọn sẵn, hiện từ đầu) + nút "Chép"; không có → chỉ một dòng
  *  nhắc (dùng ở khung đã có sẵn ô link). */
 export function ChepTay({ url, className = "" }: { url?: string; className?: string }) {
-  const c = taoChu(CHU_CHEP_TAY, null, useNgonNgu().ngonNgu);
+  const { ngonNgu, ban } = useNgonNgu();
+  const c = taoChu(CHU_CHEP_TAY, ban?.phu.cs, ngonNgu);
   const o = useRef<HTMLInputElement>(null);
   const [kq, setKq] = useState<"" | "da_chep" | "tu_chep">("");
   useEffect(() => {

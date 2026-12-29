@@ -67,6 +67,8 @@ export function ONoiSinh({ id, oId, nhan, tinh, ngoai, doi, onNoi, tenDau = "", 
   const [vungTay, setVungTay] = useState(laIana(ma));
   const o = useRef<HTMLInputElement>(null);
   const lanGo = useRef(0);
+  /** Chữ mà danh sách gợi ý đang hiện thuộc về (gợi ý của chữ gõ trước không được dùng để tự nhận). */
+  const qCua = useRef("");
   const coTieuDiem = useRef(false);
   const oNhap = oId ?? `${id}-noi-sinh`;
 
@@ -96,6 +98,7 @@ export function ONoiSinh({ id, oId, nhan, tinh, ngoai, doi, onNoi, tenDau = "", 
         .then(async (r) => { if (!r.ok) throw new Error(); return ((await r.json()) as { ket_qua: NoiSinh[] }).ket_qua ?? []; })
         .then((kq) => {
           if (lan !== lanGo.current) return;
+          qCua.current = q;
           setGoiY(kq); setChon(q && kq.length ? 0 : -1);
           if (!coTieuDiem.current) tuNhan(kq);
         })
@@ -140,7 +143,13 @@ export function ONoiSinh({ id, oId, nhan, tinh, ngoai, doi, onNoi, tenDau = "", 
           value={chu} placeholder={g("ns.goi_y")} maxLength={40} data-testid={`${id}-chon-noi`} data-ma={ma || undefined}
           onChange={(e) => { setChu(e.target.value); setMo(true); if (ma && e.target.value !== noi?.ten) { setNoi(null); doi("", ""); onNoi?.(null); } }}
           onFocus={(e) => { coTieuDiem.current = true; setMo(true); if (daChon) e.target.select(); }}
-          onBlur={() => { coTieuDiem.current = false; if (!daChon && q.length >= 2 && !dang && goiY.length) tuNhan(goiY); else if (daChon || q.length < 2 || !dang) setTimeout(() => { if (!coTieuDiem.current) setMo(false); }, 150); }}
+          onBlur={() => {
+            coTieuDiem.current = false;
+            // Gợi ý đang có là của ĐÚNG chữ đang gõ → nhận luôn. Chưa có (gõ nhanh rồi Tab trước khi kịp hỏi engine) → để ô mở: lượt hỏi
+            // đang chờ sẽ tự nhận hoặc tự đóng khi về (đóng ngay thì lượt hỏi bị huỷ, ô còn chữ mà không có nơi nào được chọn).
+            if (!daChon && q.length >= 2) { if (!dang && qCua.current === q) tuNhan(goiY); }
+            else setTimeout(() => { if (!coTieuDiem.current) setMo(false); }, 150);
+          }}
           onKeyDown={phim}
           className={`${lopO} flex w-full rounded-xl border border-line bg-bg/60 pl-3 pr-11 text-base text-fg placeholder:text-sm placeholder:text-fg-faint focus-visible:border-gold/60 focus-visible:outline-none`} />
         {chu && (

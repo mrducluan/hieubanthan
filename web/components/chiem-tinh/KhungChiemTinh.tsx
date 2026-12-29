@@ -20,6 +20,7 @@ import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { cn } from "@/lib/utils";
 import { BanDoSaoSvg, ChuGiaiBanDo, MAU_GOC, type GocChieuBieuDo, type GocChieuCheoBieuDo, type HanhTinhBieuDo } from "./BanDoSaoSvg";
 import { NutChiaSeBanDoSao, NutChiaSeHopDoiSao } from "./NutChiaSeSao";
+import { TheMaySao } from "@/components/chia-se/TheMayMon";
 import { BaoCaoSao } from "./BaoCaoSao";
 import { CauNoiDongTay } from "./CauNoiDongTay";
 import { NoiBatBanDo, type NoiBat } from "./NoiBatBanDo";
@@ -907,6 +908,12 @@ export function KhungChiemTinh() {
             </div>
           </div>
 
+          {vaoBanDo && ban && (
+            <div className="flex justify-center" data-testid="ct-chia-se-may">
+              <TheMaySao matTroi={kq.hanh_tinh.find((p) => p.ma === "mat_troi")?.cung_ten ?? null}
+                matTrang={moonChuaChac(kq) ? null : kq.hanh_tinh.find((p) => p.ma === "mat_trang")?.cung_ten ?? null} moc={kq.truc?.asc.cung_ten ?? null} />
+            </div>
+          )}
           {vaoBanDo && !ban && (
             <div className="flex justify-center" data-testid="ct-chia-se-sao">
               <NutChiaSeBanDoSao

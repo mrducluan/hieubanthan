@@ -20,9 +20,13 @@ KHO = GOC / "engine/app/kb/data/ban_gon"
 PHU = GOC / "engine/app/kb/data"                      # UI-6: bản phủ KB đầy đủ (bài luận, lịch, hỏi đáp)
 WEB = GOC / "web"
 _CUM = sorted(BANG["cum"], key=len, reverse=True)
+_GIU = frozenset(BANG.get("giu_nguyen", []))
+
 _RE = re.compile("|".join(map(re.escape, _CUM)))
 _SAU = re.compile("|".join(map(re.escape, sorted(BANG["sau"], key=len, reverse=True))))
 _CHU = str.maketrans(BANG["chu_tu"], BANG["chu_den"])
+# Câu cổ thư: 乾 gần như luôn là quẻ Càn (giản thể vẫn viết 乾) — không đổi thành 干 (khô).
+_CHU_CO = {**_CHU, **{ord(c): c for c in _GIU}}
 _KY_THUAT = {"slug", "nguon", "ma", "ma_mau", "source_id", "school_id"}
 # Người đọc chính của bản này: Malaysia, Singapore, người Hoa hải ngoại → nơi sinh xếp theo thứ tự ấy.
 _NOI = ["my-kuala_lumpur", "sg-singapore", "cn-shanghai", "hk-hong_kong", "mo-macau", "tw-taipei"]
@@ -36,6 +40,8 @@ _MA = [("zh-hant", "zh-hans"), ("zh-Hant", "zh-Hans"), ("zh_TW", "zh_SG"), ("ZH_
 
 
 def doi(s: str) -> str:
+    if s in _GIU:          # cả chuỗi là một chữ có hai cách đổi (乾 = quẻ Càn giữ nguyên; 乾 = khô mới thành 干)
+        return s
     ra, i = [], 0
     for m in _RE.finditer(s):          # vế phải của `cum` là chữ cuối cùng, không đổi lần nữa (名著 giữ 著)
         ra += [s[i:m.start()].translate(_CHU), BANG["cum"][m[0]]]
@@ -45,7 +51,7 @@ def doi(s: str) -> str:
 
 def doi_nguyen_van(s: str) -> str:
     """Câu cổ thư: chỉ đổi lối viết từng chữ, không đổi từ."""
-    return s.translate(_CHU)
+    return s.translate(_CHU_CO)
 
 
 def _json(x, khoa: str = "", ky_thuat: frozenset[str] | set[str] = _KY_THUAT):

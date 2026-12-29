@@ -126,3 +126,38 @@ Kỳ Môn, chỉ tay, đồ hình, sinh ở nước ngoài).
 **Đổi cách đo** (ghi để đọc số cho đúng): thẻ hai người, nhà, quẻ, Tarot trước ghi `share_created` lúc bấm "Tạo thẻ"; nay
 khung tạo thẻ ngay khi mở nên `share_created` ghi lúc người dùng **bấm kênh gửi đầu tiên** (một lần mỗi thẻ). Các thẻ khác
 giữ như cũ (ghi lúc tạo link).
+
+## 6. CS-BAN — chia sẻ ở ba bản 한국어 · 繁體 · 简体 (2026-12-29)
+
+Ba bản trước đó không có nút chia sẻ nào, và link dán vào KakaoTalk / LINE chỉ hiện logo nhỏ. Ba cách đã cân nhắc:
+
+| Cách | Vì sao không / có chọn |
+|---|---|
+| Dựng lại thẻ ký mã + trang nhận `/the/...` + ảnh `/og` cho từng bản | Máy chủ không có phông Hàn / Hán (ảnh `/og` vẽ bằng phông Latin); thêm phông = thêm vài MB vào hàm; 12 loại thẻ × 3 bản trang nhận |
+| Chỉ gửi link trang công cụ | Không có gì để khoe — người nhận không tò mò |
+| **Thẻ VẼ TẠI MÁY người dùng + ảnh xem trước link dựng sẵn (chọn)** | Máy người đọc luôn có phông của họ; không gọi máy chủ, không ký mã, không lưu; ảnh dọc hợp Story |
+
+**Thành phần**
+
+- `web/lib/the-may.ts` — vẽ thẻ 1080 × 1350 lên canvas: lá Tarot đã rút · sáu hào · con số trong vòng · 1–3 ô chữ lớn; mã QR + hieuban.com.
+  Không có chữ của ngôn ngữ nào trong tệp; ngắt dòng theo từ (Hàn) hoặc theo chữ (Hoa).
+- `web/components/chia-se/NutTheMay.tsx` — nút → khung: tên trên thẻ (tuỳ chọn, chỉ nằm trong ảnh) → `BangGui`.
+- `web/components/chia-se/TheMayMon.tsx` — sáu thẻ: Tarot (các lá + chiều nghiêng), Kinh Dịch (sáu hào + tên quẻ + quẻ biến),
+  Chiêm tinh (Mặt Trời · Mặt Trăng · Mọc), Thần số (số chủ đạo + từ khoá), Bát tự (nhật chủ), Tử vi (chính tinh cung Mệnh).
+  Chỉ XẾP dữ kiện trang đã hiện. Luật riêng tư như thẻ bản Việt: không ngày sinh, không can chi năm sinh, không con giáp, không câu gõ.
+  Câu Tarot bị bộ chặn an toàn giữ lại → không có thẻ. Tử vi không biết giờ sinh → không có thẻ.
+- Link = chính trang công cụ + `?tu=tm.<10 ký tự ngẫu nhiên>` (đo `share_clicked{tm}` → `referral_signup` như mọi thẻ).
+- `BangGui` dùng chung năm bản; **kênh theo thị trường** (`thuTuKenh({ thiTruong })`): Hàn — KakaoTalk · Gửi ảnh · X · Facebook;
+  phồn thể — LINE · Gửi ảnh · Threads · Facebook; giản thể — WhatsApp · Gửi ảnh · WeChat · Facebook; Anh — WhatsApp · Gửi ảnh ·
+  Messenger · X · Facebook (trước chỉ Messenger + Facebook); Việt không đổi. Vẫn không SDK: LINE / WhatsApp / X / Threads dùng link chia sẻ
+  công khai; KakaoTalk và WeChat không có link như vậy nên đi qua hộp chia sẻ của máy (điện thoại) hoặc chép sẵn lời + link (máy tính).
+- Chữ: bảng `CHU_HOP_CHIA_SE` (lớp phủ `cs`) + câu `D("…")` trong `TheMayMon.tsx` (lớp phủ `cau`); bản giản thể sinh từ phồn thể.
+- **Ảnh xem trước link** (`og:image` 1200 × 630): dựng sẵn bằng `web/scripts/anh-og-ban.mjs` (HTML + Chromium, phông Noto tải lúc dựng)
+  → `web/public/og-ban/<mã>/*.jpg` + sổ `web/lib/ban/og.json`; `metaKo` / `metaZh` đọc qua `lib/ban/og.ts`. **Thêm trang công cụ mới cho
+  ba bản thì chạy lại script** (test `chia-se-ban.spec.ts` kiểm sổ ↔ tệp).
+
+**Đo**: `share_sheet_opened{kind: may_<môn>}` → `share_target{kenh}` → `share_created{kind: may_<môn>}` (lúc bấm kênh đầu tiên) →
+`share_clicked{kind: tm}` → `referral_signup`.
+
+**Chưa làm**: nút chia sẻ TRANG (bài kiến thức, ngày tốt, Kỳ Môn) ở ba bản; thẻ Phong thuỷ, Nhân tướng, Chỉ tay, Vận năm; trang nhận
+thẻ riêng (hiện người nhận vào thẳng trang công cụ); thẻ vẽ tại máy cho bản Việt / Anh (hai bản này giữ thẻ ký mã).

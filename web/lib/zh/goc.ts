@@ -3,6 +3,7 @@
 //
 // CÔNG TẮC INDEX (ZH-2): mặc định cho Google index + khai sitemap + hreflang. Đặt env máy chủ ZH_HANT_INDEX=0 rồi Redeploy → mọi trang
 // noindex, sitemap 404 (mở bằng link vẫn xem được).
+import { ogBan } from "@/lib/ban/og";
 import type { Metadata } from "next";
 import type { BanGoc, ChuCongCu } from "@/lib/ban/kieu";
 import { siteUrl, urlDayDu } from "@/lib/seo";
@@ -37,13 +38,13 @@ export const cumTu = (mang: string, doan: string): MaCum | null =>
 
 export function metaZh({ title, description, path, noindex = false }: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   const day = `${title}｜${TEN_SITE_ZH}`;
-  const anh = "/thuong-hieu/avatar-512.png";
+  const og = ogBan(path, title);
   const nhom = nhomBanGon(path);
   return {
     metadataBase: new URL(siteUrl()), title: { absolute: day }, description, applicationName: TEN_SITE_ZH,
     alternates: { canonical: path, ...(nhom && duocIndexZh() && !noindex ? { languages: nhom } : {}) },
-    openGraph: { type: "website", locale: "zh_TW", siteName: TEN_SITE_ZH, url: path, title: day, description, images: [{ url: anh, width: 512, height: 512, alt: TEN_SITE_ZH }] },
-    twitter: { card: "summary", title: day, description, images: [anh] },
+    openGraph: { type: "website", locale: "zh_TW", siteName: TEN_SITE_ZH, url: path, title: day, description, images: [og.anh] },
+    twitter: { card: og.lon ? "summary_large_image" : "summary", title: day, description, images: [og.anh.url] },
     robots: noindex || !duocIndexZh() ? { index: false, follow: true } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } },
   };
 }

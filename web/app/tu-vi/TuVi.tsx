@@ -39,6 +39,7 @@ import { GuongSoiTuVi } from "@/components/huyen-hoc/GuongSoiTuVi";
 import { HopCongCuTuVi } from "@/components/huyen-hoc/HopCongCuTuVi";
 import { ThanhMucLucNhanh, type MucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
 import { LaSoNoi } from "@/components/huyen-hoc/LaSoNoi";
+import { TheMayTuVi } from "@/components/chia-se/TheMayMon";
 import { PhiHoa } from "@/components/huyen-hoc/PhiHoa";
 import { NhipBaThang } from "@/components/huyen-hoc/NhipBaThang";
 import { DinhGioSinh } from "@/components/huyen-hoc/DinhGioSinh";
@@ -327,6 +328,8 @@ export function TuVi() {
 
               {/* UI-D2: hỏi hoàn cảnh ngay sau khối tổng quan, trước mọi chương (bài tự đọc lại khi lưu) — không hỏi khi đang
                   xem lá số người thân. Đặt sau Gương soi để lối tắt mảng vẫn nằm trong màn đầu điện thoại. */}
+              {/* CS-BAN: thẻ chính tinh cung Mệnh (ba bản Hàn / Hoa) — không biết giờ sinh thì cung Mệnh chưa chắc, không có thẻ. */}
+              {ban && !nt && !khongBietGio && <TheMayTuVi sao={(ls.cung.find((c) => c.la_menh)?.chinh_tinh ?? []).map((s) => tenMa("sao", s.ten))} />}
               {laSo && !nt && <HoiHoanCanhNhanh moDun="tuvi" />}
 
               {/* TẦNG 2: Luận giải đời thường trọn bộ 13 chương + Cổng Mở Khoá 69 Sao & Hội Viên Năm */}
