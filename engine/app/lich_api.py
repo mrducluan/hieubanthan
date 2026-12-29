@@ -45,9 +45,12 @@ def api_mui_gio() -> dict:
 
 
 @router.get("/v1/dia-ly/tim")
-def api_tim_noi(q: Annotated[str, Query(min_length=1, max_length=40)], gh: Annotated[int, Query(ge=1, le=20)] = 8) -> dict:
-    """NS-QT — gợi ý nơi sinh ngoài Việt Nam khi người dùng gõ (GeoNames cities15000, CC BY 4.0). Không ghi lại chữ gõ."""
+def api_tim_noi(q: Annotated[str, Query(max_length=40)] = "", gh: Annotated[int, Query(ge=1, le=20)] = 8, vn: bool = False) -> dict:
+    """NS-QT — gợi ý nơi sinh khi người dùng gõ (GeoNames cities15000, CC BY 4.0). Không ghi lại chữ gõ. `vn` (BA-11): gồm cả tỉnh Việt Nam,
+    `q` trống → nơi hay chọn."""
     from app.calc import dia_danh  # noqa: PLC0415
+    if vn:
+        return {"ket_qua": dia_danh.goi_y(q, gh, ngon_ngu.hien_tai())}
     return {"ket_qua": dia_danh.tim(q, gh, ngon_ngu.hien_tai())}
 
 
@@ -55,6 +58,9 @@ def api_tim_noi(q: Annotated[str, Query(min_length=1, max_length=40)], gh: Annot
 def api_noi(ma: Annotated[str, FPath(min_length=4, max_length=64)]) -> dict:
     """NS-QT — một nơi theo mã (gn-… hoặc mã thành phố cũ): để form hồ sơ hiện lại tên + dòng phụ khi mở hồ sơ đã lưu."""
     from app.calc import dia_danh  # noqa: PLC0415
+    if tinh := dia_ly.tra(ma):
+        from app.kb import ten as _ten  # noqa: PLC0415
+        return dia_ly.hien(ma, ngon_ngu.hien_tai(), _ten.ten("tinh", tinh["ten"]))
     g = dia_danh.tra(ma, ngon_ngu.hien_tai())
     if g is None:
         t = mui_gio.thanh_pho(ma)

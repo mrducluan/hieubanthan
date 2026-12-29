@@ -167,6 +167,8 @@ def ket_qua_do_tay(kq: dict, tay: str, tuoi: int | None) -> dict:
             for c in kq["cung"]]
     return {"hop_le": True, "loi": None, "loi_nhac": None, "so_do": kq["so_do"], "nhan": nhan,
             "sach_ghi": [_sach(m) for m in giu], "cung": cung, "bo_nhom_c": bo_c,
+            # BA-11: sách vừa khen vừa dặn cùng một bàn tay ("掌長厚者貴" cạnh "掌長指短暗惹人嫌") → một câu nói rõ mỗi câu nhìn một nét.
+            **({"hai_loi": cfg["hai_loi"]} if any(m["nhom"] == "A" for m in giu) and any(m["nhom"] != "A" for m in giu) else {}),
             "cau_ket": sach_ghi.cau_ket(giu) if giu else ""}
 
 

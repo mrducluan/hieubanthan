@@ -1,14 +1,14 @@
 // EN-2 mục 5 — tình trạng (độc thân / có đôi) người dùng TỰ CHỌN, chỉ lưu trên máy, đi kèm lá số tới engine để báo cáo
 // đời sống chọn lời ở chương Tình yêu / Gia đình. Người dưới 16 tuổi không được hỏi (TUOI-16).
 import { test, expect } from "@playwright/test";
-import { HO_SO_MAU, napHoSo } from "./_hoso";
+import { chonNoi, HO_SO_MAU, napHoSo } from "./_hoso";
 
 const { noi_sinh: _bo, ...THIEU_NOI_SINH } = HO_SO_MAU;
 
 test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo có hộp theo hoàn cảnh", async ({ page }) => {
   await napHoSo(page, THIEU_NOI_SINH);
   await page.goto("/tu-vi");
-  await page.getByLabel("Nơi sinh").selectOption("ha-noi");
+  await chonNoi(page.getByLabel("Nơi sinh"), "Hà Nội");
   const tt = page.getByLabel("Tình trạng hôn nhân");
   await expect(tt).toHaveValue("");
   await expect(page.getByTestId("tinh-trang-ghi-chu")).toContainText("máy chủ không lưu");
@@ -65,7 +65,7 @@ test("tình trạng chỉ đi kèm luận giải toàn bộ, không theo lá s�
 test("bỏ chọn tình trạng → xoá khỏi hồ sơ, không gửi", async ({ page }) => {
   await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "doc_than" });
   await page.goto("/tu-vi");
-  await page.getByLabel("Nơi sinh").selectOption("ha-noi");
+  await chonNoi(page.getByLabel("Nơi sinh"), "Hà Nội");
   const tt = page.getByLabel("Tình trạng hôn nhân");
   await expect(tt).toHaveValue("doc_than");
   await tt.selectOption("");

@@ -25,15 +25,15 @@ test("mọi loại trang: chữ giản thể, cho index, một H1, không tràn 
 test("Bát tự: sinh ở Malaysia, kết quả toàn chữ giản thể", async ({ page }) => {
   await page.goto("/zh-hans/bazi");
   const f = page.getByTestId("form-ban");
-  await f.getByRole("button").click();
+  await f.locator("button[type=submit]").click();
   expect(sai(await f.getByRole("alert").innerText())).toBe("");
-  await expect(f.getByLabel("出生地")).toHaveValue("my-kuala_lumpur");
+  await expect(f.getByLabel("出生地")).toHaveValue("吉隆坡");
   await f.getByLabel("年（公元）").fill("1992");
   await f.getByLabel("月", { exact: true }).selectOption("9");
   await f.getByLabel("日", { exact: true }).selectOption("14");
   await f.getByLabel("时（24 小时制）", { exact: true }).selectOption("8");
   await f.getByText("女", { exact: true }).click();
-  await f.getByRole("button").click();
+  await f.locator("button[type=submit]").click();
   const kq = page.locator("main");
   await expect(kq).toContainText("白话解读", { timeout: 30_000 });
   await expect(kq).toContainText("日主身强", { timeout: 30_000 });

@@ -8,17 +8,17 @@ import { FormBan } from "@/components/ban/FormBan";
 import { MinhHoaBatTu, MinhHoaTuVi } from "@/components/huyen-hoc/MinhHoaMoi";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
 import type { LopPhu, NamChon } from "@/components/ban/BaiThat";
-import type { BanGoc, ChuCongCu, ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
+import type { BanGoc, ChuCongCu, ChuForm, MaMon } from "@/lib/ban/kieu";
 import { TAI_PHU } from "@/lib/ban/tai-phu";
 import { layCho, type VaoSinh } from "@/lib/ban/cho";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { datHoSoTam } from "@/lib/hoso";
 
 type Cc = Pick<ChuCongCu, "mon" | "duong" | "ten" | "moi" | "nut">;
-type P = { cc: Cc; form: ChuForm; doiNgay: string; goc: BanGoc; noiSinh: NoiSinh[]; nam?: NamChon };
+type P = { cc: Cc; form: ChuForm; doiNgay: string; goc: BanGoc; nam?: NamChon };
 const napBai = () => import("@/components/ban/BaiThat");
 
-export function CongCuBan({ cc, form, doiNgay, goc, noiSinh, nam }: P) {
+export function CongCuBan({ cc, form, doiNgay, goc, nam }: P) {
   const { ma } = useNgonNgu();
   const [ra, setRa] = useState<{ vao: VaoSinh; phu: LopPhu; Bai: ComponentType<{ mon: MaMon; phu: LopPhu; nam?: NamChon }>; lan: number } | null>(null);
   const [dang, setDang] = useState(false);
@@ -29,7 +29,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, noiSinh, nam }: P) {
       const { default: phu } = await TAI_PHU[goc.ma]!();
       const [nam, thang, ngay] = vao.ngay_sinh.split("-").map(Number);
       // Hồ sơ CHỈ trong bộ nhớ của trang (không ghi xuống máy): mọi khối của trang thật đọc như hồ sơ thường.
-      datHoSoTam({ ho_ten: "-", ngay: ngay!, thang: thang!, nam: nam!, gio: vao.gio_sinh, gioi_tinh: vao.gioi_tinh, noi_sinh: "nuoc_ngoai", mui_gio: vao.noi_sinh, lich_am: "trung",
+      datHoSoTam({ ho_ten: "-", ngay: ngay!, thang: thang!, nam: nam!, gio: vao.gio_sinh, gioi_tinh: vao.gioi_tinh, noi_sinh: vao.noi_sinh, ...(vao.mui_gio ? { mui_gio: vao.mui_gio } : {}), lich_am: "trung",
         ...(vao.gio === "noi_sinh" ? { chinh_kinh_do: true } : {}) });
       setRa((c) => ({ vao, phu, Bai, lan: (c?.lan ?? 0) + 1 }));
       return null;
@@ -49,7 +49,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, noiSinh, nam }: P) {
   if (ra) return (
     <div ref={dau} className="scroll-mt-28 space-y-4">
       <button type="button" onClick={() => { datHoSoTam(null); setRa(null); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg-muted hover:border-gold/60 hover:text-fg"><RotateCcw className="size-4" aria-hidden />{doiNgay}</button>
-      <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {noiSinh.find((n) => n.ma === ra.vao.noi_sinh)?.ten}</span>
+      <span className="ml-3 text-sm text-fg-muted" data-testid="sinh-da-nhap">{dinhNgay(ra.vao.ngay_sinh, ma, "ngan")} {ra.vao.gio_sinh} · {ra.vao.gioi_tinh === "nu" ? form.nu : form.nam_} · {ra.vao.ten_noi}</span>
       <ra.Bai key={ra.lan} mon={cc.mon} phu={ra.phu} nam={nam} />
     </div>
   );
@@ -66,7 +66,7 @@ export function CongCuBan({ cc, form, doiNgay, goc, noiSinh, nam }: P) {
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
             {dang ? <p role="status" className="grid min-h-64 place-items-center text-fg-muted">{form.dangTinh}</p>
-              : <FormBan chu={form} noiSinh={noiSinh} rieng={`${goc.goc}/privacy`} nut={cc.nut} khiGui={(v) => chay.current(v)} />}
+              : <FormBan chu={form} rieng={`${goc.goc}/privacy`} nut={cc.nut} khiGui={(v) => chay.current(v)} />}
             <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-fg-faint"><Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden />{m.tranAn}</p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 /* SINH TỰ ĐỘNG từ bản phồn thể (engine/scripts/sinh_gian_the.py) — không sửa tay. */
 // UI-5 — toàn bộ chữ GIAO DIỆN của bản giản thể: khung, trang chủ, hai công cụ, trang kiến thức. Lời của sao, cung, thập thần, nhật chủ ở engine
 // (`kb/data/ban_gon/zh-hans`). Máy soạn, máy đọc như người Đài Loan và duyệt theo uỷ quyền (docs/soat/2026-12-ui-5.md).
+import phuNoi from "./phu/ns-zh-hans.json";
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_ZH, duongCum, GOC_ZH, type MaCum } from "@/lib/zh-hans/goc";
 
@@ -65,7 +66,7 @@ export const TD: TuDien = {
   },
   form: {
     ngay: "出生日期", nam: "年（公元）", namGoiY: "公元年", thang: "月", thangX: "{x} 月", ngayO: "日", ngayX: "{x} 日", gio: "出生时间", gioO: "时（24 小时制）", gioDs: Array.from({ length: 24 }, (_, i) => `${i} 时`), phut: "分", phutX: "{x} 分",
-    gioiTinh: "性别", nu: "女", nam_: "男", noi: "出生地", mon: "想先看哪一个？",
+    gioiTinh: "性别", nu: "女", nam_: "男", noi: "出生地", noiDau: { ma: "gn-1735161", ten: "吉隆坡" }, phuNoi, loiNoi: "请输入出生地，再从清单里选。", mon: "想先看哪一个？",
     lichAm: "trung", lich: { nhan: "选择公历或农历", duong: "公历", am: "农历", nhuan: "农历闰月", loi: "请再确认农历日期：那个月可能没有三十日，或那一年没有这个闰月。" },
     loiNgay: "请确认出生日期（1920 年以后）。", loiThieu: "请选择出生时间和性别。", loiChung: "资料有误或服务器忙碌，请检查后再试一次。", dangTinh: "排盘中…",
     dongY: "按下按钮，即表示你同意我们用这些资料计算这一次的结果。资料不会保存，也不需要姓名或注册。", riengTu: "隐私说明",

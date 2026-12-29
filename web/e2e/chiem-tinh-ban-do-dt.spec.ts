@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chonNoi } from "./_hoso";
 
 // UI-CT đợt A: bản đồ sao trên điện thoại — mục lục dính, dải hành tinh + thẻ lời đọc sát vòng, lớp bật tắt.
 test.use({ viewport: { width: 390, height: 844 } });
@@ -8,7 +9,7 @@ async function lapBanDo(page: import("@playwright/test").Page) {
   await page.waitForLoadState("networkidle");
   await page.getByTestId("ct-ngay-sinh").fill("1990-08-15");
   await page.getByTestId("ct-gio-sinh").fill("14:30");
-  await page.getByTestId("ct-chon-noi").selectOption({ index: 5 });
+  await chonNoi(page.getByTestId("ct-chon-noi"), "Bắc Kạn");
   await page.getByTestId("ct-nut-lap").click();
   await expect(page.getByTestId("ct-day-hanh-tinh")).toBeVisible({ timeout: 30_000 });
 }

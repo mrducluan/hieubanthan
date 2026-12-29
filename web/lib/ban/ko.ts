@@ -1,5 +1,6 @@
 // UI-5 — toàn bộ chữ GIAO DIỆN của bản tiếng Hàn: khung, trang chủ, công cụ 사주, trang kiến thức. Lời của nhật chủ, thập thần ở engine
 // (`kb/data/ban_gon/ko`). Máy soạn, máy đọc như người Hàn và duyệt theo uỷ quyền (docs/soat/2026-12-ui-5.md).
+import phuNoi from "./phu/ns-ko.json";
 import type { TuDien } from "@/lib/ban/kieu";
 import { CUM_KO, duongCumKo, GOC_KO, SAJU } from "@/lib/ko/goc";
 
@@ -57,7 +58,7 @@ export const TD: TuDien = {
   },
   form: {
     ngay: "생년월일", nam: "년", namGoiY: "예: 1992", thang: "월", thangX: "{x}월", ngayO: "일", ngayX: "{x}일", gio: "태어난 시간", gioO: "시", gioDs: GIO, phut: "분", phutX: "{x}분",
-    gioiTinh: "성별", nu: "여자", nam_: "남자", noi: "태어난 곳", chinhGio: "태어난 곳의 경도에 맞춰 시각 보정하기(서울은 약 32분)", mon: "무엇부터 볼까요?",
+    gioiTinh: "성별", nu: "여자", nam_: "남자", noi: "태어난 곳", noiDau: { ma: "gn-1835848", ten: "서울" }, phuNoi, loiNoi: "태어난 곳을 입력하고 목록에서 골라 주세요.", chinhGio: "태어난 곳의 경도에 맞춰 시각 보정하기(서울은 약 32분)", mon: "무엇부터 볼까요?",
     lichAm: "han", lich: { nhan: "양력·음력 선택", duong: "양력", am: "음력", nhuan: "음력 윤달", loi: "음력 날짜를 확인해 주세요. 그달에 30일이 없거나, 그해에 없는 윤달일 수 있어요." },
     loiNgay: "생년월일을 확인해 주세요. 1920년 이후 날짜만 볼 수 있어요.", loiThieu: "태어난 시간과 성별을 골라 주세요.", loiChung: "입력한 내용에 문제가 있거나 서버가 바빠요. 확인한 뒤 다시 시도해 주세요.", dangTinh: "계산하는 중…",
     dongY: "버튼을 누르면 이 정보를 결과 계산에 쓰는 데 동의하게 돼요. 저장하지 않고, 이름이나 회원가입도 필요 없어요.", riengTu: "개인정보 안내",

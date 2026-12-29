@@ -10,7 +10,7 @@ async function lap(page: Page, duong: string) {
   await f.getByLabel("日", { exact: true }).selectOption("14");
   await f.getByLabel("時（24 小時制）", { exact: true }).selectOption("8");
   await f.getByText("女", { exact: true }).click();
-  await f.getByRole("button").click();
+  await f.locator("button[type=submit]").click();
 }
 const tran = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
@@ -39,7 +39,7 @@ test("Tử vi: bấm một cung → lời của đúng cung ấy", async ({ page
 
 test("Bát tự: bốn trụ đúng, thiếu dữ kiện thì báo bằng chữ Hán", async ({ page }) => {
   await page.goto("/zh-hant/bazi");
-  await page.getByTestId("form-ban").getByRole("button").click();
+  await page.getByTestId("form-ban").locator("button[type=submit]").click();
   await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("出生日期");
   await lap(page, "bazi");
   const tru = page.getByTestId("battu-tu-tru-tom");

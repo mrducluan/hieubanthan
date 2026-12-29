@@ -8,7 +8,7 @@ const BAN = [
   { goc: "/ko", trang: ["", "/saju", "/saju/day-masters", "/saju/day-masters/gap-mok", "/jamidusu", "/auspicious-dates", "/tarot", "/year-ahead", "/gimundungap", "/juyeok", "/pungsu", "/about"], cc: ["/saju", "/jamidusu"], nu: "여자" },
 ];
 /** Chữ Latin được phép: tên site, tên ngôn ngữ, tên công cụ đo lường, pháp nhân, email. */
-const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com|\dcm|\bGPS\b|Google Maps|Chrome|Safari|\bTab\b|\bShift\b|\bDelete\b/g;
+const CHO_PHEP = /All rights reserved|Hieuban|hieuban\.com|Hieu Ban Co Ltd|contact@\S+|Tiếng Việt|English|Google Analytics|PostHog|Cookie|LinkedIn|\bAI\b|\bVI\b|\bEN\b|Facebook|YouTube|TikTok|Zalo|Instagram|Threads|\bQR\b|\bPDF\b|\bUTC\b|Befrienders|SOS|findahelpline\.com|\dcm|\bGPS\b|Google Maps|Chrome|Safari|\bTab\b|\bShift\b|\bDelete\b|GeoNames|CC BY 4\.0/g;
 async function chuLa(page: Page): Promise<string[]> {
   const s = await page.evaluate(() => {
     const ds: string[] = [document.title];
@@ -347,7 +347,7 @@ for (const [duong, ten, latinh, cau, nguy] of [["/ko/subihak", "김민지", "KIM
     await expect(page.locator("main")).toContainText(duong.startsWith("/ko") ? "109" : duong.startsWith("/zh-hant") ? "1925" : "1767", { timeout: 20_000 });
   });
 
-for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "Seoul", "사주"], ["/zh-hant/astrology", "Taipei", "八字"], ["/zh-hans/astrology", "Kuala Lumpur", "八字"]] as const)
+for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "서울", "사주"], ["/zh-hant/astrology", "臺北", "八字"], ["/zh-hans/astrology", "吉隆坡", "八字"]] as const)
   test(`BA-10: ${duong} — lập bản đồ sao, đặt cạnh Bát tự – Tử vi, soi hai người đều là chữ của bản`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 800 });
@@ -360,8 +360,8 @@ for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "Seoul", "사주"]
     };
     const soat = async (cho: string) => {
       for (const x of await page.locator("main details").all()) await x.evaluate((e: HTMLDetailsElement) => { e.open = true; });
-      // AC / MC là ký hiệu quốc tế; ô tìm thành phố nhận tên tiếng Anh.
-      expect((await chuLa(page)).filter((x) => !new RegExp(`${thanhPho}|\\b(AC|MC)\\b`).test(x)), `${duong} ${cho}`).toEqual([]);
+      // AC / MC là ký hiệu quốc tế. BA-11: ô nơi sinh gõ và hiện tên thành phố bằng chữ của bản.
+      expect((await chuLa(page)).filter((x) => !/\b(AC|MC)\b/.test(x)), `${duong} ${cho}`).toEqual([]);
       expect(await tran(page), `${duong} ${cho}`).toBeLessThanOrEqual(0);
     };
     await page.getByTestId("ct-ngay-sinh").fill("1992-09-14");
@@ -423,4 +423,30 @@ for (const [goc, mat, tay] of [["/ko", "gwansang", "songeum"], ["/zh-hant", "fac
     expect(await tran(page)).toBeLessThanOrEqual(0);
     await page.goto(`${goc}/privacy`);
     await expect(page.locator("#anh-mat")).toBeVisible();
+  });
+
+// BA-11: form của ba bản dùng một ô gõ nơi sinh — chạm vào ô trống hiện nơi hay chọn, gõ tên bằng chữ Hàn / Hán, để trống thì nhắc.
+for (const [duong, dau, go, hien] of [["/ko/saju", "서울", "파리", "파리"], ["/zh-hant/bazi", "台北", "巴黎", "巴黎"], ["/zh-hans/ziwei", "吉隆坡", "倫敦", "伦敦"]] as const)
+  test(`BA-11: ${duong} — ô nơi sinh gõ bằng chữ của bản`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(duong);
+    const f = page.getByTestId("form-ban"), o = f.getByTestId("ban-chon-noi");
+    await expect(o).toHaveValue(dau);
+    await f.locator("input[inputmode=numeric]").fill("1992");
+    const s = f.locator("select");
+    await s.nth(0).selectOption("9"); await s.nth(1).selectOption("14"); await s.nth(2).selectOption("9");
+    await f.locator("input[value=nu]").check({ force: true });
+    await f.getByTestId("ban-noi-sinh").getByRole("button").click();                 // nút xoá → nơi hay chọn
+    await expect(f.getByTestId("ban-goi-y").getByRole("option")).toHaveCount(6);
+    expect(await chuLa(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await f.locator("button[type=submit]").click();
+    await expect(f.getByRole("alert")).toBeVisible();
+    await o.fill(go);
+    await f.getByTestId("ban-goi-y").getByRole("option").first().click();
+    await expect(o).toHaveValue(hien);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+    await f.locator("button[type=submit]").click();
+    await expect(page.getByTestId("sinh-da-nhap")).toContainText(hien, { timeout: 20_000 });
   });

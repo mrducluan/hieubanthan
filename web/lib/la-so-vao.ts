@@ -1,5 +1,5 @@
 // Đầu vào lá số (Tử vi / Bát tự) dùng chung cho các route proxy — validate, KHÔNG tính gì.
-// Nơi sinh: mã tỉnh (GET /api/dia-ly/tinh) hoặc "nuoc_ngoai" (giờ địa phương, engine xử lý).
+// Nơi sinh: mã tỉnh (gợi ý: /api/dia-ly/tim) hoặc "nuoc_ngoai" (giờ địa phương, engine xử lý).
 import { z } from "zod";
 
 export const LaSoVao = z.object({

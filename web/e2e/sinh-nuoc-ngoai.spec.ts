@@ -75,7 +75,6 @@ test("Ý6: form hồ sơ chọn Sydney → gợi ý hai cách xem + link; chọn
   await napDongY(page);
   await page.goto("/bat-tu");
   const form = page.locator("form").filter({ has: page.locator("#noi-sinh") }).first();
-  await form.locator("#noi-sinh").selectOption("nuoc_ngoai");
   await chonNoiSinh(page, "hs", "sydney", "Sydney");
   const goiY = page.getByTestId("goi-y-cong-tac");
   await expect(goiY).toContainText("Sydney", { timeout: 15_000 });

@@ -2,7 +2,7 @@
 // ĐY-1: hồ sơ chỉ tồn tại khi người dùng đã đồng ý gửi ngày giờ sinh đi tính (`hbt.dong_y_dl.v1`) → napHoSo đặt luôn bản
 // đồng ý hiện hành, nếu không form sửa hồ sơ sẽ hỏi lại và xem trước đổi lịch không chạy. Spec cần trạng thái "chưa đồng
 // ý" thì không gọi helper này (hoặc xoá khoá trong test).
-import type { Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { KHOA_DONG_Y_DL, PHIEN_BAN_DONG_Y } from "../lib/dong-y-du-lieu";
 
 export const HO_SO_MAU = {
@@ -28,14 +28,19 @@ export async function hoi(page: Page, cau: string) {
   return page.getByTestId("cau-tra-loi").last();
 }
 
-/** NS-QT: gõ nơi sinh nước ngoài vào ô gợi ý (`#<id>-tim`) rồi chọn gợi ý có tên `ten`. `id` = "hs" (form hồ sơ chính)
- *  hoặc id của form phụ ("ht"…). Engine tìm trong GeoNames nên mã lưu là "gn-<geonameid>". */
-export async function chonNoiSinh(page: Page, id: string, go: string, ten: string) {
-  const o = page.locator(`#${id}-tim`);
+/** BA-11: MỘT ô gõ nơi sinh (tỉnh Việt Nam lẫn nước ngoài). `o` = ô nhập, gõ `go` rồi bấm gợi ý có tên `ten` (mặc định = chữ gõ). */
+export async function chonNoi(o: Locator, go: string, ten = go) {
+  const page = o.page();
   await o.fill(go);
-  const muc = page.getByTestId(`${id}-goi-y`).getByRole("option").filter({ hasText: ten }).first();
+  const muc = page.locator(`[id="${await o.getAttribute("aria-controls")}"] [role=option]`).filter({ hasText: ten }).first();
   await muc.waitFor({ timeout: 20_000 });
   await muc.click();
+  await expect(o).toHaveValue(ten);
+}
+
+/** Như trên, tìm ô theo `id` của form: "hs" (hồ sơ chính), "ht", "nt", "gd", "ct", "cv", "syn-b", "ban". */
+export async function chonNoiSinh(page: Page, id: string, go: string, ten = go) {
+  await chonNoi(page.getByTestId(`${id}-chon-noi`), go, ten);
   await page.getByTestId(`${id}-noi-da-chon`).waitFor({ timeout: 10_000 });
 }
 

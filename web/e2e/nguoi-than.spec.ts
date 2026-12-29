@@ -3,7 +3,7 @@
 // không 2 người) → điền sẵn "Xem lá số 2 người" → mời lưu người vừa xem → xoá từng người / tất cả → xoá hồ sơ (Dữ liệu của tôi)
 // xoá luôn. Dữ liệu người thân chỉ đi tới route tính /api/tuvi/*, không tới Supabase, không vào sự kiện đo lường.
 import { test, expect, type Page } from "@playwright/test";
-import { napHoSo } from "./_hoso";
+import { chonNoi, napHoSo } from "./_hoso";
 
 const KHOA = "hbt.nguoi_than.v1";
 const docKho = (page: Page) => page.evaluate((k) => localStorage.getItem(k), KHOA);
@@ -46,8 +46,7 @@ test("lưu cần tích đồng ý → xem lá số người thân (chỉ xem) �
   await form.getByLabel("Năm sinh người thân").fill("1965");
   await form.getByLabel("Giờ sinh").fill("08:15");
   await form.getByLabel("Giới tính").selectOption("nu");
-  await expect(form.getByLabel("Nơi sinh").locator("option", { hasText: "Hà Nội" })).toHaveCount(1);
-  await form.getByLabel("Nơi sinh").selectOption("ha-noi");
+  await chonNoi(form.getByLabel("Nơi sinh"), "Hà Nội");
   // Ô đồng ý không tích sẵn; bấm lưu khi chưa tích → chặn, không ghi gì xuống máy.
   await expect(form.getByTestId("nguoi-than-dong-y")).not.toBeChecked();
   await expect(form).toContainText("Chỉ lưu trên máy này, không gửi lên tài khoản. Xoá bất cứ lúc nào.");
@@ -122,7 +121,7 @@ test("Xem lá số 2 người: chọn từ người thân đã lưu điền sẵ
   await f.getByLabel("Năm sinh người ấy").fill("1995");
   await f.getByLabel("Giờ sinh").fill("");
   await f.getByLabel("Giới tính").selectOption("");
-  await f.getByLabel("Nơi sinh").selectOption("");
+  await f.getByRole("button", { name: "Xoá chữ đã gõ" }).click();
   await f.getByRole("button", { name: "Xem độ hợp" }).click();
   await kq.getByTestId("hop-tham-luu-nguoi-than").click();
   const khung = kq.getByTestId("hop-tham-luu-khung");

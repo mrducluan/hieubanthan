@@ -1,6 +1,7 @@
 // Chặng 5 — Kiểm thử E2E /en/astrology (0% chữ Việt, Bi-Wheel Transit, Ma trận 13×13, Phẩm giá Ptolemy, Chu kỳ Đời, Composite),
 // Sơ đồ Tam Tài (/co-van) và La bàn 8 hướng Kỳ Môn (/ky-mon).
 import { expect, test, type Page } from "@playwright/test";
+import { chonNoi } from "./_hoso";
 
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 
@@ -27,7 +28,7 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
 
     await page.getByTestId("ct-ngay-sinh").fill("1994-09-10");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
-    await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+    await chonNoi(page.getByTestId("ct-chon-noi"), "Hanoi");
     await page.getByTestId("ct-nut-lap").click();
 
     await expect(page.getByTestId("ban-do-sao-svg")).toBeVisible({ timeout: 15_000 });
@@ -48,7 +49,7 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     // Kiểm tra Synastry Bi-Wheel & Composite Midpoint Wheel
     await page.getByTestId("tab-ct-hop-doi").click();
     await page.getByTestId("syn-ngay-sinh-b").fill("1992-03-28");
-    await page.getByTestId("syn-b-chon-noi").selectOption("tp-ho-chi-minh");
+    await chonNoi(page.getByTestId("syn-b-chon-noi"), "Ho Chi Minh City");
     await page.getByTestId("syn-dong-y").check();
     await page.getByTestId("syn-nut-soi").click();
 
@@ -86,7 +87,7 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     // Chùm sao lớn Ma Kết / Bảo Bình (1990-01-15: 6 thiên thể tụ sát nhau) — kiểm chống chồng lấp + 0 cuộn ngang
     await page.getByTestId("ct-ngay-sinh").fill("1990-01-15");
     await page.getByTestId("ct-gio-sinh").fill("12:00");
-    await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+    await chonNoi(page.getByTestId("ct-chon-noi"), "Hanoi");
     await page.getByTestId("ct-nut-lap").click();
 
     await expect(page.getByTestId("ban-do-sao-svg")).toBeVisible({ timeout: 15_000 });
@@ -147,7 +148,7 @@ test.describe("CHANG-5b — sửa sau review", () => {
     await page.goto("/chiem-tinh");
     await page.getByTestId("ct-ngay-sinh").fill("1994-09-10");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
-    await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+    await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
     await page.getByTestId("ct-nut-lap").click();
     await expect(page.getByTestId("ban-do-sao-svg")).toBeVisible({ timeout: 15_000 });
     // Cột mốc đời hiện khoảng tháng/năm (engine mới), không phải một năm đoán

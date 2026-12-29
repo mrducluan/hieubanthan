@@ -210,7 +210,6 @@ test.describe("/en/bazi trên trình duyệt", () => {
     await page.fill("#gio-sinh", "08:30");
     await page.selectOption("#gioi-tinh", "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
-    await expect(page.locator("#noi-sinh")).toHaveValue("nuoc_ngoai");      // bản Anh chọn sẵn "Outside Vietnam (any city)"
     await chonNoiSinh(page, "hs", "new york", "New York City");
     await expect(page.getByTestId("hs-noi-da-chon")).toContainText("United States");
     await page.getByRole("button", { name: "Agree and see my result" }).click();

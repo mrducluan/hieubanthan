@@ -14,7 +14,6 @@ import { QUAN_HE_HOP_THAM } from "@/app/api/tuvi/schema";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useDanhSachTinh } from "@/lib/dia-ly";
 import { ghi } from "@/lib/do-luong";
 import { GIO_DAI_DIEN_KHONG_BIET, NUOC_NGOAI } from "@/lib/hoso";
 import {
@@ -23,7 +22,7 @@ import {
 } from "@/lib/nguoi-than";
 import { cn } from "@/lib/utils";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
-import { ChonNuocThanhPho } from "@/components/hoso/ChonNuocThanhPho";
+import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 
 /** EN-ALL: tên quan hệ + tên hiển thị người thân theo ngôn ngữ (bản Việt: TEN_QUAN_HE / tenHien như cũ). */
 function useTenNT() {
@@ -82,19 +81,18 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
   const [ngay, setNgay] = useState(""); const [thang, setThang] = useState(""); const [nam, setNam] = useState("");
   const [nhuan, setNhuan] = useState(false);
   const [gio, setGio] = useState(""); const [khongBietGio, setKhongBietGio] = useState(false);
-  const [gioiTinh, setGioiTinh] = useState(""); const [noiSinh, setNoiSinh] = useState(en ? NUOC_NGOAI : ""); const [vung, setVung] = useState("");
+  const [gioiTinh, setGioiTinh] = useState(""); const [noiSinh, setNoiSinh] = useState(""); const [vung, setVung] = useState("");
   const [muiGio, setMuiGio] = useState("");
   const [dongY, setDongY] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
-  const { tinh, loi: loiTinh, thuLai } = useDanhSachTinh();
-  const tinhChon = tinh?.find((t) => t.ma === noiSinh);
-  const canVung = Boolean(noiSinh) && tinhChon?.vung === null && nam.length === 4 && `${nam}-${p2(thang)}-${p2(ngay)}` < "1975-06-13";
+  const [noiChon, setNoiChon] = useState<NoiSinh | null>(null);
+  const canVung = Boolean(noiSinh) && noiChon?.ma === noiSinh && noiChon.vung === null && nam.length === 4 && `${nam}-${p2(thang)}-${p2(ngay)}` < "1975-06-13";
 
   function luu() {
     if (!dongY) return setLoi(c("nguoi_than.chua_dong_y"));
     if (!khongBietGio && !gio) return setLoi(t("nt.loi_gio"));
-    if (!gioiTinh || !noiSinh) return setLoi(t("nt.loi_gioi"));
-    if (en && noiSinh === NUOC_NGOAI && !muiGio) return setLoi(t("nt.loi_thanh_pho"));
+    if (!gioiTinh) return setLoi(t("nt.loi_gioi"));
+    if (!noiSinh || (noiSinh === NUOC_NGOAI && !muiGio)) return setLoi(t("nt.loi_thanh_pho"));
     const vao: NguoiThanVao = {
       ten_goi: ten, quan_he: quanHe, lich_nhap: lich, ngay: Number(ngay), thang: Number(thang), nam: Number(nam),
       ...(lich === "am" && nhuan ? { am_nhuan: true } : {}),
@@ -160,18 +158,7 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
             <option value="">{t("f.chon")}</option><option value="nam">{t("f.nam_gioi")}</option><option value="nu">{t("f.nu_gioi")}</option>
           </Select>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="nt-noi-sinh">{t("f.noi_sinh")}</Label>
-          <Select id="nt-noi-sinh" value={noiSinh} onChange={(e) => setNoiSinh(e.target.value)} disabled={!tinh && !loiTinh}>
-            <option value="">{tinh ? t("f.chon_tinh") : t("f.dang_tai")}</option>
-            <option value={NUOC_NGOAI}>{t("f.nuoc_ngoai")}</option>
-            {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
-          </Select>
-          {loiTinh && <button type="button" onClick={thuLai} className="text-xs text-cinnabar underline">{loiTinh} {t("f.thu_lai")}</button>}
-        </div>
-        {noiSinh === NUOC_NGOAI && (
-          <div className="sm:col-span-3"><ChonNuocThanhPho id="nt" giaTri={muiGio} doi={setMuiGio} /></div>
-        )}
+        <ONoiSinh id="nt" nhan={t("f.noi_sinh")} lopO="h-12" tinh={noiSinh} ngoai={muiGio} doi={(x, n) => { setNoiSinh(x); setMuiGio(n); }} onNoi={setNoiChon} />
         {canVung && (
           <div className="space-y-1.5 sm:col-span-3">
             <Label htmlFor="nt-vung">{t("f.vung")}</Label>
