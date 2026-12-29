@@ -6,7 +6,7 @@ type Ham = (...a: unknown[]) => string;
 
 const dien = (mau: string, a: unknown[]): string => mau
   .replace(/\[\[(.*?)\]\]/g, (_, doan: string) => ([...doan.matchAll(/\{(\d)\}/g)].some((m) => !a[Number(m[1])]) ? "" : doan))
-  .replace(/\{(\d)\}/g, (_, i: string) => String(a[Number(i)] ?? "")).replace(/（）|\(\)/g, "").trim().replace(/[,、；]$/, "");
+  .replace(/\{(\d)\}/g, (_, i: string) => String(a[Number(i)] ?? "")).replace(/（）|\(\)/g, "").trimEnd().replace(/^\s+/, (d) => (/^\s/.test(mau) ? d : "")).replace(/[,、；]$/, "");
 
 export function phuChu<T extends object>(goc: T, phu: Phu, dau = ""): T {
   if (!phu) return goc;

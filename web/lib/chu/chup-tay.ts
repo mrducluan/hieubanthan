@@ -2,6 +2,7 @@
 // Lời luận (cung, đường chỉ, sách xưa, so sánh hai tay) do engine trả theo ngôn ngữ; ở đây chỉ nhãn, nút, lời nhắc, thoả
 // thuận. Bản Việt giữ nguyên từng chữ cũ.
 import type { MaDuong } from "@/lib/duong-chi-tay-cv";
+import { phuChu } from "./phu-chu";
 
 type Tay = "trai" | "phai";
 
@@ -18,8 +19,8 @@ export type ChuChupTay = {
   // Ô từng tay
   da_do: string; dang_xu_ly: string; chua_co_anh: string;
   chup_hoac_tai: (tay: string) => string; chup_anh: string; tai_anh: string;
-  alt_anh: (tay: string) => string; aria_cung: (ten: string, da: boolean) => string;
-  dang_tim: string; dang_do: string; tu_soi_sach: string; chup_lai: string; doi_sang_o: (sangPhai: boolean) => string;
+  alt_anh: (tay: string) => string; da_chon: string;
+  dang_tim: string; dang_do: string; tu_soi_sach: string; chup_lai: string; doi_sang_o: (ten: string) => string;
   da_an_duong: string; tu_soi_ben_duoi: string; khop_hoi: string; khop: string; chua_khop: string;
   uoc_luong: string; thieu_duong: (ds: string) => string; con_thay: (ds: string) => string; mot_duong_ngang: string;
   tay_nho: string; chua_ro_duong: string; doi_anh: string; bo_anh: string;
@@ -35,7 +36,6 @@ export type ChuChupTay = {
   cac_cung_aria: string; dong: string; nhin_vung: string; thay_gi_aria: (ten: string) => string;
   // Kết quả
   tong_hop: string; so_sanh: string; tuong_dong: (n: number) => string; can_doi: string; bang_so_do: string;
-  chenh_tieu_de: string; chenh: (long: string, ngon: string) => string;
   dong_do_duoc: string; sach_toan_bien: string; viec_nen_lam: string;
   nhom_c_hs: (n: number) => string; nhom_c_khach: (n: number) => string;
   gan_voi: (ds: string) => string; hoac: string;
@@ -48,7 +48,7 @@ export type ChuChupTay = {
   da_chon_cung: (n: number) => string;
 };
 
-const VI: ChuChupTay = {
+export const CHU_CHUP_VI: ChuChupTay = {
   duong: {
     tam_dao: "Tâm Đạo", tri_dao: "Trí Đạo", sinh_dao: "Sinh Đạo", dinh_menh: "Sự Nghiệp", thai_duong: "Thái Dương",
     thuy_tinh: "Thuỷ Tinh", hoa_tinh: "Hoả Tinh", dai_venus: "Vòng Kim Tinh", hon_nhan: "Vạch tình cảm", vong_co_tay: "Vòng cổ tay",
@@ -79,9 +79,9 @@ const VI: ChuChupTay = {
   da_do: "Đã đo", dang_xu_ly: "Đang xử lý", chua_co_anh: "Chưa có ảnh",
   chup_hoac_tai: (tay) => `Chụp hoặc tải ảnh lòng ${tay}`, chup_anh: "Chụp ảnh", tai_anh: "Tải ảnh",
   alt_anh: (tay) => `Ảnh lòng ${tay} bạn chọn (chỉ hiện trên máy)`,
-  aria_cung: (ten, da) => `${ten}${da ? " — đã chọn" : ""}`,
+  da_chon: " — đã chọn",
   dang_tim: "Đang tìm điểm mốc…", dang_do: "Đang đo…", tu_soi_sach: "Tự soi theo hình vẽ trong sách ở dưới ↓",
-  chup_lai: "Chụp lại", doi_sang_o: (sp) => `Đổi sang ô ${sp ? "Tay Phải" : "Tay Trái"}`,
+  chup_lai: "Chụp lại", doi_sang_o: (ten) => `Đổi sang ô ${ten}`,
   da_an_duong: "Đã ẩn đường máy vẽ. Bạn tự soi ba đường ở phần", tu_soi_ben_duoi: "Tự soi bên dưới",
   khop_hoi: "Đường máy vẽ có khớp tay bạn không?", khop: "Khớp", chua_khop: "Chưa khớp",
   uoc_luong: "Đường này do máy bạn dò từ ảnh, chỉ là ước lượng để tham khảo.",
@@ -108,7 +108,6 @@ const VI: ChuChupTay = {
   thay_gi_aria: (ten) => `Bạn thấy gì ở ${ten}`,
   tong_hop: "Tổng hợp Chỉ Tay Đông – Tây", so_sanh: "So sánh Tay Trái (Tiên Thiên) & Tay Phải (Hậu Thiên)",
   tuong_dong: (n) => `Tương đồng ~${n}%`, can_doi: "Cân đối", bang_so_do: "Số đo trên ảnh (tỉ lệ)",
-  chenh_tieu_de: "Chênh lệch tỉ lệ (Phải − Trái)", chenh: (l, n) => `Lòng ${l} · Ngón ${n}`,
   dong_do_duoc: "Phương Đông · Máy đo được trên ảnh", sach_toan_bien: "Thần Tướng Toàn Biên nói gì về dáng tay này",
   viec_nen_lam: "Việc nên làm:",
   nhom_c_hs: (n) => `${n} câu sách theo dáng tay này chỉ dành cho người từ 16 tuổi, nên không hiện ở đây.`,
@@ -127,7 +126,7 @@ const VI: ChuChupTay = {
   da_chon_cung: (n) => `Đã chọn ${n} cung · xem sách xưa nói gì ↓`,
 };
 
-const EN: ChuChupTay = {
+export const CHU_CHUP_EN: ChuChupTay = {
   duong: {
     tam_dao: "Line of Heart", tri_dao: "Line of Head", sinh_dao: "Line of Life", dinh_menh: "Line of Fate", thai_duong: "Line of Sun",
     thuy_tinh: "Line of Mercury", hoa_tinh: "Line of Mars", dai_venus: "Girdle of Venus", hon_nhan: "Affection lines", vong_co_tay: "Wrist bracelets",
@@ -158,9 +157,9 @@ const EN: ChuChupTay = {
   da_do: "Measured", dang_xu_ly: "Processing", chua_co_anh: "No photo yet",
   chup_hoac_tai: (tay) => `Take or upload a photo of your ${tay} palm`, chup_anh: "Take photo", tai_anh: "Upload photo",
   alt_anh: (tay) => `Photo of your ${tay} palm (shown only on your device)`,
-  aria_cung: (ten, da) => `${ten}${da ? " — selected" : ""}`,
+  da_chon: " — selected",
   dang_tim: "Finding landmarks…", dang_do: "Measuring…", tu_soi_sach: "Read it yourself with the book drawings below ↓",
-  chup_lai: "Retake", doi_sang_o: (sp) => `Move to the ${sp ? "Right Hand" : "Left Hand"} slot`,
+  chup_lai: "Retake", doi_sang_o: (ten) => `Move to the ${ten} slot`,
   da_an_duong: "The drawn lines are hidden. You can check the three lines yourself in", tu_soi_ben_duoi: "Read it yourself below",
   khop_hoi: "Do the drawn lines match your hand?", khop: "They match", chua_khop: "Not quite",
   uoc_luong: "Your device traced these lines from the photo. They are only an estimate, for reference.",
@@ -187,7 +186,6 @@ const EN: ChuChupTay = {
   thay_gi_aria: (ten) => `What do you see at ${ten}`,
   tong_hop: "Eastern and Western palmistry together", so_sanh: "Left Hand (innate) vs. Right Hand (acquired)",
   tuong_dong: (n) => `About ${n}% alike`, can_doi: "Balanced", bang_so_do: "Measured in the photo (ratio)",
-  chenh_tieu_de: "Ratio difference (Right − Left)", chenh: (l, n) => `Palm ${l} · Finger ${n}`,
   dong_do_duoc: "Eastern · Measured from the photo", sach_toan_bien: "What Shen Xiang Quan Bian says about this hand shape",
   viec_nen_lam: "Something to do:",
   nhom_c_hs: (n) => `${n} book passages for this hand shape are for readers 16 and older, so they are not shown here.`,
@@ -206,6 +204,7 @@ const EN: ChuChupTay = {
   da_chon_cung: (n) => `${n} ${n === 1 ? "palace" : "palaces"} chosen · see what the old books say ↓`,
 };
 
-export function chuChupTay(en: boolean): ChuChupTay {
-  return en ? EN : VI;
+/** `phu`: lớp chữ phủ của ba bản Hán / Hàn (phủ lên bản Anh). */
+export function chuChupTay(en: boolean, phu?: Record<string, string>): ChuChupTay {
+  return en ? phuChu(CHU_CHUP_EN, phu) : CHU_CHUP_VI;
 }

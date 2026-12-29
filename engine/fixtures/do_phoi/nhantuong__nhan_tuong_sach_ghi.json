@@ -273,18 +273,18 @@
 0
 ],
 "dac_diem/an_duong_hep/0/ham_y": [
-108,
-16,
+91,
+0,
 0
 ],
 "dac_diem/an_duong_hep/0/viec": [
-108,
-16,
+91,
+0,
 0
 ],
 "dac_diem/an_duong_hep/0/y": [
-108,
-16,
+91,
+0,
 0
 ],
 "dac_diem/an_duong_nep_doc/0/ham_y": [
@@ -303,18 +303,18 @@
 0
 ],
 "dac_diem/cam_nhon_lem/0/ham_y": [
-156,
-27,
+127,
+0,
 0
 ],
 "dac_diem/cam_nhon_lem/0/viec": [
-156,
-27,
+127,
+0,
 0
 ],
 "dac_diem/cam_nhon_lem/0/y": [
-156,
-27,
+127,
+0,
 0
 ],
 "dac_diem/chuan_dau_do/0/ham_y": [
@@ -333,18 +333,18 @@
 0
 ],
 "dac_diem/chuan_dau_nhon/0/ham_y": [
-170,
-28,
+139,
+0,
 0
 ],
 "dac_diem/chuan_dau_nhon/0/viec": [
-170,
-28,
+139,
+0,
 0
 ],
 "dac_diem/chuan_dau_nhon/0/y": [
-170,
-28,
+139,
+0,
 0
 ],
 "dac_diem/cot_nhuc_can/0/y": [
@@ -353,18 +353,18 @@
 0
 ],
 "dac_diem/cot_tro/0/ham_y": [
-204,
-35,
+167,
+0,
 0
 ],
 "dac_diem/cot_tro/0/viec": [
-204,
-35,
+167,
+0,
 0
 ],
 "dac_diem/cot_tro/0/y": [
-204,
-35,
+167,
+0,
 0
 ],
 "dac_diem/dang_hap_tap/0/ham_y": [
@@ -413,23 +413,23 @@
 0
 ],
 "dac_diem/dang_vung/1/y": [
-212,
-19,
+193,
+0,
 0
 ],
 "dac_diem/giong_cao_nhanh/0/ham_y": [
-178,
-20,
+156,
+0,
 0
 ],
 "dac_diem/giong_cao_nhanh/0/viec": [
-178,
-20,
+156,
+0,
 0
 ],
 "dac_diem/giong_cao_nhanh/0/y": [
-178,
-20,
+156,
+0,
 0
 ],
 "dac_diem/giong_khan/0/ham_y": [
@@ -448,23 +448,23 @@
 0
 ],
 "dac_diem/giong_nho_yeu/0/ham_y": [
-171,
-26,
+145,
+0,
 0
 ],
 "dac_diem/giong_nho_yeu/0/viec": [
-171,
-26,
+145,
+0,
 0
 ],
 "dac_diem/giong_nho_yeu/0/y": [
-171,
-26,
+145,
+0,
 0
 ],
 "dac_diem/giong_tram/0/y": [
-151,
-18,
+131,
+0,
 0
 ],
 "dac_diem/ham_banh/0/ham_y": [
@@ -483,8 +483,8 @@
 0
 ],
 "dac_diem/mat_dai/0/y": [
-113,
-22,
+90,
+0,
 0
 ],
 "dac_diem/mat_dai/1/ten": [
@@ -498,8 +498,8 @@
 0
 ],
 "dac_diem/mat_hoa/0/y": [
-99,
-14,
+83,
+0,
 0
 ],
 "dac_diem/mat_hoa/1/ten": [
@@ -528,8 +528,8 @@
 0
 ],
 "dac_diem/mat_tho/0/y": [
-113,
-16,
+97,
+0,
 0
 ],
 "dac_diem/mat_tho/1/ten": [
@@ -543,8 +543,8 @@
 0
 ],
 "dac_diem/mat_tron/0/y": [
-106,
-17,
+88,
+0,
 0
 ],
 "dac_diem/mat_tron/1/ten": [
@@ -678,18 +678,18 @@
 0
 ],
 "dac_diem/mieng_nho_mong/1/ham_y": [
-112,
-13,
+97,
+0,
 0
 ],
 "dac_diem/mieng_nho_mong/1/viec": [
-112,
-13,
+97,
+0,
 0
 ],
 "dac_diem/mieng_nho_mong/1/y": [
-112,
-13,
+97,
+0,
 0
 ],
 "dac_diem/moi_hong/0/y": [
@@ -713,8 +713,8 @@
 0
 ],
 "dac_diem/ngu_vi_nep/0/y": [
-205,
-35,
+170,
+0,
 0
 ],
 "dac_diem/nhan_trung_lech/0/ham_y": [
@@ -783,23 +783,23 @@
 0
 ],
 "dac_diem/phap_lenh_ro/0/y": [
-179,
-27,
+151,
+0,
 0
 ],
 "dac_diem/quyen_tro/0/ham_y": [
-187,
-34,
+152,
+0,
 0
 ],
 "dac_diem/quyen_tro/0/viec": [
-187,
-34,
+152,
+0,
 0
 ],
 "dac_diem/quyen_tro/0/y": [
-187,
-34,
+152,
+0,
 0
 ],
 "dac_diem/sac_do_ung/0/ham_y": [
@@ -843,8 +843,8 @@
 0
 ],
 "dac_diem/sac_sang/0/y": [
-123,
-21,
+100,
+0,
 0
 ],
 "dac_diem/sac_sang/1/y": [
@@ -863,18 +863,18 @@
 0
 ],
 "dac_diem/sac_toi_sam/0/ham_y": [
-135,
-19,
+116,
+0,
 0
 ],
 "dac_diem/sac_toi_sam/0/viec": [
-135,
-19,
+116,
+0,
 0
 ],
 "dac_diem/sac_toi_sam/0/y": [
-135,
-19,
+116,
+0,
 0
 ],
 "dac_diem/sac_toi_sam/1/ham_y": [
@@ -953,18 +953,18 @@
 0
 ],
 "dac_diem/son_can_thap/0/ham_y": [
-214,
-32,
+181,
+0,
 0
 ],
 "dac_diem/son_can_thap/0/viec": [
-214,
-32,
+181,
+0,
 0
 ],
 "dac_diem/son_can_thap/0/y": [
-214,
-32,
+181,
+0,
 0
 ],
 "dac_diem/song_mui_go/0/y": [
@@ -988,48 +988,48 @@
 0
 ],
 "dac_diem/song_mui_thap/0/ham_y": [
-154,
-0,
+176,
+19,
 0
 ],
 "dac_diem/song_mui_thap/0/viec": [
-154,
-0,
+176,
+19,
 0
 ],
 "dac_diem/song_mui_thap/0/y": [
-575,
-0,
+176,
+19,
 0
 ],
 "dac_diem/tai_mong_lat/0/ham_y": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tai_mong_lat/0/viec": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tai_mong_lat/0/y": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tai_mong_lat/1/ham_y": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tai_mong_lat/1/viec": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tai_mong_lat/1/y": [
-151,
-18,
+132,
+0,
 0
 ],
 "dac_diem/tam_bach_tren/0/y": [

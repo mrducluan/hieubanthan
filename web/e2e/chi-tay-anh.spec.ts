@@ -265,7 +265,7 @@ test("ba đường chỉ máy dò: thân gửi chỉ có con số (không polyli
   expect((haiTay[0]!.trai as Record<string, unknown>).duong_chi_goi_y).toBeTruthy();
 
   await page.getByTestId("ct-duong-chua-khop-trai").click();
-  await expect(hoi).toContainText("Đã ẩn đường máy vẽ. Bạn tự soi ba đường ở phần Tự soi bên dưới.");
+  await expect(hoi).toContainText("Đã ẩn đường máy vẽ. Bạn tự soi ba đường ở phần Tự soi bên dưới");
   await expect(hoi.locator("a")).toHaveAttribute("href", "#tu-soi");
   await expect(page.locator("#tu-soi")).toHaveCount(1);
   await expect(page.getByTestId("ct-xuong").locator("polyline")).toHaveCount(0);

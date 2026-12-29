@@ -1,5 +1,5 @@
 // BA-8 — trang Chỉ tay của ba bản Hán / Hàn (máy chủ): ĐÚNG thân trang của /chi-tay — đồ hình tám cung, tự soi hình vân, thư viện, chỉ tay phương Tây.
-// Khối chụp ảnh lòng bàn tay CHƯA mở ở ba bản (dữ liệu cơ thể, chờ chủ dự án quyết như ảnh gương mặt).
+// Khối chụp ảnh lòng bàn tay mở từ 29/12/2026 (chủ dự án quyết): ảnh không rời máy, chỉ con số đo gửi đi sau khi người đọc tự tích đồng ý.
 import { Hand } from "lucide-react";
 import { DauTrang, DuongDanBan, GioiThieuBan, HoiDapBan } from "@/components/ban/Chung";
 import { PhuThem } from "@/components/ban/PhuThem";
@@ -20,7 +20,7 @@ export async function TrangChiTayBan({ td, goc, phu }: { td: TuDien; goc: BanGoc
         <DauTrang Icon={Hand} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} traLoi={t.traLoi} nhanTraLoi={td.trang.traLoi} hinh="chi-tay" alt={t.altHinh} />
         <PhuThem phu={phu}>
           <div className="mx-auto max-w-5xl">
-            <ThanChiTay tv={tv} tvTay={tvTay} c={phuChu(CHU_CT_TRANG_EN, phu.ct_trang) as ChuTrangChiTay} ban />
+            <ThanChiTay tv={tv} tvTay={tvTay} c={phuChu(CHU_CT_TRANG_EN, phu.ct_trang) as ChuTrangChiTay} chupAnh ban />
             <DoiChieuTuongMenh moDun="chitay" />
           </div>
         </PhuThem>

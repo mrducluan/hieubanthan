@@ -127,6 +127,21 @@
 0,
 0
 ],
+"chi_tay/so_sanh/bang/ngon_giua": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/bang/rong_long": [
+0,
+0,
+0
+],
+"chi_tay/so_sanh/bang/tro_ap_ut": [
+0,
+0,
+0
+],
 "chi_tay/so_sanh/can_xung": [
 0,
 0,
@@ -273,6 +288,11 @@
 0
 ],
 "nhan_tuong/canh_bao/sac_ngoai_dai": [
+0,
+0,
+0
+],
+"nhan_tuong/canh_bao_chan_toc": [
 0,
 0,
 0
@@ -473,6 +493,116 @@
 0
 ],
 "nhan_tuong/loi/tran.lom_giua": [
+0,
+0,
+0
+],
+"uoc_luong/ghi_chu": [
+0,
+0,
+0
+],
+"uoc_luong/mat/hoa": [
+0,
+0,
+0
+],
+"uoc_luong/mat/kim": [
+0,
+0,
+0
+],
+"uoc_luong/mat/moc": [
+0,
+0,
+0
+],
+"uoc_luong/mat/tho": [
+0,
+0,
+0
+],
+"uoc_luong/mat/thuy": [
+0,
+0,
+0
+],
+"uoc_luong/tay/hoa/diem_sang": [
+0,
+0,
+0
+],
+"uoc_luong/tay/hoa/nen_chu_y": [
+0,
+0,
+0
+],
+"uoc_luong/tay/hoa/nghia": [
+0,
+0,
+0
+],
+"uoc_luong/tay/hoa/ten": [
+0,
+0,
+0
+],
+"uoc_luong/tay/khi/diem_sang": [
+0,
+0,
+0
+],
+"uoc_luong/tay/khi/nen_chu_y": [
+0,
+0,
+0
+],
+"uoc_luong/tay/khi/nghia": [
+0,
+0,
+0
+],
+"uoc_luong/tay/khi/ten": [
+0,
+0,
+0
+],
+"uoc_luong/tay/tho/diem_sang": [
+0,
+0,
+0
+],
+"uoc_luong/tay/tho/nen_chu_y": [
+0,
+0,
+0
+],
+"uoc_luong/tay/tho/nghia": [
+0,
+0,
+0
+],
+"uoc_luong/tay/tho/ten": [
+0,
+0,
+0
+],
+"uoc_luong/tay/thuy/diem_sang": [
+0,
+0,
+0
+],
+"uoc_luong/tay/thuy/nen_chu_y": [
+0,
+0,
+0
+],
+"uoc_luong/tay/thuy/nghia": [
+0,
+0,
+0
+],
+"uoc_luong/tay/thuy/ten": [
 0,
 0,
 0

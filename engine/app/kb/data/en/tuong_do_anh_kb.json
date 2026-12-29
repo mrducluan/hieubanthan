@@ -3,49 +3,50 @@
  "nhan_tuong": {
   "nguon": {
    "3d": "A relative 3D estimate made on your device from the face points (for reference — change it if it looks wrong)",
-   "roi": "An estimate made on your device from an area of the photo (low confidence, because it depends on the lighting; change it if it looks wrong)"
+   "roi": "An estimate made on your device from an area of the photo (low confidence, because it depends on the lighting; change it if it looks wrong)",
+   "bieu_cam": "An estimate from your expression in this one photo (low confidence, because one photo is not your usual look; change it if it looks wrong)"
   },
   "loi": {
-   "dien_trach.hep": "The gap between brow and eye measures narrow ({so}, 3D estimate).",
-   "dien_trach.rong_day": "The gap between brow and eye measures wide and full ({so}, 3D estimate).",
-   "mat_hinh.dai_hep": "Eye height against width measures long and narrow ({so}, 3D estimate).",
-   "mat_hinh.tron_to": "Eye height against width measures round and large ({so}, 3D estimate).",
-   "tam_bach.duoi": "Some white seems to show below the iris ({so}, estimate).",
-   "tam_bach.tren": "Some white seems to show above the iris ({so}, estimate).",
+   "dien_trach.hep": "The gap between brow and eye measures narrow (3D estimate).",
+   "dien_trach.rong_day": "The gap between brow and eye measures wide and full (3D estimate).",
+   "mat_hinh.dai_hep": "Eye height against width measures long and narrow (3D estimate).",
+   "mat_hinh.tron_to": "Eye height against width measures round and large (3D estimate).",
+   "tam_bach.duoi": "Some white seems to show below the iris (estimate).",
+   "tam_bach.tren": "Some white seems to show above the iris (estimate).",
    "tam_bach.khong": "No white seems to show above or below the iris.",
-   "son_can.cao_lien": "The root of the nose measures high, flowing from the forehead ({so}, 3D estimate).",
-   "son_can.thap_gay": "The root of the nose measures low, with a dip ({so}, 3D estimate).",
-   "song_mui.go": "The bridge of the nose shows a clear bump ({so}, 3D estimate).",
-   "song_mui.thang_cao": "The bridge of the nose measures straight and high ({so}, 3D estimate).",
-   "song_mui.thap": "The bridge of the nose measures low ({so}, 3D estimate).",
-   "chuan_dau.to_tho": "The nose tip measures large and broad ({so}, 3D estimate).",
-   "chuan_dau.tron_day": "The nose tip measures round and full ({so}, 3D estimate).",
-   "chuan_dau.nhon_mong": "The nose tip measures narrow and pointed ({so}, 3D estimate).",
-   "luong_quyen.cao_co_thit": "The cheekbones measure high and full ({so}, 3D estimate).",
-   "luong_quyen.thap_phang": "The cheekbones measure low and flat ({so}, 3D estimate).",
-   "mieng.moi_day": "The lips measure full ({so}, 3D estimate).",
-   "mieng.nho_mong": "The lips measure thin ({so}, 3D estimate).",
-   "cam.vuong_rong": "The chin measures square and broad ({so}, 3D estimate).",
-   "cam.nhon_lem": "The chin measures narrow and pointed ({so}, 3D estimate).",
-   "cam.tron_day": "The chin measures round and full ({so}, 3D estimate).",
-   "long_may.thua_nhat": "The eyebrows look sparse and faint ({so}, estimate).",
-   "long_may.thanh_dai": "The eyebrows measure long and slender ({so}, 3D estimate).",
-   "long_may.dam_ngan": "The eyebrows measure short ({so}, 3D estimate).",
-   "tran.cao_rong_day": "The forehead curve measures full and rounded ({so}, 3D estimate).",
-   "tran.lom_giua": "The forehead dips slightly in the middle ({so}, 3D estimate).",
-   "net_mat.de_gan": "Your expression in this photo looks relaxed and approachable ({so}, 3D estimate).",
-   "net_mat.buon_met": "Your expression in this photo looks a little subdued or tired ({so}, 3D estimate).",
-   "net_mat.nghiem": "Your brows are slightly drawn in this photo, which gives a serious look ({so}, 3D estimate).",
+   "son_can.cao_lien": "The root of the nose measures high, flowing from the forehead (3D estimate).",
+   "son_can.thap_gay": "The root of the nose measures low, with a dip (3D estimate).",
+   "song_mui.go": "The bridge of the nose shows a clear bump (3D estimate).",
+   "song_mui.thang_cao": "The bridge of the nose measures straight and high (3D estimate).",
+   "song_mui.thap": "The bridge of the nose measures low (3D estimate).",
+   "chuan_dau.to_tho": "The nose tip measures large and broad (3D estimate).",
+   "chuan_dau.tron_day": "The nose tip measures round and full (3D estimate).",
+   "chuan_dau.nhon_mong": "The nose tip measures narrow and pointed (3D estimate).",
+   "luong_quyen.cao_co_thit": "The cheekbones measure high and full (3D estimate).",
+   "luong_quyen.thap_phang": "The cheekbones measure low and flat (3D estimate).",
+   "mieng.moi_day": "The lips measure full (3D estimate).",
+   "mieng.nho_mong": "The lips measure thin (3D estimate).",
+   "cam.vuong_rong": "The chin measures square and broad (3D estimate).",
+   "cam.nhon_lem": "The chin measures narrow and pointed (3D estimate).",
+   "cam.tron_day": "The chin measures round and full (3D estimate).",
+   "long_may.thua_nhat": "The eyebrows look sparse and faint (estimate).",
+   "long_may.thanh_dai": "The eyebrows measure long and slender (3D estimate).",
+   "long_may.dam_ngan": "The eyebrows measure short (3D estimate).",
+   "tran.cao_rong_day": "The forehead curve measures full and rounded (3D estimate).",
+   "tran.lom_giua": "The forehead dips slightly in the middle (3D estimate).",
+   "net_mat.de_gan": "Your expression in this photo looks relaxed and approachable (estimated from your expression).",
+   "net_mat.buon_met": "Your expression in this photo looks a little subdued or tired (estimated from your expression).",
+   "net_mat.nghiem": "Your brows are slightly drawn in this photo, which gives a serious look (estimated from your expression).",
    "sac_tong.do_ung": "The skin area sampled looks reddish (an estimate that depends on the lighting).",
    "sac_tong.vang_xin": "The skin area sampled looks slightly dull and yellow (an estimate that depends on the lighting).",
    "sac_tong.sang_nhuan": "The skin area sampled looks even and bright (an estimate that depends on the lighting).",
-   "le_duong.tham_quang": "The area under the eyes looks clearly darker than the skin around it ({so}, depends on the lighting).",
-   "le_duong.day_tuoi": "The area under the eyes matches the color of the cheeks ({so}, depends on the lighting).",
-   "moi_sac.hong_nhuan": "The lips look clearly pink ({so}, depends on the lighting).",
-   "moi_sac.nhat_kho": "The lips look slightly pale ({so}, depends on the lighting).",
-   "nep_tran.khong": "Almost no lines show on the forehead ({so}, depends on how sharp the photo is).",
-   "nep_tran.vai_nep_lien": "A few fine horizontal lines show on the forehead ({so}, depends on how sharp the photo is).",
-   "nep_tran.nhieu_dut": "Many lines show on the forehead ({so}, depends on how sharp the photo is)."
+   "le_duong.tham_quang": "The area under the eyes looks clearly darker than the skin around it (depends on the lighting).",
+   "le_duong.day_tuoi": "The area under the eyes matches the color of the cheeks (depends on the lighting).",
+   "moi_sac.hong_nhuan": "The lips look clearly pink (depends on the lighting).",
+   "moi_sac.nhat_kho": "The lips look slightly pale (depends on the lighting).",
+   "nep_tran.khong": "Almost no lines show on the forehead (depends on how sharp the photo is).",
+   "nep_tran.vai_nep_lien": "A few fine horizontal lines show on the forehead (depends on how sharp the photo is).",
+   "nep_tran.nhieu_dut": "Many lines show on the forehead (depends on how sharp the photo is)."
   },
   "canh_bao": {
    "sac_ngoai_dai": "The photo is too dark or too bright, so no complexion estimate was made (your device cannot tell natural skin tone from lighting). Please choose the complexion answer yourself."
@@ -165,6 +166,42 @@
     "rong_long": "Palm: width against length",
     "ngon_giua": "Middle finger against palm length",
     "tro_ap_ut": "Index finger against ring finger"
+   }
+  }
+ },
+ "uoc_luong": {
+  "ghi_chu": "The grouping thresholds and confidence values here were set by the Hieuban editorial team; they do not come from the book and have not been calibrated on real photos. For reference only.",
+  "mat": {
+   "thuy": "Rounded, balanced contours — typically adaptable, perceptive, and skilled at navigating complexity calmly.",
+   "moc": "Elongated structure with clear jaw definition — typically forward-looking, decisive, and action-oriented.",
+   "hoa": "Tapered lower face with expressive proportions — typically warm, communicative, and quick to spark momentum.",
+   "tho": "Grounded, well-proportioned features with a steady jawline — typically reliable, practical, and supportive.",
+   "kim": "Crisp, symmetrical contours — typically self-reliant, structured, and attentive to standards."
+  },
+  "tay": {
+   "tho": {
+    "ten": "Earth Hand (Square Palm · Short Fingers)",
+    "nghia": "Practical, grounded, and hands-on; prefers tangible results over abstract theory.",
+    "diem_sang": "Steady, reliable, and effective at turning plans into concrete outcomes.",
+    "nen_chu_y": "Watch for reluctance to adapt when routines or plans shift abruptly."
+   },
+   "khi": {
+    "ten": "Air Hand (Square Palm · Long Fingers)",
+    "nghia": "Analytical, curious, and articulate; excels at ideas, systems, and communication.",
+    "diem_sang": "Clear reasoning, strong communication, and objective problem-solving.",
+    "nen_chu_y": "Watch for over-analyzing decisions instead of taking the first practical step."
+   },
+   "hoa": {
+    "ten": "Fire Hand (Rectangular Palm · Short Fingers)",
+    "nghia": "Energetic, bold, and decisive; thrives on momentum, initiative, and leadership.",
+    "diem_sang": "Strong initiative, contagious enthusiasm, and quick execution at launch.",
+    "nen_chu_y": "Watch for impatience with repetitive details or rushing past verification."
+   },
+   "thuy": {
+    "ten": "Water Hand (Rectangular Palm · Long Fingers)",
+    "nghia": "Intuitive, empathetic, and creative; deeply attuned to nuance and human emotion.",
+    "diem_sang": "High empathy, creative imagination, and sensitivity to subtle cues.",
+    "nen_chu_y": "Watch for absorbing external stress or letting mood steer practical boundaries."
    }
   }
  }

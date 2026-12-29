@@ -1,5 +1,5 @@
 {
- "_nguon": "CT-NB đợt 3: 10 hành tinh transit — 10 tổng quan + 120 qua 12 nhà + 594 góc chiếu tới điểm gốc. Ý rút từ Planets in Transit (Robert Hand, 1976 — chủ dự án báo đã được tác giả / chủ sách đồng ý, văn bản giấy phép đang gửi), viết lại hoàn toàn bằng lời ban biên tập (chế độ 1: không một câu nguyên văn); lời sức khoẻ chỉ ở mức nhịp sinh hoạt (SK-1). Nguyên văn chỉ qua chế độ 2 (kb/ban_quyen.py) sau khi đối chiếu giấy phép.",
+ "_nguon": "CT-NB đợt 3: 10 hành tinh transit — 10 tổng quan + 120 qua 12 nhà + 597 góc chiếu tới điểm gốc. Ý rút từ Planets in Transit (Robert Hand, 1976 — chủ dự án báo đã được tác giả / chủ sách đồng ý, văn bản giấy phép đang gửi), viết lại hoàn toàn bằng lời ban biên tập (chế độ 1: không một câu nguyên văn); lời sức khoẻ chỉ ở mức nhịp sinh hoạt (SK-1). Nguyên văn chỉ qua chế độ 2 (kb/ban_quyen.py) sau khi đối chiếu giấy phép.",
  "_trang_thai": "bien_tap",
  "_duyet": "Chủ dự án đọc duyệt 2026-12-10",
  "source_id": "robert_hand_1976_bien_tap",
@@ -173,7 +173,7 @@
    "tom_tat": "Mộc Tinh ở Nhà 2 mở rộng khả năng tạo dựng tài chính, tài sản và hiện thực hóa những giá trị bạn thực sự coi trọng. Đây là thời điểm thuận lợi để gia tăng nguồn lực, miễn là bạn hiểu rõ điều mình thật sự cần.",
    "diem_sang": "Bạn dễ thu hút cơ hội gia tăng thu nhập, đầu tư hợp lý và tận hưởng sự thoải mái từ các nguồn lực vật chất. Việc quản lý tài sản trong giai đoạn này cũng giúp bạn hiểu rõ hơn về hệ giá trị của chính mình.",
    "nen_de_y": "Nguy cơ lớn nhất là quản lý nguồn lực thiếu kiểm soát hoặc mua sắm chỉ để chứng tỏ địa vị xã hội. Nếu không rõ mục tiêu, tài sản có thể quay lại chi phối cuộc sống thay vì phục vụ niềm vui của bạn.",
-   "viec_ung_dung": "Hãy rà soát trung thực các mục tiêu dài hạn và lập kế hoạch phân bổ tài chính có chừng mực. Nếu muốn tự thưởng cho bản thân một món đồ giá trị, hãy chắc đó là niềm vui thật sự chứ không phải sự chạy theo bên ngoài."
+   "viec_ung_dung": "Hãy rà soát trung thực các mục tiêu dài hạn và lập kế hoạch phân bổ tài chính có chừng mực. Nếu muốn tự thưởng cho bản thân một món đồ giá trị, hãy chắc đó là niềm vui thật sự chứ không phải sự chạy theo bên ngoài. Đây không phải lời khuyên đầu tư."
   },
   "moc_tinh:3": {
    "tieu_de": "Mộc Tinh quá cảnh Nhà 3",
@@ -185,7 +185,7 @@
   "moc_tinh:4": {
    "tieu_de": "Mộc Tinh quá cảnh Nhà 4",
    "tom_tat": "Giai đoạn này hướng sự chú ý của bạn về bình yên nội tâm, gia đình và nền tảng an toàn trong cuộc sống. Mộc Tinh hỗ trợ mạnh mẽ cho việc củng cố mái ấm, chữa lành chuyện cũ và xây dựng cảm giác thuộc về vững chắc.",
-   "diem_sang": "Không khí gia đình ấm áp, cởi mở và nhiều vướng mắc cũ có cơ hội được tháo gỡ nhờ thông tin mới sáng tỏ. Đây cũng là thời điểm rất thuận lợi để mua nhà, đầu tư bất động sản hoặc cải tạo không gian sống.",
+   "diem_sang": "Không khí gia đình ấm áp, cởi mở và nhiều vướng mắc cũ có cơ hội được tháo gỡ nhờ thông tin mới sáng tỏ. Đây cũng là lúc hợp để tìm hiểu chuyện dời chỗ ở hoặc sửa sang không gian sống.",
    "nen_de_y": "Đừng quá mải mê chạy đua bên ngoài mà bỏ lỡ cơ hội hiếm có để củng cố hậu phương. Nếu còn né tránh những sự thật sâu kín về bản thân, bạn có thể bỏ phí khả năng tự chữa lành rất tốt lúc này.",
    "viec_ung_dung": "Hãy ưu tiên chăm chút tổ ấm, gắn kết với cha mẹ và tìm đến gia đình khi cần điểm tựa tinh thần. Dành thời gian lắng nghe nội tâm để tạo dựng gốc rễ vững vàng cho những chặng đường sau này."
   },
@@ -198,15 +198,15 @@
   },
   "moc_tinh:6": {
    "tieu_de": "Mộc Tinh quá cảnh Nhà 6",
-   "tom_tat": "Đây là giai đoạn thuận lợi cho công việc hằng ngày, tinh thần trách nhiệm và sức khỏe thể chất. Bạn tìm thấy niềm vui và ý nghĩa thiết thực thông qua việc hoàn thành tốt nhiệm vụ của mình.",
-   "diem_sang": "Môi trường làm việc có xu hướng cải thiện, đôi khi mang lại công việc mới tốt hơn hoặc sự ghi nhận từ cấp trên lẫn đồng nghiệp. Thể lực và khả năng hồi phục sức khỏe nhìn chung rất tích cực.",
-   "nen_de_y": "Mộc Tinh ở đây dễ kích thích xu hướng tăng cân nếu bạn ăn uống thiếu điều độ, đặc biệt với đồ ngọt và chất béo. Ngoài ra, đừng kỳ vọng thăng chức ngay lập tức vì đây chủ yếu là giai đoạn tích lũy bằng năng lực thực tế.",
+   "tom_tat": "Đây là giai đoạn thuận cho công việc hằng ngày và nếp sinh hoạt. Bạn thấy vui khi làm tròn phần việc của mình, và người khác cũng nhận ra điều đó.",
+   "diem_sang": "Môi trường làm việc có xu hướng cải thiện, đôi khi mang lại công việc mới tốt hơn hoặc sự ghi nhận từ cấp trên lẫn đồng nghiệp. Thói quen tốt cũng dễ giữ hơn.",
+   "nen_de_y": "Lúc này dễ ăn uống quá đà hoặc nhận quá nhiều việc. Cũng đừng kỳ vọng thăng chức ngay lập tức vì đây chủ yếu là giai đoạn tích lũy bằng năng lực thực tế.",
    "viec_ung_dung": "Hãy tập trung làm việc với tiêu chuẩn cao nhất để xây dựng uy tín bền vững cho bước tiến sau này. Duy trì chế độ ăn uống lành mạnh, tiết chế đồ béo ngọt và tránh mọi hình thức nuông chiều quá đà."
   },
   "moc_tinh:7": {
    "tieu_de": "Mộc Tinh quá cảnh Nhà 7",
    "tom_tat": "Mộc Tinh ở Nhà 7 mang lại nhiều thuận lợi cho các mối quan hệ đối tác, hôn nhân và sự hợp tác một-đối-một. Qua tương tác sâu sắc với người khác, bạn mở rộng góc nhìn về thế giới và hiểu rõ hơn về chính mình.",
-   "diem_sang": "Bạn dễ gặp những người sẵn lòng hỗ trợ, bổ sung cho điểm mạnh của mình, kể cả chuyên gia tư vấn hay đối tác đến từ nền tảng khác biệt. Các vấn đề pháp lý hoặc thương lượng dân sự thường có chiều hướng tích cực.",
+   "diem_sang": "Bạn dễ gặp những người sẵn lòng hỗ trợ, bổ sung cho điểm mạnh của mình, kể cả chuyên gia tư vấn hay đối tác đến từ nền tảng khác biệt. Thương lượng thường dễ nói chuyện hơn.",
    "nen_de_y": "Đừng chủ quan trước vận may mà bỏ sót các chi tiết quan trọng trong hợp đồng hay tranh chấp. Tránh đòi hỏi quá phần xứng đáng hoặc đánh giá quá cao lợi ích mình sẽ nhận được.",
    "viec_ung_dung": "Hãy chủ động hợp tác thay vì cố gắng đi một mình, luôn giữ tinh thần đôi bên cùng có lợi. Đây cũng là thời điểm thích hợp để tìm đến luật sư, bác sĩ hoặc chuyên gia tư vấn khi cần lời khuyên chuyên môn."
   },
@@ -233,7 +233,7 @@
   },
   "moc_tinh:11": {
    "tieu_de": "Mộc Tinh quá cảnh Nhà 11",
-   "tom_tat": "Giai đoạn này làm nổi bật vai trò của tình bạn, các hoạt động tập thể và những lý tưởng hướng về tương lai. Bạn học hỏi và phát triển mạnh mẽ nhất khi đi cùng cùng cộng đồng thay vì đi một mình.",
+   "tom_tat": "Giai đoạn này làm nổi bật vai trò của tình bạn, các hoạt động tập thể và những lý tưởng hướng về tương lai. Bạn học hỏi và phát triển mạnh mẽ nhất khi đi cùng cộng đồng thay vì đi một mình.",
    "diem_sang": "Bạn bè sẵn lòng nâng đỡ và bạn có thể kết giao thêm nhiều mối quan hệ giá trị về lâu dài. Tinh thần lý tưởng và mong muốn đóng góp cho tập thể mang lại động lực tích cực.",
    "nen_de_y": "Nếu chỉ thu hẹp mục tiêu vào lợi ích cá nhân mà tách rời cộng đồng, những thành quả đạt được sẽ khó bền vững và kém ý nghĩa. Đừng biến sự hỗ trợ của bạn bè thành mối quan hệ một chiều.",
    "viec_ung_dung": "Hãy tích cực tham gia các nhóm chung chí hướng, dự án cộng đồng hoặc mạng lưới nghề nghiệp. Chủ động trao đi sự giúp đỡ chân thành, bởi những gì bạn gieo cho tập thể sẽ quay lại với bạn dồi dào hơn."
@@ -369,7 +369,7 @@
    "tom_tat": "Sức khỏe thường nhật và môi trường làm việc là hai lĩnh vực chịu ảnh hưởng rõ rệt nhất trong giai đoạn này. Khi bạn làm việc với tinh thần cống hiến và lắng nghe cơ thể tỉnh táo, mọi trở ngại sẽ giảm đi đáng kể.",
    "diem_sang": "Bạn tìm thấy ý nghĩa sâu sắc hơn khi công việc gắn với sự hỗ trợ cộng đồng, chăm sóc sức khỏe hoặc mang lại giá trị sáng tạo cho người khác.",
    "nen_de_y": "Nên tránh rượu bia, chất kích thích và các chế độ ăn kiêng cực đoan, nghỉ khi thấy mệt kéo dài; ở chỗ làm dễ có hiểu lầm ngầm với đồng nghiệp hoặc cấp trên.",
-   "viec_ung_dung": "Duy trì chế độ dinh dưỡng cân bằng, hạn chế rượu bia hay tự ý dùng thuốc, và giữ quy trình trao đổi công việc minh bạch, rõ ràng."
+   "viec_ung_dung": "Ăn ngủ đều, tránh các chế độ kiêng khem cực đoan, và giữ quy trình trao đổi công việc minh bạch, rõ ràng."
   },
   "hai_vuong:7": {
    "tieu_de": "Hải Vương tinh qua Nhà 7: Minh bạch và thấu cảm trong quan hệ đối tác",
@@ -446,12 +446,12 @@
    "tom_tat": "Góc quá cảnh này mang lại chiều sâu và sức nặng đáng kể cho tình cảm lãng mạn, hoạt động sáng tạo và mối quan hệ với con cái. Cách bạn ứng xử bằng sự tỉnh táo, tôn trọng thay vì áp đặt sẽ tạo ra ảnh hưởng tích cực lâu dài.",
    "diem_sang": "Nguồn năng lượng sáng tạo và cảm xúc trở nên mãnh liệt, giúp bạn tạo ra những dấu ấn nghệ thuật hoặc gắn kết tình cảm giàu chiều sâu.",
    "nen_de_y": "Dễ nảy sinh giằng co quyền lực với con cái do kỳ vọng quá mức, hoặc bước vào những mối tình đầy cảm xúc nhưng thiếu sự nhẹ nhàng cân bằng.",
-   "viec_ung_dung": "Hãy đi cùng cùng con bằng sự kiên nhẫn và lẽ thường, chăm chút an toàn sức khỏe cho trẻ, và giữ sự tỉnh táo trước những cảm xúc yêu đương quá mãnh liệt."
+   "viec_ung_dung": "Hãy đi cùng con bằng sự kiên nhẫn và lẽ thường, chăm chút an toàn sức khỏe cho trẻ, và giữ sự tỉnh táo trước những cảm xúc yêu đương quá mãnh liệt."
   },
   "diem_vuong:6": {
    "tieu_de": "Diêm Vương tinh qua Nhà 6: Tái tạo sức khỏe và làm mới nhịp điệu công việc",
    "tom_tat": "Đây là giai đoạn quan trọng để bạn lắng nghe cơ thể, điều chỉnh lối sống và sẵn sàng cho những thay đổi sâu sắc trong công việc hằng ngày. Nếu biết chăm sóc bản thân khoa học, bạn có thể tái tạo thể lực mạnh mẽ ngay cả sau nhiều năm bỏ bê.",
-   "diem_sang": "Cơ thể và thói quen làm việc có khả năng phục hồi, tái thiết ấn tượng khi bạn áp dụng chế độ dinh dưỡng và rèn luyện phù hợp với thể trạng riêng.",
+   "diem_sang": "Ăn ngủ đều và vận động vừa sức giúp bạn lấy lại nhịp, kể cả khi đã bỏ bê mình khá lâu.",
    "nen_de_y": "Làm việc quá sức, lơ là các dấu hiệu sức khỏe kéo dài hoặc chạy theo các chế độ ăn kiêng cực đoan thiếu cơ sở khoa học dễ làm cơ thể suy kiệt.",
    "viec_ung_dung": "Hãy khám sức khỏe định kỳ, xây dựng thực đơn khoa học phù hợp cơ địa, tập luyện điều độ như yoga và chủ động thích nghi với sự đổi mới trong công việc."
   },
@@ -924,7 +924,7 @@
    "tom_tat": "Góc trùng hợp này mang theo cả cơ hội kết tinh thành quả lẫn áp lực trách nhiệm nặng nề từ những hạt giống bạn đã gieo khoảng mười bốn năm trước. Năng lượng sinh lực bị thu hẹp lại để buộc bạn tập trung tối đa vào những việc cốt lõi nhất.",
    "diem_sang": "Sự kiên trì, kỷ luật và tập trung cao độ trong giai đoạn này có thể đưa các dự án dài hạn đến đích thành công và mang lại phần thưởng bền vững.",
    "nen_de_y": "Ôm thêm việc mới không liên quan dễ làm bạn quá tải; cảm giác bị bó buộc hoặc lẻ loi có thể xuất hiện một thời gian.",
-   "viec_ung_dung": "Dồn toàn bộ sức lực để hoàn tất các dự án đang dang dở, tạm gác kế hoạch mới ngoài lề và chăm sóc nhịp tim, giấc ngủ đều đặn."
+   "viec_ung_dung": "Dồn toàn bộ sức lực để hoàn tất các dự án đang dang dở, tạm gác kế hoạch mới ngoài lề và ngủ nghỉ đều đặn."
   },
   "tho_tinh:luc_hop:mat_troi": {
    "tieu_de": "Thổ Tinh lục hợp Mặt Trời: Củng cố đà tiến bền vững",
@@ -978,9 +978,9 @@
   "tho_tinh:tam_hop:mat_trang": {
    "tieu_de": "Thổ Tinh tam hợp Mặt Trăng: Chín chắn và an hòa",
    "tom_tat": "Giai đoạn này mang lại trạng thái cân bằng dễ chịu giữa yêu cầu của thế giới bên ngoài và nhu cầu cảm xúc bên trong. Tâm trí tĩnh lặng và sự chín chắn giúp bạn lập kế hoạch thực tế, vững chắc cho tương lai.",
-   "diem_sang": "Công việc và gia đình hỗ trợ lẫn nhau nhịp nhàng; lời khuyên từ những người lớn tuổi từng trải—đặc biệt là phụ nữ—có thể mang lại góc nhìn rất sâu sắc.",
+   "diem_sang": "Công việc và gia đình hỗ trợ lẫn nhau nhịp nhàng; lời khuyên từ những người lớn tuổi từng trải có thể mang lại góc nhìn rất sâu sắc.",
    "nen_de_y": "Dù mọi thứ vận hành êm đềm, hãy giữ tinh thần thực tế và chủ động sắp xếp thay vì bỏ lỡ khoảng thời gian thuận lợi này.",
-   "viec_ung_dung": "Giải quyết các việc thực tế liên quan đến nhà cửa, bất động sản, sửa chữa hoặc kế hoạch tài chính dài hạn cho gia đình."
+   "viec_ung_dung": "Giải quyết các việc thực tế liên quan đến nhà cửa, như sửa chữa, giấy tờ hoặc quỹ chung của gia đình."
   },
   "tho_tinh:doi_xung:mat_trang": {
    "tieu_de": "Thổ Tinh đối xung Mặt Trăng: Chữa lành cảm giác xa cách",
@@ -1007,7 +1007,7 @@
    "tieu_de": "Kiểm chứng tư duy và đối thoại thẳng thắn",
    "tom_tat": "Góc vuông giữa Thổ Tinh và Thủy Tinh đặt các quan điểm, cách lập luận và thói quen giao tiếp của bạn vào một bài kiểm tra thực tế. Những bất đồng rõ rệt với người xung quanh không nhằm phủ nhận bạn, mà giúp soi chiếu xem hệ tư duy hiện tại có còn đủ rộng cho trải nghiệm mới hay không.",
    "diem_sang": "Đây là dịp quý để rà soát lại những niềm tin đã dần cứng nhắc theo thời gian và tái cấu trúc cách suy nghĩ sao cho sắc bén, thực tế và bao quát hơn.",
-   "nen_de_y": "Khi ý kiến bị phản biện, bạn dễ có xu hướng thu mình, bi quan hoặc nhìn nhận sự việc thiếu toàn cảnh; đồng thời nên giữ ấm và chăm sóc cổ họng, đường hô hấp khi căng thẳng giao tiếp tăng cao.",
+   "nen_de_y": "Khi ý kiến bị phản biện, bạn dễ có xu hướng thu mình, bi quan hoặc nhìn nhận sự việc thiếu toàn cảnh. Những buổi nói chuyện căng dễ làm bạn mệt, nên chừa cho mình khoảng yên tĩnh.",
    "viec_ung_dung": "Tạm hoãn các quyết định lớn chưa thực sự gấp, thay vào đó hãy ghi chép lại những điểm bất đồng cốt lõi để trao đổi minh bạch thay vì cắt đứt liên lạc."
   },
   "tho_tinh:tam_hop:thuy_tinh": {
@@ -1019,7 +1019,7 @@
   },
   "tho_tinh:doi_xung:thuy_tinh": {
    "tieu_de": "Vững lập trường giữa sức cản phản biện",
-   "tom_tat": "Góc đối xứng giữa Thổ Tinh và Thủy Tinh đưa các ý tưởng và kế hoạch của bạn đến điểm kiểm chứng rõ rệt nhất trước sự phản biện từ bên ngoài. Sức cản từ người khác có thể gây gián đoạn giao tiếp, nhưng cũng chính là lực đẩy buộc bạn làm sắc nét và hoàn thiện kế hoạch của mình.",
+   "tom_tat": "Góc đối xung giữa Thổ Tinh và Thủy Tinh đưa các ý tưởng và kế hoạch của bạn đến điểm kiểm chứng rõ rệt nhất trước sự phản biện từ bên ngoài. Sức cản từ người khác có thể gây gián đoạn giao tiếp, nhưng cũng chính là lực đẩy buộc bạn làm sắc nét và hoàn thiện kế hoạch của mình.",
    "diem_sang": "Khi giữ được sự điềm tĩnh và khách quan trước phản hồi trái chiều, bạn có thể tinh chỉnh ý tưởng để đạt được bước hiện thực hóa vững chắc nhất.",
    "nen_de_y": "Tư duy quá cứng nhắc dễ khiến hai phía cùng đóng chặt cánh cửa đối thoại, còn việc tự trách hay bi quan kéo dài chỉ làm tiêu hao năng lượng cần cho giải pháp thực tế.",
    "viec_ung_dung": "Tách bạch giữa góp ý chuyên môn và cảm xúc cá nhân, rà soát lại các lỗ hổng trong kế hoạch và chủ động tìm điểm thỏa hiệp hợp lý khi cần."
@@ -1054,7 +1054,7 @@
   },
   "tho_tinh:doi_xung:kim_tinh": {
    "tieu_de": "Định lại ranh giới tình cảm và giá trị sống",
-   "tom_tat": "Góc đối xứng giữa Thổ Tinh và Kim Tinh đánh dấu giai đoạn tổng kết và kiểm định các mối quan hệ cũ, đồng thời làm nổi bật ranh giới giữa cái tôi riêng và sự gắn kết. Bạn cũng được mời gọi nhìn lại thái độ của mình với tài chính và hướng đi sáng tạo để bước sang một chu kỳ tỉnh táo hơn.",
+   "tom_tat": "Góc đối xung giữa Thổ Tinh và Kim Tinh đánh dấu giai đoạn tổng kết và kiểm định các mối quan hệ cũ, đồng thời làm nổi bật ranh giới giữa cái tôi riêng và sự gắn kết. Bạn cũng được mời gọi nhìn lại thái độ của mình với tài chính và hướng đi sáng tạo để bước sang một chu kỳ tỉnh táo hơn.",
    "diem_sang": "Khi thẳng thắn rà soát lại quyền lợi, nghĩa vụ và ranh giới với người thương, bạn có thể tháo gỡ những căng thẳng tích tụ lâu ngày và sống tối giản, chủ động hơn.",
    "nen_de_y": "Cảm giác xa cách ngay cả khi ở cạnh người thân hoặc sức nặng từ những cam kết cũ có thể gây mệt mỏi; đừng vội bỏ dở bài học giữa chừng mà chưa hiểu rõ gốc rễ.",
    "viec_ung_dung": "Ngồi lại làm rõ ranh giới và trách nhiệm trong mối quan hệ quan trọng, đồng thời thử cắt giảm chi tiêu không cần thiết để thấy mình thực sự cần ít hơn mình tưởng."
@@ -1088,10 +1088,10 @@
    "viec_ung_dung": "Sắp xếp các đầu việc nhỏ vào một lộ trình tổng thể và tập trung xử lý những dự án kỹ thuật, lập kế hoạch hoặc thi công đòi hỏi độ chính xác cao."
   },
   "tho_tinh:doi_xung:hoa_tinh": {
-   "tieu_de": "Thổ Tinh đối xứng Hỏa Tinh: Tìm lối thoát lành mạnh cho áp lực",
+   "tieu_de": "Thổ Tinh đối xung Hỏa Tinh: Tìm lối thoát lành mạnh cho áp lực",
    "tom_tat": "Bạn có thể cảm thấy nhiều hướng đi bị hoàn cảnh hoặc người có thẩm quyền thu hẹp, dễ kéo theo cảm giác bức bối bên trong. Thay vì đối đầu trực diện hay dồn nén cảm xúc, hãy tìm một điểm cân bằng để xả năng lượng an toàn và có chủ đích.",
    "diem_sang": "Giai đoạn này giúp bạn nhìn lại hệ quả của các lựa chọn từ nhiều năm trước và học cách điều tiết sức mạnh bên trong một cách trưởng thành hơn.",
-   "nen_de_y": "Tránh phản ứng bộc phát hoặc giữ giận âm ỉ trong lòng; chú ý an toàn khi dùng vật sắc nhọn, dụng cụ kim loại và nên khám sức khỏe tổng quát.",
+   "nen_de_y": "Tránh phản ứng bộc phát hoặc giữ giận âm ỉ trong lòng. Đang bực mà làm việc tay chân thì chậm lại một chút.",
    "viec_ung_dung": "Chuyển hóa căng thẳng qua lao động tập trung hoặc vận động thể chất an toàn, đồng thời rà soát lại các cam kết cũ đang giới hạn sự tự do của bạn."
   },
   "tho_tinh:trung_hop:moc_tinh": {
@@ -1120,10 +1120,10 @@
    "tom_tat": "Cuộc sống và công việc bước vào nhịp cân bằng, có tổ chức, nơi thành quả đến từ sự sắp xếp hợp lý chứ không phải may rủi. Bạn có đủ sự tỉnh táo và thiện chí hợp tác để củng cố nền tảng cho nhiều năm tới.",
    "diem_sang": "Cấp trên, người có thẩm quyền và những người lớn tuổi giàu kinh nghiệm sẵn sàng hỗ trợ bạn nhờ phong thái thực tế và tinh thần hợp tác công bằng.",
    "nen_de_y": "Đừng chủ quan để sót những đầu mối dang dở trong lúc mọi thứ đang thuận lợi, vì chúng sẽ khó xử lý hơn ở các chu kỳ căng thẳng sau này.",
-   "viec_ung_dung": "Dành thời gian tích lũy tài chính, hoàn thiện bảo hiểm hoặc kế hoạch đầu tư dài hạn, đồng thời hóa giải sớm các khúc mắc còn tồn đọng."
+   "viec_ung_dung": "Dành một buổi xem lại sổ chi tiêu, khoản để dành và giấy tờ bảo hiểm, đồng thời gỡ sớm một khúc mắc còn tồn đọng."
   },
   "tho_tinh:doi_xung:moc_tinh": {
-   "tieu_de": "Thổ Tinh đối xứng Mộc Tinh: Điều chỉnh lại nhịp mở rộng",
+   "tieu_de": "Thổ Tinh đối xung Mộc Tinh: Điều chỉnh lại nhịp mở rộng",
    "tom_tat": "Đà mở rộng tạm chững lại để bạn điều chỉnh sau giai đoạn phát triển nhanh, đồng thời rà soát lại các kế hoạch tài chính và định hướng cá nhân. Dù cảm giác bị kìm chân dễ gây sốt ruột, đây là dịp hữu ích để đưa mục tiêu về nền tảng thực tế hơn.",
    "diem_sang": "Những phản biện và giới hạn hiện tại giúp bạn phát hiện sớm lỗ hổng trong kế hoạch và quay lại đúng lộ trình thực sự phù hợp với mình.",
    "nen_de_y": "Tránh khởi động dự án mới khi nguồn lực đang mỏng, và đừng vội thất vọng nếu những kỳ vọng quá lạc quan cần được hạ về mức thực tế.",
@@ -1158,7 +1158,7 @@
    "viec_ung_dung": "Ghi nhận những thành quả đã tích lũy, tiếp tục tự hoàn thiện kỹ năng và xây dựng phương án dự phòng cho các chu kỳ thử thách về sau."
   },
   "tho_tinh:doi_xung:tho_tinh": {
-   "tieu_de": "Thổ Tinh đối xứng Thổ Tinh: Đỉnh thu hoạch của chu kỳ 14 năm",
+   "tieu_de": "Thổ Tinh đối xung Thổ Tinh: Đỉnh thu hoạch của chu kỳ 14 năm",
    "tom_tat": "Đây là điểm cao trào của chu kỳ Thổ Tinh bắt đầu từ mười bốn năm trước, cho thấy rõ thành quả của những gì bạn đã vun đắp. Mảng nào đi đúng hướng sẽ đạt độ chín cùng trách nhiệm lớn hơn; mảng nào lệch nhịp sẽ bộc lộ rõ để bạn chuyển hướng kịp thời.",
    "diem_sang": "Bạn nhìn thấy kết quả chân thực nhất của công sức nhiều năm, từ đó bước vào giai đoạn gặt hái hoặc dứt khoát tái định vị sự nghiệp một cách sáng suốt.",
    "nen_de_y": "Nếu gặp lực cản mạnh trong công việc hay quan hệ, đừng rơi vào tự ti; đó là tín hiệu rõ ràng cho thấy bạn cần một môi trường phù hợp hơn.",
@@ -1217,7 +1217,7 @@
    "tieu_de": "Thổ Tinh vuông góc Hải Vương: Đơn giản hóa giữa lúc chông chênh",
    "tom_tat": "Giai đoạn này có thể mang lại cảm giác mơ hồ về mục tiêu và sự chùng xuống tạm thời về tự tin. Cách ứng phó khôn ngoan nhất là giữ nhịp sống đơn giản, tránh quyết định vội vàng và chờ góc nhìn mới lắng lại.",
    "diem_sang": "Đằng sau sự hoài nghi nhất thời, cách bạn nhìn nhận thực tại đang được điều chỉnh lại theo hướng chín chắn và thực tế hơn cho chặng đường sắp tới.",
-   "nen_de_y": "Suy nghĩ bi quan dễ làm giảm hiệu quả công việc và tự tạo ra cảm giác bất an; ngoài ra nên chăm sóc sức khỏe kỹ và khám định kỳ, nhất là khi đã ngoài bốn mươi.",
+   "nen_de_y": "Suy nghĩ bi quan dễ làm giảm hiệu quả công việc và tự tạo ra cảm giác bất an. Giữ giờ nghỉ đều và khám sức khoẻ định kỳ như thường lệ.",
    "viec_ung_dung": "Cắt giảm những đầu việc không thiết yếu để tránh quá tải, tạm hoãn các cam kết dài hạn lớn và duy trì lịch sinh hoạt điều độ, lành mạnh."
   },
   "tho_tinh:tam_hop:hai_vuong": {
@@ -1320,7 +1320,7 @@
   },
   "tho_tinh:vuong_goc:asc": {
    "tieu_de": "Thổ Tinh vuông góc Cung Mọc: Phép thử chân thành cho các mối quan hệ",
-   "tom_tat": "Áp lực từ công việc và đời sống cá nhân đặt các mối quan hệ vào phép thử rõ ràng để thấy ai thực sự đi cùng cùng bạn. Việc chủ động nhìn thẳng vào ranh giới và ưu tiên sống sẽ giúp bạn đi qua giai đoạn này sáng suốt hơn.",
+   "tom_tat": "Áp lực từ công việc và đời sống cá nhân đặt các mối quan hệ vào phép thử rõ ràng để thấy ai thực sự đi cùng bạn. Việc chủ động nhìn thẳng vào ranh giới và ưu tiên sống sẽ giúp bạn đi qua giai đoạn này sáng suốt hơn.",
    "diem_sang": "Khi biết rõ hướng đi của mình, việc buông bỏ những kết nối không còn phù hợp sẽ sớm nhường chỗ cho cảm giác nhẹ nhõm và tự do mới.",
    "nen_de_y": "Cẩn thận với xu hướng vô thức dựng tường ngăn cách khiến bạn thấy cô độc, dù đôi khi đó chỉ là tâm trạng nhất thời hoặc do ưu tiên chưa cân bằng.",
    "viec_ung_dung": "Thẳng thắn trò chuyện với người thân để tháo gỡ khoảng cách nếu bạn từng quá bận rộn, đồng thời dũng cảm đặt ranh giới với những mối quan hệ cản trở sự trưởng thành."
@@ -1342,7 +1342,7 @@
   "moc_tinh:trung_hop:mat_troi": {
    "tieu_de": "Mộc Tinh trùng hợp Mặt Trời bản mệnh",
    "tom_tat": "Đây là khởi đầu của một chu kỳ tăng trưởng 12 năm mới, mang lại cảm giác lạc quan, khỏe khoắn và mở rộng tự do cá nhân. Khi bạn chủ động hành động, nhiều dự án và định hướng mới có cơ hội phát triển rất thuận lợi.",
-   "diem_sang": "Tinh thần phấn chấn, sức khỏe ổn định và khả năng thoát khỏi những hoàn cảnh gò bó cũ trở nên rõ rệt. Đây là thời điểm rất đẹp để khởi động dự án mới, quay lại học tập hoặc kết giao với những người mở rộng tầm nhìn.",
+   "diem_sang": "Tinh thần phấn chấn và khả năng thoát khỏi những hoàn cảnh gò bó cũ trở nên rõ rệt. Đây là thời điểm rất đẹp để khởi động dự án mới, quay lại học tập hoặc kết giao với những người mở rộng tầm nhìn.",
    "nen_de_y": "Sự lạc quan quá mức có thể khiến bạn vung tay quá trán, đầu tư thiếu kiểm soát hoặc ôm đồm vượt sức. Ngoài ra, nếu chỉ ngồi yên tận hưởng mà không hành động, vận trình tốt đẹp này sẽ trôi qua mà ít để lại thành quả.",
    "viec_ung_dung": "Hãy chủ động bắt đầu một kế hoạch dài hạn trên nền tảng bạn đã có, đồng thời giữ kỷ luật tài chính. Tận dụng cảm giác an lạc lúc này như một lời nhắc về nguồn năng lượng tích cực vốn có trong bạn."
   },
@@ -1364,11 +1364,11 @@
    "tieu_de": "Mộc Tinh tam hợp Mặt Trời bản mệnh",
    "tom_tat": "Đây là một trong những góc chiếu hài hòa và dễ chịu nhất, mang lại sinh lực dồi dào, sáng tạo mạnh mẽ và vận khí tài chính thuận lợi. Bạn có cơ hội vươn tới những trải nghiệm mới mẻ với tâm thế khoáng đạt và vui tươi.",
    "diem_sang": "Nội lực vững vàng, sức khỏe tốt, khả năng sáng tạo cao và các vấn đề tài chính đều rất sáng sủa. Bạn trở nên bao dung hơn với sự khác biệt, giàu khiếu hài hước và dễ tận hưởng niềm vui sống.",
-   "nen_de_y": "Cảm giác quá dễ chịu có thể khiến bạn lười vận động, dễ tăng cân hoặc chỉ ngồi yên tận hưởng mà bỏ lỡ cơ hội hành động. Khi chơi thể thao, tránh chủ quan đánh giá quá cao thể lực để giữ an toàn.",
+   "nen_de_y": "Cảm giác quá dễ chịu có thể khiến bạn lười vận động hoặc chỉ ngồi yên tận hưởng mà bỏ lỡ cơ hội hành động. Khi chơi thể thao, tránh chủ quan đánh giá quá cao thể lực để giữ an toàn.",
    "viec_ung_dung": "Hãy chủ động bước ra ngoài trời, đi bộ đường dài hoặc tập luyện nhẹ nhàng để cân bằng năng lượng. Tận dụng thời điểm này để sáng tạo, đi du lịch, học hỏi ý tưởng mới và nuôi dưỡng cả chiều sâu tinh thần lẫn vật chất."
   },
   "moc_tinh:doi_xung:mat_troi": {
-   "tieu_de": "Mộc Tinh đối xứng Mặt Trời bản mệnh",
+   "tieu_de": "Mộc Tinh đối xung Mặt Trời bản mệnh",
    "tom_tat": "Đây là điểm đỉnh của một chu kỳ phát triển, mang lại cơ hội thành công rõ rệt nhưng cũng đặt ra bước ngoặt chuyển từ tăng trưởng bên ngoài sang chiều sâu bên trong. Sự trưởng thành lúc này đến từ chừng mực và hợp tác chân thành.",
    "diem_sang": "Nhiều nỗ lực trước đó có cơ hội kết trái và mở ra thành công đáng kể nếu bạn biết giữ giới hạn hợp lý. Các mối quan hệ một-đối-một sâu sắc giúp bạn nhìn rõ hướng đi phù hợp cho chặng tiếp theo.",
    "nen_de_y": "Cám dỗ chạy theo vật chất, hưởng thụ quá đà hoặc thái độ tự cho mình đúng có thể để lại cảm giác trống rỗng khi vận trình qua đi. Vượt quá giới hạn cũng dễ gây căng thẳng với người có thẩm quyền.",
@@ -1377,7 +1377,7 @@
   "moc_tinh:trung_hop:mat_trang": {
    "tieu_de": "Mộc Tinh trùng hợp Mặt Trăng bản mệnh",
    "tom_tat": "Đây là giai đoạn cảm xúc ấm áp, an toàn và tràn đầy lòng rộng lượng đối với bản thân lẫn người xung quanh. Đời sống gia đình, tổ ấm và sự chăm sóc lẫn nhau trở thành nguồn nuôi dưỡng rất tích cực.",
-   "diem_sang": "Bạn dễ biểu đạt cảm xúc chân thành, sẵn lòng sẻ chia mà không thấy hao hụt, và nhận được sự nâng đỡ ấm áp khi cần. Đây cũng là thời điểm rất thuận lợi để chăm chút nhà cửa, đầu tư bất động sản hoặc thăm lại người thân cũ.",
+   "diem_sang": "Bạn dễ biểu đạt cảm xúc chân thành, sẵn lòng sẻ chia mà không thấy hao hụt, và nhận được sự nâng đỡ ấm áp khi cần. Đây cũng là thời điểm rất thuận lợi để chăm chút nhà cửa hoặc thăm lại người thân cũ.",
    "nen_de_y": "Điểm cần để ý là chuyện ăn uống: dễ nuông chiều bản thân quá mức. Giữ bữa ăn vừa phải để người luôn nhẹ nhàng.",
    "viec_ung_dung": "Hãy dành thời gian làm đẹp không gian sống, mời bạn bè đến chơi hoặc trở về thăm gia đình, cố hương. Đón nhận sự quan tâm từ một người phụ nữ hoặc người mang năng lượng chăm sóc, giúp bạn thêm vững vàng và tự lập."
   },
@@ -1403,7 +1403,7 @@
    "viec_ung_dung": "Hãy dành thời gian ở nhà, sum vầy bên người thương yêu để hồi phục tinh thần. Cởi mở đón nhận những lời mời gặp gỡ có thể mang lại lợi ích lâu dài và chiêm nghiệm thêm về các giá trị đạo đức, lối sống."
   },
   "moc_tinh:doi_xung:mat_trang": {
-   "tieu_de": "Mộc Tinh đối xứng Mặt Trăng bản mệnh",
+   "tieu_de": "Mộc Tinh đối xung Mặt Trăng bản mệnh",
    "tom_tat": "Cảm xúc và các mối quan hệ gắn bó trở nên đặc biệt nổi bật trong giai đoạn này, mang lại nhiều hơi ấm nhưng cũng đòi hỏi sự tiết chế. Cách bạn phản hồi—rộng lượng hay đòi hỏi—sẽ quyết định trực tiếp chất lượng các mối quan hệ.",
    "diem_sang": "Khi hướng về sự sẻ chia, bạn cảm nhận rõ tình cảm ấm áp từ bản thân lẫn người khác, và các mối quan hệ bền bỉ nhiều năm bắt đầu đơm hoa kết trái. Bạn cũng nhìn rõ đâu là mối liên kết thực sự đáng trân trọng.",
    "nen_de_y": "Mặt trái của góc chiếu là xu hướng nuông chiều bản thân, thụ động chờ người khác phục vụ, đòi hỏi nhiều hơn cho đi hoặc ăn uống quá độ. Sự thiếu chừng mực sẽ nhanh chóng làm căng thẳng chuyện tình cảm.",
@@ -1438,7 +1438,7 @@
    "viec_ung_dung": "Chủ động trao đổi thương lượng, bắt đầu học một lĩnh vực mới giàu chiều sâu hoặc sắp xếp lại lộ trình công việc dài hạn."
   },
   "moc_tinh:doi_xung:thuy_tinh": {
-   "tieu_de": "Mộc Tinh đối xứng Thủy Tinh — Tầm nhìn lớn cần đi cùng sự cẩn trọng",
+   "tieu_de": "Mộc Tinh đối xung Thủy Tinh — Tầm nhìn lớn cần đi cùng sự cẩn trọng",
    "tom_tat": "Giai đoạn này đánh dấu sự chín muồi của nhiều kế hoạch lớn và khả năng nhìn thấu tổng thể vấn đề với tầm nhìn xa. Tuy vậy, bạn cần tránh tư duy quá đà thiếu thực tế và giữ thái độ khiêm nhường khi trao đổi với người khác.",
    "diem_sang": "Khả năng bao quát quy luật chung giúp bạn hoạch định chiến lược sáng suốt, chốt hợp đồng hoặc gặt hái thành quả từ những dự án ấp ủ nhiều năm.",
    "nen_de_y": "Suy nghĩ thiếu chặt chẽ, bỏ qua chi tiết pháp lý hoặc thái độ tự mãn khi bảo vệ chân lý có thể làm giảm uy tín và gây rối trước quy mô sự việc.",
@@ -1470,12 +1470,12 @@
    "tom_tat": "Đây là một trong những nhịp chuyển êm ái và vui tươi nhất, mang lại tâm trạng nhẹ nhõm, cởi mở và muốn sẻ chia cùng mọi người. Giai đoạn này rất hợp để nghỉ ngơi, kết nối xã hội và lan ra năng lượng tích cực, dù không mấy thúc đẩy nỗ lực căng thẳng.",
    "diem_sang": "Sự rộng lượng và khả năng nâng đỡ tinh thần người khác khiến mọi người yêu mến khi ở bên bạn, đồng thời mở ra những mối duyên và cơ hội tài chính dễ chịu.",
    "nen_de_y": "Sự chiều chuộng bản thân quá mức trong ăn uống, tâm lý ỷ lại vào may mắn bất ngờ hoặc mua sắm theo cảm hứng phô trương.",
-   "viec_ung_dung": "Dành thời gian nghỉ ngơi, giúp đỡ người xung quanh trong khả năng và chọn lọc kỹ nếu muốn đầu tư vào các vật phẩm thẩm mỹ."
+   "viec_ung_dung": "Dành thời gian nghỉ ngơi, giúp đỡ người xung quanh trong khả năng và chọn món bền, dùng được lâu nếu muốn mua một thứ đẹp."
   },
   "moc_tinh:doi_xung:kim_tinh": {
-   "tieu_de": "Mộc Tinh đối xứng Kim Tinh — Hòa hợp quan hệ và bài toán tự do",
-   "tom_tat": "Nhịp chuyển này thường mang lại sự hòa thuận, mong muốn yêu thương và cảm giác trọn vẹn hơn khi đi cùng cùng người khác. Tuy nhiên, góc đối xứng cũng có thể làm rõ sự khác biệt giữa nhu cầu gắn bó và mong muốn tự do, đòi hỏi sự thẳng thắn và tiết chế.",
-   "diem_sang": "Sức hút tình cảm ấm áp giúp gắn bó thật lòng hơn với người thương, đồng thời mở ra cơ hội đầu tư tốt nếu bạn biết xem xét kỹ lưỡng.",
+   "tieu_de": "Mộc Tinh đối xung Kim Tinh — Hòa hợp quan hệ và bài toán tự do",
+   "tom_tat": "Nhịp chuyển này thường mang lại sự hòa thuận, mong muốn yêu thương và cảm giác trọn vẹn hơn khi đi cùng người khác. Tuy nhiên, góc đối xung cũng có thể làm rõ sự khác biệt giữa nhu cầu gắn bó và mong muốn tự do, đòi hỏi sự thẳng thắn và tiết chế.",
+   "diem_sang": "Sức hút tình cảm ấm áp giúp gắn bó thật lòng hơn với người thương, đồng thời giúp bạn nhìn ra món đồ, khoản chi nào đáng giữ.",
    "nen_de_y": "Sự bất cẩn trong chi tiêu, thói quen ăn uống quá đà đồ ngọt béo hoặc căng thẳng ngầm vì một bên muốn kiểm soát còn bên kia cần không gian riêng.",
    "viec_ung_dung": "Trò chuyện cởi mở về ranh giới và sự tin tưởng trong quan hệ, đồng thời kiểm tra kỹ mọi con số trước khi chi tiền lớn."
   },
@@ -1489,7 +1489,7 @@
   "moc_tinh:luc_hop:hoa_tinh": {
    "tieu_de": "Mộc Tinh lục hợp Hỏa Tinh — Ý chí rõ ràng và hợp tác đầy uy tín",
    "tom_tat": "Đây là thời điểm của nguồn năng lượng tích cực, sự tự tin vững vàng và mục tiêu hành động hết sức rõ ràng. Khi bạn chủ động nắm bắt cơ hội, sự chính trực và khả năng dẫn dắt sẽ giúp bạn tiến xa mà vẫn giữ được sự tôn trọng từ mọi người.",
-   "diem_sang": "Khả năng thuyết phục, phối hợp nhóm hiệu quả, thời cơ nghề nghiệp thuận lợi và sự hanh thông trong các vấn đề pháp lý hoặc thương lượng.",
+   "diem_sang": "Khả năng thuyết phục, phối hợp nhóm hiệu quả, thời cơ nghề nghiệp thuận lợi và thương lượng trôi chảy hơn.",
    "nen_de_y": "Góc lục hợp luôn đòi hỏi bạn phải chủ động bước tới; nếu chỉ ngồi chờ, những cơ hội tốt sẽ lặng lẽ trôi qua.",
    "viec_ung_dung": "Bắt đầu kế hoạch sự nghiệp mới, đề xuất hợp tác đôi bên cùng có lợi hoặc giải quyết dứt điểm các thủ tục, thỏa thuận còn dang dở."
   },
@@ -1508,7 +1508,7 @@
    "viec_ung_dung": "Khởi động dự án cá nhân, chủ động hòa giải mâu thuẫn cũ hoặc thương lượng giải quyết các vấn đề pháp lý theo hướng công bằng."
   },
   "moc_tinh:doi_xung:hoa_tinh": {
-   "tieu_de": "Mộc Tinh đối xứng Hỏa Tinh — Dũng cảm đi cùng tự hiểu mình",
+   "tieu_de": "Mộc Tinh đối xung Hỏa Tinh — Dũng cảm đi cùng tự hiểu mình",
    "tom_tat": "Nguồn năng lượng và hoài bão dâng lên rất cao, thôi thúc bạn làm mọi việc ở quy mô lớn và khẳng định bản thân mạnh mẽ. Ranh giới giữa dũng cảm và liều lĩnh nằm ở sự tự hiểu mình; giữ cái đầu lạnh sẽ giúp bạn vượt qua nhiều trở ngại lớn.",
    "diem_sang": "Lòng can đảm thực thụ giúp bạn đứng lên bảo vệ lập trường một cách xây dựng và hoàn thành những việc trước đây từng nghĩ là quá sức.",
    "nen_de_y": "Đánh giá quá cao sức mình, hành động bốc đồng hoặc vội vàng đối đầu khi chưa kiểm chứng kỹ thực tế dễ dẫn đến kiệt sức và rắc rối không cần thiết.",
@@ -1517,14 +1517,14 @@
   "moc_tinh:trung_hop:moc_tinh": {
    "tieu_de": "Mộc Tinh trùng hợp Mộc Tinh — Khởi đầu chu kỳ trưởng thành 12 năm",
    "tom_tat": "Diễn ra khoảng mỗi 11 đến 12 năm một lần, nhịp chuyển này đánh dấu khởi đầu của một chu kỳ phát triển, học hỏi và mở rộng tầm nhìn mới. Thay vì chờ đợi vận may đột ngột, giá trị sâu sắc nhất đến từ sự trao đi tương xứng với điều bạn mong nhận lại.",
-   "diem_sang": "Cơ hội gặp gỡ những người tốt cho chặng đường của bạn, mở rộng tự do cá nhân, học tập, đi xa hoặc đầu tư kinh doanh đầy triển vọng.",
+   "diem_sang": "Cơ hội gặp gỡ những người tốt cho chặng đường của bạn, mở rộng tự do cá nhân, học tập, đi xa hoặc mở rộng việc đang làm.",
    "nen_de_y": "Kỳ vọng thái quá vào vận may bất ngờ mà thiếu hành động thực tế, hoặc mở rộng đầu tư quá sức kiểm soát.",
    "viec_ung_dung": "Nhìn lại sự cân bằng giữa cho và nhận trong cuộc sống, chủ động nắm bắt cơ hội học hỏi hoặc đầu tư mở rộng trong giới hạn an toàn."
   },
   "moc_tinh:luc_hop:moc_tinh": {
    "tieu_de": "Mộc Tinh lục hợp Mộc Tinh — Trạng thái cân bằng để nhìn rõ đường dài",
    "tom_tat": "Đây là khoảng thời gian cân bằng và êm ả, khi các mặt trong cuộc sống vận hành trôi chảy mà không đòi hỏi quá nhiều gồng gánh. Sự bình tĩnh lúc này là điều kiện lý tưởng để bạn quan sát lại chặng đường của mình và mở rộng góc nhìn.",
-   "diem_sang": "Công việc, quan hệ với cấp trên, đàm phán kinh doanh và các vấn đề pháp lý đều thuận lợi; sự phát triển cá nhân diễn ra tự nhiên.",
+   "diem_sang": "Công việc, quan hệ với cấp trên, đàm phán đều dễ hơn; sự phát triển cá nhân diễn ra tự nhiên.",
    "nen_de_y": "Chỉ tận hưởng sự yên ổn mà quên dành thời gian rà soát những điều cần chuẩn bị cho chặng đường tiếp theo.",
    "viec_ung_dung": "Tham gia học tập, thực hành tự nhận thức, đi du lịch mở mang tầm mắt hoặc mở rộng kinh doanh trong phạm vi hợp lý."
   },
@@ -1543,7 +1543,7 @@
    "viec_ung_dung": "Sắp xếp lại mục tiêu dài hạn, tham gia học tập hoặc hoạt động cộng đồng ý nghĩa, hay dành cho mình một chuyến đi mở mang trải nghiệm."
   },
   "moc_tinh:doi_xung:moc_tinh": {
-   "tieu_de": "Mộc Tinh đối xứng Mộc Tinh — Giữ chừng mực trước đỉnh cao của dự án",
+   "tieu_de": "Mộc Tinh đối xung Mộc Tinh — Giữ chừng mực trước đỉnh cao của dự án",
    "tom_tat": "Bạn cảm thấy tự tin, lạc quan và muốn mở rộng phạm vi trải nghiệm khi nhiều dự án tốn thời gian cùng lúc đi đến giai đoạn cao điểm. Biết cắt giảm bớt phần quá tải và khéo léo trong ứng xử với người có thẩm quyền sẽ giúp bạn biến giai đoạn này thành thành công rõ rệt.",
    "diem_sang": "Sự tự tin vững vàng và cơ hội tài chính dồi dào có thể mang lại bước tiến lớn khi bạn biết quản lý năng lực hợp lý.",
    "nen_de_y": "Ôm đồm quá sức, tiêu xài phung phí hoặc tạo cảm giác tham vọng quá mức khiến những người có ảnh hưởng tìm cách cản trở.",
@@ -1558,7 +1558,7 @@
   },
   "moc_tinh:luc_hop:tho_tinh": {
    "tieu_de": "Mộc Tinh lục hợp Thổ Tinh — Thực tế, thận trọng và xây nền vững chắc",
-   "tom_tat": "Bạn tiếp cận sự phát triển bằng cái nhìn thực tế, điềm tĩnh và cân bằng hài hòa giữa lý tưởng với hiện thực. Nhờ sự tiết kiệm, kỷ luật và khả năng nhìn rõ điều gì khả thi, đây là thời điểm rất tốt để đầu tư và mở rộng công việc an toàn.",
+   "tom_tat": "Bạn tiếp cận sự phát triển bằng cái nhìn thực tế, điềm tĩnh và cân bằng hài hòa giữa lý tưởng với hiện thực. Nhờ sự tiết kiệm, kỷ luật và khả năng nhìn rõ điều gì khả thi, đây là lúc hợp để mở rộng công việc từng bước vững vàng.",
    "diem_sang": "Khả năng phân biệt cơ hội thật với ảo tưởng giúp bạn biến mục tiêu thành hiện thực và đặt nền móng bền vững cho thành công lâu dài.",
    "nen_de_y": "Chỉ cần giữ cân bằng giữa trách nhiệm công việc và không gian tự do cá nhân để không cảm thấy quá khô khan.",
    "viec_ung_dung": "Rà soát lại các mục tiêu, gạt bỏ những kế hoạch thiếu thực tế, phân bổ tài chính khôn ngoan và mở rộng kinh doanh theo từng bước chắc."
@@ -1578,7 +1578,7 @@
    "viec_ung_dung": "Dành thời gian yên tĩnh suy nghĩ kế hoạch, mở rộng kinh doanh theo hướng thực tế và chỉ tập trung vào những gì thực sự cần thiết."
   },
   "moc_tinh:doi_xung:tho_tinh": {
-   "tieu_de": "Mộc Tinh đối xứng Thổ Tinh — Hòa giải giữa thận trọng và khát vọng mở rộng",
+   "tieu_de": "Mộc Tinh đối xung Thổ Tinh — Hòa giải giữa thận trọng và khát vọng mở rộng",
    "tom_tat": "Bạn có thể cảm thấy giằng co giữa mong muốn mở rộng tự do và nhu cầu giữ gìn sự an toàn, khiến việc ra quyết định trở nên khó khăn hơn thường lệ. Tuy nhiên, nếu hài lòng với nền tảng hiện tại và biết giữ cân bằng, bạn vẫn có thể mở rộng cấu trúc cuộc sống một cách an toàn và bền vững.",
    "diem_sang": "Sự thận trọng tự nhiên của Thổ Tinh giúp bạn không đi quá đà, tạo điều kiện mở rộng công việc hoặc đảm nhận thêm trách nhiệm một cách vững chắc.",
    "nen_de_y": "Tâm trạng dao động giữa lạc quan và dè chừng dễ dẫn đến phán đoán thiếu chính xác, bồn chồn muốn bỏ ngang mọi thứ hoặc căng thẳng trong các mối quan hệ nặng trách nhiệm.",
@@ -1613,7 +1613,7 @@
    "viec_ung_dung": "Hãy cởi mở thử một hoạt động mới, học một lĩnh vực mới và sẵn sàng hành động nhanh khi một cơ hội tốt xuất hiện."
   },
   "moc_tinh:doi_xung:thien_vuong": {
-   "tieu_de": "Mộc Tinh đối xứng Thiên Vương Tinh",
+   "tieu_de": "Mộc Tinh đối xung Thiên Vương Tinh",
    "tom_tat": "Giai đoạn này khơi dậy mong muốn giải phóng bản thân khỏi những ràng buộc và nghĩa vụ đã trở nên chật chội. Một sự thay đổi đột ngột trong công việc, lối sống hoặc mối quan hệ có thể mang lại cảm giác nhẹ nhõm lớn nếu bạn biết chọn lọc.",
    "diem_sang": "Năng lượng đổi mới giúp cuộc sống của bạn không bị đóng khung quá cứng nhắc, trả lại sự sinh động và chân thực cho hiện tại.",
    "nen_de_y": "Cẩn thận đừng vội gạt bỏ cả những giá trị đáng quý chỉ vì muốn thoát nhanh khỏi cảm giác gò bó.",
@@ -1648,8 +1648,8 @@
    "viec_ung_dung": "Dành thời gian học hỏi chiều sâu, sẻ chia với cộng đồng nhưng vẫn duy trì kế hoạch rõ ràng cho công việc và tài chính."
   },
   "moc_tinh:doi_xung:hai_vuong": {
-   "tieu_de": "Mộc Tinh đối xứng Hải Vương Tinh",
-   "tom_tat": "Ranh giới giữa thực tế và lý tưởng dễ trở nên mờ nhạt trong giai đoạn này, khiến bạn khao khát một thế giới hoàn hảo hơn hiện tại. Giữ sự tỉnh táo trong đầu tư và nhìn nhận con người đúng như bản chất của họ là điều cốt yếu quan trọng nhất.",
+   "tieu_de": "Mộc Tinh đối xung Hải Vương Tinh",
+   "tom_tat": "Ranh giới giữa thực tế và lý tưởng dễ trở nên mờ nhạt trong giai đoạn này, khiến bạn khao khát một thế giới hoàn hảo hơn hiện tại. Giữ sự tỉnh táo trong đầu tư và nhìn nhận con người đúng như bản chất của họ là điều quan trọng nhất.",
    "diem_sang": "Nhạy cảm tinh thần cao giúp bạn nhận ra những giá trị vượt lên trên vật chất và khơi gợi cảm hứng sống sâu sắc hơn.",
    "nen_de_y": "Tránh trốn chạy thực tại, tin vào kế hoạch tài chính thiếu cơ sở, hoặc đặt kỳ vọng quá hoàn hảo lên người thương.",
    "viec_ung_dung": "Chỉ tham gia những dự án nằm trong phạm vi hiểu biết của bạn và trò chuyện chân thành để hiểu người khác thay vì suy diễn."
@@ -1683,7 +1683,7 @@
    "viec_ung_dung": "Dùng tầm ảnh hưởng của bạn để dọn dẹp những tồn đọng cũ và xây dựng kế hoạch mang lại lợi ích chung cho cả tập thể."
   },
   "moc_tinh:doi_xung:diem_vuong": {
-   "tieu_de": "Mộc Tinh đối xứng Diêm Vương Tinh",
+   "tieu_de": "Mộc Tinh đối xung Diêm Vương Tinh",
    "tom_tat": "Giai đoạn này có thể đánh dấu bước ngoặt quan trọng trong chặng đường phấn đấu vì thành công hoặc vị thế. Tuy nhiên, lực cản từ đối phương hoặc người có quyền lực khá rõ, đòi hỏi bạn hành xử khéo léo, minh bạch và biết thỏa hiệp.",
    "diem_sang": "Nếu đã chuẩn bị kỹ lưỡng và biết gắn kết lợi ích tập thể, bạn có thể đạt bước tiến lớn hoặc nhận vị trí có tầm ảnh hưởng.",
    "nen_de_y": "Tránh đi đường tắt thiếu chuẩn mực, áp đặt quan điểm một cách cực đoan, hoặc bị cuốn vào cuộc đấu quyền lực căng thẳng.",
@@ -1718,7 +1718,7 @@
    "viec_ung_dung": "Tận dụng đà thuận lợi để mở rộng công việc có chọn lọc, chăm chút tổ ấm và chia sẻ sự động viên với người đang cần."
   },
   "moc_tinh:doi_xung:mc": {
-   "tieu_de": "Mộc Tinh đối xứng Thiên Đỉnh (MC)",
+   "tieu_de": "Mộc Tinh đối xung Thiên Đỉnh (MC)",
    "tom_tat": "Trọng tâm của giai đoạn này chuyển về đời sống nội tâm, gia đình và nhu cầu xây dựng một nền tảng bình an vững chắc. Đây là lúc tuyệt vời để chăm chút tổ ấm, tháo gỡ những vướng mắc cũ và bồi đắp sức mạnh từ bên trong.",
    "diem_sang": "Cơ hội củng cố tình cảm gia đình, cải thiện không gian sống và tìm thấy cảm giác thuộc về đầy ấm áp, an tâm.",
    "nen_de_y": "Đừng quá mải mê chạy theo thành tích bên ngoài mà bỏ qua nhu cầu nghỉ ngơi và xây dựng hậu phương vững vàng.",
@@ -1726,7 +1726,7 @@
   },
   "moc_tinh:trung_hop:asc": {
    "tieu_de": "Mộc Tinh trùng hợp Cung Mọc (ASC)",
-   "tom_tat": "Bạn bước vào chu kỳ phát triển 12 năm mới với nguồn năng lượng ấm áp, lạc quan và sức khỏe dồi dào. Các mối quan hệ mở rộng tự nhiên, mang lại nhiều cơ hội học hỏi và trưởng thành cả trong đời sống riêng lẫn công việc.",
+   "tom_tat": "Bạn bước vào chu kỳ phát triển 12 năm mới với nguồn năng lượng ấm áp, lạc quan. Các mối quan hệ mở rộng tự nhiên, mang lại nhiều cơ hội học hỏi và trưởng thành cả trong đời sống riêng lẫn công việc.",
    "diem_sang": "Tinh thần tích cực thu hút những người tốt đến với bạn, mở rộng vòng kết nối và thúc đẩy sự trưởng thành, bao dung hơn.",
    "nen_de_y": "Dễ ăn uống thoải mái quá đà, và nên tránh tâm lý tự đề cao hay kết giao chỉ vì danh tiếng bề ngoài.",
    "viec_ung_dung": "Mở lòng đón nhận trải nghiệm mới, đi du lịch để học hỏi và đặt mục tiêu trở thành phiên bản chín chắn hơn trong chu kỳ mới."
@@ -1753,10 +1753,10 @@
    "viec_ung_dung": "Tham gia một khóa học bạn yêu thích, mở lòng trước góc nhìn mới và chủ động trao đi sự tử tế trong giao tiếp hàng ngày."
   },
   "moc_tinh:doi_xung:asc": {
-   "tieu_de": "Mộc Tinh đối xứng Cung Mọc (ASC)",
+   "tieu_de": "Mộc Tinh đối xung Cung Mọc (ASC)",
    "tom_tat": "Bạn tìm kiếm sự phát triển thông qua những mối quan hệ gần gũi nhất trên tinh thần đi cùng và cùng nhau lớn lên. Đây là thời điểm thuận lợi cho hợp tác kinh doanh, tìm kiếm chuyên gia tư vấn và làm mới sự gắn kết trong hôn nhân.",
    "diem_sang": "Hợp tác làm ăn, tư vấn chuyên môn và đời sống lứa đôi đều có xu hướng khởi sắc nhờ tinh thần tôn trọng tự do cá nhân của nhau.",
-   "nen_de_y": "Với những mối quan hệ vốn đã rạn nứt sâu, nhu cầu tự do tăng cao có thể dẫn đến quyết định chia tay nhưng theo cách êm đềm hơn.",
+   "nen_de_y": "Với những mối quan hệ vốn đã căng, nhu cầu tự do tăng cao dễ khiến hai bên xa nhau thêm. Nói với nhau bình tĩnh về khoảng riêng của mỗi người, đừng quyết lúc đang bực.",
    "viec_ung_dung": "Cân nhắc ký kết hợp tác phù hợp, tìm đến cố vấn hoặc luật sư khi cần, và tạo không gian để cả hai cùng phát triển trong tình cảm."
   },
   "thien_vuong:trung_hop:mat_troi": {
@@ -1903,7 +1903,7 @@
    "tieu_de": "Thiên Vương tinh trùng hợp Hỏa tinh",
    "tom_tat": "Nguồn năng lượng mạnh mẽ và bùng nổ thúc đẩy bạn khẳng định cá tính và thoát khỏi những giới hạn đã chịu đựng quá lâu. Nếu được dẫn dắt có ý thức và điều độ, đây là động lực sáng tạo rất lớn.",
    "diem_sang": "Bạn có đủ can đảm để hành động quyết đoán, khởi xướng điều mới mẻ và bước ra khỏi những khuôn khổ không còn phù hợp.",
-   "nen_de_y": "Sự nóng nảy, bốc đồng hoặc kìm nén bức xúc quá mức đều dễ gây căng thẳng cơ thể, tranh cãi gay gắt hoặc sơ suất khi hành động.",
+   "nen_de_y": "Sự nóng nảy, bốc đồng hoặc kìm nén bức xúc quá mức đều dễ dẫn tới tranh cãi gay gắt hoặc sơ suất khi hành động.",
    "viec_ung_dung": "Giải tỏa năng lượng qua vận động thể chất an toàn, diễn đạt nhu cầu cá nhân thẳng thắn nhưng điềm tĩnh và tránh quyết định trong lúc tức giận."
   },
   "thien_vuong:luc_hop:hoa_tinh": {
@@ -1958,7 +1958,7 @@
   "thien_vuong:tam_hop:moc_tinh": {
    "tieu_de": "Thiên Vương tinh tam hợp Mộc tinh",
    "tom_tat": "Đây là một trong những quá cảnh mang lại nhiều thuận lợi, cảm giác tự do và những bước ngoặt tích cực giúp giảm nhẹ áp lực thường ngày. Tư duy của bạn mở rộng mạnh mẽ, sẵn sàng khám phá và chia sẻ những hiểu biết mới.",
-   "diem_sang": "Những cơ hội thăng tiến, nguồn lợi bất ngờ hoặc sự mở mang về tri thức và đời sống tinh thần giúp bạn thoát khỏi sự lặp lại nhàm chán.",
+   "diem_sang": "Những cơ hội thăng tiến, niềm vui bất ngờ hoặc sự mở mang về tri thức và đời sống tinh thần giúp bạn thoát khỏi sự lặp lại nhàm chán.",
    "nen_de_y": "Dù mọi thứ diễn ra khá trôi chảy, bạn vẫn nên giữ sự khiêm tốn và thực tế để duy trì thành quả lâu dài.",
    "viec_ung_dung": "Tận dụng nhịp thuận lợi để học sâu hơn về lĩnh vực tâm đắc, tham gia cộng đồng chia sẻ tri thức và thử nghiệm hướng đi sáng tạo."
   },
@@ -2034,7 +2034,7 @@
   },
   "thien_vuong:doi_xung:thien_vuong": {
    "tieu_de": "Thiên Vương Đối Xung Thiên Vương — Bước Ngoặt Trung Niên Và Khát Vọng Sống Thật",
-   "tom_tat": "Đây là một trong những chu kỳ chuyển hóa quan trọng nhất đời người, thường diễn ra quanh tuổi bốn mươi đến bốn mươi mốt. Góc chiếu này mời gọi bạn nhìn thẳng vào những gì mình đã xây dựng và đánh giá lại xem chúng có thực sự phản ánh con người thật của bạn hay không.",
+   "tom_tat": "Đây là một trong những chu kỳ chuyển hóa quan trọng nhất đời người, diễn ra vào quãng 39–45 tuổi, tuỳ năm sinh. Góc chiếu này mời gọi bạn nhìn thẳng vào những gì mình đã xây dựng và đánh giá lại xem chúng có thực sự phản ánh con người thật của bạn hay không.",
    "diem_sang": "Bạn có cơ hội hiếm hoi để làm mới định hướng sống, giải phóng mình khỏi những khuôn mẫu cũ kỹ và bước vào nửa sau cuộc đời với sự tỉnh thức rõ ràng hơn.",
    "nen_de_y": "Cảm giác cấp bách rằng thời gian đang trôi nhanh có thể thôi thúc bạn đưa ra những quyết định đột ngột, gây xáo trộn không cần thiết cho công việc hoặc gia đình.",
    "viec_ung_dung": "Hãy dành thời gian rà soát trung thực công việc, mối quan hệ và ước mơ cá nhân, rồi điều chỉnh từng bước có chủ đích thay vì phá bỏ mọi thứ trong cơn bốc đồng."
@@ -2043,8 +2043,8 @@
    "tieu_de": "Thiên Vương Trùng Hợp Hải Vương — Mở Rộng Nhận Thức Và Giữ Vững Tỉnh Táo",
    "tom_tat": "Góc chiếu này mang đến những luồng tư tưởng mới mẻ, tinh tế nhưng có sức ảnh hưởng rất sâu đến thế giới quan của bạn. Bạn dễ chạm tới những tầng nhận thức rộng mở hơn, đồng thời cần giữ nền tảng thực tế vững vàng.",
    "diem_sang": "Trực giác, cảm hứng sáng tạo và khả năng thấu cảm tâm linh của bạn có thể phát triển vượt bậc, mở ra góc nhìn nhân văn và mới mẻ về cuộc sống.",
-   "nen_de_y": "Bạn dễ bị cuốn theo những lý tưởng xa rời thực tế; giai đoạn này nên tránh rượu bia và chất kích thích.",
-   "viec_ung_dung": "Hãy nuôi dưỡng trực giác qua thiền định, nghệ thuật hoặc học hỏi có chọn lọc, đồng thời kiểm chứng mọi ý tưởng lớn bằng trải nghiệm thực tế và cẩn trọng khi dùng thuốc."
+   "nen_de_y": "Bạn dễ bị cuốn theo những lý tưởng xa rời thực tế trước khi kịp thử chúng ngoài đời.",
+   "viec_ung_dung": "Hãy nuôi dưỡng trực giác qua thiền định, nghệ thuật hoặc học hỏi có chọn lọc, đồng thời kiểm chứng mọi ý tưởng lớn bằng trải nghiệm thực tế."
   },
   "thien_vuong:luc_hop:hai_vuong": {
    "tieu_de": "Thiên Vương Lục Hợp Hải Vương — Trực Giác Sáng Rõ Trong Đời Sống Thường Nhật",
@@ -2183,7 +2183,7 @@
    "tieu_de": "Hải Vương tinh trùng hợp Mặt Trời: Hòa dịu cái tôi và nuôi dưỡng lòng trắc ẩn",
    "tom_tat": "Hải Vương tinh làm dịu nhu cầu khẳng định cái tôi, mở rộng lòng trắc ẩn và sự quan tâm tới ý nghĩa cuộc sống. Giữ nhịp nghỉ ngơi đều và gắn lý tưởng với việc thực tế.",
    "diem_sang": "Sự nhạy cảm và lòng vị tha tăng cao, giúp bạn thấu hiểu, hỗ trợ người khác theo những cách tinh tế và giàu tính nhân văn.",
-   "nen_de_y": "Thể lực dễ giảm sút, tâm lý dễ rơi vào trạng thái mơ hồ hoặc né tránh thực tại; cơ thể cũng đặc biệt nhạy cảm với rượu bia và hóa chất.",
+   "nen_de_y": "Bạn dễ thấy mệt, mơ hồ hoặc muốn né tránh thực tại khi ôm quá nhiều việc.",
    "viec_ung_dung": "Nghỉ ngơi điều độ, hạn chế chất kích thích, giữ sự trung thực với bản thân và đặt những lý tưởng đẹp vào từng hành động nhỏ, thực tế."
   },
   "hai_vuong:luc_hop:mat_troi": {
@@ -2208,17 +2208,17 @@
    "viec_ung_dung": "Hãy bắt tay thực hiện một dự án nghệ thuật, viết lách hoặc hoạt động thiện nguyện cụ thể để đưa động lực dồi dào vào đời sống."
   },
   "hai_vuong:doi_xung:mat_troi": {
-   "tieu_de": "Hải Vương tinh đối xứng Mặt Trời: Giữ vững sinh lực và sự rõ ràng trong giao tiếp",
+   "tieu_de": "Hải Vương tinh đối xung Mặt Trời: Giữ vững sinh lực và sự rõ ràng trong giao tiếp",
    "tom_tat": "Giai đoạn này đòi hỏi bạn chăm sóc sức khỏe kỹ lưỡng và thể hiện lập trường thật rõ ràng trong mọi mối quan hệ để tránh hiểu lầm. Sự tỉnh táo và kiên nhẫn kiểm chứng mọi điều mới mẻ sẽ giúp bạn chạm tới chiều sâu tinh thần an toàn.",
    "diem_sang": "Khi biết giữ ranh giới và lắng nghe thực tế, bạn có thể khám phá một tầng ý nghĩa tinh thần sâu sắc hơn nhiều so với trước đây.",
    "nen_de_y": "Thể lực dễ suy yếu nếu ăn uống thiếu chất hoặc kiêng khem cực đoan; hiểu lầm trong quan hệ và tâm lý dễ nản lòng cũng cần được đề phòng.",
-   "viec_ung_dung": "Ăn uống đủ dinh dưỡng, tránh tự ý dùng thuốc, giao tiếp thẳng thắn minh bạch và cho người mới quen đủ thời gian chứng minh sự đáng tin cậy."
+   "viec_ung_dung": "Ăn uống, nghỉ ngơi đều đặn, giao tiếp thẳng thắn minh bạch và cho người mới quen đủ thời gian chứng minh sự đáng tin cậy."
   },
   "hai_vuong:trung_hop:mat_trang": {
    "tieu_de": "Hải Vương tinh trùng hợp Mặt Trăng: Thấu hiểu ngôn ngữ cảm xúc và tiềm thức",
    "tom_tat": "Đời sống cảm xúc và sự nhạy cảm nội tâm của bạn tăng lên rất mạnh, mở ra những tín hiệu trực giác tinh tế nhưng cũng dễ gây bối rối ban đầu. Thử thách là kết nối thế giới nội tâm phong phú ấy với thực tế đời sống.",
    "diem_sang": "Trực giác và khả năng cảm thụ sâu sắc được khơi lên, mang lại trí tuệ và sự thấu hiểu tinh tế khi bạn học cách lắng nghe tiềm thức đúng đắn.",
-   "nen_de_y": "Cảm xúc dễ bị xáo trộn, dễ bị cuốn theo sự mê hoặc trong tình yêu hoặc ám ảnh bởi một ý niệm; cơ thể cũng nhạy cảm hơn với nước, rượu bia và mắt.",
+   "nen_de_y": "Cảm xúc dễ bị xáo trộn, dễ bị cuốn theo sự mê hoặc trong tình yêu hoặc ám ảnh bởi một ý niệm.",
    "viec_ung_dung": "Ghi chép cảm xúc để quan sát khách quan, tránh quyết định tình cảm vội vàng, kiểm tra sức khỏe định kỳ và hạn chế chất kích thích."
   },
   "hai_vuong:luc_hop:mat_trang": {
@@ -2230,23 +2230,23 @@
   },
   "hai_vuong:vuong_goc:mat_trang": {
    "tieu_de": "Hải Vương tinh vuông góc Mặt Trăng: Giữ tâm bình tĩnh trước những cơn sóng cảm xúc",
-   "tom_tat": "Tâm trạng có thể thay đổi thất thường và khiến bạn dễ nhạy cảm quá mức trước năng lượng cũng như lời gợi ý từ người khác. Giao tiếp rõ ràng, tránh chất kích thích và không quá nghiêm trọng hóa cảm xúc nhất thời là điều cốt yếu bình an.",
+   "tom_tat": "Tâm trạng có thể thay đổi thất thường và khiến bạn dễ nhạy cảm quá mức trước năng lượng cũng như lời gợi ý từ người khác. Nói năng rõ ràng và đừng quá nghiêm trọng hoá cảm xúc nhất thời thì lòng sẽ yên hơn.",
    "diem_sang": "Trải nghiệm này rèn luyện khả năng phân biệt ranh giới cảm xúc của bản thân với tác động bên ngoài, giúp bạn vững vàng hơn về sau.",
    "nen_de_y": "Linh cảm dễ gây hiểu lầm, chuyện tình cảm dễ thiếu thực tế; giai đoạn này nên tránh rượu bia và chất kích thích.",
-   "viec_ung_dung": "Tránh tiếp xúc với người đang giận dữ hay hay thao túng, trao đổi minh bạch với người thân và chỉ dùng thuốc khi thực sự cần theo hướng dẫn bác sĩ."
+   "viec_ung_dung": "Tránh tiếp xúc với người đang giận dữ hoặc hay thao túng, nói rõ ràng với người nhà, và cho một cảm xúc mạnh một ngày để lắng."
   },
   "hai_vuong:tam_hop:mat_trang": {
    "tieu_de": "Hải Vương tinh tam hợp Mặt Trăng: Trực giác sáng trong và lòng trắc ẩn sâu sắc",
-   "tom_tat": "Khả năng cảm nhận tinh tế và trực giác của bạn đạt độ chính xác cao, giúp bạn nhìn thấu bản chất tình huống vượt lên trên vẻ bề ngoài. Lòng trắc ẩn và nhu cầu chăm sóc người khác nở rộ, mang lại nhiều trải nghiệm tình cảm giàu chất thơ.",
+   "tom_tat": "Khả năng cảm nhận tinh tế và trực giác của bạn nhạy hơn thường ngày, giúp bạn nhìn sâu hơn vẻ bề ngoài. Lòng trắc ẩn và nhu cầu chăm sóc người khác nở rộ, mang lại nhiều trải nghiệm tình cảm giàu chất thơ.",
    "diem_sang": "Trực giác đáng tin cậy, óc sáng tạo giàu chất thơ và sự đồng cảm chân thành giúp bạn gắn bó thật lòng với mọi người xung quanh.",
    "nen_de_y": "Đừng quá say sưa giúp đỡ khi người khác chưa thực sự sẵn sàng đón nhận, và vẫn cần giữ sự kết nối với điều kiện thực tế.",
    "viec_ung_dung": "Hãy lắng nghe trực giác trong các tình huống đời sống, sẻ chia sự chăm sóc đúng lúc và nuôi dưỡng các hoạt động nghệ thuật hoặc chiêm nghiệm."
   },
   "hai_vuong:doi_xung:mat_trang": {
-   "tieu_de": "Hải Vương tinh đối xứng Mặt Trăng: Giữ thực tế và chăm sóc sự ngăn nắp nội tâm",
+   "tieu_de": "Hải Vương tinh đối xung Mặt Trăng: Giữ thực tế và chăm sóc sự ngăn nắp nội tâm",
    "tom_tat": "Góc nhìn của bạn dễ bị phủ mờ bởi mong muốn chủ quan hoặc cảm giác muốn tạm lánh khỏi thực tế đời thường. Giữ không gian sống gọn gàng, cẩn trọng trong ăn uống và tỉnh táo trước cảm xúc sẽ giúp bạn đứng vững.",
    "diem_sang": "Khi không dùng tâm linh hay mơ mộng làm nơi trốn tránh, bạn học được cách đối diện thực tế một cách trưởng thành và vững vàng hơn.",
-   "nen_de_y": "Dễ lý tưởng hóa người yêu quá mức, vướng vào việc chăm lo cho người không muốn tự thay đổi, và cơ thể nhạy cảm hơn với thức ăn, hóa chất.",
+   "nen_de_y": "Dễ lý tưởng hóa người yêu quá mức, hoặc vướng vào việc chăm lo cho người không muốn tự thay đổi.",
    "viec_ung_dung": "Duy trì nhà cửa ngăn nắp, ăn uống sạch sẽ lành mạnh, kiểm chứng cảm xúc trước khi tin tưởng và chỉ giúp đỡ trong khả năng thực tế."
   },
   "hai_vuong:trung_hop:thuy_tinh": {
@@ -2278,7 +2278,7 @@
    "viec_ung_dung": "Hãy tận dụng thời điểm này để viết lách, giảng dạy, nghiên cứu các chủ đề tinh thần một cách tỉnh táo và lắng nghe sâu sắc trong giao tiếp."
   },
   "hai_vuong:doi_xung:thuy_tinh": {
-   "tieu_de": "Hải Vương tinh đối xứng Thủy Tinh: Kiểm chứng thông tin, giữ đầu óc được nghỉ",
+   "tieu_de": "Hải Vương tinh đối xung Thủy Tinh: Kiểm chứng thông tin, giữ đầu óc được nghỉ",
    "tom_tat": "Tư duy và giao tiếp dễ nhiễu, khiến quyết định lớn hay thương lượng mua bán dễ nhầm lẫn. Bám vào nguyên tắc đã kiểm chứng và cho đầu óc nghỉ đều là cách đi qua giai đoạn này.",
    "diem_sang": "Sự thận trọng trong giai đoạn này giúp bạn rèn luyện thói quen kiểm chứng thông tin và trân trọng giá trị của những nguyên tắc bền vững.",
    "nen_de_y": "Dễ thiếu dữ kiện, hiểu sai lời người khác, gặp rủi ro trong giao dịch mua bán hoặc lo âu không rõ lý do.",
@@ -2328,7 +2328,7 @@
   },
   "hai_vuong:luc_hop:hoa_tinh": {
    "tieu_de": "Hải Vương lục hợp Hỏa Tinh: Lắng dịu hành động và mở rộng thấu cảm",
-   "tom_tat": "Lúc này, nhu cầu chứng tỏ bản thân hay giành phần thắng lùi lại phía sau để nhường chỗ cho sự bình an và những giá trị lớn hơn. Đây là thời gian phù hợp cho chiêm nghiệm, trực giác và đi cùng cùng người khác vì mục tiêu chung.",
+   "tom_tat": "Lúc này, nhu cầu chứng tỏ bản thân hay giành phần thắng lùi lại phía sau để nhường chỗ cho sự bình an và những giá trị lớn hơn. Đây là thời gian phù hợp cho chiêm nghiệm, trực giác và đi cùng người khác vì mục tiêu chung.",
    "diem_sang": "Khi cái tôi ồn ào lắng xuống, bạn nghe rõ hơn tiếng nói trực giác bên trong và cảm nhận được sự đồng cảm sâu sắc với hoàn cảnh của mọi người.",
    "nen_de_y": "Đừng ép mình phải xuất hiện ở vị trí trung tâm hay chạy theo nhịp độ hối hả quen thuộc nếu nội tâm bạn đang cần khoảng lặng.",
    "viec_ung_dung": "Dành thời gian thiền định, ghi chép suy ngẫm hoặc tham gia các hoạt động cộng đồng, thiện nguyện mang lại giá trị tinh thần bền vững."
@@ -2426,10 +2426,10 @@
   },
   "hai_vuong:trung_hop:thien_vuong": {
    "tieu_de": "Hải Vương trùng hợp Thiên Vương: Chu kỳ hiếm gặp của thức tỉnh tinh thần",
-   "tom_tat": "Do chu kỳ quỹ đạo rất chậm của hai hành tinh ngoài, góc trùng hợp này cực kỳ hiếm gặp và thường chỉ xuất hiện ở giai đoạn rất muộn của đời người hoặc gắn với một thế hệ đặc biệt. Năng lượng của nó tương đồng với Thiên Vương trùng hợp Hải Vương, mở ra sự thức tỉnh sâu sắc về ý thức.",
+   "tom_tat": "Góc này gắn với từng thế hệ: người sinh quanh năm 2000 gặp nó từ nhỏ, người lớn tuổi hơn thì rất hiếm gặp. Nó khơi mong muốn nhìn đời khác đi, vừa tự do vừa có chỗ cho điều mình tin.",
    "diem_sang": "Sự giao thoa giữa trực giác sâu lắng và tầm nhìn đổi mới giúp bạn nhìn cuộc đời từ góc độ rộng mở, tự do và vượt lên trên những ràng buộc thông thường.",
    "nen_de_y": "Vì nhịp biến chuyển của ý thức diễn ra sâu và rộng, hãy giữ sinh hoạt ổn định, nhẹ nhàng để dễ dàng tiếp nhận những thay đổi tinh tế bên trong.",
-   "viec_ung_dung": "Ghi chép lại những chiêm nghiệm, trực giác quý giá của cuộc đời và chia sẻ trí tuệ tích lũy theo cách giản dị, truyền cảm hứng cho thế hệ sau."
+   "viec_ung_dung": "Ghi lại một ý tưởng khiến bạn thấy háo hức và kể cho một người hơn hoặc kém bạn một thế hệ nghe thử."
   },
   "hai_vuong:luc_hop:thien_vuong": {
    "tieu_de": "Hải Vương lục hợp Thiên Vương: Khai mở nhận thức và lý tưởng cải cách",
@@ -2447,7 +2447,7 @@
   },
   "hai_vuong:doi_xung:thien_vuong": {
    "tieu_de": "Hải Vương đối xung Thiên Vương: Cuộc đổi mới sâu rộng của ý thức",
-   "tom_tat": "Góc đối xung này đánh dấu một bước chuyển mình mạnh mẽ trong cách bạn nhìn nhận thế giới, khiến nhiều quan niệm và mục tiêu cũ dần mất đi sức nặng. Giữ cuộc sống đủ linh hoạt và kiên nhẫn chờ mọi thứ lắng lại là điều cốt yếu quan trọng nhất.",
+   "tom_tat": "Góc đối xung này đánh dấu một bước chuyển mình mạnh mẽ trong cách bạn nhìn nhận thế giới, khiến nhiều quan niệm và mục tiêu cũ dần mất đi sức nặng. Giữ cuộc sống đủ linh hoạt và kiên nhẫn chờ mọi thứ lắng lại là điều quan trọng nhất.",
    "diem_sang": "Những nhận thức mới mẻ, sâu sắc đang mở đường cho một phiên bản trưởng thành hơn của chính bạn cùng những mục tiêu phù hợp hơn về sau.",
    "nen_de_y": "Tránh xây dựng những cam kết dài hạn quá cứng nhắc lúc này và đừng quá bận tâm nếu người xung quanh chưa kịp hiểu những thay đổi trong suy nghĩ của bạn.",
    "viec_ung_dung": "Giữ kế hoạch ở trạng thái linh hoạt, chấp nhận tạm thời sự chưa rõ ràng và chờ đến khi bức tranh mới định hình rõ rồi hãy đưa ra quyết định dài hơi."
@@ -2474,8 +2474,8 @@
    "viec_ung_dung": "Hãy cho mình không gian trải nghiệm linh hoạt, ghi chép lại những điều khiến bạn băn khoăn và trì hoãn các quyết định mang tính ràng buộc lâu dài cho đến khi mọi thứ rõ ràng hơn."
   },
   "hai_vuong:doi_xung:hai_vuong": {
-   "tieu_de": "Hải Vương đối xứng Hải Vương: Mở rộng tâm thức và sự thấu cảm sâu sắc",
-   "tom_tat": "Góc đối xứng này chỉ diễn ra ở độ tuổi ngoài tám mươi, khi những khuôn khổ quen thuộc của đời sống dần nhường chỗ cho một tầng nhận thức rộng mở hơn. Nếu biết buông nhẹ các quan niệm cũ, bạn có thể cảm nhận được sự gắn bó thật lòng và bình an nội tại.",
+   "tieu_de": "Hải Vương đối xung Hải Vương: Mở rộng tâm thức và sự thấu cảm sâu sắc",
+   "tom_tat": "Góc đối xung này chỉ diễn ra ở quãng 81–84 tuổi, khi những khuôn khổ quen thuộc của đời sống dần nhường chỗ cho một tầng nhận thức rộng mở hơn. Nếu biết buông nhẹ các quan niệm cũ, bạn có thể cảm nhận được sự gắn bó thật lòng và bình an nội tại.",
    "diem_sang": "Khả năng thấu cảm và nhìn thấy mối liên kết giữa vạn vật trở nên rõ nét, giúp bạn vừa tiếp tục học hỏi vừa truyền cảm hứng nhẹ nhàng cho thế hệ sau.",
    "nen_de_y": "Việc cố bám víu vào những cách nhìn cứng nhắc có thể mang lại cảm giác bối rối, hụt hẫng và xu hướng muốn thu mình lại khỏi thế giới xung quanh.",
    "viec_ung_dung": "Hãy kiên nhẫn đón nhận sự thay đổi của nhận thức, dành thời gian nghỉ ngơi yên tĩnh và chia sẻ những chiêm nghiệm sâu lắng với người thân tin cậy."
@@ -2509,8 +2509,8 @@
    "viec_ung_dung": "Hãy tham gia các nhóm học tập phát triển bản thân uy tín, bắt đầu quá trình trị liệu tâm lý hoặc đào sâu thực hành thiền định, chiêm nghiệm."
   },
   "hai_vuong:doi_xung:diem_vuong": {
-   "tieu_de": "Hải Vương đối xứng Diêm Vương: Đối diện chiều sâu ẩn giấu và mở rộng tầm nhìn",
-   "tom_tat": "Thường xuất hiện từ độ tuổi đầu sáu mươi trở đi, góc đối xứng này mang đến những cuộc gặp gỡ và trải nghiệm làm chuyển hóa nhiều khía cạnh quen thuộc của đời sống. Sự sẵn lòng đối diện trung thực với bản thân sẽ giúp bạn biến thử thách thành bước trưởng thành sâu sắc.",
+   "tieu_de": "Hải Vương đối xung Diêm Vương: Đối diện chiều sâu ẩn giấu và mở rộng tầm nhìn",
+   "tom_tat": "Thường xuất hiện vào quãng 53–63 tuổi, tuỳ năm sinh, góc đối xung này mang đến những cuộc gặp gỡ và trải nghiệm làm chuyển hóa nhiều khía cạnh quen thuộc của đời sống. Sự sẵn lòng đối diện trung thực với bản thân sẽ giúp bạn biến thử thách thành bước trưởng thành sâu sắc.",
    "diem_sang": "Khi dũng cảm nhìn nhận những phần tính cách từng bị che giấu, bạn khai mở được nguồn năng lượng tích cực và một chiều kích tinh thần rộng lớn hơn.",
    "nen_de_y": "Sự kháng cự trước những sự thật mới dễ làm tăng căng thẳng tâm lý; đồng thời bạn nên thận trọng, tránh vội tin hoàn toàn vào bề nổi của các mối quan hệ mới.",
    "viec_ung_dung": "Hãy giữ tâm thế bình tĩnh khi có sự thay đổi về hoàn cảnh, dành thời gian kiểm chứng thông tin thực tế và cởi mở với những bài học tinh thần sâu sắc."
@@ -2544,8 +2544,8 @@
    "viec_ung_dung": "Hãy tham gia các hoạt động hỗ trợ người khác phù hợp với sức mình, đồng thời vẫn duy trì ranh giới lành mạnh và sự quan tâm đến gia đình, tài chính cá nhân."
   },
   "hai_vuong:doi_xung:mc": {
-   "tieu_de": "Hải Vương đối xứng Thiên Đỉnh: Chậm lại để kiểm tra lại nền tảng và mục đích thật",
-   "tom_tat": "Góc đối xứng này có thể làm lung lay tạm thời những điểm tựa quen thuộc trong công việc hoặc đời sống gia đình, khiến bạn cảm thấy chùng xuống. Tuy nhiên, đây lại là khoảng lặng quý giá để bạn rà soát xem mình đang sống theo tiêu chuẩn của ai.",
+   "tieu_de": "Hải Vương đối xung Thiên Đỉnh: Chậm lại để kiểm tra lại nền tảng và mục đích thật",
+   "tom_tat": "Góc đối xung này có thể làm lung lay tạm thời những điểm tựa quen thuộc trong công việc hoặc đời sống gia đình, khiến bạn cảm thấy chùng xuống. Tuy nhiên, đây lại là khoảng lặng quý giá để bạn rà soát xem mình đang sống theo tiêu chuẩn của ai.",
    "diem_sang": "Khi các vai trò xã hội bề ngoài bớt sức hút, bạn có cơ hội quay về với mục đích ban đầu và sắp xếp lại cuộc sống theo tiêu chí đích thực của chính mình.",
    "nen_de_y": "Những xáo trộn trong gia đình hoặc sự mệt mỏi tâm lý bất ngờ có thể làm giảm sự tự tin khi bạn xử lý công việc bên ngoài.",
    "viec_ung_dung": "Hãy cho phép mình giảm tốc độ, trò chuyện cởi mở để tháo gỡ vướng mắc gia đình và dành thời gian tĩnh lặng đánh giá lại hướng đi dài hạn."
@@ -2579,8 +2579,8 @@
    "viec_ung_dung": "Hãy dành những khoảng nghỉ ngắn để thiền định và suy ngẫm, đồng thời luôn kiểm chứng lại mọi lời khuyên tinh thần bằng trải nghiệm thực tế của chính mình."
   },
   "hai_vuong:doi_xung:asc": {
-   "tieu_de": "Hải Vương đối xứng Cung Mọc: Minh bạch trong giao tiếp và thận trọng khi lắng nghe",
-   "tom_tat": "Góc đối xứng này dễ tạo ra sự mơ hồ và hiểu nhầm trong các mối quan hệ thân thiết cũng như hợp tác một-đối-một. Sự minh bạch, kiểm chứng kỹ thông tin và tránh các tranh chấp pháp lý là cách bảo vệ bình an hiệu quả nhất lúc này.",
+   "tieu_de": "Hải Vương đối xung Cung Mọc: Minh bạch trong giao tiếp và thận trọng khi lắng nghe",
+   "tom_tat": "Góc đối xung này dễ tạo ra sự mơ hồ và hiểu nhầm trong các mối quan hệ thân thiết cũng như hợp tác một-đối-một. Sự minh bạch, kiểm chứng kỹ thông tin và tránh các tranh chấp pháp lý là cách bảo vệ bình an hiệu quả nhất lúc này.",
    "diem_sang": "Giai đoạn này rèn luyện khả năng lắng nghe kỹ lưỡng, giao tiếp rõ ràng và giữ tư duy độc lập thay vì phụ thuộc hoàn toàn vào ý kiến bên ngoài.",
    "nen_de_y": "Sự che giấu thông tin — dù với ý định tốt — hoặc thói quen mặc định rằng đối phương tự hiểu mình đều dễ làm suy giảm niềm tin trong quan hệ.",
    "viec_ung_dung": "Hãy xác nhận lại mọi thỏa thuận bằng lời nói rõ ràng, giữ tư duy phản biện khi tham khảo ý kiến chuyên gia và tránh đối đầu kiện tụng nếu không thật cần thiết."
@@ -2603,19 +2603,19 @@
    "tieu_de": "Diêm Vương Tinh vuông góc Mặt Trời",
    "tom_tat": "Diêm Vương Tinh vuông góc Mặt Trời là bài kiểm tra về bản lĩnh, sự tự chủ và mức độ hiểu rõ vị trí của bạn trong thế giới. Căng thẳng về quyền lực hoặc tham vọng dễ xuất hiện, đòi hỏi bạn giữ ranh giới vững vàng mà vẫn biết hài hòa lợi ích chung.",
    "diem_sang": "Nếu vượt qua thử thách bằng sự tỉnh táo và tôn trọng ranh giới, bạn có thể khẳng định được vị thế vững chắc và tạo nền tảng giá trị cho tương lai. Đây là cơ hội để thanh lọc những gì đã suy yếu cả trong công việc lẫn sức khỏe.",
-   "nen_de_y": "Tránh tham vọng quá mức, thái độ cứng rắn cực đoan hoặc đối đầu căng thẳng không cần thiết với cấp trên. Cũng đừng kìm nén áp lực quá lâu khiến cơ thể rơi vào trạng thái quá tải, suy nhược.",
+   "nen_de_y": "Tránh tham vọng quá mức, thái độ cứng rắn cực đoan hoặc đối đầu căng thẳng không cần thiết với cấp trên. Cũng đừng kìm nén áp lực tới lúc kiệt sức.",
    "viec_ung_dung": "Xác định rõ quyền lợi và giới hạn chính đáng của mình, sẵn sàng thương lượng để thành công của bạn đi cùng lợi ích của người khác. Duy trì chế độ vận động và chăm sóc thể chất đều đặn để giải tỏa căng thẳng."
   },
   "diem_vuong:tam_hop:mat_troi": {
    "tieu_de": "Diêm Vương Tinh tam hợp Mặt Trời",
    "tom_tat": "Diêm Vương Tinh tam hợp Mặt Trời mang lại cảm giác vững vàng sau những thử thách đã qua, mở ra thời kỳ bạn thể hiện năng lực một cách mạnh mẽ và thuyết phục. Sự phát triển diễn ra thuận lợi cả trong sự nghiệp, nhận thức cá nhân lẫn sức khỏe thể chất.",
-   "diem_sang": "Người khác nhìn nhận bạn là người có năng lực, đáng tin cậy và biết cách tạo ra cải tiến thực tế. Thể lực và khả năng tự phục hồi của cơ thể cũng ở trạng thái rất tốt.",
+   "diem_sang": "Người khác nhìn nhận bạn là người có năng lực, đáng tin cậy và biết cách tạo ra cải tiến thực tế. Việc tiến lên cũng nhẹ nhàng hơn thường ngày.",
    "nen_de_y": "Đừng quá ỷ lại vào sự thuận lợi sẵn có mà trở nên thụ động, vì bạn có thể đạt được nhiều hơn rất nhiều khi chủ động hành động. Tránh tách rời việc chăm sóc tinh thần khỏi rèn luyện thể chất.",
    "viec_ung_dung": "Mạnh dạn đảm nhận vai trò cải cách hoặc dẫn dắt trong tổ chức, đồng thời duy trì quan hệ tốt với người có thẩm quyền. Bắt đầu hoặc nâng cấp một kỷ luật rèn luyện thân-tâm như yoga hay thể thao đều đặn."
   },
   "diem_vuong:doi_xung:mat_troi": {
-   "tieu_de": "Diêm Vương Tinh đối xứng Mặt Trời",
-   "tom_tat": "Diêm Vương Tinh đối xứng Mặt Trời dễ làm nổi lên các cuộc giằng co ý chí trong quan hệ cá nhân lẫn công việc. Đây là lúc bạn cần phân biệt rõ giữa việc khẳng định độc lập chính đáng với ham muốn kiểm soát người khác.",
+   "tieu_de": "Diêm Vương Tinh đối xung Mặt Trời",
+   "tom_tat": "Diêm Vương Tinh đối xung Mặt Trời dễ làm nổi lên các cuộc giằng co ý chí trong quan hệ cá nhân lẫn công việc. Đây là lúc bạn cần phân biệt rõ giữa việc khẳng định độc lập chính đáng với ham muốn kiểm soát người khác.",
    "diem_sang": "Nguồn năng lượng dồi dào giúp bạn đạt được mục tiêu lớn nếu biết giữ động cơ trong sáng và tránh gây đối đầu vô ích. Một thử thách về ý chí cũng có thể giúp bạn trưởng thành và làm mới kế hoạch cuộc đời.",
    "nen_de_y": "Tránh can thiệp, áp đặt người khác dù với lý do tưởng chừng tốt đẹp, và đặc biệt thận trọng trong giao tiếp với cấp trên hay người có thẩm quyền. Không nên xem nhẹ sức khỏe thể chất khi áp lực tăng cao.",
    "viec_ung_dung": "Kiểm tra lại động cơ thực sự của mình trước mỗi cuộc tranh luận, giữ thái độ tôn trọng ranh giới đôi bên. Nếu bị người khác chèn ép, hãy bình tĩnh bảo vệ quyền tự chủ của mình và chăm sóc cơ thể chu đáo."
@@ -2624,7 +2624,7 @@
    "tieu_de": "Diêm Vương Tinh trùng hợp Mặt Trăng",
    "tom_tat": "Diêm Vương Tinh trùng hợp Mặt Trăng mở ra giai đoạn chuyển hóa cảm xúc sâu sắc, chạm trực tiếp đến đời sống riêng tư, gia đình và những tầng tâm lý ẩn sâu từ thời thơ ấu. Những cảm xúc mãnh liệt trỗi dậy nhằm giúp bạn làm mới nền tảng nội tâm.",
    "diem_sang": "Khi dũng cảm nhận diện những nhu cầu cảm xúc chân thật, bạn có thể chữa lành các vết xước cũ và bước sang giai đoạn trưởng thành vững vàng hơn. Không gian sống và quan hệ gia đình cũng có cơ hội được cải tổ sâu sắc.",
-   "nen_de_y": "Tránh để phản xạ cảm xúc cũ chi phối hành vi hoặc sa vào giằng co với người thân, nhất là mẹ hoặc người phụ nữ gần gũi. Căng thẳng kéo dài thì ưu tiên nghỉ ngơi.",
+   "nen_de_y": "Tránh để phản xạ cảm xúc cũ chi phối hành vi hoặc sa vào giằng co với người thân. Căng thẳng kéo dài thì ưu tiên nghỉ ngơi.",
    "viec_ung_dung": "Giữ thái độ linh hoạt trước thay đổi trong gia đình hoặc chỗ ở, sửa kịp các hạng mục xuống cấp trong nhà. Cảm xúc quá nặng nề thì tìm người có chuyên môn để trò chuyện."
   },
   "diem_vuong:luc_hop:mat_trang": {
@@ -2644,15 +2644,15 @@
   "diem_vuong:tam_hop:mat_trang": {
    "tieu_de": "Diêm Vương Tinh tam hợp Mặt Trăng",
    "tom_tat": "Diêm Vương Tinh tam hợp Mặt Trăng mở ra thời kỳ trải nghiệm sâu sắc và giàu tính xây dựng cho sự phát triển nội tâm lẫn đời sống gia đình. Trực giác và lý trí hòa quyện giúp bạn cảm nhận cuộc sống trọn vẹn hơn thay vì chỉ dừng ở bề mặt.",
-   "diem_sang": "Các mối quan hệ hiện tại trở nên gắn kết và giàu chiều sâu cảm xúc hơn, hoặc một mối quan hệ mới đầy ý nghĩa có thể xuất hiện. Gia đình và việc đầu tư, nâng cấp nhà cửa đều rất thuận lợi.",
+   "diem_sang": "Các mối quan hệ hiện tại trở nên gắn kết và giàu chiều sâu cảm xúc hơn, hoặc một mối quan hệ mới đầy ý nghĩa có thể xuất hiện. Chuyện gia đình và sửa sang nhà cửa cũng dễ thuận.",
    "nen_de_y": "Đừng giữ cuộc sống ở mức hời hợt khi nội tâm đang sẵn sàng mở rộng; hãy đón nhận sự sâu sắc này một cách cởi mở và thực tế.",
-   "viec_ung_dung": "Tận dụng thời điểm này để tham gia trị liệu tâm lý, thực hành tự khám phá hoặc cải tạo, mở rộng không gian sống. Nếu có kế hoạch mua bất động sản để an cư, đây là giai đoạn đáng cân nhắc."
+   "viec_ung_dung": "Tận dụng thời điểm này để tham gia trị liệu tâm lý, thực hành tự khám phá hoặc cải tạo, mở rộng không gian sống."
   },
   "diem_vuong:doi_xung:mat_trang": {
-   "tieu_de": "Diêm Vương Tinh đối xứng Mặt Trăng",
-   "tom_tat": "Diêm Vương Tinh đối xứng Mặt Trăng có thể khơi lên những va chạm cảm xúc mạnh mẽ và xu hướng kiểm soát, chiếm hữu trong các mối quan hệ thân mật. Đồng thời, những khuôn mẫu tâm lý cũ từ quá khứ trỗi dậy để bạn nhận diện và chuyển hóa lành mạnh.",
+   "tieu_de": "Diêm Vương Tinh đối xung Mặt Trăng",
+   "tom_tat": "Diêm Vương Tinh đối xung Mặt Trăng có thể khơi lên những va chạm cảm xúc mạnh mẽ và xu hướng kiểm soát, chiếm hữu trong các mối quan hệ thân mật. Đồng thời, những khuôn mẫu tâm lý cũ từ quá khứ trỗi dậy để bạn nhận diện và chuyển hóa lành mạnh.",
    "diem_sang": "Sự trung thực tuyệt đối giúp bạn giải tỏa áp lực tích tụ và biến những năng lượng cảm xúc bị dồn nén thành động lực sống trưởng thành. Nhìn lại bên trong giúp bạn tháo gỡ các nút thắt lâu năm.",
-   "nen_de_y": "Tránh dùng cảm giác tội lỗi, ghen tuông hay nỗi sợ bị bỏ rơi để ràng buộc người thương, kể cả khi bạn nghĩ đó là vì yêu. Đừng để các ý nghĩ ám ảnh hoặc sự phóng chiếu lên phụ nữ làm mờ đi cái nhìn khách quan.",
+   "nen_de_y": "Tránh dùng cảm giác tội lỗi, ghen tuông hay nỗi sợ bị bỏ rơi để ràng buộc người thương, kể cả khi bạn nghĩ đó là vì yêu. Đừng để các ý nghĩ ám ảnh hoặc việc đổ nỗi đau cũ lên người khác làm mờ đi cái nhìn khách quan.",
    "viec_ung_dung": "Thiết lập thỏa thuận giao tiếp thẳng thắn, tôn trọng không gian tự do của nhau trong mọi quan hệ gần gũi. Khi thấy phản ứng cảm xúc vượt quá thực tế hiện tại, hãy dừng lại tìm gốc rễ bên trong hoặc trao đổi với chuyên gia tâm lý."
   },
   "diem_vuong:trung_hop:thuy_tinh": {
@@ -2684,8 +2684,8 @@
    "viec_ung_dung": "Đăng ký khóa học chuyên sâu, viết bài hoặc sản xuất nội dung về tâm lý, nghiên cứu khoa học hay các chủ đề khám phá bản chất sâu xa của sự vật. Tận dụng sự tập trung cao độ để hoàn thành một mục tiêu học tập cụ thể."
   },
   "diem_vuong:doi_xung:thuy_tinh": {
-   "tieu_de": "Diêm Vương Tinh đối xứng Thủy Tinh",
-   "tom_tat": "Diêm Vương Tinh đối xứng Thủy Tinh dễ làm giao tiếp căng nếu các bên ép nhau theo ý mình thay vì trao đổi. Làm việc trí óc cường độ cao cũng cần biết nghỉ để khỏi kiệt sức.",
+   "tieu_de": "Diêm Vương Tinh đối xung Thủy Tinh",
+   "tom_tat": "Diêm Vương Tinh đối xung Thủy Tinh dễ làm giao tiếp căng nếu các bên ép nhau theo ý mình thay vì trao đổi. Làm việc trí óc cường độ cao cũng cần biết nghỉ để khỏi kiệt sức.",
    "diem_sang": "Việc rà soát kỹ lập luận giúp bạn nhìn rõ điểm mạnh, điểm yếu trong tư duy và đủ bản lĩnh điều chỉnh khi cần thiết. Bạn có khả năng xử lý các công việc trí óc chuyên sâu rất hiệu quả nếu biết giữ nhịp độ.",
    "nen_de_y": "Tránh thái độ cực đoan, cố chấp hoặc giao du với những người luôn muốn áp đặt quan điểm lên bạn. Cẩn thận với thói quen suy nghĩ ám ảnh về một vấn đề đến mức mất ngủ, quá tải tinh thần.",
    "viec_ung_dung": "Kiểm kỹ lập luận của mình nhưng sẵn sàng đổi khi có dữ kiện mới. Chia nhỏ thời gian nghiên cứu sâu và xen giờ nghỉ đều đặn."
@@ -2719,8 +2719,8 @@
    "viec_ung_dung": "Mở lòng đón nhận sự sâu sắc trong tình cảm và cùng đối phương khám phá cách hai người tương tác. Dồn tâm huyết vào các dự án nghệ thuật, thiết kế hoặc sáng tạo để tạo dấu ấn lâu dài."
   },
   "diem_vuong:doi_xung:kim_tinh": {
-   "tieu_de": "Diêm Vương Tinh đối xứng Kim Tinh",
-   "tom_tat": "Diêm Vương Tinh đối xứng Kim Tinh tạo ra tác động mạnh mẽ lên các mối quan hệ tình cảm và sự gắn kết thân mật, khơi dậy những động lực vô thức sâu xa. Mọi mối quan hệ hiện có đều đứng trước quá trình chuyển hóa căn bản, có thể sâu sắc hơn nếu hai bên thực sự trung thực.",
+   "tieu_de": "Diêm Vương Tinh đối xung Kim Tinh",
+   "tom_tat": "Diêm Vương Tinh đối xung Kim Tinh tạo ra tác động mạnh mẽ lên các mối quan hệ tình cảm và sự gắn kết thân mật, khơi dậy những động lực vô thức sâu xa. Mọi mối quan hệ hiện có đều đứng trước quá trình chuyển hóa căn bản, có thể sâu sắc hơn nếu hai bên thực sự trung thực.",
    "diem_sang": "Khi cả hai sẵn sàng đối thoại thẳng thắn và tôn trọng tự do của nhau, cường độ cảm xúc mạnh mẽ có thể đưa mối quan hệ lên mức gắn kết viên mãn hơn nhiều.",
    "nen_de_y": "Tránh để sức hút ám ảnh dẫn bạn vào một mối quan hệ biết rõ là không tốt cho mình. Cảnh giác với các biểu hiện thao túng ngầm như ghen tuông, chiếm hữu, giữ khoảng cách trừng phạt hay tạo cảm giác tội lỗi.",
    "viec_ung_dung": "Lắng nghe lý trí song hành cùng cảm xúc khi bắt đầu một mối quan hệ mới. Trong tình yêu hiện tại, hãy cùng đối phương nhìn thẳng vào các vấn đề tồn đọng thay vì dùng chiến thuật gây áp lực ngầm."
@@ -2734,7 +2734,7 @@
   },
   "diem_vuong:luc_hop:hoa_tinh": {
    "tieu_de": "Diêm Vương lục hợp Hỏa Tinh: Tạo dựng bền bỉ và sức mạnh hợp tác",
-   "tom_tat": "Đây là cơ hội thuận lợi để bạn thực hiện những kế hoạch quy mô lớn với nguồn năng lượng ổn định và bền bỉ. Khi biết kết hợp cùng tập thể, bạn không riêng tạo ra thay đổi tích cực mà còn khẳng định rõ vai trò dẫn dắt của mình.",
+   "tom_tat": "Đây là cơ hội thuận lợi để bạn thực hiện những kế hoạch quy mô lớn với nguồn năng lượng ổn định và bền bỉ. Khi biết kết hợp cùng tập thể, bạn tạo ra thay đổi tích cực và khẳng định rõ vai trò dẫn dắt của mình.",
    "diem_sang": "Sức bền thể chất lẫn tinh thần đều ở mức cao, rất thích hợp cho các công việc cải tổ, tái cấu trúc hoặc rèn luyện cơ thể.",
    "nen_de_y": "Vì góc lục hợp mang tính mở ra cơ hội chứ không ép buộc, bạn có thể bỏ lỡ đà tiến triển nếu chần chừ hoặc ở mãi trong môi trường quá chật hẹp.",
    "viec_ung_dung": "Hãy chủ động khởi xướng việc sắp xếp lại quy trình làm việc, sửa sang không gian sống hoặc theo đuổi một lộ trình tập luyện nâng cao thể lực."
@@ -2754,8 +2754,8 @@
    "viec_ung_dung": "Hãy tận dụng đà này để tập luyện nâng cao thể lực, sửa sang không gian sống hoặc đẩy mạnh một dự án nghề nghiệp mang tính bước ngoặt."
   },
   "diem_vuong:doi_xung:hoa_tinh": {
-   "tieu_de": "Diêm Vương đối xứng Hỏa Tinh: Thấu hiểu bản năng cạnh tranh và hợp tác công bằng",
-   "tom_tat": "Giai đoạn này khuếch đại sức mạnh ý chí và những cọ xát cái tôi trong các mối quan hệ xung quanh bạn. Khi biết nhìn nhận thẳng thắn khát vọng thành công của mình và mời gọi người khác cùng đi cùng, bạn có thể chuyển hóa áp lực thành sự trưởng thành sâu sắc.",
+   "tieu_de": "Diêm Vương đối xung Hỏa Tinh: Thấu hiểu bản năng cạnh tranh và hợp tác công bằng",
+   "tom_tat": "Giai đoạn này khuếch đại sức mạnh ý chí và những cọ xát cái tôi trong các mối quan hệ xung quanh bạn. Khi biết nhìn nhận thẳng thắn khát vọng thành công của mình và mời người khác cùng làm, bạn có thể chuyển hóa áp lực thành sự trưởng thành sâu sắc.",
    "diem_sang": "Bạn có cơ hội rèn giũa bản lĩnh cá nhân, làm mới cách khẳng định mình và đạt được khối lượng công việc lớn khi biết hợp lực.",
    "nen_de_y": "Tránh kìm nén sự bực bội đến mức bùng phát bất ngờ, tránh áp đặt người khác, và tuyệt đối không dính líu đến các thỏa thuận thiếu minh bạch.",
    "viec_ung_dung": "Hãy đối thoại cởi mở về nhu cầu của bản thân, biến mục tiêu cá nhân thành dự án hợp tác và giữ thái độ thận trọng trước mọi rủi ro."
@@ -2789,7 +2789,7 @@
    "viec_ung_dung": "Hãy ứng dụng những gì bạn học về luật, triết học hay quản trị vào việc cải thiện quy trình làm việc hoặc hỗ trợ các hoạt động cộng đồng."
   },
   "diem_vuong:doi_xung:moc_tinh": {
-   "tieu_de": "Diêm Vương đối xứng Mộc Tinh: Rèn mình trước khi thay đổi thế giới",
+   "tieu_de": "Diêm Vương đối xung Mộc Tinh: Rèn mình trước khi thay đổi thế giới",
    "tom_tat": "Góc chiếu này thúc đẩy bạn theo đuổi sự xuất sắc và hiện thực hóa lý tưởng, nhưng đòi hỏi sự khiêm nhường trong cách ứng xử với người khác. Thay vì cố thuyết phục hay áp đặt xung quanh, hãy dùng giai đoạn này để làm mới chính mình.",
    "diem_sang": "Bạn có cơ hội sâu sắc để tái tạo tinh thần, hiểu rõ hơn vị trí của mình trong cuộc sống và học hỏi nhiều bài học quý từ các mối quan hệ.",
    "nen_de_y": "Tránh thái độ tự cao, thao túng người khác hoặc hành xử vượt ngoài khuôn khổ pháp luật, và nên hạn chế các tranh chấp kiện tụng nếu có thể.",
@@ -2824,7 +2824,7 @@
    "viec_ung_dung": "Hãy kiên nhẫn loại bỏ các quy trình dư thừa, thiết lập hệ thống làm việc hiệu quả hơn và đóng góp vào các cải tiến mang tính công bằng, bền vững."
   },
   "diem_vuong:doi_xung:tho_tinh": {
-   "tieu_de": "Diêm Vương đối xứng Thổ Tinh: Buông bỏ điều cũ và giữ trái tim rộng mở",
+   "tieu_de": "Diêm Vương đối xung Thổ Tinh: Buông bỏ điều cũ và giữ trái tim rộng mở",
    "tom_tat": "Hoàn cảnh thay đổi có thể khiến bạn phải buông bỏ một số giá trị, tài sản hoặc thói quen quen thuộc để chuẩn bị cho một hướng đi mới. Dù thành quả bề nổi chưa lộ diện ngay, bạn đang âm thầm đặt nền móng cho giai đoạn phát triển tiếp theo.",
    "diem_sang": "Bạn rèn luyện được tính kỷ luật cao, học cách trân trọng những gì thực sự có ích và xây dựng nội lực vững vàng cho tương lai.",
    "nen_de_y": "Tránh nhầm lẫn giữa sự thực tế cứng rắn và việc đóng kín cảm xúc; giữ lòng nhân ái sẽ giúp bạn không trở nên khô khan sau thử thách.",
@@ -2859,7 +2859,7 @@
    "viec_ung_dung": "Hãy mạnh dạn tham gia những lĩnh vực mới mẻ, kết nối với các cộng đồng sáng tạo và triển khai kế hoạch đổi mới đã ấp ủ từ lâu."
   },
   "diem_vuong:doi_xung:thien_vuong": {
-   "tieu_de": "Diêm Vương đối xứng Thiên Vương: Đón nhận đổi thay và chủ động làm mới",
+   "tieu_de": "Diêm Vương đối xung Thiên Vương: Đón nhận đổi thay và chủ động làm mới",
    "tom_tat": "Góc chiếu mang tính thế hệ này báo hiệu những thay đổi lớn trong bối cảnh sống và các mối quan hệ, phá vỡ những thói quen đã trở nên đơn điệu. Thái độ linh hoạt và sẵn sàng chủ động đổi mới sẽ giúp bạn làm chủ tiến trình chuyển mình này.",
    "diem_sang": "Khi xem đây là cơ hội tái thiết sáng tạo, bạn có thể giải phóng mình khỏi sự trì trệ và khởi đầu những hướng đi đầy hứng khởi.",
    "nen_de_y": "Càng bám víu vào mong muốn mọi thứ giữ nguyên như cũ hay tiếc nuối quá khứ, bạn càng dễ cảm thấy mệt mỏi và bị động.",
@@ -2887,10 +2887,10 @@
    "viec_ung_dung": "Hãy cởi mở đón nhận những khía cạnh cảm xúc trước đây từng giấu kín, và nuôi dưỡng tâm trí qua việc đọc, nghiên cứu hoặc chiêm nghiệm sâu sắc."
   },
   "diem_vuong:doi_xung:hai_vuong": {
-   "tieu_de": "Diêm Vương đối xứng Hải Vương: Chu kỳ thiên văn hiếm gặp vượt ngoài đời người",
-   "tom_tat": "Góc đối xứng giữa Diêm Vương quá cảnh và Hải Vương bản mệnh là một chu kỳ thiên văn cực kỳ dài, không diễn ra trong đời sống của các thế hệ đương đại. Nó mang ý nghĩa tham chiếu về mặt lịch sử và chuyển dịch ý thức tập thể qua hàng thế kỷ.",
+   "tieu_de": "Diêm Vương đối xung Hải Vương: Chu kỳ thiên văn hiếm gặp vượt ngoài đời người",
+   "tom_tat": "Góc này gần như không gặp trong một đời người, vì cả hai hành tinh đi rất chậm. Nó nói về sự đổi thay của nhiều thế hệ nhiều hơn chuyện riêng của bạn.",
    "diem_sang": "Giúp bạn có cái nhìn rộng mở về nhịp điệu chậm rãi của các hành tinh vòng ngoài và đặt đời sống cá nhân trong dòng chảy dài của lịch sử.",
-   "nen_de_y": "Không cần lo lắng hay tìm kiếm tác động cá nhân trực tiếp từ góc chiếu này, vì quỹ đạo thiên văn khiến nó hiếm khi xảy ra trong một đời người thông thường.",
+   "nen_de_y": "Không cần chờ đợi hay lo lắng về một biến cố riêng từ góc này.",
    "viec_ung_dung": "Hãy xem đây là một cột mốc kiến thức thiên văn thú vị, và tập trung theo dõi các góc chiếu đang thực sự hoạt động trên bản đồ sao của bạn."
   },
   "diem_vuong:trung_hop:diem_vuong": {
@@ -2909,28 +2909,28 @@
   },
   "diem_vuong:vuong_goc:diem_vuong": {
    "tieu_de": "Diêm Vương vuông góc Diêm Vương",
-   "tom_tat": "Chu kỳ này thường xuất hiện từ cuối tuổi bốn mươi trở đi, đánh dấu một đợt tái tạo sâu rộng bằng cách bóc tách những yếu tố cũ kỹ không còn phù hợp. Quá trình thay đổi có thể không dễ chịu ngay lập tức, nhưng lại mở đường cho một nền tảng sống mới mẻ và lành mạnh hơn.",
+   "tom_tat": "Chu kỳ này tới vào quãng 36–50 tuổi, sớm hay muộn tuỳ năm sinh, và thường kéo dài một, hai năm. Những thứ cũ không còn hợp với bạn lộ ra rõ hơn; bỏ bớt chúng lúc đầu không dễ chịu, nhưng nhường chỗ cho một nếp sống mới.",
    "diem_sang": "Nếu bạn sẵn sàng buông bỏ những thói quen hay cấu trúc đã hết giá trị, nguồn năng lượng tái sinh của giai đoạn này sẽ tạo ra bước chuyển mình rất tích cực cho cả sự nghiệp lẫn đời sống cá nhân.",
-   "nen_de_y": "Càng bám víu cứng nhắc vào quá khứ, bạn càng dễ cảm thấy áp lực nặng nề hoặc vướng vào tranh chấp quyền lực. Cũng nên thận trọng với các thực hành huyền bí khó kiểm soát khi nội tâm đang biến động mạnh.",
+   "nen_de_y": "Càng bám víu cứng nhắc vào quá khứ, bạn càng dễ cảm thấy áp lực nặng nề hoặc vướng vào tranh chấp quyền lực.",
    "viec_ung_dung": "Hãy soi chiếu vào bên trong để nhận diện những vấn đề tồn đọng từ trước thay vì chỉ đổ lỗi cho hoàn cảnh. Chủ động rà soát các mối quan hệ và công việc đã cạn kiệt sức sống để khép lại nhẹ nhàng."
   },
   "diem_vuong:tam_hop:diem_vuong": {
    "tieu_de": "Diêm Vương tam hợp Diêm Vương",
-   "tom_tat": "Đây là một chu kỳ rất hiếm gặp, thường chỉ diễn ra khi con người bước vào độ tuổi tám mươi hoặc chín mươi. Theo tinh thần chiêm tinh truyền thống, tác động của nó được dự đoán mang sắc thái êm dịu và chín muồi tương tự góc lục hợp Diêm Vương.",
+   "tom_tat": "Góc này tới vào quãng 50–60 tuổi, tuỳ năm sinh. Nhịp của nó êm: những thay đổi lớn của các năm trước bắt đầu vào nếp, và bạn hiểu lại chặng đường đã qua với lòng rộng rãi hơn.",
    "diem_sang": "Chu kỳ này tượng trưng cho độ lắng sâu của trí tuệ, sự bình an trước dòng chảy thời gian và khả năng nhìn nhận đời sống với cái nhìn bao dung, toàn diện.",
-   "nen_de_y": "Vì hiếm có dữ liệu quan sát thực tế ở quy mô lớn, bạn không nên diễn giải góc chiếu này một cách cứng nhắc hay áp đặt kỳ vọng quá lớn từ bên ngoài.",
+   "nen_de_y": "Mọi thứ êm nên dễ để yên cả những việc còn dang dở. Chuyện nào bạn vẫn né thì lúc này gỡ sẽ nhẹ hơn là để thêm vài năm.",
    "viec_ung_dung": "Tận hưởng sự tĩnh tại của giai đoạn chín muồi bằng cách chia sẻ kinh nghiệm sống, ghi chép hồi ức hoặc truyền lại giá trị tinh thần cho thế hệ sau."
   },
   "diem_vuong:doi_xung:diem_vuong": {
    "tieu_de": "Diêm Vương đối xung Diêm Vương",
-   "tom_tat": "Góc đối xung này diễn ra ở mốc thời gian vượt quá tuổi thọ thông thường của con người do quỹ đạo rất dài của Diêm Vương. Vì vậy, đây chủ yếu là một điểm tham chiếu mang tính lý thuyết và thế hệ hơn là một chu kỳ cá nhân thường gặp.",
+   "tom_tat": "Góc này chỉ gặp ở quãng 83–89 tuổi, vì Diêm Vương đi rất chậm. Nó giống một mốc nhìn lại cả một thời hơn là một biến cố của riêng bạn.",
    "diem_sang": "Góc chiếu này nhắc ta nhớ về nhịp điệu vĩ mô của thời gian, giúp đặt câu chuyện cá nhân vào bức tranh rộng lớn hơn của nhiều thế hệ nối tiếp nhau.",
-   "nen_de_y": "Không cần lo lắng hay tìm kiếm tác động cá nhân trực tiếp từ một chu kỳ vốn nằm ngoài khung tuổi thọ trung bình của đời người.",
-   "viec_ung_dung": "Hãy tập trung năng lượng vào những chu kỳ hiện hữu như góc lục hợp hay góc vuông của Diêm Vương, nơi bạn thực sự có thể trải nghiệm và chuyển hóa trong hiện tại."
+   "nen_de_y": "Góc hiếm không có nghĩa là chuyện đáng lo. Cứ giữ nhịp sinh hoạt bạn thấy dễ chịu.",
+   "viec_ung_dung": "Kể cho người trong nhà nghe một chuyện thời bạn còn trẻ, hoặc ghi sau một tấm ảnh cũ: ai, ở đâu, năm nào."
   },
   "diem_vuong:trung_hop:mc": {
    "tieu_de": "Diêm Vương trùng hợp Thiên Đỉnh (MC)",
-   "tom_tat": "Đây là một chu kỳ trọng đại kéo dài tới hai năm, tác động sâu sắc đến hướng đi cuộc đời, sự nghiệp và những thành tựu cốt lõi của bạn. Bạn có thể đứng trước thời điểm rà soát nghiêm túc xem mình đang đi đâu, làm gì và cách thức thực hiện có thực sự chính trực hay không.",
+   "tom_tat": "Đây là một chu kỳ trọng đại kéo dài tới hai năm, chạm tới hướng đi cuộc đời, sự nghiệp và những thành tựu cốt lõi của bạn. Bạn có thể đứng trước thời điểm rà soát nghiêm túc xem mình đang đi đâu, làm gì và cách thức thực hiện có thực sự chính trực hay không.",
    "diem_sang": "Nếu bạn đã đi đúng tiếng gọi đích thực của mình, giai đoạn này mang lại lực đẩy mạnh mẽ giúp sự nghiệp tiến nhanh và đạt tầm ảnh hưởng rõ rệt.",
    "nen_de_y": "Tránh mọi đường tắt hay hành xử thiếu minh bạch, vì Diêm Vương đòi hỏi thành công phải được xây dựng đúng cách. Đồng thời, đừng đẩy tham vọng quá gắt khiến cấp trên hoặc người có thẩm quyền sinh tâm lý đối kháng.",
    "viec_ung_dung": "Tự hỏi thẳng thắn xem công việc hiện tại có còn phù hợp với điều bạn coi trọng nhất và việc đời cá nhân không. Sẵn sàng buông bỏ những vai trò hoặc mối liên hệ cũ đã hết duyên để mở lối cho chặng đường mới."
@@ -2951,7 +2951,7 @@
   },
   "diem_vuong:tam_hop:mc": {
    "tieu_de": "Diêm Vương tam hợp Thiên Đỉnh (MC)",
-   "tom_tat": "Những chuyển biến tuần tự trong giai đoạn này giúp bạn hiểu kỹ hơn các động lực bên trong lẫn bên ngoài đang định hướng cuộc đời mình. Sức ảnh hưởng cá nhân và cảm giác về việc đời nghề nghiệp của bạn cũng trở nên rõ nét hơn.",
+   "tom_tat": "Những chuyển biến tuần tự trong giai đoạn này giúp bạn hiểu kỹ hơn các động lực bên trong lẫn bên ngoài đang định hướng cuộc đời mình. Sức ảnh hưởng cá nhân và cảm giác về mục đích công việc của bạn cũng trở nên rõ nét hơn.",
    "diem_sang": "Bạn có khả năng nhìn thấu bản chất vấn đề vượt qua vẻ bề ngoài và truyền cảm hứng cho người khác bằng sự điềm tĩnh, chiều sâu đạo đức cũng như tầm nhìn dài hạn.",
    "nen_de_y": "Hãy sử dụng quyền lực hoặc sức ảnh hưởng vì lợi ích chung thay vì mục đích cá nhân hẹp hòi. Đừng mặc định rằng ai cũng hiểu ngay tầm nhìn của bạn mà bỏ qua việc giải thích rõ ràng.",
    "viec_ung_dung": "Dành thời gian truyền đạt chi tiết ý tưởng công việc tới đồng đội để tạo sự đồng thuận. Bạn cũng có thể tìm đến tham vấn tâm lý hoặc các phương pháp phát triển nội tâm để hiểu mình sâu hơn."
@@ -3097,7 +3097,7 @@
    "viec_ung_dung": "Dành thời gian đọc, học, rà soát kế hoạch hiện tại hoặc khởi đầu một chuyến đi công tác hay thư giãn."
   },
   "mat_troi:doi_xung:thuy_tinh": {
-   "tieu_de": "Mặt Trời đối xứng Thủy Tinh",
+   "tieu_de": "Mặt Trời đối xung Thủy Tinh",
    "tom_tat": "Các cuộc đối thoại và trao đổi diễn ra liên tục, đóng vai trò như tấm gương vị thế của bạn trong mắt người khác. Sự khách quan và khả năng lắng nghe sẽ quyết định đây là ngày học hỏi sâu sắc hay ngày tranh cãi mệt mỏi.",
    "diem_sang": "Bạn có cơ hội nhìn rõ kết quả từ các lựa chọn trước đây và thu nhận thông tin giá trị khi lắng nghe người khác.",
    "nen_de_y": "Tránh khăng khăng giữ góc nhìn riêng hoặc tự làm mình căng thẳng vì ôm quá nhiều việc đi lại và trao đổi.",
@@ -3132,7 +3132,7 @@
    "viec_ung_dung": "Dành thời gian đi chơi cùng bạn bè, hâm nóng tình cảm với người thương, hoặc mua sắm những món đồ bền đẹp, có giá trị lâu dài."
   },
   "mat_troi:doi_xung:kim_tinh": {
-   "tieu_de": "Mặt Trời đối xứng Kim Tinh",
+   "tieu_de": "Mặt Trời đối xung Kim Tinh",
    "tom_tat": "Mọi mối quan hệ đều trở thành tâm điểm, giúp bạn nhìn thấy chính mình rõ hơn qua cách tương tác với người khác. Dù thường mang cảm giác ấm áp, nhịp này cũng có thể đưa những căng thẳng ẩn giấu ra ánh sáng để bạn xử lý thẳng thắn.",
    "diem_sang": "Bạn cảm nhận sâu sắc sự gắn bó và nhu cầu đi cùng với người thân yêu, đồng thời học được nhiều điều về cách mình yêu và kết nối.",
    "nen_de_y": "Tránh cố tự xoay xở một mình hoặc né tránh những vấn đề tồn đọng trong mối quan hệ vốn cần được nói chuyện rõ ràng.",
@@ -3167,7 +3167,7 @@
    "viec_ung_dung": "Dành thời gian vận động thể chất, tự rà soát tiến độ các mục tiêu riêng và củng cố những việc cốt lõi nhất."
   },
   "mat_troi:doi_xung:hoa_tinh": {
-   "tieu_de": "Mặt Trời đối xứng Hỏa Tinh",
+   "tieu_de": "Mặt Trời đối xung Hỏa Tinh",
    "tom_tat": "Nhiều hoạt động và dự án bước vào giai đoạn cao trào, cho thấy rõ mức độ chuẩn bị và sự khéo léo của bạn từ trước đến nay. Các cuộc đối thoại thẳng thắn sẽ giúp bạn tinh chỉnh lập trường và nhìn rõ những điều cái tôi đang gắn chặt vào.",
    "diem_sang": "Cơn bực bội hay va chạm hôm nay lại là manh mối quý giúp bạn tăng cường tự nhận thức và tìm ra giải pháp thỏa hiệp thực tế.",
    "nen_de_y": "Tránh hành xử bốc đồng theo cái tôi vô thức hoặc kìm nén cơn giận vào trong, dễ gây căng thẳng trong gia đình và quan hệ thân thiết.",
@@ -3202,7 +3202,7 @@
    "viec_ung_dung": "Rà soát lại cuộc sống theo bức tranh tổng thể, thử một trải nghiệm mới, đi xa hoặc đọc sâu về triết học, tư tưởng lớn."
   },
   "mat_troi:doi_xung:moc_tinh": {
-   "tieu_de": "Mặt Trời đối xứng Mộc Tinh",
+   "tieu_de": "Mặt Trời đối xung Mộc Tinh",
    "tom_tat": "Tâm trạng phấn khởi và tự tin giúp bạn dám thử những điều mới mẻ, đồng thời đưa nhiều kế hoạch đến giai đoạn chín muồi. Điều cốt lõi để giữ mọi thứ tốt đẹp là tránh đi quá giới hạn trong chi tiêu, lời hứa và cách thể hiện quan điểm.",
    "diem_sang": "Sự tự tin tăng cao giúp bạn vượt qua sự rụt rè thường ngày và nhận được sự tôn trọng từ những người xung quanh.",
    "nen_de_y": "Tránh tiêu xài phung phí, nhận lời vượt quá khả năng, hoặc giảng giải, vượt ranh giới khiến cấp trên và người khác khó chịu.",
@@ -3237,7 +3237,7 @@
    "viec_ung_dung": "Lập kế hoạch tổng thể cho công việc, rèn một kỹ năng đòi hỏi sự tập trung và rà soát những chỗ đang gây lãng phí nguồn lực."
   },
   "mat_troi:doi_xung:tho_tinh": {
-   "tieu_de": "Mặt Trời đối xứng Thổ Tinh",
+   "tieu_de": "Mặt Trời đối xung Thổ Tinh",
    "tom_tat": "Bạn nhận thức rõ hơn về những giới hạn từ hoàn cảnh và các mối quan hệ, đòi hỏi sự điềm tĩnh để không bị cảm giác xa cách lấn át. Bài toán trọng tâm hôm nay là cân bằng hài hòa giữa nhu cầu thể hiện bản thân và nghĩa vụ với người khác.",
    "diem_sang": "Sự trung thực trong việc chia sẻ nhu cầu cá nhân và tập trung vào công việc độc lập giúp bạn giữ vững sự cân bằng nội tâm.",
    "nen_de_y": "Tránh để cảm giác cô đơn kéo bạn vào sự thụ động, hoặc cực đoan nghiêng hẳn về bổn phận hay chỉ làm theo ý mình.",
@@ -4133,7 +4133,7 @@
    "viec_ung_dung": "Dành thời gian đọc sách văn chương, nghe nhạc, sáng tạo nghệ thuật hoặc trò chuyện nhẹ nhàng, lắng nghe và chia sẻ chân thành với người cần được an ủi."
   },
   "thuy_tinh:doi_xung:hai_vuong": {
-   "tieu_de": "Thủy Tinh đối xứng Hải Vương",
+   "tieu_de": "Thủy Tinh đối xung Hải Vương",
    "tom_tat": "Vận hành này dễ tạo cảm giác mơ hồ trong suy nghĩ do bạn tiếp nhận quá nhiều tín hiệu tinh tế cùng lúc. Đây là lúc cần chậm lại trong giao tiếp và tránh đưa ra cam kết dài hạn khi thông tin chưa thật sự rõ ràng.",
    "diem_sang": "Độ nhạy cảm tăng cao có thể mở ra những cảm nhận sâu sắc về đời sống nội tâm và tầng ý nghĩa ẩn sau bề mặt sự việc.",
    "nen_de_y": "Dễ hiểu lầm, sai sót khi tính toán hoặc tin nhầm lời hứa thiếu căn cứ. Đầu óc cũng dễ mệt hơn nếu bạn tự đặt mình dưới áp lực lớn.",
@@ -4168,7 +4168,7 @@
    "viec_ung_dung": "Dành thời gian yên tĩnh một mình để suy ngẫm, đọc sách sâu sắc, trò chuyện với người có chiều sâu tư duy hoặc tham gia một buổi tham vấn nếu đang cần gỡ rối."
   },
   "thuy_tinh:doi_xung:diem_vuong": {
-   "tieu_de": "Thủy Tinh đối xứng Diêm Vương",
+   "tieu_de": "Thủy Tinh đối xung Diêm Vương",
    "tom_tat": "Vận hành này thúc đẩy việc đi đến tận cùng một vấn đề trong mối quan hệ hoặc công việc, nhưng cũng dễ kéo theo cuộc đấu trí căng thẳng. Giữ sự tỉnh táo trước những lời thuyết phục mạnh mẽ là điều cốt yếu quan trọng hôm nay.",
    "diem_sang": "Rất phù hợp để nghiên cứu chuyên sâu, giải bài toán khó hoặc trò chuyện với chuyên gia tư vấn nhằm chạm tới những góc khuất trong tâm lý.",
    "nen_de_y": "Dễ xảy ra giằng co ngầm về quan điểm, cố ép nhau chấp nhận một sự thật khó nghe, hoặc bị cuốn vào một suy nghĩ ám ảnh không cần thiết.",
@@ -4203,7 +4203,7 @@
    "viec_ung_dung": "Lập kế hoạch nghề nghiệp chi tiết, trao đổi về những chủ đề trước đây còn ngại mở lời, hoặc tiến hành đàm phán công việc theo hướng hài hòa lợi ích đôi bên."
   },
   "thuy_tinh:doi_xung:mc": {
-   "tieu_de": "Thủy Tinh đối xứng Thiên Đỉnh (MC)",
+   "tieu_de": "Thủy Tinh đối xung Thiên Đỉnh (MC)",
    "tom_tat": "Vận hành này hướng tâm trí về đời sống cá nhân, gia đình và những mong muốn sâu kín thay vì chỉ chạy theo kỳ vọng bên ngoài. Đây là lúc tốt để sắp xếp việc nhà và lắng nghe xem bạn thực sự muốn gì.",
    "diem_sang": "Rất thuận lợi để tổ chức lại việc gia đình, thanh toán hóa đơn, lên lịch sinh hoạt, hoặc tìm hiểu các vấn đề liên quan đến nhà ở và bất động sản.",
    "nen_de_y": "Tư duy dễ mang tính chủ quan cao nên chưa thật phù hợp cho các cuộc thương lượng căng thẳng đòi hỏi sự tách biệt cảm xúc.",
@@ -4238,7 +4238,7 @@
    "viec_ung_dung": "Tham dự một buổi học hoặc họp quan trọng, chia sẻ ý tưởng một cách cởi mở, lắng nghe góc nhìn mới và hoàn tất các email, thư từ cần gửi."
   },
   "thuy_tinh:doi_xung:asc": {
-   "tieu_de": "Thủy Tinh đối xứng Cung Mọc (Ascendant)",
+   "tieu_de": "Thủy Tinh đối xung Cung Mọc (Ascendant)",
    "tom_tat": "Bạn có xu hướng tìm kiếm sự kích thích trí tuệ qua đối thoại, trao đổi quan điểm hoặc tham khảo ý kiến chuyên gia. Đây là dịp tốt để làm rõ những điều còn bỏ ngỏ với bạn đời hoặc đối tác thân thiết.",
    "diem_sang": "Rất phù hợp để tư vấn luật sư, bác sĩ, chuyên gia tâm lý, đàm phán hợp đồng và nói ra những điều bạn đã muốn chia sẻ bấy lâu.",
    "nen_de_y": "Những cuộc tranh luận vui vẻ rất thú vị nhưng cần giữ chừng mực để không biến thành lời qua tiếng lại gay gắt.",
@@ -4273,7 +4273,7 @@
    "viec_ung_dung": "Gặp gỡ bạn bè, dành thời gian thư thái bên người thương hoặc thực hiện một dự án thủ công, nghệ thuật bạn yêu thích."
   },
   "kim_tinh:doi_xung:mat_troi": {
-   "tieu_de": "Kim Tinh đối xứng Mặt Trời: Sức hút tình cảm và bài học tiết chế",
+   "tieu_de": "Kim Tinh đối xung Mặt Trời: Sức hút tình cảm và bài học tiết chế",
    "tom_tat": "Ngày hôm nay mang lại nhiều khoảnh khắc dễ chịu trong giao tiếp và tình cảm, nhưng cũng dễ khiến bạn buông lỏng kỷ luật. Giữ sự tỉnh táo trong chi tiêu, ăn uống và các cam kết mới sẽ giúp bạn tận hưởng trọn vẹn hơn.",
    "diem_sang": "Sức hút cá nhân, tình bạn và cảm hứng lãng mạn đều tăng cao, rất thích hợp để nghỉ ngơi nếu bạn không bị ràng buộc bởi việc gấp.",
    "nen_de_y": "Tránh ăn uống quá đà, tránh vội vàng cam kết với mối quan hệ mới quen và đừng kỳ vọng sự tập trung cao độ cho công việc nặng.",
@@ -4308,7 +4308,7 @@
    "viec_ung_dung": "Tổ chức một buổi tụ họp nhỏ ấm cúng tại nhà, trang trí lại góc sống yêu thích hoặc trình bày ý tưởng trước nhóm đối tác."
   },
   "kim_tinh:doi_xung:mat_trang": {
-   "tieu_de": "Kim Tinh đối xứng Mặt Trăng: Tình cảm dạt dào và sự tỉnh táo cần thiết",
+   "tieu_de": "Kim Tinh đối xung Mặt Trăng: Tình cảm dạt dào và sự tỉnh táo cần thiết",
    "tom_tat": "Nhu cầu yêu thương, chăm sóc và được gần gũi tăng cao, mang lại nhiều khoảnh khắc ấm áp với người thân. Tuy nhiên, cảm xúc dâng trào dễ làm giảm sự khách quan nên bạn cần giữ chút điềm tĩnh khi bàn chuyện quan trọng.",
    "diem_sang": "Tình cảm ấm áp, giàu tính che chở và các mối quan hệ với phụ nữ trở nên đặc biệt ý nghĩa khi mọi thứ vốn đang êm đẹp.",
    "nen_de_y": "Tránh vội vàng cam kết với mối quan hệ mới quen và đừng cố tranh luận lý trí về mâu thuẫn cũ khi cảm xúc hai bên đang quá nhạy cảm.",
@@ -4371,7 +4371,7 @@
    "viec_ung_dung": "Dành thời gian nghỉ ngơi, ghé thăm một khu vườn, triển lãm hay buổi hòa nhạc, hoặc nuôi dưỡng một dự án sáng tạo bạn yêu thích."
   },
   "kim_tinh:doi_xung:kim_tinh": {
-   "tieu_de": "Kim Tinh đối xứng Kim Tinh: Nghỉ ngơi vừa phải và giữ vững lập trường",
+   "tieu_de": "Kim Tinh đối xung Kim Tinh: Nghỉ ngơi vừa phải và giữ vững lập trường",
    "tom_tat": "Góc chiếu này mang đến tâm trạng thoải mái, dễ chịu và thiên về hưởng thụ, rất hợp để nghỉ ngơi nếu không có việc gấp. Tuy nhiên, bạn cần tránh chi tiêu bốc đồng và hạn chế tham gia các cuộc thương lượng khó.",
    "diem_sang": "Bạn cảm thấy nhẹ nhõm với chính mình, các mối quan hệ nhìn chung êm đềm và nhu cầu thư giãn được đáp ứng trọn vẹn.",
    "nen_de_y": "Đừng mua sắm những món đắt tiền theo cảm hứng nhất thời và tránh nhượng bộ trong các cuộc đàm phán quan trọng để không chịu thiệt.",
@@ -4581,7 +4581,7 @@
    "viec_ung_dung": "Bày tỏ tình cảm chân thành với người thương hoặc dành thời gian cho một tác phẩm nghệ thuật, viết lách, âm nhạc. Đón nhận những khám phá về nội tâm mình với sự cởi mở."
   },
   "kim_tinh:doi_xung:diem_vuong": {
-   "tieu_de": "Kim Tinh đối xứng Diêm Vương Tinh: Tỉnh táo trước sức hút và xung đột ngầm",
+   "tieu_de": "Kim Tinh đối xung Diêm Vương Tinh: Tỉnh táo trước sức hút và xung đột ngầm",
    "tom_tat": "Vận hạn này làm tăng cường độ cảm xúc trong đời sống tình cảm, khiến bạn khao khát những trải nghiệm vượt khỏi khuôn khổ thường ngày. Tuy nhiên, sự tỉnh táo là điều cần thiết để tránh hành xử bốc đồng hoặc vướng vào giằng co quyền lực.",
    "diem_sang": "Nguồn năng lượng mạnh mẽ này có thể thúc đẩy những thay đổi mang tính xây dựng trong tình yêu nếu bạn nhận diện rõ gốc rễ cảm xúc. Nói ra các căng thẳng âm ỉ một cách ôn hòa sẽ giúp mối quan hệ thông thoáng hơn.",
    "nen_de_y": "Cẩn trọng với những quyết định thiếu cân nhắc trong tình cảm hoặc sức hút khó cưỡng với người không thực sự phù hợp. Tránh để sự ghen tuông, mặc cảm hay các chiêu thức thao túng tinh vi làm tổn thương nhau.",
@@ -4616,7 +4616,7 @@
    "viec_ung_dung": "Trang trí lại góc làm việc hoặc nhà cửa, thực hiện ý tưởng sáng tạo đang ấp ủ. Chủ động trò chuyện để tháo gỡ những hiểu lầm gần đây bằng tinh thần xây dựng."
   },
   "kim_tinh:doi_xung:mc": {
-   "tieu_de": "Kim Tinh đối xứng Thiên Đỉnh (MC): An yên bên mái ấm và người thân cận",
+   "tieu_de": "Kim Tinh đối xung Thiên Đỉnh (MC): An yên bên mái ấm và người thân cận",
    "tom_tat": "Vận hạn này hướng năng lượng của bạn vào không gian riêng tư, mang lại niềm vui lớn nhất khi ở nhà bên những người thân thiết. Đây là dịp tuyệt vời để nghỉ ngơi, tiếp đón bạn bè thân tình và tận hưởng sự đủ đầy giản dị.",
    "diem_sang": "Bạn có khả năng đặc biệt trong việc biến ngôi nhà thành nơi ấm cúng, khiến mọi người cảm thấy thoải mái và vui vẻ. Tâm trạng hài lòng, dễ chịu giúp bạn trân trọng những điều bình dị quanh mình.",
    "nen_de_y": "Cảm giác thư thái dễ đi kèm sự lười biếng nếu bạn đang có công việc gấp cần hoàn thành. Nên chừng mực với đồ ăn ngọt hoặc nhiều dầu mỡ kẻo sau đó thấy nặng nề.",
@@ -4651,7 +4651,7 @@
    "viec_ung_dung": "Tổ chức hoặc tham dự một buổi tiệc nhỏ, dành thời gian vui chơi cùng gia đình, hoặc mua sắm vài món đồ tinh tế để làm đẹp nhà cửa."
   },
   "kim_tinh:doi_xung:asc": {
-   "tieu_de": "Kim Tinh đối xứng Điểm Mọc (ASC): Hài hòa trong quan hệ một-một và đi cùng",
+   "tieu_de": "Kim Tinh đối xung Điểm Mọc (ASC): Hài hòa trong quan hệ một-một và đi cùng",
    "tom_tat": "Vận hạn này đặc biệt thuận lợi cho hôn nhân, tình yêu và mọi mối quan hệ hợp tác một-một. Cả hai phía đều hướng về sự hòa giải và gắn kết, khiến ngày hôm nay trọn vẹn nhất khi được chia sẻ cùng người khác.",
    "diem_sang": "Những vướng mắc trong tình cảm dễ được tháo gỡ êm đẹp vì không ai muốn tranh cãi. Ngay cả những đối tác thường ngày khó tính cũng trở nên dễ làm việc hơn, và bạn dễ thu hút những người tốt cho mình.",
    "nen_de_y": "Tâm trạng quá ôn hòa không phù hợp cho các cuộc tranh luận gay gắt hay cần bảo vệ lập trường cứng rắn. Tránh ở một mình vì nhu cầu đi cùng hôm nay rất rõ rệt.",
@@ -4686,7 +4686,7 @@
    "viec_ung_dung": "Đẩy nhanh các dự án đã khởi động, tham gia vận động thể chất và chủ động xử lý những quyết định quan trọng."
   },
   "hoa_tinh:doi_xung:mat_troi": {
-   "tieu_de": "Hỏa Tinh đối xứng Mặt Trời: Cao trào kết quả và bài học hợp tác",
+   "tieu_de": "Hỏa Tinh đối xung Mặt Trời: Cao trào kết quả và bài học hợp tác",
    "tom_tat": "Góc chiếu này mang đến bước ngoặt rõ rệt, phản chiếu trực tiếp cách bạn đã hành động và phối hợp với người khác trong thời gian qua. Nó có thể là đỉnh cao thành quả hoặc là dịp soi chiếu những căng thẳng trong quan hệ một-một.",
    "diem_sang": "Nếu bạn đã chuẩn bị tốt và vượt qua các thử thách trước đó, đây là lúc gặt hái thành tựu rõ nét từ nỗ lực của mình.",
    "nen_de_y": "Sự đối đầu gay gắt trong quan hệ thân thiết hoặc cảm giác bực bội âm ỉ dễ bùng lên nếu trước đó bạn thiếu chủ động hay bỏ quên sự đồng thuận.",
@@ -4721,7 +4721,7 @@
    "viec_ung_dung": "Chủ động bày tỏ tình cảm chân thành, theo đuổi những trải nghiệm giàu ý nghĩa và tin vào nhịp điệu tự nhiên của mình."
   },
   "hoa_tinh:doi_xung:mat_trang": {
-   "tieu_de": "Hỏa Tinh đối xứng Mặt Trăng: Tấm gương soi chiếu cảm xúc trong quan hệ",
+   "tieu_de": "Hỏa Tinh đối xung Mặt Trăng: Tấm gương soi chiếu cảm xúc trong quan hệ",
    "tom_tat": "Các mối quan hệ gắn bó về cảm xúc có thể trải qua những khoảnh khắc căng thẳng hoặc cao trào để bộc lộ rõ điểm mạnh lẫn nút thắt. Những phản ứng khó chịu từ người khác đôi khi lại phản chiếu chính điều đang ẩn sâu bên trong bạn.",
    "diem_sang": "Qua những va chạm thẳng thắn, bạn hiểu rõ hơn nhu cầu thật sự của bản thân và vị trí vững chắc của mối quan hệ.",
    "nen_de_y": "Xu hướng phóng chiếu cảm xúc khiến bạn dễ đổ lỗi cho đối phương thay vì nhận ra thói quen phòng vệ cũ của chính mình.",
@@ -4756,7 +4756,7 @@
    "viec_ung_dung": "Tận dụng để học hỏi kiến thức mới, viết kế hoạch, đàm phán hoặc di chuyển bằng các hình thức có vận động nhẹ."
   },
   "hoa_tinh:doi_xung:thuy_tinh": {
-   "tieu_de": "Hỏa Tinh đối xứng Thủy Tinh: Tách cái tôi khỏi quan điểm và giữ kỷ luật",
+   "tieu_de": "Hỏa Tinh đối xung Thủy Tinh: Tách cái tôi khỏi quan điểm và giữ kỷ luật",
    "tom_tat": "Tranh cãi rất dễ nảy sinh vì cả bạn lẫn người đối diện đều có xu hướng giữ chặt lập trường không nhượng bộ. Ngược lại, nếu làm việc trí óc độc lập với sự kỷ luật, bạn có thể đạt hiệu suất rất cao.",
    "diem_sang": "Nguồn năng lượng trí tuệ mạnh mẽ giúp bạn xử lý nhanh công việc cá nhân và bảo vệ lập trường khi có vấn đề thật sự.",
    "nen_de_y": "Cố gắng giải quyết mâu thuẫn lúc này dễ đi vào ngõ cụt, đồng thời sự vội vàng khi lái xe có thể gây rắc rối không đáng có.",
@@ -4791,7 +4791,7 @@
    "viec_ung_dung": "Bắt tay thực hiện các tác phẩm nghệ thuật đang ấp ủ và dành thời gian chất lượng cho người bạn yêu thương."
   },
   "hoa_tinh:doi_xung:kim_tinh": {
-   "tieu_de": "Hỏa Tinh đối xứng Kim Tinh: Điều hòa sức hút và sự tôn trọng lẫn nhau",
+   "tieu_de": "Hỏa Tinh đối xung Kim Tinh: Điều hòa sức hút và sự tôn trọng lẫn nhau",
    "tom_tat": "Đam mê và sức hút tình cảm tăng mạnh, nhưng đồng thời cũng dễ xuất hiện sự giằng co giữa mong muốn gắn bó và nhu cầu chiếm ưu thế. Sự đồng thuận và tôn trọng cảm xúc đối phương là điều cốt yếu giữ gìn hòa khí.",
    "diem_sang": "Khi cả hai cùng cởi mở và đồng điệu về mong muốn, năng lượng mạnh mẽ này mang lại sự gắn kết đầy sức sống.",
    "nen_de_y": "Cảm xúc dễ thiếu đi sự dịu dàng, nghiêng về đòi hỏi nhiều hơn cho đi hoặc gây cáu gắt nếu cố kìm nén quá mức.",
@@ -5076,6 +5076,27 @@
    "diem_sang": "Nếu cả hai bên đều tôn trọng quyền lợi của nhau và không ai cố lấn át ai, nguồn năng lượng mạnh mẽ này có thể chuyển hóa thành sự hợp tác vô cùng sôi nổi. Các môn thể thao đồng đội là cách giải tỏa rất sáng tạo.",
    "nen_de_y": "Sự đối đầu gay gắt dễ xảy ra với đối tác, bạn đời hoặc những người bất đồng quan điểm công khai. Khi cảm thấy bức bối, hãy đặc biệt cẩn trọng trong vận động và khi sử dụng vật sắc nhọn để tránh va chạm ngoài ý muốn.",
    "viec_ung_dung": "Hãy giữ thái độ linh hoạt, biết lắng nghe và nhượng bộ đúng lúc với người thân hoặc đối tác để tránh cuộc đấu cái tôi vô ích. Chọn các hoạt động thể chất nhóm lành mạnh thay vì những bộ môn quá mạo hiểm."
+  },
+  "hai_vuong:tam_hop:hai_vuong": {
+   "tieu_de": "Hải Vương Tinh tam hợp Hải Vương: Tin điều mình đã sống",
+   "tom_tat": "Góc này tới quanh tuổi 53–57. Những điều bạn tin không còn là ý đẹp nghe được ở đâu đó, mà là điều đã thử qua trong đời mình.",
+   "diem_sang": "Bạn dễ thông cảm hơn, với người khác và cả với chính mình thời trẻ. Việc sáng tạo hay thiện nguyện cũng dễ tìm được chỗ trong tuần.",
+   "nen_de_y": "Êm quá thì dễ để ngày trôi. Điều muốn làm cứ hẹn “khi nào rảnh” sẽ còn nằm đó.",
+   "viec_ung_dung": "Chọn một việc bạn từng mê hồi trẻ và dành cho nó một giờ trong tuần này."
+  },
+  "hai_vuong:tam_hop:thien_vuong": {
+   "tieu_de": "Hải Vương Tinh tam hợp Thiên Vương: Đổi khác mà không gãy",
+   "tom_tat": "Mỗi thế hệ gặp góc này ở một tuổi khác nhau, và nó kéo dài một, hai năm. Bạn muốn sống khác đi, mà lần này cái mới vào đời mình khá êm.",
+   "diem_sang": "Ý lạ dễ được người quanh bạn nghe và ủng hộ. Trực giác với óc sáng kiến đi cùng nhau, nhất là khi học hay làm điều mới.",
+   "nen_de_y": "Dễ thích ý tưởng hơn là làm. Nhiều cái hay cùng lúc có thể khiến bạn không theo cái nào tới cùng.",
+   "viec_ung_dung": "Trong các ý mới của bạn, chọn một ý và làm bản thử nhỏ nhất trước cuối tuần."
+  },
+  "diem_vuong:tam_hop:hai_vuong": {
+   "tieu_de": "Diêm Vương Tinh tam hợp Hải Vương: Gạn lại điều đáng tin",
+   "tom_tat": "Góc này tới quanh tuổi 79–89. Qua nhiều thời, điều bạn từng tin được gạn lại, còn những gì thật sự nâng đỡ mình.",
+   "diem_sang": "Bạn nói về được mất nhẹ nhàng hơn, và người trẻ thích nghe vì đó là chuyện thật.",
+   "nen_de_y": "Có lúc bạn thấy thời nay xa lạ. Điều ấy bình thường, không cần gượng theo mọi thứ mới.",
+   "viec_ung_dung": "Kể cho một người trẻ trong nhà nghe một điều bạn từng tin và nay nghĩ khác."
   }
  },
  "doc_them": {

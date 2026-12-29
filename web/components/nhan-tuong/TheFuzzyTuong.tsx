@@ -122,7 +122,7 @@ export function TheNguHanhGuongMat({
 
       <p className="mt-2.5 text-[11px] text-fg-faint">
         {en
-          ? "Reference reading from geometric proportions measured on your device — combine with the mirror questionnaire for a full picture."
+          ? D("Reference reading from geometric proportions measured on your device — combine with the mirror questionnaire for a full picture.")
           : "Gợi ý tham khảo theo tỷ lệ hình học đo trên máy bạn — kết hợp thêm khảo sát soi gương bên dưới để đọc trọn vẹn."}
       </p>
       {bridge?.ghi_chu && <p className="mt-1 text-[11px] text-fg-faint" data-testid="nt-fuzzy-ghi-chu">{bridge.ghi_chu}</p>}
@@ -130,7 +130,7 @@ export function TheNguHanhGuongMat({
   );
 }
 
-export function TheDangBanTayFuzzy({ bridge }: { bridge?: FuzzyTayBridge | null }) {
+export function TheDangBanTayFuzzy({ bridge, en = false }: { bridge?: FuzzyTayBridge | null; en?: boolean }) {
   const dt = bridge?.dang_ban_tay;
   if (!dt) return null;
   const pct = Math.round(Math.max(0, Math.min(1, dt.confidence)) * 100);
@@ -143,12 +143,12 @@ export function TheDangBanTayFuzzy({ bridge }: { bridge?: FuzzyTayBridge | null 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-wider text-jade">
-            Dạng bàn tay theo tỷ lệ đo
+            {en ? D("Hand shape by measured proportions") : "Dạng bàn tay theo tỷ lệ đo"}
           </p>
           <p className="mt-0.5 font-serif text-base font-medium text-fg">{dt.ten}</p>
         </div>
         <span className="rounded-full border border-jade/40 bg-jade/10 px-2.5 py-0.5 text-xs tabular-nums text-jade">
-          Độ gần ~{pct}%
+          {en ? D("Match ~{0}%", pct) : `Độ gần ~${pct}%`}
         </span>
       </div>
 
@@ -160,13 +160,13 @@ export function TheDangBanTayFuzzy({ bridge }: { bridge?: FuzzyTayBridge | null 
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {dt.mat_tich_cuc && (
             <div className="rounded-xl border border-jade/30 bg-jade/10 p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-jade">Điểm sáng tự nhiên</p>
+              <p className="font-semibold text-jade">{en ? D("Strengths") : "Điểm sáng tự nhiên"}</p>
               <p className="mt-1 text-fg-muted">{dt.mat_tich_cuc}</p>
             </div>
           )}
           {dt.mat_tieu_cuc_can_chu_y && (
             <div className="the-chuy rounded-xl border p-3 text-xs leading-relaxed">
-              <p className="font-semibold text-[rgb(var(--chuy-chu))]">Nên chú ý</p>
+              <p className="font-semibold text-[rgb(var(--chuy-chu))]">{en ? D("Things to watch") : "Nên chú ý"}</p>
               <p className="mt-1 text-fg-muted">{dt.mat_tieu_cuc_can_chu_y}</p>
             </div>
           )}
@@ -174,7 +174,7 @@ export function TheDangBanTayFuzzy({ bridge }: { bridge?: FuzzyTayBridge | null 
       )}
 
       <p className="mt-2.5 text-[11px] text-fg-faint">
-        Gợi ý tham khảo theo tỷ lệ lòng bàn tay và ngón tay đo trên máy bạn — kết hợp thêm quan sát đường chỉ và gò tay để đọc sâu hơn.
+        {en ? D("For reference, from the palm and finger proportions measured on your device. Look at your lines and mounts too for a fuller reading.") : "Gợi ý tham khảo theo tỷ lệ lòng bàn tay và ngón tay đo trên máy bạn — kết hợp thêm quan sát đường chỉ và gò tay để đọc sâu hơn."}
       </p>
       {bridge?.ghi_chu && <p className="mt-1 text-[11px] text-fg-faint" data-testid="ct-fuzzy-ghi-chu">{bridge.ghi_chu}</p>}
     </div>

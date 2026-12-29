@@ -7,7 +7,8 @@
  "nhan_tuong": {
   "nguon": {
    "3d": "Ước lượng 3D tương đối từ lưới điểm mặt trên thiết bị (tham khảo — bạn chỉnh lại nếu chưa đúng)",
-   "roi": "Ước lượng vùng ảnh trên thiết bị (độ tin thấp — phụ thuộc ánh sáng; bạn chỉnh lại nếu chưa đúng)"
+   "roi": "Ước lượng vùng ảnh trên thiết bị (độ tin thấp — phụ thuộc ánh sáng; bạn chỉnh lại nếu chưa đúng)",
+   "bieu_cam": "Ước lượng từ biểu cảm lúc chụp (độ tin thấp — một tấm ảnh chưa nói lên nét mặt thường ngày; bạn chỉnh lại nếu chưa đúng)"
   },
   "nguong": {
    "dien_trach": {
@@ -78,46 +79,46 @@
    }
   },
   "loi": {
-   "dien_trach.hep": "Khoảng cách mày – mắt đo 3D hẹp ({so}).",
-   "dien_trach.rong_day": "Khoảng cách mày – mắt đo 3D rộng đầy ({so}).",
-   "mat_hinh.dai_hep": "Tỉ lệ mở mắt đo 3D dài hẹp (EAR {so}).",
-   "mat_hinh.tron_to": "Tỉ lệ mở mắt đo 3D tròn to (EAR {so}).",
-   "tam_bach.duoi": "Ước lượng khoảng trắng dưới mống mắt rõ ({so}).",
-   "tam_bach.tren": "Ước lượng khoảng trắng trên mống mắt rõ ({so}).",
+   "dien_trach.hep": "Khoảng cách mày – mắt đo 3D hẹp.",
+   "dien_trach.rong_day": "Khoảng cách mày – mắt đo 3D rộng đầy.",
+   "mat_hinh.dai_hep": "Tỉ lệ mở mắt đo 3D dài hẹp.",
+   "mat_hinh.tron_to": "Tỉ lệ mở mắt đo 3D tròn to.",
+   "tam_bach.duoi": "Ước lượng khoảng trắng dưới mống mắt rõ.",
+   "tam_bach.tren": "Ước lượng khoảng trắng trên mống mắt rõ.",
    "tam_bach.khong": "Không thấy dấu hiệu lộ tròng trắng trên hoặc dưới mống mắt.",
-   "son_can.cao_lien": "Độ nổi 3D gốc mũi cao liền ({so}).",
-   "son_can.thap_gay": "Độ nổi 3D gốc mũi thấp gãy ({so}).",
-   "song_mui.go": "Độ gồ 3D sống mũi rõ ({so}).",
-   "song_mui.thang_cao": "Độ nổi 3D sống mũi thẳng cao ({so}).",
-   "song_mui.thap": "Độ nổi 3D sống mũi thấp ({so}).",
-   "chuan_dau.to_tho": "Tỉ lệ đầu mũi đo 3D to rộng ({so}).",
-   "chuan_dau.tron_day": "Tỉ lệ đầu mũi đo 3D tròn đầy ({so}).",
-   "chuan_dau.nhon_mong": "Tỉ lệ đầu mũi đo 3D thon nhọn ({so}).",
-   "luong_quyen.cao_co_thit": "Độ nổi 3D gò má cao đầy ({so}).",
-   "luong_quyen.thap_phang": "Độ nổi 3D gò má thấp phẳng ({so}).",
-   "mieng.moi_day": "Tỉ lệ độ dày môi đo 3D đầy đặn ({so}).",
-   "mieng.nho_mong": "Tỉ lệ độ dày môi đo 3D mỏng gọn ({so}).",
-   "cam.vuong_rong": "Tỉ lệ bề rộng cằm đo 3D vuông rộng ({so}).",
-   "cam.nhon_lem": "Tỉ lệ bề rộng cằm đo 3D nhọn thon ({so}).",
-   "cam.tron_day": "Tỉ lệ bề rộng cằm đo 3D tròn đầy ({so}).",
-   "long_may.thua_nhat": "Mật độ vùng lông mày ước lượng thưa nhạt ({so}).",
-   "long_may.thanh_dai": "Tỉ lệ chiều dài lông mày đo 3D thanh dài ({so}).",
-   "long_may.dam_ngan": "Tỉ lệ chiều dài lông mày đo 3D ngắn gọn ({so}).",
-   "tran.cao_rong_day": "Độ lồi 3D vùng trán đầy đặn ({so}).",
-   "tran.lom_giua": "Độ lồi 3D vùng trán hơi lõm giữa ({so}).",
-   "net_mat.de_gan": "Biểu cảm đo 3D nhẹ nhàng, dễ gần ({so}).",
-   "net_mat.buon_met": "Biểu cảm đo 3D hơi trầm hoặc mệt ({so}).",
-   "net_mat.nghiem": "Vùng mày hơi cau nhẹ, nét mặt nghiêm ({so}).",
+   "son_can.cao_lien": "Độ nổi 3D gốc mũi cao liền.",
+   "son_can.thap_gay": "Độ nổi 3D gốc mũi thấp gãy.",
+   "song_mui.go": "Độ gồ 3D sống mũi rõ.",
+   "song_mui.thang_cao": "Độ nổi 3D sống mũi thẳng cao.",
+   "song_mui.thap": "Độ nổi 3D sống mũi thấp.",
+   "chuan_dau.to_tho": "Tỉ lệ đầu mũi đo 3D to rộng.",
+   "chuan_dau.tron_day": "Tỉ lệ đầu mũi đo 3D tròn đầy.",
+   "chuan_dau.nhon_mong": "Tỉ lệ đầu mũi đo 3D thon nhọn.",
+   "luong_quyen.cao_co_thit": "Độ nổi 3D gò má cao đầy.",
+   "luong_quyen.thap_phang": "Độ nổi 3D gò má thấp phẳng.",
+   "mieng.moi_day": "Tỉ lệ độ dày môi đo 3D đầy đặn.",
+   "mieng.nho_mong": "Tỉ lệ độ dày môi đo 3D mỏng gọn.",
+   "cam.vuong_rong": "Tỉ lệ bề rộng cằm đo 3D vuông rộng.",
+   "cam.nhon_lem": "Tỉ lệ bề rộng cằm đo 3D nhọn thon.",
+   "cam.tron_day": "Tỉ lệ bề rộng cằm đo 3D tròn đầy.",
+   "long_may.thua_nhat": "Mật độ vùng lông mày ước lượng thưa nhạt.",
+   "long_may.thanh_dai": "Tỉ lệ chiều dài lông mày đo 3D thanh dài.",
+   "long_may.dam_ngan": "Tỉ lệ chiều dài lông mày đo 3D ngắn gọn.",
+   "tran.cao_rong_day": "Độ lồi 3D vùng trán đầy đặn.",
+   "tran.lom_giua": "Độ lồi 3D vùng trán hơi lõm giữa.",
+   "net_mat.de_gan": "Biểu cảm đo 3D nhẹ nhàng, dễ gần.",
+   "net_mat.buon_met": "Biểu cảm đo 3D hơi trầm hoặc mệt.",
+   "net_mat.nghiem": "Vùng mày hơi cau nhẹ, nét mặt nghiêm.",
    "sac_tong.do_ung": "Vùng da mẫu có sắc thiên đỏ (ước lượng ảnh, phụ thuộc ánh sáng).",
    "sac_tong.vang_xin": "Vùng da mẫu hơi ngả vàng xỉn (ước lượng ảnh, phụ thuộc ánh sáng).",
    "sac_tong.sang_nhuan": "Vùng da mẫu sáng đều (ước lượng ảnh, phụ thuộc ánh sáng).",
-   "le_duong.tham_quang": "Độ chênh sáng vùng dưới mắt cao ({so}, phụ thuộc ánh sáng).",
-   "le_duong.day_tuoi": "Vùng dưới mắt đều màu với má ({so}, phụ thuộc ánh sáng).",
-   "moi_sac.hong_nhuan": "Độ hồng vùng môi rõ ({so}, phụ thuộc ánh sáng).",
-   "moi_sac.nhat_kho": "Sắc môi hơi nhạt ({so}, phụ thuộc ánh sáng).",
-   "nep_tran.khong": "Mật độ đường nét vùng trán rất thấp ({so}, phụ thuộc độ nét ảnh).",
-   "nep_tran.vai_nep_lien": "Có vài đường nét ngang mảnh trên trán ({so}, phụ thuộc độ nét ảnh).",
-   "nep_tran.nhieu_dut": "Mật độ đường nét vùng trán nhiều ({so}, phụ thuộc độ nét ảnh)."
+   "le_duong.tham_quang": "Độ chênh sáng vùng dưới mắt cao (phụ thuộc ánh sáng).",
+   "le_duong.day_tuoi": "Vùng dưới mắt đều màu với má (phụ thuộc ánh sáng).",
+   "moi_sac.hong_nhuan": "Độ hồng vùng môi rõ (phụ thuộc ánh sáng).",
+   "moi_sac.nhat_kho": "Sắc môi hơi nhạt (phụ thuộc ánh sáng).",
+   "nep_tran.khong": "Mật độ đường nét vùng trán rất thấp (phụ thuộc độ nét ảnh).",
+   "nep_tran.vai_nep_lien": "Có vài đường nét ngang mảnh trên trán (phụ thuộc độ nét ảnh).",
+   "nep_tran.nhieu_dut": "Mật độ đường nét vùng trán nhiều (phụ thuộc độ nét ảnh)."
   },
   "canh_bao": {
    "sac_ngoai_dai": "Ảnh quá tối hoặc quá sáng nên máy không ước lượng sắc da (máy không tách được màu da tự nhiên với ánh đèn). Bạn tự chọn ở câu sắc mặt nhé."
@@ -278,6 +279,42 @@
     "rong_long": "Lòng bàn tay: rộng so với dài",
     "ngon_giua": "Ngón giữa so với lòng bàn tay",
     "tro_ap_ut": "Ngón trỏ so với ngón áp út"
+   }
+  }
+ },
+ "uoc_luong": {
+  "ghi_chu": "Ngưỡng chia nhóm và độ tin cậy ở đây do ban biên tập Hiểu Bản Thân tự đặt, không lấy từ sách và chưa hiệu chỉnh trên ảnh thật; chỉ để tham khảo.",
+  "mat": {
+   "thuy": "Gương mặt có đường nét mềm tròn, tạo cảm giác gần gũi và sâu sắc — kiểu người khéo thích nghi, lắng nghe tốt và xử lý việc bằng sự mềm mỏng.",
+   "moc": "Gương mặt dáng dài gọn, đường hàm rõ — kiểu người có tầm nhìn, thích chủ động dẫn dắt và giải quyết vấn đề dứt khoát.",
+   "hoa": "Gương mặt thanh thoát thuôn nhẹ về cằm, ánh nhìn nổi bật — kiểu người giàu năng lượng, giao tiếp cuốn hút và dễ truyền cảm hứng.",
+   "tho": "Gương mặt đầy đặn cân đối, phần hàm vững — kiểu người thực tế, đáng tin cậy, làm việc bền bỉ và rất chu đáo với người xung quanh.",
+   "kim": "Gương mặt sắc nét cân xứng, gò má gọn — kiểu người tự lập, nguyên tắc rõ ràng, có gu thẩm mỹ tinh tế và làm việc ngăn nắp."
+  },
+  "tay": {
+   "tho": {
+    "ten": "Bàn tay Thổ (Lòng vuông · Ngón ngắn)",
+    "nghia": "Kiểu người thực tế, tay làm hàm nhai, thích việc rõ ràng sờ nắm được hơn là nói lý thuyết dài dòng.",
+    "diem_sang": "Bền bỉ, đáng tin cậy, giải quyết công việc chắc tay và giữ nhịp sống ổn định.",
+    "nen_chu_y": "Nên chú ý: đôi khi hơi cứng nhắc trước thay đổi đột ngột hoặc ngại thử cách làm mới."
+   },
+   "khi": {
+    "ten": "Bàn tay Khí (Lòng vuông · Ngón dài)",
+    "nghia": "Kiểu người tư duy nhanh, thích phân tích, giao tiếp mạch lạc và học rất nhanh các khái niệm mới.",
+    "diem_sang": "Sắc sảo về lập luận, giỏi kết nối thông tin và nhìn vấn đề đa chiều khách quan.",
+    "nen_chu_y": "Nên chú ý: dễ suy nghĩ quá nhiều trước khi hành động hoặc hay đổi hướng khi mất hứng thú."
+   },
+   "hoa": {
+    "ten": "Bàn tay Hỏa (Lòng dài · Ngón ngắn)",
+    "nghia": "Kiểu người nhiệt huyết, quyết nhanh làm gọn, giàu năng lượng khởi xướng và thích không khí sôi nổi.",
+    "diem_sang": "Dám nghĩ dám làm, truyền lửa tốt cho tập thể và tạo đột phá nhanh ở giai đoạn mở đầu.",
+    "nen_chu_y": "Nên chú ý: dễ nóng vội, thiếu kiên nhẫn với các chi tiết nhỏ lặp lại hàng ngày."
+   },
+   "thuy": {
+    "ten": "Bàn tay Thủy (Lòng dài · Ngón dài)",
+    "nghia": "Kiểu người tinh tế, giàu cảm xúc và trực giác, dễ thấu hiểu người khác và có khiếu sáng tạo nghệ thuật.",
+    "diem_sang": "Đồng cảm sâu, tư duy thẩm mỹ tốt và khéo léo trong các công việc cần sự tinh tế.",
+    "nen_chu_y": "Nên chú ý: dễ bị ảnh hưởng bởi môi trường xung quanh hoặc hay lo nghĩ quá sâu về chuyện cảm xúc."
    }
   }
  }
