@@ -102,7 +102,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const [thang, setThang] = useState(macDinh ? String(nhapAm ? macDinh.am!.thang : macDinh.thang) : "");
   const [nam, setNam] = useState(macDinh ? String(nhapAm ? macDinh.am!.nam : macDinh.nam) : "");
   const [nhuan, setNhuan] = useState(Boolean(nhapAm && macDinh.am!.nhuan));
-  const [lichAm, setLichAm] = useState<"viet" | "trung">(macDinh?.lich_am ?? "viet");
+  const [lichAm, setLichAm] = useState<"viet" | "trung">(macDinh?.lich_am === "trung" ? "trung" : "viet");
   const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac));
   const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? "");
   // "Không biết giờ": giờ lưu là giờ đại diện 12:00 — ô giờ để trống, người dùng nhập khi đã biết.

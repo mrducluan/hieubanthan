@@ -79,7 +79,7 @@ def lap(sinh: dict, ngay_duong_sinh: dt.date, ngay_xem: dt.date | None = None) -
     kw = {"tz_lich": s.get("tz_lich", config.CALENDAR_MERIDIAN_TZ), "thang_nhuan": s.get("thang_nhuan", "thang_sau"), "lich": s.get("lich", "viet")}
     az.nap_truoc_sinh(s, ngay_xem)
     ls = tom_tat(az.an_sao_tho(s["ngay"], s["ti"], s["gioi_tinh"], "vi-VN", hoa_linh=s.get("hoa_linh", "viet"), **kw))
-    tz = az.TZ_TRUNG if kw["lich"] == "trung" else config.CALENDAR_MERIDIAN_TZ
+    tz = az.tz_cua(kw["lich"])
     nam0 = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, tz)[2]
     nam_am_sinh = nam0 - int(az.van_han(s["ngay"], s["ti"], s["gioi_tinh"], ngay_xem, **kw)["tuoi_mu"]) + 1
     dong = nam_da_qua(ls, tvds.cham_cung(ls), nam0, nam_am_sinh, s.get("gioi_tinh"), hoan_canh.tuoi_tron(ngay_duong_sinh, ngay_xem))

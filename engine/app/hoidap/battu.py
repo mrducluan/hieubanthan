@@ -577,7 +577,15 @@ def _cc(s: str) -> str:
     """"Canh Ngọ" / "Canh Ngọ · Tân Tỵ" → tên theo ngôn ngữ (bản Việt nguyên chữ)."""
     if ngon_ngu.la_viet():
         return s
-    return " · ".join(" ".join(_bth._can_chi(x) for x in p.split()) for p in str(s).split(" · "))
+    ds = [" ".join(_bth._can_chi(x) for x in p.split()) for p in str(s).split(" · ")]
+    if ngon_ngu.so().get("kem_han"):   # RS-BA2: người Hàn đọc can chi bằng Hangul kèm chữ Hán — "을축(乙丑)"
+        ds = [f"{t}({_han(p)})" for t, p in zip(ds, str(s).split(" · "))]
+    return " · ".join(ds)
+
+
+def _han(can_chi: str) -> str:
+    c, z = can_chi.split()
+    return _ten.ten("can", c, "zh-hant") + _ten.ten("chi", z, "zh-hant")
 
 
 def _ds_hanh(ds: list[str]) -> str:
@@ -823,6 +831,15 @@ def _them_so_nam(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict) -
         chung.them_so_nam(goi, btd.dong_nam_cua(sinh, ngay_xem, ls), nam_hoi, ("tu_tru", "sao_han"), mang=dh.get("mang"))
 
 
+_TRA = (("dung_than", r"(dung than|hy than|cach cuc) (cua )?(toi|minh|em) la (gi|hanh)|(toi|minh|em) (co|thuoc|la) (dung than|cach cuc) (gi|nao)"),
+        ("than_sat", r"(toi|minh|em) co (nhung )?than sat (gi|nao)|than sat (trong la so )?(cua )?(toi|minh|em) (la|co|gom) (gi|nhung gi)"))
+
+
+def _muc_tra(t: str) -> str | None:
+    """RS-BA2: câu tra thẳng dữ kiện lá số → loại mục phải đứng đầu câu trả lời."""
+    return next((ma for ma, m in _TRA if re.search(m, t)), None)
+
+
 def _raw(pl: dict) -> str | None:
     """Câu gốc dùng cho các bước đọc chữ (điều được hỏi, câu kể nhiều vế) — chỉ khi câu gốc chính là câu được phân loại
     (câu tiếng Việt). Câu ngôn ngữ khác đã dịch ý sang cụm từ khoá (`en_gloss`) → các bước đó đọc trên cụm từ khoá."""
@@ -851,7 +868,7 @@ def tra_loi(cau_hoi: str, sinh: dict | None = None, ngay_xem: dt.date | None = N
         kq["ho_tro"] = _at.loi_ho_tro_mem()
     if hieu_ban_ngu.co_kho():
         from app.luangiai import loi_tre  # noqa: PLC0415
-        kq = loi_tre.hoi(hieu_ban_ngu.them_ho_tro(kq, hbn), cau_hoi, (sinh or {}).get("lich"), ngay_xem)
+        kq = loi_tre.hoi(hieu_ban_ngu.tra_mon_khac(hieu_ban_ngu.them_ho_tro(kq, hbn), hbn, "battu"), cau_hoi, (sinh or {}).get("lich"), ngay_xem)
     return kq
 
 
@@ -887,6 +904,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     if pl["xu_ly"] not in chung.DAC_BIET:            # EN-3b: đoạn mở đầu trả lời đúng điều được hỏi
         van = mo_dau.dat_dau(van, mo_dau.doi_song_mo(goi, pl["cau_chuan_hoa"], "battu", _raw(pl), khoa=("hoi.bt", "mo"), goc=pl.get("cau_goc")), goi,
                              khoa=("hoi.bt", "dat"))
+        if tra := _muc_tra(pl["cau_chuan_hoa"]):
+            van = chung.len_dau(van, next((_doan(m)[0] for m in goi["muc"] if m["loai"] == tra), None))
     che_do_van, loi = "template", []
     if dung_llm and goi["muc"] and not goi["can_them"]:
         try:

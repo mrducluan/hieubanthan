@@ -84,9 +84,9 @@ def nam_am_viet(ngay: dt.date, calendar_type: str = "duong", vung: Region | None
     `calendar_type="am"`: `ngay.year` là năm âm đã nhập (lịch Việt); lịch Trung thì đổi qua ngày dương rồi tính lại."""
     vung = vung_tu_noi_sinh(vung, noi_sinh)
     duong = ngay_duong_nguoi_kia(ngay, calendar_type, am_nhuan, vung)
-    if calendar_type == "am" and (lich != "trung" or duong is None):
+    if calendar_type == "am" and (lich not in ("trung", "han") or duong is None):
         return ngay.year
-    tz = config.TZ_LICH_AM["trung"] if lich == "trung" else _tz_viet(duong, vung)
+    tz = config.TZ_LICH_AM[lich] if lich in ("trung", "han") else _tz_viet(duong, vung)
     return lunar.solar_to_lunar(duong.day, duong.month, duong.year, tz)[2]
 
 

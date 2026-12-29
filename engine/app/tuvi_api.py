@@ -77,7 +77,7 @@ class TuanTrietInput(BaseModel):
     # TV-NHUAN3: "ca_thang_sau" = cả tháng nhuận tính như tháng sau (tuvi_an_sao.THANG_NHUAN).
     thang_nhuan: Literal["thang_sau", "thang_chinh", "ca_thang_sau"] = "thang_sau"
     # TV-LICH (chủ dự án yêu cầu 2026-10-02): âm lịch Việt Nam (mặc định) ↔ lịch Trung Quốc (cách iztro tự đổi).
-    lich: Literal["viet", "trung"] = "viet"
+    lich: Literal["viet", "trung", "han"] = "viet"
     # TV-LN (chủ dự án yêu cầu 2026-10-08): phái tính lưu nguyệt (tháng hạn), người dùng chọn.
     luu_nguyet: Literal["dau_quan_thai_tue", "dau_quan_tieu_han", "tieu_han", "luu_nien",
                         "dia_chi_thang"] = "dau_quan_thai_tue"
@@ -226,8 +226,8 @@ class _DauVao:
         nam_bo = not nuoc_ngoai and vung_khai is Region.SOUTH
 
         def _tz(d: _dt.date) -> float:
-            if inp.lich == "trung":
-                return tuvi_an_sao.TZ_TRUNG
+            if inp.lich != "viet":
+                return tuvi_an_sao.tz_cua(inp.lich)
             return config.tz_lich_am(d, Region.SOUTH) if nam_bo else config.CALENDAR_MERIDIAN_TZ
         self.tz_lich = config.tz_lich_am(ngay_lap, Region.SOUTH) if nam_bo else config.CALENDAR_MERIDIAN_TZ
         # `am` = ngày âm của NGÀY SINH người dùng nhập (hiển thị, đối chiếu giấy tờ); `am_lap` = ngày âm của ngày lập lá
@@ -236,6 +236,7 @@ class _DauVao:
                                                 _tz(ngay_kinh_tuyen))
         self.am_lap = lunar.solar_to_lunar(ngay_lap.day, ngay_lap.month, ngay_lap.year, _tz(ngay_lap))
         self.lich_khac = tuvi_an_sao.lich_khac(ngay_lap, self.tz_lich)
+        self.tz_lich = tuvi_an_sao.tz_cua(inp.lich, self.tz_lich)      # năm âm sinh, Tết… quanh lá số đọc cùng lịch với lá số
         self.duong_goc, self.tb, self.ngay_kinh_tuyen = duong_goc, tb, ngay_kinh_tuyen
         self.am = (ld, lm, ly, leap)
         self.phai = {"hoa_linh": inp.hoa_linh, "thang_nhuan": inp.thang_nhuan, "lich": inp.lich,
@@ -338,9 +339,9 @@ class _DauVao:
 
         # Sát Tết: cách mùng 1 âm ≤ 2 ngày (về cả hai phía) → năm can chi nhạy cảm
         try:
-            d1, m1, y1 = lunar.lunar_to_solar(1, 1, ly, 0, config.CALENDAR_MERIDIAN_TZ)
+            d1, m1, y1 = lunar.lunar_to_solar(1, 1, ly, 0, tuvi_an_sao.tz_cua(inp.lich))
             tet_nam_nay = _dt.date(y1, m1, d1)
-            d2, m2, y2 = lunar.lunar_to_solar(1, 1, ly + 1, 0, config.CALENDAR_MERIDIAN_TZ)
+            d2, m2, y2 = lunar.lunar_to_solar(1, 1, ly + 1, 0, tuvi_an_sao.tz_cua(inp.lich))
             tet_nam_sau = _dt.date(y2, m2, d2)
             khoang = min(abs((ngay_kinh_tuyen - tet_nam_nay).days),
                          abs((tet_nam_sau - ngay_kinh_tuyen).days))
@@ -611,7 +612,7 @@ def api_luu_nguyet(inp: LuuNguyetInput) -> dict:
     nam = inp.nam_am
     if nam is None:
         hom_nay = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
-        nam = lunar.solar_to_lunar(hom_nay.day, hom_nay.month, hom_nay.year, config.CALENDAR_MERIDIAN_TZ)[2]
+        nam = lunar.solar_to_lunar(hom_nay.day, hom_nay.month, hom_nay.year, tuvi_an_sao.tz_cua(inp.la_so.lich))[2]
     sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
             "tz_lich": dv.tz_lich, **dv.tuy_chon}
     try:

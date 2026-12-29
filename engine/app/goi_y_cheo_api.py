@@ -32,7 +32,7 @@ class _HoSoInput(BaseModel):
     noi_sinh: str | None = Field(default=None, max_length=40)
     vung: Literal["north", "south"] | None = None
     gio_mua_he: bool = False
-    lich: Literal["viet", "trung"] = "viet"
+    lich: Literal["viet", "trung", "han"] = "viet"
     quy_uoc_duong_doi: Literal["tong_het", "tung_phan"] = "tong_het"
     ngay_xem: _dt.date | None = Field(default=None, ge=_dt.date(1900, 1, 1), le=_dt.date(2100, 12, 31))
 

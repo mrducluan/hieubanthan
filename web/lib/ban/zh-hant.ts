@@ -64,7 +64,7 @@ export const TD: TuDien = {
     },
   },
   form: {
-    ngay: "出生日期", nam: "年（西元）", namGoiY: "西元年", thang: "月", thangX: "{x} 月", ngayO: "日", ngayX: "{x} 日", gio: "出生時間", gioO: "時（24 小時制）", gioDs: Array.from({ length: 24 }, (_, i) => `${i} 時`), phut: "分", phutX: "{x} 分",
+    ngay: "出生日期", nam: "年（西元）", namGoiY: "西元年", thang: "月", thangX: "{x} 月", ngayO: "日", ngayX: "{x} 日", gio: "出生時間", gioO: "時（24 小時制）", khongRoGio: "不知道時辰", khongRoGioGhi: "沒關係，先用中午起盤。跟時辰有關的部分（時柱、紫微的宮位）請當作參考。", gioDs: Array.from({ length: 24 }, (_, i) => `${i} 時`), phut: "分", phutX: "{x} 分",
     gioiTinh: "性別", nu: "女", nam_: "男", noi: "出生地", noiDau: { ma: "gn-1668341", ten: "台北" }, phuNoi, loiNoi: "請輸入出生地，再從清單裡選。", mon: "想先看哪一個？",
     lichAm: "trung", lich: { nhan: "選擇國曆或農曆", duong: "國曆", am: "農曆", nhuan: "農曆閏月", loi: "請再確認農曆日期：那個月可能沒有三十日，或那一年沒有這個閏月。" },
     loiNgay: "請確認出生日期（1920 年以後）。", loiThieu: "請選擇出生時間和性別。", loiChung: "資料有誤或伺服器忙碌，請檢查後再試一次。", dangTinh: "排盤中…",

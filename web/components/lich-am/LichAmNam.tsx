@@ -7,7 +7,7 @@
 // (`/v1/lich/nam-ngay/{năm}`): web chỉ vẽ, không tự đổi lịch. `homNay` do máy chủ truyền (giờ Việt Nam) → không lệch hydrate.
 // Đo: chart_interacted{mo_dun: "lich_am", kind: chon_thang | xem_nam | chon_ngay | tra_ngay | hom_nay | mo_ngay}.
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { D, maHien } from "@/components/khung/cau";
+import { D, keNgang, maHien } from "@/components/khung/cau";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { useNgonNgu } from "@/components/khung/NgonNgu";
@@ -168,7 +168,7 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
               </div>
               <ol className="grid grid-cols-7 gap-[3px] sm:gap-[5px]" data-testid="lich-am-luoi">
                 {Array.from({ length: dau }, (_, i) => <li key={`r${i}`} aria-hidden />)}
-                {thang.ngay.map((n, j) => <ONgay key={n.d} n={n} en={en} chon={j === vi.n} nay={n.d === homNay} lienKet={lienKet} onClick={() => chon({ t: vi.t, n: j }, "chon_ngay")} />)}
+                {thang.ngay.map((n, j) => <ONgay key={n.d} n={n} ks={d.khong_son} en={en} chon={j === vi.n} nay={n.d === homNay} lienKet={lienKet} onClick={() => chon({ t: vi.t, n: j }, "chon_ngay")} />)}
               </ol>
             </div>
             <TheNgayAm n={ngay} thang={thang} nam={d} en={en} nay={ngay.d === homNay} dangXem={ngay.d === dangXem} tiet={tiet.get(ngay.d)} truoc={() => buoc(-1)} sau={() => buoc(1)}
@@ -210,13 +210,15 @@ export function LichAmNam({ d, homNay, className, chon: ngayMo, dangXem, lienKet
   );
 }
 
-function ONgay({ n, en, chon, nay, lienKet, onClick }: { n: NgayAm; en: boolean; chon: boolean; nay: boolean; lienKet?: boolean; onClick: () => void }) {
+function ONgay({ n, ks, en, chon, nay, lienKet, onClick }: { n: NgayAm; /** Tên tập quán ngày âm đuôi 9, 0 (chỉ bản có tục này). */ ks?: string; en: boolean; chon: boolean; nay: boolean; lienKet?: boolean; onClick: () => void }) {
   const dauThangDuong = n.d.endsWith("-01");
+  // Người Hàn sống theo ngày dương: số lớn là ngày dương, số nhỏ là ngày âm.
+  const duongTruoc = useNgonNgu().ban?.ma === "ko";
   const ngayUrl = useLinkLich().ngay(n.d);
   const nhan = en
-    ? D("Lunar {0}, {1} {2}, {3}{4}{5}{6}{7}", ngayAmChu(n.a, true), tenThu(n.thu, "long"), dmy(n.d, true), n.hd ? D("Yellow Path") : D("Black Path"), n.dep ? D(", auspicious") : "", n.le?.length ? ", " + n.le.join(", ") : "", n.tiet ? D(", solar term {0}", n.tiet) : "", nay ? D(", today") : "")
+    ? D("Lunar {0}, {1} {2}, {3}{4}{5}{6}{7}", ngayAmChu(n.a, true), tenThu(n.thu, "long"), dmy(n.d, true), n.hd ? D("Yellow Path") : D("Black Path"), n.dep ? D(", auspicious") : "", n.le?.length ? ", " + keNgang(n.le) : "", n.tiet ? D(", solar term {0}", n.tiet) : "", nay ? D(", today") : "") + (n.ks && ks ? `, ${ks}` : "")
     : `${ngayAmChu(n.a)} âm lịch, ${THU_DAI[n.thu]} ${dmy(n.d)}, ${n.hd ? "hoàng đạo" : "hắc đạo"}${n.dep ? ", ngày đẹp" : ""}`
-      + `${n.le?.length ? ", " + n.le.join(", ") : ""}${n.tiet ? `, tiết ${n.tiet}` : ""}${nay ? ", hôm nay" : ""}`;
+      + `${n.le?.length ? ", " + keNgang(n.le) : ""}${n.tiet ? `, tiết ${n.tiet}` : ""}${nay ? ", hôm nay" : ""}`;
   return (
     <li>
       <Nut lienKet={lienKet} href={ngayUrl} onClick={onClick} chon={chon} nay={nay} nhan={nhan} d={n.d}
@@ -226,13 +228,14 @@ function ONgay({ n, en, chon, nay, lienKet, onClick }: { n: NgayAm; en: boolean;
         {nay && <span className="absolute -top-[7px] left-1 rounded-md bg-gold px-1 text-[11px] font-semibold leading-[1.15] text-[rgb(var(--gold-fg))]" aria-hidden>{en ? D("Today") : "Nay"}</span>}
         {(n.a === 1 || n.a === 15) && <span className={`absolute left-[5px] size-[9px] rounded-full border-[1.5px] border-moon ${nay ? "top-[9px]" : "top-1"} ${n.a === 15 ? "bg-moon shadow-[0_0_8px_rgb(var(--moon)/0.7)]" : ""}`} aria-hidden />}
         <span className="absolute right-[5px] top-1 text-[11px] leading-none tabular-nums text-fg-faint" aria-hidden>
-          {en ? (dauThangDuong ? dm(n.d, true) : Number(n.d.slice(8)))
+          {duongTruoc ? <span className="text-moon">{n.a}</span> : en ? (dauThangDuong ? dm(n.d, true) : Number(n.d.slice(8)))
             : <>{Number(n.d.slice(8))}<span className={dauThangDuong ? "" : "hidden sm:inline"}>/{Number(n.d.slice(5, 7))}</span></>}
         </span>
-        <span className={`font-serif text-[1.3rem] leading-none sm:text-2xl ${n.hd ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-fg"}`} aria-hidden>{n.a}</span>
+        <span className={`font-serif text-[1.3rem] leading-none sm:text-2xl ${n.hd ? "font-semibold text-[rgb(var(--tot-chu))]" : "text-fg"}`} aria-hidden>{duongTruoc ? (dauThangDuong ? <span className="text-lg">{dm(n.d, true)}</span> : Number(n.d.slice(8))) : n.a}</span>
         <span className="absolute bottom-1 left-[5px] flex gap-[3px]" aria-hidden>
           {n.le?.length ? <span className="h-[3px] w-2.5 rounded bg-gold" /> : null}
           {n.tiet ? <span className="h-[3px] w-2.5 rounded bg-moon" /> : null}
+          {n.ks && ks ? <span className="size-1.5 rounded-full border border-jade bg-jade" /> : null}
         </span>
         {n.dep && <span className="absolute bottom-0.5 right-1 text-[11px] leading-none text-gold" aria-hidden>✦</span>}
       </Nut>
@@ -260,7 +263,7 @@ function TheNgayAm({ n, thang, nam, en, nay, dangXem, tiet, truoc, sau, dauNam, 
   const ngayUrl = useLinkLich().ngay(n.d);
   return (
     <div className="rounded-2xl border border-line/80 bg-surface-2/55 p-4" data-testid="lich-am-the-ngay" aria-live="polite">
-      <p className="text-[13px] tabular-nums text-fg-muted">{(en ? tenThu(n.thu, "long") : THU_DAI[n.thu])}, {dmy(n.d, en)}{nay && <b className="text-gold">{en ? D(" · Today") : " · Hôm nay"}</b>}</p>
+      <p className="text-[13px] tabular-nums text-fg-muted">{en ? dinhNgay(n.d, maHien(), "day_du") : `${THU_DAI[n.thu]}, ${dmy(n.d, en)}`}{nay && <b className="text-gold">{en ? D(" · Today") : " · Hôm nay"}</b>}</p>
       <p className="mt-1 font-serif text-[1.55rem] leading-tight">
         {en ? <><span className="text-gold">{ngayAmChu(n.a, true)}</span>, {tenThangEn(thang)}</> : <><span className="text-gold">{ngayAmChu(n.a)}</span> {thang.ten.replace(/^Tháng/, "tháng")}</>}
       </p>
@@ -270,13 +273,14 @@ function TheNgayAm({ n, thang, nam, en, nay, dangXem, tiet, truoc, sau, dauNam, 
       <p className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
         <span className={`rounded-full border px-2.5 py-0.5 font-semibold ${n.hd ? "the-tot text-[rgb(var(--tot-chu))]" : "the-chuy text-[rgb(var(--chuy-chu))]"}`}>{en ? (n.hd ? D("Yellow Path") : D("Black Path")) : (n.hd ? "Hoàng đạo" : "Hắc đạo")} · {n.th}</span>
         {n.dep && <span className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">{en ? D("✦ Auspicious day") : "✦ Ngày đẹp"}</span>}
+        {n.ks && nam.khong_son && <span className="rounded-full border border-jade px-2.5 py-0.5 font-medium text-jade">{nam.khong_son}</span>}
       </p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13.5px]">
         {n.le?.length ? <><dt className="text-fg-faint">{en ? D("Festival") : "Ngày lễ"}</dt><dd className="text-gold">{n.le.join(" · ")}</dd></> : null}
         {tiet ? <><dt className="text-fg-faint">{en ? D("Solar term") : "Tiết khí"}</dt><dd><span className="text-moon">{tiet.ten}</span> <span className="tabular-nums text-fg-muted">({tiet.gio})</span>
           <span className="block text-xs text-fg-muted">{tiet.nghia}</span></dd></> : null}
         <dt className="text-fg-faint">{en ? D("Officer") : "Trực"}</dt><dd>{n.tr}</dd>
-        {n.ky?.length ? <><dt className="text-fg-faint">{en ? D("Folk caution") : "Dân gian kiêng"}</dt><dd className="text-[rgb(var(--chuy-chu))]">{n.ky.join(", ")}<span className="block text-xs text-fg-muted">{en ? D("Traditional custom, for reference.") : "Tập quán, để tham khảo."}</span></dd></> : null}
+        {n.ky?.length ? <><dt className="text-fg-faint">{en ? D("Folk caution") : "Dân gian kiêng"}</dt><dd className="text-[rgb(var(--chuy-chu))]">{keNgang(n.ky)}<span className="block text-xs text-fg-muted">{en ? D("Traditional custom, for reference.") : "Tập quán, để tham khảo."}</span></dd></> : null}
       </dl>
       {dangXem ? (
         <p className="mt-3.5 flex min-h-11 items-center justify-center rounded-full border border-[rgb(var(--tot)/0.6)] bg-[rgb(var(--tot)/0.1)] px-4 text-sm font-medium text-[rgb(var(--tot-chu))]" data-testid="lich-am-dang-xem">{en ? D("Viewing this date") : "Bạn đang xem ngày này"}</p>

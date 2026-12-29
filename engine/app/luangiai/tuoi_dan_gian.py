@@ -8,6 +8,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
+from app import ngon_ngu
 from app.calc import lunar, tuoi_dan_gian as t
 from app.config import CALENDAR_MERIDIAN_TZ
 from app.luangiai import hoang_lich as hl
@@ -27,7 +28,7 @@ def nam_am_sinh(nam: int, thang: int | None = None, ngay: int | None = None, tz_
     """Năm âm lịch Việt của ngày sinh (đủ ngày/tháng); chỉ có năm → dùng nguyên năm (ghi chú cho người sinh trước Tết).
     `tz_lich` = kinh tuyến lịch của nơi sinh khi biết (miền Nam 1960–1975 dùng UTC+8 — EN-1 B9); trống = UTC+7."""
     if thang and ngay:
-        return lunar.solar_to_lunar(ngay, thang, nam, tz_lich or CALENDAR_MERIDIAN_TZ)[2]
+        return lunar.solar_to_lunar(ngay, thang, nam, tz_lich or ngon_ngu.gio_lich_doc())[2]
     return nam
 
 

@@ -366,6 +366,16 @@ def vi_quyet_dinh(fn):
     return boc
 
 
+def diem_sang_truoc(c: dict) -> None:
+    """RS-BA2: chương chấm THUẬN mà hộp đầu là chỗ dễ vấp thì người đọc thấy bài nói ngược → điểm mạnh nặng nhất lên trước; các hộp
+    khác giữ thứ tự. Chương không có điểm mạnh nào giữ nguyên. Chỉ đổi thứ tự, không đổi mức, chữ hay mã."""
+    hop = c.get("hop") or []
+    if c.get("muc") == "thuan" and hop and hop[0].get("loai") == "luu_y":
+        i = next((i for i, h in enumerate(hop) if h.get("loai") == "diem_manh"), None)
+        if i:
+            hop.insert(0, hop.pop(i))
+
+
 def gon_bao_cao(bc: dict, gon_doan: bool = True) -> dict:
     """Gọn một báo cáo đời sống (sửa tại chỗ, trả về `bc`):
     0. Trong một chương không có hai hộp cùng tiêu đề (`tieu_de_khong_trung`, UX v3); hộp "Điều quan trọng nhất" cùng mã
@@ -381,6 +391,7 @@ def gon_bao_cao(bc: dict, gon_doan: bool = True) -> dict:
     da_gon: dict[str, dict] = {}
     doi_tieu_de: dict[tuple[str, str], str] = {}
     for c in chuong_ds:
+        diem_sang_truoc(c)
         hop = c.get("hop") or []
         doi_tieu_de.update(tieu_de_khong_trung(hop))
         for h in hop:

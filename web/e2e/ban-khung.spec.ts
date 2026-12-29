@@ -424,3 +424,30 @@ for (const [duong, dau, go, hien] of [["/ko/saju", "서울", "파리", "파리"]
     await f.locator("button[type=submit]").click();
     await expect(page.getByTestId("sinh-da-nhap")).toContainText(hien, { timeout: 20_000 });
   });
+
+// RS-BA2 — "không biết giờ sinh": có kết quả, không bịa giờ; bảng tứ trụ bản Hàn xếp giờ → năm kèm chữ Hán, đủ bốn cột ở 390px.
+for (const [d, nu, khong, chuTru] of [["/ko/saju", "여자", "시간을 몰라요", /癸/], ["/zh-hant/bazi", "女", "不知道", /癸\s?巳/]] as const) {
+  test(`${d}: không biết giờ sinh vẫn xem được, không in giờ bịa`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(d);
+    const f = page.getByTestId("form-ban"), s = f.locator("select");
+    await f.locator("input[inputmode=numeric]").fill("1992");
+    await s.nth(0).selectOption("9"); await s.nth(1).selectOption("14"); await s.nth(2).selectOption("?");
+    await expect(page.getByTestId("khong-ro-gio")).toBeVisible();
+    await f.locator("label").filter({ hasText: nu }).click();
+    await f.locator("button[type=submit]").click();
+    await expect(page.getByTestId("sinh-da-nhap")).toContainText(khong);
+    await expect(page.getByTestId("sinh-da-nhap")).not.toContainText("12:00");
+    await expect(page.getByTestId("battu-tu-tru-tom")).toContainText(chuTru);
+    await expect(page.getByTestId("battu-tu-tru-tom")).toContainText("12");       // trụ giờ ghi rõ là giờ tạm, không đứng như trụ thật
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+test("lịch bản Hàn, Hoa: ngày âm viết đúng lối, bản Hàn đánh dấu 손 없는 날", async ({ page }) => {
+  await page.goto("/zh-hant/auspicious-dates");
+  await expect(page.getByTestId("the-ngay").first()).toContainText(/農曆(閏)?[正一二三四五六七八九十]+月(初|十|廿|三十)/);
+  await page.goto("/ko/auspicious-dates");
+  await expect(page.getByTestId("lich-am-nam")).toContainText("손 없는 날");
+  await expect(page.locator("main")).not.toContainText("삼낭");
+});

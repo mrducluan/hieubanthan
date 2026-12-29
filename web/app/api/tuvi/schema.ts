@@ -30,7 +30,7 @@ export const ChartInput = z.object({
   hoa_linh: z.enum(["viet", "trung"]).optional(),
   thang_nhuan: z.enum(["thang_sau", "thang_chinh", "ca_thang_sau"]).optional(),
   /** TV-LICH — âm lịch Việt Nam (mặc định) | lịch Trung Quốc. */
-  lich: z.enum(["viet", "trung"]).optional(),
+  lich: z.enum(["viet", "trung", "han"]).optional(),
   /** TV-LN — phái tính lưu nguyệt (tháng hạn). */
   luu_nguyet: z.enum(PHAI_LUU_NGUYET).optional(),
   /** UI-6 — chỉ bù kinh độ nơi sinh (bản /ko). */ chinh_kinh_do: z.boolean().optional(),

@@ -24,27 +24,33 @@ PR 593–602. Mỗi lượt tự nhập lá số thật, hỏi đáp thật, ch�
 
 Test: `engine/tests/test_ra_soat_ba_ban.py`, `engine/tests/test_gian_the.py` (ca quẻ Càn), `web/e2e/o-noi-sinh.spec.ts` (ca gõ nhanh).
 
-## Chưa sửa — xếp theo mức
+## Đợt hai (RS-BA2) — các lỗi còn tồn
 
-**Nặng**
-- Hỏi "夫妻宮怎麼樣" trả lời cung Mệnh; hỏi "化忌在哪一宮" không nói Hoá Kỵ năm sinh (định tuyến hỏi đáp Tử vi tiếng Hoa).
-- Hỏi đáp tiếng Hàn không trả lời "내 용신 / 내 신살 / 내 명궁 주성" dù chính trang mời hỏi.
-- Bản Hàn: con giáp và "năm xung" của Vận năm tính theo Tết VIỆT (người sinh 21/1–19/2/1985 bị gán sai 띠); nhập ngày âm theo lịch Hàn nhưng Tử vi an theo lịch Trung (690 ngày 1950–2010 lệch một ngày).
-- Không có lựa chọn "không biết giờ sinh" ở ba bản (app Hàn nào cũng có).
-- Kinh Dịch: "離職自己開咖啡店" bị hiểu là đổi việc (dụng thần Quan Quỷ) thay vì mở quán (Thê Tài).
-- Bài tự nói ngược: mức chương "thuận" mà câu đầu là chỗ dễ vấp; tháng "đi chậm" vẫn khuyên đổi việc (Vận năm bản Hàn); Tarot hai lựa chọn không nói A, B là gì.
-- Câu ghép gãy "。;", nhãn hộp lọt vào câu (Tử vi bản Hoa).
-- "내년에 애기 가질수있을까요" nhận đoạn hỗ trợ khủng hoảng (thừa).
-- Hỏi đáp Tử vi bản Hoa: cùng một câu, số hộp trả về khác nhau theo thứ tự gọi (bộ đệm "bản Việt quyết").
+| Lỗi lượt soát nêu | Cách sửa |
+|---|---|
+| Hỏi "夫妻宮怎麼樣", "化忌在哪一宮", "내 명궁 주성" không trả lời đúng cung | lớp "tra lá số" trong `hoidap/hieu_ban_ngu.py` + `hoidap/tuvi.py`: nêu thẳng cung nào, sao gì |
+| Hỏi "내 용신 / 내 신살 / 我的用神" không trả lời | cùng lớp ấy ở `hoidap/battu.py`: đoạn được hỏi lên đầu |
+| Hỏi thuật ngữ của môn kia (Tử vi ↔ Bát tự) | nói thẳng là của môn nào và chỉ sang đúng trang (`tra_mon_khac`) |
+| "내년에 애기 가질수있을까요" nhận thừa đoạn hỗ trợ khủng hoảng | thêm câu mẫu bình thường `con_cai` vào `kho_mau/ko.json`; bộ holdout an toàn vẫn không lọt câu nào |
+| "離職自己開咖啡店" bị đọc là đổi việc | `mo_hang()`: nghỉ việc để tự mở quán là chuyện kinh doanh (Kinh Dịch, Tarot) |
+| Bản Hàn: con giáp, năm xung, ngày tới 설날 theo Tết Việt; nhập ngày âm lịch Hàn mà Tử vi an theo lịch Trung | âm lịch Hàn Quốc `lich = "han"` (UTC+9) cho lá số Tử vi; năm âm, Tết theo lịch người đọc (`ngon_ngu.gio_lich_doc`) |
+| Không có "không biết giờ sinh" | nút "시간을 몰라요 / 不知道時間" ở form ba bản; Tử vi nói rõ cần giờ, Bát tự đọc với dải nhắc giờ tạm |
+| Chương thuận mà câu đầu là chỗ dễ vấp | `doi_song_khuon.diem_sang_truoc` (mọi ngôn ngữ; chỉ đổi thứ tự hộp) |
+| Tháng "đi chậm" vẫn khuyên đổi việc | tháng có cách xem dặn chậm chỉ gợi việc nhỏ (`thoi_gian_toi._VIEC_NHO`, mọi ngôn ngữ) |
+| Tarot hai lựa chọn không nói A, B là gì | câu trả lời và câu chuyện gọi rõ hai đường |
+| Câu gãy "。;" ở Tử vi bản Hoa | nối câu theo ngôn ngữ; quét 8 lá số mẫu không còn |
+| Can chi chỉ viết Hangul; bảng tứ trụ xếp năm → giờ; trụ ngày bị cắt ở 390px | "경오(庚午)" (cờ `kem_han` trong sổ ngôn ngữ); bảng giờ → năm kèm chữ Hán, vừa khung |
+| Hứa "손 없는 날" mà không đánh dấu; còn tục Việt; số to là ngày âm | lịch bản Hàn: số to là ngày dương, đánh dấu 손 없는 날, bỏ Tam nương / Nguyệt kỵ / Dương Công |
+| "農曆 21 日（11 月）", tên "Taipei", dấu phẩy Latin, nguồn ghi "越南民間萬年曆" | "農曆十一月廿一", "台北標準時間", dấu "、", nguồn "民間通書" / "한국 민간 풍습" |
+| Trang riêng tư chưa kê hết | thêm đoạn về hoàn cảnh tự khai, câu trả lời các năm đã qua (không giữ lại), nút "đúng với mình" (gửi mã câu + khoá băm), lựa chọn cách đọc |
+| 太陰 ở 酉 ghi 「不」 | chú giải độ sáng nói rõ theo bảng nào và 《紫微斗數全書》 ghi khác ra sao |
+| Lựa chọn trường phái Việt ở ba bản | ẩn ba hàng lịch, độ sáng, Hoả Linh ở trang Tử vi ba bản |
 
-**Vừa**
-- Lời Bát tự lọt vào hỏi đáp Tử vi và ngược lại (bản Hàn); can chi chỉ viết Hangul (thiếu chữ Hán đi kèm); bảng tứ trụ xếp năm → giờ (người Hàn quen giờ → năm), trụ ngày bị cắt ở 390px.
-- Xem ngày tốt bản Hàn: hứa "손 없는 날" mà không đánh dấu; còn tục Việt (Dương Công kỵ, Tam nương); lịch tháng số to là ngày âm.
-- Hoàng lịch bản Hoa: dấu câu Latin, "農曆 21 日（11 月）", "UTC+8 · Taipei".
-- Đếm ngày tới 설날 theo Tết Việt (lệch một ngày năm 2027).
-- Trang riêng tư ba bản chưa kê hết thứ lưu trên máy (hoàn cảnh tự khai, câu trả lời "nhìn lại các năm").
-- Bản Hoa: 太陰 ở 酉 ghi 「不」 (bảng người Đài quen ghi 旺) — cần nói rõ theo bảng nào.
-- Dự báo chiêm tinh: thứ tự mục đổi giữa các tiến trình (`chiem_tinh_du_bao.py`, dùng `set`).
-- Bản phủ còn chữ "越南 / 베트남" ở phần tục lệ và nhãn trường phái (đúng nghĩa, nhưng nên ẩn lựa chọn phái Việt ở ba bản).
+**Đo lại mà không thấy lỗi**
+- "Câu trả lời đổi theo thứ tự gọi": 154 câu × 2 tiến trình × 2 thứ tự, thêm 308 lượt gọi cùng lúc trên máy chủ thật → trùng hết.
+- "Dự báo chiêm tinh đổi thứ tự giữa các tiến trình": 3 bản đồ sao × 3 loại bài × 2 hạt băm → trùng từng byte.
+
+**Còn lại**: phần tục lệ có ghi rõ "của người Việt" (sao hạn, xông đất) vẫn nằm trong kho lời ba bản nhưng không trang nào của ba bản hiện.
+Chưa có người bản xứ thật đọc.
 
 **Ý tưởng người đọc đề xuất** (chưa làm): thẻ "내 일주 캐릭터" / 「命宮主星」 kèm "cứ N người có 1"; hợp bàn hai người qua link Kakao / LINE; "오늘의 일진 한 줄" mỗi sáng; thẻ mùa Tết 12 tháng; nút "hỏi mẹ giờ sinh" soạn sẵn tin nhắn.

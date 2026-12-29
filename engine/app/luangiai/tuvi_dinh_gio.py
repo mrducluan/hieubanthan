@@ -69,7 +69,7 @@ def ly_do(gio: int, phut: int, do_tin_gio: str) -> list[str]:
 
 def nam_mac_dinh(hom_nay: dt.date) -> list[int]:
     """3 năm âm lịch (Việt) gần nhất đã qua."""
-    y = lunar.solar_to_lunar(hom_nay.day, hom_nay.month, hom_nay.year, config.CALENDAR_MERIDIAN_TZ)[2]
+    y = lunar.solar_to_lunar(hom_nay.day, hom_nay.month, hom_nay.year, ngon_ngu.gio_lich_doc())[2]
     return [y - 3, y - 2, y - 1]
 
 
@@ -92,7 +92,7 @@ CUNG_NGUOI_LON = frozenset({"Phu Thê", "Tử Nữ", "Quan Lộc", "Tài Bạch"
 def _tre_o_nam(ngay_sinh: dt.date, nam: int) -> bool:
     """DUYET-6 (TUOI-16): năm âm `nam` người ấy chưa đủ 16 tuổi tròn (tính ở mùng 1 Tết năm ấy) → không hỏi chuyện
     tình cảm đôi lứa, con cái, công việc, thu nhập của năm đó."""
-    d, m, y = lunar.lunar_to_solar(1, 1, nam, 0, config.CALENDAR_MERIDIAN_TZ)
+    d, m, y = lunar.lunar_to_solar(1, 1, nam, 0, ngon_ngu.gio_lich_doc())
     tet = dt.date(y, m, d)
     tuoi = tet.year - ngay_sinh.year - ((tet.month, tet.day) < (ngay_sinh.month, ngay_sinh.day))
     return tuoi < config.TUOI_NGUOI_LON

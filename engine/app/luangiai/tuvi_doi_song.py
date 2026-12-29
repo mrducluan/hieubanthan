@@ -314,7 +314,7 @@ def _hop_cung(ch: str, ten: str, cc: dict, ghep: bool) -> list[dict]:
             lk = kb.sat_loi_khuyen(ten, sao) or lk
         ve = list(dict.fromkeys(v for v in (kb.nhom_sao_chi_tiet(x) for x in sao) if v))[:2]
         if ve:
-            y = f"{y.rstrip('. ')}; {_cau_en(', ').join(ve)}."
+            y = f"{y.rstrip('. 。')}{_cau_en('; ')}{_cau_en(', ').join(ve)}{_cau_en('.')}"
         # Lộc Tồn chấm cùng nhóm nhưng không thuộc "lục cát" (từ điển kể đúng sáu sao) → gọi chung "sao tốt".
         loc = nhom == "cat" and "Lộc Tồn" in sao
         cu = L("tvds.cu.nhom_cat_loc" if loc else f"tvds.cu.nhom_{nhom}",
@@ -1640,7 +1640,7 @@ def _lap(sinh: dict, ngay_xem: dt.date | None = None, trong_so: dict | None = No
         khoa_sinh = ("ls_truyen", id(ls))
     vh = vh or kh.nho_luot(("tv.vh", khoa_sinh, ngay_xem),
                            lambda: az.van_han(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], ngay_xem, **kw))   # MT-ĐS B2: hỏi đáp đưa vh đã tính
-    tz_xem = az.TZ_TRUNG if kw["lich"] == "trung" else config.CALENDAR_MERIDIAN_TZ
+    tz_xem = az.tz_cua(kw["lich"])
     nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, tz_xem)[2]
     nam_am_sinh = nam_am_xem - vh["tuoi_mu"] + 1
     cc = kh.nho_luot(("tv.cc", khoa_sinh), lambda: cham_cung(ls), ban_sao=True)

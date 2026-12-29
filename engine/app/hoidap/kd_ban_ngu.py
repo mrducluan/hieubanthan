@@ -113,6 +113,8 @@ def hieu(cau: str) -> dict:
     if not cd:
         ma, _, lv = tc.viec(s)
         cd = _VIEC.get(ma or "") or _Y.get(h.get("y") or "") or _LV.get(lv or tc.linh_vuc(s) or "")
+    if cd in ("chuyen viec", "nghi viec", "cong viec") and hieu_ban_ngu.mo_hang(cau):
+        cd = "kinh doanh"
     vai = next((g for g, r in k.vai if r.search(s)), None)
     kieu = "co gi khong on khong" if k.kiem_tra.search(s) else ""
     if not kieu and yd not in ("thoi_diem", "nguoi_khac"):

@@ -349,6 +349,10 @@ def viec(t: str) -> tuple[str | None, str | None, str | None]:
             m = r.search(t)
             if m and len(m.group(0)) > dai:
                 tot, dai = (ma, nhan, lv), len(m.group(0))
+    if b and tot[0] in ("doi_viec", "nghi_viec"):
+        from app.hoidap import hieu_ban_ngu  # noqa: PLC0415 — tránh vòng import
+        if hieu_ban_ngu.mo_hang(t):
+            tot = ("khoi_nghiep", None, None)
     return (tot[0], *nhan_viec()[tot[0]]) if b and tot[0] else tot
 
 

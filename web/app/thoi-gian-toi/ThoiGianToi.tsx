@@ -2,6 +2,7 @@
 // NAM-2 — "Thời gian tới của bạn": hồ sơ trên máy → báo cáo 4 chương do engine ghép (3 tháng + tóm tắt năm miễn phí;
 // 12 tháng, năm đầy đủ, nên tránh & nên làm mở bằng Sao khi công tắc bật). Chọn năm âm đang đi / năm tới. Thiếu giờ +
 // giới tính + nơi sinh → vẫn đọc thần số + tập quán, mời bổ sung để thêm Tử vi và Bát tự. Web không tính gì.
+import { lichCuaBan } from "@/lib/ban/lich";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { KhungTai } from "@/components/khung/TieuDe";
@@ -29,10 +30,10 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
   if (hs === null) {
     return <Card data-testid="tgt-nhap"><NhapHoSo nutGui={t("tg.nut_nhap")} onXong={() => { /* useHoSo tự cập nhật */ }} /></Card>;
   }
-  // Ba bản Hàn / Hoa: lá số Tử vi ở đây phải là ĐÚNG lá số trang Tử vi của bản ấy đang vẽ (lịch + Hoả Linh phái Trung) — thiếu hai
+  // Ba bản Hàn / Hoa: lá số Tử vi ở đây phải là ĐÚNG lá số trang Tử vi của bản ấy đang vẽ (lịch của bản + Hoả Linh phái Trung) — thiếu hai
   // trường này engine an theo âm lịch Việt, người sinh quanh ngày hai lịch lệch nhau nhận hai lá số khác nhau ở hai trang.
   const laSoGoc = laSoTuHoSo(hs);
-  const laSo = laSoGoc && ban ? { ...laSoGoc, lich: "trung", hoa_linh: "trung" } : laSoGoc;
+  const laSo = laSoGoc && ban ? { ...laSoGoc, lich: lichCuaBan(ban.ma), hoa_linh: "trung" } : laSoGoc;
   const than = { ngay_sinh: ngaySinhIso(hs), ...(hs.gioi_tinh ? { gioi_tinh: hs.gioi_tinh } : {}), ...(laSo ? { la_so: laSo } : {}),
     ...(nam ? { nam } : {}) };
   // HC-2d: bài đọc Thời gian tới gửi kèm điều người dùng tự khai (tình trạng · con cái · công việc) — chỉ trên máy, không

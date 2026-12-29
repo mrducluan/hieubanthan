@@ -10762,6 +10762,7 @@
    },
    "hai_duong_nhan": "Đường A là {a}; đường B là {b}.",
    "hai_duong_mac_dinh": "Đường A là giữ như hiện tại; đường B là thay đổi.",
+   "hai_duong_theo_cau": "Đường A là lựa chọn bạn nhắc trước trong câu hỏi; đường B là lựa chọn nhắc sau.",
    "chua_ro_cau": "Mình chưa nhận ra câu bạn hỏi thuộc kiểu 'có nên', 'khi nào' hay 'làm sao', nên phần này đọc chung theo các lá trả lời.",
    "thoi_diem": "Nhịp gợi ý (không phải ngày dự báo): lá {la} ở vị trí {vi_tri} ứng {khoang}. {trong}",
    "suc_khoe": "Đây là lời nhắc nhịp sống, không thay lời bác sĩ; có dấu hiệu bất thường thì đi khám.",

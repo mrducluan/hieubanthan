@@ -67,11 +67,11 @@ def _cau(s: str) -> str:
 
 # ------------------------------------------------------------------ năm
 def _nam_am(d: dt.date) -> int:
-    return lunar.solar_to_lunar(d.day, d.month, d.year, TZ)[2]
+    return lunar.solar_to_lunar(d.day, d.month, d.year, ngon_ngu.gio_lich_doc())[2]
 
 
 def _tet(nam: int) -> dt.date:
-    dd, mm, yy = lunar.lunar_to_solar(1, 1, nam, 0, TZ)
+    dd, mm, yy = lunar.lunar_to_solar(1, 1, nam, 0, ngon_ngu.gio_lich_doc())
     return dt.date(yy, mm, dd)
 
 
@@ -164,6 +164,11 @@ def _chon_cot_loi_c1(c1_hop: list[dict], toi_da: int = 3) -> list[dict]:
 
 
 # ------------------------------------------------------------------ thần số
+# RS-BA2: tháng cá nhân 1 và 5 gợi việc LỚN (bắt đầu việc mới, đổi việc). Tháng nào có cách xem nhắc đi chậm thì chỉ gợi việc nhỏ cùng
+# nhịp (đặt mục tiêu, làm mới thói quen) — không vừa dặn chậm vừa giục đổi việc.
+_VIEC_NHO = {1: 1, 5: 2}
+
+
 def _thang_ts(ngay: int, thang: int, tu: dt.date, so: int, cao: bool = False) -> list[dict]:
     van = kbts.ban_do()
     ra, m, y = [], tu.month, tu.year
@@ -174,7 +179,7 @@ def _thang_ts(ngay: int, thang: int, tu: dt.date, so: int, cao: bool = False) ->
                               Lo("tgt.ts.hop", "Hợp {ds}.", ds=dinh_dang.ke(o['hop_de'])),
                               can_cu=[Lo("tgt.ts.can_cu", "Tháng cá nhân {s} (thần số, tháng dương lịch {m}/{y})", s=s, m=m, y=y)],
                               ma=kh.ma_mau("thanso", "thang", f"so{s}", f"t{m}")), "thanso", thang=f"{m}/{y}", so=s,
-                       hop_de=o["hop_de"][0]))
+                       hop_de=o["hop_de"][0], **({} if cao or s not in _VIEC_NHO else {"viec_nho": o["hop_de"][_VIEC_NHO[s]]})))
         m, y = (1, y + 1) if m == 12 else (m + 1, y)
     return ra
 
@@ -386,6 +391,9 @@ def gop_thang(ts: list[dict], tv: list[dict], bt: list[dict], lop: dict[str, dic
             + (b or {}).get("can_cu", [])[:1]
         tin = L.tin_hieu(o, a and a.get("muc"), b and b.get("muc")) if o else None
         tom = L.tom_lai(tin) if tin else h["noi_dung"]
+        if tin and tin["cham"] and h.get("viec_nho"):
+            h = {**h, "hop_de": h["viec_nho"]}
+            hang[0]["loi"] = Lo("tgt.ts.hop", "Hợp {ds}.", ds=h["viec_nho"])
         viec = L.viec_chinh(o, h.get("hop_de"), tin, chon_ngay=h["so"] not in (7, 9)) if o else ""
         hop = _gan(kh.hop("thoi_diem", h["tieu_de"], tom, can_cu=cu,
                           ma=kh.ma_mau("tgt", "thang", f"so{h['so']}", muc or "khac"), muc=muc,

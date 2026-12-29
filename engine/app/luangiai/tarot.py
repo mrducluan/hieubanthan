@@ -870,7 +870,7 @@ def tra_loi_cau(pt: dict, tb: dict, hc: dict, ngay_xem: dt.date) -> dict:
     # lá chính = lá nặng nhất trong các vị trí trả lời; hoà thì lá đứng sau (kết cục)
     i_chinh = max(vai["chinh"], key=lambda x: (x[1], x[0]))[0] if yd != "lua_chon" else (hai[1] if n == "tien" else hai[0] if n == "cho" else vai["khuyen"])
     l0, tl0, lv0 = _lv_cua(V[i_chinh], lv)
-    dan = (str(M["hai_duong_nhan"]).format(a=lc[0], b=lc[1]) if lc else str(M["hai_duong_mac_dinh"])) + " " if yd == "lua_chon" else ""
+    dan = (str(M["hai_duong_nhan"]).format(a=lc[0], b=lc[1]) if lc else str(M["hai_duong_theo_cau" if hc.get("co_cau") else "hai_duong_mac_dinh"])) + " " if yd == "lua_chon" else ""
     noi_dung = f"{dan}{cau_dau} " + L("tarot.tla.la_nang", "Lá nặng nhất ở đây: {la} ({vt}) — {loi}", la=_ten(l0, V[i_chinh]['nguoc']), vt=vt[i_chinh]['ten'], loi=tl0)
     ds_truoc = _viec_truoc(hc)
     diem_so = _so(ng["diem"])
@@ -1034,7 +1034,9 @@ def _chuong_cau_chuyen(pt: dict, tb: dict, hc: dict) -> dict:
         dau, cuoi = ng[thu_tu[0]], ng[thu_tu[-1]]
         mau, ma_noi, muc = M["noi"][f"{dau}_{cuoi}"], f"{dau}_{cuoi}", _MUC_NG[cuoi]
     duong = " → ".join(f"{vt[i]['ten']}: {_ten(_la(V[i]['id']), V[i]['nguoc'])} ({_ten_ng(ng[i])})" for i in thu_tu)
-    hop = [kh.hop("cot_loi", str(mau["tieu_de"]), str(mau["loi"]).format(viec=viec),
+    # RS-BA2: câu "đường B có nhiều lá đỡ hơn" phải nói A, B là gì; câu "A hay B" thì chương Câu trả lời ngay trên đã nói.
+    goi_ten = str(kb.mau("tra_loi")["hai_duong_mac_dinh"]) + " " if hai and hc.get("y_dinh") != "lua_chon" else ""
+    hop = [kh.hop("cot_loi", str(mau["tieu_de"]), goi_ten + str(mau["loi"]).format(viec=viec),
                   can_cu=[L("tarot.cc.can_cu_noi", "Câu nối chọn theo nghiêng của lá đầu và lá cuối câu chuyện: {duong}.", duong=duong),
                           L("tarot.tla.can_cu_waite", "Nghiêng của từng lá theo lối đọc có – không phổ biến của trường phái Waite (lá ngược đổi chiều nghĩa).")]
                   + ([L("tarot.cc.can_cu_hai_duong", "Trải bài hai lựa chọn: câu nối theo phép so đường B với đường A, như chương 'Câu trả lời'.")] if hai else []),

@@ -20,7 +20,7 @@ UU_TIEN = "Đại hạn > lưu niên > tiểu hạn > lưu nguyệt — tháng c
 
 
 def _tz_am(sinh: dict) -> float:
-    return az.TZ_TRUNG if sinh.get("lich", "viet") == "trung" else sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ)
+    return az.tz_cua(sinh.get("lich"), sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ))
 
 
 def _nhom(p: str) -> str | None:
@@ -42,7 +42,7 @@ def lap_nam(sinh: dict, nam_am: int, phai: str = ln.MAC_DINH, ls: dict | None = 
     if ls is None:
         ls = tom_tat(az.an_sao_tho(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], "vi-VN", tz_lich=tz_lich,
                                    hoa_linh=sinh.get("hoa_linh", "viet"), thang_nhuan=tn, lich=lich))
-    tz_xem = az.TZ_TRUNG if lich == "trung" else config.CALENDAR_MERIDIAN_TZ
+    tz_xem = az.tz_cua(lich)
     d, m, y = lunar.lunar_to_solar(1, 7, nam_am, 0, tz_xem)           # giữa năm âm: chắc chắn thuộc năm đó
     vh = az.van_han(sinh["ngay"], sinh["ti"], sinh["gioi_tinh"], dt.date(y, m, d), tz_lich=tz_lich,
                     thang_nhuan=tn, lich=lich)

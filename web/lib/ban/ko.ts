@@ -57,7 +57,7 @@ export const TD: TuDien = {
     },
   },
   form: {
-    ngay: "생년월일", nam: "년", namGoiY: "예: 1992", thang: "월", thangX: "{x}월", ngayO: "일", ngayX: "{x}일", gio: "태어난 시간", gioO: "시", gioDs: GIO, phut: "분", phutX: "{x}분",
+    ngay: "생년월일", nam: "년", namGoiY: "예: 1992", thang: "월", thangX: "{x}월", ngayO: "일", ngayX: "{x}일", gio: "태어난 시간", gioO: "시", gioDs: GIO, khongRoGio: "시간을 몰라요", khongRoGioGhi: "괜찮아요. 정오로 두고 세우되, 태어난 시간에 달린 부분(시주, 자미두수의 궁 자리)은 참고로만 보세요.", phut: "분", phutX: "{x}분",
     gioiTinh: "성별", nu: "여자", nam_: "남자", noi: "태어난 곳", noiDau: { ma: "gn-1835848", ten: "서울" }, phuNoi, loiNoi: "태어난 곳을 입력하고 목록에서 골라 주세요.", chinhGio: "태어난 곳의 경도에 맞춰 시각 보정하기(서울은 약 32분)", mon: "무엇부터 볼까요?",
     lichAm: "han", lich: { nhan: "양력·음력 선택", duong: "양력", am: "음력", nhuan: "음력 윤달", loi: "음력 날짜를 확인해 주세요. 그달에 30일이 없거나, 그해에 없는 윤달일 수 있어요." },
     loiNgay: "생년월일을 확인해 주세요. 1920년 이후 날짜만 볼 수 있어요.", loiThieu: "태어난 시간과 성별을 골라 주세요.", loiChung: "입력한 내용에 문제가 있거나 서버가 바빠요. 확인한 뒤 다시 시도해 주세요.", dangTinh: "계산하는 중…",

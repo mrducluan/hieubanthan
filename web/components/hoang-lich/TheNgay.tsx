@@ -1,6 +1,7 @@
 "use client";
 // HL-1 — thẻ hoàng lịch một ngày. Engine tính, web chỉ hiển thị. Lời lẽ theo kiểu "sách lịch cổ ghi…", không doạ.
 // Giờ hoàng đạo "sắp tới" tính theo ĐỒNG HỒ MÁY người xem (KM-TZ; chỉ khi thẻ là hôm nay theo đồng hồ ấy).
+import { haiCham, keNgang, ketCau, trongNgoac } from "@/components/khung/cau";
 import { useEffect, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { CalendarHeart, Clock, Compass, MoonStar, Sparkles, Sunrise, ThumbsDown, ThumbsUp, UserRound } from "lucide-react";
@@ -90,10 +91,10 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
           <div>
             {en ? <>
               <p className="text-sm text-fg-muted">{dinhNgay(d.ngay, ma, "day_du")}</p>
-              <p className="mt-1 font-serif text-4xl leading-tight sm:text-5xl">
+              {d.am.dai ? <p className="mt-1 font-serif text-3xl leading-tight sm:text-4xl"><span className="text-gradient-gold">{d.am.dai}</span></p> : <p className="mt-1 font-serif text-4xl leading-tight sm:text-5xl">
                 <span className="text-2xl text-fg-muted sm:text-3xl">{c("the.am_dau")} </span><span className="text-gradient-gold">{d.am.ngay}</span>
                 <span className="text-2xl text-fg-muted sm:text-3xl">{c("the.am", { thang: String(d.am.thang), nhuan: d.am.nhuan ? c("the.nhuan") : "" })}</span>
-              </p>
+              </p>}
               <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-fg-muted"><MoonStar className="size-4 text-moon" aria-hidden />
                 {c("the.can_chi", { ngay: d.can_chi.ngay, thang: d.can_chi.thang, nam: d.can_chi.nam })}</p>
             </> : <>
@@ -113,7 +114,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
             </p>
             {d.nghi.length > 0 && (
               <p className="mt-3 text-sm" data-testid="hop-nhat">{c("the.hop_nhat")}{" "}
-                <b className="text-[rgb(var(--tot-chu))]">{d.nghi.slice(0, 3).map((x) => x.ten.toLowerCase()).join(", ")}</b></p>
+                <b className="text-[rgb(var(--tot-chu))]">{keNgang(d.nghi.slice(0, 3).map((x) => x.ten.toLowerCase()))}</b></p>
             )}
           </div>
         </div>
@@ -136,17 +137,17 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
         </div>
         {d.ky_dan_gian.length > 0 && (
           <p className="mt-3 text-sm font-medium text-[rgb(var(--chuy-chu))]" data-testid="ky-dan-gian">
-            {d.ky_dan_gian.map((k) => `${k.ten}: ${k.nghia}`).join(" · ")}
+            {d.ky_dan_gian.map((k) => `${k.ten}${haiCham()}${k.nghia}`).join(" · ")}
           </p>
         )}
         {(d.nhan_tap_quan?.length ?? 0) > 0 && (
           <details className="mt-3 text-sm" data-testid="nhan-tap-quan">
             <summary className="cursor-pointer text-fg-muted">
-              {`${c("the.tap_quan")} `}<b className="text-fg">{d.nhan_tap_quan!.map((k) => k.ten).join(", ")}</b>
+              {`${c("the.tap_quan")} `}<b className="text-fg">{keNgang(d.nhan_tap_quan!.map((k) => k.ten))}</b>
             </summary>
             <ul className="mt-2 space-y-2 text-fg-muted">
               {d.nhan_tap_quan!.map((k) => (
-                <li key={k.ma}><b className="text-fg">{k.ten}</b>: {k.nghia}. {k.nguon} {k.luu_y}</li>
+                <li key={k.ma}><b className="text-fg">{k.ten}</b>{haiCham()}{ketCau(k.nghia)} {k.nguon} {k.luu_y}</li>
               ))}
             </ul>
           </details>
@@ -154,7 +155,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
         {d.tuoi && (
           <p className={`mt-3 flex items-start gap-2 rounded-xl border p-3 text-sm ${mauTuoi ? mauTuoi.o : "border-gold/40 bg-gold/5"}`} data-testid="tuoi-ban">
             <UserRound className={`mt-0.5 size-4 shrink-0 ${mauTuoi ? mauTuoi.chu : "text-gold"}`} aria-hidden />
-            <span>{`${c("the.tuoi_ban")} `}<b>{d.tuoi.can_chi}</b>{d.tuoi.uoc_luong ? c("the.uoc_luong") : ""}: <b className={mauTuoi ? mauTuoi.chu : "text-gold"}>{d.tuoi.quan_he.ten}</b> — {d.tuoi.quan_he.nghia}.</span>
+            <span>{`${c("the.tuoi_ban")} `}<b>{d.tuoi.can_chi}</b>{d.tuoi.uoc_luong ? c("the.uoc_luong") : ""}{haiCham()}<b className={mauTuoi ? mauTuoi.chu : "text-gold"}>{d.tuoi.quan_he.ten}</b> — {ketCau(d.tuoi.quan_he.nghia)}</span>
           </p>
         )}
       </div>
@@ -200,7 +201,7 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
           <summary className="cursor-pointer text-gold">{c("the.giai_nghia")}</summary>
           <dl className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
             {[...d.nghi, ...d.ky].filter((x) => x.nghia).map((x) => (
-              <div key={x.ma} className="flex gap-1.5"><dt className="font-medium">{x.ten}:</dt><dd className="text-fg-muted">{x.nghia}{x.ten_goc && <span className="text-fg-faint">{en ? c("the.ten_goc", { ten: x.ten_goc }) : <> · sách xưa ghi: {x.ten_goc}</>}</span>}</dd></div>
+              <div key={x.ma} className="flex gap-1.5"><dt className="font-medium">{x.ten}{haiCham().trim()}</dt><dd className="text-fg-muted">{x.nghia}{x.ten_goc && <span className="text-fg-faint">{en ? c("the.ten_goc", { ten: x.ten_goc }) : <> · sách xưa ghi: {x.ten_goc}</>}</span>}</dd></div>
             ))}
           </dl>
         </details>
@@ -226,8 +227,8 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
 
           <details className="glass rounded-2xl p-5 text-sm">
             <summary className="cursor-pointer text-lg">{c("the.than_sat")}</summary>
-            <p className="mt-3"><span className="font-semibold text-[rgb(var(--tot-chu))]">{c("the.cat_than")}</span> {d.cat_than.map((x) => x.nghia ? `${x.ten} (${x.nghia})` : x.ten).join(", ") || "—"}</p>
-            <p className="mt-2"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("the.hung_sat")}</span> {d.hung_sat.map((x) => x.nghia ? `${x.ten} (${x.nghia})` : x.ten).join(", ") || "—"}</p>
+            <p className="mt-3"><span className="font-semibold text-[rgb(var(--tot-chu))]">{c("the.cat_than")}</span> {keNgang(d.cat_than.map((x) => x.nghia ? `${x.ten}${trongNgoac(x.nghia)}` : x.ten)) || "—"}</p>
+            <p className="mt-2"><span className="font-semibold text-[rgb(var(--chuy-chu))]">{c("the.hung_sat")}</span> {keNgang(d.hung_sat.map((x) => x.nghia ? `${x.ten}${trongNgoac(x.nghia)}` : x.ten)) || "—"}</p>
             <p className="mt-2"><span className="text-fg-muted">{c("the.banh_to")}</span> {d.banh_to.join(" · ")}</p>
             <p className="mt-2"><span className="text-fg-muted">{c("the.thai_than")}</span> {d.thai_than}</p>
           </details>
@@ -239,10 +240,10 @@ export function TheNgay({ d, gon = false }: { d: NgayTot; gon?: boolean }) {
           <Sunrise className={`mt-0.5 size-5 shrink-0 ${d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-moon"}`} aria-hidden />
           {en ? <span className="text-sm"><span className="text-fg-muted">{c("the.ngay_mai", { am: d.ngay_mai.am })}</span>{" "}
             {c("the.ngay_mai_dao", { dao: d.ngay_mai.hoang_dao ? c("the.hoang_dao_ngan") : c("the.hac_dao_ngan"), truc: d.ngay_mai.truc })}
-            {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${d.ngay_mai.ky_dan_gian.join(", ")}`}</span>
+            {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${keNgang(d.ngay_mai.ky_dan_gian)}`}</span>
           : <span className="text-sm"><span className="text-fg-muted">Ngày mai ({d.ngay_mai.am} âm):</span>{" "}
             <b className={d.ngay_mai.hoang_dao ? "text-[rgb(var(--tot-chu))]" : "text-moon"}>{d.ngay_mai.hoang_dao ? "Hoàng đạo" : "Hắc đạo"}</b> · trực {d.ngay_mai.truc}
-            {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${d.ngay_mai.ky_dan_gian.join(", ")}`}</span>}
+            {d.ngay_mai.ky_dan_gian.length > 0 && ` · ${keNgang(d.ngay_mai.ky_dan_gian)}`}</span>}
         </Link>
         {d.ngay_tot_gan && (
           <Link href={lk.ngay(d.ngay_tot_gan.ngay)} className="the-tot flex items-start gap-3 rounded-2xl border p-4 transition" data-testid="ngay-tot-gan">
@@ -285,7 +286,7 @@ function ConGiap({ d }: { d: NgayTot }) {
           return (
           <li key={x.chi} className={`rounded-xl border px-3 py-2 text-sm ${m ? m.o : "border-line/70 bg-surface"}`} data-ma={x.ma ?? "binh"}>
             <b>{c("cg.tuoi", { chi: x.chi })}</b> <span className={m ? m.chu : "text-fg-muted"}>· {x.ten}</span>
-            <span className="mt-0.5 block text-xs text-fg-muted">{x.nghia.charAt(0).toUpperCase() + x.nghia.slice(1)}.</span>
+            <span className="mt-0.5 block text-xs text-fg-muted">{ketCau(x.nghia.charAt(0).toUpperCase() + x.nghia.slice(1))}</span>
           </li>
           );
         })}
@@ -309,7 +310,7 @@ function ViecLon({ d }: { d: NgayTot }) {
             <Link href={lk.viecThang(v.slug, y, m)} className={`block rounded-xl border px-3 py-2 text-sm transition ${v.danh_gia === "tot" ? "the-tot" : v.danh_gia === "tranh" ? "the-chuy" : "border-line/70 bg-surface hover:border-gold/50"}`}>
               <b>{v.ten}</b>{" "}
               <span className={v.danh_gia === "tot" ? "font-semibold text-[rgb(var(--tot-chu))]" : v.danh_gia === "tranh" ? "font-semibold text-[rgb(var(--chuy-chu))]" : "text-fg-muted"}>· {c(NHAN_VIEC[v.danh_gia])}</span>
-              <span className="mt-0.5 block text-xs text-fg-muted">{v.chu.charAt(0).toUpperCase() + v.chu.slice(1)}.</span>
+              <span className="mt-0.5 block text-xs text-fg-muted">{ketCau(v.chu.charAt(0).toUpperCase() + v.chu.slice(1))}</span>
             </Link>
           </li>
         ))}

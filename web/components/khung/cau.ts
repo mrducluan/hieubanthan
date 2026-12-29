@@ -21,3 +21,8 @@ export const keNgang = (ds: string[]): string => ds.join(maHien().startsWith("zh
 
 /** Câu + dấu chấm cuối theo lối viết của ngôn ngữ ("。" ở tiếng Hoa); câu đã có dấu kết thì giữ nguyên. */
 export const ketCau = (s: string): string => (/[.!?。！？]$/.test(s.trim()) ? s : s + D("."));
+
+/** Dấu hai chấm và cặp ngoặc theo lối viết của ngôn ngữ: tiếng Hoa dùng dấu toàn khổ "：", "（…）". */
+const hoa = (): boolean => maHien().startsWith("zh");
+export const haiCham = (): string => (hoa() ? "：" : ": ");
+export const trongNgoac = (s: string): string => (hoa() ? `（${s}）` : ` (${s})`);

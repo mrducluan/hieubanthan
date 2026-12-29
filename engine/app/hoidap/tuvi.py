@@ -1046,7 +1046,7 @@ def _them_chu_y(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict, bc
     không có hộp của mảng thì tính bằng `chu_y_nam.tuvi_nam`)."""
     from app.luangiai import chu_y_nam as cyn  # noqa: PLC0415
     tz = sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ)
-    nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2]
+    nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, az.tz_cua(sinh.get("lich")))[2]
     nam_am_sinh = lunar.solar_to_lunar(sinh["ngay"].day, sinh["ngay"].month, sinh["ngay"].year, tz)[2]
 
     def tinh(mg: str) -> list[dict]:
@@ -1704,7 +1704,7 @@ def _them_so_nam(goi: dict, pl: dict, sinh: dict, ngay_xem: dt.date, ls: dict) -
     if not nam_hoi:
         return
     tz = sinh.get("tz_lich", config.CALENDAR_MERIDIAN_TZ)
-    nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2]
+    nam_am_xem = lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, az.tz_cua(sinh.get("lich")))[2]
     nam_am_sinh = lunar.solar_to_lunar(sinh["ngay"].day, sinh["ngay"].month, sinh["ngay"].year, tz)[2]
     dong = tvd.dong_muoi_nam(ls, tvd.cham_cung(ls), nam_am_xem, nam_am_sinh, sinh.get("gioi_tinh"),
                              tuoi_nay=hc.tuoi_tron(sinh["ngay"], ngay_xem))
@@ -1724,7 +1724,7 @@ def tra_loi(cau_hoi: str, che_do: str = "tham_khao", sinh: dict | None = None,
     finally:
         NGUOI_THAN.reset(tok)
     from app.luangiai import loi_tre  # noqa: PLC0415
-    kq = hieu_ban_ngu.them_ho_tro(kq, hbn)
+    kq = hieu_ban_ngu.tra_mon_khac(hieu_ban_ngu.them_ho_tro(kq, hbn), hbn, "tuvi")
     return loi_tre.hoi(kq, cau_hoi, (sinh or {}).get("ngay"), ngay_xem or config.hom_nay_vn(),
                        (kq.get("phan_loai") or {}).get("cung"))
 
@@ -1748,6 +1748,31 @@ def _tra_loi_ngon_ngu(cau_hoi: str, che_do: str = "tham_khao", sinh: dict | None
     if pl["xu_ly"] != "an_toan" and _at.ho_tro_mem_en(cau_hoi):     # tầng hỗ trợ MỀM — chỉ bản ngôn ngữ khác tiếng Việt
         kq["ho_tro"] = _at.loi_ho_tro_mem()
     return kq
+
+
+HOI_SAO_CUNG = [r"co (nhung )?(chinh tinh|sao) (gi|nao)", r"(chinh tinh|chu tinh|sao chinh) .{0,30}la (gi|sao (gi|nao))"]
+
+
+_PHU_CHINH = frozenset(("Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Lộc Tồn", "Thiên Mã", "Kình Dương", "Đà La",
+                        "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"))
+
+
+def _cau_sao_cung(ls: dict, ten: str) -> str:
+    """RS-BA2: "cung X của tôi có sao gì" → nêu thẳng sao trong cung; vô chính diệu thì nói rõ đang đọc nhờ cung đối diện."""
+    ds12 = {c["ten"]: c for c in ls["cung"]}
+    c = ds12[ten]
+    sao = lambda x: ", ".join(L("hoi.tv.tra.sao", "{sao} ({ds})", sao=_ts(s["ten"]), ds=_tsang(s["do_sang"])) if s.get("do_sang") else _ts(s["ten"])   # noqa: E731
+                              for s in x["chinh_tinh"])
+    phu = [p for p in c["phu_tinh"] if p in _PHU_CHINH]
+    if c["chinh_tinh"]:
+        r = L("hoi.tv.tra.cung", "Cung {cung} của bạn có chính tinh {ds}.", cung=_tc(ten), ds=sao(c))
+    else:
+        doi = next(x for x in ls["cung"] if x["chi"] == tuvi_do_sang_vn.CHI[(tuvi_do_sang_vn.CHI.index(c["chi"]) + 6) % 12])
+        r = L("hoi.tv.tra.cung_trong", "Cung {cung} của bạn không có chính tinh, nên đọc nhờ sao của cung đối diện ({doi}): {ds}.",
+              cung=_tc(ten), doi=_tc(doi["ten"]), ds=sao(doi))
+    if phu:
+        r += L("hoi.tv.tra.phu", " Sao phụ đi cùng: {ds}.", ds=_dss(phu))
+    return r
 
 
 def _raw(pl: dict) -> str | None:
@@ -1798,7 +1823,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             lnm = lnm if ngon_ngu.la_viet() else _th.luu_nguyet(lnm)
         if pl.get("sao_luu") and vh is not None:           # EN-5.2: sao lưu của đúng năm được hỏi
             xem_sl = dt.date.fromisoformat(vh["ngay_xem"])
-            tz_sl = az.TZ_TRUNG if sinh.get("lich") == "trung" else config.CALENDAR_MERIDIAN_TZ   # cùng lịch với báo cáo
+            tz_sl = az.tz_cua(sinh.get("lich"))   # cùng lịch với báo cáo
             sl_nam = lunar.solar_to_lunar(xem_sl.day, xem_sl.month, xem_sl.year, tz_sl)[2]
             nho_sl = hc.tuoi_tron(sinh["ngay"], xem_sl) < config.TUOI_NGUOI_LON
             them["sao_luu"] = {**tvsl.doc(ls, az.sao_luu_nam(
@@ -1809,7 +1834,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
             them["nhip"] = nhip3.lap(sinh, ngay_xem, sinh.get("luu_nguyet", ln.MAC_DINH), ls=ls)
         if (yd or pl["loai"] == "phi_hoa") and ls.get("can_nam"):
             xem_phi = dt.date.fromisoformat(vh["ngay_xem"]) if vh else ngay_xem
-            nam_am = lunar.solar_to_lunar(xem_phi.day, xem_phi.month, xem_phi.year, config.CALENDAR_MERIDIAN_TZ)[2]
+            nam_am = lunar.solar_to_lunar(xem_phi.day, xem_phi.month, xem_phi.year, az.tz_cua(sinh.get("lich")))[2]
             them["phi"] = phl.lap(ls, ls["can_nam"], nam_am if (ch.get("han") or yd == "tong_quan_nam") else None)
     goi = goi_bang_chung(pl, ls, vh, vh_toi, lnm, them)
     if pl["loai"] in _LOAI_KIEN_THUC and pl.get("phuong_phap") and not goi["can_them"]:
@@ -1819,7 +1844,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     if ls is not None and pl["loai"] in ("la_so", "han") and not goi["can_them"]:
         bc_ds = _them_doi_song(goi, pl, sinh, ngay_xem, ls, vh)
     if pl.get("sao_han") and sinh and not goi["can_them"]:
-        nam_xem = pl["nam_xem"] or lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2] \
+        nam_xem = pl["nam_xem"] or lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, az.tz_cua(sinh.get("lich")))[2] \
             + (1 if pl["han_sau"] else 0)
         goi["muc"].insert(0, chung.muc_sao_han(nam_xem, sinh["ngay"].year, sinh["gioi_tinh"], sinh["ngay"].month, sinh["ngay"].day))
         chung.ket(goi)
@@ -1839,6 +1864,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     if pl["xu_ly"] not in chung.DAC_BIET:            # EN-3b: đoạn mở đầu trả lời đúng điều được hỏi
         van = mo_dau.dat_dau(van, mo_dau.doi_song_mo(goi, pl["cau_chuan_hoa"], "tuvi", _raw(pl), khoa=("hoi.tv", "mo"), goc=pl.get("cau_goc")), goi,
                              khoa=("hoi.tv", "dat"))
+        if ls is not None and pl["loai"] == "la_so" and len(pl["cung"]) == 1 and chung.co(pl["cau_chuan_hoa"], HOI_SAO_CUNG):
+            van = _cau_sao_cung(ls, pl["cung"][0]) + "\n\n" + van
     goi.pop("_cung_diem", None)
     van = ybs.xep_cuoi(van, mo_dau._CHAN + chung._CHAN, khoa=("hoi.tv", "xep"))
     if NGUOI_THAN.get() and ls is not None and pl["xu_ly"] not in chung.DAC_BIET:
@@ -1890,7 +1917,7 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
         )
         if (kq.get("go_nut_doi_song") or {}).get("ma") == "go_loi_phan_doa":
             kq.pop("luan_hoi", None)      # người hỏi đang lo vì bị phán → không chồng thêm một nhãn của lá số lên nỗi lo
-        nam_sh = pl["nam_xem"] or lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, config.CALENDAR_MERIDIAN_TZ)[2] \
+        nam_sh = pl["nam_xem"] or lunar.solar_to_lunar(ngay_xem.day, ngay_xem.month, ngay_xem.year, az.tz_cua(sinh.get("lich")))[2] \
             + (1 if pl["han_sau"] else 0)
         ngan = chung.sao_han_ngan(pl, cau_hoi, sinh, goi, nam_sh, sinh["ngay"].year, sinh["ngay"].month, sinh["ngay"].day)
         if ngan:

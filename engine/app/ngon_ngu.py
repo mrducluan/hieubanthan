@@ -143,6 +143,13 @@ def gio_lich() -> float:
     return float(so().get("gio_lich", CALENDAR_MERIDIAN_TZ))
 
 
+def gio_lich_doc() -> float:
+    """Như `gio_lich` nhưng theo NGƯỜI ĐỌC: không đổi khi đang chạy lượt "bản Việt quyết" (năm âm, ngày Tết, con giáp của một người phải
+    như nhau ở cả hai lượt)."""
+    from app.config import CALENDAR_MERIDIAN_TZ  # noqa: PLC0415
+    return float(SO.get(NGUOI_DOC.get(), {}).get("gio_lich", CALENDAR_MERIDIAN_TZ))
+
+
 def _khoa_truong_phai() -> tuple:
     global _TP
     if _TP is None:

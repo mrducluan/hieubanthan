@@ -25,7 +25,7 @@ const MAU_TS: Record<string, string> = { "cát": "var(--ls-cat)", "hung": "var(-
 
 // --------------------------------------------------------------------------- bảng tứ trụ
 /** `phuChu`: chữ nhỏ cạnh can / chi (bản tiếng Hàn: chữ Hán bên cạnh chữ Hangul). `dao`: xếp giờ → năm từ trái sang như sách Hàn. */
-export function BangTuTru({ ls, phuChu, dao = false }: { ls: LaSoBatTu; phuChu?: Record<string, string>; dao?: boolean }) {
+export function BangTuTru({ ls, phuChu, dao = false, gioTam = false }: { ls: LaSoBatTu; phuChu?: Record<string, string>; dao?: boolean; /** Không biết giờ sinh: ghi rõ trụ giờ là tạm. */ gioTam?: boolean }) {
   const m = ls.mo_rong;
   const { c, tru, anh } = useChuBatTu();
   const ten = useTen();
@@ -41,6 +41,7 @@ export function BangTuTru({ ls, phuChu, dao = false }: { ls: LaSoBatTu; phuChu?:
         {(dao ? [3, 2, 1, 0] : [0, 1, 2, 3]).map((i) => (
           <div key={i} role="columnheader" className="text-center">
             <p className={cn("font-semibold", i === 2 ? "text-[var(--ls-nhan)]" : "")}>{tru(i, "tru")}</p>
+            {gioTam && i === 3 && <p className="text-[0.7rem] leading-snug text-[var(--ls-mo)]">{c("gs.gio_tam")}</p>}
             <p className="hidden text-[0.7rem] text-[var(--ls-mo)] sm:block">{c(`y_tru.${MA_TRU[i]}`)}</p>
           </div>
         ))}
