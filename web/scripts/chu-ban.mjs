@@ -38,6 +38,8 @@ const TRANG_KM = ["components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMa
 /** BA-8 — trang Chỉ tay: dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
 const TRANG_CT = ["components/chi-tay/ChupBanTay.tsx", "components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/nhan-tuong/DoiChieuTuongMenh.tsx"], BANG_CT = ["ct", "ct_trang", "chup", "nt", "gd", "chung", "ten"];
 export const lopCt = (p) => lopRieng(p, TRANG_CT, BANG_CT);
+/** BA-11 — ô nơi sinh trong form đầu trang của ba bản: chỉ chữ của ô. */
+export const lopNs = (p) => JSON.stringify({ gd: Object.fromEntries(Object.entries(p.gd ?? {}).filter(([k]) => k.startsWith("ns.") || ["hs.dang_tai", "hs.mui_gio_noi_sinh", "hs.chon_mui_gio", "hs.may_ban"].includes(k))) }, null, 1) + "\n";
 const doc = (ma) => { const p = path.join(WEB, "lib/ban/phu", `${ma}.json`); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; };
 
 function doThi(goc = TRANG) {
@@ -107,6 +109,7 @@ async function main() {
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `lich-${ma}.json`), lopLich(doc(ma)));
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `km-${ma}.json`), lopKm(doc(ma)));
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `ct-${ma}.json`), lopCt(doc(ma)));
+    fs.writeFileSync(path.join(WEB, "lib/ban/phu", `ns-${ma}.json`), lopNs(doc(ma)));
   } else if (viec === "tach") {
     const p = doc(ma), con = ds.filter((x) => { const [k] = x.i.split("|"); return p[k]?.[x.i.slice(k.length + 1)] === undefined; });
     fs.writeFileSync(tep, "[\n" + con.map((x) => JSON.stringify(x)).join(",\n") + "\n]\n");

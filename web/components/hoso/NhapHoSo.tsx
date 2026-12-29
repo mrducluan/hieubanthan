@@ -9,7 +9,6 @@ import { Label } from "@/components/ui/label";
 import { dinhNgay, ngayAmEn } from "@/lib/dinh-dang";
 import { GIO_DAI_DIEN_KHONG_BIET, luuHoSo, moTaAm, ngayHopLe, NUOC_NGOAI, HoSo } from "@/lib/hoso";
 import { postJson } from "@/lib/goi-api";
-import { useDanhSachTinh } from "@/lib/dia-ly";
 import { nhanUtc, type KetQuaMuiGio } from "@/lib/mui-gio";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { coTrangNuoc } from "@/lib/nuoc-co-trang";
@@ -110,14 +109,14 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const [gio, setGio] = useState(macDinh?.do_tin_gio === "unknown" ? "" : macDinh?.gio ?? "");
   const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? "exact");
   const [gioiTinh, setGioiTinh] = useState<string>(macDinh?.gioi_tinh ?? "");
-  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? (en && can === "day_du" ? NUOC_NGOAI : ""));   // bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố
+  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? "");   // bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố
   const [gioMuaHe, setGioMuaHe] = useState(Boolean(macDinh?.gio_mua_he));
   const [utcNoiSinh, setUtcNoiSinh] = useState(typeof macDinh?.utc_noi_sinh === "number" ? String(macDinh.utc_noi_sinh) : "");
   // QTE-2 giai đoạn 0: nước + thành phố nơi sinh (mã thành phố "us-san_jose" hoặc mã vùng IANA khi chọn "Khác").
   const [muiGio, setMuiGio] = useState<string>(macDinh?.mui_gio ?? "");
   // NS-QT: nơi đã chọn (engine trả kèm mã nước + cờ giờ mặt trời / Nam bán cầu); mã IANA tay → null.
   const [noiChon, setNoiChon] = useState<NoiSinh | null>(null);
-  const nuoc = noiChon ? noiChon.nuoc.toLowerCase() : "";
+  const nuoc = noiChon && !noiChon.tinh ? noiChon.nuoc.toLowerCase() : "";
   const [kqMuiGio, setKqMuiGio] = useState<KetQuaMuiGio | null>(null);
   const [vung, setVung] = useState<string>(macDinh?.vung ?? "");
   // EN-2 mục 5: tình trạng tự chọn (chỉ trên máy). Giữ giá trị cũ cả khi ô không hiện ở trang đang mở.
@@ -137,7 +136,6 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const ngayRef = useRef<HTMLInputElement>(null);
   const thangRef = useRef<HTMLInputElement>(null);
   const namRef = useRef<HTMLInputElement>(null);
-  const { tinh, loi: loiTinh, thuLai: taiLaiTinh } = useDanhSachTinh();
 
   const d = Number(ngay), m = Number(thang), y = Number(nam);
   const duSo = d > 0 && m > 0 && nam.length === 4 && y >= 1900;
@@ -195,17 +193,16 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const duong = lich === "duong" ? (coTheDoi ? { ngay: d, thang: m, nam: y } : null) : doi?.duong ?? null;
   const isoDuong = duong ? `${duong.nam}-${String(duong.thang).padStart(2, "0")}-${String(duong.ngay).padStart(2, "0")}` : null;
   const truoc1975 = isoDuong ? isoDuong < "1975-06-13" : false;
-  const tinhChon = tinh?.find((t) => t.ma === noiSinh);
-  const canVung = truoc1975 && tinhChon?.vung === null;   // Quảng Trị: vắt ngang vĩ tuyến 17
+  const canVung = truoc1975 && noiChon?.ma === noiSinh && noiChon.vung === null;   // Quảng Trị: vắt ngang vĩ tuyến 17
 
   async function gui(e: React.FormEvent) {
     e.preventDefault();
     if (ten.trim().length < 2 || !/\p{L}/u.test(ten)) return setLoi(g("hs.loi_ten"));
     if (!coTheDoi) return setLoi(g("hs.loi_ngay", { lich: lich === "am" ? g("hs.am") : g("hs.duong") }));
     const khongBietGio = doTin === "unknown";
-    if (can === "day_du" && ((!gio && !khongBietGio) || !gioiTinh || !noiSinh)) return setLoi(g("hs.loi_day_du"));
+    if (can === "day_du" && ((!gio && !khongBietGio) || !gioiTinh)) return setLoi(g("hs.loi_day_du"));
     // Bản Anh: chọn sẵn "ngoài Việt Nam" nên phải có thành phố (hoặc múi giờ khai tay) — thiếu thì lá số lập nhầm múi giờ.
-    if (en && can === "day_du" && noiSinh === NUOC_NGOAI && !muiGio && utcNoiSinh === "") return setLoi(g("hs.loi_thanh_pho"));
+    if (can === "day_du" && (!noiSinh || (noiSinh === NUOC_NGOAI && !muiGio && utcNoiSinh === "" && !gioMuaHe && macDinh?.noi_sinh !== NUOC_NGOAI))) return setLoi(g("hs.loi_thanh_pho"));
     if (can === "gioi_tinh" && !gioiTinh) return setLoi(g("hs.loi_gioi_tinh"));
     if (can === "day_du" && canVung && !vung) return setLoi(g("hs.loi_vung"));
     setLoi(null);
@@ -254,7 +251,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   function thuHoi() {
     thuHoiDongY();
     setTen(""); setNgay(""); setThang(""); setNam(""); setNhuan(false); setLich("duong"); setLichAm("viet");
-    setTenKhac(""); setGio(""); setDoTin("exact"); setGioiTinh(""); setNoiSinh(en && can === "day_du" ? NUOC_NGOAI : ""); setGioMuaHe(false); setVung("");
+    setTenKhac(""); setGio(""); setDoTin("exact"); setGioiTinh(""); setNoiSinh(""); setMuiGio(""); setGioMuaHe(false); setVung("");
     setUtcNoiSinh(""); setTinhTrang("");
     setMoThem(Boolean(can)); setDoi(null); setLoiDoi(null); setLoi(null);
   }
@@ -396,22 +393,11 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
               </Select>
             </div>
             {can !== "gioi_tinh" && (
-              <div className="space-y-2">
-                <Label htmlFor="noi-sinh">{c("ho_so.noi_sinh")}</Label>
-                <Select id="noi-sinh" value={noiSinh} onChange={(e) => setNoiSinh(e.target.value)} disabled={!tinh && !loiTinh}>
-                  <option value="">{tinh ? g("hs.chon_tinh") : g("hs.dang_tai")}</option>
-                  <option value={NUOC_NGOAI}>{g("hs.nuoc_ngoai")}</option>
-                  {/* EN-ALL: trang Anh gom tỉnh Việt Nam vào một nhóm (người đọc phần lớn sinh ở nước ngoài). */}
-                  {en ? (tinh && <optgroup label={g("hs.nhom_vn")}>{tinh.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}</optgroup>)
-                    : tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
-                </Select>
-                {loiTinh && <button type="button" onClick={taiLaiTinh} className="text-xs text-cinnabar underline">{loiTinh} {g("hs.thu_lai")}</button>}
-              </div>
+              <ONoiSinh id="hs" oId="noi-sinh" lopO="h-12" nhan={c("ho_so.noi_sinh")} tinh={noiSinh} ngoai={muiGio}
+                doi={(t, n) => { setNoiSinh(t); setMuiGio(n); }} onNoi={setNoiChon} />
             )}
             {noiSinh === NUOC_NGOAI && (
               <div className="space-y-2 sm:col-span-2" data-testid="noi-sinh-nuoc-ngoai">
-                {/* NS-QT: ô gõ có gợi ý (GeoNames) thay hai ô chọn Nước → Thành phố; mã cũ + mã vùng IANA vẫn nhận. */}
-                <ONoiSinh id="hs" giaTri={muiGio} doi={setMuiGio} onNoi={setNoiChon} />
                 {kqMuiGio && (
                   <p className="text-xs text-fg-muted" data-testid="xac-nhan-mui-gio">
                     <ChuNhan lopNhan="font-bold text-fg" chu={g("hs.xac_nhan_mg", { utc: nhanUtc(kqMuiGio.utc_chuan) })} />

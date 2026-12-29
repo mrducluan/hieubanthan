@@ -14,8 +14,7 @@ import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { postJson } from "@/lib/goi-api";
 import { GIO_DAI_DIEN_KHONG_BIET, NUOC_NGOAI, useHoSo, tenGoi } from "@/lib/hoso";
-import { useDanhSachTinh } from "@/lib/dia-ly";
-import { ChonNuocThanhPho } from "@/components/hoso/ChonNuocThanhPho";
+import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { cn } from "@/lib/utils";
 import { LOI_NGAY_SINH, docNgaySinh, gioHopLe, isoNgay } from "@/lib/ngay-sinh-nha";
 import { TOI_DA_NGUOI_THAN, luuNguoiThan, useNguoiThan, xoaNguoiThan } from "@/lib/nguoi-than";
@@ -311,7 +310,7 @@ const LOI_THEM: Record<"chua_dong_y" | "trung_vai" | "trung_nguoi" | "day" | "kh
  *  trên /tu-vi. Sửa người đã lưu tại chỗ. Ngày âm do engine đổi (`/api/lich/doi`). Tên gọi, giờ, nơi sinh không gửi /api/gia-dinh. */
 function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThanDs; dangSua: NguoiNha | null; xongSua: () => void; coCho: boolean }) {
   const ds = useGiaDinh() ?? [];
-  const { tinh, loi: loiTinh, thuLai } = useDanhSachTinh();
+  const [noiChon, setNoiChon] = useState<NoiSinh | null>(null);
   const [vai, setVai] = useState<string>("");
   const [tenGoi, setTenGoi] = useState("");
   const [lich, setLich] = useState<"duong" | "am">("duong");
@@ -358,8 +357,7 @@ function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThan
     if (!vai) setVai(x.quan_he === "vo_chong" ? "vo_chong" : "");
   }
 
-  const tinhChon = tinh?.find((t) => t.ma === noiSinh);
-  const canVung = Boolean(noiSinh) && noiSinh !== NUOC_NGOAI && tinhChon?.vung === null && nam.length === 4 && `${nam}-${p2(Number(thang) || 1)}-${p2(Number(ngay) || 1)}` < "1975-06-13";
+  const canVung = Boolean(noiSinh) && noiSinh !== NUOC_NGOAI && noiChon?.ma === noiSinh && noiChon.vung === null && nam.length === 4 && `${nam}-${p2(Number(thang) || 1)}-${p2(Number(ngay) || 1)}` < "1975-06-13";
   const dieuLaSo = moLaSo && (gio || khongBietGio || noiSinh);
 
   async function gui(e: React.FormEvent) {
@@ -490,16 +488,7 @@ function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThan
               <input type="checkbox" checked={khongBietGio} onChange={(e) => setKhongBietGio(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" data-testid="gd-khong-gio" /> Không biết giờ
             </label>
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="gd-noi-sinh">Nơi sinh</Label>
-            <Select id="gd-noi-sinh" value={noiSinh} onChange={(e) => setNoiSinh(e.target.value)} disabled={!tinh && !loiTinh}>
-              <option value="">{tinh ? "— Chọn tỉnh / thành —" : "Đang tải…"}</option>
-              <option value={NUOC_NGOAI}>Nước ngoài</option>
-              {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
-            </Select>
-            {loiTinh && <button type="button" onClick={thuLai} className="text-xs text-cinnabar underline">{loiTinh} Thử lại</button>}
-          </div>
-          {noiSinh === NUOC_NGOAI && <div className="sm:col-span-2"><ChonNuocThanhPho id="gd" giaTri={muiGio} doi={setMuiGio} /></div>}
+          <ONoiSinh id="gd" nhan="Nơi sinh" lopO="h-12" tinh={noiSinh} ngoai={muiGio} doi={(x, n) => { setNoiSinh(x); setMuiGio(n); }} onNoi={setNoiChon} />
           {canVung && (
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="gd-vung">Lúc sinh, nơi ấy thuộc miền nào?</Label>

@@ -503,7 +503,7 @@ export const CHU_TU_VI_UI = {
   // ---------------------------------------------------------------- người thân (NguoiThan.tsx — chữ chung ở lib/chu/chung.ts)
   "nt.loi_ngay": m(NT, "Ngày sinh chưa đúng — kiểm tra lại.", "That birth date does not look right — please check."),
   "nt.loi_gio": m(NT, "Nhập giờ sinh, hoặc tích “Không biết giờ”.", "Enter a birth time, or tick “I don't know the time”."),
-  "nt.loi_thanh_pho": m(NT, "Gõ tên thành phố nơi sinh rồi chọn trong danh sách gợi ý.", "Type the city of birth, then pick it from the list."),
+  "nt.loi_thanh_pho": m(NT, "Gõ nơi sinh rồi chọn trong danh sách gợi ý.", "Type the city of birth, then pick it from the list."),
   "nt.loi_gioi": m(NT, "Chọn giới tính và nơi sinh để an được lá số.", "Choose a sex and birthplace so the chart can be set up."),
   "nt.quan_he": m(NT, "Quan hệ", "Relationship"),
   "nt.ngay_sinh": m(NT, "Ngày sinh", "Birth date"),

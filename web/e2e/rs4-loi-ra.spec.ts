@@ -43,10 +43,10 @@ test("trang Chiêm tinh: link sang Cố vấn mang tên 'Hỏi một quyết đ�
   await expect(page.locator("main")).not.toContainText("Cố vấn Tam Tài");
 });
 
-test("Cố vấn: nơi sinh là ô chọn tỉnh (không gõ tự do), gửi mã tỉnh cho engine", async ({ page }) => {
+test("Cố vấn: ô nơi sinh hiện tên tỉnh của hồ sơ, gửi mã tỉnh cho engine", async ({ page }) => {
   await napHoSo(page);
   await page.goto("/co-van");
-  await expect(page.getByTestId("cv-chon-noi")).toHaveValue("ha-noi");
+  await expect(page.getByTestId("cv-chon-noi")).toHaveValue("Hà Nội");
   const yc = page.waitForRequest((r) => r.url().endsWith("/api/co-van") && r.method() === "POST");
   await page.locator("textarea").first().fill("Năm sau tôi có nên mở quán cà phê không?");
   await page.getByRole("button", { name: /Xem ba cách nhìn/ }).click();

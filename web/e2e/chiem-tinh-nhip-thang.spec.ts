@@ -1,6 +1,7 @@
 // CT-NT — lịch nhịp 12 tháng của Báo cáo chiêm tinh: nền cả giai đoạn tách khỏi nhịp tháng, mỗi ô có lời riêng
 // (Điểm tốt · Cần lưu ý · Việc nên làm), thêm mảng Sức khoẻ. Lỗi gốc: Thổ tinh nằm một nhà cả năm → 12 ô cùng một câu.
 import { expect, test } from "@playwright/test";
+import { chonNoi } from "./_hoso";
 
 test("/chiem-tinh: lịch nhịp 6 mảng, ô tháng có lời riêng, dải nền nằm riêng", async ({ page }) => {
   await page.goto("/chiem-tinh");
@@ -8,7 +9,7 @@ test("/chiem-tinh: lịch nhịp 6 mảng, ô tháng có lời riêng, dải n�
   await expect(async () => {
     await page.getByTestId("ct-ngay-sinh").fill("1990-03-14");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
-    await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+    await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
     await expect(page.getByTestId("ct-nut-lap")).toBeEnabled({ timeout: 1_000 });
   }).toPass({ timeout: 30_000 });
   await page.getByTestId("ct-nut-lap").click();

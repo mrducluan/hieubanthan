@@ -1,7 +1,7 @@
 // EN-ALL GĐ 4 — /en/zi-wei-dou-shu: rewrite của /tu-vi (một cây component, ngôn ngữ là ngữ cảnh). Trang Anh không lộ chữ
 // Việt (chữ hiển thị + aria/title/placeholder, trừ tên người dùng gõ), lá số SVG vẽ với nhãn Anh ở cả hai giao diện, báo cáo
 // mở chương, cụm kiến thức + trang con, 308 slug, hreflang hai chiều, không cuộn ngang ở 390px.
-import { chonNoiSinh } from "./_hoso";
+import { chonNoi, chonNoiSinh } from "./_hoso";
 import { test, expect, type Page } from "@playwright/test";
 import { CHU_TU_VI_UI } from "../lib/chu/tu-vi";
 import { CHU_TU_VI } from "../lib/chu/cong-cu";
@@ -178,7 +178,6 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await page.fill("#gio-sinh", "08:30");
     await page.selectOption("#gioi-tinh", "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
-    await page.selectOption("#noi-sinh", "nuoc_ngoai");
     await chonNoiSinh(page, "hs", "new york", "New York City");
     await page.getByRole("button", { name: "Agree and see my result" }).click();
 
@@ -263,7 +262,7 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await page.fill("#gio-sinh", "08:30");
     await page.selectOption("#gioi-tinh", "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
-    await page.selectOption("#noi-sinh", "ha-noi");
+    await chonNoi(page.locator("#noi-sinh"), "Hanoi");
     await page.getByRole("button", { name: "Agree and see my result" }).click();
     await expect(page.getByTestId("la-so-tu-vi").locator("svg").first()).toBeVisible({ timeout: 40_000 });
     // Can chi của cung viết đủ (chữ đầu Jia/Ji, Geng/Gui trùng nhau), nhãn lớp năm là "Year …"
@@ -282,8 +281,6 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await page.fill("#ht-gio", "14:15");
     await page.selectOption("#ht-gioi-tinh", "nu");
     await expect(page.locator("#ht-noi-sinh")).toBeEnabled({ timeout: 20_000 });
-    await page.selectOption("#ht-noi-sinh", "nuoc_ngoai");
-    await expect(page.getByTestId("ht-nuoc-ngoai")).toBeVisible();
     await chonNoiSinh(page, "ht", "new york", "New York City");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     expect((await f.innerText()).split("\n").filter((l) => VIET.test(l))).toEqual([]);

@@ -2,7 +2,10 @@
 // UI-5 — ô nhập ngày giờ sinh của bản dùng kho lời riêng (/zh-hant, /zh-hans, /ko). Không lưu gì trên máy, không gửi ngày sinh vào đo lường.
 import { useId, useState, type FormEvent } from "react";
 import Lien from "@/components/khung/Lien";
-import type { ChuForm, MaMon, NoiSinh } from "@/lib/ban/kieu";
+import { PhuThem } from "@/components/ban/PhuThem";
+import { ONoiSinh } from "@/components/hoso/ONoiSinh";
+import { NUOC_NGOAI } from "@/lib/hoso";
+import type { ChuForm, MaMon } from "@/lib/ban/kieu";
 import type { VaoSinh } from "@/lib/ban/cho";
 import { postJson } from "@/lib/goi-api";
 import { cn } from "@/lib/utils";
@@ -12,13 +15,13 @@ const so = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) =>
 const hai = (n: number | string) => String(n).padStart(2, "0");
 const x = (s: string, n: number) => s.replace("{x}", String(n));
 
-export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
-  chu: ChuForm; noiSinh: NoiSinh[]; /** Trang nói về dữ liệu. */ rieng: string; nut: string;
+export function FormBan({ chu, rieng, nut, mon = [], khiGui }: {
+  chu: ChuForm; /** Trang nói về dữ liệu. */ rieng: string; nut: string;
   /** Trang chủ: chọn xem môn nào trước (nút gửi đổi theo). */ mon?: { mon: MaMon; ten: string; nut: string }[];
   /** Trả câu báo lỗi, hoặc null khi xong. */ khiGui: (v: VaoSinh, mon?: MaMon) => Promise<string | null>;
 }) {
   const id = useId();
-  const [v, setV] = useState({ y: "", m: "", d: "", h: "", p: "0", gt: "", noi: noiSinh[0]?.ma ?? "", chinh: true, lich: "duong" as "duong" | "am" | "nhuan", mon: mon[0]?.mon });
+  const [v, setV] = useState({ y: "", m: "", d: "", h: "", p: "0", gt: "", tinh: NUOC_NGOAI, ngoai: chu.noiDau.ma, tenNoi: chu.noiDau.ten, chinh: true, lich: "duong" as "duong" | "am" | "nhuan", mon: mon[0]?.mon });
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const dat = (o: Partial<typeof v>) => setV((c) => ({ ...c, ...o }));
@@ -29,6 +32,7 @@ export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
     const that = new Date(Date.UTC(y, m - 1, d)), am = v.lich !== "duong";
     if (!y || y < 1920 || !m || !d || (am ? d > 30 : that.getUTCMonth() !== m - 1 || that.getUTCDate() !== d)) return setLoi(chu.loiNgay);
     if (v.h === "" || !v.gt) return setLoi(chu.loiThieu);
+    if (!v.tinh || (v.tinh === NUOC_NGOAI && !v.ngoai)) return setLoi(chu.loiNoi);
     setDang(true); setLoi(null);
     if (am) {                         // ngày âm: máy tính đổi sang dương, web không tự đổi
       const k = await postJson<{ duong: { ngay: number; thang: number; nam: number } }>("/api/lich/doi", { chieu: "am_sang_duong", ngay: d, thang: m, nam: y, nhuan: v.lich === "nhuan", lich: chu.lichAm })
@@ -36,7 +40,7 @@ export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
       if (!k) { setDang(false); return setLoi(chu.lich.loi); }
       ({ nam: y, thang: m, ngay: d } = k);
     }
-    setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, gio_sinh: `${hai(v.h)}:${hai(v.p)}`, gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.noi, ...(chu.chinhGio ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
+    setLoi(await khiGui({ ngay_sinh: `${y}-${hai(m)}-${hai(d)}`, gio_sinh: `${hai(v.h)}:${hai(v.p)}`, gioi_tinh: v.gt as "nam" | "nu", noi_sinh: v.tinh, ...(v.ngoai ? { mui_gio: v.ngoai } : {}), ten_noi: v.tenNoi, ...(chu.chinhGio ? { gio: v.chinh ? "noi_sinh" : "dong_ho" } as const : {}) }, v.mon));
     setDang(false);
   }
   const nhan = "mb-1 block text-sm font-medium";
@@ -72,8 +76,8 @@ export function FormBan({ chu, noiSinh, rieng, nut, mon = [], khiGui }: {
               <label key={k} className={cn("flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border bg-surface", v.gt === k ? "border-jade font-semibold" : "border-line")}>
                 <input type="radio" name={`${id}-gt`} value={k} checked={v.gt === k} onChange={() => dat({ gt: k })} className="accent-[rgb(var(--jade))]" />{t}</label>))}</div>
           </fieldset>
-          <div><label htmlFor={`${id}-noi`} className={nhan}>{chu.noi}</label>
-            <select id={`${id}-noi`} className={O} value={v.noi} onChange={(e) => dat({ noi: e.target.value })}>{noiSinh.map((n) => <option key={n.ma} value={n.ma}>{n.ten}</option>)}</select></div>
+          <PhuThem phu={chu.phuNoi}><ONoiSinh id="ban" oId={`${id}-noi`} nhan={chu.noi} tinh={v.tinh} ngoai={v.ngoai} tenDau={chu.noiDau.ten} lopNhan="block text-sm font-medium"
+            doi={(tinh, ngoai) => dat({ tinh, ngoai, tenNoi: ngoai.split("/").pop()!.replace(/_/g, " ") })} onNoi={(n) => n && dat({ tenNoi: n.ten })} /></PhuThem>
         </div>
         {chu.chinhGio && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={v.chinh} onChange={(e) => dat({ chinh: e.target.checked })} className="size-5 shrink-0 accent-[rgb(var(--jade))]" />{chu.chinhGio}</label>}
       </div>

@@ -14,12 +14,11 @@ import { NutChiaSeHai } from "@/components/chia-se/NutChiaSeHai";
 import { NhanLop } from "@/components/huyen-hoc/KhoiMoLuoi";
 import { HopNoiBat, KiemChungBai } from "@/components/luan-giai/HopNoiBat";
 import { ChonTuNguoiThan, LuuSauHopTham } from "@/components/huyen-hoc/NguoiThan";
-import { ChonNuocThanhPho } from "@/components/hoso/ChonNuocThanhPho";
+import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { MAU_HOA_DIU } from "@/components/huyen-hoc/PhiHoa";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useDanhSachTinh } from "@/lib/dia-ly";
 import { ghi } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
 import { ngayHopLe, NUOC_NGOAI } from "@/lib/hoso";
@@ -53,14 +52,13 @@ export function HopThamTuVi({ laSo, onHoi }: { laSo: ChartInputVao; onHoi: (cau:
   const [vaoNT, setVaoNT] = useState<NguoiThanVao | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
-  const { tinh, loi: loiTinh, thuLai: taiLaiTinh } = useDanhSachTinh();
+  const [noiChon, setNoiChon] = useState<NoiSinh | null>(null);
   const { c, en } = useChuTuVi();
 
   const d = Number(ngay), m = Number(thang), y = Number(nam);
   const iso = `${nam}-${p2(thang)}-${p2(ngay)}`;
-  const tinhChon = tinh?.find((t) => t.ma === noiSinh);
   // Quảng Trị trước 13/6/1975 vắt ngang vĩ tuyến 17 → hỏi bờ sông (như hồ sơ). Chỉ so chuỗi ngày, không tính lịch.
-  const canVung = Boolean(noiSinh) && tinhChon?.vung === null && nam.length === 4 && iso < "1975-06-13";
+  const canVung = Boolean(noiSinh) && noiChon?.ma === noiSinh && noiChon.vung === null && nam.length === 4 && iso < "1975-06-13";
   const duLa = Boolean(gio && gioiTinh && noiSinh);
 
   async function xem(e: React.FormEvent) {
@@ -174,16 +172,7 @@ export function HopThamTuVi({ laSo, onHoi }: { laSo: ChartInputVao; onHoi: (cau:
               <option value="nu">{c("f.nu_gioi")}</option>
             </Select>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="ht-noi-sinh">{c("f.noi_sinh")}</Label>
-            <Select id="ht-noi-sinh" value={noiSinh} onChange={(e) => setNoiSinh(e.target.value)} disabled={!tinh && !loiTinh}>
-              <option value="">{tinh ? c("f.chon_tinh") : c("f.dang_tai")}</option>
-              <option value={NUOC_NGOAI}>{c("f.nuoc_ngoai")}</option>
-              {tinh?.map((t) => <option key={t.ma} value={t.ma}>{t.ten}</option>)}
-            </Select>
-            {loiTinh && <button type="button" onClick={taiLaiTinh} className="text-xs text-cinnabar underline">{loiTinh} {c("f.thu_lai")}</button>}
-          </div>
-          {noiSinh === NUOC_NGOAI && <div className="sm:col-span-3"><ChonNuocThanhPho id="ht" giaTri={muiGio} doi={setMuiGio} /></div>}
+          <ONoiSinh id="ht" nhan={c("f.noi_sinh")} lopO="h-12" tinh={noiSinh} ngoai={muiGio} doi={(x, n) => { setNoiSinh(x); setMuiGio(n); }} onNoi={setNoiChon} />
           {canVung && (
             <div className="space-y-2 sm:col-span-3">
               <Label htmlFor="ht-vung">{c("f.vung")}</Label>

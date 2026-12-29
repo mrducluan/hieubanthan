@@ -2,7 +2,7 @@
 // Kiểm: không tích đồng ý → không lưu; tên gọi không gửi lên máy chủ; bảng năm + cặp nổi bật + việc chung hiện ra; xoá được;
 // xoá hồ sơ thì xoá luôn người nhà; noindex; 390px không cuộn ngang.
 import { test, expect, type Page } from "@playwright/test";
-import { napHoSo, HO_SO_MAU } from "./_hoso";
+import { chonNoi, napHoSo, HO_SO_MAU } from "./_hoso";
 
 async function them(page: Page, vai: string, ten: string, nam: string, gt?: string, dongY = true) {
   const f = page.getByTestId("form-nguoi-nha");
@@ -159,8 +159,7 @@ test("Nhà Tôi: có giờ + nơi sinh → lưu lá số người thân, mở th
   await f.getByTestId("gd-dong-y").check();
   await f.getByRole("button", { name: "Lưu người này" }).click();
   await expect(f.getByRole("alert")).toContainText("nơi sinh");
-  await expect(f.locator("#gd-noi-sinh option").nth(2)).toBeAttached({ timeout: 15_000 });
-  await f.locator("#gd-noi-sinh").selectOption({ index: 2 });
+  await chonNoi(f.getByTestId("gd-chon-noi"), "đà lạt", "Lâm Đồng");
   await f.getByRole("button", { name: "Lưu người này" }).click();
   await expect(page.getByTestId("gd-bao")).toContainText("lá số Tử vi");
   const nt = await page.evaluate(() => localStorage.getItem("hbt.nguoi_than.v1"));

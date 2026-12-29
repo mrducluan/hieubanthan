@@ -2,6 +2,7 @@
 // Kiểm: máy chủ đọc lại cung qua engine rồi ký; mã KHÔNG mang ngày giờ / nơi sinh, không tên người kia, không điểm số;
 // chưa có giờ sinh → không cung Mọc; trang nhận noindex, mời về /chiem-tinh?tu=st.|sd.; ảnh /og có cả bản dọc.
 import { expect, test } from "@playwright/test";
+import { chonNoi } from "./_hoso";
 
 const giai = (ma: string) => Buffer.from(ma.split(".")[0]!, "base64url").toString("utf8");
 const BAN_DO = { ngay_sinh: "1997-03-15", gio_sinh: "09:30", noi_sinh: "ha-noi", gioi_tinh: "nam" };
@@ -71,7 +72,7 @@ test("/chiem-tinh: nút chia sẻ bản đồ sao + hợp đôi, đo share_creat
   await page.goto("/chiem-tinh");
   await page.getByTestId("ct-ngay-sinh").fill("1997-03-15");
   await page.getByTestId("ct-gio-sinh").fill("09:30");
-  await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+  await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
   await page.getByTestId("ct-nut-lap").click();
   await expect(page.getByTestId("ban-do-sao-svg")).toBeVisible({ timeout: 15_000 });
   await page.getByTestId("mo-chia-se-sao").click();
@@ -81,7 +82,7 @@ test("/chiem-tinh: nút chia sẻ bản đồ sao + hợp đôi, đo share_creat
 
   await page.getByTestId("tab-ct-hop-doi").click();
   await page.getByTestId("syn-ngay-sinh-b").fill("1996-09-22");
-  await page.getByTestId("syn-b-chon-noi").selectOption("tp-ho-chi-minh");
+  await chonNoi(page.getByTestId("syn-b-chon-noi"), "TP Hồ Chí Minh");
   await page.getByTestId("syn-dong-y").check();
   await page.getByTestId("syn-nut-soi").click();
   await expect(page.getByTestId("syn-ket-qua")).toBeVisible({ timeout: 15_000 });

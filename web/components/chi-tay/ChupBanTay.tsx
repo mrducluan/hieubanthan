@@ -61,7 +61,7 @@ interface ChiSoMoRongItem {
 }
 export interface KqDoTay {
   hop_le: boolean; loi: string | null; loi_nhac?: string | null; loi_chu?: string; phai?: "tay" | "hop_nhat";
-  nhan?: NhanDo[]; sach_ghi?: SachGhiDo[]; cung?: CungTay[]; bo_nhom_c?: number; cau_ket?: string;
+  nhan?: NhanDo[]; sach_ghi?: SachGhiDo[]; cung?: CungTay[]; bo_nhom_c?: number; hai_loi?: string; cau_ket?: string;
   muc?: MucTay[]; to_hop?: { ma: string; ten: string } | null; goi_y_dang?: string[];
   fuzzy_bridge?: FuzzyTayBridge | null;
   duong_kinh_dien?: DuongKinhDien[];
@@ -990,6 +990,7 @@ export function ChupBanTay() {
                 {kqDong?.hop_le && (kqDong.sach_ghi?.length ?? 0) > 0 && (
                   <div className="rounded-2xl border border-line/70 bg-bg/50 p-4" data-testid="ct-sach-ghi">
                     <p className="text-sm font-semibold text-fg">{chu.sach_toan_bien}</p>
+                    {kqDong.hai_loi && <p className="mt-1 text-xs leading-relaxed text-fg-muted" data-testid="ct-hai-loi">{kqDong.hai_loi}</p>}
                     <ul className="mt-2 space-y-3">
                       {kqDong.sach_ghi!.map((s) => (
                         <li key={s.ma} className="text-sm leading-relaxed">
@@ -1051,8 +1052,10 @@ export function ChupBanTay() {
                     <ul className="mt-2 space-y-2.5 text-xs leading-relaxed">
                       {kqTay.duong_kinh_dien!.map((dk) => (
                         <li key={dk.ma} className="rounded-xl border border-line/50 p-2.5">
-                          <div className="flex flex-wrap items-center justify-between gap-1">
-                            <span className="font-semibold text-fg">{dk.ten}</span>
+                          {/* BA-11: đường máy không thấy rõ trên ảnh → lời gập lại, người xem tự so tay thật rồi mới mở. */}
+                          <details className="group/dk" open={(dk.tin_hieu_cv?.do_ro ?? 0) >= 0.18} data-ro={(dk.tin_hieu_cv?.do_ro ?? 0) >= 0.18 ? "1" : "0"}>
+                          <summary className="flex min-h-[32px] cursor-pointer flex-wrap items-center justify-between gap-1">
+                            <span className="font-semibold text-fg"><span aria-hidden className="mr-1 inline-block text-fg-faint transition-transform group-open/dk:rotate-90">›</span>{dk.ten}</span>
                             {dk.tin_hieu_cv?.do_ro !== undefined ? (
                               <span className={cn(
                                 "rounded-full border px-2 py-0.5 text-[10px]",
@@ -1069,7 +1072,7 @@ export function ChupBanTay() {
                                 {chu.tu_soi_that}
                               </span>
                             )}
-                          </div>
+                          </summary>
                           <p className="mt-1 text-fg-muted">{dk.mat_tich_cuc}</p>
                           <p className="mt-1 text-fg-faint">{dk.mat_tieu_cuc_can_chu_y}</p>
                           {dk.trich && (
@@ -1079,6 +1082,7 @@ export function ChupBanTay() {
                               {dk.nguon && <p className="mt-0.5">— {dk.nguon}</p>}
                             </details>
                           )}
+                          </details>
                         </li>
                       ))}
                     </ul>

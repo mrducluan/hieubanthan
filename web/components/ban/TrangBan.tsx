@@ -12,9 +12,9 @@ import { FormTrangChu } from "@/components/ban/FormTrangChu";
 import { PhuThem } from "@/components/ban/PhuThem";
 import { SoSanhBan } from "@/components/ban/SoSanhBan";
 import type { NamChon } from "@/components/ban/BaiThat";
-import type { BanGoc, ChuCongCu, HoiDap, NoiSinh, TuDien } from "@/lib/ban/kieu";
+import type { BanGoc, ChuCongCu, HoiDap, TuDien } from "@/lib/ban/kieu";
 
-type MucLuc = { cum: Record<string, MucKho[]>; noi_sinh: NoiSinh[] };
+type MucLuc = { cum: Record<string, MucKho[]> };
 const NUT = "btn-primary-v2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold";
 
 export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucLuc }) {
@@ -33,7 +33,7 @@ export function TrangChuBan({ td, goc, ml }: { td: TuDien; goc: BanGoc; ml: MucL
           <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg"><ChuNhan chu={t.loiDan} /></p>
           <div className="mt-5 rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
             <p className="mb-3 font-serif text-xl">{t.tieuDeForm}</p>
-            <FormTrangChu chu={td.form} noiSinh={ml.noi_sinh} rieng={`${goc.goc}/privacy`} mon={td.congCu.map((c) => ({ mon: c.mon, ten: c.ten, nut: c.nut, duong: c.duong }))} />
+            <FormTrangChu chu={td.form} rieng={`${goc.goc}/privacy`} mon={td.congCu.map((c) => ({ mon: c.mon, ten: c.ten, nut: c.nut, duong: c.duong }))} />
           </div>
         </div>
         <div className="relative z-10 flex flex-col items-center">
@@ -72,7 +72,7 @@ export function TrangCongCuBan({ td, goc, cc, ml, nam }: { td: TuDien; goc: BanG
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }]} />
         <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
-        <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} noiSinh={ml.noi_sinh} nam={nam} /></PhuThem>
+        <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} nam={nam} /></PhuThem>
       </div>
       {cc.cum.map((k) => <section key={k}><TieuDeMuc nho={td.trangChu.cum.nho} lon={goc.cum[k]!.ten} mo_ta={goc.cum[k]!.dan} /><LuoiMuc goc={goc} cum={k} ds={ml.cum[k]!} /></section>)}
       <GioiThieuBan g={cc.gioiThieu} />

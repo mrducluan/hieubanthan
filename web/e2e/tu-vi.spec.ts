@@ -38,8 +38,8 @@ test("hồ sơ cũ thiếu nơi sinh: hỏi bổ sung đúng lúc → sinh ở n
   await napHoSo(page, cu);
   await page.goto("/tu-vi");
   const noi = page.getByLabel("Nơi sinh");
-  await expect(noi.locator("option", { hasText: "Hà Nội" })).toHaveCount(1);
-  await noi.selectOption("nuoc_ngoai");
+  await noi.fill("làng nhỏ không có tên");      // không thấy nơi → lối thoát chọn múi giờ, khai tay
+  await page.getByTestId("hs-chon-mui-gio").click();
   // QTE-2: khai tay nằm trong mục gập (mặc định chọn nước + thành phố)
   await page.getByText("Không thấy thành phố? Khai tay múi giờ và giờ mùa hè").click();
   await page.getByLabel(/giờ mùa hè/).check();
@@ -272,7 +272,8 @@ test("EN-6 BI-3: khai tay múi giờ nơi sinh (mục gập) vẫn lưu vào h�
   const { noi_sinh: _bo, ...cu } = HO_SO_MAU;
   await napHoSo(page, cu);
   await page.goto("/tu-vi");
-  await page.getByLabel("Nơi sinh").selectOption("nuoc_ngoai");
+  await page.getByLabel("Nơi sinh").fill("làng nhỏ không có tên");
+  await page.getByTestId("hs-chon-mui-gio").click();
   await page.getByText("Không thấy thành phố? Khai tay múi giờ và giờ mùa hè").click();
   const mg = page.getByLabel("Múi giờ chuẩn nơi sinh");
   await expect(mg).toHaveValue("");
@@ -288,7 +289,6 @@ test("QTE-2 giai đoạn 0: sinh ở nước ngoài → chọn nước + thành 
   const { noi_sinh: _bo, ...cu } = HO_SO_MAU;   // 17/05/1990 12:30 — Los Angeles đang giờ mùa hè (PDT)
   await napHoSo(page, cu);
   await page.goto("/tu-vi");
-  await page.getByLabel("Nơi sinh").selectOption("nuoc_ngoai");
   await chonNoiSinh(page, "hs", "san jo", "San Jose");
   await expect(page.getByTestId("hs-noi-da-chon")).toContainText("California, Hoa Kỳ · 37,34°B 121,89°T");
   // dòng xác nhận do engine tra tzdata: UTC−8, đang giờ mùa hè

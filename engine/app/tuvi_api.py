@@ -24,7 +24,7 @@ from app.kb import ten as _ten
 from app.kb.loi import L
 from app.kb import tu_dien
 from app.luangiai import cach_doc_tai, hoan_canh, sach_ghi_mon, sach_xua
-from app.calc import can_chi, dia_ly, lunar, mui_gio, tuvi_cach_cuc, tuvi_do_sang_vn, timebase, tuan_triet_vendor, tuvi_an_sao, tuvi_thai_tue_vn
+from app.calc import can_chi, dia_danh, dia_ly, lunar, mui_gio, tuvi_cach_cuc, tuvi_do_sang_vn, timebase, tuan_triet_vendor, tuvi_an_sao, tuvi_thai_tue_vn
 from app.calc import tuvi_luu_nguyet as calc_luu_nguyet
 from app.hoidap import tuvi as hoidap_tv
 from app.luangiai import tuvi_luu_nguyet as luan_luu_nguyet
@@ -181,7 +181,9 @@ class _DauVao:
         self.vi_do = (16.0 if tinh else None) if not nuoc_ngoai else (self.thanh_pho or {}).get("vi_do")
         self.ten_noi = (tinh["ten"] if tinh else None) if not nuoc_ngoai else (self.thanh_pho or {}).get("ten_en") or (self.thanh_pho or {}).get("ten")
         if nuoc_ngoai and ngon_ngu.hien_tai() in ban_gon.cac_ma():      # tên nơi sinh bằng tiếng của bản (danh sách của form bản ấy)
-            self.ten_noi = next((n["ten"].split("·")[0] for n in ban_gon.doc(ngon_ngu.hien_tai(), "chung")["noi_sinh"] if n["ma"] == inp.mui_gio), self.ten_noi)
+            gn = str(inp.mui_gio or "")
+            self.ten_noi = (dia_danh.ten_ban_dia(int(gn[3:]), ngon_ngu.hien_tai()) if gn[:3] == "gn-" and gn[3:].isdigit() else None) or \
+                next((n["ten"].split("·")[0] for n in ban_gon.doc(ngon_ngu.hien_tai(), "chung")["noi_sinh"] if n["ma"] == inp.mui_gio), self.ten_noi)
         self.doi_mat_troi: int | None = None   # phút đã dịch khi gio_sinh = "mat_troi" (so với giờ chuẩn của khung lịch)
         self.gio_chuan_truoc: _dt.datetime | None = None
         if inp.gio_sinh == "mat_troi" and self.kinh_do is None:

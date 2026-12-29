@@ -1,6 +1,7 @@
 // LICH — nút "Vào lịch" (.ics) ở Kỳ Môn (giờ hợp việc), Tarot (khoảng gợi ý), Chiêm tinh (vòng tuổi mới): tải tệp thật rồi đọc lại.
 import { readFile } from "node:fs/promises";
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { chonNoi } from "./_hoso";
 
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 async function tai(page: Page, nut: Locator): Promise<string> {
@@ -65,7 +66,7 @@ test("Chiêm tinh bản Anh: vòng tuổi mới + ngày hành tinh chạm đúng
   await page.goto("/en/astrology");
   await page.getByTestId("ct-ngay-sinh").fill("1994-09-10");
   await page.getByTestId("ct-gio-sinh").fill("09:30");
-  await page.getByTestId("ct-chon-noi").selectOption("ha-noi");
+  await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội", "Hanoi");
   await page.getByTestId("ct-nut-lap").click();
   const nut = page.getByTestId("ct-vong-sap-toi").getByTestId("nut-lich");
   await expect(nut).toBeVisible({ timeout: 30_000 });

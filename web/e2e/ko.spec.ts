@@ -11,7 +11,7 @@ async function lap(page: Page, gio = "9", phut = "20") {
   await f.getByLabel("시", { exact: true }).selectOption(gio);
   await f.getByLabel("분", { exact: true }).selectOption(phut);
   await f.getByText("여자", { exact: true }).click();
-  await f.getByRole("button").click();
+  await f.locator("button[type=submit]").click();
 }
 
 test("mọi loại trang: tiếng Hàn, cho index, một H1, không tràn ngang ở 360px", async ({ page }) => {
@@ -32,7 +32,7 @@ test("mọi loại trang: tiếng Hàn, cho index, một H1, không tràn ngang 
 test("사주: chỉnh giờ theo Seoul đổi trụ giờ, tắt chỉnh thì theo đồng hồ; thiếu dữ kiện báo bằng tiếng Hàn", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ko/saju");
-  await page.getByTestId("form-ban").getByRole("button").click();
+  await page.getByTestId("form-ban").locator("button[type=submit]").click();
   await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("생년월일");
   await lap(page);
   const tru = page.getByTestId("battu-tu-tru-tom");
