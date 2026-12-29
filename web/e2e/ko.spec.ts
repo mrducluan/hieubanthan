@@ -36,13 +36,13 @@ test("사주: chỉnh giờ theo Seoul đổi trụ giờ, tắt chỉnh thì th
   await expect(page.getByTestId("form-ban").getByRole("alert")).toContainText("생년월일");
   await lap(page);
   const tru = page.getByTestId("battu-tu-tru-tom");
-  await expect(tru).toContainText(/병\s?진/);                    // 09:20 → 08:48 ở Seoul: giờ Thìn
+  await expect(tru).toContainText(/병(丙)?\s?진/);                    // 09:20 → 08:48 ở Seoul: giờ Thìn
   expect(await tran(page)).toBeLessThanOrEqual(0);
   expect(await page.locator("main").innerText()).not.toMatch(/[ăâđêôơưạ-ỹ{}]|\((이|은|을|으로)\//);
   await page.getByRole("button", { name: "다른 생년월일로 보기" }).click();
   await page.getByRole("checkbox").uncheck();
   await lap(page);
-  await expect(tru).toContainText(/정\s?사/);
+  await expect(tru).toContainText(/정(丁)?\s?사/);
 });
 
 test("trang tương đương: hreflang có tiếng Hàn ở Bát tự và Tử vi; nút ngôn ngữ tới đúng trang", async ({ page, request }) => {
