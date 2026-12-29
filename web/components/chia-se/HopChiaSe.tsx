@@ -39,9 +39,9 @@ export interface BangGuiProps {
 
 const KHOA_NHAN: Partial<Record<Kenh, "cs.k_anh" | "cs.k_chep" | "cs.k_luu_anh" | "cs.k_khac">> = { anh: "cs.k_anh", chep: "cs.k_chep", luu_anh: "cs.k_luu_anh", khac: "cs.k_khac" };
 /** Màu nhận diện của app (vòng tròn biểu tượng) — chữ trong vòng là chữ viết tắt, tên đầy đủ nằm cạnh. */
-const MAU_APP: Partial<Record<Kenh, [string, string]>> = {
-  kakao: ["bg-[#FEE500] text-[#191600]", "K"], line: ["bg-[#06C755] text-white", "L"], whatsapp: ["bg-[#25D366] text-white", "W"],
-  x: ["bg-black text-white", "X"], threads: ["bg-black text-white", "@"], wechat: ["bg-[#07C160] text-white", "W"],
+const MAU_APP: Partial<Record<Kenh, [string, string, string]>> = {      // [nền, chữ, chữ viết tắt] — style nội dòng: không thêm lớp vào CSS mọi trang
+  kakao: ["#FEE500", "#191600", "K"], line: ["#06C755", "#fff", "L"], whatsapp: ["#25D366", "#fff", "W"],
+  x: ["#000", "#fff", "X"], threads: ["#000", "#fff", "@"], wechat: ["#07C160", "#fff", "W"],
 };
 
 function BieuTuong({ k }: { k: Kenh }) {
@@ -58,7 +58,7 @@ function BieuTuong({ k }: { k: Kenh }) {
     case "chep": return <span className={`${vong} border border-jade/40 bg-jade/15 text-jade`} aria-hidden><Copy className="size-4" /></span>;
     case "luu_anh": return <span className={`${vong} border border-gold/45 bg-gold/15 text-gold`} aria-hidden><Download className="size-4" /></span>;
     case "khac": return <span className={`${vong} border border-moon/45 bg-moon/15 text-moon`} aria-hidden><Share2 className="size-4" /></span>;
-    default: { const m = MAU_APP[k]; return <span className={`${vong} text-sm font-bold ${m?.[0] ?? ""}`} aria-hidden>{m?.[1]}</span>; }
+    default: { const m = MAU_APP[k]; return <span className={`${vong} text-sm font-bold`} style={m && { background: m[0], color: m[1] }} aria-hidden>{m?.[2]}</span>; }
   }
 }
 
@@ -183,7 +183,8 @@ export function BangGui({ kind, url, tu, anh, anhDoc, tenTep = "hieu-ban-than.pn
         <figure className="space-y-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- ảnh /og động, không qua bộ tối ưu ảnh */}
           <img src={anh} alt={xemTruocDoc ? c("cs.anh_may_alt") : c("cs.xem_truoc_alt")} width={xemTruocDoc ? 1080 : 1200} height={xemTruocDoc ? 1350 : 630} loading="eager"
-            className={xemTruocDoc ? "mx-auto aspect-[1080/1350] w-full max-w-[15rem] rounded-xl border border-line bg-surface-2 object-cover"
+            style={xemTruocDoc ? { aspectRatio: "1080 / 1350", maxWidth: "15rem" } : undefined}
+            className={xemTruocDoc ? "mx-auto w-full rounded-xl border border-line bg-surface-2 object-cover"
               : "mx-auto aspect-[1200/630] w-full max-w-[22rem] rounded-xl border border-line bg-surface-2 object-cover sm:max-w-none"} data-testid="xem-truoc-chia-se" />
           <figcaption className="text-xs text-fg-faint">
             {chuThichAnh ?? c("cs.xem_truoc_cap")}
