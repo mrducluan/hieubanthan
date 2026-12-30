@@ -8,6 +8,24 @@
 
 ---
 
+## BN-1 (30/12/2026) — sổ tín hiệu theo tuần của "bộ não tự cải tiến"
+
+Thiết kế cả sáu đợt: `docs/BO-NAO-TU-CAI-TIEN.md`. Đợt này chỉ thêm chỗ GIỮ LỊCH SỬ con số tổng theo tuần.
+
+- [ ] **BN-0 (làm trước, ~20 phút) — bật nhật ký câu hỏi thật**: mục 4q bên dưới (chạy `0031_nhat_ky_khoa_rieng.sql`, đặt
+  `NHAT_KY_KHOA` + `NHAT_KY_HOI=1` trên Render), rồi `/quan-tri/hoc` → bấm "Dựng kho vectơ" một lần. Chưa làm thì cột
+  "Câu hỏi" của sổ luôn là 0 và vòng cải thiện hỏi đáp vẫn học từ câu tự viết.
+- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0046_bn_tin_hieu.sql` (SAU 0034; chạy lại được; rollback
+  `0046_bn_tin_hieu.down.sql`). Thêm MỘT bảng `bn_tin_hieu_tuan` (chỉ số tổng: tuần, nguồn, mảng / nhóm mã, ba con số —
+  không user_id, không mã hộp, không câu hỏi) và hai hàm. Không đổi bảng nào đang có.
+- [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0046 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0046.
+- [ ] Sáng hôm sau (cron 8:03) mở `/quan-tri/hoc` → khung "Sổ tín hiệu theo tuần" có bảng 12 tuần (lần chụp đầu lấy lại
+  tới 26 tuần từ dữ liệu đang giữ). Muốn xem ngay: gọi tay `/api/cron/hang-ngay` như các lần trước.
+- [ ] **Gửi em ba con số của 4 tuần gần nhất** trong khung ấy (phiếu, câu hỏi, góp ý) — em dùng để chốt ngưỡng cho BN-2.
+- Thứ tự deploy: chạy migration trước hay sau web đều được (chưa chạy → khung báo "chưa đọc được sổ", cron bỏ qua bước chụp).
+
+---
+
 
 ## CD-3 (28/12/2026) — Chân dung tổng hợp làm lại theo nét người
 

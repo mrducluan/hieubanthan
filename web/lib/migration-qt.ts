@@ -42,6 +42,7 @@ export const MIGRATION: readonly Migration[] = [
   { so: "0043", ten: "Số dư Sao xét hạn theo ngày giờ Việt Nam", dau: { ham: "sao_ngay_vn" } },
   { so: "0044", ten: "Web Push theo ngôn ngữ (thiết bị)", dau: { bang: "push_dang_ky", cot: "ngon_ngu" } },
   { so: "0045", ten: "Web Push theo múi giờ (thiết bị)", dau: { bang: "push_dang_ky", cot: "utc" } },
+  { so: "0046", ten: "Sổ tín hiệu theo tuần (bộ não tự cải tiến)", dau: { ham: "bn_tin_hieu" } },
 ];
 
 /** Công tắc / số ở /quan-tri/cai-dat chỉ có tác dụng khi các migration này đã chạy (tiền tố khoá → số migration). */

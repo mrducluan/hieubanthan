@@ -11,6 +11,8 @@ import { CumGopY } from "./CumGopY";
 import { SoanLaiLech } from "./SoanLaiLech";
 import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
 import { TrongTai } from "./TrongTai";
+import { KhungBoNao } from "./KhungBoNao";
+import type { DongTinHieu } from "@/lib/bo-nao";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
 import { mangCuaMa, nhanMau, TEN_LOAI_KIEM_CHUNG, TEN_MANG, tinhKiemChung, tinhTheoPhaiCachDoc, type DongKiemChung } from "@/lib/kiem-chung";
@@ -68,19 +70,23 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const tt = TT.some(([k]) => k === sp.tt) ? sp.tt! : "cho_duyet";
   const ttVec = TT_VEC.some(([k]) => k === sp.vec) ? sp.vec! : "cho_duyet";
   const ttDx = TT_DX.some(([k]) => k === sp.dx) ? sp.dx! : "cho_duyet";
-  const [{ data, error }, tv, dx, nn, ttMig, nhatKyChuaPhu] = await Promise.all([
+  const [{ data, error }, tv, dx, nn, ttMig, nhatKyChuaPhu, boNao] = await Promise.all([
     p.sb.rpc("qt_cum_bat_thuong", { p_trang_thai: tt }),
     p.sb.rpc("thong_ke_hoc_tuvi", { p_trang_thai: ttVec }),
     p.sb.rpc("thong_ke_de_xuat_luat", { p_trang_thai: ttDx }),
     docTheoNgonNgu(),
     tinhTrangMigration(),
     p.sb.rpc("nhat_ky_hoi_gan_day", { p_mo_dun: null, p_chi_khong_phu: true, p_gioi_han: 40 }),
+    p.sb.rpc("bn_tin_hieu", { p_tuan: 12 }),   // BN-1 (0046): sổ tín hiệu theo tuần — chỉ số tổng
   ]);
   const lech = await lechNgonNgu(nn);
   const dongThuan = await docDongThuan();
   const sucKhoeMig = tongKetMigrationHoc(ttMig);
   const radar = !nhatKyChuaPhu.error && Array.isArray(nhatKyChuaPhu.data) ? gomRadarToMo(nhatKyChuaPhu.data as CauHoiNhatKy[]).slice(0, 4) : [];
-  const khungTrucHoc = <KhungSucKhoeTrucHoc mig={sucKhoeMig} radar={radar} />;
+  const khungTrucHoc = (<>
+    <KhungSucKhoeTrucHoc mig={sucKhoeMig} radar={radar} />
+    <KhungBoNao dong={boNao.error || !Array.isArray(boNao.data) ? null : (boNao.data as DongTinHieu[])} />
+  </>);
   const khungTuvi = (<>
     <KhungTuvi d={tv.error ? null : (tv.data as HocTuvi)} ttVec={ttVec} tt={tt} />
     <KhungDeXuat d={dx.error ? null : (dx.data as HocDeXuat)} ttDx={ttDx} tt={tt} ttVec={ttVec} />
