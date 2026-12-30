@@ -29,7 +29,8 @@ const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-li
 export const lopLich = (p) => lopRieng(p, TRANG_LICH, BANG_LICH);
 export const lopKm = (p) => lopRieng(p, TRANG_KM, BANG_KM);
 function lopRieng(p, trang, bang) {
-  const cau = cauTaiCho(trang), ra = Object.fromEntries(bang.map((k) => [k, p[k] ?? {}]));
+  // Nhãn đóng của bảng trượt (ui/sheet.tsx) đọc thẳng `ban.phu.cau.Close`, không qua D("…") vì ngân sách tải trang → luôn kéo theo.
+  const cau = cauTaiCho(trang).set("Close", {}), ra = Object.fromEntries(bang.map((k) => [k, p[k] ?? {}]));
   ra.cau = Object.fromEntries(Object.entries(p.cau ?? {}).filter(([k]) => cau.has(k)));
   return JSON.stringify(ra, null, 1) + "\n";
 }
