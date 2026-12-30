@@ -1606,31 +1606,40 @@
   },
   "sao_bay": {
    "Nhất Bạch": {
-    "en": "29bb4ec486e24a"
+    "en": "29bb4ec486e24a",
+    "han": "86e24a2886e24a"
    },
    "Nhị Hắc": {
-    "en": "5003686117c485"
+    "en": "5003686117c485",
+    "han": "17c4856f17c485"
    },
    "Tam Bích": {
-    "en": "9cedfad8be7c8a"
+    "en": "9cedfad8be7c8a",
+    "han": "be7c8a5dbe7c8a"
    },
    "Tứ Lục": {
-    "en": "331ff642cbb32d"
+    "en": "331ff642cbb32d",
+    "han": "cbb32d94cbb32d"
    },
    "Ngũ Hoàng": {
-    "en": "5852643930439f"
+    "en": "5852643930439f",
+    "han": "30439fd830439f"
    },
    "Lục Bạch": {
-    "en": "316f67686b1364"
+    "en": "316f67686b1364",
+    "han": "6b1364ff6b1364"
    },
    "Thất Xích": {
-    "en": "706985250d39cb"
+    "en": "706985250d39cb",
+    "han": "0d39cb380d39cb"
    },
    "Bát Bạch": {
-    "en": "6191317e559456"
+    "en": "6191317e559456",
+    "han": "55945656559456"
    },
    "Cửu Tử": {
-    "en": "d7ced610fad89d"
+    "en": "d7ced610fad89d",
+    "han": "fad89da6fad89d"
    }
   },
   "khai_niem": {
@@ -1646,93 +1655,122 @@
   },
   "son": {
    "Tý": {
-    "en": "93d8c175a6b71d"
+    "en": "93d8c175a6b71d",
+    "han": "a6b71daea6b71d"
    },
    "Quý": {
-    "en": "78ed931d8f6f53"
+    "en": "78ed931d8f6f53",
+    "han": "8f6f53fa8f6f53"
    },
    "Sửu": {
-    "en": "365ae21d025de7"
+    "en": "365ae21d025de7",
+    "han": "025de7b3025de7"
    },
    "Cấn": {
-    "en": "5a2e82e2617bdd"
+    "en": "5a2e82e2617bdd",
+    "han": "617bdd54617bdd"
    },
    "Dần": {
-    "en": "c8565dede6fff2"
+    "en": "c8565dede6fff2",
+    "han": "e6fff25ee6fff2"
    },
    "Giáp": {
-    "en": "c6f13f7b33e358"
+    "en": "c6f13f7b33e358",
+    "han": "33e3580c33e358"
    },
    "Mão": {
-    "en": "0d01a8782f1952"
+    "en": "0d01a8782f1952",
+    "han": "2f19526c2f1952"
    },
    "Ất": {
-    "en": "1cd1ea9c71530d"
+    "en": "1cd1ea9c71530d",
+    "han": "71530d4c71530d"
    },
    "Thìn": {
-    "en": "132196e42dafa1"
+    "en": "132196e42dafa1",
+    "han": "2dafa1782dafa1"
    },
    "Tốn": {
-    "en": "80a8ad20c09d56"
+    "en": "80a8ad20c09d56",
+    "han": "c09d5659c09d56"
    },
    "Tỵ": {
-    "en": "947338980a1595"
+    "en": "947338980a1595",
+    "han": "0a15957b0a1595"
    },
    "Bính": {
-    "en": "d17bbdfdc680a6"
+    "en": "d17bbdfdc680a6",
+    "han": "c680a614c680a6"
    },
    "Ngọ": {
-    "en": "0ff4d703577e4b"
+    "en": "0ff4d703577e4b",
+    "han": "577e4b04577e4b"
    },
    "Đinh": {
-    "en": "b8e8f5f3a52347"
+    "en": "b8e8f5f3a52347",
+    "han": "a5234771a52347"
    },
    "Mùi": {
-    "en": "274450f8084700"
+    "en": "274450f8084700",
+    "han": "084700c8084700"
    },
    "Khôn": {
-    "en": "f691b49436f578"
+    "en": "f691b49436f578",
+    "han": "36f5782536f578"
    },
    "Thân": {
-    "en": "069985747de774"
+    "en": "069985747de774",
+    "han": "7de7745e7de774"
    },
    "Canh": {
-    "en": "577b3d1f7b48f8"
+    "en": "577b3d1f7b48f8",
+    "han": "7b48f82c7b48f8"
    },
    "Dậu": {
-    "en": "5f69454e1989fd"
+    "en": "5f69454e1989fd",
+    "han": "1989fd711989fd"
    },
    "Tân": {
-    "en": "b9bdcbbd180c4d"
+    "en": "b9bdcbbd180c4d",
+    "han": "180c4d78180c4d"
    },
    "Tuất": {
-    "en": "48fb2cf105e3f0"
+    "en": "48fb2cf105e3f0",
+    "han": "05e3f00605e3f0"
    },
    "Càn": {
-    "en": "7af4bd16105e63"
+    "en": "7af4bd16105e63",
+    "han": "105e631b105e63"
    },
    "Hợi": {
-    "en": "c479082fb8b4d9"
+    "en": "c479082fb8b4d9",
+    "han": "b8b4d9a7b8b4d9"
    },
    "Nhâm": {
-    "en": "33df178d793e54"
+    "en": "33df178d793e54",
+    "han": "793e5441793e54"
    }
   },
   "cuc": {
    "Vượng sơn vượng hướng": {
-    "en": "b180e19627da46"
+    "en": "b180e19627da46",
+    "han": "27da46e127da46"
    },
    "Thượng sơn hạ thuỷ": {
-    "en": "d1f1bfa0dc111b"
+    "en": "d1f1bfa0dc111b",
+    "han": "dc111b17dc111b"
    },
    "Song tinh đáo hướng": {
-    "en": "ba099d37a1cc43"
+    "en": "ba099d37a1cc43",
+    "han": "a1cc43d4a1cc43"
    },
    "Song tinh đáo toạ": {
-    "en": "320a195a60c82a"
+    "en": "320a195a60c82a",
+    "han": "60c82a6660c82a"
    },
    "Ngoài bốn cục (bàn thế quái)": {
-    "en": "cd511bc006b7c5"
+    "en": "cd511bc006b7c5",
+    "han": "9a8a6b579a8a6b"
    }
   },
   "trang_thai_sao": {
@@ -1756,83 +1794,108 @@
  "ky_mon": {
   "cua": {
    "Khai": {
-    "en": "003e0c410e65db"
+    "en": "003e0c410e65db",
+    "han": "0e65db910e65db"
    },
    "Hưu": {
-    "en": "0e51abf99832ed"
+    "en": "0e51abf99832ed",
+    "han": "9832edd69832ed"
    },
    "Sinh": {
-    "en": "fb041e18f82512"
+    "en": "fb041e18f82512",
+    "han": "f82512c9f82512"
    },
    "Thương": {
-    "en": "83473c542c0f36"
+    "en": "83473c542c0f36",
+    "han": "2c0f36bf2c0f36"
    },
    "Đỗ": {
-    "en": "84e96699e777cb"
+    "en": "84e96699e777cb",
+    "han": "e777cba7e777cb"
    },
    "Cảnh": {
-    "en": "dd131d28683ed7"
+    "en": "dd131d28683ed7",
+    "han": "683ed772683ed7"
    },
    "Tử": {
-    "en": "5f5894fcdc5d71"
+    "en": "5f5894fcdc5d71",
+    "han": "dc5d71dbdc5d71"
    },
    "Kinh": {
-    "en": "fc089fd84453fe"
+    "en": "fc089fd84453fe",
+    "han": "4453fec54453fe"
    }
   },
   "sao": {
    "Thiên Bồng": {
-    "en": "fc85c80043ee18"
+    "en": "fc85c80043ee18",
+    "han": "43ee183343ee18"
    },
    "Thiên Nhuế": {
-    "en": "301068cf6f5040"
+    "en": "301068cf6f5040",
+    "han": "6f5040f36f5040"
    },
    "Thiên Xung": {
-    "en": "ffeed3b3ae273d"
+    "en": "ffeed3b3ae273d",
+    "han": "ae273dcfae273d"
    },
    "Thiên Phụ": {
-    "en": "7e18a8f34158e2"
+    "en": "7e18a8f34158e2",
+    "han": "4158e2814158e2"
    },
    "Thiên Cầm": {
-    "en": "10d546d5d2a638"
+    "en": "10d546d5d2a638",
+    "han": "d2a63849d2a638"
    },
    "Thiên Tâm": {
-    "en": "a73ed37ec6c66f"
+    "en": "a73ed37ec6c66f",
+    "han": "c6c66f07c6c66f"
    },
    "Thiên Trụ": {
-    "en": "eefd7aae138534"
+    "en": "eefd7aae138534",
+    "han": "138534d1138534"
    },
    "Thiên Nhậm": {
-    "en": "f1b135236ce464"
+    "en": "f1b135236ce464",
+    "han": "6ce4643f6ce464"
    },
    "Thiên Anh": {
-    "en": "422bfc0fe02b50"
+    "en": "422bfc0fe02b50",
+    "han": "e02b5032e02b50"
    }
   },
   "than": {
    "Trực Phù": {
-    "en": "1c22689c0d7b65"
+    "en": "1c22689c0d7b65",
+    "han": "09e7c63809e7c6"
    },
    "Đằng Xà": {
-    "en": "138126aa8f32e9"
+    "en": "138126aa8f32e9",
+    "han": "8f32e9628f32e9"
    },
    "Thái Âm": {
-    "en": "53ef3d0f05c057"
+    "en": "53ef3d0f05c057",
+    "han": "05c0579f05c057"
    },
    "Lục Hợp": {
-    "en": "2754cf6cc86c8c"
+    "en": "2754cf6cc86c8c",
+    "han": "c86c8cfbc86c8c"
    },
    "Câu Trần": {
-    "en": "c0a46edd028879"
+    "en": "c0a46edd028879",
+    "han": "0288796a028879"
    },
    "Chu Tước": {
-    "en": "51c4088aeed186"
+    "en": "51c4088aeed186",
+    "han": "eed186c7eed186"
    },
    "Cửu Địa": {
-    "en": "6a7572928a88dc"
+    "en": "6a7572928a88dc",
+    "han": "8a88dcc18a88dc"
    },
    "Cửu Thiên": {
-    "en": "a73ccd7da62fd7"
+    "en": "a73ccd7da62fd7",
+    "han": "a62fd7c7a62fd7"
    },
    "Bạch Hổ": {
     "en": "4ab1be006c64bc"
@@ -2112,293 +2175,365 @@
   "que_64": {
    "1": {
     "pinyin": "755f31e3611e13",
-    "nghia": "d26f120ce446d9"
+    "nghia": "d26f120ce446d9",
+    "han": "105e631b105e63"
    },
    "2": {
     "pinyin": "d33003241fdf9a",
-    "nghia": "15c8159feef964"
+    "nghia": "15c8159feef964",
+    "han": "36f5782536f578"
    },
    "3": {
     "pinyin": "93573ae796b1ce",
-    "nghia": "f27e7223a3a181"
+    "nghia": "f27e7223a3a181",
+    "han": "59936a1e59936a"
    },
    "4": {
     "pinyin": "71271e3cf300c7",
-    "nghia": "f13e77710104b3"
+    "nghia": "f13e77710104b3",
+    "han": "d4d891a0d4d891"
    },
    "5": {
     "pinyin": "4e297fe2e6150e",
-    "nghia": "13ac791021cf3b"
+    "nghia": "13ac791021cf3b",
+    "han": "0a6df94a0a6df9"
    },
    "6": {
     "pinyin": "fea4b5ceba7e5d",
-    "nghia": "3a8931a9fd4d78"
+    "nghia": "3a8931a9fd4d78",
+    "han": "b860fc55b860fc"
    },
    "7": {
     "pinyin": "3d91a03ea8c9f9",
-    "nghia": "d45c0b07ff93c0"
+    "nghia": "d45c0b07ff93c0",
+    "han": "ad2dc62ead2dc6"
    },
    "8": {
     "pinyin": "6b15df33137b44",
-    "nghia": "62e4b87da19e50"
+    "nghia": "62e4b87da19e50",
+    "han": "ab158a84ab158a"
    },
    "9": {
     "pinyin": "44c8f06e63ca87",
-    "nghia": "03027fb76365f3"
+    "nghia": "03027fb76365f3",
+    "han": "2d3537482d3537"
    },
    "10": {
     "pinyin": "1ce3fb2c5f69ad",
-    "nghia": "30aa348df81d72"
+    "nghia": "30aa348df81d72",
+    "han": "06d0a38c06d0a3"
    },
    "11": {
     "pinyin": "e6e6f007c17613",
-    "nghia": "7063e2382012a3"
+    "nghia": "7063e2382012a3",
+    "han": "75f5bad275f5ba"
    },
    "12": {
     "pinyin": "4d87941da402b9",
-    "nghia": "d79152f45f2808"
+    "nghia": "d79152f45f2808",
+    "han": "0c70665b0c7066"
    },
    "13": {
     "pinyin": "1798889e591ea5",
-    "nghia": "ebfd90ed794019"
+    "nghia": "ebfd90ed794019",
+    "han": "38ec564938ec56"
    },
    "14": {
     "pinyin": "9cecd2e34edf2b",
-    "nghia": "7508a407a39400"
+    "nghia": "7508a407a39400",
+    "han": "8e9590e98e9590"
    },
    "15": {
     "pinyin": "2af6a8a5798935",
-    "nghia": "a5a1042e4a4aff"
+    "nghia": "a5a1042e4a4aff",
+    "han": "ed0ad338ed0ad3"
    },
    "16": {
     "pinyin": "b35711f331fdc5",
-    "nghia": "af9123c2c58a54"
+    "nghia": "af9123c2c58a54",
+    "han": "e147a94de147a9"
    },
    "17": {
     "pinyin": "85438cba235e9e",
-    "nghia": "344b4271d7f3bb"
+    "nghia": "344b4271d7f3bb",
+    "han": "ca99bf7dca99bf"
    },
    "18": {
     "pinyin": "e4b6e66cd52332",
-    "nghia": "243449ca1bb915"
+    "nghia": "243449ca1bb915",
+    "han": "0deff7010deff7"
    },
    "19": {
     "pinyin": "021f5e2157313c",
-    "nghia": "b6b243cad75156"
+    "nghia": "b6b243cad75156",
+    "han": "b4610225b46102"
    },
    "20": {
     "pinyin": "0fd356c985fc6c",
-    "nghia": "e6ece926c7c513"
+    "nghia": "e6ece926c7c513",
+    "han": "41aae3ba41aae3"
    },
    "21": {
     "pinyin": "eff00ef4d6ee3f",
-    "nghia": "39191b1d5038cc"
+    "nghia": "39191b1d5038cc",
+    "han": "7a790df87a790d"
    },
    "22": {
     "pinyin": "30168c5c21ff19",
-    "nghia": "0f807156a65d0c"
+    "nghia": "0f807156a65d0c",
+    "han": "fd49616efd4961"
    },
    "23": {
     "pinyin": "e52e1cedf90702",
-    "nghia": "34ca579370cadf"
+    "nghia": "34ca579370cadf",
+    "han": "0c3a19f10c3a19"
    },
    "24": {
     "pinyin": "bdf22f2658e1c0",
-    "nghia": "6b0143d0100212"
+    "nghia": "6b0143d0100212",
+    "han": "4d9793674d9793"
    },
    "25": {
     "pinyin": "1a539f833850b1",
-    "nghia": "ed0971d991820c"
+    "nghia": "ed0971d991820c",
+    "han": "71bc3cfc71bc3c"
    },
    "26": {
     "pinyin": "2466bdd43fb87a",
-    "nghia": "b40e2cd050ae8b"
+    "nghia": "b40e2cd050ae8b",
+    "han": "d7fe6c0ad7fe6c"
    },
    "27": {
     "pinyin": "caf1928df69183",
-    "nghia": "34ba85099fd89b"
+    "nghia": "34ba85099fd89b",
+    "han": "9404d8be9404d8"
    },
    "28": {
     "pinyin": "1fb91889dd2bc1",
-    "nghia": "42f50943bc3437"
+    "nghia": "42f50943bc3437",
+    "han": "17818ac417818a"
    },
    "29": {
     "pinyin": "280e734a68f398",
-    "nghia": "6172857af180c3"
+    "nghia": "6172857af180c3",
+    "han": "b0e0390db0e039"
    },
    "30": {
     "pinyin": "3d368a0b07e642",
-    "nghia": "39038dd0b0ff4e"
+    "nghia": "39038dd0b0ff4e",
+    "han": "baf5e917baf5e9"
    },
    "31": {
     "pinyin": "a8294052c5b918",
-    "nghia": "a69a9fe497b171"
+    "nghia": "a69a9fe497b171",
+    "han": "9f8c96859f8c96"
    },
    "32": {
     "pinyin": "b1a1ea4c1f6f09",
-    "nghia": "98c8abf8aab9fb"
+    "nghia": "98c8abf8aab9fb",
+    "han": "5e83a94d5e83a9"
    },
    "33": {
     "pinyin": "76405c1461f655",
-    "nghia": "e6e5c4f150bb2c"
+    "nghia": "e6e5c4f150bb2c",
+    "han": "a1591466a15914"
    },
    "34": {
     "pinyin": "773ed7d9302af6",
-    "nghia": "bf7b7e3ce72fa2"
+    "nghia": "bf7b7e3ce72fa2",
+    "han": "7c54b1617c54b1"
    },
    "35": {
     "pinyin": "7f3cee14ac71e1",
-    "nghia": "4664827ff5f322"
+    "nghia": "4664827ff5f322",
+    "han": "71989f9d71989f"
    },
    "36": {
     "pinyin": "491029a0b21a15",
-    "nghia": "32822e440ead3e"
+    "nghia": "32822e440ead3e",
+    "han": "8c933ab28c933a"
    },
    "37": {
     "pinyin": "25f0276cf6d6fe",
-    "nghia": "55bb6cb1a70a77"
+    "nghia": "55bb6cb1a70a77",
+    "han": "9baff1809baff1"
    },
    "38": {
     "pinyin": "6d6daec80f75d5",
-    "nghia": "b2f080b32f5ed4"
+    "nghia": "b2f080b32f5ed4",
+    "han": "5c85c1eb5c85c1"
    },
    "39": {
     "pinyin": "13926a1581693b",
-    "nghia": "7b8bd6be52a89a"
+    "nghia": "7b8bd6be52a89a",
+    "han": "16765c9f16765c"
    },
    "40": {
     "pinyin": "04be0e7efd31a9",
-    "nghia": "e020e3c66c9811"
+    "nghia": "e020e3c66c9811",
+    "han": "09152a2309152a"
    },
    "41": {
     "pinyin": "db18f17fd3219a",
-    "nghia": "991e5ab35e87ee"
+    "nghia": "991e5ab35e87ee",
+    "han": "704094f1704094"
    },
    "42": {
     "pinyin": "7cc37332cd0c4a",
-    "nghia": "0c2d3b8776d70b"
+    "nghia": "0c2d3b8776d70b",
+    "han": "45b3b9ab45b3b9"
    },
    "43": {
     "pinyin": "d770d8c80257a9",
-    "nghia": "f6390320468d7d"
+    "nghia": "f6390320468d7d",
+    "han": "0201591d020159"
    },
    "44": {
     "pinyin": "9162770e7d07b7",
-    "nghia": "71fd53f4f2635b"
+    "nghia": "71fd53f4f2635b",
+    "han": "d2b7d575d2b7d5"
    },
    "45": {
     "pinyin": "671a6e9b12d614",
-    "nghia": "6b542b283ec82a"
+    "nghia": "6b542b283ec82a",
+    "han": "ec647f25ec647f"
    },
    "46": {
     "pinyin": "6b35d69a4d8a01",
-    "nghia": "b2fa278bfb7a3b"
+    "nghia": "b2fa278bfb7a3b",
+    "han": "aa65429caa6542"
    },
    "47": {
     "pinyin": "8b5a6285292bd0",
-    "nghia": "601b5a8e86e3dd"
+    "nghia": "601b5a8e86e3dd",
+    "han": "6a0077376a0077"
    },
    "48": {
     "pinyin": "a2860732750e6f",
-    "nghia": "84c544fb274fae"
+    "nghia": "84c544fb274fae",
+    "han": "fa0f0461fa0f04"
    },
    "49": {
     "pinyin": "954edbbcb028c6",
-    "nghia": "ab2653942951b6"
+    "nghia": "ab2653942951b6",
+    "han": "73e904e773e904"
    },
    "50": {
     "pinyin": "df786320cec06e",
-    "nghia": "b5c4f52250a943"
+    "nghia": "b5c4f52250a943",
+    "han": "c70fc006c70fc0"
    },
    "51": {
     "pinyin": "aac32c12605c49",
-    "nghia": "9b64e07762e778"
+    "nghia": "9b64e07762e778",
+    "han": "f226b7dcf226b7"
    },
    "52": {
     "pinyin": "ca0aad040ecfc4",
-    "nghia": "0d890c9ba708ad"
+    "nghia": "0d890c9ba708ad",
+    "han": "617bdd54617bdd"
    },
    "53": {
     "pinyin": "874f343c7449f2",
-    "nghia": "ca5f9b95658e71"
+    "nghia": "ca5f9b95658e71",
+    "han": "e48f1121e48f11"
    },
    "54": {
     "pinyin": "92a540065d3d76",
-    "nghia": "4a279e6b378d9f"
+    "nghia": "4a279e6b378d9f",
+    "han": "05ae3fab05ae3f"
    },
    "55": {
     "pinyin": "5952e84ea6b336",
-    "nghia": "d882cd97140646"
+    "nghia": "d882cd97140646",
+    "han": "d52e21b1d52e21"
    },
    "56": {
     "pinyin": "c68229df51e2c9",
-    "nghia": "7fda745d9749c3"
+    "nghia": "7fda745d9749c3",
+    "han": "6199808a619980"
    },
    "57": {
     "pinyin": "cf9e8d5074cb0f",
-    "nghia": "2b73e018b2f913"
+    "nghia": "2b73e018b2f913",
+    "han": "c09d5659c09d56"
    },
    "58": {
     "pinyin": "0b166fecdf2c5d",
-    "nghia": "4ae94a4649e61a"
+    "nghia": "4ae94a4649e61a",
+    "han": "cc564251cc5642"
    },
    "59": {
     "pinyin": "d81ca3c77f5586",
-    "nghia": "752831e1dbbfc1"
+    "nghia": "752831e1dbbfc1",
+    "han": "6e41523c6e4152"
    },
    "60": {
     "pinyin": "d8790c6b2c8095",
-    "nghia": "01be143f92c64d"
+    "nghia": "01be143f92c64d",
+    "han": "4c4700ae4c4700"
    },
    "61": {
     "pinyin": "ef246c5d368633",
-    "nghia": "2d6fe52f6a81b2"
+    "nghia": "2d6fe52f6a81b2",
+    "han": "a48e3419a48e34"
    },
    "62": {
     "pinyin": "e380dee64f9b75",
-    "nghia": "f6c0e647cd6174"
+    "nghia": "f6c0e647cd6174",
+    "han": "1b13a1541b13a1"
    },
    "63": {
     "pinyin": "d6f9fef869d506",
-    "nghia": "aa743df4c0f2a5"
+    "nghia": "aa743df4c0f2a5",
+    "han": "efdabab5efdaba"
    },
    "64": {
     "pinyin": "b7691b7558a4ad",
-    "nghia": "386bad2e042811"
+    "nghia": "386bad2e042811",
+    "han": "acec9663acec96"
    }
   },
   "bat_quai": {
    "Càn": {
     "en": "755f31e3105e63",
-    "nghia": "410fff5249da61"
+    "nghia": "410fff5249da61",
+    "han": "67cfd57067cfd5"
    },
    "Đoài": {
     "en": "0b166feccc5642",
-    "nghia": "5208279316b483"
+    "nghia": "5208279316b483",
+    "han": "31c21e3131c21e"
    },
    "Ly": {
     "en": "3d368a0bbaf5e9",
-    "nghia": "c141faa8d4cfe8"
+    "nghia": "c141faa8d4cfe8",
+    "han": "27107b6827107b"
    },
    "Chấn": {
     "en": "aac32c12f226b7",
-    "nghia": "519bce7b5de1b9"
+    "nghia": "519bce7b5de1b9",
+    "han": "9a3dda919a3dda"
    },
    "Tốn": {
     "en": "cf9e8d50c09d56",
-    "nghia": "d151346fb4478e"
+    "nghia": "d151346fb4478e",
+    "han": "20fe0b9420fe0b"
    },
    "Khảm": {
     "en": "280e734ab0e039",
-    "nghia": "7ca7dea9327b54"
+    "nghia": "7ca7dea9327b54",
+    "han": "5f9d063a5f9d06"
    },
    "Cấn": {
     "en": "ca0aad04617bdd",
-    "nghia": "15619338486254"
+    "nghia": "15619338486254",
+    "han": "cc41b577cc41b5"
    },
    "Khôn": {
     "en": "d330032436f578",
-    "nghia": "b7c9b5ccbdbd41"
+    "nghia": "b7c9b5ccbdbd41",
+    "han": "2871c89f2871c8"
    }
   },
   "hao": {
@@ -2429,31 +2564,40 @@
   },
   "khai_niem": {
    "quẻ": {
-    "en": "e458fedcc51e4b"
+    "en": "e458fedcc51e4b",
+    "han": "c51e4b41c51e4b"
    },
    "hào": {
-    "en": "38a9c1e752cacb"
+    "en": "38a9c1e752cacb",
+    "han": "52cacb1b52cacb"
    },
    "hào động": {
-    "en": "0c385ba7375696"
+    "en": "0c385ba7375696",
+    "han": "37569632375696"
    },
    "quẻ biến": {
-    "en": "c002f8fa5a5088"
+    "en": "c002f8fa5a5088",
+    "han": "5a5088925a5088"
    },
    "quẻ hỗ": {
-    "en": "653d220c3f65b7"
+    "en": "653d220c3f65b7",
+    "han": "3f65b7783f65b7"
    },
    "Mai Hoa": {
-    "en": "fc7dd1662b0436"
+    "en": "fc7dd1662b0436",
+    "han": "2b0436b42b0436"
    },
    "lục hào": {
-    "en": "67f1445358199a"
+    "en": "67f1445358199a",
+    "han": "58199a8d58199a"
    },
    "Thế": {
-    "en": "5b39ca57f8cfa8"
+    "en": "5b39ca57f8cfa8",
+    "han": "64bbbefa64bbbe"
    },
    "Ứng": {
-    "en": "e71ebdaacf89b6"
+    "en": "e71ebdaacf89b6",
+    "han": "6daac2276daac2"
    }
   },
   "que_ten": {
@@ -2716,85 +2860,114 @@
   },
   "luc_than": {
    "Phụ Mẫu": {
-    "en": "42981f29049621"
+    "en": "42981f29049621",
+    "han": "37042cdb37042c"
    },
    "Huynh Đệ": {
-    "en": "c788c060a3217f"
+    "en": "c788c060a3217f",
+    "han": "f6c71210f6c712"
    },
    "Tử Tôn": {
-    "en": "72d4a445a1dbab"
+    "en": "72d4a445a1dbab",
+    "han": "abe70770abe707"
    },
    "Thê Tài": {
-    "en": "934a2f1cee2e54"
+    "en": "934a2f1cee2e54",
+    "han": "07ac541b07ac54"
    },
    "Quan Quỷ": {
-    "en": "8a5ee86a930b78"
+    "en": "8a5ee86a930b78",
+    "han": "96413f9b96413f"
    }
   },
   "the_ung": {
    "Thế": {
-    "en": "5b39ca57f8cfa8"
+    "en": "5b39ca57f8cfa8",
+    "han": "64bbbefa64bbbe"
    },
    "Ứng": {
-    "en": "e71ebdaacf89b6"
+    "en": "e71ebdaacf89b6",
+    "han": "6daac2276daac2"
    }
   },
   "luc_thu": {
    "Thanh Long": {
-    "en": "d966b883f09fcb"
+    "en": "d966b883f09fcb",
+    "han": "f09fcb38f09fcb"
    },
    "Chu Tước": {
-    "en": "06ffb46aeed186"
+    "en": "06ffb46aeed186",
+    "han": "eed186c7eed186"
    },
    "Câu Trần": {
-    "en": "494f9e5f028879"
+    "en": "494f9e5f028879",
+    "han": "0288796a028879"
    },
    "Đằng Xà": {
-    "en": "38d7de408f32e9"
+    "en": "38d7de408f32e9",
+    "han": "8f32e9628f32e9"
    },
    "Bạch Hổ": {
-    "en": "a10855cf6c64bc"
+    "en": "a10855cf6c64bc",
+    "han": "6c64bced6c64bc"
    },
    "Huyền Vũ": {
-    "en": "c1fc05de1065da"
+    "en": "c1fc05de1065da",
+    "han": "1065da851065da"
    }
   },
   "vuong_suy": {
    "vượng": {
-    "en": "eda15ce4f8eff1"
+    "en": "eda15ce4f8eff1",
+    "han": "f8eff12bf8eff1"
    },
    "tướng": {
-    "en": "37b322c589bf5a"
+    "en": "37b322c589bf5a",
+    "han": "89bf5aea89bf5a"
    },
    "hưu": {
-    "en": "b7206540158000"
+    "en": "b7206540158000",
+    "han": "158000d7158000"
    },
    "tù": {
-    "en": "3e590b17cb651a"
+    "en": "3e590b17cb651a",
+    "han": "cb651ac2cb651a"
    },
    "tử": {
-    "en": "c74c9a30586af0"
+    "en": "c74c9a30586af0",
+    "han": "586af0c5586af0"
    },
    "suy": {
-    "en": "481ba401672d3c"
+    "en": "481ba401672d3c",
+    "han": "672d3c78672d3c"
    },
    "bình": {
-    "en": "7e2372f42527ec"
+    "en": "7e2372f42527ec",
+    "han": "2527ecf92527ec"
    },
    "lâm nhật": {
-    "en": "47cfa1f3646c0b"
+    "en": "47cfa1f3646c0b",
+    "han": "81c0e67481c0e6"
    },
    "nhật xung": {
-    "en": "64961280e859ba"
+    "en": "64961280e859ba",
+    "han": "e859ba10e859ba"
    },
    "nhật hợp": {
-    "en": "97659c14ef464e"
+    "en": "97659c14ef464e",
+    "han": "ef464e6fef464e"
    },
    "nhật sinh": {
-    "en": "64c723e936c50d"
+    "en": "64c723e936c50d",
+    "han": "36c50df036c50d"
+   },
+   "nhật phù": {
+    "en": "d19b55d17f0125",
+    "han": "7f0125e67f0125"
    },
    "nhật khắc": {
-    "en": "ecc18ba020632b"
+    "en": "ecc18ba020632b",
+    "han": "20632b9120632b"
    },
    "không": {
     "en": "2b0d346b0dd43f"
@@ -2802,57 +2975,74 @@
   },
   "hoa_hao": {
    "tiến thần": {
-    "en": "3656fa4dfd3648"
+    "en": "3656fa4dfd3648",
+    "han": "400f7f1c400f7f"
    },
    "thoái thần": {
-    "en": "6f190c9d7b473c"
+    "en": "6f190c9d7b473c",
+    "han": "4ba280594ba280"
    },
    "hồi đầu sinh": {
-    "en": "b82a8c46ab9a16"
+    "en": "b82a8c46ab9a16",
+    "han": "ab9a165cab9a16"
    },
    "hồi đầu khắc": {
-    "en": "2addcae2c13a17"
+    "en": "2addcae2c13a17",
+    "han": "c13a174ec13a17"
    },
    "hoá tiết": {
-    "en": "a843a7b034bc0e"
+    "en": "a843a7b034bc0e",
+    "han": "34bc0e8034bc0e"
    },
    "hoá khắc xuất": {
-    "en": "a6ce2e1ca6e854"
+    "en": "a6ce2e1ca6e854",
+    "han": "a6e85463a6e854"
    },
    "hoá tỷ": {
-    "en": "38ba414c034664"
+    "en": "38ba414c034664",
+    "han": "aa038e84aa038e"
    },
    "phục ngâm": {
-    "en": "1d68d940a716fb"
+    "en": "1d68d940a716fb",
+    "han": "a716fb09a716fb"
    },
    "phản ngâm": {
-    "en": "74d4d73f38ce41"
+    "en": "74d4d73f38ce41",
+    "han": "38ce413a38ce41"
    }
   },
   "the_bac": {
    "Bát thuần": {
-    "en": "0f8b4128606483"
+    "en": "0f8b4128606483",
+    "han": "a066a5c9a066a5"
    },
    "1 thế": {
-    "en": "91384a3a54dc76"
+    "en": "91384a3a54dc76",
+    "han": "87bfba5287bfba"
    },
    "2 thế": {
-    "en": "eea1cdff68cee9"
+    "en": "eea1cdff68cee9",
+    "han": "757cebd2757ceb"
    },
    "3 thế": {
-    "en": "0928ce11f7d6c0"
+    "en": "0928ce11f7d6c0",
+    "han": "7197c3567197c3"
    },
    "4 thế": {
-    "en": "081e2ed57caf17"
+    "en": "081e2ed57caf17",
+    "han": "f32b13e9f32b13"
    },
    "5 thế": {
-    "en": "314a5a4d76f53b"
+    "en": "314a5a4d76f53b",
+    "han": "c0091e39c0091e"
    },
    "Du hồn": {
-    "en": "31baadae4af78b"
+    "en": "31baadae4af78b",
+    "han": "6a48581a6a4858"
    },
    "Quy hồn": {
-    "en": "ee7b1448dbc353"
+    "en": "ee7b1448dbc353",
+    "han": "b2f32bfcb2f32b"
    }
   },
   "don_vi": {

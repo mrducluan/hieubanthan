@@ -92,3 +92,24 @@ def test_que_can_khong_thanh_chu_kho():
         t = p.read_text(encoding="utf-8")
         sai += [f"{p.name}: {c}" for c in ("干卦", "干宫", "干为天", "干隆", "戌干亥", "干金") if c in t]
     assert not sai, sai
+
+
+def test_ten_rieng_ban_gian_the_khong_lot_chu_phon_the():
+    """KD-PHU: tên riêng (lục thân, lục thú, vượng suy…) ở bản giản thể lấy đúng chữ giản thể, không rơi về cột `han` phồn thể
+    của bảng gốc. Mỗi tên phải đúng bằng bản phồn thể đổi chữ."""
+    from app import ngon_ngu
+    from app.kb import gian_phon, nap, ten
+    goc = json.loads((nap.duong(ten.TEP)).read_text("utf-8"))
+    sai = []
+    for nhom, cap in ten.NHOM.items():
+        for a, c in cap:
+            for k, m in ((goc.get(a) or {}).get(c) or {}).items():
+                if not (isinstance(m, dict) and m.get("han")):
+                    continue
+                with ngon_ngu.dung("zh-hant"):
+                    p = ten.ten(nhom, k)
+                with ngon_ngu.dung("zh-hans"):
+                    g = ten.ten(nhom, k)
+                if g != S.doi_nguyen_van(p):
+                    sai.append((nhom, k, g))
+    assert not sai, sai[:20]
