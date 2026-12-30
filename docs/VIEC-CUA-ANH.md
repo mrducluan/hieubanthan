@@ -8,6 +8,20 @@
 
 ---
 
+## BN-2 (30/12/2026) — trọng tài xếp "Hàng đợi tuần này" cho người duyệt
+
+- Thiết kế: `docs/BO-NAO-TU-CAI-TIEN.md` mục 3.2 – 3.3. Máy chỉ XẾP THỨ TỰ từ con số tổng; đọc lại và sửa lời vẫn là
+  việc của người duyệt (Kho tri thức → PR). Luật hạ hộp và con số công khai của LG-ĐS không đổi.
+- [ ] Chạy `supabase/migrations/0047_bn_phieu_theo_nhom.sql` (SAU 0034; chạy lại được; rollback
+  `0047_bn_phieu_theo_nhom.down.sql`). Chỉ thêm MỘT hàm đọc (gộp phiếu theo nhóm mã, đếm theo người, không trả khoá
+  người dùng); không bảng mới. Em chạy thay qua kết nối Supabase sau khi job `supabase` của PR xanh.
+- [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0047 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0047.
+- [ ] Deploy **engine trước web** (web gọi route mới `/v1/quan-tri/bo-nao/hang-doi`; engine cũ → khung báo "máy xếp hàng
+  đợi chưa trả lời", không lỗi trang).
+- [ ] Mở `/quan-tri/hoc` → khung "Hàng đợi tuần này": đọc từng mục, mở kho tri thức theo link, sửa lời nào thấy chưa đúng.
+
+---
+
 ## BN-1 (30/12/2026) — sổ tín hiệu theo tuần của "bộ não tự cải tiến"
 
 Thiết kế cả sáu đợt: `docs/BO-NAO-TU-CAI-TIEN.md`. Đợt này chỉ thêm chỗ GIỮ LỊCH SỬ con số tổng theo tuần.

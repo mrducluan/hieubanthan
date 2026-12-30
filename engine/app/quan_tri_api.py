@@ -79,6 +79,36 @@ def lech_ngon_ngu(vao: LechNgonNguVao) -> dict:
     return ln.quet([d.model_dump() for d in vao.dong], toi_thieu=vao.toi_thieu, delta=vao.delta)
 
 
+# ---------------------------------------------------------------- BN-2: trọng tài xếp hàng đợi cho người duyệt
+class NhomPhieu(BaseModel):
+    loai: str = Field(pattern=r"^[a-z0-9_]{1,40}$")
+    nhom: str = Field(pattern=r"^[a-z0-9_]+(\.[a-z0-9_+-]+){1,8}$", max_length=80)
+    do_sau: int = Field(default=0, ge=0, le=9)
+    phieu: int = Field(default=0, ge=0, le=100_000_000)
+    phieu_cd: int = Field(default=0, ge=0, le=100_000_000)
+    nguoi: int = Field(ge=0, le=100_000_000)
+    nguoi_khong_dong: int = Field(ge=0, le=100_000_000)
+
+
+class LoaiHoi(BaseModel):
+    mo_dun: str = Field(pattern=r"^[a-z0-9_]{1,40}$")
+    loai: str = Field(max_length=80)
+    so: int = Field(ge=0, le=100_000_000)
+
+
+class HangDoiVao(BaseModel):
+    nhom: list[NhomPhieu] = Field(default_factory=list, max_length=5_000)
+    hoi: list[LoaiHoi] = Field(default_factory=list, max_length=500)
+
+
+@router.post("/bo-nao/hang-doi")
+def bo_nao_hang_doi(vao: HangDoiVao) -> dict:
+    """Web máy chủ đọc `bn_phieu_theo_nhom()` (migration 0047) + `thong_ke_hoi()` rồi gửi SỐ vào đây; engine chỉ xếp hàng
+    đợi ≤ 5 mục cho NGƯỜI DUYỆT (không chạm DB, không sửa KB, không sinh lời)."""
+    from app.luangiai import bo_nao  # noqa: PLC0415
+    return bo_nao.xep_hang([d.model_dump() for d in vao.nhom], [d.model_dump() for d in vao.hoi])
+
+
 class SoanLaiLechVao(BaseModel):
     """HTT-2 H6 — soạn lại NHÁP bản dịch cho một mã hộp bị lệch theo ngôn ngữ (khung "Lệch theo ngôn ngữ" ở /quan-tri/hoc)."""
     ma: str = Field(pattern=r"^ds\.[a-z0-9_]+(\.[a-z0-9_+-]+)+$", max_length=60)
