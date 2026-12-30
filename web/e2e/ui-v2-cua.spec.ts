@@ -162,8 +162,11 @@ test("đổi chủ đề: thẻ theme-color theo chủ đề đang hiện, nhãn
   await mo(page, "/", "dark");
   const nut = page.locator("[data-thanh-dau]").getByTestId("nut-doi-chu-de").first();
   await expect(nut).toHaveAttribute("aria-label", "Chuyển sang nền sáng");
-  await nut.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  // Máy CI chậm: nút hiện từ HTML máy chủ trước khi React gắn sự kiện, cú bấm đầu có thể rơi vào khoảng ấy → còn tối thì bấm lại.
+  await expect(async () => {
+    if (await page.locator("html").getAttribute("data-theme") !== "light") await nut.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light", { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   const mau = await page.locator('meta[name="theme-color"]').evaluateAll((ms) => ms.map((m) => (m as HTMLMetaElement).content));
   expect(new Set(mau)).toEqual(new Set(["#ebf0f7"]));
 });

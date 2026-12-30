@@ -212,9 +212,12 @@ for (const b of BAN2) {
       const goi: string[] = [];
       page.on("request", (r) => { const p = new URL(r.url()).pathname; if (/chia-se|^\/og(\/|$)/.test(p)) goi.push(p); });
       const nut = page.locator("[data-testid=chia-se-trang]:visible").first();      // nút trong khối trả lời nhanh đang gập thì bỏ qua
-      await nut.scrollIntoViewIfNeeded();
-      await nut.click();
       const hop = page.getByTestId("hop-chia-se");
+      // Phần trang tải theo luồng thay HTML tạm bằng HTML thật: nút vừa tìm có thể vừa bị thay, hoặc chưa gắn sự kiện → tìm và bấm lại.
+      await expect(async () => {
+        if (!(await hop.isVisible())) await nut.click({ timeout: 3000 });
+        await expect(hop).toBeVisible({ timeout: 3000 });
+      }).toPass({ timeout: 30_000 });
       await soiAnh(hop.getByTestId("xem-truoc-chia-se"), `${ma}-trang-${ten}`);
       const link = new URL(await hop.getByTestId("link-chia-se").inputValue());
       expect(link.pathname).toBe(cho);
