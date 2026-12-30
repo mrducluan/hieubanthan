@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -88,11 +89,34 @@ def test_khop_dac_diem_tat_dinh_va_uu_tien():
 
 def test_ngu_hinh():
     assert calc.ngu_hinh({"khuon_mat": "vuong", "sac_tong": "trang_bech"})["hinh"] == "kim"
-    assert calc.ngu_hinh({"khuon_mat": "vuong"})["hinh"] == "pha"                       # 1 điểm chưa đủ
-    assert calc.ngu_hinh({"khuon_mat": "vuong", "sac_tong": "do_ung", "giong": "cao_nhanh", "dang": "nhanh_hap_tap"})["hinh"] == "hoa"
+    # NH-CHINH: khuôn mặt rõ dáng là hình chính, dù nét khác nhiều hơn; hình có từ 2 nét trở lên là nét đi kèm
+    assert calc.ngu_hinh({"khuon_mat": "vuong"})["hinh"] == "kim" and calc.ngu_hinh({"khuon_mat": "vuong"})["phu"] is None
+    nh = calc.ngu_hinh({"khuon_mat": "vuong", "sac_tong": "do_ung", "giong": "cao_nhanh", "dang": "nhanh_hap_tap"})
+    assert (nh["hinh"], nh["phu"], nh["theo"], nh["troi"]) == ("kim", "hoa", "khuon_mat", ["kim", "hoa"])
+    # hai hình cùng số nét → không gọi hình nào là đi kèm
+    assert calc.ngu_hinh({"khuon_mat": "vuong", "sac_tong": "do_ung", "giong": "cao_nhanh", "cot_nhuc": "san_chac", "dang": "vung_thang"})["phu"] is None
+    # khuôn mặt cân đối / chưa chọn → đếm nét như cũ
+    for mat in ({"khuon_mat": "can_doi"}, {}):
+        nh = calc.ngu_hinh({**mat, "giong": "tram_vang", "dang": "vung_thang"})
+        assert (nh["hinh"], nh["phu"], nh["theo"]) == ("tho", None, "dem_net")
+        assert calc.ngu_hinh({**mat, "giong": "tram_vang"})["hinh"] == "pha"
     assert calc.ngu_hinh({})["hinh"] == "pha"
     nh = calc.ngu_hinh(TL_DAY)
-    assert nh["hinh"] == "tho" and nh["troi"][0] == "tho"
+    assert (nh["hinh"], nh["phu"]) == ("kim", "tho") and nh["troi"] == ["kim", "tho"]
+
+
+def test_ngu_hinh_theo_sach():
+    """Căn cứ NH-CHINH: hai sách tướng phân năm hình bằng dáng trước, sắc sau; Băng Giám nói hình chính "mang thêm" hình khác."""
+    goc = Path(__file__).resolve().parent.parent / "fixtures" / "nguon"
+    for tep, cau in (("than_tuong_toan_bien", "木瘦金方水主肥土形敦厚背如龜上尖下闊名為火五樣人形仔細推木色青兮火色紅"),
+                     ("lieu_trang_tuong_phap", "木瘦金方水主肥土形敦厚背如龜"), ("nhan_tuong_co_thu", "金形帶火")):
+        assert cau in (goc / f"{tep}.json").read_text("utf-8"), tep
+
+
+def test_net_di_kem_co_trong_bai_doc():
+    hop = nt.bao_cao(TL_DAY)["chuong"][0]["hop"][0]
+    assert "Kim hình" in hop["tieu_de"] and "Thổ hình là phần đi kèm" in hop["noi_dung"]
+    assert "phần đi kèm" not in nt.bao_cao({"khuon_mat": "tron"})["chuong"][0]["hop"][0]["noi_dung"]
 
 
 def test_luu_nien_nam_ta_nu_huu():
@@ -145,7 +169,7 @@ def test_bao_cao_khuon_doi_song():
         assert len(ms) == len(set(ms)), c["ma"]
     tq = bc["chuong"][0]
     assert tq["muc"] in ("thuan", "can_bang") and tq["hop"][0]["tieu_de"].startswith("Dáng mặt")
-    assert bc["da_tinh"]["ngu_hinh"]["hinh"] == "tho" and bc["da_tinh"]["so_cau"] == len(TL_DAY)
+    assert bc["da_tinh"]["ngu_hinh"]["hinh"] == "kim" and bc["da_tinh"]["so_cau"] == len(TL_DAY)
     sk = next(c for c in bc["chuong"] if c["ma"] == "suc_khoe")
     assert sk["mien_tru"] and sk["muc"] == "can_bang"               # lệ đường thâm + sơn căn nếp (lưu ý) bên cạnh sắc sáng, môi hồng (thuận)
     assert sum(1 for h in sk["hop"] if h["loai"] == "luu_y") >= 2

@@ -235,8 +235,8 @@ def test_bao_cao_dai_dien_tu_nhan_tuong():
     from tests.test_nhan_tuong import TL_DAY
     bc = tr.bao_cao("ba_la_thoi_gian", BA_LA, ngay_xem=XEM, nam_sinh=1988, gioi_tinh="nam", tra_loi_nhan_tuong=TL_DAY)
     c = next(c for c in bc["chuong"] if c["ma"] == "tuong_va_la")
-    assert not c.get("thieu") and c["hop"] and c["hop"][0]["la"]["id"] == "tien_vua"      # Thổ hình, 39 tuổi, nam → Vua Tiền
-    assert "Thổ" in " ".join(c["hop"][0]["can_cu"])
+    assert not c.get("thieu") and c["hop"] and c["hop"][0]["la"]["id"] == "kiem_vua"      # mặt vuông = Kim hình, 39 tuổi, nam → Vua Kiếm
+    assert "Kim" in " ".join(c["hop"][0]["can_cu"])
 
 
 def test_hoc_ha_hop_va_phieu_ca_nhan():

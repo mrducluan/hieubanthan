@@ -32,7 +32,8 @@ from enum import Enum
 # biến; hai hào dụng thần mà một hào động thì căn cứ + ứng kỳ đọc hào động («捨其靜爻而用動爻»). Mức không đổi.
 # 0.1.15 (KD-PHU): Kinh Dịch Lục Hào — hào cùng hành với ngày gieo nhưng khác chi được tính là ngày đỡ (Tăng San Bốc Dịch:
 # «扶之拱之者爻與日月同類也»); khoảng 3,5 % quẻ đổi mức. Lập quẻ không đổi.
-ENGINE_VERSION = "0.1.15"
+# 0.1.16 (NH-CHINH): Nhân tướng — hình ngũ hành lấy theo dáng khuôn mặt, các nét khác là nét đi kèm; trước đếm mọi nét ngang nhau.
+ENGINE_VERSION = "0.1.16"
 
 
 # ---------------------------------------------------------------------------

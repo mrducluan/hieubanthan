@@ -4,7 +4,8 @@
 Đầu vào duy nhất của mảng là ĐIỀU NGƯỜI DÙNG TỰ QUAN SÁT (`tra_loi` = {mã câu: mã lựa chọn} — khảo sát trong KB), cộng
 tuỳ chọn các điểm người dùng tự chấm trên ảnh của họ (ảnh không rời máy; web chỉ gửi toạ độ đã chuẩn hoá). Ở đây:
   * `khop_dac_diem`: ghép luật (đặc điểm KB) theo điều kiện VÀ trên các câu trả lời;
-  * `ngu_hinh`: xếp dáng mặt theo năm hành bằng bảng điểm công khai trong KB (trội ≥ 2 và hơn hành nhì ≥ 1, không thì "pha");
+  * `ngu_hinh`: xếp dáng mặt theo năm hành — dáng khuôn mặt là hình CHÍNH, các nét khác (sắc, xương thịt, giọng, dáng đi) chỉ là nét
+    đi kèm (NH-CHINH); khuôn mặt không rõ dáng nào thì mới đếm nét (trội ≥ 2 và hơn hành nhì ≥ 1, không thì "pha");
   * `luu_nien`: 100 vị trí theo tuổi mụ, nam tả nữ hữu (cặp trái/phải đổi bên cho nữ);
   * `tam_dinh_tu_diem`: tỉ lệ ba đình từ 4 điểm (chân tóc, ấn đường, đầu mũi, cằm) → mã lựa chọn của câu `tam_dinh`;
   * `gop_muc`: mức chung của một nhóm đặc điểm (không điểm số: đếm thuận / cần lưu ý).
@@ -43,7 +44,12 @@ def khop_dac_diem(tra_loi: dict | None) -> list[str]:
 
 
 def ngu_hinh(tra_loi: dict | None) -> dict:
-    """{hinh, diem: {kim..tho}, troi: [hành trội theo thứ tự], can_cu: [câu đã tính]}. Điểm theo KB `ngu_hinh_luat`."""
+    """{hinh, phu, theo, diem: {kim..tho}, troi: [hành theo thứ tự đọc], can_cu: [câu đã tính]}. Bảng nét ở KB `ngu_hinh_luat`.
+
+    NH-CHINH (chủ dự án quyết 2026-12-30: theo cách các thầy xem tướng): phân năm hình bằng DÁNG trước, sắc và các nét khác xét sau —
+    Thần Tướng Toàn Biên «木瘦金方水主肥土形敦厚背如龜上尖下闊名為火» rồi mới tới «木色青兮火色紅»; Băng Giám gọi hình chính mang thêm nét
+    hình khác («金形帶火»). Nên khuôn mặt đã rõ dáng thì đó là `hinh` (`theo = "khuon_mat"`); hành khác có từ 2 nét trở lên và nhiều hơn mọi
+    hành còn lại là `phu` (nét đi kèm). Khuôn mặt cân đối / chưa chọn → đếm nét như cũ (`theo = "dem_net"`)."""
     tl = tra_loi_sach(tra_loi)
     diem = {h: 0 for h in ("kim", "moc", "thuy", "hoa", "tho")}
     can_cu = []
@@ -54,9 +60,15 @@ def ngu_hinh(tra_loi: dict | None) -> dict:
             can_cu.append(q)
     xep = sorted(diem.items(), key=lambda kv: (-kv[1], ("kim", "moc", "thuy", "hoa", "tho").index(kv[0])))
     nhat, nhi = xep[0], xep[1]
-    hinh = nhat[0] if nhat[1] >= 2 and nhat[1] - nhi[1] >= 1 else "pha"
+    mat = kb.ngu_hinh_luat().get("khuon_mat", {}).get(tl.get("khuon_mat", ""))
+    hinh = mat if mat in diem else nhat[0] if nhat[1] >= 2 and nhat[1] - nhi[1] >= 1 else "pha"
+    khac = [(h, d) for h, d in xep if h != hinh]
+    phu = khac[0][0] if hinh != "pha" and khac[0][1] >= 2 and khac[0][1] > khac[1][1] else None
+    troi = [h for h, d in xep if d > 0]
+    if hinh in troi:
+        troi = [hinh, *(h for h in troi if h != hinh)]
     # `ve_cot`: dưới 3 nét có trong bảng thì năm cột gần như trống — vẽ ra chỉ gây hiểu nhầm (ANH-THAT).
-    return {"hinh": hinh, "diem": diem, "troi": [h for h, d in xep if d > 0][:2], "can_cu": can_cu,
+    return {"hinh": hinh, "phu": phu, "theo": "khuon_mat" if mat in diem else "dem_net", "diem": diem, "troi": troi[:2], "can_cu": can_cu,
             "ve_cot": sum(diem.values()) >= 3}
 
 

@@ -60,7 +60,7 @@ export const CHU_NHAN_TUONG_UI = {
   "bc.bai_ca": m(B, "Sách xưa nói gì về tuổi {tuoi}", "What the old books say about age {tuoi}"),
   "bc.sach_xua": m(B, "Sách xưa", "The old books"),
   // MASTER-1: dải bốn năm lưu niên (năm nay + ba năm tới) engine đã tính — bấm một năm là vùng ấy sáng trên bản đồ mặt.
-  "bc.ngu_hinh_ghi": m(B, "Số nét bạn chọn nghiêng về từng hình (đếm theo bảng ngũ hình công khai). Cột cao nhất là dáng mặt của bạn; đây là phép đếm, không phải điểm tốt xấu.", "How many of the features you picked lean toward each shape (counted with the public five-shape table). The tallest bar is your face shape; it is a tally, not a score."),
+  "bc.ngu_hinh_ghi": m(B, "Số nét bạn chọn nghiêng về từng hình. Hình chính lấy theo dáng khuôn mặt, các nét còn lại là nét đi kèm; khuôn mặt cân đối thì lấy hình có nhiều nét nhất. Đây là phép đếm, không phải điểm tốt xấu.", "How many of the features you picked lean toward each shape. The outline of your face sets the main shape and the rest are side notes; if your outline is balanced, the shape with the most features is used. It is a tally, not a score."),
   "bc.dai_nam_td": m(B, "Mỗi năm sách xem một chỗ trên mặt — bấm để xem năm đó", "Each year the old books look at one spot on the face — tap a year"),
   "bc.dai_nam_nut": m(B, "{nam} · tuổi {tuoi}", "{nam} · age {tuoi}"),
   "bc.dai_nam_nay": m(B, "năm nay", "this year"),
