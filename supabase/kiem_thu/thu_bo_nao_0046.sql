@@ -61,9 +61,10 @@ begin
     assert not exists (select 1 from information_schema.routine_privileges
                        where routine_schema = 'public' and routine_name = 'bn_chup_tin_hieu'
                          and grantee in ('anon', 'authenticated', 'PUBLIC')), 'người dùng gọi được hàm chụp';
-    assert not exists (select 1 from information_schema.table_privileges
-                       where table_schema = 'public' and table_name = 'bn_tin_hieu_tuan'
-                         and grantee in ('anon', 'authenticated', 'PUBLIC')), 'người dùng đọc được bảng sổ';
+    -- Bảng: RLS bật, không policy nào (các test trước cấp quyền bảng cho authenticated nên không xét quyền bảng ở đây —
+    -- xét bằng hành vi ở cuối tệp: đăng nhập thường đọc ra 0 dòng).
+    assert (select relrowsecurity from pg_class where oid = 'public.bn_tin_hieu_tuan'::regclass), 'sổ chưa bật RLS';
+    assert not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'bn_tin_hieu_tuan'), 'sổ có policy';
     assert not exists (select 1 from information_schema.routine_privileges
                        where routine_schema = 'public' and routine_name = 'bn_tin_hieu' and grantee in ('anon', 'PUBLIC')), 'khách gọi được hàm đọc';
     begin
@@ -93,6 +94,15 @@ begin
     exception when others then
         if sqlerrm not like '%khong_co_quyen%' then raise; end if;
     end;
+end $$;
+do $$
+declare n int := -1;
+begin
+    begin
+        select count(*) into n from public.bn_tin_hieu_tuan;
+    exception when insufficient_privilege then n := 0;   -- không có quyền bảng cũng là không đọc được
+    end;
+    assert n = 0, 'tài khoản thường đọc thẳng bảng sổ ra ' || n || ' dòng';
 end $$;
 select set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', false);
 do $$

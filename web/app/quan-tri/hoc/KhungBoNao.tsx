@@ -59,10 +59,10 @@ export function KhungBoNao({ dong }: { dong: DongTinHieu[] | null }) {
         {" "}Dưới 30 phiếu thì tỉ lệ chưa nói được gì.
       </p>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-sm" data-testid="qt-bo-nao-tuan">
+        <table className="w-full text-sm" style={{ minWidth: "40rem" }} data-testid="qt-bo-nao-tuan">
           <thead>
             <tr className="text-left text-xs text-fg-muted">
-              <th className="py-1">Tuần từ</th><th className="w-1/4">Tổng tín hiệu</th><th className="text-right">Phiếu</th>
+              <th className="py-1">Tuần từ</th><th style={{ width: "25%" }}>Tổng tín hiệu</th><th className="text-right">Phiếu</th>
               <th className="text-right">Đúng</th><th className="text-right">Sau 30 ngày</th><th className="text-right">Câu hỏi</th>
               <th className="text-right">Phủ đủ</th><th className="text-right">Góp ý thần số</th>
             </tr>
