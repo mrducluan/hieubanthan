@@ -10,7 +10,7 @@ export function TrangKinhDichBan({ td, goc }: { td: TuDien; goc: BanGoc }) {
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: t.ten, duong: t.duong }]} />
-        <DauTrang Icon={Hexagon} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} traLoi={t.traLoi} nhanTraLoi={td.trang.traLoi} hinh="kinh-dich" alt={t.altHinh} />
+        <DauTrang Icon={Hexagon} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} traLoi={t.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} hinh="kinh-dich" alt={t.altHinh} />
         <KinhDichBan ma={goc.ma} dangTai={td.form.dangTinh} loi={td.form.loiChung} />
       </div>
       <GioiThieuBan g={t.gioiThieu} />

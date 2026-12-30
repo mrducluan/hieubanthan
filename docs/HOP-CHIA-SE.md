@@ -159,5 +159,20 @@ Ba bản trước đó không có nút chia sẻ nào, và link dán vào KakaoT
 **Đo**: `share_sheet_opened{kind: may_<môn>}` → `share_target{kenh}` → `share_created{kind: may_<môn>}` (lúc bấm kênh đầu tiên) →
 `share_clicked{kind: tm}` → `referral_signup`.
 
-**Chưa làm**: nút chia sẻ TRANG (bài kiến thức, ngày tốt, Kỳ Môn) ở ba bản; thẻ Phong thuỷ, Nhân tướng, Chỉ tay, Vận năm; trang nhận
-thẻ riêng (hiện người nhận vào thẳng trang công cụ); thẻ vẽ tại máy cho bản Việt / Anh (hai bản này giữ thẻ ký mã).
+## 7. CS-BAN2 — đủ các môn + nút chia sẻ TRANG ở ba bản (2026-12-30)
+
+**Bốn thẻ mới** (vẽ tại máy, cùng khuôn mục 6; `TheMayKhac.tsx`, `TheMayTay.tsx`):
+
+| Môn | Thẻ có | Cố ý KHÔNG có |
+|---|---|---|
+| Phong thuỷ | sơ đồ chín ô: phòng + mức engine chấm, phía nhà quay ra (chưa khai phòng → la bàn) | mệnh quái, bốn hướng hợp (suy ngược ra năm sinh), số độ, năm xây, địa chỉ |
+| Nhân tướng | tên dáng mặt + năm cột số nét | ảnh, số đo ảnh, tuổi, vị trí lưu niên; bài viết cho cha mẹ đọc hộ thì không mời chia sẻ |
+| Chỉ tay | tối đa ba hình khắc người đọc chọn là giống tay mình + tên đường; phái Tây: dáng tay + tên đường | ảnh bàn tay, số đo; hình vân nhóm C (lời sách nặng) |
+| Vận năm | trục 90 ngày của Tử vi và Bát tự + hai quãng đáng để ý | ngày sinh, lời chi tiết; không biết giờ sinh thì không có thẻ |
+
+**Nút chia sẻ trang** `NutTrangBan` → `HopTrangBan` (tải khi bấm, kèm lớp chữ nhỏ `lib/ban/phu/cs-<mã>.json`): bài kiến thức, trang ngày
+(giữ đúng `?ngay=`), Kỳ Môn, khối trả lời nhanh của mọi trang công cụ. Ảnh = tiêu đề + câu trả lời ngắn + mã QR, vẽ tại máy, chỉ chữ công khai.
+Ba lời nhắn: câu trả lời của trang · nỗi băn khoăn theo môn · gửi người cần. Link `?tu=tr.<mã>`. Bài kiến thức nay dùng ảnh xem trước link của trang
+mẹ (trước chỉ có logo).
+
+**Chưa làm**: trang nhận thẻ riêng (người nhận vào thẳng trang công cụ); thẻ vẽ tại máy cho bản Việt / Anh (hai bản này giữ thẻ ký mã).

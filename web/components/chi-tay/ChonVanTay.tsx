@@ -8,6 +8,8 @@ import { Check, Maximize2, RotateCcw, X } from "lucide-react";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
+import { TheMayTay } from "@/components/chia-se/TheMayTay";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
 import { anhVan, noiCau, type DuongChi, type VanTay } from "@/lib/chi-tay";
@@ -22,6 +24,7 @@ type KetQua = { muc: MucKq[]; muc_cung?: MucKq[]; muc_duong?: MucKq[]; bo_nhom_c
 
 export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay[]; chuDe: { ma: string; ten: string }[]; tenCung?: Record<string, string>; duongChi?: DuongChi }) {
   const hs = useHoSo();
+  const { ban } = useNgonNgu();
   const t = useChuChiTay();
   const [loc, setLoc] = useState<string | null>(null);
   const luu = useChonChiTay();
@@ -181,6 +184,8 @@ export function ChonVanTay({ van, chuDe, tenCung = {}, duongChi }: { van: VanTay
               </p>
             )}
             {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+            {ban && <TheMayTay van={van.filter((v) => chon.includes(v.ma) && v.nhom !== "C").map((v) => ({ src: anhVan(v.anh), ten: v.ten }))}
+              net={(duongChi?.cau ?? []).flatMap((c) => c.lua_chon.filter((l) => duong[c.ma] === l.ma).map((l) => l.ten))} />}
           </section>
           <CuoiBaiDoc moDun="chitay" cauHoi={t.hoi_cuoi} />
         </>

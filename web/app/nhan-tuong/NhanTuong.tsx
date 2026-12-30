@@ -12,6 +12,7 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { BaoLoi } from "@/components/khung/BaoLoi";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
 import { Button } from "@/components/ui/button";
+import { TheMayTuong } from "@/components/chia-se/TheMayKhac";
 import { BanDoMat } from "@/components/nhan-tuong/BanDoMat";
 import { BaoCaoNhanTuong } from "@/components/nhan-tuong/BaoCaoNhanTuong";
 import { AnhChanDung } from "@/components/nhan-tuong/AnhChanDung";
@@ -218,6 +219,12 @@ export function NhanTuong() {
           <TieuDeMuc id="bai-doc" nho={c("bai_doc.nho")} lon={c("bai_doc.lon")} />
           <BaoCaoNhanTuong bc={bc} boVi={ks.bo_vi} ten={hoSo?.ho_ten?.trim() ? hoSo.ho_ten : t("ten_ban")} soDo={soDoMat}
             onMoCauHoiPhu={moCauHoiPhu} soCauPhiAnhThieu={soCauPhiAnhThieu} />
+          {/* CS-BAN2: ba bản Hàn / Hoa — thẻ dáng mặt vẽ tại máy; bài viết cho cha mẹ đọc hộ thì không mời chia sẻ. */}
+          {ban && bc.vai_doc !== "cha_me" && (bc.da_tinh.ngu_hinh.ten || t(`hanh.${bc.da_tinh.ngu_hinh.hinh}`)) && (() => {
+            const nh = bc.da_tinh.ngu_hinh;
+            return <TheMayTuong className="mt-6" tenHinh={nh.ten || t(`hanh.${nh.hinh}`)}
+              cot={nh.ve_cot === false ? [] : (["kim", "moc", "thuy", "hoa", "tho"] as const).map((k) => ({ ten: t(`hanh.${k}`), so: nh.diem[k] ?? 0, chinh: k === nh.hinh }))} />;
+          })()}
           {(!namSinh || !hoSo?.gio) && <div className="mt-6" data-testid="nt-xin-ngay-sinh"><XinThemDuLieu hoSo={hoSo ?? null} nut={t("xin.nut")} ly_do={t("xin.ly_do")} /></div>}
           <div className="mt-6">
             <CuoiBaiDoc moDun="nhantuong" cauHoi={t("cuoi.hoi")} />

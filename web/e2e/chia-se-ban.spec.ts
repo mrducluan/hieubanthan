@@ -1,6 +1,6 @@
 // CS-BAN — nút chia sẻ của ba bản 한국어 · 繁體 · 简体: thẻ VẼ TẠI MÁY (không gọi máy chủ), kênh theo thị trường, lời nhắn của bản,
 // link trỏ về chính trang công cụ kèm ?tu=tm.<mã>. Ảnh thẻ không mang ngày sinh (thẻ chỉ nhận dữ kiện trang đã hiện).
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import fs from "node:fs";
 import { chuLa, gui, tran } from "./_ban";
 import { ngatDong } from "../lib/the-may";
@@ -14,11 +14,8 @@ const BAN = [
 /** Thư mục lưu ảnh thẻ để soát bằng mắt (chỉ khi đặt env — CI không ghi). */
 const LUU = process.env.E2E_LUU_THE;
 
-async function moThe(page: Page, mon: string, ten: string) {
-  const nut = page.getByTestId(`mo-the-may-${mon}`);
-  await nut.scrollIntoViewIfNeeded();
-  await nut.click();
-  const khung = page.getByTestId(`the-may-${mon}`), anh = khung.getByTestId("xem-truoc-chia-se");
+/** Ảnh vẽ tại máy: blob, khổ dọc, có nội dung (không phải ô trống). */
+async function soiAnh(anh: Locator, ten: string) {
   await expect(anh).toBeVisible({ timeout: 20_000 });
   expect(await anh.getAttribute("src")).toMatch(/^blob:/);
   // ảnh đúng khổ dọc 1080 × 1350 và có nội dung (không phải ô trống một màu)
@@ -33,6 +30,13 @@ async function moThe(page: Page, mon: string, ten: string) {
   expect([kq.w, kq.h]).toEqual([1080, 1350]);
   expect(kq.mau).toBeGreaterThan(40);
   if (LUU) { fs.mkdirSync(LUU, { recursive: true }); fs.writeFileSync(`${LUU}/${ten}.png`, Buffer.from(kq.png.split(",")[1]!, "base64")); }
+}
+async function moThe(page: Page | Locator, mon: string, ten: string) {
+  const nut = page.getByTestId(`mo-the-may-${mon}`);
+  await nut.scrollIntoViewIfNeeded();
+  await nut.click();
+  const khung = page.getByTestId(`the-may-${mon}`), anh = khung.getByTestId("xem-truoc-chia-se");
+  await soiAnh(anh, ten);
   return khung;
 }
 
@@ -127,6 +131,108 @@ for (const b of BAN) {
   });
 }
 
+// CS-BAN2 — bốn thẻ mới (Phong thuỷ, Nhân tướng, Chỉ tay, 90 ngày tới) và nút chia sẻ TRANG.
+const NGUOI = { v: 1, ho_ten: "민지", ngay: 15, thang: 5, nam: 1990, gio: "08:00", gioi_tinh: "nu", noi_sinh: "nuoc_ngoai", tao_luc: "2026-12-01T00:00:00Z" };
+const NHA = { v: 1, huong: "Đông Nam", huong_do: 135, theo: "cua", nam_xay: 2008, loai_nha: "nha_pho", thanh_vien: [], cap_nhat_luc: "2026-12-01T00:00:00.000Z",
+  bo_cuc: { vi_tri: { cua_chinh: "Đông Nam", phong_ngu_chinh: "Bắc", bep: "Đông", ve_sinh: "Tây Bắc" }, dau_hieu: [] } };
+const BAN2 = [
+  { goc: "/ko", nu: "여자", pt: "/pungsu", nt: "/gwansang", ct: "/songeum", km: "/gimundungap", bai: "/saju/ten-gods", me: "/ko/saju" },
+  { goc: "/zh-hant", nu: "女", pt: "/feng-shui", nt: "/face-reading", ct: "/palmistry", km: "/qi-men", bai: "/ziwei/stars", me: "/zh-hant/ziwei" },
+  { goc: "/zh-hans", nu: "女", pt: "/feng-shui", nt: "/face-reading", ct: "/palmistry", km: "/qi-men", bai: "/ziwei/stars", me: "/zh-hans/ziwei" },
+] as const;
+
+for (const b of BAN2) {
+  const ma = b.goc.slice(1);
+  const mo = async (page: Page, duong: string, nha = false) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(([h, n]) => { localStorage.setItem("hbt.hoso.v1", h!); if (n) localStorage.setItem("hbt.nha.v1", n); }, [JSON.stringify(NGUOI), nha ? JSON.stringify(NHA) : ""]);
+    await page.goto(b.goc + duong);
+  };
+  test(`${b.goc}: Phong thuỷ — thẻ sơ đồ nhà, lời nhắn không mang mệnh, số độ, năm xây`, async ({ page }) => {
+    await mo(page, b.pt, true);
+    await page.getByTestId("nha-cua-ban").locator("button.btn-primary-v2, button[class*=primary]").first().click();
+    await expect(page.getByTestId("bao-cao-nha")).toBeVisible({ timeout: 40_000 });
+    const k = await moThe(page, "phong_thuy", `${ma}-phong-thuy`);
+    expect(await k.innerText()).not.toMatch(/135|2008|1990/);
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+  });
+
+  test(`${b.goc}: Nhân tướng — thẻ dáng mặt`, async ({ page }) => {
+    await mo(page, b.nt);
+    const ks = page.getByTestId("khao-sat-guong");
+    await expect(ks).toBeVisible({ timeout: 40_000 });
+    for (let i = 0; i < 6; i++) {
+      for (const x of await page.locator('[data-testid^="cau-"]:has(button[aria-pressed])').all()) await x.locator("button[aria-pressed]").first().click();
+      if (i < 5) await ks.locator("button:not([aria-pressed])").filter({ has: page.locator("svg.lucide-arrow-right") }).click();
+    }
+    await page.getByTestId("nut-xem-bai-doc").click();
+    await expect(page.getByTestId("bao-cao-nhan-tuong")).toBeVisible({ timeout: 40_000 });
+    await moThe(page, "nhan_tuong", `${ma}-nhan-tuong`);
+    expect(await chuLa(page)).toEqual([]);
+    expect(await tran(page)).toBeLessThanOrEqual(0);
+  });
+
+  test(`${b.goc}: Chỉ tay — thẻ hình khắc (phái Đông) và thẻ dáng tay (phái Tây)`, async ({ page }) => {
+    await mo(page, b.ct);
+    for (const i of [0, 3]) await page.getByTestId("nut-van").nth(i).click();
+    await page.getByTestId("nut-duong").first().click();
+    await page.getByTestId("doc-van-tay").click();
+    await expect(page.getByTestId("ket-qua-van-tay")).toBeVisible({ timeout: 30_000 });
+    await moThe(page, "chi_tay", `${ma}-chi-tay`);
+    await page.getByTestId("ct-phai-nut").last().click();
+    await page.getByTestId("ct-tay-dang").first().click();
+    await page.getByTestId("ct-tay-duong").first().click();
+    await page.getByTestId("ct-tay-doc").click();
+    await expect(page.getByTestId("ct-tay-ket-qua")).toBeVisible({ timeout: 30_000 });
+    await moThe(page.getByTestId("ct-tay-ket-qua"), "chi_tay", `${ma}-chi-tay-tay`);
+    expect((await chuLa(page)).filter((x) => !/(Cheiro|Benham), /.test(x))).toEqual([]);
+  });
+
+  test(`${b.goc}: Vận năm — thẻ 90 ngày tới`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${b.goc}/year-ahead`);
+    await gui(page, b.nu);
+    await expect(page.getByTestId("chin-muoi-ngay")).toBeVisible({ timeout: 30_000 });
+    const k = await moThe(page, "van_nam", `${ma}-van-nam`);
+    expect(await k.innerText()).not.toContain("1992");
+    expect(await chuLa(page)).toEqual([]);
+  });
+
+  test(`${b.goc}: nút chia sẻ trang — bài kiến thức, trang ngày (giữ đúng ngày), Kỳ Môn, trang công cụ`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(b.goc + b.bai);
+    const bai = await page.locator(`main a[href^="${b.goc + b.bai}/"]`).first().getAttribute("href");
+    for (const [duong, cho, ten] of [[bai!, bai!, "bai"], [`${b.goc}/auspicious-dates?ngay=2027-02-08`, `${b.goc}/auspicious-dates`, "ngay"], [b.goc + b.km, b.goc + b.km, "ky-mon"], [b.me, b.me, "cong-cu"]] as const) {
+      await page.goto(duong);
+      if (ten === "cong-cu") await page.locator("main details summary").first().click();
+      const goi: string[] = [];
+      page.on("request", (r) => { const p = new URL(r.url()).pathname; if (/chia-se|^\/og(\/|$)/.test(p)) goi.push(p); });
+      const nut = page.locator("[data-testid=chia-se-trang]:visible").first();      // nút trong khối trả lời nhanh đang gập thì bỏ qua
+      const hop = page.getByTestId("hop-chia-se");
+      // Phần trang tải theo luồng thay HTML tạm bằng HTML thật: nút vừa tìm có thể vừa bị thay, hoặc chưa gắn sự kiện → tìm và bấm lại.
+      await expect(async () => {
+        if (!(await hop.isVisible())) await nut.click({ timeout: 3000 });
+        await expect(hop).toBeVisible({ timeout: 3000 });
+      }).toPass({ timeout: 30_000 });
+      await soiAnh(hop.getByTestId("xem-truoc-chia-se"), `${ma}-trang-${ten}`);
+      const link = new URL(await hop.getByTestId("link-chia-se").inputValue());
+      expect(link.pathname).toBe(cho);
+      expect(link.searchParams.get("tu")).toMatch(/^tr\.[a-z0-9]{10}$/);
+      expect(link.searchParams.get("ngay")).toBe(ten === "ngay" ? "2027-02-08" : null);
+      expect(goi).toEqual([]);
+      expect(await chuLa(page), duong).toEqual([]);
+      expect(await tran(page)).toBeLessThanOrEqual(0);
+    }
+    // bài kiến thức: ảnh xem trước link lấy của trang mẹ, không còn là logo
+    await page.goto(bai!);
+    expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toContain("/og-ban/");
+  });
+}
+
 test("kênh theo thị trường + link chia sẻ công khai (hàm thuần)", () => {
   const d = { dienThoai: true, app: null, coGuiTep: true, coAnh: true } as const;
   expect(thuTuKenh({ ...d, thiTruong: "ko" }).slice(0, 3)).toEqual(["kakao", "anh", "x"]);
@@ -145,6 +251,7 @@ test("ngắt dòng trên thẻ: theo từ khi có dấu cách, theo chữ khi kh
   const do_ = (s: string) => [...s].length * 10;
   expect(ngatDong(do_, "스캔하고 직접 카드 뽑기", 80, 3)).toEqual(["스캔하고 직접", "카드 뽑기"]);
   expect(ngatDong(do_, "掃碼自己抽牌免費", 40, 3)).toEqual(["掃碼自己", "抽牌免費"]);
+  expect(ngatDong(do_, "哪個方位順？看看。", 50, 3)).toEqual(["哪個方位", "順？看看。"]);      // dấu câu không mở đầu dòng
   const cat = ngatDong(do_, "一二三四五六七八九十", 40, 2);
   expect(cat).toHaveLength(2);
   expect(cat[1]).toMatch(/…$/);
