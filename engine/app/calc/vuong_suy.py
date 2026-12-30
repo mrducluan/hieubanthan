@@ -4,9 +4,10 @@
 Nguồn luật: Tăng San Bốc Dịch (Dã Hạc Lão Nhân) — bản rút gọn, công bố rõ:
   - nguyệt lệnh: cùng hành tháng → vượng · tháng sinh → tướng · sinh tháng → hưu ·
     khắc tháng → tù · bị tháng khắc → tử (tháng theo TIẾT, không theo mùng 1);
-  - nhật thần: lâm nhật / nhật sinh / nhật hợp (lục hợp) / nhật xung / nhật khắc;
+  - nhật thần: lâm nhật (cùng chi) / nhật xung / nhật hợp (lục hợp) / nhật phù (cùng hành khác chi) / nhật sinh / nhật khắc;
+    «扶之拱之者爻與日月同類也» — hào cùng hành với ngày là được ngày đỡ (KD-PHU, chủ dự án quyết 2026-12-30);
   - tuần không: hai chi không vong của tuần chứa ngày can chi.
-Tổng hợp `tong` là thang đơn giản (vượng tướng hoặc lâm/sinh nhật → +, tù tử hoặc nhật khắc → −,
+Tổng hợp `tong` là thang đơn giản (vượng tướng hoặc lâm/sinh/hợp/phù nhật → +, tù tử hoặc nhật khắc → −,
 không vong → ghi riêng). Không tính ám động, nhật phá, hồi đầu sinh khắc, ứng kỳ.
 """
 from __future__ import annotations
@@ -49,6 +50,8 @@ def nhat_than(chi_hao: str, chi_ngay: str) -> str:
     if q == "lục hợp":
         return "nhật hợp"
     a, b = CHI_NH[chi_hao], CHI_NH[chi_ngay]
+    if a == b:
+        return "nhật phù"
     if SINH[b] == a:
         return "nhật sinh"
     if KHAC[b] == a:
@@ -71,6 +74,6 @@ def danh_gia(chi_hao: str, hanh_hao: str, tg: dict) -> dict:
     nl = nguyet_lenh(hanh_hao, tg["chi_thang"])
     nt = nhat_than(chi_hao, tg["chi_ngay"])
     diem = (1 if nl in ("vượng", "tướng") else -1 if nl in ("tù", "tử") else 0) + \
-           (1 if nt in ("lâm nhật", "nhật sinh", "nhật hợp") else -1 if nt == "nhật khắc" else 0)
+           (1 if nt in ("lâm nhật", "nhật sinh", "nhật hợp", "nhật phù") else -1 if nt == "nhật khắc" else 0)
     return {"nguyet_lenh": nl, "nhat_than": nt, "tuan_khong": chi_hao in tg["tuan_khong"],
             "tong": "vượng" if diem > 0 else "suy" if diem < 0 else "bình"}
