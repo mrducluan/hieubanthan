@@ -472,6 +472,7 @@
    "cau_dau": {
     "co": "Quẻ nghiêng về nên làm: {ly_do}.",
     "dieu_kien": "Làm được, nhưng có điều kiện: {ly_do}.",
+    "dieu_kien_thuan": "Thế đang thuận, làm được, miễn là đi từng bước: {ly_do}.",
     "chua_voi": "Chưa nên vội: {ly_do}.",
     "chua": "Quẻ nghiêng về chưa nên lúc này: {ly_do}."
    }
@@ -481,6 +482,7 @@
    "cau_dau": {
     "co": "Quẻ nghiêng về có: {ly_do}.",
     "dieu_kien": "Có, nhưng chậm và có điều kiện: {ly_do}.",
+    "dieu_kien_thuan": "Thế đang thuận, có cơ thành, chỉ cần thêm thời gian: {ly_do}.",
     "chua_voi": "Chưa thấy rõ, cần thêm thời gian: {ly_do}.",
     "chua": "Khó trong lúc này: {ly_do}."
    }
@@ -499,6 +501,7 @@
    "cau_dau": {
     "co": "Việc đang có đà, thời điểm gần: {ly_do}.",
     "dieu_kien": "Có thể tới, nhưng cần thêm một nhịp: {ly_do}.",
+    "dieu_kien_thuan": "Thế đang thuận, thời điểm đang tới gần: {ly_do}.",
     "chua_voi": "Chưa phải lúc này: {ly_do}.",
     "chua": "Trước mắt chưa thấy mốc: {ly_do}."
    }
@@ -517,6 +520,7 @@
    "cau_dau": {
     "co": "Quẻ không báo chỗ đáng ngại, cứ kiểm lại một lượt cho chắc: {ly_do}.",
     "dieu_kien": "Có vài chỗ nên hỏi cho rõ rồi hãy đi tiếp: {ly_do}.",
+    "dieu_kien_thuan": "Thế đang thuận, vẫn nên hỏi thêm vài chi tiết: {ly_do}.",
     "chua_voi": "Nên xem lại kỹ hơn trước khi đi tiếp: {ly_do}.",
     "chua": "Nên dừng để kiểm lại cho rõ đã: {ly_do}."
    }
@@ -526,6 +530,7 @@
    "cau_dau": {
     "co": "Thế đang thuận: {ly_do}.",
     "dieu_kien": "Thế chưa ngã ngũ, tuỳ cách làm: {ly_do}.",
+    "dieu_kien_thuan": "Thế đang thuận, giữ đúng nhịp là được: {ly_do}.",
     "chua_voi": "Thế đang cần dè chừng: {ly_do}.",
     "chua": "Thế đang khó: {ly_do}."
    }

@@ -10,7 +10,7 @@ const Input = z.object({
   sinh: z.object({
     birth_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     gender: z.enum(["nam", "nu"]),
-    moc_nam: z.enum(["lap_xuan", "tet_viet", "tet_trung"]).optional(),
+    moc_nam: z.enum(["lap_xuan", "tet_viet", "tet_trung", "tet_han"]).optional(),
   }).strict().optional(),
 }).strict();
 

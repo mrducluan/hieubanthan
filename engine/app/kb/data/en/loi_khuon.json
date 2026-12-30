@@ -141,6 +141,8 @@
  "tarot.dc.nhu_tren": "Handle it the same way as the pair above.",
  "tarot.tla.dang_trong": "You are inside this window now.",
  "tarot.tla.con_ngay": "Days until it opens: about {n}.",
+ "tarot.tla.doi_la_khong": "The card in “{vt}” ({la}) has no dates of its own, so the timing here comes from the next answering card.",
+ "tarot.tla.doi_la_xa": "The card in “{vt}” ({la}) points to dates more than half a year away, so the timing here comes from the next answering card.",
  "tarot.tla.khoang": "around {tu}–{den}",
  "tarot.tla.nhip": "{nhip}",
  "tarot.tla.nhip_goi_y": "Suggested timing: {khoang}",

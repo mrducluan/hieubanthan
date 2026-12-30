@@ -534,6 +534,17 @@
           },
           "source_id": "tet_trung",
           "school_id": "dan_gian_trung"
+        },
+        {
+          "ma": "tet_han",
+          "ten": "Tết âm lịch Hàn Quốc (Seollal)",
+          "mac_dinh": false,
+          "mo_ta": "Mùng 1 Tết tính theo giờ Hàn Quốc; dùng ở bản tiếng Hàn.",
+          "nguon": {
+            "sach": "Âm lịch Hàn Quốc (giờ Hàn Quốc)"
+          },
+          "source_id": "tet_han",
+          "school_id": "dan_gian_han"
         }
       ]
     },

@@ -155,6 +155,8 @@
  "tarot.dc.nhu_tren": "위의 두 카드와 마찬가지로, 한쪽을 먼저 끝내고 다른 쪽으로 넘어가세요.",
  "tarot.tla.dang_trong": "지금이 바로 그 시기예요.",
  "tarot.tla.con_ngay": "그 시기까지 남은 날: 약 {n}일.",
+ "tarot.tla.doi_la_khong": "‘{vt}’ 자리의 {la} 카드는 가리키는 날짜가 따로 없어서, 그다음으로 답을 맡은 카드로 시기를 봤어요.",
+ "tarot.tla.doi_la_xa": "‘{vt}’ 자리의 {la} 카드가 가리키는 때까지는 반년 넘게 남아 있어서, 그다음으로 답을 맡은 카드로 시기를 봤어요.",
  "tarot.tla.khoang": "{tu}–{den} 무렵",
  "tarot.tla.nhip": "{nhip}",
  "tarot.tla.nhip_goi_y": "참고할 시기: {khoang}",

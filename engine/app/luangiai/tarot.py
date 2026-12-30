@@ -936,6 +936,12 @@ def tra_loi_cau(pt: dict, tb: dict, hc: dict, ngay_xem: dt.date) -> dict:
         else:
             khoang = L("tarot.tla.nhip", "nhịp {nhip}", nhip=k['nhip'])
             loi = str(M["thoi_diem_khong_cua_so"]).format(la=_ten_co_mao_tu(l["ten"], hoa_dau=True), vi_tri=vt[i]["ten"], nhip=k["nhip"])
+        if i != vai["ket"]:             # BA-12: nói rõ vì sao lấy khoảng của lá khác, không phải lá thời gian
+            lk = V[vai["ket"]]
+            ten_vt, ten_la = vt[vai["ket"]]["ten"], _ten(_la(lk["id"]), lk["nguoc"])
+            loi += ("" if ngon_ngu.hien_tai().startswith("zh") else " ") + (L("tarot.tla.doi_la_xa", "Lá ở vị trí “{vt}” ({la}) ứng khoảng còn hơn nửa năm nữa, nên thời điểm lấy theo lá trả lời kế tiếp.", vt=ten_vt, la=ten_la)
+                              if kh_[vai["ket"]].get("tu") else
+                              L("tarot.tla.doi_la_khong", "Lá ở vị trí “{vt}” ({la}) không có khoảng ngày riêng, nên thời điểm lấy theo lá trả lời kế tiếp.", vt=ten_vt, la=ten_la))
         hop.append(kh.hop("thoi_diem", L("tarot.tla.nhip_goi_y", "Nhịp gợi ý: {khoang}", khoang=khoang), loi,
                           tu=_ngay(k.get("tu")), den=_ngay(k.get("den")), muc=_MUC_NG[n], phai="thoth", ma=kh.ma_mau(MO_DUN, "tra_loi", "thoi_diem", l["id"]),
                           la=_tom_la(l, V[i]["nguoc"]), loai_nhip=k["loai"],

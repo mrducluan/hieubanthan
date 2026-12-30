@@ -4065,7 +4065,8 @@
     "trich": null,
     "nguon": "ma_y",
     "y": null
-   }
+   },
+   "viec_cao_tuoi": "Giữ một việc nhỏ của riêng mình: chậu cây, trang nhật ký, một món sửa trong nhà."
   },
   "song_mui_thap": {
    "ten": "Sống mũi thấp, ngắn",
@@ -4256,7 +4257,8 @@
     "nguon": "than_tuong_toan_bien",
     "y": "Lỗ mũi lớn, lộ thì của khó tụ (Thần Tướng Toàn Biên, thiên Tướng tỵ).",
     "han": "穴孔大而財不聚"
-   }
+   },
+   "viec_cao_tuoi": "Đầu tháng nhận lương hưu hay tiền con gửi, tách ngay phần để dành cho thuốc men và khám bệnh."
   },
   "canh_mui_xoe": {
    "ten": "Cánh mũi xoè rộng",
@@ -4358,7 +4360,8 @@
     "trich": null,
     "nguon": "bang_giam",
     "y": null
-   }
+   },
+   "viec_cao_tuoi": "Bữa cơm đông người, để con cháu nói trước rồi mình góp lời sau."
   },
   "quyen_thap": {
    "ten": "Gò má thấp, phẳng",

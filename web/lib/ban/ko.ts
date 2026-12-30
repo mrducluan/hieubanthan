@@ -300,5 +300,5 @@ export const TD: TuDien = {
     ],
     rieng: ["개인정보는 처음부터 지켜 드려요.", "출생 정보는 이번 결과를 계산할 때만 쓰고, 저장하거나 다른 곳에 넘기지 않아요. 계정도 필요 없어요."],
   },
-  trang: { chiaSe: "필요한 친구에게 보내기", trangChu: "홈", duongDan: "현재 위치", hoiDap: "자주 묻는 질문", hoiDapNho: "더 궁금하다면", traLoi: "결론부터", tiepTheo: "내 사주에서 확인해 보기", xemHet: "전체 보기", docTiepNho: "같은 주제의 글", ke: "이어서 읽기", nguon: "참고 자료", banBienTap: "Hieuban 편집부 정리", mienTru: "나를 돌아보고 전통문화를 이해하기 위한 글이에요. 전문가의 조언을 대신하지 않아요.", bangSao: "", bangCung: "" },
+  trang: { chiaSe: "필요한 친구에게 보내기", nhanThe: { loi: "친구가 자기 결과를 보내 줬네요. 내 결과도 여기서 바로 볼 수 있어요. 가입은 필요 없어요.", nut: "내 결과 보기" }, trangChu: "홈", duongDan: "현재 위치", hoiDap: "자주 묻는 질문", hoiDapNho: "더 궁금하다면", traLoi: "결론부터", tiepTheo: "내 사주에서 확인해 보기", xemHet: "전체 보기", docTiepNho: "같은 주제의 글", ke: "이어서 읽기", nguon: "참고 자료", banBienTap: "Hieuban 편집부 정리", mienTru: "나를 돌아보고 전통문화를 이해하기 위한 글이에요. 전문가의 조언을 대신하지 않아요.", bangSao: "", bangCung: "" },
 };

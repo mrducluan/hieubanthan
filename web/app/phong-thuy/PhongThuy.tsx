@@ -1,4 +1,5 @@
 "use client";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { KyMonHuongHop } from "@/components/ky-mon/KyMonTheoNgay";
 import { SachXuaGhi, type KhoiSachGhi } from "@/components/huyen-hoc/SachXuaGhi";
 import { useChu } from "@/components/cms/DauCms";
@@ -35,7 +36,7 @@ interface MenhQuai {
   quai: string; so?: number; nhom: string; nam_tinh: number; bang_huong: Record<string, string>; huong_cat: string[];
   co_canh_bao: { loai: string; chi_tiet: string }[];
   /** TP-LICH: engine tính cả ba mốc đầu năm để người dùng thấy đổi mốc có làm khác mệnh quái không. */
-  so_sanh_moc?: Record<MocNam, { quai: string; nhom: string; nam_tinh: number }>; moc_khac?: boolean;
+  so_sanh_moc?: Partial<Record<MocNam, { quai: string; nhom: string; nam_tinh: number }>>; moc_khac?: boolean;
   /** UI-PT 1: nghĩa + "dùng cho" của 8 du niên (KB) cho la bàn sống. */
   du_nien_y?: Record<string, { loai: string; y_nghia: string; dung_cho: string }>;
   /** SX-C: chín điều sách xưa dặn cho người cung này (phòng ở, cửa, bếp, giếng…). */
@@ -44,8 +45,8 @@ interface MenhQuai {
 }
 
 const MOC: MocNam[] = ["lap_xuan", "tet_viet", "tet_trung"];
-/** Ba bản Hán / Hàn: người đọc không dùng Tết lịch Việt. */
-const MOC_BAN: MocNam[] = ["lap_xuan", "tet_trung"];
+/** Ba bản Hán / Hàn: người đọc không dùng Tết lịch Việt; bản Hàn dùng Seollal (âm lịch Hàn Quốc), không dùng Tết lịch Trung Quốc. */
+const MOC_BAN: MocNam[] = ["lap_xuan", "tet_trung"], MOC_HAN: MocNam[] = ["lap_xuan", "tet_han"];
 
 /** HG-1: câu hỏi đang chọn ở thẻ "Hỏi gì xem nấy" → điều băn khoăn chọn sẵn ở "Nhà của bạn" (mã có sẵn trong đồ thị ý định). */
 const Y_DINH_THEO_CAU: Record<MaCau, "nha_cua" | "gia_dinh" | "thoi_diem" | "kinh_doanh_tien"> = {
@@ -77,8 +78,10 @@ export function PhongThuy() {
   const [mqTruoc, setMqTruoc] = useState<{ khoa: string; mq: MenhQuai } | null>(null);
   useEffect(() => { if (mq && khoaSinh) setMqTruoc({ khoa: khoaSinh, mq }); }, [mq, khoaSinh]);
   const ss = mq ?? (mqTruoc && mqTruoc.khoa === khoaSinh ? mqTruoc.mq : null);
-  const dsMoc = ban ? MOC_BAN : MOC;
-  const mocKhac = ban ? Boolean(ss?.so_sanh_moc) && new Set(dsMoc.map((m) => ss!.so_sanh_moc![m].quai)).size > 1 : ss?.moc_khac;
+  const { ma } = useNgonNgu();
+  // Engine cũ (deploy lệch) chưa trả mốc của bản Hàn → lui về bảng mốc cũ, không vỡ trang.
+  const dsMoc = !ban ? MOC : ma === "ko" && (!ss?.so_sanh_moc || ss.so_sanh_moc.tet_han) ? MOC_HAN : MOC_BAN;
+  const mocKhac = ban ? Boolean(ss?.so_sanh_moc) && new Set(dsMoc.map((m) => ss!.so_sanh_moc![m]!.quai)).size > 1 : ss?.moc_khac;
   const [cauChon, setCauChon] = useState<MaCau | null>(null);
   const [cauDienSan, setCauDienSan] = useState<{ cau: string; lan: number } | null>(null);
   const [huongChot, setHuongChot] = useState<string | null>(null);
@@ -116,7 +119,7 @@ export function PhongThuy() {
                 noiBat={!!mocKhac} nhanNoiBat={t("phai.ap_dung")}
                 goiY={ss?.so_sanh_moc
                   ? (mocKhac
-                    ? <>{t("phai.khac")}{dsMoc.map((k, i) => <span key={k}>{i > 0 && " · "}{TEN_MOC(k)}: <b>{quai(ss.so_sanh_moc![k].quai)}</b></span>)}.</>
+                    ? <>{t("phai.khac")}{dsMoc.map((k, i) => <span key={k}>{i > 0 && " · "}{TEN_MOC(k)}: <b>{quai(ss.so_sanh_moc![k]!.quai)}</b></span>)}.</>
                     : <ChuB chu={t("phai.cung", { quai: quai(ss.quai) })} />)
                   : t("phai.dang_tinh")} />
             </KhungPhai>

@@ -313,5 +313,5 @@ export const TD: TuDien = {
     ],
     rieng: ["你的資料不會留下來。", "出生資料只用來計算這一次的結果，不儲存、不需要帳號，也不會傳給別人。"],
   },
-  trang: { chiaSe: "傳給需要的朋友", trangChu: "首頁", duongDan: "目前位置", hoiDap: "常見問題", hoiDapNho: "還想知道", traLoi: "先說結論", tiepTheo: "看看自己的命盤", xemHet: "全部", docTiepNho: "同系列", ke: "接著看", nguon: "內容依據", banBienTap: "Hieuban 編輯部整理", mienTru: "內容供你認識自己、了解傳統文化，不能代替專業意見。", bangSao: "{x}在十二宮的意思", bangCung: "十四主星在{x}的意思" },
+  trang: { chiaSe: "傳給需要的朋友", nhanThe: { loi: "朋友把自己的結果傳給你了。你也可以在這裡看自己的，不用註冊。", nut: "看我的結果" }, trangChu: "首頁", duongDan: "目前位置", hoiDap: "常見問題", hoiDapNho: "還想知道", traLoi: "先說結論", tiepTheo: "看看自己的命盤", xemHet: "全部", docTiepNho: "同系列", ke: "接著看", nguon: "內容依據", banBienTap: "Hieuban 編輯部整理", mienTru: "內容供你認識自己、了解傳統文化，不能代替專業意見。", bangSao: "{x}在十二宮的意思", bangCung: "十四主星在{x}的意思" },
 };

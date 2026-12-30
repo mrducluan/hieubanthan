@@ -297,6 +297,13 @@
           "nguon": {
             "sach": "Chinese lunar calendar"
           }
+        },
+        {
+          "ten": "Korean Lunar New Year (Seollal)",
+          "mo_ta": "New Year's Day by the Korean calendar; used on the Korean site.",
+          "nguon": {
+            "sach": "Korean lunar calendar (Korean time)"
+          }
         }
       ]
     },

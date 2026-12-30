@@ -39,7 +39,7 @@ export interface ChuyenNghiaKM {
   linh_vuc?: string; linh_vuc_ten?: string; hom_nay?: string | null;
 }
 export interface ViecDocKM {
-  ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; co: boolean; phuong?: string; cung?: number; muc?: MucKM; loi: string;
+  ma: string; ten: string; mo_ta: string; ranh_gioi?: string | null; /** Vì sao gợi cửa này mà không gợi cửa sách cũng ghi. */ ghi_chu?: string; co: boolean; phuong?: string; cung?: number; muc?: MucKM; loi: string;
   /** KM-KV: lời riêng khi giờ «Bàn đứng yên» được sách ghi đúng việc; lời nhắc khi hướng gợi là hướng trống. */
   gio_sach?: string; khong_vong?: { loi: string; sach?: { han: string; am?: string; y: string; ham_y?: string; viec?: string } | null } | null;
   sach?: { han: string; am?: string; y: string; nhom?: string; ham_y?: string; viec?: string; nguyen_van?: boolean; cau_ket?: string } | null;

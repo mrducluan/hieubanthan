@@ -71,6 +71,7 @@
    "cau_dau": {
     "co": "Yes, the hexagram leans toward doing it: {ly_do}.",
     "dieu_kien": "It can be done, but only if you go about it the right way: {ly_do}.",
+    "dieu_kien_thuan": "The signs are good, so you can go ahead, one step at a time: {ly_do}.",
     "chua_voi": "Not yet. Do not rush into this: {ly_do}.",
     "chua": "The hexagram leans toward no, at least for now: {ly_do}."
    }
@@ -80,6 +81,7 @@
    "cau_dau": {
     "co": "The hexagram leans toward yes: {ly_do}.",
     "dieu_kien": "Leaning yes, but slowly and on certain conditions: {ly_do}.",
+    "dieu_kien_thuan": "The signs are good and it can work out, given a little more time: {ly_do}.",
     "chua_voi": "It is too early to tell. This needs more time: {ly_do}.",
     "chua": "It looks difficult as things stand: {ly_do}."
    }
@@ -92,6 +94,7 @@
    "cau_dau": {
     "co": "Soon. The matter already has momentum: {ly_do}.",
     "dieu_kien": "Not quite yet. It can come, but one more thing has to fall into place first: {ly_do}.",
+    "dieu_kien_thuan": "The signs are good and the time is getting closer: {ly_do}.",
     "chua_voi": "Not right now: {ly_do}.",
     "chua": "There is no date in sight yet: {ly_do}."
    }
@@ -110,6 +113,7 @@
    "cau_dau": {
     "co": "The hexagram does not point to a problem here, though one careful check is still worth it: {ly_do}.",
     "dieu_kien": "There are a few things to ask about before you go further: {ly_do}.",
+    "dieu_kien_thuan": "The signs are good, though a few details are still worth asking about: {ly_do}.",
     "chua_voi": "Take a closer look before you go any further: {ly_do}.",
     "chua": "Pause and check this properly first: {ly_do}."
    }
@@ -119,6 +123,7 @@
    "cau_dau": {
     "co": "Things are moving your way: {ly_do}.",
     "dieu_kien": "It is not settled yet, and how you act will tip it: {ly_do}.",
+    "dieu_kien_thuan": "The signs are good as long as you keep a steady pace: {ly_do}.",
     "chua_voi": "Go carefully for now: {ly_do}.",
     "chua": "Things are difficult right now: {ly_do}."
    }

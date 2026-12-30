@@ -22,6 +22,8 @@ export const CHU_PHONG_THUY_UI = {
   "moc.lap_xuan": m(P, "Lập xuân", "Start of Spring"),
   "moc.tet_viet": m(P, "Tết (lịch Việt)", "Lunar New Year (Vietnamese calendar)"),
   "moc.tet_trung": m(P, "Tết (lịch Trung Quốc)", "Lunar New Year (Chinese calendar)"),
+  "moc.tet_han": m(P, "Tết (lịch Hàn Quốc)", "Lunar New Year (Korean calendar)"),
+  "moc.chon_tet_han": m(P, "Tết lịch Hàn Quốc", "Korean New Year"),
   "moc.chon_lap_xuan": m(P, "Lập xuân", "Start of Spring"),
   "moc.chon_tet_viet": m(P, "Tết lịch Việt", "Vietnamese New Year"),
   "moc.chon_tet_trung": m(P, "Tết lịch Trung Quốc", "Chinese New Year"),

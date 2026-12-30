@@ -6,6 +6,7 @@ import { PhuThem } from "@/components/ban/PhuThem";
 import { NutTrangBan } from "@/components/chia-se/NutTrangBan";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { XemNgayTot } from "@/components/hoang-lich/XemNgayTot";
+import { KyMonTheoNgay } from "@/components/ky-mon/KyMonTheoNgay";
 import { DoiChieuHiepKy } from "@/components/hoang-lich/DoiChieuHiepKy";
 import { ngayTotCongKhai } from "@/lib/hoang-lich";
 import { lichNgayChoNgay } from "@/lib/lich-am";
@@ -27,6 +28,7 @@ export async function TrangLichBan({ td, goc, ngay, phu }: { td: TuDien; goc: Ba
           <div className="mx-auto max-w-3xl">
             <XemNgayTot banDau={d} thang={null} lichAm={lichAm} homNay={nay}
               sauThe={d.tra_loi_nhanh && <NutTrangBan nhan={l.chiaSeNgay} mon={l.ten} tieuDe={dinhNgay(iso, goc.ma, "day_du")} traLoi={d.tra_loi_nhanh} duong={`${l.duong}?ngay=${iso}`} />} />
+            <KyMonTheoNgay ngay={iso} nhan={dinhNgay(iso, goc.ma, "day_du")} />
             <DoiChieuHiepKy ngayMacDinh={iso} en />
           </div>
         </PhuThem>

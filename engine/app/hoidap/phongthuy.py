@@ -281,6 +281,20 @@ def _mq(pl: dict, sinh: dict | None) -> dict | None:
     return None
 
 
+_PHIA_NAM = ("ngu_hoang", "thai_tue", "tue_pha", "tam_sat")
+
+
+def _ten_phia_nam(k: str) -> str:
+    return {"ngu_hoang": L("hoi.pt.phia_nam.ngu_hoang", "Ngũ Hoàng"), "thai_tue": L("hoi.pt.phia_nam.thai_tue", "Thái Tuế"),
+            "tue_pha": L("hoi.pt.phia_nam.tue_pha", "Tuế Phá"), "tam_sat": L("hoi.pt.phia_nam.tam_sat", "Tam Sát")}[k]
+
+
+def _giu_yen(huong: str, nam: int) -> dict:
+    """Phía `huong` có nằm trong các phía sách dặn không động thổ của năm (theo Lập xuân) không — cùng hàm với câu hỏi "năm nay kiêng phía nào"."""
+    s = pt.sao_nam(nam)
+    return {"nam": nam, "huong": huong, "vuong": [k for k in _PHIA_NAM if s[k] == huong]}
+
+
 def _menh_rieng(pl: dict, sinh: dict | None) -> dict | None:
     """HD-CS đợt 4: câu kiến thức "vợ chồng khác mệnh chọn hướng theo ai" — vẽ la bàn của chính người hỏi (đã có năm sinh)
     để họ thấy phía mình; lời trả lời vẫn là kiến thức chung."""
@@ -450,6 +464,8 @@ def goi_bang_chung(pl: dict, sinh: dict | None, nam_xem: int, nam_am: int | None
     xau = [h for h, d in bang.items() if d not in pt.CAT]
     theo = {d: h for h, d in bang.items()}
     t = pl["cau_chuan_hoa"]
+    if pl["huong"] and chung.co(t, [r"bep"]):       # BA-12: hỏi đặt / dời bếp về một phía thì nói luôn năm ấy phía đó có nên giữ yên không
+        muc.append({"loai": "giu_yen", **_giu_yen(pl["huong"][0], nam_xem), **kb.meta()})
     if not pl["huong"] and chung.co(t, [r"bep"]):
         muc.append({"loai": "goi_y_vi_tri", "doi_tuong": L("hoi.pt.vat.bep", "bếp"), "noi_dung": L("hoi.pt.goi_y.bep", (
             "Bát trạch dùng nguyên tắc 'toạ hung hướng cát' cho bếp: đặt bếp (lưng bếp) ở phương xấu của bạn "
@@ -664,6 +680,11 @@ def _doan(m: dict) -> tuple[str, str | None]:
                   "Tuế Phá ở {tp}; Tam Sát ở {ts}. Truyền thống kiêng động thổ lớn ở các phương này.", nam=m["nam"],
                   chi=_th("chi", m["chi"]), nh=_hg(m["ngu_hoang"]), tt=_hg(m["thai_tue"]), tp=_hg(m["tue_pha"]),
                   ts=_hg(m["tam_sat"])), None)
+    if l == "giu_yen":
+        if not m["vuong"]:
+            return L("hoi.pt.giu_yen.khong", "Năm {nam}, hướng {h} không nằm trong các phía nên giữ yên, làm bếp ở đó được.", nam=m["nam"], h=_hg(m["huong"])), None
+        return (L("hoi.pt.giu_yen.co", "Năm {nam}, hướng {h} nằm trong phía nên giữ yên ({ds}). Nếu phải đục phá hay dời bếp thì chờ sang năm, hoặc chỉ sửa nhỏ.",
+                  nam=m["nam"], h=_hg(m["huong"]), ds=dinh_dang.ke(_ten_phia_nam(k) for k in m["vuong"])), None)
     if l == "tuoi_lam_nha":
         kl, ho, tt = m["kim_lau"], m["hoang_oc"], m["tam_tai"]
         # Một câu liệt kê + MỘT câu kết (không nhắc lại phần liệt kê — review EN-1).

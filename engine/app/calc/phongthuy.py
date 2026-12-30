@@ -36,6 +36,8 @@ _LAT = [("Sinh Khí", 2), ("Ngũ Quỷ", 1), ("Diên Niên", 0), ("Lục Sát", 
 
 
 MOC_NAM = ("lap_xuan", "tet_viet", "tet_trung")
+MOC_NAM_HAN = "tet_han"            # BA-12: Seollal (âm lịch Hàn Quốc UTC+9) — chỉ bản tiếng Hàn bày ra
+_LICH_MOC = {"tet_viet": "viet", "tet_trung": "trung", MOC_NAM_HAN: "han"}
 
 
 def menh_quai(nam: int, gioi_tinh: str, ngay_sinh: dt.date | None = None, moc_nam: str = "lap_xuan") -> dict:
@@ -45,11 +47,12 @@ def menh_quai(nam: int, gioi_tinh: str, ngay_sinh: dt.date | None = None, moc_na
     "tet_viet" / "tet_trung" (năm âm lịch, Tết theo âm lịch Việt Nam / Trung Quốc — cách dân gian hay dùng)."""
     if gioi_tinh not in ("nam", "nu"):
         raise ValueError("gioi_tinh phải là 'nam' hoặc 'nu'")
-    if moc_nam not in MOC_NAM:
-        raise ValueError(f"moc_nam phải là một trong {MOC_NAM}")
+    hop_le = (*MOC_NAM, MOC_NAM_HAN)
+    if moc_nam not in hop_le:
+        raise ValueError(f"moc_nam phải là một trong {hop_le}")
     nam_tinh, co = nam, []
     if ngay_sinh is not None and moc_nam != "lap_xuan":
-        tz = config.TZ_LICH_AM["viet" if moc_nam == "tet_viet" else "trung"]
+        tz = config.TZ_LICH_AM[_LICH_MOC[moc_nam]]
         nam_tinh = solar_to_lunar(ngay_sinh.day, ngay_sinh.month, ngay_sinh.year, tz)[2]
     elif ngay_sinh is not None:
         lx = (tk.thoi_diem(ngay_sinh.year, 315) + dt.timedelta(hours=7)).date()

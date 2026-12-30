@@ -72,7 +72,7 @@ export function TrangCongCuBan({ td, goc, cc, ml, nam }: { td: TuDien; goc: BanG
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }]} />
-        <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
+        <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} nhan_the={td.trang.nhanThe} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
         <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} nam={nam} /></PhuThem>
       </div>
       {cc.cum.map((k) => <section key={k}><TieuDeMuc nho={td.trangChu.cum.nho} lon={goc.cum[k]!.ten} mo_ta={goc.cum[k]!.dan} /><LuoiMuc goc={goc} cum={k} ds={ml.cum[k]!} /></section>)}

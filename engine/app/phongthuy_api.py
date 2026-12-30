@@ -36,7 +36,7 @@ class SinhInput(BaseModel):
     birth_year: int | None = Field(default=None, ge=1860, le=2150)
     gender: Literal["nam", "nu"]
     # TP-LICH: mốc đầu năm tính mệnh quái — Lập xuân (mặc định) / Tết theo âm lịch Việt Nam / Trung Quốc.
-    moc_nam: Literal["lap_xuan", "tet_viet", "tet_trung"] = "lap_xuan"
+    moc_nam: Literal["lap_xuan", "tet_viet", "tet_trung", "tet_han"] = "lap_xuan"
 
     @model_validator(mode="after")
     def _can_nam(self) -> "SinhInput":
@@ -56,7 +56,7 @@ def api_menh_quai(inp: SinhInput) -> dict:
     bang = pt.bang_huong(mq["quai"])
     # Engine tự tính cả ba mốc để người dùng thấy đổi mốc có làm khác mệnh quái không.
     ss = {m: {k: v for k, v in pt.menh_quai(s["nam"], s["gioi_tinh"], s["ngay"], m).items() if k in ("quai", "nhom", "nam_tinh")}
-          for m in pt.MOC_NAM}
+          for m in (*pt.MOC_NAM, *([pt.MOC_NAM_HAN] if ngon_ngu.hien_tai() == "ko" else []))}
     # UI-PT "la bàn sống": nghĩa + "dùng cho" của 8 du niên (KB) để web đọc hướng đang quay về theo thời gian thực.
     # Xếp theo tên: lặp thẳng qua `set` thì thứ tự khoá đổi theo hạt băm tiến trình (PYTHONHASHSEED).
     du_nien_y = {ten: {k: v for k, v in (kbp.du_nien(ten) or {}).items() if k in ("loai", "y_nghia", "dung_cho")} for ten in sorted(set(bang.values()))}

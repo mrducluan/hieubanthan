@@ -374,12 +374,14 @@ def tra_loi(que: dict, pl: dict, goi: dict, gn: dict, muc: str, *, pt: dict | No
     if kieu == "nguoi_kia" and not nk:
         kieu = "ket_qua"
     mau = kb.kieu_cau(kieu).get("cau_dau") or kb.kieu_cau("tong_quat").get("cau_dau") or {}
-    cau_dau = (mau.get(n) or "").format(viec=hc["nhan_viec"], ly_do=ly_do, nen=xh.get("nen", ""),
+    # BA-12: mức chung đã là "Thuận" thì câu đầu không được nghe như "chưa chắc" — nói thuận trước, điều cần giữ sau
+    khoa_mau = "dieu_kien_thuan" if n == "dieu_kien" and muc == "thuan" and mau.get("dieu_kien_thuan") else n
+    cau_dau = (mau.get(khoa_mau) or "").format(viec=hc["nhan_viec"], ly_do=ly_do, nen=xh.get("nen", ""),
                                          nguoi_kia=(nk or {}).get("loi", "").rstrip(".。"))
     cau_dau = re.sub(r"\s+", " ", cau_dau).strip()
     cau_dau = cham(cau_dau)
     # Câu ngắn cho hộp "cốt lõi": cùng nghiêng nhưng KHÔNG lặp lý do (lý do đã ở câu kết luận ngay trên hộp)
-    m_n = mau.get(n) or ""
+    m_n = mau.get(khoa_mau) or ""
     if "{ly_do}" in m_n:
         cau_ngan = re.sub(r"\s*[:：.。]\s*\{ly_do\}", "", m_n).replace("{ly_do}", "").format(viec=hc["nhan_viec"], nen=xh.get("nen", ""))
         cau_ngan = re.sub(r"\s+", " ", cau_ngan).strip()

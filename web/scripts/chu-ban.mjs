@@ -25,11 +25,12 @@ export const BANG = {
 export const BANG_HAM = { ct: ["lib/chu/chi-tay.ts", "CHU_CT_VI", "CHU_CT_EN"], ct_trang: ["lib/chu/chi-tay-trang.ts", "CHU_CT_TRANG_VI", "CHU_CT_TRANG_EN"], chup: ["lib/chu/chup-tay.ts", "CHU_CHUP_VI", "CHU_CHUP_EN"] };
 const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "app/than-so/ThanSo.tsx", "components/chiem-tinh/KhungChiemTinh.tsx", "components/huyen-hoc/ONoiSinhGon.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx", "components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/chia-se/HopTrangBan.tsx"];
 /** Trang xem ngày tốt chỉ kéo lớp chữ của nó (dựng ở máy chủ, đi cùng HTML). */
-const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"], BANG_LICH = ["lich", "gd", "chung", "ten"];
+const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx", "components/ky-mon/KyMonTheoNgay.tsx"], BANG_LICH = ["lich", "km", "gd", "chung", "ten"];
 export const lopLich = (p) => lopRieng(p, TRANG_LICH, BANG_LICH);
 export const lopKm = (p) => lopRieng(p, TRANG_KM, BANG_KM);
 function lopRieng(p, trang, bang) {
-  const cau = cauTaiCho(trang), ra = Object.fromEntries(bang.map((k) => [k, p[k] ?? {}]));
+  // Nhãn đóng của bảng trượt (ui/sheet.tsx) đọc thẳng `ban.phu.cau.Close`, không qua D("…") vì ngân sách tải trang → luôn kéo theo.
+  const cau = cauTaiCho(trang).set("Close", {}), ra = Object.fromEntries(bang.map((k) => [k, p[k] ?? {}]));
   ra.cau = Object.fromEntries(Object.entries(p.cau ?? {}).filter(([k]) => cau.has(k)));
   return JSON.stringify(ra, null, 1) + "\n";
 }

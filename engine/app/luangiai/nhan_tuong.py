@@ -474,6 +474,18 @@ def _tuoi_tron(nam_sinh, ngay_xem: dt.date) -> int | None:
     return None
 
 
+def _viec_cao_tuoi(bc: dict, khop: list[str]) -> dict:
+    """BA-12 (RIÊNG-1): việc nên làm nói chuyện chỗ làm, ngày lương, cuộc họp → lời cho người từ 60 tuổi; không đổi mức, không đổi mã."""
+    dd = kb.dac_diem()
+    doi = {dd[m]["viec"]: dd[m]["viec_cao_tuoi"] for m in khop if dd[m].get("viec_cao_tuoi")}
+
+    def di(x):
+        if isinstance(x, dict):
+            return {k: di(v) for k, v in x.items()}
+        return [di(v) for v in x] if isinstance(x, list) else doi.get(x, x) if isinstance(x, str) else x
+    return di(bc) if doi else bc
+
+
 @kh.vi_quyet_dinh
 def bao_cao(tra_loi: dict | None, *, nam_sinh: dt.date | int | None = None, gioi_tinh: str | None = None,
             ngay_xem: dt.date | None = None, battu: dict | None = None, trong_so: dict | None = None,
@@ -540,6 +552,8 @@ def bao_cao(tra_loi: dict | None, *, nam_sinh: dt.date | int | None = None, gioi
     # SX-C: câu Thần Tướng Toàn Biên gắn với đúng các nét đã chọn (đã nói giảm; chưa đủ 16 tuổi bỏ nhóm C).
     from app.luangiai import sach_ghi_mon  # noqa: PLC0415
     bc["sach_ghi"] = sach_ghi_mon.nhan_tuong(khop, sach_ghi_mon.tuoi_tu(nam_sinh, ngay_xem), gioi_tinh)
+    if tuoi_tron is not None and tuoi_tron >= config.TUOI_CAO:
+        bc = _viec_cao_tuoi(bc, khop)
     if tre:
         from app.luangiai import loi_tre  # noqa: PLC0415
         bc["sach_ghi"] = loi_tre.loc_khoi_sach(bc["sach_ghi"])

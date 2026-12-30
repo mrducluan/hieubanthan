@@ -351,6 +351,7 @@ export function BanKyMon({ banDau, ngayDau, viec }: { banDau: BanKM; ngayDau: Ng
                   )}
                 </details>
               )}
+              {d.viec.ghi_chu && <p className="mt-3 text-sm text-fg-muted" data-testid="km-ghi-chu-viec">{d.viec.ghi_chu}</p>}
               {d.viec.ranh_gioi && <p className="mt-3 text-xs text-fg-faint">{d.viec.ranh_gioi}</p>}
             </div>
           )}

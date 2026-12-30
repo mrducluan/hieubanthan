@@ -606,6 +606,7 @@
    "cau_dau": {
     "co": "卦象偏向可以做。{ly_do}。",
     "dieu_kien": "可以做，但有条件。{ly_do}。",
+    "dieu_kien_thuan": "形势顺，可以做，不过要一步一步来。{ly_do}。",
     "chua_voi": "先别急。{ly_do}。",
     "chua": "卦象偏向现在还不要做。{ly_do}。"
    }
@@ -615,6 +616,7 @@
    "cau_dau": {
     "co": "卦象偏向顺利。{ly_do}。",
     "dieu_kien": "有机会成，但比较慢，也有条件。{ly_do}。",
+    "dieu_kien_thuan": "形势顺，有机会成，不过需要多一点时间。{ly_do}。",
     "chua_voi": "还看不清楚，需要多一点时间。{ly_do}。",
     "chua": "眼下有难度。{ly_do}。"
    }
@@ -627,6 +629,7 @@
    "cau_dau": {
     "co": "事情正有动能，时间不远。{ly_do}。",
     "dieu_kien": "有机会到来，但还需要再等一段。{ly_do}。",
+    "dieu_kien_thuan": "形势顺，时机正在靠近。{ly_do}。",
     "chua_voi": "现在还不是时候。{ly_do}。",
     "chua": "眼前还看不到时间点。{ly_do}。"
    }
@@ -645,6 +648,7 @@
    "cau_dau": {
     "co": "卦象没有显示值得担心的地方，再检查一遍会更放心。{ly_do}。",
     "dieu_kien": "有几个地方先问清楚，再往下走。{ly_do}。",
+    "dieu_kien_thuan": "形势顺，还是有些细节值得先问清楚。{ly_do}。",
     "chua_voi": "往下走之前，该再仔细看一次。{ly_do}。",
     "chua": "先停下来，把情况查清楚。{ly_do}。"
    }
@@ -654,6 +658,7 @@
    "cau_dau": {
     "co": "形势正顺。{ly_do}。",
     "dieu_kien": "形势还没定下来，要看你怎么做。{ly_do}。",
+    "dieu_kien_thuan": "形势顺，照现在的步调走就好。{ly_do}。",
     "chua_voi": "眼下的形势要多留神。{ly_do}。",
     "chua": "眼下的形势有难度。{ly_do}。"
    }

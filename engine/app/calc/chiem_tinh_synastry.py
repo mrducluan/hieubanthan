@@ -58,7 +58,7 @@ def _thong_tin_cung(lon: float) -> tuple[str, float]:
     return ctl.CUNG_HOANG_DAO[idx], round(lon_n - idx * 30.0, 2)
 
 
-def _phan_chieu(m1: str, m2: str) -> str:
+def _phan_chieu(m1: str, m2: str) -> str | None:
     cap = {m1, m2}
     if "asc" in cap:
         return "asc_an_tuong_dau"
@@ -68,6 +68,8 @@ def _phan_chieu(m1: str, m2: str) -> str:
         return "kim_tinh_hoa_tinh"
     if "thuy_tinh" in cap:
         return "thuy_tinh_giao_tiep"
+    if "moc_tinh" in cap:                # BA-12: góc của Mộc tinh không phải chuyện nhịp sống Mặt Trời – Mặt Trăng; vẫn có trong bảng góc
+        return None
     return "mat_troi_mat_trang"
 
 
