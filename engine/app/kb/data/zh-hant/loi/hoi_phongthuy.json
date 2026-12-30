@@ -106,5 +106,11 @@
  "hoi.pt.sk.cuoi": "，臥室保持通風、乾淨，東西少一點。存下房屋資料（臥室位置），就能看到你家對應的年份。",
  "hoi.pt.du_nien.tron": "{ten}，{loai}。{y} 適合：{dc}。",
  "hoi.pt.nha_nguy_hiem": "聽起來家裡正在發生危險，這不是風水問題。先讓所有人到戶外空氣流通的地方；如果聞到瓦斯味，或看到煙、火花、電線附近有水，不要碰任何開關或插頭，確定安全才去關瓦斯或總電源，並立刻打 119，或聯絡瓦斯、電力公司的緊急專線。如果房子出現裂縫或下沉，先離開那個空間，請專業人員檢查過再進去。等大家都安全了，再回來問。",
- "hoi.pt.dan_gian_cum": "民間"
+ "hoi.pt.dan_gian_cum": "民間",
+ "hoi.pt.giu_yen.co": "{nam} 年{h}方屬於宜靜不宜動的方位（{ds}）。如果要拆改或搬動廚房，可以等過了這一年，或先只做小修。",
+ "hoi.pt.giu_yen.khong": "{nam} 年{h}方不在宜靜不宜動的方位裡，要動工可以照計畫進行。",
+ "hoi.pt.phia_nam.ngu_hoang": "五黃",
+ "hoi.pt.phia_nam.thai_tue": "太歲",
+ "hoi.pt.phia_nam.tue_pha": "歲破",
+ "hoi.pt.phia_nam.tam_sat": "三煞"
 }

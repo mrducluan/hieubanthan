@@ -2080,7 +2080,8 @@
    "ten": "Humped nose bridge",
    "tieu_de": "Humped nose bridge",
    "noi_dung": "A humped bridge: a strong character, apt to change course halfway. You like to build things your own way, so working for yourself may suit you better than working for someone else.",
-   "viec": "If you are employed, keep one small project of your own."
+   "viec": "If you are employed, keep one small project of your own.",
+   "viec_cao_tuoi": "Keep one small thing that is yours alone: a plant, a diary page, a repair around the house."
   },
   "song_mui_thap": {
    "ten": "Low, short nose bridge",
@@ -2140,7 +2141,8 @@
    "viec": "Set up an automatic savings transfer on payday.",
    "sach": {
     "y": "Large, exposed nostrils find it hard to gather wealth (Shen Xiang Quan Bian, chapter on the nose)."
-   }
+   },
+   "viec_cao_tuoi": "When your pension or family money comes in, set aside the part for medicine and check-ups first."
   },
   "canh_mui_xoe": {
    "ten": "Wide, flared nose wings",
@@ -2167,7 +2169,8 @@
    "ten": "Prominent, bony cheekbones",
    "tieu_de": "Prominent, bony cheekbones",
    "noi_dung": "Prominent, bony cheekbones: you like to take charge but may skip the soft touch, so you can come across as pushy. For 'high cheekbones without flesh' the old books' advice is to balance it by listening.",
-   "viec": "In every meeting, let others speak first for 2 minutes."
+   "viec": "In every meeting, let others speak first for 2 minutes.",
+   "viec_cao_tuoi": "At a full family table, let the younger ones speak first and add your word after."
   },
   "quyen_thap": {
    "ten": "Low, flat cheekbones",

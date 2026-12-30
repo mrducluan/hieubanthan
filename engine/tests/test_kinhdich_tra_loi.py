@@ -32,7 +32,7 @@ def test_kb_384_hao_co_xu_huong_hop_le():
         x = kb.xu_huong(ma)
         assert x["nghieng"] in kb.NGHIENG and x["vap"] and x["nen"] and x["y"], ma
     for k in kb.KIEU_CAU:
-        assert set(kb.kieu_cau(k)["cau_dau"]) == set(kb.NGHIENG), k
+        assert set(kb.kieu_cau(k)["cau_dau"]) - {"dieu_kien_thuan"} == set(kb.NGHIENG), k      # BA-12: mẫu thêm khi mức chung đã thuận
 
 
 def test_kb_khong_cum_cam_khong_giong_ai():

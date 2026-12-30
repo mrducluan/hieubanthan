@@ -3,7 +3,7 @@
   "duong_doi": "41c34c41a710ec",
   "su_menh": "0fe3dab80127b8",
   "linh_hon": "5b979d4e432c23",
-  "nhan_cach": "1397fcbe4933fe",
+  "nhan_cach": "1397fcbe4cad9e",
   "so_ngay_sinh": "e0f304210a2210",
   "so_thai_do": "3fa136d7c6f16b",
   "nam_ca_nhan": "88f80ec2532d0a",
@@ -11,7 +11,7 @@
   "ngay_ca_nhan": "ca046011a99726",
   "dinh_cao": "2b58d962850144",
   "thu_thach_chinh": "dbab60505169a6",
-  "no_nghiep": "1c7318828b094e",
+  "no_nghiep": "1c731882ce5cdf",
   "bai_hoc_nghiep": "854c62a823e218",
   "so_vang_bieu_do": "759056992cf991",
   "thang_mo_dau": "3b3c1aa9a8d6e5"
@@ -39,7 +39,7 @@
   },
   "bai_hoc_y_nghia": {
    "ten": "0b6ab6708ee4fe",
-   "mo_ta": "3932316ab91b96"
+   "mo_ta": "3932316aa27f49"
   }
  },
  "cau_hoi": [
@@ -132,8 +132,8 @@
    "cau": "3dafc85af56754"
   },
   {
-   "noi_dau": "04681630e41aa1",
-   "cau": "e5cea9548247ff"
+   "noi_dau": "04681630eface4",
+   "cau": "e5cea95415dd09"
   },
   {
    "noi_dau": "62a758fb98562e",

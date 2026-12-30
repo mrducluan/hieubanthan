@@ -17,7 +17,7 @@ export async function TrangChiTayBan({ td, goc, phu }: { td: TuDien; goc: BanGoc
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: td.nhanTuong.ten, duong: td.nhanTuong.duong }, { ten: t.ten, duong: t.duong }]} />
-        <DauTrang Icon={Hand} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} traLoi={t.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} hinh="chi-tay" alt={t.altHinh} />
+        <DauTrang Icon={Hand} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} traLoi={t.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} nhan_the={td.trang.nhanThe} hinh="chi-tay" alt={t.altHinh} />
         <PhuThem phu={phu}>
           <div className="mx-auto max-w-5xl">
             <ThanChiTay tv={tv} tvTay={tvTay} c={phuChu(CHU_CT_TRANG_EN, phu.ct_trang) as ChuTrangChiTay} chupAnh ban />

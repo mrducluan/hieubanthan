@@ -66,5 +66,5 @@ export interface TuDien {
     cum: { nho: string; lon: string; moTa: string };
     cachLam: { nho: string; lon: string; buoc: [string, string][] }; hoiNho: string; hoiLon: string; hoi: HoiDap[]; rieng: [string, string];
   };
-  trang: { /** Nhãn nút gửi trang cho bạn bè. */ chiaSe: string; trangChu: string; duongDan: string; hoiDap: string; hoiDapNho: string; traLoi: string; tiepTheo: string; xemHet: string; docTiepNho: string; ke: string; nguon: string; banBienTap: string; mienTru: string; bangSao: string; bangCung: string; };
+  trang: { /** Nhãn nút gửi trang cho bạn bè. */ chiaSe: string; /** Người mở link thẻ kết quả của bạn bè. */ nhanThe: { loi: string; nut: string }; trangChu: string; duongDan: string; hoiDap: string; hoiDapNho: string; traLoi: string; tiepTheo: string; xemHet: string; docTiepNho: string; ke: string; nguon: string; banBienTap: string; mienTru: string; bangSao: string; bangCung: string; };
 }

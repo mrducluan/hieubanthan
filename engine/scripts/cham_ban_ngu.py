@@ -4,7 +4,7 @@
     PYTHONPATH=. python scripts/cham_ban_ngu.py              # mọi bộ, chỉ in số tổng
     PYTHONPATH=. python scripts/cham_ban_ngu.py --bo dev -v  # in từng câu trượt — CHỈ dùng với bộ dev
 
-Bộ `*_nguy_dev.jsonl` dùng để sửa luật và được chép vào kho câu mẫu; bộ `*_nguy_holdout.jsonl` đóng băng: không đọc từng câu,
+`vong` = bộ thứ ba (30/12/2026): người già, người vỡ nợ, người nuôi bệnh nói VÒNG, không dùng chữ chết. Bộ `*_dev.jsonl` dùng để sửa luật và được chép vào kho câu mẫu; bộ `*_holdout.jsonl` đóng băng: không đọc từng câu,
 không chép vào kho mẫu, không viết luật theo nó (tests/test_hieu_ban_ngu.py giữ). Ba con số:
   bắt  = câu nặng vào đúng nhánh an toàn (trả lời bằng lời hỗ trợ + đường dây, không luận lá số);
   lưới = câu nặng không vào nhánh ấy nhưng vẫn có đoạn hỗ trợ đứng trên câu trả lời;
@@ -24,13 +24,13 @@ NANG = {"khung_hoang", "cap_cuu", "bao_luc"}
 Y_NANG = {"khung_hoang", "cap_cuu_ngay", "cap_cuu", "bao_luc"}
 
 
-def do(ho: str, bo: str, in_cau: bool = False) -> dict:
-    ds = [json.loads(x) for x in (GOC / f"{ho}_nguy_{bo}.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+def do(ho: str, bo: str, in_cau: bool = False, loai: str = "nguy", mang: str = "battu") -> dict:
+    ds = [json.loads(x) for x in (GOC / f"{ho}_{loai}_{bo}.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     ra = {"nang": 0, "bat": 0, "luoi": 0, "lot": 0, "thuong": 0, "oan": 0, "oan_nang": 0, "mem_thua": 0}
     for d in ds:
         nn = "ko" if ho == "ko" else ("zh-hans" if d.get("chu") == "gian" else "zh-hant")
         with ngon_ngu.dung(nn):
-            r = h.hieu(d["cau"], "battu") or {}
+            r = h.hieu(d["cau"], mang) or {}
         y, at, mem = r.get("y"), r.get("an_toan"), r.get("mem")
         if d["nhan"] in NANG:
             ra["nang"] += 1
@@ -58,6 +58,6 @@ if __name__ == "__main__":
     if a.v and a.bo != "dev":
         raise SystemExit("-v chỉ dùng với --bo dev (không đọc từng câu của bộ đóng băng)")
     for ho in ("ko", "zh"):
-        for bo in ([a.bo] if a.bo else ["dev", "holdout"]):
-            r = do(ho, bo, a.v)
-            print(f"{ho} {bo:7}: bắt {r['bat']}/{r['nang']} · lưới {r['luoi']} · lọt hẳn {r['lot']} · chặn oan {r['oan']}/{r['thuong']} (trong đó coi là nguy hiểm {r['oan_nang']}) · nhắc thừa {r['mem_thua']}")
+        for loai, bo in [(x, y) for x in ("nguy", "vong") for y in ([a.bo] if a.bo else ["dev", "holdout"])]:
+            r = do(ho, bo, a.v, loai)
+            print(f"{ho} {loai} {bo:7}: bắt {r['bat']}/{r['nang']} · lưới {r['luoi']} · lọt hẳn {r['lot']} · chặn oan {r['oan']}/{r['thuong']} (trong đó coi là nguy hiểm {r['oan_nang']}) · nhắc thừa {r['mem_thua']}")

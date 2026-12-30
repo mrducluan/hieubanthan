@@ -106,5 +106,11 @@
  "hoi.pt.sk.cuoi": "，卧室保持通风、干净，东西少一点。存下房屋资料（卧室位置），就能看到你家对应的年份。",
  "hoi.pt.du_nien.tron": "{ten}，{loai}。{y} 适合：{dc}。",
  "hoi.pt.nha_nguy_hiem": "听起来家里正在发生危险，这不是风水问题。先让所有人到户外空气流通的地方；如果闻到煤气味，或看到烟、火花、电线附近有水，不要碰任何开关或插头，确定安全才去关煤气或总电源，并立刻打当地的紧急电话（马来西亚 999、新加坡 995），或联系煤气、电力公司的紧急专线。如果房子出现裂缝或下沉，先离开那个空间，请专业人员检查过再进去。等大家都安全了，再回来问。",
- "hoi.pt.dan_gian_cum": "民间"
+ "hoi.pt.dan_gian_cum": "民间",
+ "hoi.pt.giu_yen.co": "{nam} 年{h}方属于宜静不宜动的方位（{ds}）。如果要拆改或搬动厨房，可以等过了这一年，或先只做小修。",
+ "hoi.pt.giu_yen.khong": "{nam} 年{h}方不在宜静不宜动的方位里，要动工可以照计划进行。",
+ "hoi.pt.phia_nam.ngu_hoang": "五黄",
+ "hoi.pt.phia_nam.thai_tue": "太岁",
+ "hoi.pt.phia_nam.tue_pha": "岁破",
+ "hoi.pt.phia_nam.tam_sat": "三煞"
 }

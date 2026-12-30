@@ -37,7 +37,7 @@ export function NguonTheoMa({ ma, chi }: { ma: string; chi?: readonly string[] }
 }
 
 /** Mốc đầu năm tính mệnh quái (phong thuỷ): Lập xuân / Tết âm lịch Việt Nam / Tết âm lịch Trung Quốc. */
-export type MocNam = "lap_xuan" | "tet_viet" | "tet_trung";
+export type MocNam = "lap_xuan" | "tet_viet" | "tet_trung" | "tet_han";
 
 /** Một phái đang dùng, hiện dạng chip khi khung đóng. `khac` = khác mặc định (viền vàng để người dùng nhớ mình đã đổi). */
 export type PhaiDangDung = { nhan: string; khac?: boolean };

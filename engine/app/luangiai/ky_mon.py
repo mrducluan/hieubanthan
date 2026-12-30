@@ -277,6 +277,7 @@ def _doc_viec(doc: dict, viec: str) -> dict:
     h = _chon_huong(doc, viec)
     g = doc["gio"]
     ra = {"ma": viec, "ten": v["ten"], "mo_ta": v["mo_ta"], "ranh_gioi": v.get("ranh_gioi"),
+          **({"ghi_chu": v["ghi_chu"]} if v.get("ghi_chu") else {}),
           **({"sach": kb.sach_cau(v.get("sach"))} if v.get("sach") else {}), **_chuyen_nghia(v)}
     if (gs := _gio_sach(doc, viec)):                      # lời riêng của giờ; hướng (nếu có) vẫn trả để web tô la bàn
         ra |= {"gio_sach": gs}
