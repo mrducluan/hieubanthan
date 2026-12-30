@@ -14,7 +14,7 @@ export const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { title: string; description?: string }
 >(({ className, children, title, description, ...props }, ref) => {
-  const { ngonNgu } = useNgonNgu();
+  const { ngonNgu, ban } = useNgonNgu();
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/45 backdrop-blur-md data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
@@ -37,7 +37,7 @@ export const SheetContent = React.forwardRef<
           <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
         )}
         <div className="mt-5">{children}</div>
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-2 text-fg-faint hover:text-fg" aria-label={ngonNgu === "en" ? "Close" : "Đóng"}>
+        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-2 text-fg-faint hover:text-fg" aria-label={ngonNgu === "en" ? ban?.phu.cau?.Close ?? "Close" : "Đóng"}>
           <X className="size-5" />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

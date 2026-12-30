@@ -19,7 +19,7 @@ export async function cacNamLich(tu: number, den: number): Promise<TetNam[] | nu
     const nn = await duongTheoLuot(`/v1/lich/cac-nam?tu=${tu}&den=${den}`);
     const r = await fetch(`${ENGINE_URL}${nn.duong}`, {
       headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...nn.dau },
-      next: { revalidate: 60 * 60 * 24 * 7 }, signal: AbortSignal.timeout(15_000),
+      next: { revalidate: 60 * 60 * 24 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) return (await r.json()) as TetNam[];
   } catch { /* engine cũ / bận */ }
@@ -29,13 +29,13 @@ export async function cacNamLich(tu: number, den: number): Promise<TetNam[] | nu
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 const ENGINE_API_KEY = process.env.ENGINE_API_KEY;
 
-// SEO-O: "?b=le" đổi khoá bộ nhớ đệm fetch (đệm 7 ngày, giữ qua deploy) để trang nhận ngay trường `le` mới.
+// SEO-O / CS-BAN2: "?b=…" đổi khoá bộ nhớ đệm fetch (đệm 1 ngày, giữ qua deploy) để trang nhận ngay dữ liệu mới của engine.
 export async function lichNamCongKhai(nam: number): Promise<LichNam | null> {
   try {
-    const nn = await duongTheoLuot(`/v1/lich/nam/${nam}?b=le`);
+    const nn = await duongTheoLuot(`/v1/lich/nam/${nam}?b=ba2`);
     const r = await fetch(`${ENGINE_URL}${nn.duong}`, {
       headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...nn.dau },
-      next: { revalidate: 60 * 60 * 24 * 7 }, signal: AbortSignal.timeout(15_000),
+      next: { revalidate: 60 * 60 * 24 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) return (await r.json()) as LichNam;
   } catch { /* engine bận → trả null, trang báo lỗi 5xx */ }
@@ -78,10 +78,10 @@ export async function lichNgayChoNgay(iso: string): Promise<LichNgay | null> {
 export async function lichNgayCongKhai(nam: number): Promise<LichNgay | null> {
   if (nam < 1901 || nam > 2098) return null;
   try {
-    const nn = await duongTheoLuot(`/v1/lich/nam-ngay/${nam}`);
+    const nn = await duongTheoLuot(`/v1/lich/nam-ngay/${nam}?b=ba2`);
     const r = await fetch(`${ENGINE_URL}${nn.duong}`, {
       headers: { ...(ENGINE_API_KEY ? { "x-engine-key": ENGINE_API_KEY } : {}), ...nn.dau },
-      next: { revalidate: 60 * 60 * 24 * 7 }, signal: AbortSignal.timeout(15_000),
+      next: { revalidate: 60 * 60 * 24 }, signal: AbortSignal.timeout(15_000),
     });
     if (r.ok) return (await r.json()) as LichNgay;
   } catch { /* engine cũ / bận → trang không có khối lịch */ }

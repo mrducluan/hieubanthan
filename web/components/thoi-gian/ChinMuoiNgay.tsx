@@ -5,6 +5,7 @@ import { D } from "@/components/khung/cau";
 import { useState } from "react";
 import { CalendarPlus, CalendarRange, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { TheMay90 } from "@/components/chia-se/TheMayKhac";
 import { useChuThoiGian } from "@/components/chan-dung/chu-chan-dung";
 import { ngayMayIso } from "@/lib/ba-la";
 import { mocThang, suKien90, viTri90, type KetQua90, type Quang90 } from "@/lib/chin-muoi-ngay";
@@ -24,7 +25,7 @@ const MAU_MOC = { em: "bg-jade", cang: "bg-[rgb(var(--chuy))]", hoi_tu: "bg-moon
 
 export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: string; laSo: Record<string, unknown> }) {
   const { t, en } = useChuThoiGian();
-  const { ma } = useNgonNgu();
+  const { ma, ban } = useNgonNgu();
   const [ngayXem] = useState(ngayMayIso);
   const [chon, setChon] = useState<{ hang: number; doan: number }>({ hang: 0, doan: 0 });
   const [hetMoc, setHetMoc] = useState(false);
@@ -130,6 +131,7 @@ export function ChinMuoiNgay({ ten, ngaySinh, laSo }: { ten: string; ngaySinh: s
 
           {kq.thieu.includes("gio_sinh") && <p className="text-sm text-fg-muted" data-testid="cmn-thieu-gio">{t("tg.cmn_thieu_gio")}</p>}
           <VaoLich kq={kq} t={t} en={en} />
+          {ban && kq.hang.length > 0 && <TheMay90 kq={kq} khoang={khoang} thang={(n) => dinhNgay(n, ma, "ngay_thang_ngan")} />}
           <details className="group text-xs text-fg-faint">
             <summary className="flex min-h-6 cursor-pointer list-none items-center gap-1 hover:text-fg-muted">{t("tg.cmn_cach_doc")} <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden /></summary>
             <p className="mt-1">{kq.cach_doc}</p>

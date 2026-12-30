@@ -1,7 +1,7 @@
 "use client";
 // HL-1 — "Xem ngày tốt": thẻ ngày (máy chủ dựng sẵn bản công khai cho SEO) + cá nhân hoá theo hồ sơ trên máy
 // (tuổi xung/hợp — ngày sinh chỉ gửi để tính, không lưu) + lịch tháng + tìm ngày tốt cho một việc.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { kemNgonNgu } from "@/lib/sao-client";
 import Link from "@/components/khung/Lien";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
@@ -142,7 +142,7 @@ function ChonNgay({ dsViec, tu, tuoi }: { dsViec: { ma: string; ten: string }[];
 }
 
 /** `lichAm` (bản Việt): lịch năm âm mới (LA-UI) thay lưới tháng cũ; không có (bản Anh / engine cũ) → giữ `LichThang`. */
-export function XemNgayTot({ banDau, thang, lichAm, homNay = homNayVN() }: { banDau: NgayTot; thang: ThangLich | null; lichAm?: LichNgay | null; /** Hôm nay theo múi giờ của bản (mặc định giờ Việt Nam). */ homNay?: string }) {
+export function XemNgayTot({ banDau, thang, lichAm, homNay = homNayVN(), sauThe }: { banDau: NgayTot; thang: ThangLich | null; lichAm?: LichNgay | null; /** Hôm nay theo múi giờ của bản (mặc định giờ Việt Nam). */ homNay?: string; /** Ngay dưới thẻ ngày (nút gửi ngày của ba bản Hàn / Hoa). */ sauThe?: ReactNode }) {
   const { c, en } = useChuLich();
   const hoSo = useHoSo();
   const [d, setD] = useState<NgayTot>(banDau);
@@ -166,6 +166,7 @@ export function XemNgayTot({ banDau, thang, lichAm, homNay = homNayVN() }: { ban
     <div className="space-y-5">
       <KhungDuongCong diemKhac={d.diem_khac} />
       <TheNgay d={d} />
+      {sauThe}
       <DongDiemKhac ds={d.diem_khac} />
       <ChonNgay dsViec={banDau.danh_sach_viec} tu={banDau.ngay >= homNay ? banDau.ngay : homNay} tuoi={tuoi} />
       <ChonNgayNhieu tu={banDau.ngay >= homNay ? banDau.ngay : homNay} dsViec={banDau.danh_sach_viec} />

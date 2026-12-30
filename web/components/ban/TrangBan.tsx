@@ -8,6 +8,7 @@ import { HinhBauTroi, HinhMang, type KieuMang } from "@/components/minh-hoa/Tran
 import { ChuHan } from "@/components/huyen-hoc/CauHan";
 import { CacBuoc, DauTrang, DuongDanBan, GioiThieuBan, HoiDapBan, LuoiMuc, type Cap, type MucKho } from "@/components/ban/Chung";
 import { CongCuBan } from "@/components/ban/CongCuBan";
+import { NutTrangBan } from "@/components/chia-se/NutTrangBan";
 import { FormTrangChu } from "@/components/ban/FormTrangChu";
 import { PhuThem } from "@/components/ban/PhuThem";
 import { SoSanhBan } from "@/components/ban/SoSanhBan";
@@ -71,7 +72,7 @@ export function TrangCongCuBan({ td, goc, cc, ml, nam }: { td: TuDien; goc: BanG
     <div className="space-y-12 md:space-y-20">
       <div>
         <DuongDanBan td={td} goc={goc} cap={[{ ten: cc.ten, duong: cc.duong }]} />
-        <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
+        <DauTrang Icon={tg ? CalendarRange : laTv ? Compass : Sparkles} nhan={cc.nhanTren} h1={cc.h1} loiDan={cc.loiDan} traLoi={cc.traLoi} nhanTraLoi={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} hinh={cc.mon === "thoi-gian" ? "bat-tu" : cc.mon} alt={cc.altHinh} />
         <PhuThem phu={td.phuCongCu as Record<string, Record<string, string>>}><CongCuBan cc={{ mon: cc.mon, duong: cc.duong, ten: cc.ten, moi: cc.moi, nut: cc.nut }} form={td.form} doiNgay={td.kq.doiNgay} goc={goc} nam={nam} /></PhuThem>
       </div>
       {cc.cum.map((k) => <section key={k}><TieuDeMuc nho={td.trangChu.cum.nho} lon={goc.cum[k]!.ten} mo_ta={goc.cum[k]!.dan} /><LuoiMuc goc={goc} cum={k} ds={ml.cum[k]!} /></section>)}
@@ -118,7 +119,7 @@ export function TrangMucBan({ td, goc, cc, cum, t, cumKia, ds, nhac = t.nhac }: 
         <DuongDanBan td={td} goc={goc} cap={cap} />
         <p className="eyebrow">{c.ten}</p>
         <h1 className="mt-2 text-3xl leading-snug sm:text-4xl">{t.h1}</h1>
-        <div className="mt-6 rounded-2xl border border-jade/40 bg-jade/[0.07] p-5" data-testid="tra-loi-ban"><p className="eyebrow !text-jade-chu">{k.traLoi}</p><p className="mt-1.5 text-lg leading-relaxed">{t.tra_loi}</p></div>
+        <div className="mt-6 rounded-2xl border border-jade/40 bg-jade/[0.07] p-5" data-testid="tra-loi-ban"><p className="eyebrow !text-jade-chu">{k.traLoi}</p><p className="mt-1.5 text-lg leading-relaxed">{t.tra_loi}</p><NutTrangBan nhan={k.chiaSe} mon={c.ten} tieuDe={t.h1} traLoi={t.tra_loi} className="mt-4" /></div>
         {t.muc.map((m, n) => (
           <section key={m.h2} id={`muc-${n}`} className="mt-10 scroll-mt-28"><h2 className="border-l-2 border-gold pl-3 text-2xl">{m.h2}</h2>{m.doan.map((d) => <p key={d} className="mt-3 text-[1.05rem] leading-relaxed text-fg-muted">{d}</p>)}
             {n === 1 && <p className="mt-6"><Lien href={cc.duong} className="glass inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-medium text-jade hover:border-jade/55">{k.tiepTheo}<ArrowRight className="size-4" aria-hidden /></Lien></p>}

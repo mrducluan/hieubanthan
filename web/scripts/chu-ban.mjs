@@ -23,7 +23,7 @@ export const BANG = {
 };
 /** Bảng chữ dạng đối tượng có hàm ghép câu (lib/chu/phu-chu.ts): khoá lớp phủ → [tệp, bảng Việt, bảng Anh]. */
 export const BANG_HAM = { ct: ["lib/chu/chi-tay.ts", "CHU_CT_VI", "CHU_CT_EN"], ct_trang: ["lib/chu/chi-tay-trang.ts", "CHU_CT_TRANG_VI", "CHU_CT_TRANG_EN"], chup: ["lib/chu/chup-tay.ts", "CHU_CHUP_VI", "CHU_CHUP_EN"] };
-const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "app/than-so/ThanSo.tsx", "components/chiem-tinh/KhungChiemTinh.tsx", "components/huyen-hoc/ONoiSinhGon.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"];
+const TRANG = ["app/bat-tu/BatTu.tsx", "app/tu-vi/TuVi.tsx", "app/tarot/Tarot.tsx", "app/thoi-gian-toi/ThoiGianToi.tsx", "app/kinh-dich/KinhDich.tsx", "app/phong-thuy/PhongThuy.tsx", "app/nhan-tuong/NhanTuong.tsx", "app/than-so/ThanSo.tsx", "components/chiem-tinh/KhungChiemTinh.tsx", "components/huyen-hoc/ONoiSinhGon.tsx", "components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx", "components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/NgayTotTheoViec.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx", "components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/chia-se/HopTrangBan.tsx"];
 /** Trang xem ngày tốt chỉ kéo lớp chữ của nó (dựng ở máy chủ, đi cùng HTML). */
 const TRANG_LICH = ["components/hoang-lich/XemNgayTot.tsx", "components/hoang-lich/DoiChieuHiepKy.tsx"], BANG_LICH = ["lich", "gd", "chung", "ten"];
 export const lopLich = (p) => lopRieng(p, TRANG_LICH, BANG_LICH);
@@ -36,8 +36,10 @@ function lopRieng(p, trang, bang) {
 /** Trang Kỳ Môn: cũng dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
 const TRANG_KM = ["components/ky-mon/BanKyMon.tsx", "components/ky-mon/TheoGioMay.tsx"], BANG_KM = ["km", "gd", "chung", "ten"];
 /** BA-8 — trang Chỉ tay: dựng ở máy chủ, chỉ kéo lớp chữ của nó. */
-const TRANG_CT = ["components/chi-tay/ChupBanTay.tsx", "components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/nhan-tuong/DoiChieuTuongMenh.tsx"], BANG_CT = ["ct", "ct_trang", "chup", "nt", "gd", "chung", "ten"];
+const TRANG_CT = ["components/chi-tay/ChupBanTay.tsx", "components/chi-tay/ChonVanTay.tsx", "components/chi-tay/ChonChiTayTay.tsx", "components/nhan-tuong/DoiChieuTuongMenh.tsx"], BANG_CT = ["cs", "ct", "ct_trang", "chup", "nt", "gd", "chung", "ten"];
 export const lopCt = (p) => lopRieng(p, TRANG_CT, BANG_CT);
+/** Hộp chia sẻ TRANG: chỉ tải khi người đọc bấm nút. */
+export const lopCs = (p) => lopRieng(p, ["components/chia-se/HopTrangBan.tsx"], ["cs"]);
 /** BA-11 — ô nơi sinh trong form đầu trang của ba bản: chỉ chữ của ô. */
 export const lopNs = (p) => JSON.stringify({ gd: Object.fromEntries(Object.entries(p.gd ?? {}).filter(([k]) => k.startsWith("ns.") || ["hs.dang_tai", "hs.mui_gio_noi_sinh", "hs.chon_mui_gio", "hs.may_ban"].includes(k))) }, null, 1) + "\n";
 const doc = (ma) => { const p = path.join(WEB, "lib/ban/phu", `${ma}.json`); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; };
@@ -110,6 +112,7 @@ async function main() {
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `km-${ma}.json`), lopKm(doc(ma)));
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `ct-${ma}.json`), lopCt(doc(ma)));
     fs.writeFileSync(path.join(WEB, "lib/ban/phu", `ns-${ma}.json`), lopNs(doc(ma)));
+    fs.writeFileSync(path.join(WEB, "lib/ban/phu", `cs-${ma}.json`), lopCs(doc(ma)));
   } else if (viec === "tach") {
     const p = doc(ma), con = ds.filter((x) => { const [k] = x.i.split("|"); return p[k]?.[x.i.slice(k.length + 1)] === undefined; });
     fs.writeFileSync(tep, "[\n" + con.map((x) => JSON.stringify(x)).join(",\n") + "\n]\n");

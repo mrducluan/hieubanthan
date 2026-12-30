@@ -119,7 +119,7 @@ def sinh() -> dict[Path, str]:
     for p in sorted((PHU / "zh-hant").rglob("*.json")):
         m = _json(json.loads(p.read_text(encoding="utf-8")), ky_thuat=_KY_THUAT - {"nguon"})        # ở bản phủ, `nguon` là câu người đọc thấy
         ra[PHU / "zh-hans" / p.relative_to(PHU / "zh-hant")] = json.dumps(m, ensure_ascii=False, indent=1) + "\n"
-    for t in ("zh-hant", "lich-zh-hant", "km-zh-hant", "ct-zh-hant", "ns-zh-hant"):
+    for t in ("zh-hant", "lich-zh-hant", "km-zh-hant", "ct-zh-hant", "ns-zh-hant", "cs-zh-hant"):
         p = WEB / "lib/ban/phu" / f"{t}.json"
         ra[p.with_name(t.replace("hant", "hans") + ".json")] = json.dumps(_json(json.loads(p.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1) + "\n"
     for a, b in _WEB:

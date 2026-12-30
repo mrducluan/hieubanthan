@@ -1,11 +1,12 @@
 // SEO-M — khối "Trả lời nhanh" (câu trả lời trước, do engine dựng) + danh sách hỏi đáp hiển thị.
 // Engine cũ (lệch deploy) chưa trả câu → khối tự ẩn. EN-ALL: `en` = nhãn theo bảng lib/chu/kien-thuc.ts chiều `en`.
+import type { ReactNode } from "react";
 import { taoChu } from "@/lib/chu-trang";
 import { CHU_KIEN_THUC } from "@/lib/chu/kien-thuc";
 import { NutChiaSeTrang } from "@/components/chia-se/NutChiaSeTrang";
 
 /** `gap` (câu hỏi): trang công cụ — câu trả lời nằm trong <details> (vẫn có trong HTML máy chủ) để ô nhập ở màn đầu điện thoại. */
-export function TraLoiNhanh({ chu, en = false, gap, nhan: nhanRieng }: { chu?: string | null; en?: boolean; gap?: string; /** Nhãn của ba bản Hàn / Hoa (chưa có nút chia sẻ trang). */ nhan?: string }) {
+export function TraLoiNhanh({ chu, en = false, gap, nhan: nhanRieng, children }: { chu?: string | null; en?: boolean; gap?: string; /** Nhãn của ba bản Hàn / Hoa (nút chia sẻ của chúng truyền qua `children`). */ nhan?: string; children?: ReactNode }) {
   if (!chu) return null;
   const nhan = nhanRieng ?? taoChu(CHU_KIEN_THUC, null, en ? "en" : "vi")("tln.nhan");
   if (gap) return (
@@ -22,7 +23,7 @@ export function TraLoiNhanh({ chu, en = false, gap, nhan: nhanRieng }: { chu?: s
     <section aria-label={nhan} className="rounded-2xl border border-gold/30 bg-gold/5 p-5" data-testid="tra-loi-nhanh">
       <p className="eyebrow">{nhan}</p>
       <p className="mt-2 leading-relaxed text-fg">{chu}</p>
-      {!nhanRieng && <NutChiaSeTrang traLoi={chu} className="mt-3" />}
+      {nhanRieng ? children : <NutChiaSeTrang traLoi={chu} className="mt-3" />}
     </section>
   );
 }

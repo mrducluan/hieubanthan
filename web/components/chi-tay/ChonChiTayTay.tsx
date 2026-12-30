@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 import { kemNgonNgu } from "@/lib/sao-client";
 import { useChuChiTay } from "@/components/chi-tay/dung-chu";
 import { ghi } from "@/lib/do-luong";
+import { TheMayTay } from "@/components/chia-se/TheMayTay";
+import { haiCham } from "@/components/khung/cau";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import type { KinhDienTay, MucTay, ThuVienChiTayTay } from "@/lib/chi-tay";
 
@@ -69,6 +72,7 @@ const nut = (co: boolean) => cn("min-h-[40px] rounded-full border px-3 text-sm",
 export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
   const [chon, setChon] = useState<Chon>(RONG);
   const t = useChuChiTay();
+  const { ban } = useNgonNgu();
   const [kq, setKq] = useState<{ muc: MucTay[]; cau_ket: string } | null>(null);
   useBatDauDoc("chitay", Boolean(kq));
   const [dang, setDang] = useState(false);
@@ -218,6 +222,8 @@ export function ChonChiTayTay({ tv }: { tv: ThuVienChiTayTay }) {
             </article>
           ))}
           {kq.cau_ket && <p className="text-sm text-fg-faint">{kq.cau_ket}</p>}
+          {ban && <TheMayTay dang={tv.dang_tay.lua_chon.find((x) => x.ma === chon.dang)?.ten ?? null}
+            net={tv.duong.flatMap((d) => d.cau.flatMap((c) => c.lua_chon.filter((l) => l.ma === `${c.ma}_${chon.duong[c.ma]}`).map((l) => `${d.ten}${haiCham()}${l.ten}`)))} />}
           <CuoiBaiDoc moDun="chitay" cauHoi={t.hoi_cuoi} />
         </section>
       )}

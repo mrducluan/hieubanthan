@@ -19,7 +19,7 @@ export async function TrangKyMonBan({ td, goc, phu }: { td: TuDien; goc: BanGoc;
         <DauTrang Icon={Compass} nhan={t.nhanTren} h1={t.h1} loiDan={t.loiDan} />
         <PhuThem phu={phu}>
           <div className="mx-auto max-w-5xl">
-            <div className="mb-8"><TraLoiNhanhKM banDau={ban} tenHienDm={dm.ten_hien} en nhan={td.trang.traLoi} /></div>
+            <div className="mb-8"><TraLoiNhanhKM banDau={ban} tenHienDm={dm.ten_hien} en nhan={td.trang.traLoi} nhanChiaSe={td.trang.chiaSe} mon={t.ten} tieuDe={t.h1} /></div>
             <BanKyMon banDau={ban} ngayDau={ngay} viec={dm.viec} />
             <section aria-labelledby="km-bang" className="mt-10">
               <BangHuongKM banDau={ban} tenHienDm={dm.ten_hien} en />

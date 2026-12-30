@@ -3,6 +3,7 @@
 // (máy chủ, cache CDN) giữ giờ Việt Nam cho Google / bot AI; khi BanKyMon đã xin engine lập lại bàn theo giờ nơi người xem
 // ở (kho `lib/mui-gio-may.ts`), hai khối này vẽ lại từ CHÍNH bàn ấy. Không tính gì; câu chữ dùng chung hàm với máy chủ.
 import { useSyncExternalStore } from "react";
+import { NutTrangBan } from "@/components/chia-se/NutTrangBan";
 import { TraLoiNhanh } from "@/components/seo/TraLoiNhanh";
 import type { BanKM } from "@/lib/ky-mon";
 import { cauTraLoiKM, nhanGioKM } from "@/lib/ky-mon-tra-loi";
@@ -16,12 +17,13 @@ function useBanHien(banDau: BanKM) {
   return h ?? { ban: banDau, utc: banDau.tuy_chon.utc, iana: null };
 }
 
-export function TraLoiNhanhKM({ banDau, tenHienDm, en, nhan }: { banDau: BanKM; tenHienDm?: TenHien | null; en: boolean; /** Nhãn khối ở ba bản Hàn / Hoa. */ nhan?: string }) {
+export function TraLoiNhanhKM({ banDau, tenHienDm, en, nhan, nhanChiaSe, mon, tieuDe }: { banDau: BanKM; tenHienDm?: TenHien | null; en: boolean; /** Nhãn khối ở ba bản Hàn / Hoa. */ nhan?: string; /** Nút chia sẻ trang của ba bản ấy. */ nhanChiaSe?: string; mon?: string; tieuDe?: string }) {
   const h = useBanHien(banDau);
   const c = useChuKm();
   const { ma, ban } = useNgonNgu();
   const ten = tenTheo(gopTenHien(h.ban.ten_hien, tenHienDm), en);
-  return <TraLoiNhanh chu={cauTraLoiKM(h.ban, c, ban ? ma : en ? "en" : "vi", ten, nhanGioKM(c, h.utc, nhanMuiGio(h.utc, h.iana), banDau.tuy_chon.utc))} en={en} nhan={nhan} />;
+  const chu = cauTraLoiKM(h.ban, c, ban ? ma : en ? "en" : "vi", ten, nhanGioKM(c, h.utc, nhanMuiGio(h.utc, h.iana), banDau.tuy_chon.utc));
+  return <TraLoiNhanh chu={chu} en={en} nhan={nhan}>{nhanChiaSe && <NutTrangBan nhan={nhanChiaSe} mon={mon ?? ""} tieuDe={tieuDe ?? ""} traLoi={chu} className="mt-3" />}</TraLoiNhanh>;
 }
 
 export function BangHuongKM({ banDau, tenHienDm, en }: { banDau: BanKM; tenHienDm?: TenHien | null; en: boolean }) {

@@ -2,6 +2,7 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import Lien from "@/components/khung/Lien";
 import { DuongDan } from "@/components/khung/DuongDan";
+import { NutTrangBan } from "@/components/chia-se/NutTrangBan";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
 import { HinhDauMang } from "@/components/huyen-hoc/HinhDauMang";
 import type { KieuMang } from "@/components/minh-hoa/TrangTri";
@@ -15,7 +16,7 @@ export const DuongDanBan = ({ td, goc, cap }: { td: TuDien; goc: BanGoc; cap: Ca
   <DuongDan ds={[{ ten: td.trang.trangChu, duong: goc.goc }, ...cap]} nhan={td.trang.duongDan} className="mb-6" />;
 
 /** Đầu trang công cụ / cụm: cùng bố cục DauMang (dòng nhỏ + biểu tượng, H1 lớn, lời dẫn, trả lời nhanh, hình mảng bên phải). */
-export function DauTrang({ Icon, nhan, h1, loiDan, traLoi, nhanTraLoi, hinh, alt }: { Icon: LucideIcon; nhan: string; h1: string; loiDan: string; traLoi?: string; nhanTraLoi?: string; hinh?: KieuMang; alt?: string }) {
+export function DauTrang({ Icon, nhan, h1, loiDan, traLoi, nhanTraLoi, nhanChiaSe, hinh, alt }: { Icon: LucideIcon; nhan: string; h1: string; loiDan: string; traLoi?: string; nhanTraLoi?: string; /** Nhãn nút chia sẻ trang (nằm trong khối trả lời nhanh, như bản Việt). */ nhanChiaSe?: string; hinh?: KieuMang; alt?: string }) {
   return (
     <div className="mb-8 [container-type:inline-size] lg:mb-10">
       <header className="lg:[@container_(min-width:54rem)]:grid lg:[@container_(min-width:54rem)]:grid-cols-[minmax(0,42rem)_auto] lg:[@container_(min-width:54rem)]:items-center lg:[@container_(min-width:54rem)]:gap-x-12">
@@ -27,6 +28,7 @@ export function DauTrang({ Icon, nhan, h1, loiDan, traLoi, nhanTraLoi, hinh, alt
             <details className="group mt-5 rounded-xl border border-gold/25 bg-gold/[0.04] px-4 py-2.5">
               <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden">{nhanTraLoi}<span aria-hidden className="text-fg-faint transition-transform group-open:rotate-180">⌄</span></summary>
               <p className="pb-1 leading-relaxed text-fg-muted">{traLoi}</p>
+              {nhanChiaSe && <NutTrangBan nhan={nhanChiaSe} mon={nhan.split(" · ")[0]!} tieuDe={h1} traLoi={traLoi} className="mt-3" />}
             </details>
           )}
         </div>

@@ -2,7 +2,7 @@
 // CS-BAN — nút chia sẻ kết quả bằng THẺ VẼ TẠI MÁY (lib/the-may.ts) cho ba bản Hàn / Hoa: một chạm là có ảnh dọc (hợp Story,
 // khung chat) + lời nhắn soạn sẵn + kênh quen của nơi ấy (BangGui). Không gọi máy chủ, không ký mã: link trỏ về chính trang
 // công cụ kèm `?tu=tm.<mã ngẫu nhiên>` để đo người được rủ. Tên trên thẻ do người dùng tự gõ, chỉ nằm trong ảnh.
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,8 @@ import { taoChu } from "@/lib/chu-trang";
 import { CHU_HOP_CHIA_SE } from "@/lib/chu/hop-chia-se";
 import { ghi, maNgauNhien } from "@/lib/do-luong";
 import type { LoiNhan } from "@/lib/loi-nhan-chia-se";
-import { tepTuCanvas, veTheMay, type TheMay } from "@/lib/the-may";
+import type { TheMay } from "@/lib/the-may";
+import { useAnhThe } from "@/components/chia-se/useAnhThe";
 
 export function NutTheMay({ mon, nhanNut, phuNut, tieuDe, the, loiNhan, tenTep = "hieuban.png", nho, className = "" }: {
   /** Mã môn cho đo lường (tarot, kinh_dich, chiem_tinh, than_so, bat_tu, tu_vi). */ mon: string;
@@ -29,31 +30,8 @@ export function NutTheMay({ mon, nhanNut, phuNut, tieuDe, the, loiNhan, tenTep =
   const [mo, setMo] = useState(false);
   const [ten, setTen] = useState("");
   const [link, setLink] = useState<{ url: string; tu: string } | null>(null);
-  const [anh, setAnh] = useState<{ url: string; tep: File } | null>(null);
-  const [dang, setDang] = useState(false);
-  const [hong, setHong] = useState(false);
-  const luot = useRef(0), urlCu = useRef<string | null>(null);
-
-  async function ve(l: { url: string; tu: string }, tenThe: string) {
-    const so = ++luot.current;
-    setDang(true); setHong(false);
-    try {
-      await document.fonts?.ready;
-      const canvas = document.createElement("canvas");
-      await veTheMay(canvas, the(l.url, tenThe.trim()), getComputedStyle(document.body).fontFamily || "sans-serif");
-      const tep = await tepTuCanvas(canvas, tenTep);
-      if (so !== luot.current) return;
-      if (!tep) throw new Error("png");
-      if (urlCu.current) URL.revokeObjectURL(urlCu.current);
-      urlCu.current = URL.createObjectURL(tep);
-      setAnh({ url: urlCu.current, tep });
-    } catch {
-      if (so === luot.current) { setAnh(null); setHong(true); }
-    } finally {
-      if (so === luot.current) setDang(false);
-    }
-  }
-  useEffect(() => () => { if (urlCu.current) URL.revokeObjectURL(urlCu.current); }, []);
+  const { anh, dang, hong, ve: veAnh } = useAnhThe(tenTep);
+  const ve = (l: { url: string }, tenThe: string) => veAnh(the(l.url, tenThe.trim()));
 
   function moKhung() {
     const tu = `tm.${maNgauNhien(10)}`;

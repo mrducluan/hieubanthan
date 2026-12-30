@@ -45,7 +45,7 @@ export interface ChuTrangBan {
   duong: string; ten: string; dichVu: string; tieuDe: string; moTa: string; nhanTren: string; h1: string; loiDan: string; traLoi: string;
   gioiThieu: ChuCongCu["gioiThieu"]; hoi: HoiDap[];
 }
-export interface ChuLichBan extends ChuTrangBan { /** Múi giờ quyết định "hôm nay". */ tz: string }
+export interface ChuLichBan extends ChuTrangBan { /** Múi giờ quyết định "hôm nay". */ tz: string; /** Nhãn nút gửi ngày đang xem. */ chiaSeNgay: string }
 export interface ChuKyMonBan extends ChuTrangBan {
   /** Bàn máy chủ dựng theo giờ nơi người đọc sống (UTC±). */ utc: number;
   /** Chữ quanh phần giải nghĩa; `{nguon}`, `{ten}` = chỗ chèn. */ giaiNghia: Record<"hai_cham" | "khi_nao" | "nen" | "tranh" | "tam_cua" | "tam_cua_ghi" | "cua" | "ngay_nay" | "ngay_nay_ghi" | "cau_sach_xem" | "o_muc_tren" | "canh_tranh" | "the" | "the_ghi" | "the_thuan" | "the_cham" | "sao_than", string>;
@@ -66,5 +66,5 @@ export interface TuDien {
     cum: { nho: string; lon: string; moTa: string };
     cachLam: { nho: string; lon: string; buoc: [string, string][] }; hoiNho: string; hoiLon: string; hoi: HoiDap[]; rieng: [string, string];
   };
-  trang: { trangChu: string; duongDan: string; hoiDap: string; hoiDapNho: string; traLoi: string; tiepTheo: string; xemHet: string; docTiepNho: string; ke: string; nguon: string; banBienTap: string; mienTru: string; bangSao: string; bangCung: string; };
+  trang: { /** Nhãn nút gửi trang cho bạn bè. */ chiaSe: string; trangChu: string; duongDan: string; hoiDap: string; hoiDapNho: string; traLoi: string; tiepTheo: string; xemHet: string; docTiepNho: string; ke: string; nguon: string; banBienTap: string; mienTru: string; bangSao: string; bangCung: string; };
 }

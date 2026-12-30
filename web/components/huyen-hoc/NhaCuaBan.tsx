@@ -27,6 +27,7 @@ import { DoHinhTamYeu, type CapDoHinh } from "@/components/phong-thuy/DoHinhTamY
 import { NHAN_MUC } from "@/components/luan-giai/kieu";
 import { coHuongNha, nhaGui, type HoSoNha } from "@/lib/ho-so-nha";
 import { DongNha } from "@/components/phong-thuy/NhaCuaToi";
+import { TheMayNha } from "@/components/chia-se/TheMayKhac";
 import { NutChiaSeNha } from "@/components/chia-se/NutChiaSeNha";
 import { Undo2, Wrench } from "lucide-react";
 import { ChanQr } from "@/components/khung/ChanQr";
@@ -87,7 +88,7 @@ export function NhaCuaBan({ sinh, yDinhGoiY }: {
   // UI-PT2 P7: đầu vào của bài đọc đang hiện — máy chủ đọc lại rồi ký thẻ chia sẻ (không ký ở trình duyệt).
   const [yeuCau, setYeuCau] = useState<Record<string, unknown> | null>(null);
   const gocNhin = useGocNhin();
-  const { c: t, en, ban } = useChuPT();
+  const { c: t, en, ban, huong } = useChuPT();
   // PT-NHA: hướng, chỗ đo, năm xây (hoặc vận), người cùng ở, bố cục — tất cả từ hồ sơ nhà (thẻ "Nhà của tôi"); khối này
   // không còn ô nhập riêng. Đổi căn đang xem (id khác) thì bỏ bài đọc cũ.
   const nhaLuu = useHoSoNha();
@@ -190,6 +191,8 @@ export function NhaCuaBan({ sinh, yDinhGoiY }: {
       {bc && <TenHienProvider ten={[bc.ten_hien]}><BaoCaoNha bc={bc} soSanh={soSanh} onDaXuLy={daXuLy} onHoanTac={hoanTac} dang={dang} /></TenHienProvider>}
       {/* EN-ALL GĐ 5: bản Anh chưa có tài khoản → không hiện lưu nhà vào tài khoản; thẻ nhà đã hỗ trợ song ngữ. */}
       {bc && !en && <LuuNhaTaiKhoan />}
+      {bc?.da_tinh.huong_nha && ban && <TheMayNha huongNha={bc.da_tinh.huong_nha} tenHuong={huong}
+        phong={bc.chuong.flatMap((x) => x.phong ?? []).map((p) => ({ ten: p.ten, cung: p.cung, muc: p.muc }))} />}
       {bc && yeuCau && !ban && <NutChiaSeNha yeuCau={yeuCau} loaiNha={nhaLuu?.loai_nha ?? null} huong={bc.da_tinh.huong_nha} />}
     </section>
   );
