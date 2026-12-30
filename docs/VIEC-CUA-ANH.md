@@ -8,20 +8,34 @@
 
 ---
 
+## BN-2 (30/12/2026) — trọng tài xếp "Hàng đợi tuần này" cho người duyệt
+
+- Thiết kế: `docs/BO-NAO-TU-CAI-TIEN.md` mục 3.2 – 3.3. Máy chỉ XẾP THỨ TỰ từ con số tổng; đọc lại và sửa lời vẫn là
+  việc của người duyệt (Kho tri thức → PR). Luật hạ hộp và con số công khai của LG-ĐS không đổi.
+- [x] *(đã chạy 30/12/2026 qua kết nối Supabase, sau khi job `supabase` xanh)* Chạy `supabase/migrations/0047_bn_phieu_theo_nhom.sql` (SAU 0034; chạy lại được; rollback
+  `0047_bn_phieu_theo_nhom.down.sql`). Chỉ thêm MỘT hàm đọc (gộp phiếu theo nhóm mã, đếm theo người, không trả khoá
+  người dùng); không bảng mới. Em chạy thay qua kết nối Supabase sau khi job `supabase` của PR xanh.
+- [x] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0047 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0047.
+- [ ] Deploy **engine trước web** (web gọi route mới `/v1/quan-tri/bo-nao/hang-doi`; engine cũ → khung báo "máy xếp hàng
+  đợi chưa trả lời", không lỗi trang).
+- [ ] Mở `/quan-tri/hoc` → khung "Hàng đợi tuần này": đọc từng mục, mở kho tri thức theo link, sửa lời nào thấy chưa đúng.
+
+---
+
 ## BN-1 (30/12/2026) — sổ tín hiệu theo tuần của "bộ não tự cải tiến"
 
 Thiết kế cả sáu đợt: `docs/BO-NAO-TU-CAI-TIEN.md`. Đợt này chỉ thêm chỗ GIỮ LỊCH SỬ con số tổng theo tuần.
 
-- [ ] **BN-0 (làm trước, ~20 phút) — bật nhật ký câu hỏi thật**: mục 4q bên dưới (chạy `0031_nhat_ky_khoa_rieng.sql`, đặt
+- [x] *(xong 30/12/2026: khoá cũ trên máy chủ engine chưa từng được đăng ký trong DB nên nhật ký ngừng ghi từ 27/10; đã đặt khoá mới ở cả hai nơi và hỏi thử thấy có dòng mới — còn lại nút "Dựng kho vectơ")* **BN-0 — bật nhật ký câu hỏi thật**: mục 4q bên dưới (chạy `0031_nhat_ky_khoa_rieng.sql`, đặt
   `NHAT_KY_KHOA` + `NHAT_KY_HOI=1` trên Render), rồi `/quan-tri/hoc` → bấm "Dựng kho vectơ" một lần. Chưa làm thì cột
   "Câu hỏi" của sổ luôn là 0 và vòng cải thiện hỏi đáp vẫn học từ câu tự viết.
-- [ ] Supabase → SQL Editor → chạy `supabase/migrations/0046_bn_tin_hieu.sql` (SAU 0034; chạy lại được; rollback
+- [x] *(đã chạy 30/12/2026 qua kết nối Supabase; sổ đã chụp lần đầu)* Supabase → SQL Editor → chạy `supabase/migrations/0046_bn_tin_hieu.sql` (SAU 0034; chạy lại được; rollback
   `0046_bn_tin_hieu.down.sql`). Thêm MỘT bảng `bn_tin_hieu_tuan` (chỉ số tổng: tuần, nguồn, mảng / nhóm mã, ba con số —
   không user_id, không mã hộp, không câu hỏi) và hai hàm. Không đổi bảng nào đang có.
-- [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0046 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0046.
+- [x] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0046 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0046.
 - [ ] Sáng hôm sau (cron 8:03) mở `/quan-tri/hoc` → khung "Sổ tín hiệu theo tuần" có bảng 12 tuần (lần chụp đầu lấy lại
   tới 26 tuần từ dữ liệu đang giữ). Muốn xem ngay: gọi tay `/api/cron/hang-ngay` như các lần trước.
-- [ ] **Gửi em ba con số của 4 tuần gần nhất** trong khung ấy (phiếu, câu hỏi, góp ý) — em dùng để chốt ngưỡng cho BN-2.
+- [x] Ba con số của 4 tuần gần nhất: em tự đọc qua kết nối Supabase (số liệu không ghi vào repo công khai).
 - Thứ tự deploy: chạy migration trước hay sau web đều được (chưa chạy → khung báo "chưa đọc được sổ", cron bỏ qua bước chụp).
 
 ---

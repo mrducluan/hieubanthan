@@ -121,7 +121,7 @@ engine); số liệu không lên repo công khai; không "đã thẩm định" k
 |---|---|---|---|
 | **BN-0** (việc của anh, ~20 phút) | Chạy 0031, đặt `NHAT_KY_KHOA`, `NHAT_KY_HOI=1`, bấm "Dựng kho vectơ" | Hỏi một câu trên site → có dòng mới trong nhật ký | Làm tay |
 | **BN-1** Sổ tín hiệu (**đã làm**, migration 0046: nguồn DB — phiếu, phiếu sau 30 ngày, câu hỏi, góp ý thần số; PostHog / Search Console / sổ lỗi lọt để BN-1b) | Migration `bn_tin_hieu_tuan`, bước chụp trong cron ngày, khung "Sổ tín hiệu theo tuần" ở `/quan-tri/hoc` | Có 2 tuần số liệu; biết số phiếu / câu hỏi thật | Chạy migration |
-| **BN-2** Trọng tài + hàng đợi | `bo_nao.py` (test trước), bảng `mã → câu KB` từ engine, khung hàng đợi ở quản trị | Hàng đợi tuần đầu có lý do từng mục; anh đọc thấy hợp lý | Duyệt mục 3.3 |
+| **BN-2** Trọng tài + hàng đợi (**đã làm**, migration 0047: gộp theo tiền tố mã và đếm theo người thay cho "theo câu KB" — không cần bảng nối mã ↔ câu KB của từng mảng; hai loại mục `kb_viet_lai`, `dinh_tuyen`) | `bo_nao.py` (test trước), bảng `mã → câu KB` từ engine, khung hàng đợi ở quản trị | Hàng đợi tuần đầu có lý do từng mục; anh đọc thấy hợp lý | Duyệt mục 3.3 |
 | **BN-3** Phiên hằng tuần | Skill `bo-nao-tuan`, tác vụ định kỳ, bản tóm tắt lô | 2 tuần liền có lô ≤ 5 PR nháp đã qua `soat-pr` | Duyệt lô |
 | **BN-4** Sổ kết quả | Migration `bn_ket_qua`, cửa harness "chỉ số phải đo được", cron chấm | 10 quyết định gần nhất có dòng kết quả | Chạy migration |
 | **BN-5** Bộ nhớ | Đợt 3 harness (tách `CLAUDE.md`) | Phiên mới nạp < 20 KB luật chung; test khoá mục lục quyết định | Làm lúc không có PR mở |

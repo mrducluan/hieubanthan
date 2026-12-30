@@ -12,6 +12,7 @@ import { SoanLaiLech } from "./SoanLaiLech";
 import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
 import { TrongTai } from "./TrongTai";
 import { KhungBoNao } from "./KhungBoNao";
+import { KhungHangDoi, type KetQuaHangDoi } from "./KhungHangDoi";
 import type { DongTinHieu } from "@/lib/bo-nao";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
@@ -80,12 +81,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     p.sb.rpc("bn_tin_hieu", { p_tuan: 12 }),   // BN-1 (0046): sổ tín hiệu theo tuần — chỉ số tổng
   ]);
   const lech = await lechNgonNgu(nn);
+  const hangDoi = await docHangDoi(p.sb);
   const dongThuan = await docDongThuan();
   const sucKhoeMig = tongKetMigrationHoc(ttMig);
   const radar = !nhatKyChuaPhu.error && Array.isArray(nhatKyChuaPhu.data) ? gomRadarToMo(nhatKyChuaPhu.data as CauHoiNhatKy[]).slice(0, 4) : [];
   const khungTrucHoc = (<>
     <KhungSucKhoeTrucHoc mig={sucKhoeMig} radar={radar} />
     <KhungBoNao dong={boNao.error || !Array.isArray(boNao.data) ? null : (boNao.data as DongTinHieu[])} />
+    <KhungHangDoi d={hangDoi} />
   </>);
   const khungTuvi = (<>
     <KhungTuvi d={tv.error ? null : (tv.data as HocTuvi)} ttVec={ttVec} tt={tt} />
@@ -172,6 +175,19 @@ async function lechNgonNgu(dong: DongNgonNgu[] | null): Promise<KetQuaLech | nul
   const kq = await goiEngineDaKiem({ dong: gui.slice(0, 10_000) }, "/v1/quan-tri/lech-ngon-ngu",
     process.env.ENGINE_QUAN_TRI_KEY ? { "x-quan-tri-key": process.env.ENGINE_QUAN_TRI_KEY } : {}).catch(() => null);
   return kq && kq.ok ? (kq.body as KetQuaLech) : null;
+}
+
+/** BN-2 (migration 0047): phiếu gộp theo nhóm mã (đếm theo người) chỉ service role đọc — gọi bằng khoá máy chủ, SAU cổng quản
+ *  trị + MFA của trang; loại câu hỏi không phủ 30 ngày đọc bằng phiên người xem (thong_ke_hoi). Engine xếp hàng đợi. */
+async function docHangDoi(sb: { rpc: (ten: string, tham?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> }): Promise<KetQuaHangDoi | null | "chua_bat"> {
+  const r = await khachDichVu()?.rpc("bn_phieu_theo_nhom", { p_toi_thieu: 5 });
+  if (!r || r.error || !Array.isArray(r.data)) return "chua_bat";
+  const h = await sb.rpc("thong_ke_hoi", { p_ngay: 30 });
+  const hoi = !h.error && h.data && Array.isArray((h.data as { loai_khong_phu?: unknown }).loai_khong_phu)
+    ? ((h.data as { loai_khong_phu: { mo_dun: string; loai: string; so: number }[] }).loai_khong_phu) : [];
+  const kq = await goiEngineDaKiem({ nhom: (r.data as unknown[]).slice(0, 5_000), hoi: hoi.slice(0, 500) }, "/v1/quan-tri/bo-nao/hang-doi",
+    process.env.ENGINE_QUAN_TRI_KEY ? { "x-quan-tri-key": process.env.ENGINE_QUAN_TRI_KEY } : {}).catch(() => null);
+  return kq && kq.ok ? (kq.body as KetQuaHangDoi) : null;
 }
 
 function KhungSucKhoeTrucHoc({ mig, radar }: {
