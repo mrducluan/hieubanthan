@@ -69,6 +69,7 @@ select * from (values
                                              and column_name = 'ngon_ngu')),
   ('0045 múi giờ Web Push (push_dang_ky.utc)', exists (select 1 from information_schema.columns
                                            where table_schema = 'public' and table_name = 'push_dang_ky'
-                                             and column_name = 'utc'))
+                                             and column_name = 'utc')),
+  ('0046 sổ tín hiệu theo tuần (bộ não tự cải tiến)', exists (select 1 from pg_proc where proname = 'bn_chup_tin_hieu'))
 ) as t(migration, da_chay)
 order by 1;

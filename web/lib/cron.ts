@@ -265,3 +265,12 @@ export async function tuDongNotFairCms(conMs: number, duong = "tu-dong-notfair")
     return { loi: String((e as Error)?.name ?? e) };
   }
 }
+
+/** BN-1 (0046): chụp sổ tín hiệu theo tuần — chỉ CON SỐ TỔNG từ các bảng tầng HỌC (phiếu, phiếu sau 30 ngày, nhật ký hỏi,
+ *  góp ý thần số), để /quan-tri/hoc có xu hướng theo tuần. SQL chụp lại 2 tuần đã kết thúc gần nhất (sổ trống → 26 tuần),
+ *  chạy lại không trùng. Chưa chạy 0046 → bỏ qua, không lỗi cron. */
+export async function chupTinHieu(dv: SupabaseClient): Promise<Record<string, unknown>> {
+  const r = await dv.rpc("bn_chup_tin_hieu");
+  if (r.error) return { bo_qua: "chưa chạy migration 0046" };
+  return (r.data ?? {}) as Record<string, unknown>;
+}
