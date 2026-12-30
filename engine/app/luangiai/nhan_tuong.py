@@ -207,9 +207,16 @@ def _ten_bo_vi(ma: str) -> str:
 def _chuong_tong_quan(tl: dict, khop: list[str], nh: dict, pt_bridges: dict | None = None, da: set | None = None) -> dict:
     kbh = kb.ngu_hinh().get(nh["hinh"]) or kb.ngu_hinh()["pha"]
     diem = ke(f"{_tn.ten('hanh', TEN_HANH[h])} {d}" for h, d in nh["diem"].items() if d)
-    hop_nh = kh.hop("cot_loi", L("nt.dang_mat", "Dáng mặt: {ten}", ten=kbh['ten']), kbh["loi"], huong_xu_ly=kbh.get("viec"),
+    loi_nh = kbh["loi"]
+    if nh.get("phu"):          # NH-CHINH: hình chính theo khuôn mặt, nét của hình khác chỉ là phần đi kèm
+        phu = kb.ngu_hinh()[nh["phu"]]
+        loi_nh += " " + L("nt.net_di_kem", "Các nét khác của bạn (sắc da, xương thịt, giọng nói, dáng đi) lại nghiêng về {phu}. Hãy đọc {ten} trước, "
+                          "còn {phu} là phần đi kèm.", phu=phu["ten"], ten=kbh["ten"])
+    hop_nh = kh.hop("cot_loi", L("nt.dang_mat", "Dáng mặt: {ten}", ten=kbh['ten']), loi_nh, huong_xu_ly=kbh.get("viec"),
                     can_cu=[L("nt.dau_hieu", "Dấu hiệu {ten}: {dh}", ten=kbh['ten'], dh=kbh['dau_hieu']),
-                            L("nt.diem_ngu_hinh", "Điểm theo bảng ngũ hình công khai: {diem}",
+                            *([L("nt.hinh_theo_mat", "Cách phân hình: dáng khuôn mặt là hình chính, sắc da, xương thịt, giọng nói và dáng đi "
+                                 "là nét đi kèm (Thần Tướng Toàn Biên, Liễu Trang tướng pháp).")] if nh.get("theo") == "khuon_mat" else []),
+                            L("nt.diem_ngu_hinh", "Số nét nghiêng về từng hình: {diem}",
                               diem=diem or L("nt.diem_chua", "chưa có nét nào tính được")),
                             L("nt.cach_doc_hop", "Cách đọc theo {ten}: {y}", ten=kb.ten_nguon(kbh.get('nguon')), y=kbh['hop'])],
                     ma=kh.ma_mau(MO_DUN, "tong_quan", "ngu_hinh", nh["hinh"]), phai="tam_dinh_ngu_quan", bo_vi="khuon_mat",

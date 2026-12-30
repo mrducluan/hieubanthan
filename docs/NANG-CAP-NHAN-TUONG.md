@@ -29,7 +29,7 @@ Viết lại từ cổ thư **phạm vi công cộng**: Ma Y Thần Tướng, Th
 | Lưu niên vận khí | 100 vị | tuổi 1–100, nam tả nữ hữu (`calc.luu_nien`), 76–99 vòng 12 chi |
 | Khảo sát tự quan sát | 31 câu / 6 bước | mỗi câu có hướng dẫn soi gương; mọi lựa chọn đều có ít nhất một đặc điểm (test khoá) |
 | Đặc điểm (luật) | 123 | đơn + tổ hợp; mỗi cái: mức (thuận/cân bằng/cần lưu ý/none), chương, lời 2–3 câu, việc 0 đồng, hệ cơ quan (SK-1), trích Hán Việt + nguồn |
-| Ngũ hình | 5 + pha | bảng điểm công khai `ngu_hinh_luat` (trội ≥ 2, hơn hành nhì ≥ 1) |
+| Ngũ hình | 5 + pha | dáng khuôn mặt là hình chính (NH-CHINH); mặt cân đối mới đếm nét theo `ngu_hinh_luat` (trội ≥ 2, hơn hành nhì ≥ 1) |
 | Khí sắc | 6 | 5 màu × tạng (Nội Kinh) + sắc nhuận — chỉ lời phòng ngừa |
 | Nốt ruồi | 13 vị trí | trung tính, luôn kèm "đổi màu/cỡ → da liễu" |
 | Hỏi đáp | từ khoá bộ vị / cung / nốt ruồi / tuổi + từ chối xem người khác, tuyển dụng, sửa tướng | an toàn dùng MỘT bộ chặn chung (`luangiai/an_toan`) |
