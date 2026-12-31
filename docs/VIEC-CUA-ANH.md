@@ -8,6 +8,16 @@
 
 ---
 
+## BN-3 (31/12/2026) — phiên hằng tuần của bộ não
+
+- Mỗi sáng thứ Hai một phiên tự chạy theo skill `.claude/skills/bo-nao-tuan` (tác vụ định kỳ của ứng dụng Claude trên máy
+  anh — máy phải bật và ứng dụng đang mở thì phiên mới chạy). Không migration, không env mới.
+- [ ] **Mỗi tuần (~30 phút)**: đọc bản tóm tắt lô ở cuối phiên; đọc các PR **đổi lời** được liệt kê rồi merge hoặc góp ý.
+  PR chỉ mã + test em tự merge khi CI xanh; PR đổi lời kho tri thức em KHÔNG tự merge.
+- [ ] Muốn đổi cách làm (cho tự merge cả PR lời, đổi số mục mỗi tuần, đổi ngày chạy): nhắn em, em sửa skill qua PR.
+
+---
+
 ## BN-2 (30/12/2026) — trọng tài xếp "Hàng đợi tuần này" cho người duyệt
 
 - Thiết kế: `docs/BO-NAO-TU-CAI-TIEN.md` mục 3.2 – 3.3. Máy chỉ XẾP THỨ TỰ từ con số tổng; đọc lại và sửa lời vẫn là
