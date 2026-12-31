@@ -15,7 +15,9 @@ def test_hang_doi_tu_tep_json_dung_luat_engine(tmp_path):
         "nhom": [{"loai": "doi_song", "nhom": "ds.bt.van_han", "nguoi": 14, "nguoi_khong_dong": 7}],
         "hoi": [{"mo_dun": "phongthuy", "loai": "bo_tri", "so": 9}]}), encoding="utf-8")
     kq = bt.hang_doi(tep)
-    assert [m["khoa"] for m in kq["hang_doi"]] == ["ds.bt.van_han", "phongthuy/bo_tri"]
+    tu_phieu = [m["khoa"] for m in kq["hang_doi"] if m["loai"] != "hop_dai_tra"]
+    assert tu_phieu == ["ds.bt.van_han", "phongthuy/bo_tri"]
+    assert [m["khoa"] for m in kq["hang_doi"]][:2] == tu_phieu and len(kq["hang_doi"]) <= 5      # phiếu trước, hộp đại trà lấp sau
 
 
 def test_hang_doi_tu_choi_tep_co_khoa_la(tmp_path):
