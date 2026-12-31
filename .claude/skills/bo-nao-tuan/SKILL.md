@@ -1,0 +1,92 @@
+---
+name: bo-nao-tuan
+description: Phiên hằng tuần của "bộ não tự cải tiến" HieuBanThan — đọc con số tổng tuần qua (phiếu Đúng với mình, câu hỏi kho chưa trả lời được), xếp hàng đợi ≤ 5 mục bằng luật của engine, đọc lại lời người đọc đã thấy, mở PR nháp có số trước / sau, soát độc lập, rồi viết MỘT bản tóm tắt lô cho chủ dự án. Kích hoạt khi nghe "phiên tuần", "bộ não tuần này", "hàng đợi tuần này", "chạy BN-3", hoặc theo lịch sáng thứ Hai.
+---
+
+# Phiên tuần của bộ não (BN-3)
+
+Thiết kế: `docs/BO-NAO-TU-CAI-TIEN.md`. Mục tiêu mỗi phiên: người đọc thấy lời **đúng với mình hơn** ở đúng chỗ đang bị
+bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **một** bản tóm tắt.
+
+## Hợp đồng (không thương lượng)
+
+- **Máy xếp hàng đợi, người đọc lời.** Không sinh câu luận mới tự động trong sản phẩm, không tự bật luật, chữ người dùng
+  không vào lời nhắc AI, phiếu không dùng huấn luyện (CLAUDE.md, tầng HỌC).
+- **Tối đa 5 mục một tuần.** Lô tuần trước còn PR lời chưa được đọc → tuần này KHÔNG mở PR lời mới (chỉ nhắc lại lô cũ).
+- **Số liệu thật không vào repo** (repo công khai): không ghi số phiếu, số người, số câu hỏi vào tệp, thông điệp commit,
+  mô tả PR. Số chỉ nằm trong bản tóm tắt lô (trả lời trong phiên) và trong DB. Tệp số tạm để ở thư mục tạm, xoá khi xong.
+- **Không sửa nhãn / ngưỡng cho đẹp số.** Ngưỡng của trọng tài (`engine/app/luangiai/bo_nao.py`) chỉ đổi bằng PR riêng có
+  lý do, không đổi trong phiên tuần.
+- **Không đụng**: mức, phép tính (`ENGINE_VERSION`), ranh giới an toàn, giá / Sao, migration. Gặp mục cần các thứ ấy →
+  ghi vào bản tóm tắt là "cần chủ dự án quyết", không làm.
+- Mỗi mục một nhánh từ `origin/main` mới nhất, một PR theo `.github/pull_request_template.md`; chạy
+  `bash scripts/harness/truoc-khi-day.sh` trước khi đẩy; soát bằng skill `soat-pr`.
+
+## Ai merge
+
+| Loại PR | Merge |
+|---|---|
+| Chỉ mã + test, không đổi lời người đọc thấy (định tuyến câu hỏi, cửa harness, thêm câu giữ kín) | CI xanh hết **và** `soat-pr` không có dòng SAI → tự merge kiểu squash (chủ dự án cho phép 2026-12-30) |
+| Đổi lời trong kho tri thức (`engine/app/kb/data/*.json`) | **Không tự merge.** Để PR mở (không nháp), đưa vào bản tóm tắt cho chủ dự án đọc — đọc lời là việc của người duyệt |
+
+## Các bước
+
+1. **Chuẩn bị.** `git fetch origin main`; làm trong một worktree riêng tách từ `origin/main` (đừng đổi nhánh thư mục
+   chính — có thể đang có việc khác). Xem lô tuần trước: `gh pr list --search "head:claude/bn-tuan-" --state open`.
+2. **Đọc số** qua kết nối Supabase (dự án `hieubanthan`, chỉ ĐỌC; không có kết nối → dừng, nói rõ thiếu gì):
+   ```sql
+   select public.bn_chup_tin_hieu();                                  -- chụp lại hai tuần gần nhất (chạy lại không trùng)
+   select * from public.bn_tin_hieu_tuan where tuan >= current_date - 63 order by tuan desc, nguon, khoa;
+   select * from public.bn_phieu_theo_nhom(5);                         -- phiếu gộp theo nhóm mã, đếm theo người
+   select mo_dun, loai, count(*) as so from (
+     select 'thanso' as mo_dun, linh_vuc || '/' || y_dinh as loai, do_phu, created_at from public.thanso_hoi_nhat_ky
+     union all select mo_dun, loai, do_phu, created_at from public.huyenhoc_hoi_nhat_ky) x
+   where do_phu <> 'day_du' and created_at > now() - interval '30 days' group by 1, 2 order by 3 desc limit 100;
+   ```
+   Ghi kết quả câu 3 và 4 thành tệp `{"nhom": [...], "hoi": [...]}` trong thư mục tạm của phiên (KHÔNG trong repo).
+   Không đọc bảng phiếu thô, không đọc cột `khoa`, không đọc `cau_hoi_da_loc` ở bước này.
+3. **Xếp hàng đợi** bằng đúng luật engine:
+   `cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py hang-doi <tệp số>`.
+   Hàng đợi trống → sang bước 7, bản tóm tắt ghi "tuần này chưa nhóm nào đủ chắc".
+4. **Với mục `kb_viet_lai`** (một nhóm mã bị nhiều người bấm "Chưa đúng"):
+   1. Xem lời người đọc đã thấy: `scripts/bo_nao_tuan.py loi <nhóm> --toi-da 12`.
+   2. **Đo tần suất trước khi đọc câu chữ** (Bát tự: `scripts/bo_nao_tuan.py tan-suat <mã hộp>`; mảng khác: đếm trên bộ
+      lá mẫu của mảng). Một hộp nói điều CỤ THỂ mà phát cho quá ~25 % lá số là hộp chung chung: lỗi ở ĐIỀU KIỆN sinh hộp
+      → loại (d), sửa câu chữ không chữa được. Xem thêm hộp rơi vào nhóm nào (vd theo sức tự thân) có đúng ý sách không.
+   3. Tìm nơi sinh ra lời (tệp `tep_kb` hàng đợi gợi ý + mã RULES của chương) và **chẩn đoán trước khi sửa**, xếp vào
+      đúng một loại: (a) lời chung chung, ai đọc cũng như nhau; (b) lời nói quá chắc / quá nặng so với căn cứ; (c) lời
+      đúng nhưng khó hiểu, thuật ngữ lộ ra ngoài "Vì sao nói vậy"; (d) lời ổn — vấn đề nằm ở LUẬT chọn hộp hay ở mức
+      (không sửa lời; ghi "cần chủ dự án quyết"); (e) chưa đủ căn cứ để kết luận (ghi lại, không sửa).
+   4. Chỉ loại (a)–(c) mới sửa lời, theo skill kho tri thức của mảng (`huyenhoc-kb`, `thanso-kb`) và quy tắc NL-1,
+      SX-C, SK-1, CY-1 trong CLAUDE.md. Giữ nguyên **mã kiểm chứng** (đổi mã = mất phiếu cũ). ≤ 100 câu một PR, không trộn
+      sửa mã engine. Câu viết lại không được kém riêng hơn câu cũ (`scripts/do_rieng_bai.py`).
+   5. Đổi một câu Việt kéo theo: bản dịch của câu ấy ở `kb/data/{en,ko,zh-hant,zh-hans}/` + khoá dịch
+      (`scripts/khoa_dich.py`, test `test_khoa_dich.py`) và golden đầu ra (sinh lại có chủ đích, nói rõ trong PR). Tính
+      đủ các việc này vào cỡ của mục trước khi nhận làm.
+   6. Hộp nói về một NĂM CHƯA TỚI: người đọc chưa kiểm được nên phiếu ở đó không nói lời đúng hay sai — không sửa lời
+      theo phiếu; ghi "cần chủ dự án quyết" (bỏ nút kiểm chứng ở năm chưa tới, hay hỏi câu khác).
+5. **Với mục `dinh_tuyen`** (loại câu hỏi kho chưa trả lời đầy đủ): làm theo skill `huyenhoc-tu-cai-thien` hoặc
+   `thanso-tu-cai-thien` — viết câu giữ kín MỚI trước (tự soạn theo loại, không chép câu thật của người dùng), đo trước,
+   sửa luật / bổ sung KB, đo sau, không lùi.
+6. **PR + soát.** Nhánh `claude/bn-tuan-<yyyy-mm-dd>-<n>`. Mô tả PR ghi: nhóm mã, loại chẩn đoán, đổi gì — **không ghi
+   số phiếu / số người**. Gọi `soat-pr <số PR>`; có dòng SAI thì sửa rồi soát lại. Merge theo bảng "Ai merge".
+7. **Bản tóm tắt lô** (trả lời cuối phiên, không ghi vào repo), theo khuôn:
+   ```
+   Tuần <ngày thứ Hai> — bộ não
+   Số tuần qua: <phiếu> phiếu (<% đúng>), <câu hỏi> câu hỏi (<% phủ đủ>); so với 4 tuần trước: …
+   Kết quả lô trước: <PR nào đã merge / còn chờ đọc>; nhóm đã sửa nay <số người> / <không đồng ý> (trước: …)
+   Hàng đợi tuần này:
+   1. <nhóm> — <người> / <không đồng ý> — chẩn đoán (a…e) — <đã làm gì> — PR #… (<đã merge | chờ anh đọc>)
+   …
+   Cần anh quyết: <mục loại (d), mục đụng mức / phép tính / an toàn / giá>
+   Việc của anh tuần này: đọc <n> PR lời (khoảng <phút> phút): #…, #…
+   ```
+8. **Dọn.** Xoá tệp số tạm, gỡ worktree đã xong. Bài học của phiên (bẫy, luật mới của vùng mã) ghi vào đúng chỗ: lỗi lọt
+   → `docs/harness/LOI-LOT.md`; quy ước của skill → chính tệp này, qua PR.
+
+## Khi nào dừng sớm
+
+- Không đọc được DB, hoặc sổ tín hiệu chưa có tuần mới (cron chưa chạy) → chạy `bn_chup_tin_hieu()` một lần rồi thử lại;
+  vẫn không được thì báo, không đoán số.
+- CI của `main` đang đỏ → không mở PR mới, báo trước.
+- Một mục cần hơn ~2 giờ làm → cắt nhỏ, làm phần đo + chẩn đoán, để phần còn lại cho tuần sau (ghi vào bản tóm tắt).
