@@ -292,7 +292,7 @@ export async function chamKetQua(dv: SupabaseClient): Promise<Record<string, unk
     const ten = g.error ? "loi" : String(g.data ?? "loi");
     dem[ten] = (dem[ten] ?? 0) + 1;
   }
-  return { den_han: dong.length, ...dem };
+  return { den_han: dong.length, bo: dong.length - tra.length, ...dem };   // bo = dòng engine từ chối (số không hợp lệ)
 }
 
 export async function chupTinHieu(dv: SupabaseClient): Promise<Record<string, unknown>> {

@@ -28,6 +28,14 @@ def test_khong_doi_khi_chenh_nho_hoac_mau_it():
     assert bn.cham_ket_qua(30, 30, 30, 30)["ket_luan"] == "khong_doi"
 
 
+def test_nguong_mot_phia_90_co_ca_sat_hai_ben():
+    """Soát #615: đổi Z_MOT_PHIA mà test vẫn xanh thì ngưỡng chưa được khoá."""
+    sat_tren, sat_duoi = bn.cham_ket_qua(100, 30, 100, 22), bn.cham_ket_qua(8, 3, 8, 1)
+    assert sat_tren["ket_luan"] == "dat" and 1.282 <= sat_tren["z"] < 1.35
+    assert sat_duoi["ket_luan"] == "khong_doi" and 1.1 < sat_duoi["z"] < 1.282
+    assert bn.Z_MOT_PHIA == 1.282 and bn.KQ_TOI_THIEU == 8
+
+
 def test_doi_xung_va_tat_dinh():
     a, b = bn.cham_ket_qua(25, 12, 31, 6), bn.cham_ket_qua(31, 6, 25, 12)
     assert a["z"] == -b["z"] and (a["ket_luan"], b["ket_luan"]) == ("dat", "xau_di")

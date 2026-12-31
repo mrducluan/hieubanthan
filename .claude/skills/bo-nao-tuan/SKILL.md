@@ -103,6 +103,7 @@ Phiên chạy được cả trên máy người vận hành lẫn trên phiên �
    ```sql
    select public.bn_ghi_ket_qua('<mã quyết định, vd bn_t1>', '<nhóm mã phiếu sẽ đo>', '<ngày merge yyyy-mm-dd>');
    ```
+   Ghi NGAY trong phiên vừa merge (ghi muộn thì phiếu người dùng đổi ý sau thay đổi rời khỏi mốc "trước").
    Một thay đổi ghi 1–3 dòng: nhóm mã của chính hộp / câu đã sửa, và nhóm cấp chương chứa nó (mẫu lớn hơn). Mã quyết
    định: chữ thường, số, gạch dưới (vd `bn_tuan_20270104_1`). PR chỉ mã + test không đổi gì người đọc thấy thì không ghi.
 7. **Bản tóm tắt lô** (trả lời cuối phiên, không ghi vào repo), theo khuôn:

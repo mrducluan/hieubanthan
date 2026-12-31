@@ -7,11 +7,17 @@ do $$
 declare ap date := (now() at time zone 'Asia/Ho_Chi_Minh')::date - 28; moc timestamptz;
 begin
     moc := ap::timestamp at time zone 'Asia/Ho_Chi_Minh';
-    insert into kiem_chung_phieu (khoa, loai, mau, phai, ket_qua, tao_luc)
-    select repeat(c, 32), 'doi_song', m, 'thu_4', kq, moc + (ng || ' days')::interval from (values
+    insert into kiem_chung_phieu (khoa, loai, mau, phai, ket_qua, tao_luc, cap_nhat)
+    select repeat(c, 32), 'doi_song', m, 'thu_4', kq, moc + (ng || ' days')::interval, moc + (ng || ' days')::interval from (values
         ('a', 'ds.bnbon.x.h1', 'chua_dung', -10), ('b', 'ds.bnbon.x.h1', 'chua_dung', -10), ('c', 'ds.bnbon.x.h2', 'dung', -10),
         ('d', 'ds.bnbon.x.h1', 'dung', 5), ('e', 'ds.bnbon.x', 'dung', 5),
         ('f', 'ds.bnbon.xy.h', 'chua_dung', 5), ('7', 'ds.bnbon.x.cu', 'chua_dung', -70)) v(c, m, kq, ng);
+    -- người 8 bấm TRƯỚC ngày áp dụng rồi đổi ý SAU (cap_nhat mới): chỉ tính vào số SAU của nhóm hộp h3
+    insert into kiem_chung_phieu (khoa, loai, mau, phai, ket_qua, tao_luc, cap_nhat)
+    values (repeat('8', 32), 'doi_song', 'ds.bnbon.z.h3', 'thu_4', 'dung', moc - interval '10 days', moc + interval '5 days');
+    -- phiếu đã hết hạn không tính
+    insert into kiem_chung_phieu (khoa, loai, mau, phai, ket_qua, tao_luc, cap_nhat, het_han)
+    values (repeat('9', 32), 'doi_song', 'ds.bnbon.x.h1', 'thu_4', 'chua_dung', moc + interval '5 days', moc + interval '5 days', now() - interval '1 day');
 end $$;
 
 set role service_role;
@@ -48,6 +54,9 @@ begin
     exception when others then loi := true;
     end;
     assert loi, 'nhận kết luận lạ';
+    -- đổi ý sau thay đổi: mốc trước 0 người, số sau 1 người
+    assert (select nguoi from public.bn_dem_nhom('ds.bnbon.z', 'doi_song', (ap - 56)::timestamp at time zone 'Asia/Ho_Chi_Minh', ap::timestamp at time zone 'Asia/Ho_Chi_Minh')) = 0, 'phiếu đổi ý lọt vào mốc trước';
+    assert (select nguoi from public.bn_dem_nhom('ds.bnbon.z', 'doi_song', ap::timestamp at time zone 'Asia/Ho_Chi_Minh', now())) = 1, 'phiếu đổi ý không vào số sau';
 end $$;
 reset role;
 do $$
@@ -70,6 +79,16 @@ begin
     exception when insufficient_privilege then n := 0;
     end;
     assert n = 0, 'tài khoản thường đọc được sổ kết quả';
+end $$;
+-- tài khoản đăng nhập KHÔNG có vai trò quản trị gọi hàm xem sổ → bị từ chối
+do $$
+declare loi boolean := false;
+begin
+    begin
+        perform * from public.bn_ket_qua_xem();
+    exception when others then loi := true;
+    end;
+    assert loi, 'tài khoản thường gọi được bn_ket_qua_xem';
 end $$;
 reset role;
 delete from bn_ket_qua where ma = 'thu_bon';

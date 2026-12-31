@@ -29,14 +29,16 @@ alter table bn_ket_qua enable row level security;
 revoke all on table bn_ket_qua from public, anon, authenticated;
 revoke all on sequence bn_ket_qua_id_seq from public, anon, authenticated;
 
--- Số NGƯỜI đã bấm phiếu trong một nhóm mã, và số người không đồng ý (như 0047), với phiếu tạo trong [p_tu, p_den).
+-- Số NGƯỜI đã bấm phiếu trong một nhóm mã và số người không đồng ý (luật "không đồng ý" như 0047), xét phiếu còn hạn có
+-- LẦN BẤM GẦN NHẤT (`cap_nhat`) trong [p_tu, p_den): người bấm trước thay đổi rồi ĐỔI Ý sau thay đổi được tính vào số
+-- SAU. Vì vậy phải ghi sổ (`bn_ghi_ket_qua`) NGAY khi thay đổi lên — ghi muộn thì phiếu đã đổi ý rời khỏi mốc TRƯỚC.
 create or replace function bn_dem_nhom(p_nhom text, p_loai text, p_tu timestamptz, p_den timestamptz)
     returns table (nguoi integer, khong_dong integer)
     language sql stable security definer set search_path = '' as $$
     with n as (
         select k.khoa, count(*) as phieu, count(*) filter (where k.ket_qua = 'chua_dung') as cd
         from public.kiem_chung_phieu k
-        where k.loai = p_loai and k.tao_luc >= p_tu and k.tao_luc < p_den
+        where k.loai = p_loai and k.het_han > now() and k.cap_nhat >= p_tu and k.cap_nhat < p_den
           and (k.mau = p_nhom or left(k.mau, length(p_nhom) + 1) = p_nhom || '.')
         group by k.khoa
     )
