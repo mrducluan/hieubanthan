@@ -5,6 +5,7 @@ import { timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { baoLoi } from "@/lib/giam-sat";
 import { goiEngineDaKiem } from "@/lib/proxy";
+import { locDongDenHan } from "@/lib/bo-nao";
 import { ghepThongBao, guiPushChiTiet, laThuHai, homNayVn, khoaVapid, type DangKyPush, type GioThuanKyMon, type GoiSangNay, type KetQuaGui, type NguoiNhan, type NgonNguPush, type NhaTiet, type ThangHaiLaSo, type TuanCuaToiPush } from "@/lib/web-push";
 import { duongTheo } from "@/lib/duong-en";
 import { laSoTuHangHoSo, type HangLaSo } from "@/lib/push-thang";
@@ -269,6 +270,31 @@ export async function tuDongNotFairCms(conMs: number, duong = "tu-dong-notfair")
 /** BN-1 (0046): chụp sổ tín hiệu theo tuần — chỉ CON SỐ TỔNG từ các bảng tầng HỌC (phiếu, phiếu sau 30 ngày, nhật ký hỏi,
  *  góp ý thần số), để /quan-tri/hoc có xu hướng theo tuần. SQL chụp lại 2 tuần đã kết thúc gần nhất (sổ trống → 26 tuần),
  *  chạy lại không trùng. Chưa chạy 0046 → bỏ qua, không lỗi cron. */
+// BN-4 (0048): chấm các dòng sổ kết quả đã đến ngày kiểm. Web chỉ đọc SỐ (bn_ket_qua_den_han), gửi engine kết luận
+// (luangiai/bo_nao.cham_ket_qua) rồi ghi lại (bn_ghi_cham). Engine không trả lời → để dòng lại cho hôm sau.
+const KET_LUAN_HOP_LE = new Set(["dat", "khong_doi", "xau_di", "chua_du_mau"]);
+
+export async function chamKetQua(dv: SupabaseClient): Promise<Record<string, unknown>> {
+  const r = await dv.rpc("bn_ket_qua_den_han");
+  if (r.error) return { bo_qua: "chưa chạy migration 0048" };
+  const dong = locDongDenHan(r.data);
+  if (!dong.length) return { den_han: 0 };
+  const kq = await goiEngineDaKiem({ dong }, "/v1/quan-tri/bo-nao/cham",
+    process.env.ENGINE_QUAN_TRI_KEY ? { "x-quan-tri-key": process.env.ENGINE_QUAN_TRI_KEY } : {}).catch(() => null);
+  const tra = kq && kq.ok ? (kq.body as { dong?: { id?: unknown; ket_luan?: unknown }[] }).dong : null;
+  if (!Array.isArray(tra)) return { den_han: dong.length, bo_qua: "engine chưa trả lời" };
+  const theoId = new Map(dong.map((d) => [d.id, d]));
+  const dem: Record<string, number> = {};
+  for (const t of tra) {
+    const d = typeof t?.id === "number" ? theoId.get(t.id) : undefined;
+    if (!d || typeof t.ket_luan !== "string" || !KET_LUAN_HOP_LE.has(t.ket_luan)) continue;
+    const g = await dv.rpc("bn_ghi_cham", { p_id: d.id, p_ket_luan: t.ket_luan, p_sau_nguoi: d.sau_nguoi, p_sau_kd: d.sau_kd });
+    const ten = g.error ? "loi" : String(g.data ?? "loi");
+    dem[ten] = (dem[ten] ?? 0) + 1;
+  }
+  return { den_han: dong.length, bo: dong.length - tra.length, ...dem };   // bo = dòng engine từ chối (số không hợp lệ)
+}
+
 export async function chupTinHieu(dv: SupabaseClient): Promise<Record<string, unknown>> {
   const r = await dv.rpc("bn_chup_tin_hieu");
   if (r.error) return { bo_qua: "chưa chạy migration 0046" };

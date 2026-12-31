@@ -71,6 +71,7 @@ select * from (values
                                            where table_schema = 'public' and table_name = 'push_dang_ky'
                                              and column_name = 'utc')),
   ('0046 sổ tín hiệu theo tuần (bộ não tự cải tiến)', exists (select 1 from pg_proc where proname = 'bn_chup_tin_hieu')),
-  ('0047 gộp phiếu theo nhóm mã, đếm theo người (trọng tài)', exists (select 1 from pg_proc where proname = 'bn_phieu_theo_nhom'))
+  ('0047 gộp phiếu theo nhóm mã, đếm theo người (trọng tài)', exists (select 1 from pg_proc where proname = 'bn_phieu_theo_nhom')),
+  ('0048 sổ kết quả của bộ não (chấm thay đổi sau 28 ngày)', exists (select 1 from pg_proc where proname = 'bn_ket_qua_xem'))
 ) as t(migration, da_chay)
 order by 1;

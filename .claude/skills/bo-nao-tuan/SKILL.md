@@ -30,6 +30,17 @@ bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **m�
 | Siết điều kiện sinh hộp (`hop_dai_tra`: chỉ ẩn / hiện hộp) | Tự merge kiểu squash (chủ dự án cho phép 2026-12-31) khi ĐỦ: CI xanh hết · `soat-pr` không có dòng SAI và mọi "lỗi nên sửa" đã sửa · điểm + mức chương trước / sau trùng trên ≥ 1.000 lá · có test tần suất · sổ nợ giảm · không đổi lời KB. Thiếu một điều → để PR mở cho chủ dự án |
 | Đổi lời trong kho tri thức (`engine/app/kb/data/*.json`) | **Không tự merge.** Để PR mở (không nháp), đưa vào bản tóm tắt cho chủ dự án đọc — đọc lời là việc của người duyệt |
 
+## Chạy ở đâu
+
+Phiên chạy được cả trên máy người vận hành lẫn trên phiên đám mây (tác vụ định kỳ). Trên **đám mây**:
+- `gh` chỉ dùng được REST: `gh pr list / create / merge / checks / view` (GraphQL) bị từ chối. Thay bằng
+  `gh api 'repos/mrducluan/hieubanthan/pulls?state=open&per_page=100'` (lọc nhánh `claude/bn-tuan-*`),
+  mở PR `gh api repos/mrducluan/hieubanthan/pulls -f title=… -f head=… -f base=main -F body=@<tệp>`,
+  xem CI `gh api repos/mrducluan/hieubanthan/commits/<sha>/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'`,
+  merge `gh api -X PUT repos/mrducluan/hieubanthan/pulls/<số>/merge -f merge_method=squash`.
+- Python: gọi `python3.12 -m venv engine/.venv` rồi `pip install -r requirements.txt`; `npm ci` trong `engine/ziwei`.
+- Không có thư mục tạm của máy người vận hành: tệp số tạm đặt trong thư mục tạm của phiên, không trong repo.
+
 ## Các bước
 
 1. **Chuẩn bị.** `git fetch origin main`; làm trong một worktree riêng tách từ `origin/main` (đừng đổi nhánh thư mục
@@ -46,6 +57,13 @@ bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **m�
    ```
    Ghi kết quả câu 3 và 4 thành tệp `{"nhom": [...], "hoi": [...]}` trong thư mục tạm của phiên (KHÔNG trong repo).
    Không đọc bảng phiếu thô, không đọc cột `khoa`, không đọc `cau_hoi_da_loc` ở bước này.
+   Đọc thêm **sổ kết quả** (BN-4, migration 0048) để biết thay đổi trước đây đã được chấm thế nào:
+   ```sql
+   select ma, nhom, ngay_ap, ngay_kiem, lan_lui, truoc_nguoi, truoc_kd, sau_nguoi, sau_kd, ket_luan
+   from public.bn_ket_qua order by ngay_ap desc limit 60;
+   ```
+   Dòng `xau_di` là việc ƯU TIÊN SỐ MỘT của tuần (đứng trước hàng đợi): đọc lại thay đổi ấy, chẩn đoán vì sao, đề xuất
+   sửa hoặc trả về như cũ. Dòng `dat` / `khong_doi` chỉ ghi vào bản tóm tắt.
 3. **Xếp hàng đợi** bằng đúng luật engine:
    `cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py hang-doi <tệp số>`.
    Hàng đợi trống → sang bước 7, bản tóm tắt ghi "tuần này chưa nhóm nào đủ chắc".
@@ -80,11 +98,20 @@ bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **m�
    4. Mỗi tuần tối đa HAI hộp loại này; hộp nào không tìm ra lý do siết thì ghi "giữ, vì …" vào bản tóm tắt.
 6. **PR + soát.** Nhánh `claude/bn-tuan-<yyyy-mm-dd>-<n>`. Mô tả PR ghi: nhóm mã, loại chẩn đoán, đổi gì — **không ghi
    số phiếu / số người**. Gọi `soat-pr <số PR>`; có dòng SAI thì sửa rồi soát lại. Merge theo bảng "Ai merge".
+6b. **Ghi sổ kết quả.** Mỗi PR của phiên làm đổi thứ NGƯỜI ĐỌC thấy (lời, hộp hiện / ẩn) sau khi MERGE phải có dòng
+   trong sổ, để 28 ngày sau máy tự chấm (đây là lệnh GHI duy nhất phiên được chạy, ngoài `bn_chup_tin_hieu`):
+   ```sql
+   select public.bn_ghi_ket_qua('<mã quyết định, vd bn_t1>', '<nhóm mã phiếu sẽ đo>', '<ngày merge yyyy-mm-dd>');
+   ```
+   Ghi NGAY trong phiên vừa merge (ghi muộn thì phiếu người dùng đổi ý sau thay đổi rời khỏi mốc "trước").
+   Một thay đổi ghi 1–3 dòng: nhóm mã của chính hộp / câu đã sửa, và nhóm cấp chương chứa nó (mẫu lớn hơn). Mã quyết
+   định: chữ thường, số, gạch dưới (vd `bn_tuan_20270104_1`). PR chỉ mã + test không đổi gì người đọc thấy thì không ghi.
 7. **Bản tóm tắt lô** (trả lời cuối phiên, không ghi vào repo), theo khuôn:
    ```
    Tuần <ngày thứ Hai> — bộ não
    Số tuần qua: <phiếu> phiếu (<% đúng>), <câu hỏi> câu hỏi (<% phủ đủ>); so với 4 tuần trước: …
-   Kết quả lô trước: <PR nào đã merge / còn chờ đọc>; nhóm đã sửa nay <số người> / <không đồng ý> (trước: …)
+   Kết quả lô trước: <PR nào đã merge / còn chờ đọc>
+   Sổ kết quả: <n> đạt · <n> chưa thấy khác biệt · <n> xấu đi (nêu tên từng thay đổi xấu đi) · <n> đang chờ ngày kiểm
    Hàng đợi tuần này:
    1. <nhóm> — <người> / <không đồng ý> — chẩn đoán (a…e) — <đã làm gì> — PR #… (<đã merge | chờ anh đọc>)
    …

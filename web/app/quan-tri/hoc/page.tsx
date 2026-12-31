@@ -13,6 +13,7 @@ import { TaiBaoCaoTuan } from "./TaiBaoCaoTuan";
 import { TrongTai } from "./TrongTai";
 import { KhungBoNao } from "./KhungBoNao";
 import { KhungHangDoi, type KetQuaHangDoi } from "./KhungHangDoi";
+import { KhungKetQua, type DongKetQua } from "./KhungKetQua";
 import type { DongTinHieu } from "@/lib/bo-nao";
 import { duongSuaKb, tepKbCuaMa, type DongBaoCao } from "@/lib/kb-cua-ma";
 import { DungKhoVec, DuyetDeXuat, DuyetVec } from "./HocTuvi";
@@ -82,6 +83,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   ]);
   const lech = await lechNgonNgu(nn);
   const hangDoi = await docHangDoi(p.sb);
+  const soKq = await p.sb.rpc("bn_ket_qua_xem");   // BN-4 (0048): sổ kết quả — chỉ số tổng
   const dongThuan = await docDongThuan();
   const sucKhoeMig = tongKetMigrationHoc(ttMig);
   const radar = !nhatKyChuaPhu.error && Array.isArray(nhatKyChuaPhu.data) ? gomRadarToMo(nhatKyChuaPhu.data as CauHoiNhatKy[]).slice(0, 4) : [];
@@ -89,6 +91,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     <KhungSucKhoeTrucHoc mig={sucKhoeMig} radar={radar} />
     <KhungBoNao dong={boNao.error || !Array.isArray(boNao.data) ? null : (boNao.data as DongTinHieu[])} />
     <KhungHangDoi d={hangDoi} />
+    <KhungKetQua dong={soKq.error || !Array.isArray(soKq.data) ? null : (soKq.data as DongKetQua[])} />
   </>);
   const khungTuvi = (<>
     <KhungTuvi d={tv.error ? null : (tv.data as HocTuvi)} ttVec={ttVec} tt={tt} />

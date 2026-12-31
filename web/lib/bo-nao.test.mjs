@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gomTheoMang, gomTheoTuan, nhomThanhMa, phanTram, soSanhKy } from "./bo-nao.ts";
+import { gomTheoMang, gomTheoTuan, locDongDenHan, nhomThanhMa, phanTram, soSanhKy } from "./bo-nao.ts";
 
 const d = (tuan, nguon, khoa, so, dat = 0, them = 0) => ({ tuan, nguon, khoa, so, dat, them });
 const DONG = [
@@ -64,4 +64,18 @@ test("so sánh kỳ: kỳ này và kỳ liền trước; chưa đủ tuần thì
 test("phần trăm: mẫu số 0 không ra NaN", () => {
   assert.equal(phanTram(1, 0), "—");
   assert.equal(phanTram(12, 19), "63%");
+});
+
+test("BN-4: lọc dòng sổ kết quả đến hạn — bỏ dòng thiếu số, số âm, số lẻ; không mang trường lạ", () => {
+  const ra = locDongDenHan([
+    { id: 3, truoc_nguoi: 10, truoc_kd: 4, sau_nguoi: 9, sau_kd: 1, ma: "x", nhom: "ds.bt.a" },
+    { id: 4, truoc_nguoi: 10, truoc_kd: 4, sau_nguoi: null, sau_kd: 1 },
+    { id: 5, truoc_nguoi: -1, truoc_kd: 0, sau_nguoi: 2, sau_kd: 0 },
+    { id: 0, truoc_nguoi: 1, truoc_kd: 0, sau_nguoi: 2, sau_kd: 0 },
+    { id: 6, truoc_nguoi: 1.5, truoc_kd: 0, sau_nguoi: 2, sau_kd: 0 },
+    null,
+  ]);
+  assert.deepEqual(ra, [{ id: 3, truoc_nguoi: 10, truoc_kd: 4, sau_nguoi: 9, sau_kd: 1 }]);
+  assert.deepEqual(locDongDenHan("x"), []);
+  assert.equal(locDongDenHan(Array.from({ length: 300 }, (_, i) => ({ id: i + 1, truoc_nguoi: 1, truoc_kd: 0, sau_nguoi: 1, sau_kd: 0 }))).length, 200);
 });
