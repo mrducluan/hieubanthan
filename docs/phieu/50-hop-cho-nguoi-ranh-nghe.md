@@ -403,7 +403,7 @@ Căn cứ: Thần sát Vong Thần (hung) ở trụ năm — dễ thị phi, tí
 
 ### 37. Kết quả cụ thể mở đường cho vị trí
 
-*Công việc & sự nghiệp · 43 % người mẫu nhận hộp này · `ds.bt.su_nghiep.tai_sinh_quan.manh`*
+*Công việc & sự nghiệp · khoảng 14 % người mẫu nhận hộp này (sau BN-T1; trước 43 %) · `ds.bt.su_nghiep.tai_sinh_quan.manh`*
 
 Kết quả làm ra tiền của bạn thường mở đường cho vị trí cao hơn. Người khác nể bạn vì bạn mang về được việc cụ thể. Nên ghi lại con số kết quả của mình để dùng khi bàn chuyện lên chức, tăng lương.
 

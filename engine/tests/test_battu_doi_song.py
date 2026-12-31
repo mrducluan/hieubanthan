@@ -708,3 +708,52 @@ def _diem_nhan_tu_chuong(c: dict, dn: str) -> bool:
     return any(h.get("tieu_de", "").rstrip(".") == t for h in c.get("hop") or []) or \
         any((h.get("noi_dung") or "").startswith(t) for h in c.get("hop") or []) or \
         any(d.startswith(dn.rstrip("…")) for d in c.get("doan") or [])   # review EN-2 #8: câu đầu thân hộp nhãn cố định
+
+
+# ------------------------------------------------------------------ BN-T1: ba hộp phát cho quá nhiều người (phiên tuần 2026-12-31)
+def _ba_hop_tren_300_la():
+    import random
+    rd = random.Random(7)
+    ra = []
+    for i in range(300):
+        lich = dt.datetime(rd.randint(1965, 2005), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 30)
+        gt = "nam" if i % 2 else "nu"
+        pt = bt.phan_tich(bt._la_so({"lich": lich, "gioi_tinh": gt}))
+        cm = bt.cham_mang(pt, 30)
+        ra.append((gt, pt, {th for th, _ in cm["su_nghiep"]["tinh_huong"]}, {th for th, _ in cm["tinh_cam"]["tinh_huong"]}))
+    return ra
+
+
+def test_bn_t1_tai_sinh_quan_chi_la_diem_manh_khi_than_ganh_duoc():
+    la = _ba_hop_tren_300_la()
+    co = [pt for _, pt, cv, _ in la if "tai_sinh_quan" in cv]
+    assert co and all(pt["than"] != "yeu" for pt in co)          # thân yếu: Tài, Quan là gánh nặng — không khen
+    assert len(co) / len(la) <= 0.25
+
+
+def test_bn_t1_hai_hop_tinh_cam_cua_nam_khong_phat_dai_tra():
+    nam = [(pt, tc) for gt, pt, _, tc in _ba_hop_tren_300_la() if gt == "nam"]
+    tranh = [pt for pt, tc in nam if "nam.tranh" in tc]
+    vang = [pt for pt, tc in nam if "nam.sao_vang" in tc]
+    # dưới ngưỡng chỉ được hiện ở ca "lấy lại một hộp" (chương ra cần lưu ý mà không còn hộp lưu ý nào) — phải hiếm
+    assert tranh and sum(pt["ty_le"]["Tỷ Kiếp"] < bt.NGUONG_TRANH for pt in tranh) <= 0.05 * len(nam)
+    assert vang and sum(pt["ty_le"]["Tài"] >= bt.NGUONG_SAO_VANG for pt in vang) <= 0.05 * len(nam)
+    assert len(tranh) / len(nam) <= 0.25 and len(vang) / len(nam) <= 0.25
+    nu = [tc for gt, _, _, tc in _ba_hop_tren_300_la() if gt == "nu"]
+    assert nu and not any(th.startswith("nam.") for tc in nu for th in tc)
+
+
+def test_bn_t1_chuong_can_luu_y_van_co_hop_luu_y_va_diem_cong_van_co_can_cu():
+    """Soát độc lập #613: ẩn hộp mà giữ điểm thì chương "cần lưu ý" không được mất hết hộp lưu ý, điểm cộng không mất căn cứ."""
+    la = _ba_hop_tren_300_la()
+    so_ca = 0
+    for gt, pt, _, _ in la:
+        cm = bt.cham_mang(pt, 30)
+        tc = cm["tinh_cam"]
+        if gt == "nam" and tc["muc"] == "can_chu_dong" and (
+                bt.NGUONG_SAO_VANG <= pt["ty_le"]["Tài"] < bt.NGUONG_VUA or bt.NGUONG_DAM <= pt["ty_le"]["Tỷ Kiếp"] < bt.NGUONG_TRANH):
+            so_ca += 1
+            assert any((kb.tinh_huong("tinh_cam", th) or {}).get("loai") == "luu_y" for th, _ in tc["tinh_huong"]), pt["ty_le"]
+        if pt["muc_do"]["Quan Sát"] in ("dam", "vua") and pt["muc_do"]["Tài"] in ("dam", "vua"):
+            assert any("Tài sinh Quan" in c for c in cm["su_nghiep"]["can_cu"])
+    assert so_ca
