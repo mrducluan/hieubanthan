@@ -39,7 +39,7 @@ def test_so_no_chuong_thieu_hop_luu_y_chi_duoc_giam(mang):
         assert nay.get("tinh_cam", 0) == 0      # chương đã sửa ở #613 không được tái phát
 
 
-def test_kiem_ke_tat_dinh_va_khong_xet_hop_theo_nam():
+def test_kiem_ke_tat_dinh_va_bo_chuong_theo_nam_xem():
     a = bt.kiem_ke(so_la=40)
     assert a == bt.kiem_ke(so_la=40)
     assert all(r > bt.NGUONG_DAI_TRA for r in a["hop"].values())
@@ -74,3 +74,11 @@ def test_hang_doi_uu_tien_theo_chuong_tu_vi_hai_doan(tmp_path):
     hd = bt.hang_doi(tep)["hang_doi"]
     assert hd[0]["khoa"].startswith("ds.tinh_cam.") and hd[0]["khong_dong"] == 3
     assert ma in no and all(m["khong_dong"] in (0, 3) for m in hd)            # nhóm cả mảng (ds.bt) không được dùng làm tín hiệu
+
+
+def test_so_tu_vi_dem_theo_hop_khong_theo_ma():
+    """Soát #616: mã đường bay / Tuần Triệt của Tử vi gộp nhiều hộp khác lời — không hộp nào vượt ngưỡng thì không vào sổ."""
+    no = bt.doc_so_no("tuvi")["hop"]
+    assert not any(m.startswith("ds.duong_bay.") or ".tuan_triet" in m for m in no), sorted(no)
+    assert any(".cat" in m for m in no) and any(".sat" in m for m in no)          # hộp "có sao tốt / sao khó" cùng một lời: đại trà thật
+    assert bt.tep_kb("doi_song", "ds.duong_bay.ky_xung_menh.ky.vap") == "tuvi_phi_hoa_kb.json"

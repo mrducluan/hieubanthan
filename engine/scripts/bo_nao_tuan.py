@@ -45,6 +45,7 @@ KB_THEO_MANG = {
     "chan_dung": "chan_dung_net_kb.json", "tarot": "tarot_kb.json", "giao_thoa": "giao_thoa_kb.json",
     "tgt": "thoi_gian_lop_kb.json", "tam_tai": "co_van_tam_tai_kb.json", "tro_luc": "tuvi_tro_luc_kb.json",
     "chiem_tinh": "chiem_tinh_noi_bat_kb.json",
+    "duong_bay": "tuvi_phi_hoa_kb.json",        # chương Đường bay của Tử vi lấy lời ở kho phi hoá
 }
 KB_THEO_LOAI = {"phi_hoa": "tuvi_phi_hoa_kb.json", "nhip_3_thang": "tuvi_phi_hoa_kb.json", "hai_nguoi": "tuvi_hai_nguoi_kb.json"}
 _KHOA_TEP_SO = {"nhom", "hoi"}
@@ -117,7 +118,8 @@ def _bao_cao_ngau_nhien(mang: str, rd, i: int) -> tuple[str, dict]:
 
 def kiem_ke(so_la: int = SO_LA_KIEM_KE, hat: int = 7, mang: str = "battu") -> dict:
     """Một lượt qua `so_la` lá ngẫu nhiên (hạt giống cố định) của một mảng (`battu` | `tuvi`) → hai sổ:
-    `hop`: hộp cụ thể vượt ngưỡng (tỉ lệ tính riêng nam / nữ, lấy bên cao — hộp của một giới không bị chia đôi);
+    `hop`: mã có ít nhất MỘT hộp (mã + tiêu đề) vượt ngưỡng (tỉ lệ tính riêng nam / nữ, lấy bên cao — hộp của một giới
+    không bị chia đôi). Ngày xem cố định (`NGAY_XEM_KIEM_KE`): hộp Tuần / Triệt của Tử vi đổi theo tuổi lúc xem;
     `chuong_thieu`: số lá mà chương mảng đời ra "cần lưu ý" nhưng không còn hộp lưu ý nào (bài học soát #613)."""
     import collections  # noqa: PLC0415
     import random  # noqa: PLC0415
@@ -132,18 +134,20 @@ def kiem_ke(so_la: int = SO_LA_KIEM_KE, hat: int = 7, mang: str = "battu") -> di
         ra: list = []
         _hop_cua(bc, ra)
         n[gt] += 1
-        for ma in {re.sub(r"\d{4}", "N", h["ma_mau"]) for h in ra
-                   if h.get("loai") in LOAI_CU_THE and not h["ma_mau"].startswith(cau["bo"])}:
-            dem[gt][ma] += 1
+        # Đếm theo HỘP = (mã, tiêu đề): ở Tử vi một mã kiểm chứng gộp nhiều hộp khác lời (đường bay theo cung xuất phát,
+        # Tuần / Triệt theo từng sao) — đếm theo mã thì gọi nhầm "đại trà" thứ không hộp nào vượt 10 % (soát #616).
+        for hop_1 in {(re.sub(r"\d{4}", "N", h["ma_mau"]), re.sub(r"\d{4}", "N", str(h.get("tieu_de") or ""))) for h in ra
+                      if h.get("loai") in LOAI_CU_THE and not h["ma_mau"].startswith(cau["bo"])}:
+            dem[gt][hop_1] += 1
         for ch in bc.get("chuong", []):
             if ch.get("ma") in cau["chuong"] and ch.get("muc") == "can_chu_dong" and not any(
                     h.get("loai") == "luu_y" or (h.get("loai") == "cot_loi" and h.get("huong_xu_ly")) for h in ch.get("hop", [])):
                 thieu[ch["ma"]] += 1
-    hop = {}
-    for ma in set(dem["nam"]) | set(dem["nu"]):
-        r = max(dem["nam"][ma] / max(n["nam"], 1), dem["nu"][ma] / max(n["nu"], 1))
+    hop: dict[str, float] = {}
+    for khoa in set(dem["nam"]) | set(dem["nu"]):
+        r = round(max(dem["nam"][khoa] / max(n["nam"], 1), dem["nu"][khoa] / max(n["nu"], 1)), 3)
         if r > NGUONG_DAI_TRA:
-            hop[ma] = round(r, 3)
+            hop[khoa[0]] = max(hop.get(khoa[0], 0.0), r)        # mã vào sổ với tỉ lệ của hộp (biến thể) phát nhiều nhất
     return {"mang": mang, "so_la": so_la, "nguong": NGUONG_DAI_TRA,
             "hop": dict(sorted(hop.items(), key=lambda kv: (-kv[1], kv[0]))), "chuong_thieu": dict(sorted(thieu.items()))}
 
@@ -284,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
             tep_no = SO_NO.parent / MANG_KIEM_KE[tham.mang]["tep"]
             tep_no.parent.mkdir(parents=True, exist_ok=True)
             tep_no.write_text(json.dumps({"_ghi_chu": "BN-3b: hộp cụ thể phát cho > 25 % lá số. Chỉ được giảm — "
-                                         "sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --ghi sau khi siết điều kiện.", **kq},
+                                         f"sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --mang {tham.mang} --ghi sau khi siết điều kiện.", **kq},
                                         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps(kq, ensure_ascii=False, indent=1))
         return 0
