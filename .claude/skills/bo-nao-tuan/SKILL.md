@@ -27,7 +27,7 @@ bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **m�
 | Loại PR | Merge |
 |---|---|
 | Chỉ mã + test, không đổi lời người đọc thấy (định tuyến câu hỏi, cửa harness, thêm câu giữ kín) | CI xanh hết **và** `soat-pr` không có dòng SAI → tự merge kiểu squash (chủ dự án cho phép 2026-12-30) |
-| Siết điều kiện sinh hộp (`hop_dai_tra`: chỉ ẩn / hiện, mức không đổi) | **Không tự merge** cho tới khi chủ dự án cho phép loại này; để PR mở kèm bảng tần suất trước / sau |
+| Siết điều kiện sinh hộp (`hop_dai_tra`: chỉ ẩn / hiện hộp) | Tự merge kiểu squash (chủ dự án cho phép 2026-12-31) khi ĐỦ: CI xanh hết · `soat-pr` không có dòng SAI và mọi "lỗi nên sửa" đã sửa · điểm + mức chương trước / sau trùng trên ≥ 1.000 lá · có test tần suất · sổ nợ giảm · không đổi lời KB. Thiếu một điều → để PR mở cho chủ dự án |
 | Đổi lời trong kho tri thức (`engine/app/kb/data/*.json`) | **Không tự merge.** Để PR mở (không nháp), đưa vào bản tóm tắt cho chủ dự án đọc — đọc lời là việc của người duyệt |
 
 ## Các bước
