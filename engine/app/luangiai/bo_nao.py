@@ -115,3 +115,27 @@ def xep_hang(nhom: list[dict], hoi: list[dict], *, toi_da: int = TOI_DA) -> dict
         "nguong": {"toi_thieu_nguoi": TOI_THIEU_NGUOI, "can_duoi": NGUONG_CAN_DUOI, "hoi_toi_thieu": HOI_TOI_THIEU,
                    "toi_da": TOI_DA},
     }
+
+
+# ------------------------------------------------------------------ BN-4: chấm một thay đổi sau ngày kiểm (sổ kết quả)
+KQ_TOI_THIEU = 8             # mỗi phía (trước / sau) cần ít nhất 8 người đã bấm phiếu trong nhóm
+Z_MOT_PHIA = 1.282           # một phía, tin cậy 90 %
+
+
+def cham_ket_qua(truoc_nguoi: int, truoc_kd: int, sau_nguoi: int, sau_kd: int) -> dict:
+    """So tỉ lệ NGƯỜI không đồng ý trước ↔ sau một thay đổi (hai tỉ lệ, kiểm một phía, gộp phương sai).
+    → {ket_luan: dat | khong_doi | xau_di | chua_du_mau, truoc, sau, z}. "Đạt" = tỉ lệ không đồng ý GIẢM vượt nhiễu;
+    "xấu đi" = TĂNG vượt nhiễu; còn lại "không đổi" (chưa thấy khác biệt — không phải bằng chứng là vô ích)."""
+    so = [_so(x) for x in (truoc_nguoi, truoc_kd, sau_nguoi, sau_kd)]
+    if any(x is None for x in so) or so[1] > so[0] or so[3] > so[2]:
+        raise ValueError("số đầu vào không hợp lệ")
+    n1, k1, n2, k2 = so
+    ra = {"truoc": round(k1 / n1, 4) if n1 else None, "sau": round(k2 / n2, 4) if n2 else None, "z": None}
+    if n1 < KQ_TOI_THIEU or n2 < KQ_TOI_THIEU:
+        return {"ket_luan": "chua_du_mau", **ra}
+    p1, p2, p = k1 / n1, k2 / n2, (k1 + k2) / (n1 + n2)
+    sai = (p * (1 - p) * (1 / n1 + 1 / n2)) ** 0.5
+    if sai == 0:
+        return {"ket_luan": "khong_doi", **ra, "z": 0.0}
+    z = (p1 - p2) / sai
+    return {"ket_luan": "dat" if z >= Z_MOT_PHIA else "xau_di" if z <= -Z_MOT_PHIA else "khong_doi", **ra, "z": round(z, 3)}

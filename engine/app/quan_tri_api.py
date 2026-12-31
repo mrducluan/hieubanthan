@@ -109,6 +109,32 @@ def bo_nao_hang_doi(vao: HangDoiVao) -> dict:
     return bo_nao.xep_hang([d.model_dump() for d in vao.nhom], [d.model_dump() for d in vao.hoi])
 
 
+class DongKetQua(BaseModel):
+    id: int = Field(ge=1)
+    truoc_nguoi: int = Field(ge=0, le=100_000_000)
+    truoc_kd: int = Field(ge=0, le=100_000_000)
+    sau_nguoi: int = Field(ge=0, le=100_000_000)
+    sau_kd: int = Field(ge=0, le=100_000_000)
+
+
+class ChamKetQuaVao(BaseModel):
+    dong: list[DongKetQua] = Field(default_factory=list, max_length=200)
+
+
+@router.post("/bo-nao/cham")
+def bo_nao_cham(vao: ChamKetQuaVao) -> dict:
+    """BN-4: cron của web đọc `bn_ket_qua_den_han()` (migration 0048) rồi gửi SỐ vào đây; engine chỉ kết luận từng dòng
+    (đạt / không đổi / xấu đi / chưa đủ mẫu). Dòng số không hợp lệ bị bỏ qua, không làm hỏng cả lô."""
+    from app.luangiai import bo_nao  # noqa: PLC0415
+    ra = []
+    for d in vao.dong:
+        try:
+            ra.append({"id": d.id, **bo_nao.cham_ket_qua(d.truoc_nguoi, d.truoc_kd, d.sau_nguoi, d.sau_kd)})
+        except ValueError:
+            continue
+    return {"dong": ra}
+
+
 class SoanLaiLechVao(BaseModel):
     """HTT-2 H6 — soạn lại NHÁP bản dịch cho một mã hộp bị lệch theo ngôn ngữ (khung "Lệch theo ngôn ngữ" ở /quan-tri/hoc)."""
     ma: str = Field(pattern=r"^ds\.[a-z0-9_]+(\.[a-z0-9_+-]+)+$", max_length=60)

@@ -66,3 +66,16 @@ export function soSanhKy(tuan: readonly TuanTinHieu[], soTuan = 4): { nay: TuanT
 }
 
 export const phanTram = (a: number, b: number): string => (b > 0 ? `${Math.round((a / b) * 100)}%` : "—");
+
+// BN-4: lọc dòng sổ kết quả đến hạn trước khi gửi engine — chỉ số nguyên không âm, tối đa 200 dòng.
+export interface DongDenHan { id: number; truoc_nguoi: number; truoc_kd: number; sau_nguoi: number; sau_kd: number }
+export function locDongDenHan(x: unknown): DongDenHan[] {
+  if (!Array.isArray(x)) return [];
+  const so = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null);
+  const ra: DongDenHan[] = [];
+  for (const d of x as Record<string, unknown>[]) {
+    const [id, a, b, c, e] = [so(d?.id), so(d?.truoc_nguoi), so(d?.truoc_kd), so(d?.sau_nguoi), so(d?.sau_kd)];
+    if (id && a !== null && b !== null && c !== null && e !== null) ra.push({ id, truoc_nguoi: a, truoc_kd: b, sau_nguoi: c, sau_kd: e });
+  }
+  return ra.slice(0, 200);
+}

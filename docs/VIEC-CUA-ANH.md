@@ -8,6 +8,15 @@
 
 ---
 
+## BN-4 (31/12/2026) — sổ kết quả của bộ não
+
+- [ ] Chạy `supabase/migrations/0048_bn_ket_qua.sql` (rollback: `0048_bn_ket_qua.down.sql`) — em chạy qua kết nối Supabase
+  sau khi job `supabase` của PR xanh. Thêm MỘT bảng `bn_ket_qua` (chỉ con số tổng) + năm hàm; không đổi bảng / hàm cũ.
+- [ ] Kiểm: `supabase/kiem_thu/da_chay_chua.sql` có dòng "0048 … | t", hoặc `/quan-tri` → thẻ Migration thấy 0048.
+- [ ] Mở `/quan-tri/hoc` → khung "Sổ kết quả": mỗi thay đổi một dòng, 28 ngày sau máy tự ghi kết luận.
+
+---
+
 ## BN-3 (31/12/2026) — phiên hằng tuần của bộ não
 
 - Mỗi sáng thứ Hai một phiên tự chạy theo skill `.claude/skills/bo-nao-tuan` (tác vụ định kỳ của ứng dụng Claude trên máy
