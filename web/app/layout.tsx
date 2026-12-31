@@ -43,6 +43,7 @@ import { chuChungCms } from "@/lib/cms";
 import { banTiengAnh, dangXemNhap, duongXemNhap } from "@/lib/noi-dung-trang";
 import { LA_MA_EN, langHtml } from "@/lib/ngon-ngu";
 import { NgonNguProvider } from "@/components/khung/NgonNgu";
+import { maChonNhomNhap } from "@/lib/thu-nghiem-nhap";
 import { DuongKhungProvider } from "@/components/khung/DuongKhung";
 
 // Display: Newsreader — serif, chữ số đẹp cho con số lớn. Body: Be Vietnam Pro — thiết kế cho tiếng Việt.
@@ -107,6 +108,7 @@ const DauXacMinh = ({ nonce }: { nonce?: string }) => (
   <head>
     {/^[a-z0-9]{10,64}$/.test(FB_XAC_MINH) ? <meta name="facebook-domain-verification" content={FB_XAC_MINH} /> : null}
     <script nonce={nonce} dangerouslySetInnerHTML={{ __html: MA_KHOI_DONG_CHU_DE }} />
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: maChonNhomNhap(process.env.NEXT_PUBLIC_E2E === "1") }} />
   </head>
 );
 

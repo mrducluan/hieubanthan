@@ -462,6 +462,13 @@ Báo cáo + lộ trình: `docs/AUDIT-INDEX-BLOG-2026-12.md`.
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
 
+### 0y. NHAP-BUOC — so hai cách nhập ngày sinh trên điện thoại (31/12/2026)
+
+- [ ] Sau deploy, mở trên điện thoại `https://hieuban.com/tu-vi?nhap=buoc` (xoá hồ sơ trên máy trước) và lập thử một lá số; so với
+  `?nhap=form`. Hai link này không tính vào số đo.
+- [ ] Sau khoảng 2 tuần xem `/quan-tri/tang-truong`, khung "Nhập ngày sinh trên điện thoại". Đủ 300 người mỗi nhóm thì khung tự ghi bên nào
+  hơn; nhắn em để chốt một bản.
+
 ### 0x. PUSH-2 — app cài kẹt bản cũ + thông báo có ảnh, âm thanh (03/12/2026, `docs/NHAC-VIEC-VA-WEB-PUSH.md` mục 2d)
 
 - [ ] Sau deploy, **trên máy đang cài app**: mở app một lần, để ở nền > 10 phút rồi mở lại → app tự tải bản mới (từ nay mọi bản sau

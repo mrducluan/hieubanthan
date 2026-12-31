@@ -12,7 +12,8 @@ import { postJson } from "@/lib/goi-api";
 import { nhanUtc, type KetQuaMuiGio } from "@/lib/mui-gio";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { coTrangNuoc } from "@/lib/nuoc-co-trang";
-import { ghi, layMaMoi, quenMaMoi } from "@/lib/do-luong";
+import { ghi } from "@/lib/do-luong";
+import { baoHoSoMoi } from "@/lib/ho-so-moi";
 import { ghiDongY, thuHoiDongY, useDongYDuLieu } from "@/lib/dong-y-du-lieu";
 import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
@@ -23,6 +24,8 @@ import { MUI_GIO_KHOA } from "@/lib/chu/giao-dien";
 
 interface Props {
   macDinh?: HoSo | null;
+  /** NHAP-BUOC: câu đã trả lời ở bản nhập từng câu, điền sẵn (chưa phải hồ sơ đã lưu). Ngày/tháng/năm đúng như người dùng nhập. */
+  dien?: Partial<HoSo>;
   nutGui?: string;
   /** Mảng cần thêm: "day_du" = giờ sinh + giới tính + nơi sinh (Tử vi, Bát tự) · "gioi_tinh" (Phong thuỷ). */
   can?: "day_du" | "gioi_tinh";
@@ -87,7 +90,7 @@ function duNguoiLonNhap(lich: "duong" | "am", nam: number, thang: number, ngay: 
   return thang >= 12 ? duNguoiLon(nam + 1, 1, ngay) : duNguoiLon(nam, thang + 1, ngay);
 }
 
-export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
+export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
   const c = useChuChung();
   const { c: g, en } = useChuGiaoDien();
   const dd = useDuong();
@@ -96,24 +99,24 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
   const dongY = useDongYDuLieu();
   const coDongY = Boolean(dongY);
   const nhapAm = macDinh?.lich_nhap === "am" && macDinh.am;
-  const [ten, setTen] = useState(macDinh?.ho_ten ?? "");
-  const [lich, setLich] = useState<"duong" | "am">(nhapAm ? "am" : "duong");
-  const [ngay, setNgay] = useState(macDinh ? String(nhapAm ? macDinh.am!.ngay : macDinh.ngay) : "");
-  const [thang, setThang] = useState(macDinh ? String(nhapAm ? macDinh.am!.thang : macDinh.thang) : "");
-  const [nam, setNam] = useState(macDinh ? String(nhapAm ? macDinh.am!.nam : macDinh.nam) : "");
+  const [ten, setTen] = useState(macDinh?.ho_ten ?? dien?.ho_ten ?? "");
+  const [lich, setLich] = useState<"duong" | "am">(nhapAm ? "am" : dien?.lich_nhap ?? "duong");
+  const [ngay, setNgay] = useState(macDinh ? String(nhapAm ? macDinh.am!.ngay : macDinh.ngay) : String(dien?.ngay ?? ""));
+  const [thang, setThang] = useState(macDinh ? String(nhapAm ? macDinh.am!.thang : macDinh.thang) : String(dien?.thang ?? ""));
+  const [nam, setNam] = useState(macDinh ? String(nhapAm ? macDinh.am!.nam : macDinh.nam) : String(dien?.nam ?? ""));
   const [nhuan, setNhuan] = useState(Boolean(nhapAm && macDinh.am!.nhuan));
   const [lichAm, setLichAm] = useState<"viet" | "trung">(macDinh?.lich_am === "trung" ? "trung" : "viet");
   const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac));
   const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? "");
   // "Không biết giờ": giờ lưu là giờ đại diện 12:00 — ô giờ để trống, người dùng nhập khi đã biết.
-  const [gio, setGio] = useState(macDinh?.do_tin_gio === "unknown" ? "" : macDinh?.gio ?? "");
-  const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? "exact");
-  const [gioiTinh, setGioiTinh] = useState<string>(macDinh?.gioi_tinh ?? "");
-  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? "");   // bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố
+  const [gio, setGio] = useState((macDinh?.do_tin_gio ?? dien?.do_tin_gio) === "unknown" ? "" : macDinh?.gio ?? dien?.gio ?? "");
+  const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? dien?.do_tin_gio ?? "exact");
+  const [gioiTinh, setGioiTinh] = useState<string>(macDinh?.gioi_tinh ?? dien?.gioi_tinh ?? "");
+  const [noiSinh, setNoiSinh] = useState<string>(macDinh?.noi_sinh ?? dien?.noi_sinh ?? "");   // bản Anh: phần lớn người đọc sinh ngoài Việt Nam → mở sẵn ô gõ thành phố
   const [gioMuaHe, setGioMuaHe] = useState(Boolean(macDinh?.gio_mua_he));
   const [utcNoiSinh, setUtcNoiSinh] = useState(typeof macDinh?.utc_noi_sinh === "number" ? String(macDinh.utc_noi_sinh) : "");
   // QTE-2 giai đoạn 0: nước + thành phố nơi sinh (mã thành phố "us-san_jose" hoặc mã vùng IANA khi chọn "Khác").
-  const [muiGio, setMuiGio] = useState<string>(macDinh?.mui_gio ?? "");
+  const [muiGio, setMuiGio] = useState<string>(macDinh?.mui_gio ?? dien?.mui_gio ?? "");
   // NS-QT: nơi đã chọn (engine trả kèm mã nước + cờ giờ mặt trời / Nam bán cầu); mã IANA tay → null.
   const [noiChon, setNoiChon] = useState<NoiSinh | null>(null);
   const nuoc = noiChon && !noiChon.tinh ? noiChon.nuoc.toLowerCase() : "";
@@ -238,12 +241,7 @@ export function NhapHoSo({ macDinh, nutGui, can, onXong, className }: Props) {
       ...(duNguoiLon(dg.nam, dg.thang, dg.ngay) ? hoanCanhHopLe(tinhTrang, conCai, congViec, tuoiTron(dg.nam, dg.thang, dg.ngay)) : {}),
       ...(macDinh?.tao_luc ? { tao_luc: macDinh.tao_luc } : {}),
     });
-    if (!macDinh) {
-      // reading_started ghi khi kết quả hiện ra ở từng mảng (lib/do-luong batDauDoc), không ghi ở đây.
-      ghi("profile_created", { kind: "may", nuoc_ngoai: nuocNgoai });
-      const ma = layMaMoi();
-      if (ma) { ghi("referral_signup", { ma_moi: ma }); quenMaMoi(); }
-    }
+    if (!macDinh) baoHoSoMoi(nuocNgoai);
     onXong(h);
   }
 

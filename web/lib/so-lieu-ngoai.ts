@@ -11,6 +11,7 @@ import { unstable_cache } from "next/cache";
 import { chonMuc, demChiMuc, duongCua, gomBlog, phanLoaiChiMuc, type BaoCaoBlog, type ChiMuc, type KetQuaKiemUrl, type MucGsc } from "@/lib/gsc-blog";
 import type { DongKiemChung } from "@/lib/kiem-chung";
 import type { SoPheuThe } from "@/lib/pheu-the";
+import type { SoNhom } from "@/lib/thu-nghiem-nhap";
 
 export class ChuaKetNoi extends Error {}
 
@@ -250,6 +251,9 @@ export interface BaoCaoPosthog {
     bienThe: { su_kien: string; bien_the: string; luot: number }[];
     doan: { dung: number; sai: number };
   } | null;
+  /** NHAP-BUOC: hai cách nhập ngày giờ sinh trên điện thoại (Tử vi, Bát tự) — số trình duyệt theo nhóm + theo câu đã trả lời.
+   *  Lượt soát tay (`?nhap=`) mang mã "_thu", không vào đây. null = truy vấn lỗi. */
+  nhapBuoc: { buoc: SoNhom; form: SoNhom; theoCau: { muc: string; nguoi: number }[] } | null;
   /** Phễu lời mời theo loại thẻ: số thô theo mã link (lib/pheu-the.ts tinhPheuThe nối các bước). null = truy vấn lỗi. */
   pheuThe: SoPheuThe | null;
   /** CTA-2: khối thẻ cuối trang — theo khối (thấy / bấm thẻ thật / bấm thẻ bù) + theo thẻ bù (đường dẫn). null = lỗi. */
@@ -380,6 +384,18 @@ async function baoCaoPosthogTho(): Promise<BaoCaoPosthog> {
       doan: { dung: Number(dd[0]?.[0] ?? 0), sai: Number(dd[0]?.[1] ?? 0) },
     };
   }).catch(() => null);
+  const nhapBuoc = await Promise.all([
+    hogql<[string, number, number, number]>(
+      `SELECT toString(properties.bien_the) AS b, countDistinctIf(distinct_id, properties.kind = 'nhap_mo'),
+         countDistinctIf(distinct_id, properties.kind = 'nhap_bat_dau'), countDistinctIf(distinct_id, properties.kind = 'moi_lap_gui')
+       FROM events WHERE ${CT} AND event = 'chart_interacted' AND b IN ('nhap_buoc', 'nhap_form') GROUP BY b LIMIT 2`),
+    hogql<[string, number]>(
+      `SELECT toString(properties.muc) AS m, count(DISTINCT distinct_id) FROM events
+       WHERE ${CT} AND event = 'chart_interacted' AND properties.kind = 'nhap_buoc_xong' AND properties.bien_the = 'nhap_buoc' GROUP BY m LIMIT 10`),
+  ]).then(([nh, cau]) => {
+    const lay = (b: string): SoNhom => { const d = nh.find((x) => x[0] === b); return { mo: Number(d?.[1] ?? 0), bat_dau: Number(d?.[2] ?? 0), xong: Number(d?.[3] ?? 0) }; };
+    return { buoc: lay("nhap_buoc"), form: lay("nhap_form"), theoCau: cau.map(([muc, n]) => ({ muc, nguoi: Number(n) })) };
+  }).catch(() => null);
   // Phễu lời mời theo loại thẻ — nối bằng đúng mã link (ma_moi). Chỉ mã + con số đếm.
   const chuoi = (x: unknown) => (x === null || x === undefined ? "" : String(x));
   const loiDi = await Promise.all([
@@ -425,7 +441,7 @@ async function baoCaoPosthogTho(): Promise<BaoCaoPosthog> {
     moiBan: mb.map(([k, cm, n]) => ({ kind: chuoi(k), co_ma: chuoi(cm), nguoi: Number(n) })),
   })).catch(() => null);
   return {
-    yDinh, kiemChung, cta, pheuThe, loiDi, meta,
+    yDinh, kiemChung, cta, nhapBuoc, pheuThe, loiDi, meta,
     pheu: PHEU.map(([e, ten]) => ({ su_kien: e, ten, luot: theo.get(e)?.luot ?? 0, nguoi: nguoi(e) })),
     quayLai: ql[0] ? { truoc: Number(ql[0][0]), tro_lai: Number(ql[0][1]) } : null,
     gate: {
