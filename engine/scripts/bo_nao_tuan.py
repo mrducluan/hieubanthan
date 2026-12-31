@@ -4,7 +4,7 @@
     cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py hang-doi <tệp số.json>
     cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py loi ds.bt.van_han [--toi-da 12]
     cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py tan-suat ds.bt.su_nghiep.tai_sinh_quan.manh
-    cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py kiem-ke [--ghi]
+    cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py kiem-ke [--mang battu|tuvi] [--ghi]
 
 `hang-doi`: tệp JSON {"nhom": [...dòng của bn_phieu_theo_nhom...], "hoi": [...loại câu hỏi không phủ...]} → hàng đợi ≤ 5
 mục bằng ĐÚNG luật của engine (luangiai/bo_nao.py — một nguồn với khung "Hàng đợi tuần này" ở /quan-tri/hoc), kèm tệp
@@ -90,35 +90,53 @@ def _hop_cua(x, ra: list) -> None:
             _hop_cua(v, ra)
 
 
-CHUONG_BO = ("ds.bt.loi_khuyen.", "ds.bt.nam_nay.", "ds.bt.van_han.")   # chép hộp chương khác / đổi theo NĂM XEM, không phải nét lá số
-CHUONG_KHOA = ("su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "quan_he", "ngu_hanh", "suc_khoe")
+# Mỗi mảng: sổ nợ, tiền tố mã của chương KHÔNG xét (chép hộp chương khác / đổi theo NĂM XEM, không phải nét lá số),
+# chương mảng đời phải còn hộp lưu ý khi ra "cần lưu ý", và cách dựng một báo cáo từ lá số ngẫu nhiên thứ i.
+MANG_KIEM_KE = {
+    "battu": {"tep": "hop_dai_tra.json", "bo": ("ds.bt.loi_khuyen.", "ds.bt.nam_nay.", "ds.bt.van_han."),
+              "chuong": ("su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "quan_he", "ngu_hanh", "suc_khoe")},
+    "tuvi": {"tep": "hop_dai_tra_tuvi.json", "bo": ("ds.loi_khuyen.", "ds.nam_nay.", "ds.van_han."),
+             "chuong": ("su_nghiep", "tien_bac", "tinh_cam", "gia_dinh", "quan_he", "nha_cua", "suc_khoe", "duong_bay")},
+}
+CHUONG_BO = MANG_KIEM_KE["battu"]["bo"]
+CHUONG_KHOA = MANG_KIEM_KE["battu"]["chuong"]
 SO_LA_KIEM_KE = 2000      # 1.000 lá mỗi giới: sai số chuẩn quanh ngưỡng ~1,4 điểm % (300 lá thì sổ đổi theo hạt giống — soát #614)
+NGAY_XEM_KIEM_KE = dt.date(2026, 12, 31)
 
 
-def kiem_ke(so_la: int = SO_LA_KIEM_KE, hat: int = 7) -> dict:
-    """Một lượt qua `so_la` lá ngẫu nhiên (hạt giống cố định) → hai sổ:
+def _bao_cao_ngau_nhien(mang: str, rd, i: int) -> tuple[str, dict]:
+    """Báo cáo đời sống của lá số ngẫu nhiên thứ `i` (xen kẽ nữ / nam). Thứ tự rút số GIỮ NGUYÊN — đổi là đổi cả sổ nợ."""
+    from app.luangiai import toan_bo  # noqa: PLC0415
+    gt = "nam" if i % 2 else "nu"
+    if mang == "battu":
+        lich = dt.datetime(rd.randint(1965, 2005), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 30)
+        return gt, toan_bo.battu({"lich": lich, "gioi_tinh": gt, "gio_ty": "da_ty", "tinh_trang": None}, ngay_xem=NGAY_XEM_KIEM_KE)
+    ngay = dt.date(rd.randint(1965, 2005), rd.randint(1, 12), rd.randint(1, 28))
+    return gt, toan_bo.tuvi({"ngay": ngay, "ti": rd.randint(0, 11), "gioi_tinh": gt, "tinh_trang": None}, ngay_xem=NGAY_XEM_KIEM_KE)
+
+
+def kiem_ke(so_la: int = SO_LA_KIEM_KE, hat: int = 7, mang: str = "battu") -> dict:
+    """Một lượt qua `so_la` lá ngẫu nhiên (hạt giống cố định) của một mảng (`battu` | `tuvi`) → hai sổ:
     `hop`: hộp cụ thể vượt ngưỡng (tỉ lệ tính riêng nam / nữ, lấy bên cao — hộp của một giới không bị chia đôi);
     `chuong_thieu`: số lá mà chương mảng đời ra "cần lưu ý" nhưng không còn hộp lưu ý nào (bài học soát #613)."""
     import collections  # noqa: PLC0415
     import random  # noqa: PLC0415
     import re  # noqa: PLC0415
-    from app.luangiai import toan_bo  # noqa: PLC0415
+    cau = MANG_KIEM_KE[mang]
     rd = random.Random(hat)
     dem = {"nam": collections.Counter(), "nu": collections.Counter()}
     n = collections.Counter()
     thieu: collections.Counter = collections.Counter()
     for i in range(so_la):
-        lich = dt.datetime(rd.randint(1965, 2005), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 30)
-        gt = "nam" if i % 2 else "nu"
-        bc = toan_bo.battu({"lich": lich, "gioi_tinh": gt, "gio_ty": "da_ty", "tinh_trang": None}, ngay_xem=dt.date(2026, 12, 31))
+        gt, bc = _bao_cao_ngau_nhien(mang, rd, i)
         ra: list = []
         _hop_cua(bc, ra)
         n[gt] += 1
         for ma in {re.sub(r"\d{4}", "N", h["ma_mau"]) for h in ra
-                   if h.get("loai") in LOAI_CU_THE and not h["ma_mau"].startswith(CHUONG_BO)}:
+                   if h.get("loai") in LOAI_CU_THE and not h["ma_mau"].startswith(cau["bo"])}:
             dem[gt][ma] += 1
         for ch in bc.get("chuong", []):
-            if ch.get("ma") in CHUONG_KHOA and ch.get("muc") == "can_chu_dong" and not any(
+            if ch.get("ma") in cau["chuong"] and ch.get("muc") == "can_chu_dong" and not any(
                     h.get("loai") == "luu_y" or (h.get("loai") == "cot_loi" and h.get("huong_xu_ly")) for h in ch.get("hop", [])):
                 thieu[ch["ma"]] += 1
     hop = {}
@@ -126,12 +144,19 @@ def kiem_ke(so_la: int = SO_LA_KIEM_KE, hat: int = 7) -> dict:
         r = max(dem["nam"][ma] / max(n["nam"], 1), dem["nu"][ma] / max(n["nu"], 1))
         if r > NGUONG_DAI_TRA:
             hop[ma] = round(r, 3)
-    return {"so_la": so_la, "nguong": NGUONG_DAI_TRA, "hop": dict(sorted(hop.items(), key=lambda kv: (-kv[1], kv[0]))),
-            "chuong_thieu": dict(sorted(thieu.items()))}
+    return {"mang": mang, "so_la": so_la, "nguong": NGUONG_DAI_TRA,
+            "hop": dict(sorted(hop.items(), key=lambda kv: (-kv[1], kv[0]))), "chuong_thieu": dict(sorted(thieu.items()))}
 
 
-def doc_so_no() -> dict:
-    return json.loads(SO_NO.read_text(encoding="utf-8")) if SO_NO.exists() else {"hop": {}, "chuong_thieu": {}}
+def doc_so_no(mang: str | None = "battu") -> dict:
+    """Sổ nợ của một mảng; `mang=None` → gộp `hop` của mọi mảng (cho hàng đợi)."""
+    if mang is None:
+        hop: dict = {}
+        for m in MANG_KIEM_KE:
+            hop.update(doc_so_no(m).get("hop", {}))
+        return {"hop": hop, "chuong_thieu": {}}
+    tep = SO_NO.parent / MANG_KIEM_KE[mang]["tep"]
+    return json.loads(tep.read_text(encoding="utf-8")) if tep.exists() else {"hop": {}, "chuong_thieu": {}}
 
 
 def lap_cho_trong(da_co: list[dict], nhom: list[dict]) -> list[dict]:
@@ -146,12 +171,13 @@ def lap_cho_trong(da_co: list[dict], nhom: list[dict]) -> list[dict]:
     def _kd(ma: str) -> int:
         """Số người không đồng ý của chính mã; nhóm phiếu dưới sàn không được trả về → lấy nhóm CHA gần nhất làm tín hiệu phụ."""
         doan = ma.split(".")
-        for k in range(len(doan), 2, -1):
-            if ".".join(doan[:k]) in kd_nhom:
-                return kd_nhom[".".join(doan[:k])]
+        for k in range(len(doan), 1, -1):          # Tử vi: chương là nhóm 2 đoạn (ds.tinh_cam); Bát tự: 3 đoạn (ds.bt.tinh_cam)
+            ten = ".".join(doan[:k])
+            if ten in kd_nhom and not bo_nao._la_ca_mang(ten):
+                return kd_nhom[ten]
         return 0
-    kd = {ma: _kd(ma) for ma in doc_so_no().get("hop", {})}
-    ung = [(ma, r) for ma, r in doc_so_no().get("hop", {}).items() if ma not in co]
+    kd = {ma: _kd(ma) for ma in doc_so_no(None).get("hop", {})}
+    ung = [(ma, r) for ma, r in doc_so_no(None).get("hop", {}).items() if ma not in co]
     ung.sort(key=lambda mr: (-kd.get(mr[0], 0), -mr[1], mr[0]))
     return [{"loai": "hop_dai_tra", "khoa": ma, "tan_suat": r, "khong_dong": kd.get(ma, 0), "tep_kb": tep_kb("doi_song", ma),
              "ly_do": f"hộp cụ thể phát cho {round(r * 100)} % lá số (ngưỡng {round(NGUONG_DAI_TRA * 100)} %)"}
@@ -250,13 +276,14 @@ def main(argv: list[str] | None = None) -> int:
     a = con.add_parser("hang-doi"); a.add_argument("tep", type=Path)
     b = con.add_parser("loi"); b.add_argument("nhom"); b.add_argument("--toi-da", type=int, default=12)
     c = con.add_parser("tan-suat"); c.add_argument("ma"); c.add_argument("--so-la", type=int, default=300)
-    d = con.add_parser("kiem-ke"); d.add_argument("--ghi", action="store_true")
+    d = con.add_parser("kiem-ke"); d.add_argument("--ghi", action="store_true"); d.add_argument("--mang", choices=sorted(MANG_KIEM_KE), default="battu")
     tham = p.parse_args(argv)
     if tham.lenh == "kiem-ke":
-        kq = kiem_ke()
+        kq = kiem_ke(mang=tham.mang)
         if tham.ghi:
-            SO_NO.parent.mkdir(parents=True, exist_ok=True)
-            SO_NO.write_text(json.dumps({"_ghi_chu": "BN-3b: hộp Bát tự cụ thể phát cho > 25 % lá số. Chỉ được giảm — "
+            tep_no = SO_NO.parent / MANG_KIEM_KE[tham.mang]["tep"]
+            tep_no.parent.mkdir(parents=True, exist_ok=True)
+            tep_no.write_text(json.dumps({"_ghi_chu": "BN-3b: hộp cụ thể phát cho > 25 % lá số. Chỉ được giảm — "
                                          "sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --ghi sau khi siết điều kiện.", **kq},
                                         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps(kq, ensure_ascii=False, indent=1))

@@ -1,5 +1,6 @@
 {
- "_ghi_chu": "BN-3b: hộp Bát tự cụ thể phát cho > 25 % lá số. Chỉ được giảm — sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --ghi sau khi siết điều kiện.",
+ "_ghi_chu": "BN-3b: hộp cụ thể phát cho > 25 % lá số. Chỉ được giảm — sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --ghi sau khi siết điều kiện.",
+ "mang": "battu",
  "so_la": 2000,
  "nguong": 0.25,
  "hop": {

@@ -88,13 +88,14 @@ Phiên chạy được cả trên máy người vận hành lẫn trên phiên �
    `thanso-tu-cai-thien` — viết câu giữ kín MỚI trước (tự soạn theo loại, không chép câu thật của người dùng), đo trước,
    sửa luật / bổ sung KB, đo sau, không lùi.
 5b. **Với mục `hop_dai_tra`** (BN-3b — hộp cụ thể phát cho > 25 % lá số; lấy từ sổ nợ
-   `engine/fixtures/bo_nao/hop_dai_tra.json` khi phiếu chưa đủ 5 mục, KHÔNG cần phiếu):
+   `engine/fixtures/bo_nao/hop_dai_tra.json` (Bát tự) và `hop_dai_tra_tuvi.json` (Tử vi) khi phiếu chưa đủ 5 mục,
+   KHÔNG cần phiếu):
    1. Đọc điều kiện sinh hộp trong RULES và lời hộp (`loi <mã>`). Hỏi: điều kiện này có đúng ý sách không, hay chỉ là
       "có mặt" (nhị phân, ai cũng có)? Hộp điểm mạnh có rơi vào nhóm mà sách coi là gánh nặng không (`tan-suat <mã>`)?
    2. Chỉ siết khi có lý do theo sách hoặc theo số đo (vd ngưỡng "đậm" thay "có mặt"); mục tiêu 10–20 % người nhận.
       **Chỉ ẩn / hiện hộp — điểm, mức chương, mã kiểm chứng, lời KB không đổi** (so điểm + mức 1.000 lá trước / sau phải
       trùng). Chương ra "cần lưu ý" phải còn ít nhất một hộp lưu ý; điểm cộng / trừ phải còn dòng căn cứ (bài học #613).
-   3. Xong thì `kiem-ke --ghi` (sổ nợ giảm), sinh lại golden có chủ đích, test tần suất cho hộp vừa siết.
+   3. Xong thì `kiem-ke --mang <battu|tuvi> --ghi` (sổ nợ giảm; Tử vi cần `npm ci` trong `engine/ziwei`), sinh lại golden có chủ đích, test tần suất cho hộp vừa siết.
    4. Mỗi tuần tối đa HAI hộp loại này; hộp nào không tìm ra lý do siết thì ghi "giữ, vì …" vào bản tóm tắt.
 6. **PR + soát.** Nhánh `claude/bn-tuan-<yyyy-mm-dd>-<n>`. Mô tả PR ghi: nhóm mã, loại chẩn đoán, đổi gì — **không ghi
    số phiếu / số người**. Gọi `soat-pr <số PR>`; có dòng SAI thì sửa rồi soát lại. Merge theo bảng "Ai merge".

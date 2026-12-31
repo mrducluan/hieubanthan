@@ -1,0 +1,36 @@
+{
+ "_ghi_chu": "BN-3b: hộp cụ thể phát cho > 25 % lá số. Chỉ được giảm — sinh lại bằng scripts/bo_nao_tuan.py kiem-ke --ghi sau khi siết điều kiện.",
+ "mang": "tuvi",
+ "so_la": 2000,
+ "nguong": 0.25,
+ "hop": {
+  "ds.duong_bay.ky_xung_menh.ky.vap": 0.563,
+  "ds.duong_bay.khoa_vao_phu_mau.khoa.manh": 0.542,
+  "ds.tinh_cam.cat.co.manh": 0.455,
+  "ds.su_nghiep.cat.co.manh": 0.439,
+  "ds.tien_bac.cat+tai_bach.co.manh": 0.433,
+  "ds.suc_khoe.sat.co.vap": 0.417,
+  "ds.tien_bac.cat+dien_trach.co.manh": 0.411,
+  "ds.tinh_cam.sat.co.vap": 0.4,
+  "ds.quan_he.cat+no_boc.co.manh": 0.394,
+  "ds.tien_bac.sat+tai_bach.co.vap": 0.38,
+  "ds.su_nghiep.sat.co.vap": 0.37,
+  "ds.tinh_cam.tuan_triet.cham.vap": 0.326,
+  "ds.tong_quan.cat+menh.co.manh": 0.318,
+  "ds.tien_bac.tuan_triet+tai_bach.cham.vap": 0.305,
+  "ds.tien_bac.sat+dien_trach.co.vap": 0.302,
+  "ds.tong_quan.tuan_triet+menh.cham.vap": 0.3,
+  "ds.nha_cua.tuan_triet.cham.vap": 0.297,
+  "ds.quan_he.sat+no_boc.co.vap": 0.297,
+  "ds.tinh_cam.dao_hoa+phu_the.co.manh": 0.277,
+  "ds.su_nghiep.tuan_triet.cham.vap": 0.274,
+  "ds.tinh_cam.dao_hoa+menh.co.manh": 0.258,
+  "ds.tong_quan.sat+menh.co.vap": 0.258,
+  "ds.gia_dinh.cat+phu_mau.co.manh": 0.257,
+  "ds.quan_he.tuan_triet+no_boc.cham.vap": 0.256,
+  "ds.gia_dinh.tuan_triet+phu_mau.cham.vap": 0.252
+ },
+ "chuong_thieu": {
+  "tinh_cam": 1
+ }
+}
