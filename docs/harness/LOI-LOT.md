@@ -52,3 +52,5 @@ Người soát (skill `soat-pr`) gặp lỗi lẽ ra cửa phải bắt thì đ�
 2. Viết cửa theo **loại** lỗi (tính chất trên nhiều trang / mọi tệp), không chỉ ca vừa gặp.
 3. Đo cửa trên `main`; nợ cũ ghi tên vào sổ nợ của cửa (chỉ được giảm).
 4. Ghi dòng ở bảng trên, trỏ tới tệp cửa có thật trong repo.
+| 2026-12-31 | PR #613 (bản đầu): ẩn hộp mà giữ điểm → chương Tình cảm "cần lưu ý" không còn hộp lưu ý nào; điểm cộng mất dòng căn cứ | Không test nào nối MỨC chương với HỘP của chương; người soát độc lập bắt được | `test_chuong_can_luu_y_phai_con_hop_luu_y` cho 7 chương mảng Bát tự; **chưa tự động**: ba chương Bát tự dựng hộp theo thời điểm (cuoc_doi, nam_nay, hoc_tap) và mọi chương Tử vi; luật "mỗi điểm cộng / trừ phải có căn cứ" | `engine/tests/test_bn3b_hop_dai_tra.py` |
+| 2026-12-31 | Ba hộp Bát tự cụ thể phát cho 38–47 % lá số suốt nhiều tháng; chỉ lộ ra khi có người bấm "Chưa đúng" | Test phân bố chỉ khoá NHÃN MỨC chương (10–60 %), không khoá tần suất từng hộp | Sổ nợ hộp đại trà (`scripts/bo_nao_tuan.py kiem-ke`, chỉ được giảm); **chưa tự động**: Tử vi và các mảng khác | `engine/fixtures/bo_nao/hop_dai_tra.json`, `engine/tests/test_bn3b_hop_dai_tra.py` |
