@@ -3,6 +3,7 @@
 
     cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py hang-doi <tệp số.json>
     cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py loi ds.bt.van_han [--toi-da 12]
+    cd engine && PYTHONPATH=. .venv/bin/python scripts/bo_nao_tuan.py tan-suat ds.bt.su_nghiep.tai_sinh_quan.manh
 
 `hang-doi`: tệp JSON {"nhom": [...dòng của bn_phieu_theo_nhom...], "hoi": [...loại câu hỏi không phủ...]} → hàng đợi ≤ 5
 mục bằng ĐÚNG luật của engine (luangiai/bo_nao.py — một nguồn với khung "Hàng đợi tuần này" ở /quan-tri/hoc), kèm tệp
@@ -10,6 +11,10 @@ kho tri thức gợi ý. Tệp số chỉ chứa con số tổng; để NGOÀI r
 
 `loi`: hiện LỜI người đọc đã thấy dưới một nhóm mã — dựng lại báo cáo trên đầu vào CỐ ĐỊNH của golden mã kiểm chứng
 (tests/_ma_mau_dau_vao.py; không dữ liệu người dùng) rồi lọc hộp có mã thuộc nhóm. Dùng để đọc lại lời trước khi sửa KB.
+
+`tan-suat`: một mã hộp Bát tự xuất hiện ở bao nhiêu phần trăm lá số ngẫu nhiên (hạt giống cố định), chia theo sức
+tự thân. Hộp phát cho quá nhiều người là hộp chung chung — khi ấy lỗi nằm ở ĐIỀU KIỆN sinh hộp, sửa câu chữ không chữa
+được (bài học phiên thử 2026-12-31).
 
 Công cụ chỉ ĐỌC. Sửa lời vẫn theo skill kho tri thức, qua PR, người duyệt đọc (tầng HỌC: máy không tự sửa KB)."""
 from __future__ import annotations
@@ -122,13 +127,39 @@ def loi_cua_nhom(nhom: str, toi_da: int = 12) -> list[dict]:
     return [ra[m] for m in sorted(ra)][:toi_da]
 
 
+def tan_suat(ma: str, so_la: int = 300, hat: int = 7) -> dict:
+    """Tần suất một MÃ hộp Bát tự trên `so_la` lá số ngẫu nhiên (ngày giờ sinh 1965–2005, xen kẽ nam / nữ, hạt giống cố
+    định → chạy lại ra cùng số). → {so_la, co, ti_le, theo_than: {sức tự thân: [có hộp, tổng]}}."""
+    import random  # noqa: PLC0415
+    from app.calc import battu  # noqa: PLC0415
+    from app.luangiai import toan_bo  # noqa: PLC0415
+    if not ma.startswith("ds.bt."):
+        raise ValueError("tan-suat mới hỗ trợ mã Bát tự (ds.bt.…)")
+    rd = random.Random(hat)
+    co, theo = 0, {}
+    kim = json.dumps(ma)
+    for i in range(so_la):
+        lich = dt.datetime(rd.randint(1965, 2005), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), 30)
+        gt = "nam" if i % 2 else "nu"
+        than = battu.la_so(lich, gt)["than"]["ket_luan"]
+        bc = toan_bo.battu({"lich": lich, "gioi_tinh": gt, "gio_ty": "da_ty", "tinh_trang": None}, ngay_xem=dt.date(2026, 12, 31))
+        thay = kim in json.dumps(bc, ensure_ascii=False)
+        o = theo.setdefault(than, [0, 0])
+        o[0] += thay
+        o[1] += 1
+        co += thay
+    return {"ma": ma, "so_la": so_la, "co": co, "ti_le": round(co / so_la, 4) if so_la else 0.0, "theo_than": theo}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     con = p.add_subparsers(dest="lenh", required=True)
     a = con.add_parser("hang-doi"); a.add_argument("tep", type=Path)
     b = con.add_parser("loi"); b.add_argument("nhom"); b.add_argument("--toi-da", type=int, default=12)
+    c = con.add_parser("tan-suat"); c.add_argument("ma"); c.add_argument("--so-la", type=int, default=300)
     tham = p.parse_args(argv)
-    kq = hang_doi(tham.tep) if tham.lenh == "hang-doi" else loi_cua_nhom(tham.nhom, tham.toi_da)
+    kq = (hang_doi(tham.tep) if tham.lenh == "hang-doi" else loi_cua_nhom(tham.nhom, tham.toi_da) if tham.lenh == "loi"
+          else tan_suat(tham.ma, tham.so_la))
     json.dump(kq, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write("\n")
     return 0

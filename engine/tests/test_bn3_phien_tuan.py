@@ -52,3 +52,17 @@ def test_tep_kb_goi_y_theo_mang():
     kho = Path(__file__).resolve().parents[1] / "app" / "kb" / "data"
     for t in set(bt.KB_THEO_MANG.values()) | set(bt.KB_THEO_LOAI.values()):
         assert (kho / t).exists(), t
+
+
+def test_tan_suat_tat_dinh_va_dem_dung():
+    a = bt.tan_suat("ds.bt.su_nghiep.tai_sinh_quan.manh", so_la=40)
+    assert a == bt.tan_suat("ds.bt.su_nghiep.tai_sinh_quan.manh", so_la=40)          # hạt giống cố định
+    assert a["so_la"] == 40 and 0 <= a["co"] <= 40 and a["ti_le"] == round(a["co"] / 40, 4)
+    assert sum(v[1] for v in a["theo_than"].values()) == 40 and sum(v[0] for v in a["theo_than"].values()) == a["co"]
+    assert bt.tan_suat("ds.bt.khong_co_ma_nay", so_la=10)["co"] == 0
+    try:
+        bt.tan_suat("ds.su_nghiep.x")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("mảng chưa hỗ trợ phải báo rõ, không trả số 0 giả")

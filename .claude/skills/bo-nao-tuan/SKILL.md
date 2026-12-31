@@ -50,14 +50,21 @@ bấm "Chưa đúng" nhiều nhất, và chủ dự án chỉ cần đọc **m�
    Hàng đợi trống → sang bước 7, bản tóm tắt ghi "tuần này chưa nhóm nào đủ chắc".
 4. **Với mục `kb_viet_lai`** (một nhóm mã bị nhiều người bấm "Chưa đúng"):
    1. Xem lời người đọc đã thấy: `scripts/bo_nao_tuan.py loi <nhóm> --toi-da 12`.
-   2. Tìm nơi sinh ra lời (tệp `tep_kb` hàng đợi gợi ý + mã RULES của chương) và **chẩn đoán trước khi sửa**, xếp vào
+   2. **Đo tần suất trước khi đọc câu chữ** (Bát tự: `scripts/bo_nao_tuan.py tan-suat <mã hộp>`; mảng khác: đếm trên bộ
+      lá mẫu của mảng). Một hộp nói điều CỤ THỂ mà phát cho quá ~25 % lá số là hộp chung chung: lỗi ở ĐIỀU KIỆN sinh hộp
+      → loại (d), sửa câu chữ không chữa được. Xem thêm hộp rơi vào nhóm nào (vd theo sức tự thân) có đúng ý sách không.
+   3. Tìm nơi sinh ra lời (tệp `tep_kb` hàng đợi gợi ý + mã RULES của chương) và **chẩn đoán trước khi sửa**, xếp vào
       đúng một loại: (a) lời chung chung, ai đọc cũng như nhau; (b) lời nói quá chắc / quá nặng so với căn cứ; (c) lời
       đúng nhưng khó hiểu, thuật ngữ lộ ra ngoài "Vì sao nói vậy"; (d) lời ổn — vấn đề nằm ở LUẬT chọn hộp hay ở mức
       (không sửa lời; ghi "cần chủ dự án quyết"); (e) chưa đủ căn cứ để kết luận (ghi lại, không sửa).
-   3. Chỉ loại (a)–(c) mới sửa lời, theo skill kho tri thức của mảng (`huyenhoc-kb`, `thanso-kb`) và quy tắc NL-1,
+   4. Chỉ loại (a)–(c) mới sửa lời, theo skill kho tri thức của mảng (`huyenhoc-kb`, `thanso-kb`) và quy tắc NL-1,
       SX-C, SK-1, CY-1 trong CLAUDE.md. Giữ nguyên **mã kiểm chứng** (đổi mã = mất phiếu cũ). ≤ 100 câu một PR, không trộn
       sửa mã engine. Câu viết lại không được kém riêng hơn câu cũ (`scripts/do_rieng_bai.py`).
-   4. Golden đầu ra đổi → sinh lại có chủ đích, nói rõ trong PR.
+   5. Đổi một câu Việt kéo theo: bản dịch của câu ấy ở `kb/data/{en,ko,zh-hant,zh-hans}/` + khoá dịch
+      (`scripts/khoa_dich.py`, test `test_khoa_dich.py`) và golden đầu ra (sinh lại có chủ đích, nói rõ trong PR). Tính
+      đủ các việc này vào cỡ của mục trước khi nhận làm.
+   6. Hộp nói về một NĂM CHƯA TỚI: người đọc chưa kiểm được nên phiếu ở đó không nói lời đúng hay sai — không sửa lời
+      theo phiếu; ghi "cần chủ dự án quyết" (bỏ nút kiểm chứng ở năm chưa tới, hay hỏi câu khác).
 5. **Với mục `dinh_tuyen`** (loại câu hỏi kho chưa trả lời đầy đủ): làm theo skill `huyenhoc-tu-cai-thien` hoặc
    `thanso-tu-cai-thien` — viết câu giữ kín MỚI trước (tự soạn theo loại, không chép câu thật của người dùng), đo trước,
    sửa luật / bổ sung KB, đo sau, không lùi.
