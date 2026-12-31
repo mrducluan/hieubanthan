@@ -429,6 +429,8 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
             m.th("quan_an", L("bt_ds.cm.quan_an", "Quan gặp Ấn (quan ấn tương sinh)"))
         if co("Tài") and than != "yeu":    # BN-T1: thân yếu thì Tài, Quan là gánh nặng — không phải điểm mạnh
             m.th("tai_sinh_quan", L("bt_ds.cm.tai_sinh_quan", "Tài sinh Quan"))
+        elif co("Tài"):                    # điểm cộng bên dưới giữ như cũ → căn cứ vẫn phải có mặt
+            m.can_cu.append(L("bt_ds.cm.tai_sinh_quan", "Tài sinh Quan"))
         if co("Ấn") or co("Tài"):
             m.cong(1)
         if than != "yeu":
@@ -486,6 +488,7 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
     # tình cảm
     m = _Mang(pt)
     sao = "Tài" if g == "nam" else "Quan Sát"
+    an: list[tuple[str, str]] = []     # BN-T1: hộp lưu ý đã ẩn — lấy lại MỘT hộp nếu chương ra "cần lưu ý" mà không còn hộp lưu ý nào
     cu_sao = L(f"bt_ds.cm.sao_phoi_ngau.{g}", f"Sao phối ngẫu ({'nam: Tài' if g == 'nam' else 'nữ: Quan Sát'}): {cn(sao)}",
                nhom=cn(sao))
     if co(sao):
@@ -498,6 +501,7 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
             m.th(f"{g}.sao_vang", cu_sao)
         else:
             m.can_cu.append(cu_sao)
+            an.append((f"{g}.sao_vang", cu_sao))
     if g == "nu" and lo["Chính Quan"] and lo["Thất Sát"]:
         m.cong(-1)
         m.th("nu.quan_sat_lan", L("bt_ds.cm.quan_sat_lan", "Chính Quan và Thất Sát cùng lộ (quan sát hỗn tạp)"))
@@ -508,6 +512,7 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
             m.th("nam.tranh", cu_tranh)
         else:
             m.cong(-1, cu_tranh)
+            an.insert(0, ("nam.tranh", cu_tranh))      # hộp này mang điểm trừ → ưu tiên lấy lại trước
     qh, mo = _qh_ngay(pt)
     cu_qh = L("bt_ds.cm.chi_ngay", ("Chi ngày (cung phối ngẫu): " + "; ".join(mo)), ds="; ".join(mo)) if mo else None
     if "xung" in qh:
@@ -520,6 +525,9 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
         m.cong(1)
         m.th("chi_ngay_hop", cu_qh)
     ra["tinh_cam"] = m.ra(hai_cach=True, nguong=NGUONG_MANG["tinh_cam"])
+    if an and ra["tinh_cam"]["muc"] == "can_chu_dong" and not any(
+            (kb.tinh_huong("tinh_cam", th) or {}).get("loai") == "luu_y" for th, _ in ra["tinh_cam"]["tinh_huong"]):
+        ra["tinh_cam"]["tinh_huong"].append(an[0])
 
     # gia đình
     m = _Mang(pt)
