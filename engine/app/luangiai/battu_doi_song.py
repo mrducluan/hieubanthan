@@ -85,6 +85,10 @@ TIEN_TO = ("ds", "bt")
 NHOM = ("Tỷ Kiếp", "Ấn", "Thực Thương", "Tài", "Quan Sát")
 THU_TU_HANH = ("Mộc", "Hỏa", "Thổ", "Kim", "Thủy")
 NGUONG_DAM, NGUONG_VUA = 0.30, 0.12
+# BN-T1 (phiên tuần 2026-12-31): ba hộp từng phát cho 38–47 % lá số → câu cụ thể thành câu chung chung. Ngưỡng dưới đây
+# CHỈ quyết định hộp có hiện hay không; điểm và mức của chương vẫn tính như cũ.
+NGUONG_TRANH = 0.40       # hộp "nam.tranh": Tỷ Kiếp trùng trùng (đo 3 × 1.000 lá: 15–17 % nam; ngưỡng đậm 0,30 là 43–47 %)
+NGUONG_SAO_VANG = 0.06    # hộp "nam.sao_vang": sao vợ gần như vắng (13–19 % nam; "không rõ" < 0,12 là 29–37 %)
 NGUONG_THUAN, NGUONG_CHU_DONG = 2, -1
 # VH-1 (2026-10-21): ngưỡng riêng từng mảng (thuận ≥ a, cần lưu ý ≤ b) để mỗi nhãn có nghĩa — đo 300 lá, bảng ở
 # docs/LUAN-GIAI-DOI-SONG.md mục 8. Mảng không có ở đây dùng (NGUONG_THUAN, NGUONG_CHU_DONG).
@@ -423,7 +427,7 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
         m.hop_suc("Quan Sát")
         if co("Ấn"):
             m.th("quan_an", L("bt_ds.cm.quan_an", "Quan gặp Ấn (quan ấn tương sinh)"))
-        if co("Tài"):
+        if co("Tài") and than != "yeu":    # BN-T1: thân yếu thì Tài, Quan là gánh nặng — không phải điểm mạnh
             m.th("tai_sinh_quan", L("bt_ds.cm.tai_sinh_quan", "Tài sinh Quan"))
         if co("Ấn") or co("Tài"):
             m.cong(1)
@@ -490,13 +494,20 @@ def cham_mang(pt: dict, tuoi: int | None = None) -> dict[str, dict]:
         m.th(f"{g}.sao_nang" if lv[sao] == "dam" and than == "yeu" else f"{g}.sao_ro", cu_sao)
     else:
         m.cong(-1 if lv[sao] == "vang" else 0)
-        m.th(f"{g}.sao_vang", cu_sao)
+        if g == "nu" or pt["ty_le"][sao] < NGUONG_SAO_VANG:    # BN-T1: nam chỉ nhận hộp khi sao vợ gần như vắng
+            m.th(f"{g}.sao_vang", cu_sao)
+        else:
+            m.can_cu.append(cu_sao)
     if g == "nu" and lo["Chính Quan"] and lo["Thất Sát"]:
         m.cong(-1)
         m.th("nu.quan_sat_lan", L("bt_ds.cm.quan_sat_lan", "Chính Quan và Thất Sát cùng lộ (quan sát hỗn tạp)"))
     if g == "nam" and lv["Tỷ Kiếp"] == "dam":
-        m.cong(-1)
-        m.th("nam.tranh", L("bt_ds.cm.nam_tranh", f"{cn('Tỷ Kiếp')}: tranh Tài", nhom=cn("Tỷ Kiếp")))
+        cu_tranh = L("bt_ds.cm.nam_tranh", f"{cn('Tỷ Kiếp')}: tranh Tài", nhom=cn("Tỷ Kiếp"))
+        if pt["ty_le"]["Tỷ Kiếp"] >= NGUONG_TRANH:             # BN-T1: hộp chỉ khi Tỷ Kiếp trùng trùng
+            m.cong(-1)
+            m.th("nam.tranh", cu_tranh)
+        else:
+            m.cong(-1, cu_tranh)
     qh, mo = _qh_ngay(pt)
     cu_qh = L("bt_ds.cm.chi_ngay", ("Chi ngày (cung phối ngẫu): " + "; ".join(mo)), ds="; ".join(mo)) if mo else None
     if "xung" in qh:
