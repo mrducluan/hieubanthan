@@ -208,6 +208,8 @@ def goi_y(q: str, gioi_han: int = TOI_DA, ngon_ngu: str = "vi") -> list[dict]:
     if khoa.endswith(" city") and not any(bo_dau(x["ten"]) == khoa for x in ra):      # "Quebec City": kho ghi "Québec"
         khoa = khoa.removesuffix(" city")
         ra = tim(khoa, gioi_han, ngon_ngu)
+    if not vn and (not ra or q.casefold() != bo_dau(q)) and not _CHU_BAN_DIA.search(q) and (gan := dia_ly.doan(q)):
+        return [{**_vn(m, qua), "doan": True} for m, qua in gan][:gioi_han]      # NS-VN: gõ sai / quên bật bộ gõ → "ý bạn là…", không tự nhận
     for g in ra:
         i = _chi_muc()[1][int(g["ma"][len(TIEN_TO):])]
         trung = khoa in ((_ban_dia()["tp"].get(g["ma"][len(TIEN_TO):]) or ["", "", "", ""])[3].split("|") if _CHU_BAN_DIA.search(q) else [_chi_muc()[0][i][0]])

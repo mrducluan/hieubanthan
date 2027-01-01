@@ -16,7 +16,11 @@ Tầng CALC: dữ liệu tĩnh + tra cứu thuần.
 """
 from __future__ import annotations
 
+import json
+import re
 import unicodedata
+from functools import lru_cache
+from pathlib import Path
 
 NUOC_NGOAI = "nuoc_ngoai"
 
@@ -75,14 +79,24 @@ def tra(ma: str) -> dict | None:
 _TEN_KHAC: dict[str, str] = {
     "tp-ho-chi-minh": "Sài Gòn|SG|TP HCM|TPHCM|HCM|Hồ Chí Minh|Gia Định|Chợ Lớn|Thủ Đức|Củ Chi", "ha-noi": "HN|Hà Tây|Hà Đông|Sơn Tây",
     "thua-thien-hue": "Huế|TP Huế", "ba-ria-vung-tau": "Vũng Tàu|Bà Rịa|Côn Đảo", "khanh-hoa": "Nha Trang|Cam Ranh",
-    "lam-dong": "Đà Lạt|Bảo Lộc", "nghe-an": "Vinh|Cửa Lò", "dak-lak": "Buôn Ma Thuột|Ban Mê Thuột|Đắc Lắc", "dak-nong": "Gia Nghĩa|Đắc Nông",
+    "lam-dong": "Đà Lạt|Bảo Lộc", "nghe-an": "Vinh|Cửa Lò", "dak-lak": "Buôn Ma Thuột|Buôn Mê Thuột|Ban Mê Thuột|Đắc Lắc", "dak-nong": "Gia Nghĩa|Đắc Nông",
     "gia-lai": "Pleiku", "binh-dinh": "Quy Nhơn", "phu-yen": "Tuy Hoà", "quang-nam": "Hội An|Tam Kỳ", "da-nang": "ĐN",
     "quang-binh": "Đồng Hới", "quang-tri": "Đông Hà|Vĩnh Linh", "ninh-thuan": "Phan Rang", "binh-thuan": "Phan Thiết",
-    "dong-nai": "Biên Hoà|Long Khánh", "binh-duong": "Thủ Dầu Một|Sông Bé|Dĩ An", "binh-phuoc": "Đồng Xoài", "long-an": "Tân An",
+    "dong-nai": "Biên Hoà|Long Khánh", "binh-duong": "Thủ Dầu Một|Dĩ An", "binh-phuoc": "Đồng Xoài", "long-an": "Tân An",
     "tien-giang": "Mỹ Tho|Gò Công", "dong-thap": "Cao Lãnh|Sa Đéc", "an-giang": "Long Xuyên|Châu Đốc", "kien-giang": "Rạch Giá|Phú Quốc|Hà Tiên",
     "hau-giang": "Vị Thanh", "quang-ninh": "Hạ Long|Hòn Gai|Móng Cái|Cẩm Phả|Uông Bí", "phu-tho": "Việt Trì", "vinh-phuc": "Vĩnh Yên|Phúc Yên",
     "hung-yen": "Phố Hiến", "ha-nam": "Phủ Lý", "ninh-binh": "Tam Điệp", "dien-bien": "Điện Biên Phủ", "lao-cai": "Sa Pa",
     "thanh-hoa": "Sầm Sơn|Bỉm Sơn", "hai-duong": "Chí Linh", "hai-phong": "HP|Đồ Sơn",
+}
+# NS-VN: tên tỉnh ghi trên giấy khai sinh 1976–1997, nay đã tách → các tỉnh bây giờ. Không tự nhận hộ: người dùng chọn một tỉnh.
+_TINH_CU: dict[str, tuple[str, ...]] = {
+    "Hà Nam Ninh": ("nam-dinh", "ninh-binh", "ha-nam"), "Nam Hà": ("nam-dinh", "ha-nam"), "Hà Sơn Bình": ("ha-noi", "hoa-binh"),
+    "Vĩnh Phú": ("phu-tho", "vinh-phuc"), "Hà Bắc": ("bac-giang", "bac-ninh"), "Hải Hưng": ("hai-duong", "hung-yen"),
+    "Bắc Thái": ("thai-nguyen", "bac-kan"), "Hà Tuyên": ("ha-giang", "tuyen-quang"), "Hoàng Liên Sơn": ("lao-cai", "yen-bai"),
+    "Cao Lạng": ("cao-bang", "lang-son"), "Nghệ Tĩnh": ("nghe-an", "ha-tinh"), "Bình Trị Thiên": ("quang-binh", "quang-tri", "thua-thien-hue"),
+    "Quảng Nam – Đà Nẵng": ("quang-nam", "da-nang"), "Nghĩa Bình": ("quang-ngai", "binh-dinh"), "Phú Khánh": ("phu-yen", "khanh-hoa"),
+    "Thuận Hải": ("ninh-thuan", "binh-thuan"), "Gia Lai – Kon Tum": ("gia-lai", "kon-tum"), "Sông Bé": ("binh-duong", "binh-phuoc"),
+    "Cửu Long": ("vinh-long", "tra-vinh"), "Minh Hải": ("ca-mau", "bac-lieu"),
 }
 # Tên bằng chữ Hàn / Hán của nơi hay gặp (người Hàn, Hoa sinh ở Việt Nam).
 _TEN_BAN_DIA: dict[str, tuple[str, str, str]] = {
@@ -115,31 +129,128 @@ def hien(ma: str, ngon_ngu: str = "vi", ten: str | None = None, qua: str | None 
     qua = None if ngon_ngu in _COT or (qua or "").isupper() else qua if ngon_ngu == "vi" or not qua else _khong_dau(qua)
     ten = rieng[_COT[ngon_ngu]] if rieng and ngon_ngu in _COT else ten or t["ten"]
     return {"ma": ma, "ten": ten, "nuoc": "VN", "tinh": True, "vung": t["vung"], "phu": ", ".join(x for x in (qua, nuoc) if x),
-            "vi_do": None, "kinh_do": t["kinh_do"], "zone": "Asia/Ho_Chi_Minh"}
+            "vi_do": None, "kinh_do": t["kinh_do"], "zone": "Asia/Ho_Chi_Minh", **({"qua": qua} if qua else {})}
+
+
+@lru_cache(maxsize=1)
+def huyen() -> dict[str, list[str]]:
+    """Quận / huyện / thị xã theo mã tỉnh (danh mục trước 07/2025) — chỉ để tìm tỉnh."""
+    return json.loads((Path(__file__).with_name("data") / "huyen_vn.json").read_text(encoding="utf-8"))["huyen"]
+
+
+@lru_cache(maxsize=1)
+def _chi_muc() -> list[tuple[str, str, str | None, str, frozenset[str]]]:
+    """[(mã tỉnh, tên chuẩn hoá, tên hiện ở dòng phụ, loại, từ của tên tỉnh + tên quen gọi)] — loại: tinh · khac · cu · huyen."""
+    ra = []
+    for ma, t in _BANG.items():
+        tu_tinh = frozenset([*_chuan(t["ten"]).split(), *_chuan(_TEN_KHAC.get(ma, "").replace("|", " ")).split()])
+        ten = [(t["ten"], None, "tinh"), *((x, x, "khac") for x in _TEN_KHAC.get(ma, "").split("|") if x),
+               *((x, f"{x} (tỉnh cũ)", "cu") for x, ds in _TINH_CU.items() if ma in ds), *((x, x, "huyen") for x in huyen()[ma])]
+        for goc, qua, loai in ten:
+            c = _chuan(goc).removeprefix("tp ")
+            ra.append((ma, c, qua, loai, tu_tinh))
+    return ra
+
+
+_DAU_HANH_CHINH = ("thanh pho ", "tp ", "tinh ", "thi xa ", "tx ", "huyen ", "quan ", "h ", "q ")
+_CUOI_THUA = (" viet nam", " vietnam", " city", " province")      # "Ho Chi Minh City", "Hà Nội, Việt Nam"
+
+
+def _gon(q: str) -> str:
+    q = re.sub(r"^q(?:uan)? ?(\d+)\b", r"quan \1", _chuan(q))
+    if not q.startswith("quan ") or not q[5:6].isdigit():
+        for thua in _DAU_HANH_CHINH:
+            if len(q) > len(thua) and q.startswith(thua):
+                q = q.removeprefix(thua)
+                break
+    for thua in _CUOI_THUA:
+        q = q.removesuffix(thua).rstrip(" ,") or q
+    return q
+
+
+def _hang(q: str, c: str, loai: str, tinh: frozenset[str]) -> int | None:
+    lien, qlien = c.replace(" ", ""), q.replace(" ", "")
+    if c == q or lien == qlien:
+        return 1 if loai == "cu" else 0
+    if len(qlien) < 2:
+        return 1 if loai == "tinh" and c.startswith(q) else None      # mới gõ một chữ: chỉ tên tỉnh
+    if loai == "cu":
+        return 4 if c.startswith(q) else None      # tên tỉnh cũ chỉ lên đầu khi đã gõ đủ
+    tu = c.split()
+    if loai == "huyen":
+        if c.startswith(q):
+            return 3
+        con = q[len(c):].split() if q.startswith(f"{c} ") else None      # "thái thụy thái bình"
+        if con:
+            return 0 if all(any(w.startswith(x) for w in tinh) for x in con) else None
+        return 4 if all(len(x) > 1 and any(w.startswith(x) for w in tu) for x in q.split()) else None      # "từ liêm" → Bắc Từ Liêm
+    if c.startswith(q) or (len(q) <= 4 and " " not in q and "".join(w[0] for w in tu) == q):      # viết tắt: "qn", "bmt", "brvt"
+        return 1
+    return 2 if all(any(w.startswith(x) for w in tu) for x in q.split()) else None
 
 
 def tim(q: str) -> list[tuple[int, str, str | None]]:
-    """[(hạng, mã tỉnh, tên khác đã khớp)] — 0 trùng hẳn, 1 bắt đầu bằng chữ gõ, 2 mọi từ gõ là đầu từ của tên. Thứ tự bảng giữ trong cùng hạng."""
-    goc = q.strip()
-    q = _chuan(goc)
-    for thua in ("thanh pho ", "tp ", "tinh "):
-        q = q.removeprefix(thua) or q
-    for thua in (" viet nam", " vietnam", " city", " province"):      # "Ho Chi Minh City", "Hà Nội, Việt Nam"
-        q = q.removesuffix(thua).rstrip(" ,") or q
-    ra: list[tuple[int, str, str | None]] = []
-    for ma, t in _BANG.items():
-        tot: tuple[int, str | None] | None = None
-        for i, ten in enumerate([t["ten"], *_TEN_KHAC.get(ma, "").split("|")]):
-            c = _chuan(ten).removeprefix("tp ")
-            if not c:
-                continue
-            hang = 0 if c == q or c.replace(" ", "") == q.replace(" ", "") else 1 if c.startswith(q) else \
-                2 if all(any(w.startswith(x) for w in c.split()) for x in q.split()) else None
-            if q and hang is not None and (tot is None or hang < tot[0]):
-                tot = (hang, ten if i else None)
-        for ten in _TEN_BAN_DIA.get(ma, ()):
+    """[(hạng, mã tỉnh, tên khác đã khớp)], mỗi tỉnh một dòng. Hạng: 0 trùng hẳn (tỉnh, thành phố quen gọi, quận / huyện) · 1 bắt đầu bằng chữ gõ,
+    viết tắt, hoặc tên tỉnh cũ đã tách · 2 mọi từ gõ là đầu từ của tên · 3 đầu tên quận / huyện · 4 từ giữa tên quận / huyện, đầu tên tỉnh cũ. Cùng hạng: tên
+    giống cả dấu lên trước, rồi nơi hay chọn, rồi thứ tự bảng."""
+    goc = " ".join(q.split())
+    q = _gon(goc)
+    thu_tu = {m: i for i, m in enumerate(dict.fromkeys([*HAY_CHON, *_BANG]))}
+    tot: dict[str, tuple[tuple, int, str | None]] = {}
+    for i, (ma, c, qua, loai, tinh) in enumerate(_chi_muc() if q else []):
+        if (h := _hang(q, c, loai, tinh)) is not None:
+            ten = unicodedata.normalize("NFC", qua or _BANG[ma]["ten"]).casefold()
+            k = (h, not ten.startswith(unicodedata.normalize("NFC", goc).casefold()), ma not in HAY_CHON, thu_tu[ma], i)
+            if ma not in tot or k < tot[ma][0]:
+                tot[ma] = (k, h, qua)
+    for ma, ds in _TEN_BAN_DIA.items():
+        for ten in ds:
             if len(goc) >= 2 and ten.startswith(goc.replace(" ", "")):
-                tot = (0 if ten == goc.replace(" ", "") else 1, None)
+                h = 0 if ten == goc.replace(" ", "") else 1
+                tot[ma] = ((h, False, False, thu_tu[ma], 0), h, None)
+    return [(h, ma, qua) for ma, (k, h, qua) in sorted(tot.items(), key=lambda x: x[1][0])]
+
+
+def _bo_telex(q: str) -> str:
+    """"haf nooij" → "ha noi": chữ gõ kiểu Telex khi máy chưa bật tiếng Việt."""
+    tu = [re.sub(r"(?<=[aeiouy])([a-z]*?)[fsrxj]$", r"\1", w.replace("dd", "d").replace("w", "")) for w in _chuan(q).split()]
+    return " ".join(re.sub(r"([aeo])\1", r"\1", w) for w in tu)
+
+
+def _lech(a: str, b: str, tran: int) -> int:
+    """Số chữ phải sửa để a thành b (thêm, bớt, thay, đảo hai chữ kề); quá `tran` thì dừng sớm."""
+    truoc2: list[int] = []
+    truoc = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        nay = [i]
+        for j, y in enumerate(b, 1):
+            v = min(truoc[j] + 1, nay[j - 1] + 1, truoc[j - 1] + (x != y))
+            if i > 1 and j > 1 and x == b[j - 2] and a[i - 2] == y:
+                v = min(v, truoc2[j - 2] + 1)
+            nay.append(v)
+        if min(nay) > tran:
+            return tran + 1
+        truoc2, truoc = truoc, nay
+    return truoc[-1]
+
+
+def doan(q: str, toi_da: int = 3) -> list[tuple[str, str | None]]:
+    """Khi `tim` không ra gì: [(mã tỉnh, tên đã khớp)] gần chữ gõ nhất — quên bật bộ gõ, hoặc gõ sai 1 chữ (2 chữ với tên dài)."""
+    tl = _bo_telex(q)
+    if tl != _chuan(q) and (kq := [x for x in tim(tl) if x[0] <= 1]):
+        return [(ma, qua) for _, ma, qua in kq[:toi_da]]
+    for thu in (_gon(q), _gon(tl)):
+        s = thu.replace(" ", "")
+        if len(s) < 4:
+            continue
+        tran = 1 if len(s) < 9 else 2
+        tot: dict[str, tuple[int, int, int, str | None]] = {}
+        for i, (ma, c, qua, loai, _) in enumerate(_chi_muc()):
+            c = c.replace(" ", "")
+            if abs(len(c) - len(s)) <= tran and (d := _lech(s, c, tran)) <= tran:
+                k = (d, loai == "huyen", i, qua)
+                if ma not in tot or k[:3] < tot[ma][:3]:
+                    tot[ma] = k
         if tot:
-            ra.append((tot[0], ma, tot[1]))
-    return sorted(ra, key=lambda x: x[0])
+            return [(ma, k[3]) for ma, k in sorted(tot.items(), key=lambda x: x[1][:3])[:toi_da]]
+    return []

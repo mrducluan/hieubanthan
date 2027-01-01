@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { ChuNhan } from "@/components/cms/ChuNhan";
+import { GoNoiSinh, tenNoi } from "@/components/hoso/GoNoiSinh";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import Link from "@/components/khung/Lien";
@@ -36,7 +37,7 @@ const CAU: Record<Buoc, { hoi: string; phu: string }> = {
   gioi_tinh: { hoi: "Bạn là nam hay nữ?", phu: "Cùng một giờ sinh, vận của nam và nữ đi khác chiều." },
   ngay: { hoi: "Bạn sinh ngày nào?", phu: "" },
   gio: { hoi: "Bạn sinh lúc mấy giờ?", phu: "Áng chừng cũng được. Chỉ nhớ canh thì chạm ô ghi canh đó." },
-  noi: { hoi: "Bạn sinh ở đâu?", phu: "Theo giấy khai sinh, để lấy đúng múi giờ lúc bạn sinh." },
+  noi: { hoi: "Bạn sinh ở đâu?", phu: "Gõ vài chữ là có gợi ý, tên huyện hay tên tỉnh cũ đều được." },
   ten: { hoi: "Bạn tên gì?", phu: "Câu cuối cùng." },
   xong: { hoi: "Đủ để lập lá số rồi", phu: "" },
 };
@@ -79,6 +80,7 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
   const [noi, setNoi] = useState<NoiSinh | null>(null);
   const [goiY, setGoiY] = useState<NoiSinh[]>([]);
   const [goNoi, setGoNoi] = useState(false);
+  const [dangGo, setDangGo] = useState(false);      // đang gõ nơi sinh: bỏ dòng phụ, thêm chỗ cho gợi ý
   const [moPhut, setMoPhut] = useState(false);
   const [hoi, setHoi] = useState<"nhuan" | "vung" | null>(null);
   const [nhuan, setNhuan] = useState<boolean | undefined>();
@@ -88,6 +90,7 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
   const khoi = useRef<HTMLDivElement>(null);
   const tieuDe = useRef<HTMLHeadingElement>(null);
   const cham = useRef<{ x: number; y: number } | null>(null);
+  const datKhoi = useRef<() => void>(() => {});
   const daGhi = useRef(new Set<Buoc>());
   const daTuongTac = useRef(false);
   const than = useRef<HTMLDivElement>(null);
@@ -123,7 +126,7 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       than.current?.animate?.([{ opacity: 0, transform: `translateX(${lui.current ? -32 : 32}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "ease-out" });
     // Từ câu thứ hai, khối đứng sát dưới thanh đầu trang: máy nhỏ cũng thấy trọn lưới ngày mà không phải cuộn.
-    const dat = () => window.scrollBy({ top: (khoi.current?.getBoundingClientRect().top ?? 0) - caoDinhTren() - 18, behavior: "instant" as ScrollBehavior });
+    const dat = datKhoi.current = () => window.scrollBy({ top: (khoi.current?.getBoundingClientRect().top ?? 0) - caoDinhTren() - 18, behavior: "instant" as ScrollBehavior });
     dat();
     const hen = window.setTimeout(dat, 260);   // thanh mảng tự ẩn khi trang cuộn xuống → đặt lại theo chiều cao mới
     return () => window.clearTimeout(hen);
@@ -136,7 +139,7 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
     let huy = false;
     postJson<{ ket_qua: NoiSinh[] }>("/api/dia-ly/tim", { q: "", vn: true, gh: 6 })
       .then((r) => { if (!huy) setGoiY(r.ket_qua ?? []); })
-      .catch(() => { if (!huy) setGoNoi(true); });   // engine bận: còn ô gõ
+      .catch(() => { /* engine bận: còn ô gõ */ });
     return () => { huy = true; };
   }, [canNoi]);
 
@@ -203,19 +206,23 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
     if (dx > 0) quayLai(); else if (i < cac.length - 1 && daXong(buoc, t)) toi(i + 1);
   };
+  /** Bàn phím mở ra chiếm nửa màn: đưa khối lên sát đầu trang để gợi ý nằm trọn phía trên bàn phím. */
+  function moGo() { setDangGo(true); daTuongTac.current = true; datKhoi.current(); window.setTimeout(() => datKhoi.current(), 320); }
   function quayLai() { if (hoi) setHoi(null); else if (i > 0) toi(i - 1); }
 
   const chuGio = t.do_tin_gio === "unknown" ? "không rõ giờ" : t.do_tin_gio === "approx" ? `khoảng ${Number(t.gio?.slice(0, 2))} giờ` : t.gio;
   const tomTat: Partial<Record<Buoc, string>> = {
     gioi_tinh: t.gioi_tinh === "nu" ? "Nữ" : "Nam", ngay: `${t.ngay}/${t.thang}/${t.nam}${t.lich === "am" ? " âm lịch" : ""}`,
-    gio: chuGio, noi: noi?.ten ?? "nơi sinh",
+    gio: chuGio, noi: noi ? tenNoi(noi) : "nơi sinh",
   };
   const cauHoi = hoi === "nhuan" ? `Năm ${t.nam} có hai tháng ${t.thang} âm. Bạn sinh tháng nào?` : hoi === "vung" ? g("hs.vung") : CAU[buoc].hoi;
   const cauPhu = hoi === "nhuan" ? "Giấy tờ không ghi chữ nhuận thì chọn tháng thường." : hoi ? "" : buoc === "ngay"
-    ? (phan === "ngay" ? "Chạm ngày sinh." : phan === "thang" ? "Chạm tháng sinh." : "Chạm năm sinh, vuốt ngang để đổi.") : CAU[buoc].phu;
+    ? (phan === "ngay" ? "Chạm ngày sinh." : phan === "thang" ? "Chạm tháng sinh." : "Chạm năm sinh, vuốt ngang để đổi.") : buoc === "noi" && dangGo ? "" : CAU[buoc].phu;
 
   return (
     <div ref={khoi} data-testid="nhap-tung-buoc" onTouchStart={batDauVuot} onTouchEnd={xongVuot} style={{ touchAction: "pan-y" }}>
+      {/* Điện thoại, từ câu thứ hai: cất thanh tab dưới và danh sách "Bạn nhận được", đẩy phần sau xuống để màn hình chỉ còn câu hỏi. */}
+      {(i > 0 || hoi) && <style>{"@media(max-width:1023px){[data-thanh-duoi],.nb-kem{display:none!important}[data-testid=moi-lap-la-so]{margin-bottom:60svh}}"}</style>}
       <div className="flex h-9 items-center gap-2">
         {(i > 0 || hoi) && (
           <button type="button" onClick={quayLai} aria-label="Quay lại câu trước" style={{ marginLeft: -8 }} className="grid size-9 shrink-0 place-items-center rounded-full text-fg-muted">
@@ -335,16 +342,12 @@ export function NhapTungBuoc({ macDinh, moDun, bienThe, nutGui, onXong, onFormDa
 
           {!hoi && buoc === "noi" && (
             <div className="space-y-3">
-              {!goNoi && <div className="grid grid-cols-2 gap-2">
-                {goiY.map((n) => (
-                  <button key={n.ma} type="button" aria-pressed={t.noi_sinh === n.ma} onClick={() => chonNoi(n)} className={cn(O, oChon(t.noi_sinh === n.ma), "min-h-12 px-2 text-base")}>{n.ten}</button>
-                ))}
-              </div>}
-              {goNoi || (t.noi_sinh && !goiY.some((n) => n.ma === t.noi_sinh))
+              {goNoi
                 ? <ONoiSinh id="buoc" lopO="h-12" nhan="Gõ tỉnh, thành phố hoặc nước ngoài" tinh={t.noi_sinh} ngoai={t.mui_gio} tenDau={noi?.ten}
                     doi={(ti, ng) => { if (ti && (ti !== NUOC_NGOAI || ng)) { if (ng.includes("/")) { setNoi(null); traLoi({ noi_sinh: ti, mui_gio: ng }, null); } } else setT((x) => ({ ...x, noi_sinh: ti, mui_gio: ng })); }}
                     onNoi={(n) => { if (n && n.ma !== noi?.ma) chonNoi(n); }} />
-                : <button type="button" onClick={() => { flushSync(() => setGoNoi(true)); khoi.current?.querySelector<HTMLInputElement>("#buoc-noi-sinh")?.focus(); }} className={cn(O, oChon(false), "min-h-12 w-full px-3 text-base")}>Nơi khác</button>}
+                : <GoNoiSinh hayChon={goiY} dangChon={t.noi_sinh} onChon={chonNoi} onMoGo={moGo}
+                    onKhongThay={() => { flushSync(() => setGoNoi(true)); khoi.current?.querySelector<HTMLInputElement>("#buoc-noi-sinh")?.focus(); }} />}
             </div>
           )}
 

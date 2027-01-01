@@ -119,7 +119,7 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
           </div>
         </div>
 
-        <div className="space-y-5 lg:col-start-1 lg:row-start-2">
+        <div className="nb-kem space-y-5 lg:col-start-1 lg:row-start-2">
           {nhan.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-fg">{c("moi.nhan_tieu_de")}</p>

@@ -7,6 +7,8 @@ const khoi = (p: Page) => p.getByTestId("nhap-tung-buoc");
 const cham = (p: Page, ten: string | RegExp) => khoi(p).getByRole("button", { name: ten, exact: typeof ten === "string" }).click();
 const hoSo = (p: Page) => p.evaluate(() => JSON.parse(localStorage.getItem("hbt.hoso.v1") ?? "null"));
 const suKien = (p: Page) => p.evaluate(() => (window as unknown as { __hbt_su_kien: Record<string, unknown>[] }).__hbt_su_kien ?? []);
+const go = (p: Page, chu: string) => khoi(p).getByTestId("go-noi-sinh").fill(chu);
+const goiY = (p: Page) => khoi(p).getByRole("list", { name: "Gợi ý nơi sinh" }).getByRole("button");
 async function chonNgay(p: Page, ngay: number, thang: number, nam: number) {
   await cham(p, `Ngày ${ngay}`);
   await cham(p, `Tháng ${thang}`);
@@ -88,9 +90,8 @@ test("Quảng Trị trước 1975 hỏi thêm bờ sông; đã có tên + ngày 
   await page.goto("/bat-tu?nhap=buoc");
   await cham(page, "Nữ");
   await cham(page, /^7 giờ/);
-  await cham(page, "Nơi khác");
-  await khoi(page).getByRole("combobox").fill("quảng trị");
-  await page.locator("[role=listbox] [role=option]").filter({ hasText: "Quảng Trị" }).first().click();
+  await go(page, "quảng trị");
+  await goiY(page).filter({ hasText: "Quảng Trị" }).first().click();
   await cham(page, /Bờ Nam/);
   await expect(page.getByTestId("moi-lap-la-so")).toHaveCount(0, { timeout: 20_000 });
   expect(await hoSo(page)).toMatchObject({ ho_ten: "Phạm Thu", ngay: 3, thang: 4, nam: 1965, gio: "07:30", gioi_tinh: "nu", noi_sinh: "quang-tri", vung: "south" });
@@ -108,4 +109,50 @@ test("chuyển sang form đầy đủ giữ câu đã trả lời; form cũ vẫ
   await page.goto("/tu-vi?nhap=form");
   await expect(page.locator("#ho-ten")).toBeVisible();
   await expect(khoi(page)).toHaveCount(0);
+});
+
+test("nơi sinh: gõ huyện, tên tỉnh cũ, gõ sai hay chưa dấu đều ra gợi ý; chạm là qua, không gửi chữ gõ đi đo lường", async ({ page }) => {
+  await page.goto("/tu-vi?nhap=buoc");
+  await cham(page, "Nữ");
+  await chonNgay(page, 15, 6, 1998);
+  await cham(page, /^11 giờ/);
+  await expect(page.locator("[data-thanh-duoi]"), "đang trả lời: cất thanh tab dưới").toBeHidden();
+  await khoi(page).getByTestId("go-noi-sinh").tap();
+  await go(page, "h");
+  await expect(goiY(page).first()).toHaveText("Hà Nội");
+  await go(page, "nghệ tĩnh");
+  await expect(goiY(page).first()).toHaveText(/Nghệ An\s*trước thuộc Nghệ Tĩnh/);
+  await go(page, "ngệ an");
+  await expect(khoi(page).getByText("Ý bạn là")).toBeVisible();
+  await expect(goiY(page).first()).toHaveText("Nghệ An");
+  await go(page, "zzzz");
+  await expect(khoi(page).getByText(/Chưa thấy nơi này/)).toBeVisible();
+  await go(page, "hai hau");
+  await expect(goiY(page).first()).toHaveText(/Hải Hậu\s*Nam Định/);
+  // Bàn phím điện thoại che chừng nửa dưới: gợi ý đầu phải nằm trên đó.
+  const o = (await goiY(page).first().boundingBox())!;
+  expect(o.height).toBeGreaterThanOrEqual(44);
+  expect(o.y + o.height).toBeLessThan(340);
+  await khoi(page).getByTestId("go-noi-sinh").press("Enter");
+  await expect(khoi(page).getByRole("button", { name: "Sửa: Hải Hậu, Nam Định" })).toBeVisible();
+  await khoi(page).getByLabel("Họ và tên").fill("Trần Minh Thảo");
+  await cham(page, /Đồng ý và xem/);
+  await expect(page.getByTestId("moi-lap-la-so")).toHaveCount(0, { timeout: 20_000 });
+  expect(await hoSo(page)).toMatchObject({ noi_sinh: "nam-dinh" });
+  expect(JSON.stringify(await suKien(page))).not.toMatch(/hai hau|Hải Hậu|nam-dinh/i);
+  await expect(page.locator("[data-thanh-duoi]")).toBeVisible();
+});
+
+test("sinh ở nước ngoài: gõ tên thành phố là có", async ({ page }) => {
+  await napDongY(page);
+  await page.goto("/bat-tu?nhap=buoc");
+  await cham(page, "Nam");
+  await chonNgay(page, 15, 6, 1998);
+  await cham(page, /^11 giờ/);
+  await go(page, "seoul");
+  await goiY(page).filter({ hasText: "Seoul" }).first().click();
+  await khoi(page).getByLabel("Họ và tên").fill("Lê An");
+  await khoi(page).locator("button[type=submit]").click();
+  await expect(page.getByTestId("moi-lap-la-so")).toHaveCount(0, { timeout: 20_000 });
+  expect((await hoSo(page)).noi_sinh).not.toBe("");
 });
