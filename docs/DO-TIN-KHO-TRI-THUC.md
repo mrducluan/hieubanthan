@@ -27,7 +27,7 @@
 | Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 20 | 2 | 8 |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 21 | 1 | 8 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -262,7 +262,7 @@
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |
-| Liên mảng · kỹ thuật | `sat_ban_kb.json` |  | Nháp AI chờ chủ dự án duyệt | SAT-BAN: điều tự khai → việc nên xem tháng, câu hỏi gợi ý, thứ tự ở Hôm nay, tên gọi người / nơi — nháp, chờ chủ dự án đọc duyệt; không có câu luận, không đổi mức |
+| Liên mảng · kỹ thuật | `sat_ban_kb.json` |  | Ban biên tập soạn | SAT-BAN: điều tự khai → việc nên xem tháng, câu hỏi gợi ý, thứ tự ở Hôm nay, tên gọi người / nơi; không có câu luận, không đổi mức. Chủ dự án giao Claude đọc lại và duyệt thay, 2027-01-01 (chủ dự án chưa tự đọc từng câu) |
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `slug_en.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` |  | Ban biên tập soạn | Chặng 3.1: nháp AI Chiến thuật Sự vụ tức thời (Kỳ Môn Thời Gia · Lục Hào đọc riêng; dụng thần lấy từ kinhdich_tra_loi.dung_than_viec; câu Hán trích nguyên văn ky_mon_co_kim_do_thu & tang_san_boc_dich), chủ dự án đọc duyệt 2026-12-09; 15 câu theo góc sát nhất (`theo_goc`): máy viết, máy đọc lại và duyệt theo lời giao 2026-12-29 |

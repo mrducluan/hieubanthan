@@ -94,7 +94,19 @@ def test_bang_chon_phu_moi_gia_tri():
             assert all(x[0] in viec for x in ds)
     assert set(s["viec"]["cong_viec"]) == set(hc.CONG_VIEC)
     for v in (*hc.CON_CAI, *hc.CONG_VIEC, *(t for t in hc.TINH_TRANG_KHAI if t != "tung_ket_hon")):
-        assert s["cau_hoi"][v]["luan"], v
+        if v != "chua_co":                       # chưa có con: cố ý không gợi ý câu nào (chuyện sinh con dễ chạm lòng)
+            assert s["cau_hoi"][v]["luan"], v
+    assert "chua_co" not in s["cau_hoi"]
+
+
+def test_cau_goi_y_khong_hua_moc_thoi_gian_va_khong_gan_nham_hoan_canh():
+    """Bài trả lời không nói "khi nào / năm nào" → câu gợi ý không được hỏi kiểu ấy; câu vợ chồng chỉ cho người đã kết hôn."""
+    import re  # noqa: PLC0415
+    kb = nap.doc("sat_ban_kb.json")
+    assert not [c for c in kb["cau"].values() if re.search(r"(khi|năm|bao giờ|lúc) nào|bao giờ", c.lower())]
+    for gt, o in kb["cau_hoi"].items():
+        cau = " ".join(kb["cau"][m] for ds in o.values() for m in ds)
+        assert "ợ chồng tôi" not in cau or gt == "ket_hon", gt
 
 
 # ---- Hôm nay: việc hợp hoàn cảnh lên trước

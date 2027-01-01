@@ -1,7 +1,7 @@
 {
- "_ghi_chu": "SAT-BAN (2027-01-01): bảng nối ĐIỀU NGƯỜI DÙNG TỰ KHAI với đầu ra đã có. viec = việc nên xem tháng (mã của ke_hoach_thang_kb); cau_hoi = câu hợp hoàn cảnh cho khung hỏi đáp (câu ở 'luan' phải được Tử vi, Bát tự, Thần số nhận ra, test); y_dinh = thứ tự ở Hôm nay; du_lieu = dữ liệu nào dùng vào đâu; doi_chu = đổi TÊN GỌI người / nơi cho hợp hoàn cảnh ở các đầu ra ngắn (giữ ý và mức; cụm dài trước cụm ngắn; nhãn ô 'mảng con cái, sáng tạo' giữ nguyên). Không có câu luận. Chỉ bản Việt.",
+ "_ghi_chu": "SAT-BAN (2027-01-01): bảng nối ĐIỀU NGƯỜI DÙNG TỰ KHAI với đầu ra đã có. viec = việc nên xem tháng (mã của ke_hoach_thang_kb); cau_hoi = câu hợp hoàn cảnh cho khung hỏi đáp (câu ở 'luan' phải được Tử vi, Bát tự, Thần số nhận ra, test); y_dinh = thứ tự ở Hôm nay; du_lieu = dữ liệu nào dùng vào đâu; doi_chu = đổi TÊN GỌI người / nơi cho hợp hoàn cảnh ở các đầu ra ngắn (giữ ý và mức; cụm dài trước cụm ngắn; nhãn ô 'mảng con cái, sáng tạo' giữ nguyên). Không có câu luận. Chỉ bản Việt. Câu gợi ý không hỏi 'khi nào / năm nào' vì bài trả lời không hứa mốc; 'chưa có con' cố ý không có câu (hỏi chuyện sinh con dễ chạm lòng). Claude đọc lại từng câu và duyệt theo uỷ quyền của chủ dự án, 2027-01-01.",
  "source": "ban_bien_tap",
- "trang_thai": "nhap",
+ "trang_thai": "bien_tap",
  "viec": {
   "cong_viec": {
    "di_hoc": [
@@ -29,7 +29,7 @@
     ],
     [
      "khoi_su",
-     "Mở thêm điểm bán, ra hàng mới"
+     "Mở rộng, ra sản phẩm mới"
     ]
    ],
    "tim_viec": [
@@ -130,7 +130,7 @@
  },
  "loi": {
   "hop_nhat": "{n} cách xem cùng nói thuận",
-  "duoc": "Được, nhưng mới có {n} cách xem nói thuận",
+  "duoc": "Dùng được, nhưng mới có {n} cách xem nói thuận",
   "khong": "12 tháng tới chưa tháng nào nổi hẳn. Chọn tháng thuận tiện cho bạn, rồi lấy ngày sách lịch ghi hợp."
  },
  "du_lieu": {
@@ -156,15 +156,15 @@
   ],
   "tinh_trang": [
    "Tình cảm",
-   "Lời chương Tình yêu, câu hỏi gợi ý"
+   "Phần Tình yêu trong bài luận, câu hỏi gợi ý"
   ],
   "con_cai": [
    "Con cái",
-   "Lời chương Gia đình, câu hỏi gợi ý"
+   "Phần Gia đình trong bài luận, câu hỏi gợi ý"
   ],
   "cong_viec": [
    "Công việc",
-   "Việc nên làm tháng nào, lời chương Công việc và Tiền bạc"
+   "Việc nên làm tháng nào, phần Công việc và Tiền bạc trong bài luận"
   ]
  },
  "cau": {
@@ -172,29 +172,27 @@
   "kinh_doanh.luan2": "Năm nay tôi có nên góp vốn làm ăn chung không?",
   "kinh_doanh.gieo1": "Tôi có nên ký hợp đồng này không?",
   "lam_cong.luan1": "Năm nay tôi có nên đổi việc không?",
-  "lam_cong.luan2": "Năm nào tôi dễ thăng chức?",
+  "lam_cong.luan2": "Tôi có hợp làm quản lý không?",
   "lam_cong.gieo1": "Tôi có nên nhận lời mời làm việc này không?",
-  "tim_viec.luan1": "Khi nào tôi tìm được việc làm ổn định?",
+  "tim_viec.luan1": "Năm nay chuyện tìm việc của tôi cần chú ý gì?",
   "tim_viec.luan2": "Tôi hợp nghề gì?",
   "di_hoc.luan1": "Năm nay chuyện học hành, thi cử của tôi thế nào?",
   "di_hoc.gieo1": "Kỳ thi sắp tới của tôi thế nào?",
   "nghi_huu.luan1": "Cuộc sống về già của tôi thế nào?",
   "nghi_huu.luan2": "Năm nay sức khoẻ của tôi cần chú ý gì?",
   "nghi_huu.gieo1": "Chuyến đi sắp tới của tôi có thuận không?",
-  "doc_than.luan1": "Khi nào tôi có người yêu?",
   "doc_than.luan2": "Người yêu tương lai của tôi là người thế nào?",
   "doc_than.gieo1": "Tôi có nên mở lòng với người mới không?",
-  "hen_ho.luan1": "Năm nào hợp để tôi cưới?",
+  "hen_ho.luan1": "Chuyện hôn nhân sau này của tôi thế nào?",
   "hen_ho.gieo1": "Tôi và người ấy có nên tiến tới không?",
-  "co_doi.luan1": "Hôn nhân của tôi có hạnh phúc không?",
   "ket_hon.luan1": "Vợ chồng tôi năm nay cần chú ý gì?",
   "ket_hon.gieo1": "Vợ chồng tôi nên làm gì để hiểu nhau hơn?",
-  "ly_hon.luan1": "Tôi có nên đi bước nữa không?",
   "goa.luan1": "Ai là quý nhân của tôi?",
   "goa.gieo1": "Tôi nên làm gì để lòng nhẹ hơn lúc này?",
-  "chua_co.luan1": "Năm nào hợp để tôi sinh con?",
   "con_nho.luan1": "Tôi nên dạy con thế nào cho hợp?",
-  "con_lon.luan1": "Quan hệ giữa tôi và con cái thế nào?"
+  "con_lon.luan1": "Quan hệ giữa tôi và con cái thế nào?",
+  "ket_hon.luan2": "Làm sao để vợ chồng tôi hoà thuận hơn?",
+  "tinh_cam.luan1": "Chuyện tình cảm của tôi năm nay cần chú ý gì?"
  },
  "cau_hoi": {
   "kinh_doanh": {
@@ -244,7 +242,7 @@
   },
   "doc_than": {
    "luan": [
-    "doc_than.luan1",
+    "tinh_cam.luan1",
     "doc_than.luan2"
    ],
    "gieo": [
@@ -261,7 +259,7 @@
   },
   "co_doi": {
    "luan": [
-    "co_doi.luan1"
+    "tinh_cam.luan1"
    ],
    "gieo": [
     "hen_ho.gieo1"
@@ -270,7 +268,7 @@
   "ket_hon": {
    "luan": [
     "ket_hon.luan1",
-    "co_doi.luan1"
+    "ket_hon.luan2"
    ],
    "gieo": [
     "ket_hon.gieo1"
@@ -278,7 +276,7 @@
   },
   "ly_hon": {
    "luan": [
-    "ly_hon.luan1"
+    "tinh_cam.luan1"
    ],
    "gieo": [
     "doc_than.gieo1"
@@ -290,11 +288,6 @@
    ],
    "gieo": [
     "goa.gieo1"
-   ]
-  },
-  "chua_co": {
-   "luan": [
-    "chua_co.luan1"
    ]
   },
   "con_nho": {
@@ -441,6 +434,9 @@
   },
   "chuyện với cấp trên, cha mẹ": {
    "nghi_huu": "chuyện với người lớn tuổi trong nhà"
+  },
+  "hai người dễ kỳ vọng mà không nói ra": {
+   "doc_than|ly_hon|goa": "bạn dễ kỳ vọng mà không nói ra"
   },
   "chuyện tình cảm, vợ chồng": {
    "doc_than|hen_ho|ly_hon|goa": "chuyện tình cảm"

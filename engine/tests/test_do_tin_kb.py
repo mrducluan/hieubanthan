@@ -109,8 +109,7 @@ def test_nhap_ai_cho_duyet_la_tep_ai_chua_duyet_moi_va_khong_lan_vao_luat_tom_y(
     # CT-NB đợt 1 + 2 + kho transit đợt 3 duyệt 2026-12-10).
     # RIÊNG-1: tuoi_cao_kb duyệt theo uỷ quyền 2026-12-23 → bien_tap.
     # CD-3 (2026-12-28): lời mười hai nét của Chân dung tổng hợp — chờ chủ dự án đọc duyệt.
-    # SAT-BAN (2027-01-01): bảng chọn việc / câu hỏi / cách gọi theo điều tự khai — chờ chủ dự án đọc duyệt.
-    assert ai == {"chan_dung_net_kb.json", "sat_ban_kb.json"}, ai
+    assert ai == {"chan_dung_net_kb.json"}, ai
     assert not ai & set(_tep_luat_tom_y())
 
 
