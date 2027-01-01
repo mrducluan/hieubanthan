@@ -483,8 +483,8 @@ function DaiNam({ t, onChon }: { t: TraLoi; onChon: (nam: number) => void }) {
     if (k !== dang) { setDang(k); giuaHang(k); }
   };
   return (
-    // w-0 + min-w-full: dải cuộn không được tính vào bề rộng tối thiểu, nên khung cha (lưới, flex) nào cũng không bị nó đẩy tràn màn hình.
-    <div data-cuon-ngang className="w-0 min-w-full">
+    // Rộng 0 + tối thiểu 100%: dải cuộn không được tính vào bề rộng tối thiểu, nên khung cha (lưới, flex) nào cũng không bị nó đẩy tràn màn hình.
+    <div data-cuon-ngang style={{ width: 0, minWidth: "100%" }}>
       <div ref={hang} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2" style={{ scrollbarWidth: "none" }}>
         {TRANG_NAM.map((tn, k) => (
           <button key={tn} type="button" aria-label={`Năm ${tn} đến ${tn + 19}`} aria-current={k === dang ? "true" : undefined} onClick={() => toi(k, true)}
