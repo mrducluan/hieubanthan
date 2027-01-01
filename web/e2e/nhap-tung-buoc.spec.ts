@@ -261,3 +261,53 @@ test("Cố vấn: nhập ngày âm được, engine đổi khi bấm nút", asyn
   expect(doi.postDataJSON()).toMatchObject({ chieu: "am_sang_duong", ngay: 23, thang: 4, nam: 1990 });
   expect(hoi.postDataJSON().ngay_sinh ?? JSON.stringify(hoi.postDataJSON())).toContain("1990-05-17");
 });
+
+// Lỗi thật 2027-01-01 (trang chủ): khung cha là lưới không chặn bề rộng nên dải năm kéo thẻ tới mép 580px trên máy 412px, che mất "Âm lịch", ô Năm
+// và hai cột năm. Mọi trang có form đều phải chạm được đủ 20 năm mà không vuốt, kể cả sau khi vuốt qua lại.
+for (const rong of [320, 412]) {
+  test(`màn ${rong}px: mọi trang có form, khung nằm gọn và chạm được đủ 20 năm đang hiện`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: rong, height: 800 });
+    await page.addInitScript(() => localStorage.setItem("hbt.ngon_ngu", "en"));
+    for (const duong of ["/", "/than-so", "/hom-nay", "/hop-doi", "/chan-dung", "/chiem-tinh", "/tu-vi", "/bat-tu", "/phong-thuy", "/nam/2027", "/lich-am/2027", "/thoi-gian-toi"]) {
+      await page.goto(`${duong}?nhap=buoc`);
+      if (duong === "/phong-thuy") await page.getByRole("button", { name: "Tạo hồ sơ" }).first().click();
+      await expect(khoi(page).first(), duong).toBeVisible();
+      if (duong === "/tu-vi") await expect(page.getByTestId("goi-y-ngon-ngu-nho"), "chưa trả lời: thẻ nổi vẫn hiện").toBeVisible();
+      if (await khoi(page).getByRole("button", { name: "Nữ", exact: true }).count()) await cham(page, "Nữ");
+      await cham(page, "Ngày 24");
+      await cham(page, "Tháng 10");
+      const tran = await khoi(page).evaluate((k) => {
+        const w = document.documentElement.clientWidth;
+        const nut = [...k.querySelectorAll<HTMLElement>('[role=radio],input,[aria-label^="Năm 198"],[aria-label^="Năm 199"]')].filter((e) => !/ đến /.test(e.getAttribute("aria-label") ?? ""));
+        return { so: nut.length, lo: nut.filter((e) => e.getBoundingClientRect().right > w - 8 || e.getBoundingClientRect().left < 8).map((e) => e.getAttribute("aria-label") ?? e.textContent), trang: document.documentElement.scrollWidth - w };
+      });
+      expect(tran, duong).toEqual({ so: 25, lo: [], trang: 0 });
+      await expect(page.getByTestId("goi-y-ngon-ngu-nho"), `${duong}: thẻ nổi không đè lên form`).toBeHidden();
+    }
+  });
+}
+
+test("trang chủ: vuốt bằng ngón tay qua lại rồi chọn 1988", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.goto("/?nhap=buoc");
+  await cham(page, "Ngày 24");
+  await cham(page, "Tháng 10");
+  const day = khoi(page).getByTestId("dai-nam");
+  const o = (await day.boundingBox())!;
+  const may = await page.context().newCDPSession(page);
+const cham1 = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) => may.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y: o.y + 60 }] });
+  const vuot = async (dx: number) => {
+    const x = o.x + o.width / 2 - dx / 2;
+    await cham1("touchStart", x);
+    for (let k = 1; k <= 12; k++) { await cham1("touchMove", x + (dx * k) / 12); await page.waitForTimeout(16); }
+    await cham1("touchEnd");
+  };
+  await vuot(-240);
+  await expect(khoi(page).getByRole("button", { name: "Năm 2000 đến 2019" })).toHaveAttribute("aria-current", "true");
+  await vuot(240);
+  await expect(khoi(page).getByRole("button", { name: "Năm 1980 đến 1999" })).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => day.evaluate((e) => [...e.children].some((c) => Math.abs(c.getBoundingClientRect().left - e.getBoundingClientRect().left) < 2)), "dừng đúng mép một trang năm").toBe(true);
+  await khoi(page).getByRole("button", { name: "Năm 1988", exact: true }).tap();
+  await expect(khoi(page).getByRole("button", { name: "Sửa: 24/10/1988" })).toBeVisible();
+});

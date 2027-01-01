@@ -274,8 +274,10 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
   const baoLoi = <p id="buoc-loi" role="alert" className="mt-3 rounded-xl bg-cinnabar/10 px-4 py-3 text-sm text-cinnabar">{loi}</p>;
   return (
     <div ref={khoi} data-testid="nhap-tung-buoc" onTouchStart={batDauVuot} onTouchEnd={xongVuot} style={{ touchAction: "pan-y" }}>
-      {/* Điện thoại, từ câu thứ hai: cất thanh tab dưới và danh sách "Bạn nhận được", đẩy phần sau xuống để màn hình chỉ còn câu hỏi. */}
-      {(i > 0 || hoi) && <style>{"@media(max-width:1023px){[data-thanh-duoi],.nb-kem{display:none!important}[data-testid=moi-lap-la-so]{margin-bottom:60svh}}"}</style>}
+      {/* Điện thoại, từ câu thứ hai: cất danh sách "Bạn nhận được", đẩy phần sau xuống để màn hình chỉ còn câu hỏi. */}
+      {(i > 0 || hoi) && <style>{"@media(max-width:1023px){.nb-kem{display:none!important}[data-testid=moi-lap-la-so]{margin-bottom:60svh}}"}</style>}
+      {/* Bắt đầu trả lời là cất thanh tab dưới và thẻ nổi "Continue in English": chúng đè lên hàng năm, hàng nút ở đáy khối. */}
+      {(i > 0 || hoi || go.ngay) && <style>{"@media(max-width:1023px){[data-thanh-duoi],[data-testid=goi-y-ngon-ngu-nho]{display:none!important}}"}</style>}
       <div className="flex h-9 items-center gap-2">
         {(i > 0 || hoi) && (
           <button type="button" onClick={quayLai} aria-label="Quay lại câu trước" style={{ marginLeft: -8 }} className="grid size-9 shrink-0 place-items-center rounded-full text-fg-muted">
@@ -481,7 +483,8 @@ function DaiNam({ t, onChon }: { t: TraLoi; onChon: (nam: number) => void }) {
     if (k !== dang) { setDang(k); giuaHang(k); }
   };
   return (
-    <div data-cuon-ngang>
+    // Rộng 0 + tối thiểu 100%: dải cuộn không được tính vào bề rộng tối thiểu, nên khung cha (lưới, flex) nào cũng không bị nó đẩy tràn màn hình.
+    <div data-cuon-ngang style={{ width: 0, minWidth: "100%" }}>
       <div ref={hang} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2" style={{ scrollbarWidth: "none" }}>
         {TRANG_NAM.map((tn, k) => (
           <button key={tn} type="button" aria-label={`Năm ${tn} đến ${tn + 19}`} aria-current={k === dang ? "true" : undefined} onClick={() => toi(k, true)}
