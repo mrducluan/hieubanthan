@@ -87,7 +87,7 @@ export function MoiXemRieng({ trang, nam, className }: { trang: TrangNam; nam: n
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">{loi.map(the)}</ul>
             </div>
           ) : (
-            <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]">
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]">
               <div className="rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
                 <p className="mb-3 font-serif text-lg">{c("mx.nhap_mot_lan")}</p>
                 <NhapHoSo can="day_du" nutGui={c("mx.nut")}

@@ -273,7 +273,7 @@ export function MuaLiXi({ banDau }: { banDau: ThongTinLiXi }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid items-start gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-12">
         {/* Cột trái: Bao Lì Xì 3D + điều khiển nền gấm / hoa rơi / đổi ngẫu nhiên + tải ảnh Social */}
         <div className="space-y-4 lg:col-span-5">
           <BaoLiXi3D
