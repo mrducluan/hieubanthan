@@ -660,3 +660,4 @@ khi xong GĐ 1; slug từng trang do engine sinh (`slug_en`).
 - **2026-12-10 — CTA-EN**: khối "Đọc tiếp về bạn" có bản Anh (mục 3n).
 - **2026-12-10 — EN-PARITY + CN-EN + sổ lệch**: ảnh tóm tắt, khối mời hồ sơ, lịch năm âm, Cẩm nang 5 trụ bản Anh; sổ lệch VI ↔ EN thêm 6 cặp (mục 3o).
 - **2026-12-23 — RIÊNG-1**: lời cho người từ 60 tuổi có bản Anh (`en/tuoi_cao_kb.json`, nháp máy). `thay` và `ban_do_thay` đặt `null` CỐ Ý — là cặp "câu Việt cũ → câu Việt mới"; bản Anh dùng `thay_chu`, chưa dày bằng bản Việt.
+- **2027-01-01 — SAT-BAN**: `sat_ban_kb.json` chỉ có bản Việt; `en/sat_ban_kb.json` đặt mọi mục `null` CỐ Ý (khối "Sát với bạn lúc này" và câu gợi ý không hiện ở bản khác; `doi_chu` là cặp câu Việt → câu Việt).

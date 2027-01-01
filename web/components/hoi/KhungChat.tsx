@@ -19,6 +19,7 @@ import { useNguoiDung } from "@/lib/tai-khoan";
 import { useChuHoiDap } from "@/components/luan-giai/chu-bao-cao";
 import { LoiMoiChuyenGiaTuDong } from "@/components/chuyen-gia/LoiMoiChuyenGia";
 import { nenMoiChuyenGia } from "@/lib/moi-chuyen-gia";
+import { useCauHoiSatBan } from "@/lib/sat-ban";
 
 export type LuanHoiChat =
   | {
@@ -130,6 +131,8 @@ interface Props {
   cauDienSan?: { cau: string; lan: number } | null;
   /** Tên mảng cho đo lường (không gửi nội dung câu hỏi). */
   moDun: string;
+  /** SAT-BAN: false khi đang xem lá số người khác — không đưa câu hỏi theo hoàn cảnh của chủ máy. */
+  theoHoanCanh?: boolean;
   className?: string;
   /** KD-V3 (UI Kinh Dịch): bấm câu gợi ý chỉ ĐIỀN vào ô (không gửi) — người dùng đọc lại, chọn chủ đề / cách gieo rồi tự bấm gửi. */
   chipDienSan?: boolean;
@@ -144,10 +147,11 @@ interface Props {
 /** Câu ngắn nhất được gửi: chữ Hán, chữ Hàn hai ký tự đã đủ ý ("想死" phải tới được bộ hỗ trợ), chữ Latin ba. */
 const toiThieu = (c: string) => (/[\u3400-\u9fff\uac00-\ud7a3]/.test(c) ? 2 : 3);
 
-export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiYO, cauNgoai, cauDienSan, moDun, className,
+export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiYO, cauNgoai, cauDienSan, moDun, theoHoanCanh = true, className,
                             chipDienSan = false, dieuKhienDuoi, onCauDoi }: Props) {
   const cc = useChuChung();
   const hd = useChuHoiDap();
+  const cauSat = useCauHoiSatBan(moDun, theoHoanCanh);
   const nhanO = nhanOVao ?? hd.c("nhan_o");
   const [tin, setTin] = useState<Tin[]>([]);
   const [cau, setCau] = useState("");
@@ -344,7 +348,13 @@ export function KhungChat({ loiChao, goiY, gui, dieuKhien, nhanO: nhanOVao, goiY
           </nav>
         )}
         <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none]" aria-label={hd.c("goi_y")}>
-          {goiY.flatMap((g) => g.cau.filter((c) => !hd.en || !daGoiY.has(c)).map((c) => (
+          {cauSat.filter((c) => !daGoiY.has(c)).map((c) => (
+            <button key={c} type="button" disabled={dang} onClick={() => chonGoiY(c)} title="Hợp hoàn cảnh bạn đã khai" data-testid="goi-y-sat-ban"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-gold/60 bg-gold/10 px-3.5 py-2 text-sm text-fg transition-colors hover:border-gold active:scale-[0.97] disabled:opacity-50">
+              <Sparkles className="size-3.5 text-gold" aria-hidden />{c}
+            </button>
+          ))}
+          {goiY.flatMap((g) => g.cau.filter((c) => (!hd.en || !daGoiY.has(c)) && !cauSat.includes(c)).map((c) => (
             <button key={c} type="button" disabled={dang} onClick={() => chonGoiY(c)} title={g.nhom}
               className="min-h-10 shrink-0 rounded-full border border-line bg-surface-2/60 px-3.5 py-2 text-sm text-fg-muted transition-colors hover:border-gold/50 hover:text-fg active:scale-[0.97] disabled:opacity-50">
               {c}

@@ -414,6 +414,30 @@ def theo_tuoi(k: dict, tuoi: int | None) -> dict:
     return ra
 
 
+_KHOA_GIU = ("ma", "can_cu", "nguon", "source_id", "school_id", "trang_thai", "ten", "mang")
+
+
+def doi_chu(kq: dict, nguon: dict | str | None, ngay_sinh: dt.date, ngay_xem: dt.date) -> dict:
+    """SAT-BAN: các đầu ra ngắn (bản đồ lá số, đường bay, nhịp 3 tháng, nhìn lại, 90 ngày) gọi đúng người, đúng nơi của người đọc
+    theo điều tự khai (KB `sat_ban_kb.doi_chu`) — "bạn bè, đồng nghiệp" → "bạn bè, bạn cùng lớp" khi đang đi học. Chỉ thay chữ trong lời, giữ
+    nguyên mã, tên ô, mức. Không khai thì giữ nguyên (không đoán theo tuổi). → bản mới, không sửa tại chỗ (kết quả có thể đang cache)."""
+    bang = nap.doc("sat_ban_kb.json").get("doi_chu") or {}
+    k = khai(nguon, tuoi_tron(ngay_sinh, ngay_xem))
+    gia = {k[x] for x in _KHOA_KHAI if k.get(x)}
+    cap = [(cu, moi) for cu, o in bang.items() for gt, moi in o.items() if gia & set(gt.split("|"))]
+    if not cap:
+        return kq
+
+    def di(o, khoa=None):
+        if isinstance(o, dict):
+            return {a: di(v, a) for a, v in o.items()}
+        if isinstance(o, list):
+            return [di(v, khoa) for v in o]
+        return _thay(o, cap) if isinstance(o, str) and khoa not in _KHOA_GIU else o
+
+    return di(kq)
+
+
 def _rx_gap(cum) -> re.Pattern | None:
     return re.compile("|".join(map(re.escape, sorted(cum, key=len, reverse=True))), re.I) if cum else None
 

@@ -80,7 +80,7 @@ DIEU_HOI: list[tuple[str, str, str, list[str]]] = [
     # ---- tình cảm, gia đình
     ("ket_hon", "chuyện cưới hỏi, kết hôn", "tinh_cam",
      [r"ket hon", r"(?<!\w)cuoi(?! (nam|thang|tuan|doi|ngay|cung|ky))", r"lay (vo|chong)", r"dinh hon", r"dam cuoi",
-      r"(?<!\w)hon nhan", r"lap gia dinh", r"thanh hon"]),
+      r"(?<!\w)hon nhan", r"lap gia dinh", r"thanh hon", r"tai hon", r"(?<!\w)di buoc nua"]),
     ("vo_chong", "chuyện vợ chồng", "tinh_cam",
      [r"vo chong", r"(chong|vo) (toi|em|minh|tui)", r"ly hon", r"ly di", r"ngoai tinh", r"phu the",
       r"(?<!\w)(toi|em|minh|tui) (va|voi) (chong|vo)(?!\w)"]),
@@ -89,7 +89,7 @@ DIEU_HOI: list[tuple[str, str, str, list[str]]] = [
       r"to tinh", r"(?<!\w)yeu (ai|nhau|xa|lai|duong|duoc|nguoi)", r"(?<!\w)(dang|chua|moi|biet) yeu", r"(ban|nguoi) (trai|gai)(?! (toi|em|minh) (sinh|nam))",
       r"nguoi (cu|ay)", r"chia tay", r"quay lai", r"\bny\b", r"mau nguoi", r"(?<!\w)ghen"]),
     ("con_cai", "chuyện con cái", "con_cai",
-     [r"con cai", r"sinh con", r"lam (bo me|cha me|bo|me|cha)(?!\w)", r"nuoi day", r"(co|mong|chua co|duyen) con", r"tu nu", r"nuoi con", r"(con|be) (trai|gai|nha|toi|em|minh)",
+     [r"con cai", r"(?<!\w)(day|cham) con(?!\w)(?! (so|nguoi))", r"sinh con", r"lam (bo me|cha me|bo|me|cha)(?!\w)", r"nuoi day", r"(co|mong|chua co|duyen) con", r"tu nu", r"nuoi con", r"(con|be) (trai|gai|nha|toi|em|minh)",
       r"(co|mang|duong|giu|du) thai\b", r"\bthai (nhi|ky|phu)\b"]),
     ("bo_me", "chuyện với bố mẹ", "gia_dinh",
      [r"(?<!\w)(bo|cha) me", r"phu mau", r"(?<!\w)(bo|me|ba|cha) (toi|em|minh)\b", r"me chong", r"nha (noi|ngoai|chong)",

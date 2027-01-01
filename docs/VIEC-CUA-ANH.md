@@ -8,6 +8,16 @@
 
 ---
 
+## SAT-BAN + GIAO-NAM (01/01/2027) — dùng hết điều khách nhập; đầu năm không lẫn hai năm
+
+- Không migration, không env mới. Deploy engine trước, web sau.
+- [ ] Đọc và duyệt lời mới (nháp, đang gắn `nhap_ai_cho_duyet`): `engine/app/kb/data/sat_ban_kb.json` — câu hỏi gợi ý theo
+  hoàn cảnh (`cau`), việc nên xem tháng (`viec`), cặp đổi cách gọi (`doi_chu`). Câu nào chưa hợp nhắn em sửa; đọc xong nhắn
+  "duyệt SAT-BAN" để em chuyển sang `bien_tap`.
+- [ ] Đọc lại mục "hoàn cảnh bạn tự khai" ở `/chinh-sach-rieng-tu` (ghi thêm nơi dùng, hiệu lực 01/01/2027).
+
+---
+
 ## NHAP-CHUNG (01/01/2027) — một cách nhập lá số cho mọi mảng
 
 - Không migration, không env mới. Deploy engine trước, web sau.

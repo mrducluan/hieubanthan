@@ -6,6 +6,7 @@
 //  Tầng 4: Bảng Tứ trụ chuyên sâu (gập sẵn, nhớ trạng thái mở) + Sách xưa
 //  Tầng 5: Hỏi đáp Bát tự chiếm trọn chiều ngang ở cuối trang.
 import { CAN_CHI_HAN } from "@/lib/can-chi-han";
+import { SatVoiBan } from "@/components/hoso/SatVoiBan";
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { D } from "@/components/khung/cau";
 import { useChu } from "@/components/cms/DauCms";
@@ -89,7 +90,7 @@ export function BatTu() {
   const { data: ls, loi, thuLai } = usePost<LaSoBatTu>("/api/battu/la-so", laSo);
   const [namChon, datNamChon] = useState<number | null>(null);   // GIAO-NAM: chưa chọn → engine lấy năm theo Lập xuân
   // Một lượt gọi bản đồ lá số, dùng chung cho mức năm ở khối đầu trang và "Bản đồ lá số" bên dưới.
-  const { data: bdBt } = usePost<BanDoBatTuT>("/api/battu/ban-do", laSo ? { la_so: laSo } : null);
+  const { data: bdBt } = usePost<BanDoBatTuT>("/api/battu/ban-do", laSo ? { la_so: en ? laSo : kemTinhTrang(laSo, hoSo) } : null);
   const { data: ln } = usePost<LuuNienBatTu>("/api/battu/luu-nien", laSo ? { la_so: laSo, ...(namChon ? { nam_xem: namChon } : {}) } : null);
   const namXem = namChon ?? ln?.nam ?? namNayVN();
   const setNamXem = (f: number | ((n: number) => number)) => datNamChon((cu) => (typeof f === "function" ? f(cu ?? namXem) : f));
@@ -215,6 +216,7 @@ export function BatTu() {
 
             {/* UI-D2: hỏi hoàn cảnh ngay sau lời mở đầu, trước mọi chương (bài tự đọc lại khi lưu). */}
             {laSo && <HoiHoanCanhNhanh moDun="battu" />}
+            {laSo && <SatVoiBan moDun="battu" coHoi />}
 
             {/* TẦNG 1b: Trục "Bây Giờ" Bát Tự + Dụng Thần Song Song + 12 Lưu Nguyệt Thập Thần */}
             <TrucBayGioBatTu

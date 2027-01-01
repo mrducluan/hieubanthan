@@ -55,13 +55,14 @@ test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo c
   await expect(ch.getByTestId("loi-hoan-canh")).toContainText("Với bạn lúc này");
 });
 
-test("tình trạng chỉ đi kèm luận giải toàn bộ, không theo lá số / hỏi đáp", async ({ page }) => {
+test("tình trạng chỉ đi kèm nơi dùng tới: luận giải, bản đồ, nhìn lại, đường bay, nhịp 3 tháng; không theo lá số, vận hạn, lưu nguyệt", async ({ page }) => {
   await napHoSo(page, { ...HO_SO_MAU, tinh_trang: "doc_than" });
   const cacBody: { url: string; body: string }[] = [];
   page.on("request", (r) => { if (r.method() === "POST" && r.url().includes("/api/tuvi/")) cacBody.push({ url: r.url(), body: r.postData() ?? "" }); });
   await page.goto("/tu-vi");
   await expect(page.getByRole("group", { name: /Lá số Tử vi/ })).toBeVisible();
-  const laSo = cacBody.filter((x) => !x.url.endsWith("/luan-giai"));
+  // SAT-BAN: bốn đầu ra này đổi tên gọi cho hợp hoàn cảnh (chính sách quyền riêng tư đã nêu).
+  const laSo = cacBody.filter((x) => !/\/(luan-giai|ban-do|nhin-lai|phi-hoa|nhip-3-thang)$/.test(x.url));
   expect(laSo.length).toBeGreaterThan(0);
   expect(laSo.every((x) => !x.body.includes("tinh_trang"))).toBe(true);
 });

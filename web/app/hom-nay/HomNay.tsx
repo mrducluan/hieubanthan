@@ -42,7 +42,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { KhungTai } from "@/components/khung/TieuDe";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
-import { tenChao, tenGoi, useHoSo } from "@/lib/hoso";
+import { khaiHoanCanh, tenChao, tenGoi, useHoSo } from "@/lib/hoso";
 import { BauTroiThangNay } from "@/components/chiem-tinh/BauTroiThangNay";
 import { ghi } from "@/lib/do-luong";
 import { NutChiaSeNgay } from "@/components/chia-se/NutChiaSeNgay";
@@ -264,7 +264,7 @@ export function HomNay() {
     return fetch("/api/thanso/hom-nay", kemNgonNgu("/api/thanso/hom-nay", {
       method: "POST", headers: { "content-type": "application/json" },
       // QTE-2 giai đoạn 0: "hôm nay" theo đồng hồ máy người dùng (ở Mỹ 20:00 vẫn là hôm nay, dù Việt Nam đã sang ngày mai).
-      body: JSON.stringify({ ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam, ngay_xem: ngayMay(),
+      body: JSON.stringify({ ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam, ngay_xem: ngayMay(), ...(en ? {} : khaiHoanCanh(hoSo)),
         ...(yDinh.length ? { y_dinh: yDinh } : {}), ...(cau.trim() ? { du_dinh: cau.trim().slice(0, 200) } : {}) }),
     })).then(async (r) => {
       const j = await r.json().catch(() => ({}));

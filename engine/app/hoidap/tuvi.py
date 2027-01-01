@@ -57,10 +57,10 @@ CUNG_KW = {
     "Phúc Đức": [r"phuc duc"], "Phụ Mẫu": [r"phu mau"],
 }
 CHU_DE_CUNG = [   # (cung, mẫu) — câu hỏi cá nhân không nêu tên cung; thứ tự = ưu tiên khi khớp nhiều cung
-    ("Tử Nữ", [r"con cai", r"con toi", r"sinh con", r"co con", r"hiem muon", r"may con", r"con trai", r"con gai",
+    ("Tử Nữ", [r"con cai", r"(?<!\w)(day|cham) con(?!\w)(?! (so|nguoi))", r"con toi", r"sinh con", r"co con", r"hiem muon", r"may con", r"con trai", r"con gai",
                r"co thai", r"mang thai", r"sinh no", r"tin vui", r"tu tuc", r"dua con", r"con sau nay", r"bat hieu",
                r"co hieu", r"con (minh|em) sinh", r"con (minh|em|toi) \d{4}"]),
-    ("Phu Thê", [r"tinh duyen", r"hon nhan", r"vo chong", r"nguoi yeu", r"ket hon", r"lay chong",
+    ("Phu Thê", [r"tinh duyen", r"tai hon", r"(?<!\w)di buoc nua", r"hon nhan", r"vo chong", r"nguoi yeu", r"ket hon", r"lay chong",
                  r"lay vo", r"dao hoa", r"hong loan", r"hai doi", r"tinh yeu", r"chong toi", r"vo toi",
                  r"muon chong", r"muon vo", r"ly hon", r"lay duoc (chong|vo)", r"(chong|vo) (em|minh)", r"dam cuoi", r"cuoi hoi",
                  r"(?<!\w)cuoi(?! (nam|thang|tuan|cung|ngo|hem|ky|doi|gio|ngay|chieu|duong|nha|dong|toa|day))", r"tinh cam", r"lay (nguoi|ai)", r"ban doi",

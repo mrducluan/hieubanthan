@@ -195,7 +195,8 @@ class BanDoBTInput(BaseModel):
 def api_ban_do(inp: BanDoBTInput) -> dict:
     from app.luangiai import battu_ban_do
     sinh, flags = _sinh(inp.la_so)
-    return {"engine_version": ENGINE_VERSION, **battu_ban_do.lap(sinh, inp.ngay_xem), "co_canh_bao": flags}
+    kq = hoan_canh.doi_chu(battu_ban_do.lap(sinh, inp.ngay_xem), inp.la_so.khai(), sinh["lich"].date(), inp.ngay_xem or config.hom_nay_vn())
+    return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": flags}
 
 
 @router.post("/luan-giai")

@@ -67,6 +67,7 @@ def api_phi_hoa(inp: PhiHoaInput) -> dict:
         raise _loi_an_sao(e)
     nho = hc.tuoi_tron(dv.duong_goc, _hom_nay()) < config.TUOI_NGUOI_LON      # DUYET-6 (TUOI-16)
     kq = tuvi_phi_hoa.lap(tom_tat(la), _can_nam(la, dv.can), inp.nam_xem, nho=nho)
+    kq = hc.doi_chu(kq, inp.la_so.khai(), dv.duong_goc, _hom_nay())
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
 
 
@@ -83,6 +84,7 @@ def api_nhip_3_thang(inp: Nhip3ThangInput) -> dict:
     dv = _DauVao(inp.la_so)
     try:
         kq = tuvi_nhip_3_thang.lap(_sinh(dv, inp.la_so.gender), inp.ngay_xem or _hom_nay(), inp.la_so.luu_nguyet)
+        kq = hc.doi_chu(kq, inp.la_so.khai(), dv.duong_goc, inp.ngay_xem or _hom_nay())
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
@@ -270,6 +272,7 @@ def api_ban_do_tuvi(inp: BanDoTVInput) -> dict:
     dv = _DauVao(inp.la_so)
     try:
         kq = tuvi_ban_do.lap(_sinh(dv, inp.la_so.gender), dv.duong_goc, inp.ngay_xem)
+        kq = hc.doi_chu(kq, inp.la_so.khai(), dv.duong_goc, inp.ngay_xem or _hom_nay())
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}
@@ -285,6 +288,7 @@ def api_nhin_lai_tuvi(inp: BanDoTVInput) -> dict:
     dv = _DauVao(inp.la_so)
     try:
         kq = tuvi_nhin_lai.lap(_sinh(dv, inp.la_so.gender), dv.duong_goc, inp.ngay_xem)
+        kq = hc.doi_chu(kq, inp.la_so.khai(), dv.duong_goc, inp.ngay_xem or _hom_nay())
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq, "co_canh_bao": list(dv.flags)}

@@ -19,6 +19,7 @@ import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { KhungTai, TieuDeMuc } from "@/components/khung/TieuDe";
 import { ChiaSeTheHoSo } from "@/components/chia-se/ChiaSeTheHoSo";
 import { KhungTheBanDo } from "@/components/chia-se/NutTheBanDo";
+import { SatVoiBan } from "@/components/hoso/SatVoiBan";
 import { BayCachNhin } from "@/components/ban-than/BayCachNhin";
 import { DangDangDo } from "@/components/ban-than/DangDangDo";
 import { DieuDaXacNhan } from "@/components/ban-than/DieuDaXacNhan";
@@ -164,6 +165,7 @@ export function BanThan({ veHomNay }: { /** Ô "Hôm nay của bạn": đổi sa
       </section>
 
       <BayCachNhin hoSo={hoSo} quyUoc={quyUoc} onSua={() => setSuaMo(true)} />
+      <SatVoiBan moDun="ban_than" onSua={() => setSuaMo(true)} />
       <DangDangDo />
 
       <BanDoTomTat hoSo={hoSo} quyUoc={quyUoc} />
