@@ -2,14 +2,16 @@
 // SAT-BAN — khối "Sát với bạn lúc này": điều người dùng tự khai chọn việc, lá số chọn tháng. Mỗi thẻ một việc: tháng nào nhiều cách xem
 // cùng nói thuận, ngày nào đặt việc chính, làm gì trước. Dưới cùng nói rõ máy đang dùng dữ liệu nào và thêm gì thì được gì.
 // Web chỉ hiện dữ liệu engine. Đo lường không gửi việc nào đang hiện (việc suy ra được điều đã khai).
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "@/components/khung/Lien";
 import { ArrowRight, Check, ChevronDown, Plus, Sparkles } from "lucide-react";
+import { useGan } from "@/components/blog/TaiKhiGan";
+import { useNgonNgu } from "@/components/khung/NgonNgu";
 import { Button } from "@/components/ui/button";
 import { ChonHoanCanh, TRUONG_KHAI, type HoanCanh } from "@/components/hoso/ChonHoanCanh";
 import { ghi } from "@/lib/do-luong";
 import { tuoiTron, type TruongKhai } from "@/lib/hoi-hoan-canh";
-import { capNhatHoSo, khaiHoanCanh, useHoSo } from "@/lib/hoso";
+import { capNhatHoSo, khaiHoanCanh, useHoSo, type HoSo } from "@/lib/hoso";
 import { KHOA_KE_HOACH, ngayHien } from "@/lib/ke-hoach";
 import { useSatBan, type ViecSatBan } from "@/lib/sat-ban";
 import { cn } from "@/lib/utils";
@@ -49,12 +51,21 @@ function TheViec({ v, moDun }: { v: ViecSatBan; moDun: string }) {
 }
 
 /** `coHoi` = trang đã có ô hỏi hoàn cảnh riêng ngay phía trên (chưa khai thì không mời lần hai). */
-export function SatVoiBan({ moDun, coHoi, onSua, className }: { moDun: string; coHoi?: boolean; onSua?: () => void; className?: string }) {
+type Props = { moDun: string; coHoi?: boolean; onSua?: () => void; className?: string };
+export function SatVoiBan(p: Props) {
   const hoSo = useHoSo();
-  const d = useSatBan(true);
+  const { ngonNgu, ban } = useNgonNgu();
+  return hoSo && ngonNgu === "vi" && !ban ? <Khoi {...p} hoSo={hoSo} /> : null;
+}
+
+function Khoi({ moDun, coHoi, onSua, className, hoSo }: Props & { hoSo: HoSo }) {
+  // Khối nằm dưới lời mở đầu: cuộn gần tới mới gọi engine — người chỉ xem đầu trang không tốn một lượt tính (hạn mức 120 lượt/phút/người).
+  const cho = useRef<HTMLDivElement>(null);
+  const gan = useGan(useCallback(() => cho.current, []), 600);
+  const d = useSatBan(gan);
   const [chon, setChon] = useState<HoanCanh | null>(null);
-  if (!hoSo || d === null) return null;
-  if (d === undefined) return <div className={cn("glass h-80 animate-pulse rounded-3xl motion-reduce:animate-none print:hidden", className)} aria-hidden />;
+  if (gan && d === null) return null;
+  if (!d) return <div ref={cho} className={cn("glass h-80 animate-pulse rounded-3xl motion-reduce:animate-none print:hidden", className)} data-testid="sat-ban-cho" aria-hidden />;
   const dang = d.du_lieu.filter((x) => x.co);
   // Ba điều hoàn cảnh mở cùng một bảng chọn → một nút, không ba nút giống nhau.
   const thieuKhai = !coHoi || d.da_khai ? d.du_lieu.filter((x) => !x.co && laKhai(x.ma)) : [];

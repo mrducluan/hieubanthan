@@ -46,7 +46,7 @@ export default defineConfig({
   webServer: [
     {
       command: `cd ../engine && python -m uvicorn app.main:app --port ${ENGINE_PORT}`,
-      url: `http://localhost:${ENGINE_PORT}/health`, env: TAT, reuseExistingServer: !process.env.CI, timeout: 60_000,
+      url: `http://localhost:${ENGINE_PORT}/health`, env: { ...TAT, ENGINE_LUOT_PHUT: "100000" }, reuseExistingServer: !process.env.CI, timeout: 60_000,
     },
     {
       // Xoá bộ nhớ đệm dữ liệu (unstable_cache: bảng tỉ lệ kiểm chứng 1 giờ, cài đặt 60 giây) — tồn tại qua các lần chạy
