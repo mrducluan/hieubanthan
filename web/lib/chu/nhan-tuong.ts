@@ -261,7 +261,7 @@ export const CHU_NHAN_TUONG_UI = {
   // ---------------------------------------------------------------- năm nay: lá số × gương mặt × bàn tay (DoiChieuTuongMenh — CHANG-3)
   "dctm.nho": m("Đối chiếu", "Ba cách nhìn · đọc riêng, không gộp điểm", "Three views · read separately, no combined score"),
   "dctm.tieu_de": m("Đối chiếu", "Năm nay lá số, gương mặt và bàn tay nói gì?", "What do your chart, face and hands say about this year?"),
-  "dctm.ns": m("Đối chiếu", "Ngày sinh dương lịch", "Birth date"),
+  "dctm.ns": m("Đối chiếu", "Ngày sinh", "Birth date"),
   "dctm.theo_ho_so": m("Đối chiếu", "Theo hồ sơ của bạn: sinh {ngay}", "From your profile: born {ngay}"),
   "dctm.gt_theo_ho_so": m("Đối chiếu", "giới tính {gt}", "gender {gt}"),
   "dctm.gt": m("Đối chiếu", "Giới tính", "Gender"),

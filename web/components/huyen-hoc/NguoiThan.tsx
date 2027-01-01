@@ -5,6 +5,7 @@
 // "Đúng với mình / Chưa đúng" (KiemChung — phiếu nói về lá số của người bấm), "Lưu" câu trả lời (luan_giai_luu), và trang
 // Tử vi ẩn Luận giải toàn bộ (trả Sao), Định giờ sinh, Xem lá số 2 người. Đo lường chỉ MÃ (nguoi_than_luu/xem/xoa),
 // không tên, không ngày sinh.
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { useId, useState } from "react";
 import { ArrowRight, ChevronDown, Lock, Trash2, UserPlus, Users } from "lucide-react";
 import Lien from "@/components/khung/Lien";
@@ -22,6 +23,7 @@ import {
 } from "@/lib/nguoi-than";
 import { cn } from "@/lib/utils";
 import { useChuTuVi } from "@/components/huyen-hoc/chu-tu-vi";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 
 /** EN-ALL: tên quan hệ + tên hiển thị người thân theo ngôn ngữ (bản Việt: TEN_QUAN_HE / tenHien như cũ). */
@@ -35,7 +37,6 @@ function useTenNT() {
 export { XemNguoiThanCtx, useXemNguoiThan } from "@/components/huyen-hoc/XemNguoiThan";
 
 const p2 = (v: string) => v.padStart(2, "0");
-const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
 
 function useBaoLuu() {
   const c = useChuChung();
@@ -121,29 +122,9 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
           </Select>
         </div>
       </div>
-      <fieldset className="space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <legend className="text-sm font-medium text-fg-muted">{t("nt.ngay_sinh")}</legend>
-          <div role="radiogroup" aria-label={t("nt.loai_lich")} className="flex rounded-full border border-line p-0.5 text-xs">
-            {(["duong", "am"] as const).map((l) => (
-              <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)}
-                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "bg-gold text-bg" : "text-fg-muted hover:text-fg")}>
-                {l === "duong" ? t("f.duong_lich") : t("f.am_lich")}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
-          <Input aria-label={t("nt.o_ngay")} inputMode="numeric" placeholder={t("f.ngay")} value={ngay} className="text-center" onChange={(e) => setNgay(chiSo(e.target.value, 2))} />
-          <Input aria-label={t("nt.o_thang")} inputMode="numeric" placeholder={t("f.thang")} value={thang} className="text-center" onChange={(e) => setThang(chiSo(e.target.value, 2))} />
-          <Input aria-label={t("nt.o_nam")} inputMode="numeric" placeholder={t("f.nam")} value={nam} className="text-center" onChange={(e) => setNam(chiSo(e.target.value, 4))} />
-        </div>
-        {lich === "am" && (
-          <label className="flex items-center gap-2 text-sm text-fg-muted">
-            <input type="checkbox" checked={nhuan} onChange={(e) => setNhuan(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" /> {t("f.thang_nhuan")}
-          </label>
-        )}
-      </fieldset>
+      <ONgaySinh id="nt" nhan={t("nt.ngay_sinh")} gia={{ lich, ngay, thang, nam, nhuan }} doi={(v) => { setLich(v.lich); setNgay(v.ngay); setThang(v.thang); setNam(v.nam); setNhuan(v.nhuan); }}
+        tenO={{ ngay: t("nt.o_ngay"), thang: t("nt.o_thang"), nam: t("nt.o_nam") }} goiY={{ ngay: t("f.ngay"), thang: t("f.thang"), nam: t("f.nam") }}
+        chuLich={{ duong: t("f.duong_lich"), am: t("f.am_lich") }} chuLoaiLich={t("nt.loai_lich")} chuNhuan={t("f.thang_nhuan")} />
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="space-y-1.5">
           <Label htmlFor="nt-gio">{t("f.gio_sinh")}</Label>
@@ -152,12 +133,7 @@ export function FormNguoiThan({ onXong }: { onXong: (nt: NguoiThan) => void }) {
             <input type="checkbox" checked={khongBietGio} onChange={(e) => setKhongBietGio(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" /> {t("f.khong_biet_gio")}
           </label>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="nt-gioi-tinh">{t("f.gioi_tinh")}</Label>
-          <Select id="nt-gioi-tinh" value={gioiTinh} onChange={(e) => setGioiTinh(e.target.value)}>
-            <option value="">{t("f.chon")}</option><option value="nam">{t("f.nam_gioi")}</option><option value="nu">{t("f.nu_gioi")}</option>
-          </Select>
-        </div>
+        <ChonGioiTinh id="nt-gioi-tinh" nhan={t("f.gioi_tinh")} chu={{ nu: t("f.nu_gioi"), nam: t("f.nam_gioi") }} gia={gioiTinh} doi={setGioiTinh} />
         <ONoiSinh id="nt" nhan={t("f.noi_sinh")} lopO="h-12" tinh={noiSinh} ngoai={muiGio} doi={(x, n) => { setNoiSinh(x); setMuiGio(n); }} onNoi={setNoiChon} />
         {canVung && (
           <div className="space-y-1.5 sm:col-span-3">

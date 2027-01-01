@@ -2,12 +2,13 @@
 // doanh · Hợp đôi có lớp "theo tuổi" (không điểm) · Quản lý nhân sự nêu tên người và căn cứ · Chân dung tách "lệch một bậc" với
 // "ngược nhau" và bấm dòng thì MỞ chương. Engine thật.
 import { test, expect } from "@playwright/test";
-import { napHoSo, HO_SO_MAU } from "./_hoso";
+import { napHoSo, HO_SO_MAU, dienNgaySinh, chonGioi } from "./_hoso";
 
 test("/co-van: 'giám đốc kinh doanh … 6 tháng tới' là chuyển việc trong khung 6 tháng; vay ngân hàng có lời riêng", async ({ page }) => {
   await page.goto("/co-van");
   await page.getByTestId("co-van-o-cau-hoi").fill("Tôi có nên nhận lời mời làm giám đốc kinh doanh ở công ty khác trong 6 tháng tới không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1982-08-15");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1982-08-15");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
   await expect(page.getByTestId("co-van-ket-qua")).toBeVisible({ timeout: 30_000 });
   const hieu = page.getByTestId("co-van-hieu-cau");
@@ -96,7 +97,8 @@ test("/chan-dung: ma trận tách 'lệch một bậc' với 'ngược nhau', c�
 test("/co-van: hỏi THỜI ĐIỂM tuyển thêm người được trả lời (không xét chọn ai); câu chọn người theo tuổi vẫn bị từ chối", async ({ page }) => {
   await page.goto("/co-van");
   await page.getByTestId("co-van-o-cau-hoi").fill("Tháng 3 tôi có nên tuyển thêm 2 nhân viên không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1982-08-15");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1982-08-15");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
   await expect(page.getByTestId("co-van-ket-qua")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("co-van-hieu-cau")).toContainText("tuyển thêm người");

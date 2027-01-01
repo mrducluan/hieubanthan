@@ -5,7 +5,8 @@ import { HO_SO_MAU, napHoSo } from "./_hoso";
 
 test("chiêm tinh: khách chưa có hồ sơ — form trống, không điền sẵn ngày giờ của ai", async ({ page }) => {
   await page.goto("/chiem-tinh");
-  await expect(page.getByTestId("ct-ngay-sinh")).toHaveValue("");
+  for (const o of await page.getByTestId("ct-ngay-sinh").locator('input[inputmode="numeric"]').all()) await expect(o).toHaveValue("");
+  await expect(page.getByTestId("ct-gioi-tinh")).toHaveAttribute("data-gia-tri", ""); // không chọn sẵn "Nam"
   await expect(page.getByTestId("ct-gio-sinh")).toHaveValue("");
 });
 

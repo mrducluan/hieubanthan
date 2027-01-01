@@ -3,7 +3,7 @@
 //   CT-MOC    /chiem-tinh  thẻ chu kỳ Thổ tinh nói đúng mốc đã qua + mốc vừa qua / sắp tới
 //   TS-PH-SAU /than-so     phái Phillips (mặc định) cũng có Biểu đồ ngày sinh, Năm cá nhân, số theo tên
 import { expect, test } from "@playwright/test";
-import { chonNoi, napHoSo } from "./_hoso";
+import { chonNoi, napHoSo, dienNgaySinh, chonGioi } from "./_hoso";
 
 test("KM-LUOI: bảng hướng × giờ khớp 13 khung giờ, bấm một ô mở đúng hướng ở đúng giờ", async ({ page }) => {
   await page.goto("/ky-mon");
@@ -41,7 +41,8 @@ test("KM-LUOI: điện thoại 390px không cuộn ngang", async ({ page }) => {
 test("CT-MOC: người 34 tuổi không nhận câu \"Chưa tới mốc Thổ tinh\"; có mốc vừa qua và mốc sắp tới", async ({ page }) => {
   await page.goto("/chiem-tinh");
   await expect(async () => {
-    await page.getByTestId("ct-ngay-sinh").fill("1992-09-14");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1992-09-14");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("08:00");
     await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
     await expect(page.getByTestId("ct-nut-lap")).toBeEnabled({ timeout: 1_000 });

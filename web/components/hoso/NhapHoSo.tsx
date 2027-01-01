@@ -1,10 +1,14 @@
 "use client";
 import Link from "@/components/khung/Lien";
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { useEffect, useRef, useState } from "react";
 import { useChuChung } from "@/components/cms/ChuChung";
 import { ArrowRight, ChevronDown, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
+import { ChonHoanCanh, type HoanCanh } from "@/components/hoso/ChonHoanCanh";
+import { conThieuCho, NhapTungBuoc } from "@/components/hoso/NhapTungBuoc";
+import { BaONgay, ChonLich } from "@/components/hoso/ONgaySinh";
 import { Label } from "@/components/ui/label";
 import { dinhNgay, ngayAmEn } from "@/lib/dinh-dang";
 import { GIO_DAI_DIEN_KHONG_BIET, luuHoSo, moTaAm, ngayHopLe, NUOC_NGOAI, HoSo } from "@/lib/hoso";
@@ -18,7 +22,9 @@ import { ghiDongY, thuHoiDongY, useDongYDuLieu } from "@/lib/dong-y-du-lieu";
 import { cn } from "@/lib/utils";
 import { ChuNhan } from "@/components/cms/ChuNhan";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
-import { useDuong } from "@/components/khung/NgonNgu";
+import { useDuong, useNgonNgu } from "@/components/khung/NgonNgu";
+import { hoanCanhDeLuu, tuoiNhap as tinhTuoiNhap, tuoiTron } from "@/lib/hoi-hoan-canh";
+import { nhomNhap } from "@/lib/thu-nghiem-nhap";
 import { maHien } from "@/components/khung/cau";
 import { MUI_GIO_KHOA } from "@/lib/chu/giao-dien";
 
@@ -31,6 +37,9 @@ interface Props {
   can?: "day_du" | "gioi_tinh";
   onXong: (h: HoSo) => void;
   className?: string;
+  /** Mã mảng + biến thể cho đo lường bước nhập. */
+  moDun?: string;
+  bienThe?: string;
 }
 
 interface KetQuaDoi {
@@ -56,41 +65,21 @@ interface KetQuaDoi {
 // ĐY-1: chưa có đồng ý xử lý dữ liệu (lib/dong-y-du-lieu) → khối đồng ý ngắn ngay trên nút, nút thành "Đồng ý và xem kết
 // quả", và KHÔNG gửi gì lên máy chủ (kể cả xem trước đổi lịch) cho tới khi người dùng bấm. Đã đồng ý → nút như cũ + dòng
 // "Bạn đã đồng ý · Thu hồi" (thu hồi = xoá đồng ý + hồ sơ trên máy). Không modal che trang, không ô tích sẵn.
-/** HC-2b: lựa chọn chỉ hợp từ một tuổi (khớp `hoan_canh.TUOI_TOI_THIEU_KHAI` của engine — engine bỏ lần nữa nếu lọt). */
-const TUOI_TOI_THIEU_KHAI: Record<string, number> = { con_lon: 30, nghi_huu: 40 };
-
-/** HC-2: chỉ giữ giá trị hoàn cảnh hợp lệ và hợp tuổi (bỏ ô "Không muốn nói"). */
-function hoanCanhHopLe(tinhTrang: string, conCai: string, congViec: string, tuoi: number):
-  Partial<Pick<HoSo, "tinh_trang" | "con_cai" | "cong_viec">> {
-  const hop = (v: string) => tuoi >= (TUOI_TOI_THIEU_KHAI[v] ?? 0);
-  const tt = HoSo.shape.tinh_trang.unwrap().safeParse(tinhTrang);
-  const cc = HoSo.shape.con_cai.unwrap().safeParse(conCai);
-  const cv = HoSo.shape.cong_viec.unwrap().safeParse(congViec);
-  return { ...(tt.success ? { tinh_trang: tt.data } : {}), ...(cc.success && hop(cc.data) ? { con_cai: cc.data } : {}),
-    ...(cv.success && hop(cv.data) ? { cong_viec: cv.data } : {}) };
+/**
+ * NHAP-CHUNG — cửa vào DUY NHẤT của mọi mảng cho hồ sơ người dùng. Điện thoại, bản Việt, hồ sơ còn thiếu gì đó → nhập từng câu (NhapTungBuoc);
+ * máy tính, ngôn ngữ khác, hoặc đang sửa hồ sơ đã đủ → form một trang bên dưới. Hai cách dùng chung ô ngày sinh, ô nơi sinh, nút hoàn cảnh.
+ */
+export function NhapHoSo(p: Props) {
+  const { ngonNgu, ban } = useNgonNgu();
+  const c = useChuChung();
+  const [dien, setDien] = useState<Partial<HoSo> | undefined>(p.dien);
+  const [tungBuoc] = useState(() => !p.dien && ngonNgu === "vi" && !ban && nhomNhap() === "buoc" && conThieuCho(p.macDinh, p.can));
+  if (tungBuoc && !dien)
+    return <NhapTungBuoc macDinh={p.macDinh ?? null} can={p.can} moDun={p.moDun ?? "ho_so"} bienThe={p.bienThe} nutGui={p.nutGui ?? c("ho_so.nut_xem")} onXong={p.onXong} onFormDayDu={setDien} />;
+  return <FormHoSo {...p} dien={dien} />;
 }
 
-/** Tuổi tròn theo đồng hồ máy (−1 khi ngày chưa hợp lệ). */
-function tuoiTron(nam: number, thang: number, ngay: number): number {
-  if (!(nam > 1900 && thang >= 1 && thang <= 12 && ngay >= 1 && ngay <= 31)) return -1;
-  const h = new Date();
-  return h.getFullYear() - nam - ((h.getMonth() + 1 < thang || (h.getMonth() + 1 === thang && h.getDate() < ngay)) ? 1 : 0);
-}
-
-/** EN-2 mục 5: chỉ hỏi tình trạng người đủ 16 tuổi tròn (TUOI-16, trước 18) (review T1: so đủ ngày/tháng/năm — không thu dữ liệu
- *  của người 17 tuổi sinh cuối năm). Chỉ lọc hiển thị; lời theo tuổi do engine chọn. */
-function duNguoiLon(nam: number, thang: number, ngay: number): boolean {
-  return tuoiTron(nam, thang, ngay) >= 16;               // TUOI-16: khớp `config.TUOI_NGUOI_LON` của engine
-}
-
-/** Ô đang gõ có thể là ngày ÂM (đi sau ngày dương ~1 tháng): cộng một tháng trước khi so — nghiêng về không hỏi sớm. Lúc
- *  lưu dùng ngày dương đã đổi (`dg`). */
-function duNguoiLonNhap(lich: "duong" | "am", nam: number, thang: number, ngay: number): boolean {
-  if (lich !== "am") return duNguoiLon(nam, thang, ngay);
-  return thang >= 12 ? duNguoiLon(nam + 1, 1, ngay) : duNguoiLon(nam, thang + 1, ngay);
-}
-
-export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
+function FormHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
   const c = useChuChung();
   const { c: g, en } = useChuGiaoDien();
   const dd = useDuong();
@@ -122,13 +111,10 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
   const nuoc = noiChon && !noiChon.tinh ? noiChon.nuoc.toLowerCase() : "";
   const [kqMuiGio, setKqMuiGio] = useState<KetQuaMuiGio | null>(null);
   const [vung, setVung] = useState<string>(macDinh?.vung ?? "");
-  // EN-2 mục 5: tình trạng tự chọn (chỉ trên máy). Giữ giá trị cũ cả khi ô không hiện ở trang đang mở.
-  const [tinhTrang, setTinhTrang] = useState<string>(macDinh?.tinh_trang ?? "");
-  // HC-2: con cái + công việc hiện tại tự khai (cùng luật với tình trạng: chỉ trên máy, chỉ người từ 16 tuổi).
-  const [conCai, setConCai] = useState<string>(macDinh?.con_cai ?? "");
-  const [congViec, setCongViec] = useState<string>(macDinh?.cong_viec ?? "");
-  // HC-2b: tuổi theo ô đang gõ (ngày âm lệch ~1 tháng — chỉ để ẩn lựa chọn không hợp tuổi; lúc lưu xét lại theo ngày dương).
-  const tuoiNhap = tuoiTron(Number(nam) || 0, Number(thang) || 0, Number(ngay) || 0);
+  // Hoàn cảnh tự khai (HC-2): chỉ trên máy, từ 16 tuổi; giữ giá trị cũ cả khi khối không hiện ở trang đang mở.
+  const [hoanCanh, setHoanCanh] = useState<HoanCanh>({ ...(macDinh ?? dien)?.tinh_trang ? { tinh_trang: (macDinh ?? dien)!.tinh_trang } : {},
+    ...(macDinh ?? dien)?.con_cai ? { con_cai: (macDinh ?? dien)!.con_cai } : {}, ...(macDinh ?? dien)?.cong_viec ? { cong_viec: (macDinh ?? dien)!.cong_viec } : {} });
+  const tuoiNhap = tinhTuoiNhap(lich, Number(ngay) || 0, Number(thang) || 0, Number(nam) || 0, new Date());
   const [doi, setDoi] = useState<KetQuaDoi | null>(null);
   const [loiDoi, setLoiDoi] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -136,9 +122,6 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
   const [moDongY, setMoDongY] = useState(false);
   const namTruoc = /^(ko|zh)/.test(maHien());
   const xepNgay = <T,>(o: T[]) => (namTruoc ? [...o].reverse() : o);
-  const ngayRef = useRef<HTMLInputElement>(null);
-  const thangRef = useRef<HTMLInputElement>(null);
-  const namRef = useRef<HTMLInputElement>(null);
 
   const d = Number(ngay), m = Number(thang), y = Number(nam);
   const duSo = d > 0 && m > 0 && nam.length === 4 && y >= 1900;
@@ -238,7 +221,7 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
       ...(nuocNgoai && utcNoiSinh !== "" ? { utc_noi_sinh: Number(utcNoiSinh) } : {}),
       ...(nuocNgoai && muiGio ? { mui_gio: muiGio } : {}),
       ...(canVung && (vung === "north" || vung === "south") ? { vung } : {}),
-      ...(duNguoiLon(dg.nam, dg.thang, dg.ngay) ? hoanCanhHopLe(tinhTrang, conCai, congViec, tuoiTron(dg.nam, dg.thang, dg.ngay)) : {}),
+      ...(hoanCanhDeLuu(hoanCanh, tuoiTron(dg, new Date())) as Partial<HoSo>),
       ...(macDinh?.tao_luc ? { tao_luc: macDinh.tao_luc } : {}),
     });
     if (!macDinh) baoHoSoMoi(nuocNgoai);
@@ -250,11 +233,10 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
     thuHoiDongY();
     setTen(""); setNgay(""); setThang(""); setNam(""); setNhuan(false); setLich("duong"); setLichAm("viet");
     setTenKhac(""); setGio(""); setDoTin("exact"); setGioiTinh(""); setNoiSinh(""); setMuiGio(""); setGioMuaHe(false); setVung("");
-    setUtcNoiSinh(""); setTinhTrang("");
+    setUtcNoiSinh(""); setHoanCanh({});
     setMoThem(Boolean(can)); setDoi(null); setLoiDoi(null); setLoi(null);
   }
 
-  const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
   const tieuDeThem = can === "day_du" ? c("ho_so.them_day_du")
     : can === "gioi_tinh" ? c("ho_so.them_gioi_tinh") : c("ho_so.them_khong_bat_buoc");
 
@@ -269,14 +251,7 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
       <fieldset className="space-y-2">
         <div className="flex items-center justify-between gap-3">
           <legend className="text-sm font-medium text-fg-muted">{c("ho_so.ngay_sinh")}</legend>
-          <div role="radiogroup" aria-label={g("hs.loai_lich")} className="flex rounded-full border border-line p-0.5 text-xs">
-            {(["duong", "am"] as const).map((l) => (
-              <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)}
-                className={cn("vung-cham rounded-full px-3 py-1.5 font-medium transition-all", lich === l ? "btn-primary-v2" : "text-fg-muted hover:text-fg")}>
-                {l === "duong" ? g("hs.duong_lich") : g("hs.am_lich")}
-              </button>
-            ))}
-          </div>
+          <ChonLich lich={lich} doi={setLich} nhan={g("hs.loai_lich")} chu={{ duong: g("hs.duong_lich"), am: g("hs.am_lich") }} />
         </div>
         {/* EN-ALL GĐ 4: người đọc Mỹ quen tháng trước ngày — bản Anh ghi rõ nhãn từng ô (thứ tự ô và dữ liệu gửi đi không đổi). */}
         {en && (
@@ -285,16 +260,8 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
           </div>
         )}
         {/* BA-7: tiếng Hàn, tiếng Hoa viết năm – tháng – ngày; thứ tự ô, nhãn và con trỏ nhảy theo đúng lối ấy. */}
-        <div className={cn("grid gap-2", namTruoc ? "grid-cols-[1.35fr_1fr_1fr]" : "grid-cols-[1fr_1fr_1.35fr]")}>
-          {xepNgay([
-            <Input key="ngay" ref={ngayRef} aria-label={g("hs.ngay")} name="ngay-sinh-ngay" autoComplete={lich === "duong" ? "bday-day" : "off"} inputMode="numeric" placeholder={g("hs.ngay")} value={ngay} className="px-2 text-center sm:px-3"
-              onChange={(e) => { const v = chiSo(e.target.value, 2); setNgay(v); if (!namTruoc && v.length === 2) thangRef.current?.focus(); }} />,
-            <Input key="thang" ref={thangRef} aria-label={g("hs.thang")} name="ngay-sinh-thang" autoComplete={lich === "duong" ? "bday-month" : "off"} inputMode="numeric" placeholder={g("hs.thang")} value={thang} className="px-2 text-center sm:px-3"
-              onChange={(e) => { const v = chiSo(e.target.value, 2); setThang(v); if (v.length === 2) (namTruoc ? ngayRef : namRef).current?.focus(); }} />,
-            <Input key="nam" ref={namRef} aria-label={g("hs.nam")} name="ngay-sinh-nam" autoComplete={lich === "duong" ? "bday-year" : "off"} inputMode="numeric" placeholder={g("hs.nam")} value={nam} className="px-2 text-center sm:px-3"
-              onChange={(e) => { const v = chiSo(e.target.value, 4); setNam(v); if (namTruoc && v.length === 4) thangRef.current?.focus(); }} />,
-          ])}
-        </div>
+        <BaONgay gia={{ ngay, thang, nam }} doi={(v) => { setNgay(v.ngay); setThang(v.thang); setNam(v.nam); }} namTruoc={namTruoc} tuDien={{ ten: "ngay-sinh", bat: lich === "duong" }}
+          nhan={{ ngay: g("hs.ngay"), thang: g("hs.thang"), nam: g("hs.nam") }} goiY={{ ngay: g("hs.ngay"), thang: g("hs.thang"), nam: g("hs.nam") }} lopO="sm:px-3" />
         {lich === "am" && (
           <div role="radiogroup" aria-label={g("hs.am_theo")} className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             <span>{g("hs.am_theo_chu")}</span>
@@ -382,14 +349,7 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
                 {g("hs.khong_biet_gio")}
               </p>
             )}
-            <div className="space-y-2">
-              <Label htmlFor="gioi-tinh">{c("ho_so.gioi_tinh")}</Label>
-              <Select id="gioi-tinh" value={gioiTinh} onChange={(e) => setGioiTinh(e.target.value)}>
-                <option value="">{g("hs.chon")}</option>
-                <option value="nam">{g("hs.nam_gioi")}</option>
-                <option value="nu">{g("hs.nu_gioi")}</option>
-              </Select>
-            </div>
+            <ChonGioiTinh id="gioi-tinh" nhan={c("ho_so.gioi_tinh")} chu={{ nu: g("hs.nu_gioi"), nam: g("hs.nam_gioi") }} gia={gioiTinh} doi={setGioiTinh} />
             {can !== "gioi_tinh" && (
               <ONoiSinh id="hs" oId="noi-sinh" lopO="h-12" nhan={c("ho_so.noi_sinh")} tinh={noiSinh} ngoai={muiGio}
                 doi={(t, n) => { setNoiSinh(t); setMuiGio(n); }} onNoi={setNoiChon} />
@@ -444,47 +404,10 @@ export function NhapHoSo({ macDinh, dien, nutGui, can, onXong, className }: Prop
                 </Select>
               </div>
             )}
-            {can === "day_du" && duNguoiLonNhap(lich, Number(nam) || 0, Number(thang) || 0, Number(ngay) || 0) && (
-              <div className="space-y-2 sm:col-span-2">
+            {can === "day_du" && tuoiNhap >= 16 && (
+              <div className="space-y-3 sm:col-span-2" data-testid="khoi-hoan-canh">
                 <p className="text-sm font-medium text-fg">{g("hs.hoan_canh_tieu_de")}</p>
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="tinh-trang">{g("hs.tinh_trang")}</Label>
-                    <Select id="tinh-trang" value={tinhTrang} onChange={(e) => setTinhTrang(e.target.value)}>
-                      <option value="">{g("hs.khong_noi")}</option>
-                      <option value="doc_than">{g("hs.doc_than")}</option>
-                      <option value="hen_ho">{g("hs.hen_ho")}</option>
-                      <option value="ket_hon">{g("hs.ket_hon")}</option>
-                      <option value="ly_hon">{g("hs.ly_hon")}</option>
-                      <option value="goa">{g("hs.goa")}</option>
-                      {/* giá trị cũ của máy đã lưu (co_doi trước HC-2, tung_ket_hon trước HC-2c) — chỉ hiện để không mất lựa chọn */}
-                      {tinhTrang === "tung_ket_hon" && <option value="tung_ket_hon">{g("hs.tung_ket_hon")}</option>}
-                      {tinhTrang === "co_doi" && <option value="co_doi">{g("hs.co_doi")}</option>}
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="con-cai">{g("hs.con_cai")}</Label>
-                    <Select id="con-cai" value={conCai} onChange={(e) => setConCai(e.target.value)}>
-                      <option value="">{g("hs.khong_noi")}</option>
-                      <option value="chua_co">{g("hs.chua_co_con")}</option>
-                      <option value="con_nho">{g("hs.con_nho")}</option>
-                      {tuoiNhap >= TUOI_TOI_THIEU_KHAI.con_lon! && <option value="con_lon">{g("hs.con_lon")}</option>}
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="cong-viec">{g("hs.cong_viec")}</Label>
-                    <Select id="cong-viec" value={congViec} onChange={(e) => setCongViec(e.target.value)}>
-                      <option value="">{g("hs.khong_noi")}</option>
-                      <option value="di_hoc">{g("hs.di_hoc")}</option>
-                      <option value="lam_cong">{g("hs.lam_cong")}</option>
-                      <option value="kinh_doanh">{g("hs.kinh_doanh")}</option>
-                      <option value="tim_viec">{g("hs.tim_viec")}</option>
-                      {tuoiNhap >= TUOI_TOI_THIEU_KHAI.nghi_huu! && <option value="nghi_huu">{g("hs.nghi_huu")}</option>}
-                    </Select>
-                  </div>
-                </div>
-                {tinhTrang === "co_doi" && <p className="text-xs text-gold" data-testid="tinh-trang-cu">{g("hs.co_doi_chon_lai")}</p>}
-                {tinhTrang === "tung_ket_hon" && <p className="text-xs text-gold" data-testid="tinh-trang-cu">{g("hs.tung_ket_hon_chon_lai")}</p>}
+                <ChonHoanCanh tuoi={tuoiNhap} gia={hoanCanh} doi={setHoanCanh} />
                 <p className="text-xs text-fg-faint" data-testid="tinh-trang-ghi-chu">{g("hs.tinh_trang_ghi_chu")}</p>
               </div>
             )}

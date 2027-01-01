@@ -1,20 +1,24 @@
 // EN-2 mục 5 — tình trạng (độc thân / có đôi) người dùng TỰ CHỌN, chỉ lưu trên máy, đi kèm lá số tới engine để báo cáo
 // đời sống chọn lời ở chương Tình yêu / Gia đình. Người dưới 16 tuổi không được hỏi (TUOI-16).
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { chonNoi, HO_SO_MAU, napHoSo } from "./_hoso";
 
 const { noi_sinh: _bo, ...THIEU_NOI_SINH } = HO_SO_MAU;
+// NHAP-CHUNG: ba hàng nút thay ba ô thả xuống (chữ dài không còn bị cắt). Đang chọn = aria-pressed.
+const hang = (p: Page, ten: string) => p.getByTestId("khoi-hoan-canh").getByRole("group", { name: ten, exact: true });
+const nut = (h: Locator, v: string) => h.locator(`button[data-gia-tri="${v}"]`);
+const dangChon = async (h: Locator) => h.locator('button[aria-pressed="true"]').evaluateAll((ds) => ds.map((d) => (d as HTMLElement).dataset.giaTri));
 
 test("chọn tình trạng → lưu trên máy, gửi kèm lá số, báo cáo có hộp theo hoàn cảnh", async ({ page }) => {
   await napHoSo(page, THIEU_NOI_SINH);
   await page.goto("/tu-vi");
   await chonNoi(page.getByLabel("Nơi sinh"), "Hà Nội");
-  const tt = page.getByLabel("Tình trạng hôn nhân");
-  await expect(tt).toHaveValue("");
+  const tt = hang(page, "Tình trạng hôn nhân");
+  await expect.poll(() => dangChon(tt)).toEqual([]);
   await expect(page.getByTestId("tinh-trang-ghi-chu")).toContainText("máy chủ không lưu");
-  await tt.selectOption("ket_hon");
-  await page.getByLabel("Con cái").selectOption("con_nho");
-  await page.getByLabel("Công việc hiện tại").selectOption("kinh_doanh");
+  await nut(tt, "ket_hon").click();
+  await nut(hang(page, "Con cái"), "con_nho").click();
+  await nut(hang(page, "Công việc hiện tại"), "kinh_doanh").click();
   // CRO-2: lập lá số xong Tử vi tự tải chương 1 — chờ chính lượt gọi đó (không còn nút mở).
   const [req, res] = await Promise.all([
     page.waitForRequest((r) => r.url().endsWith("/api/tuvi/luan-giai") && r.method() === "POST"),
@@ -66,9 +70,10 @@ test("bỏ chọn tình trạng → xoá khỏi hồ sơ, không gửi", async (
   await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "doc_than" });
   await page.goto("/tu-vi");
   await chonNoi(page.getByLabel("Nơi sinh"), "Hà Nội");
-  const tt = page.getByLabel("Tình trạng hôn nhân");
-  await expect(tt).toHaveValue("doc_than");
-  await tt.selectOption("");
+  const tt = hang(page, "Tình trạng hôn nhân");
+  await expect.poll(() => dangChon(tt)).toEqual(["doc_than"]);
+  await nut(tt, "doc_than").click(); // chạm lại = bỏ chọn
+  expect(await dangChon(tt)).toEqual([]);
   await page.getByRole("button", { name: "Lập lá số của tôi" }).click();
   await expect(page.getByRole("group", { name: /Lá số Tử vi/ })).toBeVisible();
   const h = await page.evaluate(() => JSON.parse(localStorage.getItem("hbt.hoso.v1")!));
@@ -79,7 +84,7 @@ test("người dưới 16 tuổi không được hỏi tình trạng", async ({ 
   await napHoSo(page, { ...THIEU_NOI_SINH, nam: new Date().getFullYear() - 14 });
   await page.goto("/tu-vi");
   await expect(page.getByLabel("Nơi sinh")).toBeVisible();
-  await expect(page.getByLabel("Tình trạng hôn nhân")).toHaveCount(0);
+  await expect(hang(page, "Tình trạng hôn nhân")).toHaveCount(0);
 });
 
 test("chính sách quyền riêng tư nêu tình trạng chỉ lưu trên máy", async ({ page }) => {
@@ -90,29 +95,29 @@ test("chính sách quyền riêng tư nêu tình trạng chỉ lưu trên máy",
 test("máy đã lưu \"Đang có đôi\" (trước HC-2) vẫn đọc được và được nhắc chọn lại", async ({ page }) => {
   await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "co_doi" });
   await page.goto("/tu-vi");
-  await expect(page.getByLabel("Tình trạng hôn nhân")).toHaveValue("co_doi");
+  await expect.poll(() => dangChon(hang(page, "Tình trạng hôn nhân"))).toEqual(["co_doi"]);
   await expect(page.getByTestId("tinh-trang-cu")).toBeVisible();
 });
 
 test("HC-2b: lựa chọn không hợp tuổi bị ẩn (24 tuổi không có \"Đã nghỉ hưu\", \"Con đã lớn\")", async ({ page }) => {
   await napHoSo(page, { ...THIEU_NOI_SINH, nam: new Date().getFullYear() - 24 });
   await page.goto("/tu-vi");
-  await expect(page.getByLabel("Công việc hiện tại")).toBeVisible();
-  await expect(page.getByLabel("Công việc hiện tại").locator('option[value="nghi_huu"]')).toHaveCount(0);
-  await expect(page.getByLabel("Con cái").locator('option[value="con_lon"]')).toHaveCount(0);
-  await expect(page.getByLabel("Con cái").locator('option[value="con_nho"]')).toHaveCount(1);
+  await expect(hang(page, "Công việc hiện tại")).toBeVisible();
+  await expect(nut(hang(page, "Công việc hiện tại"), "nghi_huu")).toHaveCount(0);
+  await expect(nut(hang(page, "Con cái"), "con_lon")).toHaveCount(0);
+  await expect(nut(hang(page, "Con cái"), "con_nho")).toHaveCount(1);
 });
 
 test("HC-2c: có \"Đã ly hôn, ly thân\" và \"Goá\"; máy đã lưu \"Đã từng kết hôn\" vẫn đọc được và được nhắc chọn lại", async ({ page }) => {
   await napHoSo(page, { ...THIEU_NOI_SINH, tinh_trang: "tung_ket_hon" });
   await page.goto("/tu-vi");
-  const tt = page.getByLabel("Tình trạng hôn nhân");
-  await expect(tt).toHaveValue("tung_ket_hon");
+  const tt = hang(page, "Tình trạng hôn nhân");
+  await expect.poll(() => dangChon(tt)).toEqual(["tung_ket_hon"]);
   await expect(page.getByTestId("tinh-trang-cu")).toContainText("Goá");
-  await expect(tt.locator('option[value="ly_hon"]')).toHaveCount(1);
-  await expect(tt.locator('option[value="goa"]')).toHaveCount(1);
-  await tt.selectOption("goa");
-  await expect(tt.locator('option[value="tung_ket_hon"]')).toHaveCount(0);
+  await expect(nut(tt, "ly_hon")).toHaveCount(1);
+  await expect(nut(tt, "goa")).toHaveCount(1);
+  await nut(tt, "goa").click();
+  await expect(nut(tt, "tung_ket_hon")).toHaveCount(0);
 });
 
 test("HC-2e: Chân dung tổng hợp gửi kèm điều tự khai, chương Công việc & tiền có dòng \"Với bạn lúc này\"", async ({ page }) => {

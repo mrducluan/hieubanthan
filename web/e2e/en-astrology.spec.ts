@@ -1,7 +1,7 @@
 // Chặng 5 — Kiểm thử E2E /en/astrology (0% chữ Việt, Bi-Wheel Transit, Ma trận 13×13, Phẩm giá Ptolemy, Chu kỳ Đời, Composite),
 // Sơ đồ Tam Tài (/co-van) và La bàn 8 hướng Kỳ Môn (/ky-mon).
 import { expect, test, type Page } from "@playwright/test";
-import { chonNoi } from "./_hoso";
+import { chonNoi, dienNgaySinh, chonGioi } from "./_hoso";
 
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 
@@ -26,7 +26,9 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Western birth chart");
     expect(await chuVietTrongMain(page)).toEqual([]);
 
-    await page.getByTestId("ct-ngay-sinh").fill("1994-09-10");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1994-09-10");
+
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
     await chonNoi(page.getByTestId("ct-chon-noi"), "Hanoi");
     await page.getByTestId("ct-nut-lap").click();
@@ -48,7 +50,7 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
 
     // Kiểm tra Synastry Bi-Wheel & Composite Midpoint Wheel
     await page.getByTestId("tab-ct-hop-doi").click();
-    await page.getByTestId("syn-ngay-sinh-b").fill("1992-03-28");
+    await dienNgaySinh(page.getByTestId("syn-ngay-sinh-b"), "1992-03-28");
     await chonNoi(page.getByTestId("syn-b-chon-noi"), "Ho Chi Minh City");
     await page.getByTestId("syn-dong-y").check();
     await page.getByTestId("syn-nut-soi").click();
@@ -85,7 +87,8 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/astrology");
     // Chùm sao lớn Ma Kết / Bảo Bình (1990-01-15: 6 thiên thể tụ sát nhau) — kiểm chống chồng lấp + 0 cuộn ngang
-    await page.getByTestId("ct-ngay-sinh").fill("1990-01-15");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1990-01-15");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("12:00");
     await chonNoi(page.getByTestId("ct-chon-noi"), "Hanoi");
     await page.getByTestId("ct-nut-lap").click();
@@ -116,7 +119,8 @@ test.describe("Chặng 5 — /en/astrology & Hệ Biểu đồ Tương tác (Bi-
   test("/co-van hiển thị Sơ đồ Tam Tài trực giao & /ky-mon chuyển đổi La bàn 8 hướng mượt mà", async ({ page }) => {
     await page.goto("/co-van");
     await page.getByTestId("co-van-o-cau-hoi").fill("Tôi dự định đổi việc sang vai trò quản lý dự án vào quý tới");
-    await page.getByTestId("co-van-ngay-sinh").fill("1993-06-15");
+    await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1993-06-15");
+    await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
     await page.getByTestId("co-van-nut-gui").click();
 
     await expect(page.getByTestId("so-do-tam-tai-svg")).toBeVisible({ timeout: 15_000 });
@@ -146,7 +150,8 @@ test.describe("CHANG-5b — sửa sau review", () => {
 
   test("ô ngày vận hạn: năm ngoài 1926–2049 báo ngay cạnh ô, không gọi engine; đổi ngày chỉ gọi một lượt; đo không mang ngày sinh", async ({ page }) => {
     await page.goto("/chiem-tinh");
-    await page.getByTestId("ct-ngay-sinh").fill("1994-09-10");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1994-09-10");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
     await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
     await page.getByTestId("ct-nut-lap").click();

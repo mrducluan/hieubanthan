@@ -2,7 +2,7 @@
 // Kiểm: máy chủ đọc lại cung qua engine rồi ký; mã KHÔNG mang ngày giờ / nơi sinh, không tên người kia, không điểm số;
 // chưa có giờ sinh → không cung Mọc; trang nhận noindex, mời về /chiem-tinh?tu=st.|sd.; ảnh /og có cả bản dọc.
 import { expect, test } from "@playwright/test";
-import { chonNoi } from "./_hoso";
+import { chonNoi, dienNgaySinh, chonGioi } from "./_hoso";
 
 const giai = (ma: string) => Buffer.from(ma.split(".")[0]!, "base64url").toString("utf8");
 const BAN_DO = { ngay_sinh: "1997-03-15", gio_sinh: "09:30", noi_sinh: "ha-noi", gioi_tinh: "nam" };
@@ -70,7 +70,8 @@ test("thẻ Hợp đôi chiêm tinh: chỉ 'người ấy', hai cung Mặt Trờ
 
 test("/chiem-tinh: nút chia sẻ bản đồ sao + hợp đôi, đo share_created; #hop-doi mở thẳng tab hai người", async ({ page }) => {
   await page.goto("/chiem-tinh");
-  await page.getByTestId("ct-ngay-sinh").fill("1997-03-15");
+  await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1997-03-15");
+  await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
   await page.getByTestId("ct-gio-sinh").fill("09:30");
   await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
   await page.getByTestId("ct-nut-lap").click();
@@ -81,7 +82,7 @@ test("/chiem-tinh: nút chia sẻ bản đồ sao + hợp đôi, đo share_creat
   expect(link).not.toContain("1997");
 
   await page.getByTestId("tab-ct-hop-doi").click();
-  await page.getByTestId("syn-ngay-sinh-b").fill("1996-09-22");
+  await dienNgaySinh(page.getByTestId("syn-ngay-sinh-b"), "1996-09-22");
   await chonNoi(page.getByTestId("syn-b-chon-noi"), "TP Hồ Chí Minh");
   await page.getByTestId("syn-dong-y").check();
   await page.getByTestId("syn-nut-soi").click();

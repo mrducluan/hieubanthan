@@ -2,6 +2,8 @@
 // Chặng 3.2 — "Năm nay lá số, gương mặt và bàn tay nói gì?": ba cách nhìn đọc riêng, không gộp điểm. Có hồ sơ thì dùng
 // ngày sinh + giới tính của hồ sơ (không hỏi lại); thiếu mới hỏi, giới tính phải tự chọn (không mặc định). Chữ cố định ở
 // lib/chu/nhan-tuong.ts; tên sách + câu trích chỉ trong "Vì sao nói vậy".
+import { cn } from "@/lib/utils";
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { dinhNgay } from "@/lib/dinh-dang";
 import { useState } from "react";
 import { BookOpen, Hand, Sparkles } from "lucide-react";
@@ -9,6 +11,9 @@ import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import { useChuNhanTuong } from "@/components/nhan-tuong/chu-nhan-tuong";
 import { ghi } from "@/lib/do-luong";
 import { ngaySinhIso, useHoSo } from "@/lib/hoso";
+import { isoDuong, NGAY_TRONG, ngayDu, raDuong, tuIso, type NgayNhap } from "@/lib/ngay-nhap";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
+import { postJson } from "@/lib/goi-api";
 import { loiTheoNgonNgu } from "@/lib/loi-ngon-ngu";
 import { kemNgonNgu } from "@/lib/sao-client";
 
@@ -33,16 +38,16 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
   const hs = useHoSo();
   const nsHoSo = hs ? ngaySinhIso(hs) : "";
   const gtHoSo: GioiTinh | "" = hs?.gioi_tinh === "nam" || hs?.gioi_tinh === "nu" ? hs.gioi_tinh : "";
-  const [nsNhap, setNsNhap] = useState("");
+  const [nsNhap, setNsNhap] = useState<NgayNhap>(NGAY_TRONG);
   const [gtNhap, setGtNhap] = useState<GioiTinh | "">("");
   const [haiTay, setHaiTay] = useState<HaiTay>("can_doi");
   const [dangTai, setDangTai] = useState(false);
   const [kq, setKq] = useState<KetQuaDoiChieu | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
 
-  const ngaySinh = nsHoSo || nsNhap;
+  const ngaySinh = nsHoSo || isoDuong(nsNhap);
   const gioiTinh = gtHoSo || gtNhap;
-  const du = !!ngaySinh && !!gioiTinh;
+  const du = (!!ngaySinh || ngayDu(nsNhap)) && !!gioiTinh;
 
   async function xemDoiChieu(e: React.FormEvent) {
     e.preventDefault();
@@ -50,13 +55,16 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
     setDangTai(true);
     setLoi(null);
     setKq(null);
+    let ngayGui = ngaySinh;
+    if (!ngayGui) try { ngayGui = await raDuong(nsNhap, postJson); }
+    catch (er) { setDangTai(false); setLoi(er instanceof Error ? er.message : t("dctm.loi")); return; }
     try {
       const url = "/api/nhan-tuong/doi-chieu-menh";
       const res = await fetch(url, kemNgonNgu(url, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          ngay_sinh: ngaySinh,
+          ngay_sinh: ngayGui,
           gioi_tinh: gioiTinh,
           gio_sinh: nsHoSo && hs?.gio && hs.do_tin_gio !== "unknown" ? hs.gio : null,
           do_lech_hai_tay: haiTay,
@@ -88,29 +96,23 @@ export function DoiChieuTuongMenh({ moDun = "nhantuong" }: { moDun?: "nhantuong"
         <Hand className="size-4 text-gold" aria-hidden />
       </div>
 
-      <form onSubmit={xemDoiChieu} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
+      <form onSubmit={xemDoiChieu} className={cn("mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4", !en && "items-end")}>
         {nsHoSo ? (
           <p className="text-sm text-fg-muted sm:col-span-2 sm:self-end" data-testid="dctm-theo-ho-so">
             {t("dctm.theo_ho_so", { ngay: ngayHien })}
             {gtHoSo && <>{" · "}{t("dctm.gt_theo_ho_so", { gt: t(gtHoSo === "nam" ? "dctm.nam" : "dctm.nu").toLowerCase() })}</>}
           </p>
         ) : (
-          <div>
-            <label htmlFor="dctm-ns" className="block text-xs text-fg-muted">{t("dctm.ns")}</label>
-            <input id="dctm-ns" data-testid="dctm-ngay-sinh" type="date" value={nsNhap} onChange={(e) => setNsNhap(e.target.value)} required
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg" />
-          </div>
+          en ? (
+            <div>
+              <label htmlFor="dctm-ns" className="block text-xs text-fg-muted">{t("dctm.ns")}</label>
+              <input id="dctm-ns" data-testid="dctm-ngay-sinh" type="date" value={isoDuong(nsNhap)} onChange={(e) => setNsNhap(tuIso(e.target.value))} required
+                className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg" />
+            </div>
+          ) : <div className="sm:col-span-2"><ONgaySinh id="dctm" testId="dctm-ngay-sinh" nhan={t("dctm.ns")} lopNhan="text-xs text-fg-muted" gia={nsNhap} doi={setNsNhap} lopO="h-11" /></div>
         )}
         {!gtHoSo && (
-          <div>
-            <label htmlFor="dctm-gt" className="block text-xs text-fg-muted">{t("dctm.gt")}</label>
-            <select id="dctm-gt" data-testid="dctm-gioi-tinh" value={gtNhap} required onChange={(e) => setGtNhap(e.target.value as GioiTinh | "")}
-              className="mt-1 h-11 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg">
-              <option value="" disabled>{t("dctm.gt_chon")}</option>
-              <option value="nam">{t("dctm.nam")}</option>
-              <option value="nu">{t("dctm.nu")}</option>
-            </select>
-          </div>
+          <ChonGioiTinh id="dctm-gt" testId="dctm-gioi-tinh" nhan={t("dctm.gt")} chu={{ nu: t("dctm.nu"), nam: t("dctm.nam") }} gia={gtNhap} doi={setGtNhap} lopNhan="text-xs text-fg-muted" lopO="h-11" />
         )}
         <div>
           <label htmlFor="dctm-tay" className="block text-xs text-fg-muted">{t("dctm.tay")}</label>

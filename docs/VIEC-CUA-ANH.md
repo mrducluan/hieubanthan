@@ -8,6 +8,16 @@
 
 ---
 
+## NHAP-CHUNG (01/01/2027) — một cách nhập lá số cho mọi mảng
+
+- Không migration, không env mới. Deploy engine trước, web sau.
+- [ ] Mở bằng điện thoại thật (Chrome Android và Safari iPhone): `/tu-vi`, `/chiem-tinh`, `/than-so` — gõ ngày vào ô, chạm
+  năm, chọn hoàn cảnh, xem có chỗ nào bàn phím che hay khó bấm thì chụp gửi em.
+- [ ] Sau 2 tuần: `/quan-tri/tang-truong` → bảng "Nhập ngày sinh trên điện thoại": xem tỉ lệ xong / mở và câu nào rơi nhiều
+  nhất. Không còn nhóm form cũ để so song song; muốn so lại thì nhắn em đặt `TI_LE_BUOC = 0.5`.
+
+---
+
 ## BN-4 (31/12/2026) — sổ kết quả của bộ não
 
 - [ ] Chạy `supabase/migrations/0048_bn_ket_qua.sql` (rollback: `0048_bn_ket_qua.down.sql`) — em chạy qua kết nối Supabase

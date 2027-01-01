@@ -6,6 +6,7 @@
 // đồng ý (NT-1, chủ dự án duyệt 2026-11-04): khi đó chỉ lưu trong localStorage của máy này (lib/nguoi-than.ts, ≤ 5 người),
 // không bao giờ lên tài khoản. "Chọn từ người thân đã lưu" chỉ điền sẵn form, không tự gửi.
 import Link from "@/components/khung/Lien";
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { useState } from "react";
 import { ChevronDown, HeartHandshake, ListChecks, Lock, MessageCircleQuestion, Send } from "lucide-react";
 import { QUAN_HE_HOP_THAM, type ChartInputVao, type HoaVaoT, type HopThamOutputT } from "@/app/api/tuvi/schema";
@@ -14,6 +15,7 @@ import { NutChiaSeHai } from "@/components/chia-se/NutChiaSeHai";
 import { NhanLop } from "@/components/huyen-hoc/KhoiMoLuoi";
 import { HopNoiBat, KiemChungBai } from "@/components/luan-giai/HopNoiBat";
 import { ChonTuNguoiThan, LuuSauHopTham } from "@/components/huyen-hoc/NguoiThan";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { MAU_HOA_DIU } from "@/components/huyen-hoc/PhiHoa";
 import { Button } from "@/components/ui/button";
@@ -31,7 +33,6 @@ import { TenHienProvider } from "@/components/khung/TenHien";
 type MaQuanHe = (typeof QUAN_HE_HOP_THAM)[number];
 
 const p2 = (v: string) => v.padStart(2, "0");
-const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
 
 export function HopThamTuVi({ laSo, onHoi }: { laSo: ChartInputVao; onHoi: (cau: string) => void }) {
   const [quanHe, setQuanHe] = useState<MaQuanHe>("nguoi_yeu");
@@ -133,29 +134,9 @@ export function HopThamTuVi({ laSo, onHoi }: { laSo: ChartInputVao; onHoi: (cau:
         </div>
       </fieldset>
 
-      <fieldset className="space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <legend className="text-sm font-medium text-fg-muted">{c("ht.ngay_sinh")}</legend>
-          <div role="radiogroup" aria-label={c("ht.loai_lich")} className="flex rounded-full border border-line p-0.5 text-xs">
-            {(["duong", "am"] as const).map((l) => (
-              <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)}
-                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "bg-gold text-bg" : "text-fg-muted hover:text-fg")}>
-                {l === "duong" ? c("f.duong_lich") : c("f.am_lich")}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
-          <Input aria-label={c("ht.o_ngay")} inputMode="numeric" placeholder={c("f.ngay")} value={ngay} className="text-center" onChange={(e) => setNgay(chiSo(e.target.value, 2))} />
-          <Input aria-label={c("ht.o_thang")} inputMode="numeric" placeholder={c("f.thang")} value={thang} className="text-center" onChange={(e) => setThang(chiSo(e.target.value, 2))} />
-          <Input aria-label={c("ht.o_nam")} inputMode="numeric" placeholder={c("f.nam")} value={nam} className="text-center" onChange={(e) => setNam(chiSo(e.target.value, 4))} />
-        </div>
-        {lich === "am" && (
-          <label className="flex items-center gap-2 text-sm text-fg-muted">
-            <input type="checkbox" checked={nhuan} onChange={(e) => setNhuan(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" /> {c("f.thang_nhuan")}
-          </label>
-        )}
-      </fieldset>
+      <ONgaySinh id="ht" nhan={c("ht.ngay_sinh")} gia={{ lich, ngay, thang, nam, nhuan }} doi={(v) => { setLich(v.lich); setNgay(v.ngay); setThang(v.thang); setNam(v.nam); setNhuan(v.nhuan); }}
+        tenO={{ ngay: c("ht.o_ngay"), thang: c("ht.o_thang"), nam: c("ht.o_nam") }} goiY={{ ngay: c("f.ngay"), thang: c("f.thang"), nam: c("f.nam") }}
+        chuLich={{ duong: c("f.duong_lich"), am: c("f.am_lich") }} chuLoaiLich={c("ht.loai_lich")} chuNhuan={c("f.thang_nhuan")} />
 
       <fieldset className="rounded-xl border border-line/70 p-4">
         <legend className="px-1 text-sm text-fg-muted">{c("ht.khong_bat_buoc_1")}<b className="text-fg">{c("ht.khong_bat_buoc_2")}</b></legend>
@@ -164,14 +145,7 @@ export function HopThamTuVi({ laSo, onHoi }: { laSo: ChartInputVao; onHoi: (cau:
             <Label htmlFor="ht-gio">{c("f.gio_sinh")}</Label>
             <Input id="ht-gio" type="time" value={gio} onChange={(e) => setGio(e.target.value)} />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="ht-gioi-tinh">{c("f.gioi_tinh")}</Label>
-            <Select id="ht-gioi-tinh" value={gioiTinh} onChange={(e) => setGioiTinh(e.target.value)}>
-              <option value="">{c("f.chon")}</option>
-              <option value="nam">{c("f.nam_gioi")}</option>
-              <option value="nu">{c("f.nu_gioi")}</option>
-            </Select>
-          </div>
+          <ChonGioiTinh id="ht-gioi-tinh" nhan={c("f.gioi_tinh")} chu={{ nu: c("f.nu_gioi"), nam: c("f.nam_gioi") }} gia={gioiTinh} doi={setGioiTinh} boDuoc />
           <ONoiSinh id="ht" nhan={c("f.noi_sinh")} lopO="h-12" tinh={noiSinh} ngoai={muiGio} doi={(x, n) => { setNoiSinh(x); setMuiGio(n); }} onNoi={setNoiChon} />
           {canVung && (
             <div className="space-y-2 sm:col-span-3">

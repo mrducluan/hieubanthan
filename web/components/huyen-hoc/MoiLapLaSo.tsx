@@ -39,9 +39,9 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
   const { c: cg, en } = useChuGiaoDien();
   const d = useDuong();
   const { ban } = useNgonNgu();
-  // NHAP-BUOC: chỉ Tử vi / Bát tự bản Việt trên điện thoại nằm trong thử nghiệm. Khối này chỉ vẽ ở trình duyệt (chờ đọc hồ sơ trên
+  // NHAP-CHUNG: mọi mảng, bản Việt, trên điện thoại nhập từng câu. Khối này chỉ vẽ ở trình duyệt (chờ đọc hồ sơ trên
   // máy), nên đọc nhóm ngay lần vẽ đầu được. Người trong nhóm "buoc" tự sang form đầy đủ vẫn tính cho nhóm "buoc".
-  const [nhom] = useState(() => ((moDun === "tuvi" || moDun === "battu") && !en && !ban ? nhomNhap() : null));
+  const [nhom] = useState(() => (!en && !ban ? nhomNhap() : null));
   const [bienThe] = useState(() => maBienThe(nhom));
   const [dien, setDien] = useState<Partial<HoSo> | null>(null);
   const tungBuoc = nhom === "buoc" && !dien;
@@ -111,7 +111,7 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className={cn(!tungBuoc && "rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5")}>
             {tungBuoc
-              ? <NhapTungBuoc macDinh={hoSo} moDun={moDun as "tuvi" | "battu"} bienThe={bienThe} nutGui={c("moi.nut")} onXong={xong} onFormDayDu={setDien} />
+              ? <NhapTungBuoc macDinh={hoSo} can={moDun === "thanso" ? undefined : "day_du"} moDun={moDun} bienThe={bienThe} nutGui={c("moi.nut")} onXong={xong} onFormDayDu={setDien} />
               : <NhapHoSo macDinh={hoSo} dien={dien ?? undefined} can={moDun === "thanso" ? undefined : "day_du"} nutGui={c("moi.nut")} onXong={xong} />}
             {!tungBuoc && <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-fg-faint">
               <Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden />{c("moi.tran_an")}

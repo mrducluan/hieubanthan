@@ -2,14 +2,14 @@
 // Kiểm: không tích đồng ý → không lưu; tên gọi không gửi lên máy chủ; bảng năm + cặp nổi bật + việc chung hiện ra; xoá được;
 // xoá hồ sơ thì xoá luôn người nhà; noindex; 390px không cuộn ngang.
 import { test, expect, type Page } from "@playwright/test";
-import { chonNoi, napHoSo, HO_SO_MAU } from "./_hoso";
+import { chonNoi, napHoSo, HO_SO_MAU, chonGioi } from "./_hoso";
 
 async function them(page: Page, vai: string, ten: string, nam: string, gt?: string, dongY = true) {
   const f = page.getByTestId("form-nguoi-nha");
   await f.locator("#gd-vai").selectOption(vai);
   await f.locator("#gd-ten").fill(ten);
   await f.locator("#gd-nam").fill(nam);
-  if (gt) await f.locator("#gd-gt").selectOption(gt);
+  if (gt) await chonGioi(f.locator("#gd-gt"), gt as "nam" | "nu");
   if (dongY) await f.getByTestId("gd-dong-y").check();
   await f.getByRole("button", { name: "Lưu người này" }).click();
 }
@@ -127,7 +127,7 @@ test("Nhà Tôi: ngày âm do engine đổi; sửa tại chỗ không thêm dòn
   await page.goto("/gia-dinh");
   const f = page.getByTestId("form-nguoi-nha");
   await f.locator("#gd-vai").selectOption("bo");
-  await f.locator("#gd-gt").selectOption("nam");
+  await chonGioi(f.locator("#gd-gt"), "nam");
   await ngaySinh(page, "15", "12", "1960", "am");   // 15/12 Canh Tý âm = 31/01/1961 dương — vẫn tuổi Tý
   await f.getByTestId("gd-dong-y").check();
   await f.getByRole("button", { name: "Lưu người này" }).click();
@@ -152,7 +152,7 @@ test("Nhà Tôi: có giờ + nơi sinh → lưu lá số người thân, mở th
   const f = page.getByTestId("form-nguoi-nha");
   await f.locator("#gd-vai").selectOption("con");
   await f.locator("#gd-ten").fill("Đức Anh");
-  await f.locator("#gd-gt").selectOption("nam");
+  await chonGioi(f.locator("#gd-gt"), "nam");
   await ngaySinh(page, "5", "9", "2015");
   await f.getByTestId("gd-la-so").locator("summary").click();
   await f.locator("#gd-gio").fill("07:30");

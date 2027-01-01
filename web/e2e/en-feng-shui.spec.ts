@@ -4,6 +4,7 @@
 // 404 tiếng Anh; không cuộn ngang ở 390px. Tính năng chưa có ở bản Anh (gửi ảnh cho AI, lưu nhà vào tài khoản, thẻ chia sẻ,
 // nhắc việc, gợi mở chéo) không hiện.
 import { test, expect, type Page } from "@playwright/test";
+import { chonGioi } from "./_hoso";
 import { CHU_PHONG_THUY_UI } from "../lib/chu/phong-thuy";
 import { CHU_KIEN_THUC } from "../lib/chu/kien-thuc";
 import { CHU_GIAO_DIEN } from "../lib/chu/giao-dien";
@@ -88,7 +89,7 @@ test.describe("/en/feng-shui trên trình duyệt", () => {
     await page.getByLabel("Day", { exact: true }).fill("15");
     await page.getByLabel("Month", { exact: true }).fill("05");
     await page.getByLabel("Year", { exact: true }).fill("1990");
-    await page.selectOption("#gioi-tinh", "nam");
+    await chonGioi(page.locator("#gioi-tinh"), "nam");
     await page.getByRole("dialog").getByRole("button", { name: /Save and show|Agree/ }).click();
 
     // Kua + la bàn 8 hướng (tên hướng, du niên, quái bằng tiếng Anh)

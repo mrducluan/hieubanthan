@@ -1,6 +1,7 @@
 // UI-5, UI-6 — ba bản (繁體 · 简体 · 한국어) phải có CÙNG khung và cùng loại khối với bản Việt / Anh, và không lộ một chữ Việt / Anh
 // nào của component dùng chung (thiếu chữ phủ thì component rơi về tiếng Anh — bộ quét dưới đây bắt).
 import { expect, test } from "@playwright/test";
+import { dienNgaySinh, chonGioi } from "./_hoso";
 import { chuLa, gui, tran } from "./_ban";
 
 const BAN = [
@@ -338,7 +339,8 @@ for (const [duong, thanhPho, cauTab] of [["/ko/jeomseongsul", "서울", "사주"
       expect((await chuLa(page)).filter((x) => !/\b(AC|MC)\b/.test(x)), `${duong} ${cho}`).toEqual([]);
       expect(await tran(page), `${duong} ${cho}`).toBeLessThanOrEqual(0);
     };
-    await page.getByTestId("ct-ngay-sinh").fill("1992-09-14");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1992-09-14");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("08:00");
     await chonNoi(form.locator("input[role=combobox]"));
     await page.getByTestId("ct-nut-lap").click();
