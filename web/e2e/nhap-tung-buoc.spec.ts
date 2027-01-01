@@ -262,7 +262,7 @@ test("Cố vấn: nhập ngày âm được, engine đổi khi bấm nút", asyn
   expect(hoi.postDataJSON().ngay_sinh ?? JSON.stringify(hoi.postDataJSON())).toContain("1990-05-17");
 });
 
-// Lỗi thật 2027-01-01 (trang chủ): khung cha là lưới không chặn bề rộng nên dải năm kéo thẻ rộng 580px trên máy 412px, che mất "Âm lịch", ô Năm
+// Lỗi thật 2027-01-01 (trang chủ): khung cha là lưới không chặn bề rộng nên dải năm kéo thẻ tới mép 580px trên máy 412px, che mất "Âm lịch", ô Năm
 // và hai cột năm. Mọi trang có form đều phải chạm được đủ 20 năm mà không vuốt, kể cả sau khi vuốt qua lại.
 for (const rong of [320, 412]) {
   test(`màn ${rong}px: mọi trang có form, khung nằm gọn và chạm được đủ 20 năm đang hiện`, async ({ page }) => {
