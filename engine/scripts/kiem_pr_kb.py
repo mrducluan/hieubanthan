@@ -24,6 +24,7 @@ import datetime as dt
 import json
 import random
 import re
+import string
 import subprocess
 import sys
 from collections import Counter
@@ -81,10 +82,20 @@ _CUA_HAN: tuple[tuple[str, str], ...] = (
     (r"[cC]ửa Kinh\b", r"[驚惊]"),
     (r"[cC]ửa Khai\b", r"[開开]"),
 )
+# Lục Thân Kinh Dịch (Tăng San Bốc Dịch / Hoàng Kim Sách): lời Việt nhắc tên hào Lục Thân thì câu Hán trong cùng mục
+# phải có chữ tương ứng (Phúc Thần 福 là tên gọi khác của Tử Tôn trong sách cổ). Bắt lỗi ghép nhầm câu sách lệch hào chính.
+_LUC_THAN_HAN: tuple[tuple[str, str], ...] = (
+    (r"\bphụ mẫu\b", r"父"),
+    (r"\bhuynh đệ\b", r"兄"),
+    (r"\btử tôn\b", r"子|孫|孙|福"),
+    (r"\bthê tài\b", r"財|财|妻"),
+    (r"\bquan quỷ\b", r"官|鬼"),
+)
 # (tiền tố tệp, tiền tố tệp loại trừ, bảng luật)
 _THUAT_NGU_THEO_MANG: tuple[tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]], ...] = (
     ("phongthuy_", ("phongthuy_huyen_khong", "phongthuy_tham_thi"), _DU_NIEN_HAN),
     ("ky_mon_", (), _CUA_HAN),
+    ("kinhdich_", (), _LUC_THAN_HAN),
 )
 
 
@@ -238,17 +249,27 @@ _TU_PHAP_WAITE = ("_bien-être_", "_Métier_")
 
 
 def kiem_phu_en_kb(data_dir: Path, chi_tep: set[str] | None = None) -> list[str]:
-    """Cửa 4: Kiểm bản phủ `kb/data/en/*.json` — 0 dấu tiếng Việt & 0 khóa lạ ngoài bản gốc VI."""
+    """Cửa 4: Kiểm toàn bộ `kb/data/en/**/*.json` — 0 dấu tiếng Việt; có gốc VI thì kiểm thêm 0 khóa lạ;
+    không có gốc VI (như `en/loi_khuon.json`, `en/loi/*.json`) vẫn kiểm dấu tiếng Việt + cú pháp `{placeholder}`."""
     en_dir = data_dir / "en"
     if not en_dir.exists():
         return []
     loi: list[str] = []
+    _fmt = string.Formatter()
 
     def _co_dau_viet(s: str) -> bool:
         sach = s
         for t in _TU_PHAP_WAITE:
             sach = sach.replace(t, "")
         return bool(_RE_VIET.search(sach))
+
+    def _kiem_placeholder(s: str, duong: str, tep: str) -> None:
+        if "{" not in s and "}" not in s:
+            return
+        try:
+            list(_fmt.parse(s))
+        except ValueError as err:
+            loi.append(f"en/{tep} lỗi cú pháp placeholder tại {duong} ({err}): {s[:80]}")
 
     def _so_khoa(goc: Any, phu: Any, duong: str, tep: str, khoa_cha: str = "") -> None:
         if khoa_cha in _KHOA_EN_BO_QUA_DAU:
@@ -276,13 +297,38 @@ def kiem_phu_en_kb(data_dir: Path, chi_tep: set[str] | None = None) -> list[str]
                 elif isinstance(v, str) and _co_dau_viet(v):
                     loi.append(f"en/{tep} lọt dấu tiếng Việt tại {duong}[{i}]: {v[:80]}")
 
-    for p in sorted(en_dir.glob("*.json")):
-        if chi_tep is not None and p.name not in chi_tep:
+    def _quet_doc_lap(phu: Any, duong: str, tep: str, *, kiem_fmt: bool, khoa_cha: str = "") -> None:
+        if khoa_cha in _KHOA_EN_BO_QUA_DAU:
+            return
+        if isinstance(phu, str):
+            if _co_dau_viet(phu):
+                loi.append(f"en/{tep} lọt dấu tiếng Việt tại {duong}: {phu[:80]}")
+            if kiem_fmt:
+                _kiem_placeholder(phu, duong, tep)
+            return
+        if isinstance(phu, dict):
+            for k, v in phu.items():
+                if str(k).startswith("_"):
+                    continue
+                _quet_doc_lap(v, f"{duong}.{k}", tep, kiem_fmt=kiem_fmt, khoa_cha=str(k))
+        elif isinstance(phu, list):
+            for i, v in enumerate(phu):
+                _quet_doc_lap(v, f"{duong}[{i}]", tep, kiem_fmt=kiem_fmt, khoa_cha=khoa_cha)
+
+    for p in sorted(en_dir.rglob("*.json")):
+        rel = p.relative_to(en_dir).as_posix()
+        if chi_tep is not None and rel not in chi_tep and p.name not in chi_tep:
             continue
-        goc_p = data_dir / p.name
-        if not goc_p.exists():
+        try:
+            phu_data = json.loads(p.read_text("utf-8"))
+        except json.JSONDecodeError as err:
+            loi.append(f"en/{rel} không phải JSON hợp lệ: {err}")
             continue
-        _so_khoa(json.loads(goc_p.read_text("utf-8")), json.loads(p.read_text("utf-8")), "$", p.name)
+        goc_p = data_dir / rel
+        if goc_p.exists():
+            _so_khoa(json.loads(goc_p.read_text("utf-8")), phu_data, "$", rel)
+        else:
+            _quet_doc_lap(phu_data, "$", rel, kiem_fmt=(rel == "loi_khuon.json" or rel.startswith("loi/")))
     return loi
 
 
@@ -338,7 +384,7 @@ def kiem_han_do_loi_viet(duong_dan: Path) -> list[str]:
                     nguon = y if any(ch.isupper() for ch in thuat_ngu.replace("[cC]", "")) else low
                     if re.search(thuat_ngu, nguon) and not re.search(mau, han):
                         loi.append(
-                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu.split(chr(92) + 'b')[0].replace('[cC]', 'c').lower()}» nhưng câu Hán «{han[:32]}» không có {mau}"
+                            f"{duong_dan.name} {duong}: lời Việt nhắc «{thuat_ngu.replace(chr(92) + 'b', '').replace('[cC]', 'c').lower()}» nhưng câu Hán «{han[:32]}» không có {mau}"
                         )
             for k, v in obj.items():
                 _duyet(v, f"{duong}.{k}")
@@ -518,10 +564,10 @@ def main() -> int:
                 loi_chan.extend(l_py)
                 canh_bao.extend(w_py)
             elif rel.startswith("engine/app/kb/data/en/") and p.suffix == ".json":
-                en_changed.add(p.name)
+                en_changed.add(p.relative_to(ENGINE / "app" / "kb" / "data" / "en").as_posix())
             elif rel.startswith("engine/app/kb/data/") and p.suffix == ".json":
                 loi_chan.extend(kiem_han_do_loi_viet(p) + kiem_phuong_cau_han(p))
-            elif rel.startswith("web/components/") and p.suffix in (".ts", ".tsx"):
+            elif (rel.startswith("web/components/") or rel.startswith("web/lib/")) and p.suffix in (".ts", ".tsx") and ".test." not in p.name:
                 loi_chan.extend(kiem_web_khong_regex_van_ban(p))
         if en_changed:
             loi_chan.extend(kiem_phu_en_kb(ENGINE / "app" / "kb" / "data", chi_tep=en_changed))
@@ -532,8 +578,12 @@ def main() -> int:
         for p in sorted((ENGINE / "app" / "kb" / "data").rglob("*.json")):
             loi_chan.extend(kiem_han_do_loi_viet(p) + kiem_phuong_cau_han(p))
         loi_chan.extend(_kiem_bao_cao_mau())
-        for p in sorted((ROOT / "web" / "components").rglob("*.tsx")):
-            loi_chan.extend(kiem_web_khong_regex_van_ban(p))
+        for thu_muc in (ROOT / "web" / "components", ROOT / "web" / "lib"):
+            if not thu_muc.exists():
+                continue
+            for p in sorted(thu_muc.rglob("*")):
+                if p.suffix in (".ts", ".tsx") and ".test." not in p.name:
+                    loi_chan.extend(kiem_web_khong_regex_van_ban(p))
 
     if args.tan_suat > 0:
         from app.luangiai import battu_bo_chu as bbc  # noqa: PLC0415

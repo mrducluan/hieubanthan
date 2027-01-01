@@ -39,7 +39,7 @@ LECH = json.loads((Path(__file__).parent.parent / "fixtures" / "golden" / "ky_mo
 
 
 def test_18_cuc_60_gio_khop_bang_sach():
-    """1.067 dòng giờ đọc được của bảng: sao trực phù + cung tới, cửa trực sử + cung tới, bốn thần, ba cặp cửa – cung.
+    """1.066 dòng giờ đọc được của bảng: sao trực phù + cung tới, cửa trực sử + cung tới, bốn thần, ba cặp cửa – cung.
     Ô lệch (dưới 2,5 % mỗi loại) là chữ chép lệch một ô — ghim ở `ky_mon_18_cuc_lech.json` để bắt ô lệch mới."""
     dem, lech = 0, {"sao": [], "cua": [], "sao_cung": [], "cua_cung": [], "than": [], "cua_vi": []}
     for c in GOLDEN["cuc"]:
@@ -63,7 +63,7 @@ def test_18_cuc_60_gio_khop_bang_sach():
             vi_cua = {v["cua_so"]: k for k, v in b["cung"].items() if v.get("cua_so")}
             if any(vi_cua[cua] != cung for cua, cung in h["cua_vi"]):
                 lech["cua_vi"].append(khoa)
-    assert dem >= 1060
+    assert dem == 1066  # tổng đúng số dòng giờ trong ky_mon_18_cuc.json (18 cục × 60 giờ − 14 dòng khuyết bản in)
     assert lech["sao"] == [] and lech["cua"] == []      # tên sao trực phù, cửa trực sử: khớp mọi dòng
     for truong in ("sao_cung", "cua_cung", "than", "cua_vi"):
         assert lech[truong] == LECH[truong], truong
