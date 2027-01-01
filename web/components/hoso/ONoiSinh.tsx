@@ -23,6 +23,7 @@ export interface NoiSinh {
   utc_chuan?: number; canh_bao_mat_troi?: boolean; nam_ban_cau_kha_dung?: boolean;
   /** Tỉnh Việt Nam: mã tỉnh + phía nào của vĩ tuyến 17 (null = vắt ngang, form hỏi thêm khi sinh trước 1975). */ tinh?: boolean; vung?: "north" | "south" | null;
   /** Tên trùng hẳn chữ gõ. */ khop?: boolean;
+  /** NS-VN: tên đã khớp khi khác tên tỉnh (huyện, thành phố trong tỉnh, "… (tỉnh cũ)") · gợi ý đoán khi gõ sai. */ qua?: string; doan?: boolean;
 }
 
 const laIana = (s: string) => s.includes("/");

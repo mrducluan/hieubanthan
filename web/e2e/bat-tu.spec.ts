@@ -1,6 +1,6 @@
 // Bát tự (HH-3): hồ sơ → tứ trụ + ngũ hành + dụng thần hai cách → hỏi.
 import { test, expect } from "@playwright/test";
-import { chonNoi, HO_SO_MAU, hoi, napHoSo } from "./_hoso";
+import { chonNoi, HO_SO_MAU, hoi, napHoSo, chonGioi } from "./_hoso";
 
 test("tứ trụ từ hồ sơ + dụng thần hai cách", async ({ page }) => {
   await napHoSo(page);
@@ -143,7 +143,7 @@ test("CTA-LS: chưa có hồ sơ → form xem tứ trụ ngay trên trang, nhậ
   const moi = page.getByTestId("moi-lap-la-so");
   await expect(moi.getByRole("heading", { level: 2 })).toContainText("Còn 3 thông tin nữa là có tứ trụ");
   await moi.getByLabel("Giờ sinh", { exact: true }).fill(HO_SO_MAU.gio!);
-  await moi.getByLabel("Giới tính").selectOption(HO_SO_MAU.gioi_tinh!);
+  await chonGioi(moi.getByLabel("Giới tính"), HO_SO_MAU.gioi_tinh as "nam");
   await chonNoi(moi.getByLabel("Nơi sinh"), "Hà Nội");
   await moi.getByRole("button", { name: "Xem năm hành của tôi" }).click();
   await expect(page.getByTestId("bat-tu-loi-thuong")).toBeVisible();

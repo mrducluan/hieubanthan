@@ -7,6 +7,7 @@
 //  Tầng 5: Lưu nguyệt 12 tháng + Sub-tab 4 công cụ chuyên sâu + Cách cục & Sách xưa
 //  Tầng 6: Hỏi đáp chuyên sâu chiếm trọn chiều ngang ở cuối trang.
 import { lichCuaBan, type LichLaSo } from "@/lib/ban/lich";
+import { SatVoiBan } from "@/components/hoso/SatVoiBan";
 import { HoiHoanCanhNhanh } from "@/components/luan-giai/HoiHoanCanhNhanh";
 import { D } from "@/components/khung/cau";
 import { caoDinhTren } from "@/lib/thanh-mang";
@@ -115,13 +116,18 @@ export function TuVi() {
   // Giữ đúng khoá thang_nhuan của API gốc
   const laSoGocChuan = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thang_nhuan: thangNhuan } : {}), ...(lich !== "viet" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
   const laSo = laSoGocChuan ? { ...laSoGocChuan, ...(luuNguyet !== "dau_quan_thai_tue" ? { luu_nguyet: luuNguyet } : {}) } : null;
+  // SAT-BAN: bản đồ, đường bay, nhịp 3 tháng, nhìn lại gọi đúng người, đúng nơi của người đọc; lá số người thân không mang điều chủ máy khai.
+  const kem = <T extends object>(x: T): T => (nt || en ? x : kemTinhTrang(x, hoSo) ?? x);
   const { data: ls, loi, thuLai } = usePost<LaSoOutputT>("/api/tuvi/la-so", laSoGocChuan);
-  const [namXem, setNamXem] = useState(namNayVN);
-  const { data: vh } = usePost<VanHanOutputT>("/api/tuvi/van-han", laSoGocChuan ? { la_so: laSoGocChuan, nam_xem: namXem } : null);
-  const { data: lnm } = usePost<LuuNguyetOutputT>("/api/tuvi/luu-nguyet", laSo ? { la_so: laSo, nam_am: namXem } : null);
+  // GIAO-NAM: chưa chọn năm thì để engine lấy năm âm lịch đang đi (đổi ở Tết, không ở 1/1) — web không tự tính.
+  const [namChon, datNamChon] = useState<number | null>(null);
+  const { data: vh } = usePost<VanHanOutputT>("/api/tuvi/van-han", laSoGocChuan ? { la_so: laSoGocChuan, ...(namChon ? { nam_xem: namChon } : {}) } : null);
+  const namXem = namChon ?? vh?.nam_xem ?? namNayVN();
+  const setNamXem = (f: number | ((n: number) => number)) => datNamChon((cu) => (typeof f === "function" ? f(cu ?? namXem) : f));
+  const { data: lnm } = usePost<LuuNguyetOutputT>("/api/tuvi/luu-nguyet", laSo ? { la_so: laSo, ...(namChon ? { nam_am: namChon } : {}) } : null);
   const khongBietGio = !nt && hoSo?.do_tin_gio === "unknown";
   // Một lượt gọi /api/tuvi/ban-do dùng chung cho Radar 6 mảng (GuongSoiTuVi) và Bánh xe 12 cung (BanDoTuVi).
-  const { data: bd } = usePost<BanDoTuViT>("/api/tuvi/ban-do", !khongBietGio && laSoGocChuan ? { la_so: laSoGocChuan } : null);
+  const { data: bd } = usePost<BanDoTuViT>("/api/tuvi/ban-do", !khongBietGio && laSoGocChuan ? { la_so: kem(laSoGocChuan) } : null);
   // Giai đoạn 10 năm ĐANG ĐI do engine báo (đổi năm ở Tết) — web không so năm dương lịch của máy.
   const oDangDi = bd?.o?.find((o) => o.dai_han?.dang_di);
   const dangDi = oDangDi && typeof bd?.thoi_gian?.nam_xem === "number" ? { chi: oDangDi.chi, nam: bd.thoi_gian.nam_xem } : null;
@@ -226,7 +232,7 @@ export function TuVi() {
 
   useBatDauDoc("tuvi", Boolean(ls) && !nt);
   const tenMa = tenTheo(gopTenHien(ls?.ten_hien, vh?.ten_hien), en);
-  const dau = ban ? null : <DauMang Icon={Orbit} hinh="tu-vi" gon={Boolean(ls)} ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
+  const dau = ban ? null : <DauMang Icon={Orbit} hinh="tu-vi" gon={Boolean(ls)} gonKhiNhapBuoc ten={ct("dau.ten")} mo_ta={ct("dau.mo_ta")}><NutXuongForm moDun="tuvi" /></DauMang>;
   const khoaLsLg = JSON.stringify(laSo);
   const laSoLuanGiai = useMemo(() => kemTinhTrang(laSo, hoSo), [khoaLsLg, hoSo]);
   const sinhSatGio = Boolean(goc?.birth_time && /^(00|01|03|05|07|09|11|13|15|17|19|21|23):/.test(goc.birth_time));
@@ -332,6 +338,7 @@ export function TuVi() {
               {/* CS-BAN: thẻ chính tinh cung Mệnh (ba bản Hàn / Hoa) — không biết giờ sinh thì cung Mệnh chưa chắc, không có thẻ. */}
               {ban && !nt && !khongBietGio && <TheMayTuVi sao={(ls.cung.find((c) => c.la_menh)?.chinh_tinh ?? []).map((s) => tenMa("sao", s.ten))} />}
               {laSo && !nt && <HoiHoanCanhNhanh moDun="tuvi" />}
+              {laSo && !nt && <SatVoiBan moDun="tuvi" coHoi />}
 
               {/* TẦNG 2: Luận giải đời thường trọn bộ 13 chương + Cổng Mở Khoá 69 Sao & Hội Viên Năm */}
               {laSo && !nt && (
@@ -352,7 +359,7 @@ export function TuVi() {
               )}
 
               {/* NLTV: người xem tự đối chiếu những năm đã qua — chỉ lá số của chính mình (người thân thì không biết hỏi ai). */}
-              {laSoGocChuan && !khongBietGio && !nt && <NhinLaiTuVi laSo={laSoGocChuan} />}
+              {laSoGocChuan && !khongBietGio && !nt && <NhinLaiTuVi laSo={kem(laSoGocChuan)} />}
 
               {/* TẦNG 4: Thiên Bàn 12 Cung Truyền Thống + Chi Tiết Cung & Trợ Lực */}
               <section id="la-so-chuyen-sau" aria-label={ct("aria.la_so")} className="scroll-mt-24 space-y-4 pt-2">
@@ -466,7 +473,7 @@ export function TuVi() {
                         tieuDe: ct("khoi.phi_hoa.tieu_de"),
                         moTa: ct("khoi.phi_hoa.mo_ta"),
                         onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "phi_hoa" }),
-                        noiDung: <PhiHoa laSo={laSoGocChuan} namXem={namXem} onChonCung={xemCung} onHoi={hoi} />,
+                        noiDung: <PhiHoa laSo={kem(laSoGocChuan)} namXem={namXem} onChonCung={xemCung} onHoi={hoi} />,
                       },
                       {
                         id: "nhip-3-thang",
@@ -474,7 +481,7 @@ export function TuVi() {
                         tieuDe: ct("khoi.nhip.tieu_de"),
                         moTa: ct("khoi.nhip.mo_ta"),
                         onMoLanDau: () => ghi("chart_interacted", { mo_dun: "tuvi", kind: "nhip_3_thang" }),
-                        noiDung: <NhipBaThang laSo={laSo} onHoi={hoi} onChonCungTen={(ten) => { const k = ls.cung.find((x) => x.ten === ten); if (k) xemCung(k.chi); }} />,
+                        noiDung: <NhipBaThang laSo={kem(laSo)} onHoi={hoi} onChonCungTen={(ten) => { const k = ls.cung.find((x) => x.ten === ten); if (k) xemCung(k.chi); }} />,
                       },
                       ...(!nt ? [
                         {
@@ -521,6 +528,7 @@ export function TuVi() {
             <KhungChat
               key={nt?.id ?? "ban"}
               moDun="tuvi"
+              theoHoanCanh={!nt}
               loiChao={laSo ? ct("hoi.loi_chao_co") : ct("hoi.loi_chao_khong")}
               goiY={GOI_Y}
               cauNgoai={cauNgoai}

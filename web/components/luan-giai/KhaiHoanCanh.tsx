@@ -6,16 +6,11 @@ import { useState } from "react";
 import { UserRoundCog } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
-import { NhapHoSo } from "@/components/hoso/NhapHoSo";
+import { ChonHoanCanh, NHAN_KHAI, type HoanCanh } from "@/components/hoso/ChonHoanCanh";
 import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
-import { khaiHoanCanh, useHoSo, type HoSo } from "@/lib/hoso";
-
-const NHAN: Record<string, string> = {
-  doc_than: "hs.doc_than", hen_ho: "hs.hen_ho", ket_hon: "hs.ket_hon", ly_hon: "hs.ly_hon", goa: "hs.goa", tung_ket_hon: "hs.tung_ket_hon", co_doi: "hs.co_doi",
-  chua_co: "hs.chua_co_con", con_nho: "hs.con_nho", con_lon: "hs.con_lon",
-  di_hoc: "hs.di_hoc", lam_cong: "hs.lam_cong", kinh_doanh: "hs.kinh_doanh", tim_viec: "hs.tim_viec", nghi_huu: "hs.nghi_huu",
-};
+import { tuoiTron } from "@/lib/hoi-hoan-canh";
+import { capNhatHoSo, khaiHoanCanh, useHoSo, type HoSo } from "@/lib/hoso";
 
 /** Tuổi tròn theo đồng hồ máy — chỉ để quyết hiện dòng mời (engine vẫn tự xét TUOI-16 khi chọn lời). */
 export function duTuoiKhai(h: Pick<HoSo, "ngay" | "thang" | "nam">, nay = new Date()): boolean {
@@ -28,8 +23,9 @@ export function KhaiHoanCanh() {
   const { c: g } = useChuGiaoDien();
   const { c } = useChuBaoCao();
   const [mo, setMo] = useState(false);
+  const [chon, setChon] = useState<HoanCanh>({});
   if (!hoSo || !duTuoiKhai(hoSo)) return null;
-  const khai = Object.values(khaiHoanCanh(hoSo)).map((v) => g(NHAN[v] ?? v));
+  const khai = Object.values(khaiHoanCanh(hoSo)).map((v) => g(NHAN_KHAI[v] ?? v));
   return (
     <div className="mt-4 flex flex-col items-start gap-3 rounded-2xl border border-line/70 bg-surface/30 p-4 sm:flex-row sm:items-center print:hidden"
       data-testid="khai-hoan-canh">
@@ -37,12 +33,17 @@ export function KhaiHoanCanh() {
       <p className="flex-1 text-sm leading-relaxed text-fg-muted">
         {khai.length ? <>{c("khai_da")} <b className="text-fg">{khai.join(" · ")}</b>.</> : c("khai_moi")}
       </p>
-      <Button size="sm" variant="secondary" onClick={() => setMo(true)} data-testid="khai-hoan-canh-nut">
+      <Button size="sm" variant="secondary" onClick={() => { setChon(khaiHoanCanh(hoSo)); setMo(true); }} data-testid="khai-hoan-canh-nut">
         {khai.length ? c("khai_sua") : c("khai_nut")}
       </Button>
       <Sheet open={mo} onOpenChange={setMo}>
         <SheetContent title={c("khai_tieu_de")} description={g("hs.tinh_trang_ghi_chu")}>
-          <NhapHoSo macDinh={hoSo} can="day_du" nutGui={g("xin.luu_xem")} onXong={() => setMo(false)} />
+          {/* Chỉ sửa đúng ba điều này, không mở lại cả form ngày giờ sinh. Chạm lại một nút đang chọn là bỏ. */}
+          <ChonHoanCanh tuoi={tuoiTron(hoSo, new Date())} gia={chon} doi={setChon} />
+          <Button className="mt-5 w-full" size="lg" data-testid="khai-hoan-canh-luu" onClick={() => {
+            capNhatHoSo({ tinh_trang: undefined, con_cai: undefined, cong_viec: undefined, ...chon } as Parameters<typeof capNhatHoSo>[0]);
+            setMo(false);
+          }}>{g("xin.luu_xem")}</Button>
         </SheetContent>
       </Sheet>
     </div>

@@ -182,6 +182,11 @@ def lunar_to_solar(lunar_day: int, lunar_month: int, lunar_year: int,
     return jd_to_date(month_start + lunar_day - 1)
 
 
+def nam_am(d: "date", time_zone: float = 7.0) -> int:
+    """GIAO-NAM: năm ÂM LỊCH đang đi của một ngày dương — từ 1/1 tới hết ngày 30 (29) Tết vẫn là năm âm cũ."""
+    return solar_to_lunar(d.day, d.month, d.year, time_zone)[2]
+
+
 def so_ngay_thang(lunar_month: int, lunar_year: int, lunar_leap: int, time_zone: float) -> int:
     """Số ngày (29 hoặc 30) của một tháng âm."""
     d0 = jd_from_date(*lunar_to_solar(1, lunar_month, lunar_year, lunar_leap, time_zone))

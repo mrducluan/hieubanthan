@@ -80,9 +80,11 @@ export default async function ChiemTinhPage() {
         ldDuongDan(dd), ldHoiDap(HOI_DAP),
       )} />
       <DuongDan ds={dd} className="mb-2" />
-      <TieuDeMuc cap={1} nho="Huyền học · bản đồ sao" lon={h1} mo_ta={nd.dau.loiDan ?? MAC.loiDan} />
+      <div className="nb-dau"><TieuDeMuc cap={1} nho="Huyền học · bản đồ sao" lon={h1} mo_ta={nd.dau.loiDan ?? MAC.loiDan} /></div>
       <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mb-6" />
-      <div className="mb-8"><TraLoiNhanh gap="Bản đồ sao ở đây đọc những gì?" chu={TRA_LOI} /></div>
+      {/* Điện thoại nhập từng câu: cất lời dẫn và khối này để câu hỏi đầu nằm trong màn đầu (phần Hỏi đáp cuối trang vẫn có đủ ý). */}
+      <style>{"[data-nhap=buoc] .nb-an,[data-nhap=buoc] .nb-dau h1~*{display:none}"}</style>
+      <div className="nb-an mb-8"><TraLoiNhanh gap="Bản đồ sao ở đây đọc những gì?" chu={TRA_LOI} /></div>
       <KhungChiemTinh />
       <KhoiCms ds={nd.khoi.duoi} duong={DUONG} viTri="duoi" className="mt-10" />
       <CumKienThucTru tru={DUONG} className="mt-12" />

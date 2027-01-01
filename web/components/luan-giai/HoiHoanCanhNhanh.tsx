@@ -5,26 +5,17 @@
 import { useEffect, useState } from "react";
 import { UserRoundCog } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
+import { ChonHoanCanh, type HoanCanh } from "@/components/hoso/ChonHoanCanh";
 import { useChuBaoCao } from "@/components/luan-giai/chu-bao-cao";
 import { ghi } from "@/lib/do-luong";
 import { capNhatHoSo, khaiHoanCanh, useHoSo } from "@/lib/hoso";
-import { dangDeSau, KHOA_DE_SAU, luaChonTheoTuoi, tuoiTron, type TruongKhai } from "@/lib/hoi-hoan-canh";
+import { dangDeSau, KHOA_DE_SAU, tuoiTron } from "@/lib/hoi-hoan-canh";
 import { cn } from "@/lib/utils";
-
-const NHAN_TRUONG: Record<TruongKhai, string> = { tinh_trang: "hs.tinh_trang", con_cai: "hs.con_cai", cong_viec: "hs.cong_viec" };
-const NHAN: Record<string, string> = {
-  doc_than: "hs.doc_than", hen_ho: "hs.hen_ho", ket_hon: "hs.ket_hon", ly_hon: "hs.ly_hon", goa: "hs.goa",
-  chua_co: "hs.chua_co_con", con_nho: "hs.con_nho", con_lon: "hs.con_lon",
-  di_hoc: "hs.di_hoc", lam_cong: "hs.lam_cong", kinh_doanh: "hs.kinh_doanh", tim_viec: "hs.tim_viec", nghi_huu: "hs.nghi_huu",
-};
-const TRUONG: TruongKhai[] = ["tinh_trang", "con_cai", "cong_viec"];
 
 export function HoiHoanCanhNhanh({ moDun }: { moDun: string }) {
   const hoSo = useHoSo();
-  const { c: g } = useChuGiaoDien();
   const { c } = useChuBaoCao();
-  const [chon, setChon] = useState<Partial<Record<TruongKhai, string>>>({});
+  const [chon, setChon] = useState<HoanCanh>({});
   const [mo, setMo] = useState(false);     // điện thoại: thu gọn một dòng mời, bấm mới bung ba hàng nút (không chiếm cả màn đầu)
   const [an, setAn] = useState(true);     // chỉ quyết sau khi đọc máy (không lệch hydrate)
   useEffect(() => {
@@ -62,21 +53,7 @@ export function HoiHoanCanhNhanh({ moDun }: { moDun: string }) {
         </div>
       )}
       <div className={cn(!mo && "max-sm:hidden")}>
-      <div className="mt-3 space-y-2.5">
-        {TRUONG.map((t) => (
-          <div key={t} role="group" aria-label={g(NHAN_TRUONG[t])} className="flex flex-wrap items-center gap-1.5">
-            <span className="w-full text-xs text-fg-faint sm:w-36">{g(NHAN_TRUONG[t])}</span>
-            {luaChonTheoTuoi(t, tuoi).map((v) => (
-              <button key={v} type="button" aria-pressed={chon[t] === v} data-gia-tri={v}
-                onClick={() => setChon((s) => { const n = { ...s }; if (n[t] === v) delete n[t]; else n[t] = v; return n; })}
-                className={cn("vung-cham min-h-9 rounded-full border px-3 text-sm transition-colors",
-                  chon[t] === v ? "border-gold bg-gold/15 text-fg" : "border-line text-fg-muted hover:text-fg")}>
-                {g(NHAN[v] ?? v)}
-              </button>
-            ))}
-          </div>
-        ))}
-      </div>
+      <div className="mt-3"><ChonHoanCanh tuoi={tuoi} gia={chon} doi={setChon} /></div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={luu} disabled={!soChon} data-testid="hoi-hoan-canh-luu">{c("hhc.luu")}</Button>
         <Button size="sm" variant="ghost" onClick={deSau} data-testid="hoi-hoan-canh-de-sau">{c("hhc.de_sau")}</Button>

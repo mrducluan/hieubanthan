@@ -4,6 +4,7 @@
 // làm, cặp người nhà nổi bật (điểm sáng / nên để ý + việc cụ thể), hướng chung cả nhà, lối sang công cụ đã có.
 // Web không tính gì; không điểm số, không xếp hạng. Đo: family_member_added{vai, co_gioi_tinh}, family_viewed{so_nguoi},
 // chart_interacted{kind: gia_dinh_viec, muc} — chỉ mã.
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarRange, CloudDownload, CloudUpload, Compass, Orbit, Pencil, Plus, ScrollText, Sparkles, Trash2, Users } from "lucide-react";
 import Link from "@/components/khung/Lien";
@@ -14,6 +15,7 @@ import { ghi } from "@/lib/do-luong";
 import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { postJson } from "@/lib/goi-api";
 import { GIO_DAI_DIEN_KHONG_BIET, NUOC_NGOAI, useHoSo, tenGoi } from "@/lib/hoso";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
 import { ONoiSinh, type NoiSinh } from "@/components/hoso/ONoiSinh";
 import { cn } from "@/lib/utils";
 import { LOI_NGAY_SINH, docNgaySinh, gioHopLe, isoNgay } from "@/lib/ngay-sinh-nha";
@@ -297,7 +299,6 @@ export function BangNhaMinh() {
 }
 
 type NguoiThanDs = NonNullable<ReturnType<typeof useNguoiThan>>;
-const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
 const p2 = (n: number) => String(n).padStart(2, "0");
 const LOI_THEM: Record<"chua_dong_y" | "trung_vai" | "trung_nguoi" | "day" | "khong_hop_le", string> = {
   chua_dong_y: "Tích ô đồng ý bên dưới trước khi lưu.", trung_vai: "Đã có vợ / chồng trong danh sách.",
@@ -448,36 +449,11 @@ function FormThem({ nguoiThan, dangSua, xongSua, coCho }: { nguoiThan: NguoiThan
         <div className="space-y-1.5"><Label htmlFor="gd-ten">Tên gọi (tuỳ chọn)</Label>
           <Input id="gd-ten" value={tenGoi} maxLength={30} placeholder="vd Mẹ, Bé Na" autoComplete="off" onChange={(e) => setTenGoi(e.target.value)} /></div>
       </div>
-      <fieldset className="space-y-2" data-testid="gd-ngay-sinh">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <legend className="text-sm font-medium text-fg-muted">Ngày sinh</legend>
-          <div role="radiogroup" aria-label="Loại lịch" className="flex rounded-full border border-line p-0.5 text-xs">
-            {(["duong", "am"] as const).map((l) => (
-              <button key={l} type="button" role="radio" aria-checked={lich === l} onClick={() => setLich(l)} data-testid={`gd-lich-${l}`}
-                className={cn("vung-cham rounded-full px-3 py-1.5 transition-colors", lich === l ? "btn-primary-v2 font-semibold" : "text-fg-muted hover:text-fg")}>
-                {l === "duong" ? "Dương lịch" : "Âm lịch"}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
-          <Input id="gd-ngay" aria-label="Ngày sinh (tuỳ chọn)" inputMode="numeric" placeholder="Ngày" value={ngay} className="text-center" onChange={(e) => setNgay(chiSo(e.target.value, 2))} />
-          <Input id="gd-thang" aria-label="Tháng sinh (tuỳ chọn)" inputMode="numeric" placeholder="Tháng" value={thang} className="text-center" onChange={(e) => setThang(chiSo(e.target.value, 2))} />
-          <Input id="gd-nam" aria-label="Năm sinh" inputMode="numeric" placeholder="Năm" value={nam} className="text-center" onChange={(e) => setNam(chiSo(e.target.value, 4))} />
-        </div>
-        {lich === "am" && (
-          <label className="flex items-center gap-2 text-sm text-fg-muted">
-            <input type="checkbox" checked={nhuan} onChange={(e) => setNhuan(e.target.checked)} className="size-4 accent-[rgb(var(--gold))]" /> Tháng nhuận
-          </label>
-        )}
+      <ONgaySinh id="gd" testId="gd-ngay-sinh" testLich="gd-lich" nhan="Ngày sinh" gia={{ lich, ngay, thang, nam, nhuan }} doi={(v) => { setLich(v.lich); setNgay(v.ngay); setThang(v.thang); setNam(v.nam); setNhuan(v.nhuan); }}
+        tenO={{ ngay: "Ngày sinh (tuỳ chọn)", thang: "Tháng sinh (tuỳ chọn)", nam: "Năm sinh" }}>
         <p className="text-xs text-fg-faint">Chỉ nhớ năm sinh? Để trống ngày và tháng — năm được hiểu là năm âm lịch (năm con giáp). Có đủ ngày tháng thì xem thêm được thần số và lá số.</p>
-      </fieldset>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5"><Label htmlFor="gd-gt">Giới tính (để xem hướng hợp và lá số)</Label>
-          <Select id="gd-gt" value={gt} onChange={(e) => setGt(e.target.value)}>
-            <option value="">— Không chọn —</option><option value="nam">Nam</option><option value="nu">Nữ</option>
-          </Select></div>
-      </div>
+      </ONgaySinh>
+      <ChonGioiTinh id="gd-gt" nhan="Giới tính (để xem hướng hợp và lá số)" gia={gt} doi={setGt} boDuoc />
       <details className="rounded-xl border border-line/70 p-3" open={moLaSo} onToggle={(e) => setMoLaSo((e.target as HTMLDetailsElement).open)} data-testid="gd-la-so">
         <summary className="cursor-pointer text-sm text-fg">Thêm giờ sinh và nơi sinh để xem lá số Tử vi đầy đủ của người này <span className="text-fg-faint">(tuỳ chọn)</span></summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">

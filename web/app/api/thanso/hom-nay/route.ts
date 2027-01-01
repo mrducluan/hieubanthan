@@ -1,6 +1,7 @@
 // POST /api/thanso/hom-nay — HN-1 "Hôm nay của bạn": engine tính ngày/tháng/năm cá nhân + âm lịch của ngày xem
 // + ý định trong ngày (HN-2), không lưu.
 import { z } from "zod";
+import { LaSoVao } from "@/lib/la-so-vao";
 import { goiEngine } from "@/lib/proxy";
 
 const Input = z.object({
@@ -14,6 +15,10 @@ const Input = z.object({
   // Chỉ nhận ngày cách hôm nay (UTC) ≤ 1 ngày: múi giờ trên Trái Đất trải từ UTC−12 tới +14, xa hơn là đầu vào lạ.
   ngay_xem: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) => Math.abs(Date.parse(`${s}T00:00:00Z`) - Date.now()) <= 2 * 86_400_000,
     "ngay_xem phải là hôm nay theo một múi giờ nào đó").optional(),
+  // SAT-BAN: điều tự khai — engine chỉ dùng để xếp "Hôm nay nên làm", không lưu, không trả lại.
+  tinh_trang: LaSoVao.shape.tinh_trang,
+  con_cai: LaSoVao.shape.con_cai,
+  cong_viec: LaSoVao.shape.cong_viec,
 }).strict();
 
 export function POST(req: Request) {

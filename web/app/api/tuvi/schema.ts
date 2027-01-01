@@ -4,6 +4,7 @@
 // pham_vi = "tuan_triet_only": đây CHƯA phải lá số an sao đầy đủ. Engine an sao
 // (14 chính tinh, 12 cung) là SPEC-005 — chờ quyết định nguồn tri thức.
 import { z } from "zod";
+import { LaSoVao } from "@/lib/la-so-vao";
 
 /** TV-LN — 5 phái tính cung tháng Giêng của lưu nguyệt (engine: calc/tuvi_luu_nguyet.PHAI). */
 export const PHAI_LUU_NGUYET = ["dau_quan_thai_tue", "dau_quan_tieu_han", "tieu_han", "luu_nien", "dia_chi_thang"] as const;
@@ -33,6 +34,8 @@ export const ChartInput = z.object({
   lich: z.enum(["viet", "trung", "han"]).optional(),
   /** TV-LN — phái tính lưu nguyệt (tháng hạn). */
   luu_nguyet: z.enum(PHAI_LUU_NGUYET).optional(),
+  /** SAT-BAN — điều người dùng tự khai: bản đồ, đường bay, nhịp 3 tháng, nhìn lại đổi tên gọi cho hợp hoàn cảnh; không lưu. */
+  tinh_trang: LaSoVao.shape.tinh_trang, con_cai: LaSoVao.shape.con_cai, cong_viec: LaSoVao.shape.cong_viec,
   /** UI-6 — chỉ bù kinh độ nơi sinh (bản /ko). */ chinh_kinh_do: z.boolean().optional(),
 });
 export type ChartInputT = z.infer<typeof ChartInput>;

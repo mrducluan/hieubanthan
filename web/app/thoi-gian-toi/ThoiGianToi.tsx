@@ -63,7 +63,7 @@ export function ThoiGianToi({ cacNam, namBanDau }: { cacNam: number[]; /** ?nam=
         </div>
       )}
       {/* 90N: ba cách xem trên một trục ngày — miễn phí, cả hai ngôn ngữ. */}
-      {laSo && <ChinMuoiNgay key={JSON.stringify(laSo)} ten={ban ? "" : tenGoi(hs)} ngaySinh={ngaySinhIso(hs)} laSo={laSo} />}
+      {laSo && <ChinMuoiNgay key={JSON.stringify(en ? laSo : laSoLg)} ten={ban ? "" : tenGoi(hs)} ngaySinh={ngaySinhIso(hs)} laSo={(en ? null : laSoLg) ?? laSo} />}
       {/* KH-1: câu người ta mang tới nhất — "việc tôi định làm thì tháng nào hợp?" — trả lời ngay, miễn phí, trước bài đọc. */}
       {!en && <KeHoachThang ten={tenGoi(hs)} than={than} />}
       <div id="bai-doc-thoi-gian" className="scroll-mt-24" />

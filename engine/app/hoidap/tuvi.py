@@ -57,10 +57,10 @@ CUNG_KW = {
     "Phúc Đức": [r"phuc duc"], "Phụ Mẫu": [r"phu mau"],
 }
 CHU_DE_CUNG = [   # (cung, mẫu) — câu hỏi cá nhân không nêu tên cung; thứ tự = ưu tiên khi khớp nhiều cung
-    ("Tử Nữ", [r"con cai", r"con toi", r"sinh con", r"co con", r"hiem muon", r"may con", r"con trai", r"con gai",
+    ("Tử Nữ", [r"con cai", r"(?<!\w)(day|cham) con(?!\w)(?! (so|nguoi))", r"con toi", r"sinh con", r"co con", r"hiem muon", r"may con", r"con trai", r"con gai",
                r"co thai", r"mang thai", r"sinh no", r"tin vui", r"tu tuc", r"dua con", r"con sau nay", r"bat hieu",
                r"co hieu", r"con (minh|em) sinh", r"con (minh|em|toi) \d{4}"]),
-    ("Phu Thê", [r"tinh duyen", r"hon nhan", r"vo chong", r"nguoi yeu", r"ket hon", r"lay chong",
+    ("Phu Thê", [r"tinh duyen", r"tai hon", r"(?<!\w)di buoc nua", r"hon nhan", r"vo chong", r"nguoi yeu", r"ket hon", r"lay chong",
                  r"lay vo", r"dao hoa", r"hong loan", r"hai doi", r"tinh yeu", r"chong toi", r"vo toi",
                  r"muon chong", r"muon vo", r"ly hon", r"lay duoc (chong|vo)", r"(chong|vo) (em|minh)", r"dam cuoi", r"cuoi hoi",
                  r"(?<!\w)cuoi(?! (nam|thang|tuan|cung|ngo|hem|ky|doi|gio|ngay|chieu|duong|nha|dong|toa|day))", r"tinh cam", r"lay (nguoi|ai)", r"ban doi",
@@ -1890,6 +1890,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     dac_biet = pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"])
     if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
         van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["ngay"], ngay_xem, dac_biet, ybs.la_doan_them)
+        if not dac_biet:
+            van = chung.chen_giao_nam(van, pl["cau_chuan_hoa"], ngay_xem, "am")           # GIAO-NAM
     co = []
     if ls is not None:
         co.append({"loai": "nam_phai", "chi_tiet": kb.luu_y("iztro")})

@@ -41,6 +41,7 @@
 | tianzhi-classics: Tử Vi Đẩu Số Toàn Thư + Cùng Thông Bảo Giám | Kho nguồn `fixtures/nguon/tu_vi_dau_so_toan_thu.json`, `cung_thong_bao_giam.json`; bảng điều hậu `battu_dieu_hau.json` | Chỉ lấy cổ văn + danh sách can; không lấy lời dịch / ghi chú hiện đại của bộ dữ liệu |
 | ziwei-doushu (Renhuai123) | Đọc mã làm đặc tả để đối chiếu lá số (`docs/DOI-CHIEU-ZIWEI-DOUSHU.md`); KHÔNG chạy mã | MIT (mã) — bộ dữ liệu CC BY 4.0 không dùng; "cổ thư" trong repo là văn hiện đại → không dùng |
 | Bài giảng Tử vi tam hợp hiện đại (CC BY-NC-SA) | Chỉ rút Ý / quy tắc, viết lại hoàn toàn (`kb/data/tuvi_y_bo_sung.json`, `docs/DE-XUAT-Y-TUVI-BO-SUNG.md`) | Không trích, không dịch sát, không nêu tên người giảng công khai; chủ dự án duyệt 2026-11-04 |
+| hanhchinhvn 1.6.0 (madnh) + sub-vn 0.0.2 | Tên quận / huyện theo tỉnh, hợp hai bản 2019 và 2021 → `engine/app/calc/data/huyen_vn.json` (gợi ý nơi sinh, NS-VN) | MIT — chỉ đọc JSON một lần khi dựng dữ liệu, không thành dependency |
 
 **Không dùng**: mã/dữ liệu GPL, AGPL (horosa, mingyu-core, gr8monk3ys/numerology, iching-shifa) hoặc không giấy phép
 (tuvi-neo, Ultimate-SoulCodex, tuongotpho/tuvi, kabalavn/La-So-Tu-Vi). Xem bảng quyết định trong `CLAUDE.md`.

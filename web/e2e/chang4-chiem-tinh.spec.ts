@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { chonNoi } from "./_hoso";
+import { chonNoi, dienNgaySinh, chonGioi } from "./_hoso";
 
 test.describe("Chặng 4 — Chiêm tinh phương Tây (NASA JPL DE441), Cầu nối Đông–Tây & Trạch Nhật Hiệp Kỷ", () => {
   test("/chiem-tinh dựng Vòng tròn Bản đồ sao SVG Đêm sao, Vận hạn Saturn Return, Cầu nối Đông–Tây & bắt buộc đồng ý ở Synastry", async ({ page }) => {
     await page.goto("/chiem-tinh");
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator("h1")).toHaveCount(1);
-    await page.getByTestId("ct-ngay-sinh").fill("1997-03-15");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1997-03-15");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("09:30");
     await chonNoi(page.getByTestId("ct-chon-noi"), "Hà Nội");
     await page.getByTestId("ct-nut-lap").click();
@@ -25,7 +26,7 @@ test.describe("Chặng 4 — Chiêm tinh phương Tây (NASA JPL DE441), Cầu n
 
     // Chuyển sang tab Synastry: chưa tích đồng ý phải chặn, tích đồng ý mới chạy và không chấm điểm
     await page.getByTestId("tab-ct-hop-doi").click();
-    await page.getByTestId("syn-ngay-sinh-b").fill("1996-09-22");
+    await dienNgaySinh(page.getByTestId("syn-ngay-sinh-b"), "1996-09-22");
     await chonNoi(page.getByTestId("syn-b-chon-noi"), "TP Hồ Chí Minh");
     await page.getByTestId("syn-nut-soi").click();
     await expect(page.getByTestId("syn-ket-qua")).toHaveCount(0);

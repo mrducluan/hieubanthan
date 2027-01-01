@@ -63,11 +63,11 @@ THAN_SAT_KW["Thiên Y"] = r"(sao |than sat )thien y|thien y (la sao|o tru|trong 
 CHU_DE = [
     # MT-ĐS B1 — hôn nhân / con cái / pháp lý / đi xa / an toàn / học hành / quan hệ / hậu vận đứng TRƯỚC thần sát
     # để "vận đào hoa, ế mãi" đi vào hôn nhân, "Dịch Mã có phải số đi xa" đi vào đi xa (thần sát vẫn được đọc trong mục).
-    ("hon_nhan", [r"hon nhan", r"vo chong", r"phu tinh", r"the tinh", r"nguoi yeu", r"ban doi", r"tinh duyen",
+    ("hon_nhan", [r"hon nhan", r"tai hon", r"(?<!\w)di buoc nua", r"vo chong", r"phu tinh", r"the tinh", r"nguoi yeu", r"ban doi", r"tinh duyen",
                   r"lay (chong|vo)", r"ket hon", r"ly hon", r"lap gia dinh", r"doi (chong|vo)", r"ngoai tinh",
                   r"muon (chong|vo)", r"phan boi", r"(?<!\w)e (mai|qua|dai)", r"nguoi cu", r"(?<!\w)ny(?!\w)", r"cach nhau \d+ tuoi",
                   r"(chong|vo) (em|toi|minh) tuoi"]),
-    ("con_cai", [r"con cai", r"may con", r"co con", r"tin vui", r"hiem muon", r"con (toi|minh|em)", r"con sau nay",
+    ("con_cai", [r"con cai", r"(?<!\w)(day|cham) con(?!\w)(?! (so|nguoi))", r"may con", r"co con", r"tin vui", r"hiem muon", r"con (toi|minh|em)", r"con sau nay",
                  r"kho co con", r"cho con", r"(?<!\w)no (hoa|thuy|kim|moc|tho)", r"con (trai|gai) (toi|minh|em)"]),
     ("phap_ly", [r"(bi|di|dang|chuyen|vu|dinh|thang|thua|hay) kien(?!\w)", r"kien (tung|cao|doi|nhau|ai)", r"phap luat", r"pham phap", r"tieu nhan", r"giay to",
                  r"dieu tra", r"dung ten", r"(?<!bat )tu toi", r"(bi|ngoi|vao|dinh) tu(?!\w)", r"di tu (khong|ko|toi|day|ra)", r"tranh chap", r"tai bay", r"dam sau lung", r"hop dong"]),
@@ -922,6 +922,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
         van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["lich"].date(), ngay_xem,
                                  pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"]))
+        if pl["xu_ly"] not in chung.DAC_BIET and not goi["can_them"]:
+            van = chung.chen_giao_nam(van, pl["cau_chuan_hoa"], ngay_xem, "lap_xuan")     # GIAO-NAM
     co = list(ls["co_canh_bao"]) if ls else []
     if ls:
         co.append({"loai": "thang_diem", "chi_tiet": kb.luu_y("thang_diem")})

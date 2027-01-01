@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/khung/Lien";
 import { HeartHandshake, Send } from "lucide-react";
@@ -16,7 +16,9 @@ import { MocDocXong } from "@/components/khung/CuoiBaiDoc";
 import { CuoiPhanXem } from "@/components/cta/CuoiPhanXem";
 import { GopY } from "@/components/khung/GopY";
 import { postJson } from "@/lib/goi-api";
-import { hoTenList, ngayHopLe, tenGoi, useHoSo } from "@/lib/hoso";
+import { NGAY_TRONG, ngayDu, raDuong, type NgayNhap } from "@/lib/ngay-nhap";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
+import { hoTenList, tenGoi, useHoSo } from "@/lib/hoso";
 import { useQuyUocDD } from "@/lib/quy-uoc-dd";
 import { cn } from "@/lib/utils";
 import { batDauDoc, ghi } from "@/lib/do-luong";
@@ -41,16 +43,12 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
   const dg = useDuong();
   const en = ngonNgu === "en";
   const [ten, setTen] = useState("");
-  const [ngay, setNgay] = useState("");
-  const [thang, setThang] = useState("");
-  const [nam, setNam] = useState("");
+  const [ns, setNs] = useState<NgayNhap>(NGAY_TRONG);
   const [quanHe, setQuanHe] = useState<MaQuanHe>("nguoi_yeu");
   const [kq, setKq] = useState<KetQuaHopDoiT | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
   const dauCms = useDauCms(), c = useChu();
-  const thangRef = useRef<HTMLInputElement>(null);
-  const namRef = useRef<HTMLInputElement>(null);
 
   // Link gợi mở mang sẵn quan hệ (vd /hop-doi?quan_he=dong_nghiep) → chọn đúng ô; mã lạ thì giữ mặc định.
   useEffect(() => {
@@ -70,19 +68,18 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
     );
   }
 
-  const chiSo = (v: string, max: number) => v.replace(/\D/g, "").slice(0, max);
   const tenVai = (ma: MaQuanHe) => { const q = QUAN_HE.find((x) => x.ma === ma); return en ? (q?.en ?? "relationship") : (q?.ten ?? "quan hệ"); };
 
   async function xem(e: React.FormEvent) {
     e.preventDefault();
     if (!hoSo) return;
-    const d = Number(ngay), m = Number(thang), y = Number(nam);
-    if (!ngay && !thang && !nam) { setLoi(en ? "Enter the other person's birth date." : "Nhập ngày sinh người ấy."); return; }
-    if (!(nam.length === 4 && ngayHopLe(d, m, y)) || y < 1900 || Date.UTC(y, m - 1, d) > Date.now()) {
+    if (!ns.ngay && !ns.thang && !ns.nam) { setLoi(en ? "Enter the other person's birth date." : "Nhập ngày sinh người ấy."); return; }
+    if (!ngayDu(ns)) {
       setLoi(en ? "That birth date looks invalid — please check day, month, and year." : "Ngày sinh người ấy chưa đúng — kiểm tra lại ngày, tháng, năm."); return;
     }
     setLoi(null); setDang(true);
     try {
+      const [y, m, d] = (await raDuong(ns, postJson)).split("-").map(Number);   // ngày âm: engine đổi, chỉ khi bấm xem
       setKq(await postJson<KetQuaHopDoiT>("/api/thanso/hop-doi", {
         a: { ho_ten: hoTenList(hoSo), ngay: hoSo.ngay, thang: hoSo.thang, nam: hoSo.nam },
         b: { ...(ten.trim() ? { ho_ten: [ten.trim()] } : {}), ngay: d, thang: m, nam: y },
@@ -147,17 +144,10 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
                 <Label htmlFor="ten-kia">{en ? "Their name (optional — unlocks 3 extra name-number pairs)" : "Tên người ấy (không bắt buộc — có tên thì so thêm 3 cặp số)"}</Label>
                 <Input id="ten-kia" value={ten} maxLength={80} onChange={(e) => setTen(e.target.value)} placeholder={en ? "Example: Alex" : "Ví dụ: Minh"} />
               </div>
-              <fieldset className="space-y-2">
-                <legend className="text-sm font-medium text-fg-muted">{en ? "Their birth date (Gregorian)" : "Ngày sinh người ấy (dương lịch)"}</legend>
-                <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
-                  <Input aria-label={en ? "Their birth day" : "Ngày sinh người ấy"} inputMode="numeric" placeholder={en ? "Day" : "Ngày"} value={ngay} className="text-center"
-                    onChange={(e) => { const v = chiSo(e.target.value, 2); setNgay(v); if (v.length === 2) thangRef.current?.focus(); }} />
-                  <Input ref={thangRef} aria-label={en ? "Their birth month" : "Tháng sinh người ấy"} inputMode="numeric" placeholder={en ? "Month" : "Tháng"} value={thang} className="text-center"
-                    onChange={(e) => { const v = chiSo(e.target.value, 2); setThang(v); if (v.length === 2) namRef.current?.focus(); }} />
-                  <Input ref={namRef} aria-label={en ? "Their birth year" : "Năm sinh người ấy"} inputMode="numeric" placeholder={en ? "Year" : "Năm"} value={nam} className="text-center"
-                    onChange={(e) => setNam(chiSo(e.target.value, 4))} />
-                </div>
-              </fieldset>
+              <ONgaySinh id="kia" nhan={en ? "Their birth date" : "Ngày sinh người ấy"} gia={ns} doi={setNs}
+                tenO={en ? { ngay: "Their birth day", thang: "Their birth month", nam: "Their birth year" } : { ngay: "Ngày sinh người ấy", thang: "Tháng sinh người ấy", nam: "Năm sinh người ấy" }}
+                goiY={en ? { ngay: "Day", thang: "Month", nam: "Year" } : undefined} chuLich={en ? { duong: "Gregorian", am: "Lunar" } : undefined}
+                chuLoaiLich={en ? "Calendar" : undefined} chuNhuan={en ? "Leap month" : undefined} />
               {loi && <p role="alert" className="rounded-xl bg-cinnabar/10 px-4 py-3 text-sm text-cinnabar">{loi}</p>}
               <Button type="submit" size="lg" className="w-full" disabled={dang}>
                 <HeartHandshake aria-hidden /> {dang ? (en ? "Comparing…" : "Đang so…") : (en ? "Compare two people" : "Xem hai người")}
@@ -208,7 +198,7 @@ export function HopDoi({ dichVu }: { /** UX-TD: dịch vụ trả tiền đang m
                 <p className="font-serif text-lg">{en ? "Compare with someone else" : "Xem với người khác"}</p>
                 <p className="mt-1 text-sm text-fg-muted">{en ? "Friends, coworkers, parents — every bond has its own rhythm." : "Bạn bè, đồng nghiệp, bố mẹ — mỗi mối quan hệ một nhịp riêng."}</p>
               </div>
-              <Button variant="secondary" className="mt-4" onClick={() => { setKq(null); setTen(""); setNgay(""); setThang(""); setNam(""); }}>
+              <Button variant="secondary" className="mt-4" onClick={() => { setKq(null); setTen(""); setNs(NGAY_TRONG); }}>
                 {en ? "Compare another person" : "So với người khác"}
               </Button>
             </Card>

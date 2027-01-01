@@ -1,7 +1,7 @@
 // EN-ALL GĐ 4 — /en/zi-wei-dou-shu: rewrite của /tu-vi (một cây component, ngôn ngữ là ngữ cảnh). Trang Anh không lộ chữ
 // Việt (chữ hiển thị + aria/title/placeholder, trừ tên người dùng gõ), lá số SVG vẽ với nhãn Anh ở cả hai giao diện, báo cáo
 // mở chương, cụm kiến thức + trang con, 308 slug, hreflang hai chiều, không cuộn ngang ở 390px.
-import { chonNoi, chonNoiSinh } from "./_hoso";
+import { chonNoi, chonNoiSinh, chonGioi } from "./_hoso";
 import { test, expect, type Page } from "@playwright/test";
 import { CHU_TU_VI_UI } from "../lib/chu/tu-vi";
 import { CHU_TU_VI } from "../lib/chu/cong-cu";
@@ -176,7 +176,7 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await page.getByLabel("Month", { exact: true }).fill("05");
     await page.getByLabel("Year", { exact: true }).fill("1990");
     await page.fill("#gio-sinh", "08:30");
-    await page.selectOption("#gioi-tinh", "nam");
+    await chonGioi(page.locator("#gioi-tinh"), "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
     await chonNoiSinh(page, "hs", "new york", "New York City");
     await page.getByRole("button", { name: "Agree and see my result" }).click();
@@ -260,7 +260,7 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await page.getByLabel("Month", { exact: true }).fill("05");
     await page.getByLabel("Year", { exact: true }).fill("1990");
     await page.fill("#gio-sinh", "08:30");
-    await page.selectOption("#gioi-tinh", "nam");
+    await chonGioi(page.locator("#gioi-tinh"), "nam");
     await expect(page.locator("#noi-sinh")).toBeEnabled({ timeout: 20_000 });
     await chonNoi(page.locator("#noi-sinh"), "Hanoi");
     await page.getByRole("button", { name: "Agree and see my result" }).click();
@@ -279,7 +279,7 @@ test.describe("/en/zi-wei-dou-shu trên trình duyệt", () => {
     await f.getByLabel("Their birth month").fill("11");
     await f.getByLabel("Their birth year").fill("1992");
     await page.fill("#ht-gio", "14:15");
-    await page.selectOption("#ht-gioi-tinh", "nu");
+    await chonGioi(page.locator("#ht-gioi-tinh"), "nu");
     await expect(page.locator("#ht-noi-sinh")).toBeEnabled({ timeout: 20_000 });
     await chonNoiSinh(page, "ht", "new york", "New York City");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

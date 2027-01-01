@@ -2,6 +2,7 @@
 // không mức gộp, chuyển hướng câu về người khác / chưa rõ, an toàn trước; sổ nháp khoá mật khẩu trên máy (không phải E2EE),
 // đưa sang "Khi góp vốn" thì ô đồng ý vẫn để trống.
 import { test, expect } from "@playwright/test";
+import { dienNgaySinh, chonGioi } from "./_hoso";
 
 test("/co-van: trả lời đúng việc + đúng khung thời gian, không mức gộp; câu về người khác chuyển hướng; câu khủng hoảng chặn trước", async ({ page }) => {
   await page.goto("/co-van");
@@ -9,7 +10,8 @@ test("/co-van: trả lời đúng việc + đúng khung thời gian, không mứ
 
   // việc không đụng tới không gian (nghỉ việc ra làm riêng): có câu trả lời đứng đầu, không đòi hướng nhà, không trụ Địa
   await page.getByTestId("co-van-o-cau-hoi").fill("Năm tới tôi có nên nghỉ việc ra khởi nghiệp riêng không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1990-05-15");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1990-05-15");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
 
   await expect(page.getByTestId("co-van-ket-qua")).toBeVisible({ timeout: 20_000 });
@@ -39,7 +41,8 @@ test("/co-van: trả lời đúng việc + đúng khung thời gian, không mứ
 test("/co-van: hỏi mở cửa hàng → engine đòi hướng MẶT TIỀN; chọn một hướng thì trụ Địa hiện ngay, tháng đầu câu không lặp", async ({ page }) => {
   await page.goto("/co-van");
   await page.getByTestId("co-van-o-cau-hoi").fill("Tháng 3 năm sau tôi có nên mở quán cà phê không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1988-12-02");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1988-12-02");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
 
   await expect(page.getByTestId("co-van-ket-qua")).toBeVisible({ timeout: 20_000 });
@@ -71,7 +74,8 @@ test("/co-van: hồ sơ cửa hàng đã lưu ở /quan-ly-nhan-su tự được
   });
   await page.goto("/co-van");
   await page.getByTestId("co-van-o-cau-hoi").fill("Năm sau tôi muốn mở shop kinh doanh có được không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1988-12-02");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1988-12-02");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
   await expect(page.getByTestId("co-van-tru-dia")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId("co-van-tru-dia")).toContainText("178.8");
@@ -222,7 +226,8 @@ test("CV-4: ô hỏi ở trang chủ → /co-van điền sẵn; chữ người d
 test("CV-4: kết quả có 'thử khung khác' — bấm là hỏi lại ngay đúng tháng thuận / năm kế", async ({ page }) => {
   await page.goto("/co-van");
   await page.getByTestId("co-van-o-cau-hoi").fill("Năm nay tôi có nên mở shop không?");
-  await page.getByTestId("co-van-ngay-sinh").fill("1988-12-02");
+  await dienNgaySinh(page.getByTestId("co-van-ngay-sinh"), "1988-12-02");
+  await chonGioi(page.getByTestId("co-van-gioi-tinh"), "nam");
   await page.getByTestId("co-van-nut-gui").click();
   await expect(page.getByTestId("co-van-ket-qua")).toBeVisible({ timeout: 20_000 });
   const tiep = page.getByTestId("co-van-tiep-theo");

@@ -3,7 +3,7 @@
 // không 2 người) → điền sẵn "Xem lá số 2 người" → mời lưu người vừa xem → xoá từng người / tất cả → xoá hồ sơ (Dữ liệu của tôi)
 // xoá luôn. Dữ liệu người thân chỉ đi tới route tính /api/tuvi/*, không tới Supabase, không vào sự kiện đo lường.
 import { test, expect, type Page } from "@playwright/test";
-import { chonNoi, napHoSo } from "./_hoso";
+import { chonNoi, napHoSo, chonGioi } from "./_hoso";
 
 const KHOA = "hbt.nguoi_than.v1";
 const docKho = (page: Page) => page.evaluate((k) => localStorage.getItem(k), KHOA);
@@ -45,7 +45,7 @@ test("lưu cần tích đồng ý → xem lá số người thân (chỉ xem) �
   await form.getByLabel("Tháng sinh người thân").fill("8");
   await form.getByLabel("Năm sinh người thân").fill("1965");
   await form.getByLabel("Giờ sinh").fill("08:15");
-  await form.getByLabel("Giới tính").selectOption("nu");
+  await chonGioi(form.getByLabel("Giới tính"), "nu");
   await chonNoi(form.getByLabel("Nơi sinh"), "Hà Nội");
   // Ô đồng ý không tích sẵn; bấm lưu khi chưa tích → chặn, không ghi gì xuống máy.
   await expect(form.getByTestId("nguoi-than-dong-y")).not.toBeChecked();
@@ -103,7 +103,7 @@ test("Xem lá số 2 người: chọn từ người thân đã lưu điền sẵ
   await expect(f.getByLabel("Ngày sinh người ấy")).toHaveValue("12");
   await expect(f.getByLabel("Tháng sinh người ấy")).toHaveValue("8");
   await expect(f.getByLabel("Năm sinh người ấy")).toHaveValue("1965");
-  await expect(f.getByLabel("Giới tính")).toHaveValue("nu");
+  await expect(f.getByLabel("Giới tính")).toHaveAttribute("data-gia-tri", "nu");
   await expect(f.getByLabel("Giờ sinh")).toHaveValue("08:15");
   await expect(f.getByTestId("hop-tham-quan-he-gia_dinh")).toHaveAttribute("aria-pressed", "true");
   const yc = page.waitForRequest("**/api/tuvi/hop-tham");
@@ -120,7 +120,8 @@ test("Xem lá số 2 người: chọn từ người thân đã lưu điền sẵ
   await f.getByLabel("Tháng sinh người ấy").fill("4");
   await f.getByLabel("Năm sinh người ấy").fill("1995");
   await f.getByLabel("Giờ sinh").fill("");
-  await f.getByLabel("Giới tính").selectOption("");
+  await chonGioi(f.getByLabel("Giới tính"), "nu"); // chạm lại = bỏ chọn
+  await expect(f.getByLabel("Giới tính")).toHaveAttribute("data-gia-tri", "");
   await f.getByRole("button", { name: "Xoá chữ đã gõ" }).click();
   await f.getByRole("button", { name: "Xem độ hợp" }).click();
   await kq.getByTestId("hop-tham-luu-nguoi-than").click();

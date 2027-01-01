@@ -2,7 +2,7 @@
 // (/nhan-tuong, /chi-tay), Các trường phái thần số khác (/than-so — gập, SAU bài đọc chính), Lá ngược nói thêm gì (/tarot).
 // Bản Anh (/en/numerology, /en/tarot, /en/face-reading) không lộ chữ Việt; điện thoại 390px không cuộn ngang.
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { napHoSo, napDongY } from "./_hoso";
+import { napHoSo, napDongY, dienNgaySinh, chonGioi } from "./_hoso";
 
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 const ngang = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -183,12 +183,12 @@ test.describe("CHANG-3 — Nhân tướng: năm nay lá số × gương mặt ×
     await page.goto("/chi-tay");
     const khoi = page.getByTestId("doi-chieu-tuong-menh");
     await expect(khoi).toBeVisible();
-    await expect(khoi.getByTestId("dctm-gioi-tinh")).toHaveValue("");
+    await expect(khoi.getByTestId("dctm-gioi-tinh")).toHaveAttribute("data-gia-tri", "");
     await expect(khoi.getByTestId("dctm-nut-xem")).toBeDisabled();
     // đợi trang chạy xong phía trình duyệt (ô nhập trước lúc đó không đổi state)
     await expect(async () => {
-      await khoi.getByTestId("dctm-ngay-sinh").fill("1990-05-15");
-      await khoi.getByTestId("dctm-gioi-tinh").selectOption("nu");
+      await dienNgaySinh(khoi.getByTestId("dctm-ngay-sinh"), "1990-05-15");
+      await chonGioi(khoi.getByTestId("dctm-gioi-tinh"), "nu");
       await expect(khoi.getByTestId("dctm-nut-xem")).toBeEnabled({ timeout: 1_000 });
     }).toPass({ timeout: 20_000 });
     await khoi.getByTestId("dctm-nut-xem").click();

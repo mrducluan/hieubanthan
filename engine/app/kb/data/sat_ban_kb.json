@@ -1,0 +1,503 @@
+{
+ "_ghi_chu": "SAT-BAN (2027-01-01): bảng nối ĐIỀU NGƯỜI DÙNG TỰ KHAI với đầu ra đã có. viec = việc nên xem tháng (mã của ke_hoach_thang_kb); cau_hoi = câu hợp hoàn cảnh cho khung hỏi đáp (câu ở 'luan' phải được Tử vi, Bát tự, Thần số nhận ra, test); y_dinh = thứ tự ở Hôm nay; du_lieu = dữ liệu nào dùng vào đâu; doi_chu = đổi TÊN GỌI người / nơi cho hợp hoàn cảnh ở các đầu ra ngắn (giữ ý và mức; cụm dài trước cụm ngắn; nhãn ô 'mảng con cái, sáng tạo' giữ nguyên). Không có câu luận. Chỉ bản Việt. Câu gợi ý không hỏi 'khi nào / năm nào' vì bài trả lời không hứa mốc; 'chưa có con' cố ý không có câu (hỏi chuyện sinh con dễ chạm lòng). Claude đọc lại từng câu và duyệt theo uỷ quyền của chủ dự án, 2027-01-01.",
+ "source": "ban_bien_tap",
+ "trang_thai": "bien_tap",
+ "viec": {
+  "cong_viec": {
+   "di_hoc": [
+    [
+     "hoc_thi"
+    ],
+    [
+     "di_xa",
+     "Đi xa, du học"
+    ]
+   ],
+   "lam_cong": [
+    [
+     "doi_viec"
+    ],
+    [
+     "ky_ket",
+     "Bàn lương, ký hợp đồng"
+    ]
+   ],
+   "kinh_doanh": [
+    [
+     "ky_ket",
+     "Ký hợp đồng, chốt đơn lớn"
+    ],
+    [
+     "khoi_su",
+     "Mở rộng, ra sản phẩm mới"
+    ]
+   ],
+   "tim_viec": [
+    [
+     "doi_viec",
+     "Nhận việc mới"
+    ],
+    [
+     "hoc_thi",
+     "Học thêm kỹ năng"
+    ]
+   ],
+   "nghi_huu": [
+    [
+     "di_xa",
+     "Đi chơi xa, thăm người thân"
+    ],
+    [
+     "xay_nha",
+     "Sửa nhà, sắp lại chỗ ở"
+    ]
+   ]
+  },
+  "tinh_trang": {
+   "hen_ho": [
+    [
+     "cuoi_hoi"
+    ]
+   ],
+   "co_doi": [
+    [
+     "mua_nha"
+    ]
+   ],
+   "ket_hon": [
+    [
+     "mua_nha"
+    ]
+   ]
+  },
+  "tuoi": {
+   "t0_15": [
+    [
+     "hoc_thi"
+    ],
+    [
+     "di_xa",
+     "Đi xa, đi học xa nhà"
+    ]
+   ],
+   "t16_22": [
+    [
+     "hoc_thi"
+    ],
+    [
+     "di_xa",
+     "Đi xa, du học"
+    ]
+   ],
+   "t23_44": [
+    [
+     "doi_viec"
+    ],
+    [
+     "mua_nha"
+    ]
+   ],
+   "t45_59": [
+    [
+     "ky_ket"
+    ],
+    [
+     "mua_nha"
+    ]
+   ],
+   "t60": [
+    [
+     "di_xa",
+     "Đi chơi xa, thăm người thân"
+    ],
+    [
+     "xay_nha",
+     "Sửa nhà, sắp lại chỗ ở"
+    ]
+   ]
+  }
+ },
+ "vi_sao": {
+  "di_hoc": "Bạn đang đi học",
+  "lam_cong": "Bạn đang đi làm",
+  "kinh_doanh": "Bạn đang tự kinh doanh",
+  "tim_viec": "Bạn đang tìm việc",
+  "nghi_huu": "Bạn đã nghỉ hưu",
+  "hen_ho": "Bạn đang tìm hiểu một người",
+  "co_doi": "Bạn đang có đôi",
+  "ket_hon": "Bạn đã lập gia đình",
+  "tuoi": "Việc hay được hỏi ở tuổi này"
+ },
+ "loi": {
+  "hop_nhat": "{n} cách xem cùng nói thuận",
+  "duoc": "Dùng được, nhưng mới có {n} cách xem nói thuận",
+  "khong": "12 tháng tới chưa tháng nào nổi hẳn. Chọn tháng thuận tiện cho bạn, rồi lấy ngày sách lịch ghi hợp."
+ },
+ "du_lieu": {
+  "ngay_sinh": [
+   "Ngày sinh",
+   "Thần số, con giáp, ngày hợp tuổi"
+  ],
+  "gio_sinh": [
+   "Giờ sinh",
+   "Tử vi, Bát tự, cung Mọc trong Chiêm tinh"
+  ],
+  "noi_sinh": [
+   "Nơi sinh",
+   "Chỉnh đúng giờ nơi bạn sinh, cung Mọc trong Chiêm tinh"
+  ],
+  "gioi_tinh": [
+   "Giới tính",
+   "Chiều đi của mười năm vận, hướng nhà hợp tuổi"
+  ],
+  "ho_ten": [
+   "Họ tên",
+   "Ba con số trong tên của Thần số"
+  ],
+  "tinh_trang": [
+   "Tình cảm",
+   "Phần Tình yêu trong bài luận, câu hỏi gợi ý"
+  ],
+  "con_cai": [
+   "Con cái",
+   "Phần Gia đình trong bài luận, câu hỏi gợi ý"
+  ],
+  "cong_viec": [
+   "Công việc",
+   "Việc nên làm tháng nào, phần Công việc và Tiền bạc trong bài luận"
+  ]
+ },
+ "cau": {
+  "kinh_doanh.luan1": "Năm nay việc kinh doanh của tôi thế nào?",
+  "kinh_doanh.luan2": "Năm nay tôi có nên góp vốn làm ăn chung không?",
+  "kinh_doanh.gieo1": "Tôi có nên ký hợp đồng này không?",
+  "lam_cong.luan1": "Năm nay tôi có nên đổi việc không?",
+  "lam_cong.luan2": "Tôi có hợp làm quản lý không?",
+  "lam_cong.gieo1": "Tôi có nên nhận lời mời làm việc này không?",
+  "tim_viec.luan1": "Năm nay chuyện tìm việc của tôi cần chú ý gì?",
+  "tim_viec.luan2": "Tôi hợp nghề gì?",
+  "di_hoc.luan1": "Năm nay chuyện học hành, thi cử của tôi thế nào?",
+  "di_hoc.gieo1": "Kỳ thi sắp tới của tôi thế nào?",
+  "nghi_huu.luan1": "Cuộc sống về già của tôi thế nào?",
+  "nghi_huu.luan2": "Năm nay sức khoẻ của tôi cần chú ý gì?",
+  "nghi_huu.gieo1": "Chuyến đi sắp tới của tôi có thuận không?",
+  "doc_than.luan2": "Người yêu tương lai của tôi là người thế nào?",
+  "doc_than.gieo1": "Tôi có nên mở lòng với người mới không?",
+  "hen_ho.luan1": "Chuyện hôn nhân sau này của tôi thế nào?",
+  "hen_ho.gieo1": "Tôi và người ấy có nên tiến tới không?",
+  "ket_hon.luan1": "Vợ chồng tôi năm nay cần chú ý gì?",
+  "ket_hon.gieo1": "Vợ chồng tôi nên làm gì để hiểu nhau hơn?",
+  "goa.luan1": "Ai là quý nhân của tôi?",
+  "goa.gieo1": "Tôi nên làm gì để lòng nhẹ hơn lúc này?",
+  "con_nho.luan1": "Tôi nên dạy con thế nào cho hợp?",
+  "con_lon.luan1": "Quan hệ giữa tôi và con cái thế nào?",
+  "ket_hon.luan2": "Làm sao để vợ chồng tôi hoà thuận hơn?",
+  "tinh_cam.luan1": "Chuyện tình cảm của tôi năm nay cần chú ý gì?"
+ },
+ "cau_hoi": {
+  "kinh_doanh": {
+   "luan": [
+    "kinh_doanh.luan1",
+    "kinh_doanh.luan2"
+   ],
+   "gieo": [
+    "kinh_doanh.gieo1"
+   ]
+  },
+  "lam_cong": {
+   "luan": [
+    "lam_cong.luan1",
+    "lam_cong.luan2"
+   ],
+   "gieo": [
+    "lam_cong.gieo1"
+   ]
+  },
+  "tim_viec": {
+   "luan": [
+    "tim_viec.luan1",
+    "tim_viec.luan2"
+   ],
+   "gieo": [
+    "lam_cong.gieo1"
+   ]
+  },
+  "di_hoc": {
+   "luan": [
+    "di_hoc.luan1",
+    "tim_viec.luan2"
+   ],
+   "gieo": [
+    "di_hoc.gieo1"
+   ]
+  },
+  "nghi_huu": {
+   "luan": [
+    "nghi_huu.luan1",
+    "nghi_huu.luan2"
+   ],
+   "gieo": [
+    "nghi_huu.gieo1"
+   ]
+  },
+  "doc_than": {
+   "luan": [
+    "tinh_cam.luan1",
+    "doc_than.luan2"
+   ],
+   "gieo": [
+    "doc_than.gieo1"
+   ]
+  },
+  "hen_ho": {
+   "luan": [
+    "hen_ho.luan1"
+   ],
+   "gieo": [
+    "hen_ho.gieo1"
+   ]
+  },
+  "co_doi": {
+   "luan": [
+    "tinh_cam.luan1"
+   ],
+   "gieo": [
+    "hen_ho.gieo1"
+   ]
+  },
+  "ket_hon": {
+   "luan": [
+    "ket_hon.luan1",
+    "ket_hon.luan2"
+   ],
+   "gieo": [
+    "ket_hon.gieo1"
+   ]
+  },
+  "ly_hon": {
+   "luan": [
+    "tinh_cam.luan1"
+   ],
+   "gieo": [
+    "doc_than.gieo1"
+   ]
+  },
+  "goa": {
+   "luan": [
+    "goa.luan1"
+   ],
+   "gieo": [
+    "goa.gieo1"
+   ]
+  },
+  "con_nho": {
+   "luan": [
+    "con_nho.luan1"
+   ]
+  },
+  "con_lon": {
+   "luan": [
+    "con_lon.luan1"
+   ]
+  }
+ },
+ "y_dinh": {
+  "_ghi_chu": "Hôm nay: ý định đứng trước theo điều khai (chỉ đổi thứ tự); 'bo' = không hợp hoàn cảnh.",
+  "xep": {
+   "kinh_doanh": [
+    "gap_go",
+    "chi_tieu",
+    "bat_dau"
+   ],
+   "lam_cong": [
+    "cong_viec",
+    "gap_go"
+   ],
+   "di_hoc": [
+    "hoc_tap"
+   ],
+   "tim_viec": [
+    "gap_go",
+    "hoc_tap"
+   ],
+   "nghi_huu": [
+    "van_dong",
+    "di_chuyen",
+    "gia_dinh"
+   ],
+   "doc_than": [
+    "tinh_cam"
+   ],
+   "hen_ho": [
+    "tinh_cam"
+   ],
+   "ket_hon": [
+    "gia_dinh"
+   ],
+   "co_doi": [
+    "gia_dinh"
+   ],
+   "con_nho": [
+    "gia_dinh"
+   ],
+   "con_lon": [
+    "gia_dinh"
+   ]
+  },
+  "bo": {
+   "nghi_huu": [
+    "cong_viec"
+   ],
+   "di_hoc": [
+    "cong_viec"
+   ],
+   "tim_viec": [
+    "cong_viec"
+   ]
+  }
+ },
+ "doi_chu": {
+  "được giúp ở chỗ làm; thuận thi cử, cạnh tranh; hợp quan hệ công chúng, bán hàng": {
+   "nghi_huu": "được giúp lúc cần; hợp việc hội nhóm, việc cộng đồng"
+  },
+  "nơi làm việc, chuyện nhà và chính bạn hay va nhau, dễ đổi việc, đổi chỗ ở": {
+   "nghi_huu": "chuyện nhà và chính bạn hay va nhau, dễ đổi chỗ ở"
+  },
+  "Bạn dạy con lễ phép, công bằng giữa các con, và con thường": {
+   "chua_co": "Sau này có con, bạn dạy con lễ phép, công bằng, và con thường"
+  },
+  "bạn bè, người quen cũ và những người cùng làm với bạn": {
+   "nghi_huu": "bạn bè, người quen cũ, hội nhóm của bạn"
+  },
+  "cha mẹ, người lớn, cấp trên hay giấy tờ học hành": {
+   "nghi_huu": "người lớn tuổi trong nhà hay giấy tờ",
+   "di_hoc": "cha mẹ, thầy cô hay giấy tờ học hành",
+   "kinh_doanh": "cha mẹ, người lớn, cơ quan hay giấy tờ"
+  },
+  "thuận cho việc học của con, học trò hay sản phẩm": {
+   "chua_co": "thuận cho sản phẩm"
+  },
+  "mạng lưới, đồng nghiệp, cấp dưới, bạn bè xã hội": {
+   "nghi_huu": "bạn bè, hàng xóm, hội nhóm",
+   "di_hoc": "bạn bè, bạn cùng lớp, câu lạc bộ",
+   "kinh_doanh": "đối tác, người làm cho bạn, bạn bè"
+  },
+  "học thêm một kỹ năng nhỏ. Chưa cần nhảy việc.": {
+   "nghi_huu": "học thêm một điều nhỏ. Chưa cần nhận thêm việc mới."
+  },
+  "con cái, học trò hay những thứ bạn tự làm ra": {
+   "chua_co": "người nhỏ tuổi quanh bạn hay những thứ bạn tự làm ra"
+  },
+  "Con cái, học trò dễ có tin vui; việc bạn": {
+   "chua_co": "Việc bạn"
+  },
+  "Con cái, học trò hay làm bạn bận lòng": {
+   "chua_co": "Việc bạn tự làm ra hay làm bạn bận lòng"
+  },
+  "Niềm vui từ con cái, việc mình làm ra": {
+   "chua_co": "Niềm vui từ việc mình làm ra"
+  },
+  "bạn bè, đồng nghiệp, khách hàng tốt": {
+   "nghi_huu": "bạn bè, người quen tốt",
+   "di_hoc": "bạn bè, thầy cô tốt",
+   "kinh_doanh": "bạn bè, đối tác, khách hàng tốt"
+  },
+  "cha mẹ, cấp trên, giấy tờ, học hành": {
+   "nghi_huu": "người lớn tuổi trong nhà, giấy tờ"
+  },
+  "chuyện cha mẹ, anh em, trường lớp": {
+   "nghi_huu": "chuyện cha mẹ, anh em"
+  },
+  "sốt ruột vì con cái hoặc việc làm": {
+   "chua_co": "sốt ruột vì việc làm"
+  },
+  "xoay quanh con cái, việc sáng tạo": {
+   "chua_co": "xoay quanh việc bạn tự làm ra"
+  },
+  "ở chỗ làm bạn cũng khó tập trung": {
+   "nghi_huu": "làm việc gì bạn cũng khó tập trung",
+   "di_hoc": "lúc ngồi học bạn cũng khó tập trung",
+   "kinh_doanh": "lúc bán hàng, gặp khách bạn cũng khó tập trung",
+   "tim_viec": "lúc đi phỏng vấn bạn cũng khó tập trung"
+  },
+  "con cái, học trò hay dự án riêng": {
+   "chua_co": "người nhỏ tuổi quanh bạn hay dự án riêng"
+  },
+  "con cái, học trò, việc làm chung": {
+   "chua_co": "sáng tạo, việc làm chung"
+  },
+  "và cha mẹ, anh em, trường lớp": {
+   "nghi_huu": "và cha mẹ, anh em"
+  },
+  "những người cùng làm với bạn": {
+   "di_hoc": "những người học cùng bạn"
+  },
+  "chuyện với cấp trên, cha mẹ": {
+   "nghi_huu": "chuyện với người lớn tuổi trong nhà"
+  },
+  "hai người dễ kỳ vọng mà không nói ra": {
+   "doc_than|ly_hon|goa": "bạn dễ kỳ vọng mà không nói ra"
+  },
+  "chuyện tình cảm, vợ chồng": {
+   "doc_than|hen_ho|ly_hon|goa": "chuyện tình cảm"
+  },
+  "Chuyện tình cảm, vợ chồng": {
+   "doc_than|hen_ho|ly_hon|goa": "Chuyện tình cảm"
+  },
+  "va chạm với sếp khi thấy": {
+   "nghi_huu": "va chạm với người đứng đầu khi thấy",
+   "di_hoc": "va chạm với thầy cô, người hướng dẫn khi thấy",
+   "kinh_doanh": "va chạm với đối tác lớn khi thấy"
+  },
+  "sang tình cảm, vợ chồng": {
+   "doc_than|hen_ho|ly_hon|goa": "sang chuyện tình cảm"
+  },
+  "với cấp trên, cha mẹ": {
+   "nghi_huu": "với người lớn tuổi trong nhà"
+  },
+  "ở tình cảm, vợ chồng": {
+   "doc_than|hen_ho|ly_hon|goa": "ở chuyện tình cảm"
+  },
+  "bạn bè, đồng nghiệp": {
+   "nghi_huu": "bạn bè, người quen cũ",
+   "di_hoc": "bạn bè, bạn cùng lớp",
+   "kinh_doanh": "bạn bè, đối tác"
+  },
+  "Bạn bè, đồng nghiệp": {
+   "nghi_huu": "Bạn bè, người quen cũ",
+   "di_hoc": "Bạn bè, bạn cùng lớp",
+   "kinh_doanh": "Bạn bè, đối tác"
+  },
+  "cha mẹ hay cấp trên": {
+   "nghi_huu": "người lớn tuổi trong nhà",
+   "di_hoc": "cha mẹ hay thầy cô",
+   "kinh_doanh|tim_viec": "cha mẹ hay người đi trước"
+  },
+  "chuyện với cấp trên": {
+   "nghi_huu": "chuyện với người có trách nhiệm",
+   "di_hoc": "chuyện với thầy cô",
+   "kinh_doanh": "chuyện với cơ quan quản lý",
+   "tim_viec": "chuyện với người tuyển dụng"
+  },
+  "Chưa cần nhảy việc.": {
+   "di_hoc": "Chưa cần đổi ngành, đổi lớp.",
+   "kinh_doanh": "Chưa cần đổi mặt hàng hay mở thêm.",
+   "tim_viec": "Chưa cần vội nhận ngay lời mời đầu tiên."
+  },
+  "cha mẹ, cấp trên": {
+   "nghi_huu": "người lớn tuổi trong nhà",
+   "di_hoc": "cha mẹ, thầy cô",
+   "kinh_doanh": "cha mẹ, cơ quan quản lý",
+   "tim_viec": "cha mẹ, người tuyển dụng"
+  },
+  "cấp trên, cha mẹ": {
+   "di_hoc": "thầy cô, cha mẹ"
+  },
+  "huyện công việc": {
+   "di_hoc": "huyện học hành, làm thêm"
+  },
+  "lo cho con cái": {
+   "chua_co": "lo cho người nhà"
+  }
+ }
+}

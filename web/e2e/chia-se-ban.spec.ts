@@ -1,6 +1,7 @@
 // CS-BAN — nút chia sẻ của ba bản 한국어 · 繁體 · 简体: thẻ VẼ TẠI MÁY (không gọi máy chủ), kênh theo thị trường, lời nhắn của bản,
 // link trỏ về chính trang công cụ kèm ?tu=tm.<mã>. Ảnh thẻ không mang ngày sinh (thẻ chỉ nhận dữ kiện trang đã hiện).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { dienNgaySinh, chonGioi } from "./_hoso";
 import fs from "node:fs";
 import { chuLa, gui, tran } from "./_ban";
 import { ngatDong } from "../lib/the-may";
@@ -121,7 +122,8 @@ for (const b of BAN) {
     await page.goto(b.goc + b.ct);
     const form = page.getByTestId("ct-form");
     await expect(form).toBeVisible({ timeout: 20_000 });
-    await page.getByTestId("ct-ngay-sinh").fill("1992-09-14");
+    await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1992-09-14");
+    await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
     await page.getByTestId("ct-gio-sinh").fill("08:00");
     await form.locator("input[role=combobox]").fill(b.noi);
     await page.locator("[role=listbox] [role=option]").first().click();

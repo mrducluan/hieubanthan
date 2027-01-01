@@ -27,7 +27,7 @@
 | Chiêm tinh |  |  |  |  | 12 |  |  |
 | Thần số | 1 |  |  | 11 | 15 |  |  |
 | Lịch · tuổi · tập quán |  | 1 |  | 5 | 3 |  |  |
-| Liên mảng · kỹ thuật |  | 1 |  |  | 20 | 1 | 8 |
+| Liên mảng · kỹ thuật |  | 1 |  |  | 21 | 1 | 8 |
 
 ## Phần đã có nguyên văn đối chiếu (test khoá)
 
@@ -262,6 +262,7 @@
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` |  | Ban biên tập soạn |  |
+| Liên mảng · kỹ thuật | `sat_ban_kb.json` |  | Ban biên tập soạn | SAT-BAN: điều tự khai → việc nên xem tháng, câu hỏi gợi ý, thứ tự ở Hôm nay, tên gọi người / nơi; không có câu luận, không đổi mức. Chủ dự án giao Claude đọc lại và duyệt thay, 2027-01-01 (chủ dự án chưa tự đọc từng câu) |
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` |  | Ban biên tập soạn |  |
 | Liên mảng · kỹ thuật | `slug_en.json` |  | Tệp kỹ thuật |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` |  | Ban biên tập soạn | Chặng 3.1: nháp AI Chiến thuật Sự vụ tức thời (Kỳ Môn Thời Gia · Lục Hào đọc riêng; dụng thần lấy từ kinhdich_tra_loi.dung_than_viec; câu Hán trích nguyên văn ky_mon_co_kim_do_thu & tang_san_boc_dich), chủ dự án đọc duyệt 2026-12-09; 15 câu theo góc sát nhất (`theo_goc`): máy viết, máy đọc lại và duyệt theo lời giao 2026-12-29 |
@@ -292,8 +293,8 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Chiêm tinh | 12 |  |  |  |  |  |  |
 | Thần số | 3 |  | 24 |  |  |  |  |
 | Lịch · tuổi · tập quán | 3 |  | 6 |  |  |  |  |
-| Liên mảng · kỹ thuật | 7 |  | 14 |  |  | 1 | 8 |
-| **Tổng** | 43 | 1 | 93 | 1 | 0 | 1 | 11 |
+| Liên mảng · kỹ thuật | 7 |  | 14 |  |  | 2 | 8 |
+| **Tổng** | 43 | 1 | 93 | 1 | 0 | 2 | 11 |
 
 | Mảng | Tệp | Duyệt | Ngày | Ghi chú |
 |---|---|---|---|---|
@@ -435,6 +436,7 @@ mức nào là "đã thẩm định" của chuyên gia.
 | Liên mảng · kỹ thuật | `ngay_cap_nhat.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `nhat_quan_kb.json` | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-22 | DUYET-13: soát hai vai, phản biện, tìm bằng chứng; uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-17-tep-cuoi.md` |
 | Liên mảng · kỹ thuật | `push_sang_nay.json` | Máy soát theo uỷ quyền, CHƯA có người đọc | 2026-12-22 | DUYET-13: soát hai vai, phản biện, tìm bằng chứng; uỷ quyền 2026-12-21: «Sổ duyệt: em đề xuất thêm một mức mới thay vì bắt anh đọc 605 câu. em tự duyệt cho anh khi đạt yêu cầu (Em nhớ duyệt các tệp KB ở #539 luôn cho anh)»; 2 vòng soát; báo cáo `docs/soat/2026-12-17-tep-cuoi.md` |
+| Liên mảng · kỹ thuật | `sat_ban_kb.json` | Chưa duyệt |  |  |
 | Liên mảng · kỹ thuật | `sinh_nuoc_ngoai_kb.json` | Chủ dự án đọc duyệt | 2026-12-15 | chủ dự án xác nhận đã đọc (DUYET-1) |
 | Liên mảng · kỹ thuật | `slug_en.json` | Không xét |  |  |
 | Liên mảng · kỹ thuật | `su_vu_chien_thuat_kb.json` | Chủ dự án đọc duyệt | 2026-12-09 | Chặng 3–4 |

@@ -168,7 +168,7 @@ KHONG_PHAI_NGUOI_KHAC = [r"hop (voi |nhau|hay khac|khong)", r"co hop", r"hop tin
 LINH_VUC_KW: dict[str, list[str]] = {
     "tinh_yeu": [r"nguoi yeu", r"ny", r"yeu nhau", r"yeu kieu", r"toi yeu", r"em yeu", r"duoc yeu", r"yeu nguoi", r"dang yeu", r"yeu ai", r"yeu mu quang", r"yeu nhu the nao", r"tinh yeu", r"(?<!song )tinh cam", r"tinh duyen", r"crush",
                  r"lay chong", r"lay vo", r"nen cuoi", r"cuoi nhau", r"nam nao toi nen cuoi", r"ket hon", r"lam vo chong", r"ken chon", r"moi tinh", r"thich nguoi", r"hop voi nguoi", r"viec nha", r"hon nhan", r"chia tay",
-                 r"nguoi cu", r"ghen", r"toxic", r"ly hon", r"tai hon", r"ngoai tinh", r"het e", r"bi e", r"e lau", r"to tinh",
+                 r"nguoi cu", r"ghen", r"toxic", r"ly hon", r"tai hon", r"di buoc nua", r"ngoai tinh", r"het e", r"bi e", r"e lau", r"to tinh",
                  r"doc than", r"hen ho", r"friendzone", r"cam ket", r"ra mat", r"yeu xa",
                  r"vo chong", r"chong toi", r"vo toi", r"nguoi vo", r"nguoi chong", r"moi quan he",
                  r"thao tung", r"song chung", r"lua hon nhan", r"dong gioi", r"rung dong", r"don phuong",

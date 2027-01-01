@@ -43,10 +43,15 @@ def _xen(ts: list[dict], lich: list[dict]) -> list[dict]:
     return ts[:2] + lich[:1] + ts[2:] + lich[1:]
 
 
-def lap(ngay: int, thang: int, nam: int, ngay_xem: dt.date, so_ngay: int, da_chon: list[str] | None = None) -> dict:
+def lap(ngay: int, thang: int, nam: int, ngay_xem: dt.date, so_ngay: int, da_chon: list[str] | None = None,
+        khai: dict | None = None) -> dict:
     tuoi = _tuoi_tron(ngay, thang, nam, ngay_xem)
     bo = BO_DUOI_16 if tuoi < config.TUOI_NGUOI_LON else BO_TU_60 if tuoi >= config.TUOI_CAO else frozenset()
     da_chon = list(da_chon or [])
+    from app.luangiai import sat_ban  # noqa: PLC0415 — SAT-BAN: điều tự khai đưa việc hợp hoàn cảnh lên trước
+    hop, bo_khai = sat_ban.y_dinh(khai, tuoi)
+    bo |= {m for m in bo_khai if m not in da_chon}
+    xep = {m: i for i, m in enumerate(dict.fromkeys([*da_chon, *hop]))}
 
     # ---- lịch
     lich_nen: list[dict] = []
@@ -73,7 +78,7 @@ def lap(ngay: int, thang: int, nam: int, ngay_xem: dt.date, so_ngay: int, da_cho
     # ---- thần số
     ds = thanso_v2.y_dinh_hom_nay()
     ts = {"thuan": [], "can_nhac": []}
-    for ma in sorted(ds, key=lambda m: (m not in da_chon, da_chon.index(m) if m in da_chon else 0)):
+    for ma in sorted(ds, key=lambda m: xep.get(m, len(xep))):
         o = None if ma in bo else thanso_v2.y_dinh_theo_ngay(so_ngay, ma)
         if not o or o.get("nhip") not in ts or not o.get("cach_lam"):
             continue

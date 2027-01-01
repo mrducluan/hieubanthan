@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { chonNoi } from "./_hoso";
+import { chonNoi, dienNgaySinh, chonGioi } from "./_hoso";
 
 // UI-CT đợt A: bản đồ sao trên điện thoại — mục lục dính, dải hành tinh + thẻ lời đọc sát vòng, lớp bật tắt.
 test.use({ viewport: { width: 390, height: 844 } });
@@ -7,7 +7,8 @@ test.use({ viewport: { width: 390, height: 844 } });
 async function lapBanDo(page: import("@playwright/test").Page) {
   await page.goto("/chiem-tinh");
   await page.waitForLoadState("networkidle");
-  await page.getByTestId("ct-ngay-sinh").fill("1990-08-15");
+  await dienNgaySinh(page.getByTestId("ct-ngay-sinh"), "1990-08-15");
+  await chonGioi(page.getByTestId("ct-gioi-tinh"), "nam");
   await page.getByTestId("ct-gio-sinh").fill("14:30");
   await chonNoi(page.getByTestId("ct-chon-noi"), "Bắc Kạn");
   await page.getByTestId("ct-nut-lap").click();

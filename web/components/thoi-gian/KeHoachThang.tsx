@@ -8,18 +8,11 @@ import { cn } from "@/lib/utils";
 import { ghi } from "@/lib/do-luong";
 import { postJson } from "@/lib/goi-api";
 import { duTuoiKhai } from "@/components/luan-giai/KhaiHoanCanh";
-import { CHIP_KE_HOACH, MA_KE_HOACH, type KetQuaKeHoach, type MaKeHoach, type ThangKeHoach } from "@/lib/ke-hoach";
+import { CHIP_KE_HOACH, KHOA_KE_HOACH, MA_KE_HOACH, ngayHien, type KetQuaKeHoach, type MaKeHoach, type ThangKeHoach } from "@/lib/ke-hoach";
 
-const KHOA = "hbt.ke_hoach.v1";
 /** DUYET-13 (TUOI-16): chưa đủ 16 tuổi chỉ bày hai việc này — engine tự xét lại tuổi, việc khác chỉ trả một câu cho cha mẹ. */
 const VIEC_TRE: readonly MaKeHoach[] = ["di_xa", "hoc_thi"];
 const MUC: Record<ThangKeHoach["nhip"], string | undefined> = { thuan: "thuan", duoc: "thuan", binh: undefined, can_nhac: "can_chu_dong", cham: "can_chu_dong" };
-
-function ngayHien(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  const thu = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][new Date(y!, m! - 1, d!).getDay()];
-  return `${thu} ${d}/${m}`;
-}
 
 export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ giới tính, lá số) — đúng thân gọi Thời gian tới */ than: Record<string, unknown> }) {
   const [ma, setMa] = useState<MaKeHoach | null>(null);
@@ -35,7 +28,7 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
   const tai = async (m: MaKeHoach, bam: boolean) => {
     const so = ++luot.current;
     setMa(m); setDang(true); setLoi(null);
-    try { localStorage.setItem(KHOA, m); } catch { /* chế độ riêng tư */ }
+    try { localStorage.setItem(KHOA_KE_HOACH, m); } catch { /* chế độ riêng tư */ }
     try {
       const { nam: _bo, ...goc } = than;
       const d = await postJson<KetQuaKeHoach>("/api/thoi-gian-toi/ke-hoach", { ke_hoach: m, ...goc });
@@ -51,15 +44,30 @@ export function KeHoachThang({ ten, than }: { ten: string; /** ngày sinh (+ gi�
   // Lần sau quay lại: mở đúng việc đã chọn lần trước (chỉ mã, trên máy). Đổi hồ sơ / năm → tải lại.
   useEffect(() => {
     let cu: string | null = null;
-    try { cu = localStorage.getItem(KHOA); } catch { /* bỏ qua */ }
+    try { cu = localStorage.getItem(KHOA_KE_HOACH); } catch { /* bỏ qua */ }
     const m = (ma ?? cu) as MaKeHoach | null;
     if (m && (dsViec as readonly string[]).includes(m)) void tai(m, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ theo hồ sơ gửi đi
   }, [khoaThan]);
 
+  // Mở từ thẻ "Sát với bạn lúc này" (#ke-hoach-thang): khối 90 ngày phía trên tải xong sẽ đẩy trang xuống → giữ đúng chỗ tới khi yên,
+  // thả ngay khi người dùng tự cuộn / chạm.
+  const khung = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.location.hash !== "#ke-hoach-thang") return;
+    const ve = () => khung.current?.scrollIntoView({ block: "start" });
+    const xem = new ResizeObserver(ve);
+    const tha = () => { xem.disconnect(); window.clearTimeout(hen); SU_KIEN.forEach((s) => window.removeEventListener(s, tha)); };
+    const SU_KIEN = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const hen = window.setTimeout(tha, 8000);
+    SU_KIEN.forEach((s) => window.addEventListener(s, tha, { passive: true }));
+    xem.observe(document.body);
+    return tha;
+  }, []);
+
   const th = kq?.thang.find((x) => x.thang === chon) ?? null;
   return (
-    <section className="glass space-y-4 rounded-2xl border border-gold/40 p-5 sm:p-6" data-testid="ke-hoach-thang" aria-labelledby="kh-tieu-de">
+    <section ref={khung} id="ke-hoach-thang" className="glass scroll-mt-24 space-y-4 rounded-2xl border border-gold/40 p-5 sm:p-6" data-testid="ke-hoach-thang" aria-labelledby="kh-tieu-de">
       <div>
         <p className="eyebrow flex items-center gap-1.5"><CalendarCheck2 className="size-4 text-gold" aria-hidden />Miễn phí · 12 tháng tới</p>
         <h2 id="kh-tieu-de" className="mt-1 text-xl sm:text-2xl">{ten ? `${ten}, bạn định làm gì trong 12 tháng tới?` : "Bạn định làm gì trong 12 tháng tới?"}</h2>

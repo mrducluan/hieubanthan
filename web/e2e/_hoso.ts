@@ -58,3 +58,14 @@ export async function chotHuong(page: Page, doHuong: number, nhanO = "Độ hư�
   await o.getByRole("button", { name: nhanNut, exact: true }).click();
   await page.getByTestId("the-nha-cua-toi").waitFor({ timeout: 20_000 });
 }
+
+/** NHAP-CHUNG: điền khối ngày sinh ba ô (bản Việt) hoặc ô ngày của trình duyệt (bản ngôn ngữ khác) bằng ngày dương YYYY-MM-DD. */
+export async function dienNgaySinh(o: Locator, iso: string) {
+  if (await o.evaluate((e) => e instanceof HTMLInputElement)) return o.fill(iso);
+  const [y, m, d] = iso.split("-");
+  const oNhap = o.locator('input[inputmode="numeric"]');
+  await oNhap.nth(0).fill(String(Number(d))); await oNhap.nth(1).fill(String(Number(m))); await oNhap.nth(2).fill(y!);
+}
+
+/** NHAP-CHUNG: chạm nút Nữ / Nam trong nhóm giới tính (mọi ngôn ngữ). */
+export const chonGioi = (nhom: Locator, v: "nam" | "nu") => nhom.locator(`button[data-gia-tri="${v}"]`).click();

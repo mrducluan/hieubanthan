@@ -270,7 +270,7 @@ def _tom_lai(so_ngay: int, nghia_thang: dict, hl: dict) -> str:
 
 
 def the_hom_nay(ngay: int, thang: int, nam: int, ngay_xem: dt.date,
-                y_dinh: list[str] | None = None, du_dinh: str | None = None) -> dict:
+                y_dinh: list[str] | None = None, du_dinh: str | None = None, khai: dict | None = None) -> dict:
     y, m, d = ngay_xem.year, ngay_xem.month, ngay_xem.day
     so_ngay = mr.ngay_ca_nhan(ngay, thang, y, m, d)
     so_thang = mr.thang_ca_nhan(ngay, thang, y, m)
@@ -336,7 +336,7 @@ def the_hom_nay(ngay: int, thang: int, nam: int, ngay_xem: dt.date,
         "loi_giai": None if ho_tro else thac_mac.loi_giai(du_dinh, nen_lam._tuoi_tron(ngay, thang, nam, ngay_xem)),
         # HN-NL: "Hôm nay nên làm, nên cân nhắc" — ghép nhịp ý định × ngày cá nhân + việc lớn theo lịch + tuổi.
         "nen_lam": None if ho_tro else nen_lam.lap(ngay, thang, nam, ngay_xem, so_ngay,
-                                                   [x["ma"] for x in cac_y_dinh]),
+                                                   [x["ma"] for x in cac_y_dinh], khai),
         "ngay_pho_quat": {"so": so_pq, "nghia": thanso_v2.ngay_pho_quat(so_pq)},
         "chaldea": thanso_chaldean.ngay_chaldea(ngay, d),
         "hoang_lich": hl,

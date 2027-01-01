@@ -8,6 +8,7 @@ import { BaoCong } from "@/components/quan-tri/BaoCong";
 import { congQuanTri } from "@/lib/quan-tri";
 import { coTaiKhoan } from "@/lib/cua-sao";
 import { MAU_KIEM_CHUNG, TEN_LOAI_KIEM_CHUNG, tinhKiemChung, type DongKiemChung } from "@/lib/kiem-chung";
+import { SoSanhNhap } from "@/components/quan-tri/SoSanhNhap";
 import { TrangCmsQt } from "@/components/quan-tri/TrangCmsQt";
 import { cmsUrl } from "@/lib/cms";
 import { baoCaoTrangCms } from "@/lib/trang-cms-qt";
@@ -274,6 +275,8 @@ export default async function Page() {
           </div>
         </Card>
       )}
+
+      {ph.ok && ph.du.nhapBuoc && <SoSanhNhap {...ph.du.nhapBuoc} />}
 
       {ph.ok && ph.du.loiDi && (
         <Card data-testid="qt-loi-di">

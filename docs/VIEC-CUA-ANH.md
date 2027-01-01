@@ -8,6 +8,24 @@
 
 ---
 
+## SAT-BAN + GIAO-NAM (01/01/2027) — dùng hết điều khách nhập; đầu năm không lẫn hai năm
+
+- Không migration, không env mới. Deploy engine trước, web sau.
+- [x] Đọc và duyệt lời mới `engine/app/kb/data/sat_ban_kb.json` — anh giao Claude đọc lại và duyệt thay (01/01/2027).
+- [ ] Đọc lại mục "hoàn cảnh bạn tự khai" ở `/chinh-sach-rieng-tu` (ghi thêm nơi dùng, hiệu lực 01/01/2027).
+
+---
+
+## NHAP-CHUNG (01/01/2027) — một cách nhập lá số cho mọi mảng
+
+- Không migration, không env mới. Deploy engine trước, web sau.
+- [ ] Mở bằng điện thoại thật (Chrome Android và Safari iPhone): `/tu-vi`, `/chiem-tinh`, `/than-so` — gõ ngày vào ô, chạm
+  năm, chọn hoàn cảnh, xem có chỗ nào bàn phím che hay khó bấm thì chụp gửi em.
+- [ ] Sau 2 tuần: `/quan-tri/tang-truong` → bảng "Nhập ngày sinh trên điện thoại": xem tỉ lệ xong / mở và câu nào rơi nhiều
+  nhất. Không còn nhóm form cũ để so song song; muốn so lại thì nhắn em đặt `TI_LE_BUOC = 0.5`.
+
+---
+
 ## BN-4 (31/12/2026) — sổ kết quả của bộ não
 
 - [ ] Chạy `supabase/migrations/0048_bn_ket_qua.sql` (rollback: `0048_bn_ket_qua.down.sql`) — em chạy qua kết nối Supabase
@@ -461,6 +479,13 @@ Báo cáo + lộ trình: `docs/AUDIT-INDEX-BLOG-2026-12.md`.
 ## ⭐ VIỆC MỚI NHẤT — làm từ trên xuống (cập nhật 02/12/2026)
 
 Làm xong dòng nào thì đánh `[x]` (hoặc nhắn em). Các mục cũ hơn nằm bên dưới đường kẻ.
+
+### 0y. NHAP-BUOC — so hai cách nhập ngày sinh trên điện thoại (31/12/2026)
+
+- [ ] Sau deploy, mở trên điện thoại `https://hieuban.com/tu-vi?nhap=buoc` (xoá hồ sơ trên máy trước) và lập thử một lá số; so với
+  `?nhap=form`. Hai link này không tính vào số đo.
+- [ ] Sau khoảng 2 tuần xem `/quan-tri/tang-truong`, khung "Nhập ngày sinh trên điện thoại". Đủ 300 người mỗi nhóm thì khung tự ghi bên nào
+  hơn; nhắn em để chốt một bản.
 
 ### 0x. PUSH-2 — app cài kẹt bản cũ + thông báo có ảnh, âm thanh (03/12/2026, `docs/NHAC-VIEC-VA-WEB-PUSH.md` mục 2d)
 

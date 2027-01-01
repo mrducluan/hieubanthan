@@ -135,8 +135,40 @@ def api_chin_muoi_ngay(inp: ChinMuoiNgayInput) -> dict:
            **({"vung_vn": ls.vung.value} if ls.vung and ls.vung.value in ("north", "south") else {})}
     try:
         kq = CMN.lap(inp.ngay_sinh, hom_nay, **KH.sinh_tu_la_so(ls), noi=noi if noi["noi_sinh"] else None)
+        from app.luangiai import hoan_canh  # noqa: PLC0415
+        kq = hoan_canh.doi_chu(kq, ls.khai(), inp.ngay_sinh, hom_nay)
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
     except ValueError as e:
         raise HTTPException(422, detail=loi_http.chi_tiet_loi(e))
+    return {"engine_version": ENGINE_VERSION, **kq}
+
+
+# ---- SAT-BAN (2027-01-01): "Sát với bạn lúc này" — điều tự khai + lá số chọn việc, câu hỏi; nói rõ đang dùng dữ liệu nào.
+class SatBanInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ngay_sinh: _dt.date = Field(ge=_dt.date(1900, 1, 1), le=_dt.date(2100, 12, 31))
+    gioi_tinh: Literal["nam", "nu"] | None = None
+    la_so: TuanTrietInput | None = None
+    co_ten: bool = False                        # web chỉ báo hồ sơ có tên hay không, không gửi tên
+    tinh_trang: Literal["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"] | None = None
+    con_cai: Literal["chua_co", "con_nho", "con_lon"] | None = None
+    cong_viec: Literal["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"] | None = None
+    ngay_xem: _dt.date | None = None
+
+
+@router.post("/v1/sat-ban")
+def api_sat_ban(inp: SatBanInput) -> dict:
+    from app.luangiai import sat_ban  # noqa: PLC0415
+    hom_nay = inp.ngay_xem or _dt.datetime.now(_VN).date()
+    if inp.ngay_sinh > hom_nay:
+        raise loi_http.loi(422, "ngay_sinh_truoc_hom_nay", "Ngày sinh phải trước hôm nay")
+    ls = inp.la_so
+    k = {x: getattr(inp, x) or (getattr(ls, x) if ls else None) for x in ("tinh_trang", "con_cai", "cong_viec")}
+    try:
+        kq = sat_ban.lap(inp.ngay_sinh, hom_nay, k, inp.gioi_tinh or (ls.gender if ls else None), **KH.sinh_tu_la_so(ls), co_ten=inp.co_ten,
+                         co_gio=bool(ls) and ls.do_tin_gio is not HourConfidence.UNKNOWN, co_noi=bool(ls and ls.noi_sinh))
+    except tuvi_an_sao.AnSaoLoi as e:
+        raise _loi_an_sao(e)
     return {"engine_version": ENGINE_VERSION, **kq}

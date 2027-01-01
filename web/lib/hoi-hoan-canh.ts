@@ -9,7 +9,7 @@ export const LUA_CHON = {
   cong_viec: ["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"],
 } as const;
 export type TruongKhai = keyof typeof LUA_CHON;
-const TUOI_TOI_THIEU: Record<string, number> = { con_lon: 30, nghi_huu: 40 };
+export const TUOI_TOI_THIEU: Record<string, number> = { con_lon: 30, nghi_huu: 40 };
 
 export function tuoiTron(h: { ngay: number; thang: number; nam: number }, nay: Date): number {
   const qua = nay.getMonth() + 1 > h.thang || (nay.getMonth() + 1 === h.thang && nay.getDate() >= h.ngay);
@@ -26,4 +26,21 @@ export function luaChonTheoTuoi(truong: TruongKhai, tuoi: number): string[] {
 export function dangDeSau(moc: string | null, nay: Date): boolean {
   const t = moc ? Date.parse(moc) : NaN;
   return Number.isFinite(t) && nay.getTime() - t < SO_NGAY_DE_SAU * 86_400_000 && nay.getTime() >= t;
+}
+
+/** Chỉ giữ điều đã khai còn hợp lệ và hợp tuổi lúc lưu (giá trị cũ của `tinh_trang` vẫn giữ); dưới 16 tuổi → rỗng. */
+export function hoanCanhDeLuu(h: Partial<Record<TruongKhai, string>>, tuoi: number): Partial<Record<TruongKhai, string>> {
+  if (tuoi < 16) return {};
+  const ra: Partial<Record<TruongKhai, string>> = {};
+  for (const t of Object.keys(LUA_CHON) as TruongKhai[]) {
+    const v = h[t];
+    if (v && (luaChonTheoTuoi(t, tuoi).includes(v) || (t === "tinh_trang" && (v === "co_doi" || v === "tung_ket_hon")))) ra[t] = v;
+  }
+  return ra;
+}
+/** Tuổi theo ngày đang nhập. Ngày âm đi sau ngày dương chừng một tháng: cộng một tháng cho khỏi hỏi sớm. Chưa đủ ngày → -1. */
+export function tuoiNhap(lich: "duong" | "am", ngay: number, thang: number, nam: number, nay: Date): number {
+  if (!(nam > 1900 && thang >= 1 && thang <= 12 && ngay >= 1 && ngay <= 31)) return -1;
+  const k = lich === "am" ? 1 : 0;
+  return tuoiTron({ ngay, thang: thang + k > 12 ? 1 : thang + k, nam: thang + k > 12 ? nam + 1 : nam }, nay);
 }

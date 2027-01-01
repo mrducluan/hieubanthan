@@ -2,6 +2,7 @@
 // Cố vấn liên mảng Tam Tài (/co-van, tab "Hỏi quyết định" của /co-van-kinh-doanh) — làm lại sau review 2026-11-26:
 // ba cách xem đọc riêng (không gộp mức), chỉ dùng phần miễn phí của các báo cáo nên trang miễn phí; câu về người khác,
 // chuyện đã xảy ra, người dưới 16 tuổi, câu chưa rõ việc gì → chuyển hướng (engine quyết, web chỉ vẽ).
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowUpRight, CalendarClock, Compass, Layers, ListChecks, ShieldAlert, Sparkles, Target } from "lucide-react";
 import Link from "@/components/khung/Lien";
@@ -11,6 +12,9 @@ import { KhungUngDungCoDien } from "@/components/luan-giai/CheDoDoc";
 import { ViSao } from "@/components/luan-giai/HopNoiBat";
 import type { Muc, UngDungCoDien } from "@/components/luan-giai/kieu";
 import { ghi } from "@/lib/do-luong";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
+import { postJson } from "@/lib/goi-api";
+import { isoDuong, NGAY_TRONG, ngayDu, raDuong, tuIso, type NgayNhap } from "@/lib/ngay-nhap";
 import { ngaySinhIso, NUOC_NGOAI, useHoSo } from "@/lib/hoso";
 import { maNoiSinh, NOI_TRONG, ONoiSinhGon, type NoiSinhChon } from "@/components/huyen-hoc/ONoiSinhGon";
 import { useHoSoNha } from "@/lib/ho-so-nha";
@@ -163,8 +167,10 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
   const en = ngonNgu === "en";
   const dg = useDuong();
   const [cauHoi, setCauHoi] = useState("");
-  const [ngaySinh, setNgaySinh] = useState("");
-  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
+  const [nsNhap, setNsNhap] = useState<NgayNhap>(NGAY_TRONG);
+  const [ngayAmDoi, setNgayAmDoi] = useState("");   // ngày dương engine trả cho ngày âm vừa gửi
+  const ngaySinh = isoDuong(nsNhap) || ngayAmDoi;
+  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu" | "">("");   // không chọn sẵn
   const [moBac2, setMoBac2] = useState(false);
   const [gioSinh, setGioSinh] = useState("");
   const [noiSinh, setNoiSinh] = useState<NoiSinhChon>(NOI_TRONG);
@@ -178,8 +184,8 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
   const nhaHoSo = huongTuHoSoNha(hsNha);
   const cuaHangHoSo = huongTuCuaHang(hsCuaHang);
   const khungKq = useRef<HTMLDivElement | null>(null);
-  const [ngaySinhDoiTac, setNgaySinhDoiTac] = useState("");
-  const [gioiTinhDoiTac, setGioiTinhDoiTac] = useState<"nam" | "nu">("nu");
+  const [nsDoiTac, setNsDoiTac] = useState<NgayNhap>(NGAY_TRONG);
+  const [gioiTinhDoiTac, setGioiTinhDoiTac] = useState<"nam" | "nu" | "">("");
   const [dongYDoiTac, setDongYDoiTac] = useState(false);
 
   const hs = useHoSo();
@@ -199,7 +205,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
   useEffect(() => {
     if (!hs) return;
-    setNgaySinh(ngaySinhIso(hs));
+    setNsNhap(tuIso(ngaySinhIso(hs)));
     if (hs.gioi_tinh === "nam" || hs.gioi_tinh === "nu") setGioiTinh(hs.gioi_tinh);
     if (hs.gio && hs.do_tin_gio !== "unknown") {
       setGioSinh(hs.gio);
@@ -216,18 +222,27 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
   async function guiCoVan(ghiDe?: { mat_bang?: HuongChon; nha?: HuongChon; nguon?: NguonHuong; cau?: string }) {
     const cauGui = (ghiDe?.cau ?? cauHoi).trim();
-    if (cauGui.length < 3 || !ngaySinh || dang) return;
+    if (cauGui.length < 3 || !ngayDu(nsNhap) || dang) return;
+    if (!gioiTinh) { setLoi(en ? "Please choose your gender." : "Bạn chọn thêm giới tính nhé."); return; }
     if (noiSinh.tinh === NUOC_NGOAI && !maNoiSinh(noiSinh)) {
       setLoi(en ? "Please choose your overseas birth city (or switch back to a Vietnam province)." : "Bạn chọn thêm thành phố sinh ở nước ngoài (hoặc đổi lại tỉnh/thành trong nước) nhé.");
       return;
     }
-    const coDoiTac = moBac3 && /^\d{4}-\d{2}-\d{2}$/.test(ngaySinhDoiTac);
+    const coDoiTac = moBac3 && ngayDu(nsDoiTac);
     if (coDoiTac && !dongYDoiTac) {
       setLoi(en ? "Please confirm the other person consented to using their birth date, or clear their birth date." : "Cần đánh dấu người liên quan đã đồng ý cho dùng ngày sinh, hoặc xoá ngày sinh người ấy.");
       return;
     }
+    if (coDoiTac && !gioiTinhDoiTac) { setLoi(en ? "Please choose the other person's gender." : "Bạn chọn thêm giới tính người liên quan nhé."); return; }
     setDang(true);
     setLoi(null);
+    // Ngày âm: engine đổi sang dương, chỉ khi bấm gửi.
+    let ns = ngaySinh, nsB = isoDuong(nsDoiTac);
+    try {
+      const noi = noiSinh.tinh && noiSinh.tinh !== NUOC_NGOAI ? noiSinh.tinh : null;
+      if (!ns) { ns = await raDuong(nsNhap, postJson, noi); setNgayAmDoi(ns); }
+      if (coDoiTac && !nsB) nsB = await raDuong(nsDoiTac, postJson);
+    } catch (er) { setDang(false); setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này, thử lại sau."); return; }
     try {
       const coGio = moBac2 && /^([01]\d|2[0-3]):[0-5]\d$/.test(gioSinh.trim());
       const mb = ghiDe?.mat_bang ?? huongChon?.mat_bang ?? cuaHangHoSo;
@@ -236,7 +251,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         : ghiDe?.nha ? (ghiDe.nguon ?? null) : huongChon?.nha ? (huongChon.nguon ?? null) : nhaHoSo ? "ho_so_nha" : null);
       const body: Record<string, unknown> = {
         cau_hoi: cauGui,
-        ngay_sinh: ngaySinh,
+        ngay_sinh: ns,
         gioi_tinh: gioiTinh,
         gio_sinh: coGio ? gioSinh.trim() : null,
         do_tin_gio: coGio ? "exact" : "unknown",
@@ -249,7 +264,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         nha: nhaGui ? { do_huong: nhaGui.do_huong, vai: "nha_o", ...(nhaGui.nam_xay ? { nam_xay: nhaGui.nam_xay } : {}) } : null,
         mat_bang: mb ? { do_huong: mb.do_huong, ...(mb.nam_xay ? { nam_xay: mb.nam_xay } : {}) } : null,
         doi_tac: coDoiTac
-          ? { ngay_sinh: ngaySinhDoiTac, gioi_tinh: gioiTinhDoiTac, vai_tro: macDinhCheDo === "kinh_doanh" ? "gop_von" : "nguoi_thuong", dong_y_tu_nguyen: true }
+          ? { ngay_sinh: nsB, gioi_tinh: gioiTinhDoiTac, vai_tro: macDinhCheDo === "kinh_doanh" ? "gop_von" : "nguoi_thuong", dong_y_tu_nguyen: true }
           : null,
         che_do: macDinhCheDo,
       };
@@ -311,9 +326,9 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
         {/* BẬC 1: NGÀY SINH, GIỚI TÍNH & NƠI SINH (tuỳ chọn — đổi lịch âm miền Nam trước 1975 / múi giờ nước ngoài) */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
+          {!en ? <div className="sm:col-span-3" style={{ maxWidth: "27rem" }}><ONgaySinh id="cv" testId="co-van-ngay-sinh" nhan="Ngày sinh" lopNhan="text-xs font-medium text-fg-muted" gia={nsNhap} doi={(v) => { setNsNhap(v); setNgayAmDoi(""); }} lopO="h-11"><p className="text-xs text-fg-faint">Chưa biết giờ sinh vẫn xem được.</p></ONgaySinh></div> : <div>
             <label htmlFor="cv-ngay-sinh" className="block text-xs font-medium text-fg-muted">
-              {en ? "Birth date (Gregorian — works without birth time)" : "Ngày sinh dương lịch (chưa biết giờ vẫn xem được)"}
+              Birth date (Gregorian — works without birth time)
             </label>
             <input
               id="cv-ngay-sinh"
@@ -322,27 +337,13 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               min="1930-01-01"
               max="2025-12-31"
               value={ngaySinh}
-              onChange={(e) => setNgaySinh(e.target.value)}
+              onChange={(e) => setNsNhap(tuIso(e.target.value))}
               data-testid="co-van-ngay-sinh"
               className="mt-1 min-h-11 w-full rounded-xl border border-line bg-bg/80 px-3 text-sm text-fg focus:border-gold focus:outline-none"
             />
-          </div>
-          <div>
-            <label htmlFor="cv-gioi-tinh" className="block text-xs font-medium text-fg-muted">
-              {en ? "Gender" : "Giới tính"}
-            </label>
-            <select
-              id="cv-gioi-tinh"
-              value={gioiTinh}
-              onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
-              data-testid="co-van-gioi-tinh"
-              className="mt-1 min-h-11 w-full rounded-xl border border-line bg-bg/80 px-3 text-sm text-fg focus:border-gold focus:outline-none"
-            >
-              <option value="nam">{en ? "Male" : "Nam"}</option>
-              <option value="nu">{en ? "Female" : "Nữ"}</option>
-            </select>
-          </div>
-          <ONoiSinhGon id="cv" nhan={en ? "Birthplace (adjusts lunar date & timezone)" : "Nơi sinh (đổi lịch âm, múi giờ)"} giaTri={noiSinh} doi={setNoiSinh} en={en} />
+          </div>}
+          <ChonGioiTinh id="cv-gioi-tinh" testId="co-van-gioi-tinh" {...(en ? { nhan: "Gender", chu: { nu: "Female", nam: "Male" } } : {})} gia={gioiTinh} doi={setGioiTinh} lopNhan="text-xs font-medium text-fg-muted" lopO="h-11" />
+          <ONoiSinhGon id="cv" nhan={en ? "Birthplace (adjusts lunar date & timezone)" : "Nơi sinh (đổi lịch âm, múi giờ)"} giaTri={noiSinh} doi={setNoiSinh} en={en} lopO="h-11" />
         </div>
 
         {/* THANH MỞ BẬC 2 & BẬC 3 TUỲ CHỌN */}
@@ -395,32 +396,21 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
 
         {moBac3 && (
           <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line/60 bg-bg/40 p-3.5 sm:grid-cols-3" data-testid="co-van-khung-bac-3">
-            <div>
-              <label htmlFor="cv-dt-ngay" className="block text-xs text-fg-muted">{en ? "Partner's birth date" : "Ngày sinh đối tác / người thương"}</label>
+            {!en ? <div className="sm:col-span-3" style={{ maxWidth: "27rem" }}><ONgaySinh id="cv-dt" testId="co-van-doi-tac-ngay" nhan="Ngày sinh đối tác / người thương" lopNhan="text-xs text-fg-muted" gia={nsDoiTac} doi={setNsDoiTac} lopO="h-11" /></div> : <div>
+              <label htmlFor="cv-dt-ngay" className="block text-xs text-fg-muted">Partner&apos;s birth date</label>
               <input
                 id="cv-dt-ngay"
                 type="date"
                 min="1930-01-01"
                 max="2025-12-31"
-                value={ngaySinhDoiTac}
-                onChange={(e) => setNgaySinhDoiTac(e.target.value)}
+                value={isoDuong(nsDoiTac)}
+                onChange={(e) => setNsDoiTac(tuIso(e.target.value))}
                 data-testid="co-van-doi-tac-ngay"
                 className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
               />
-            </div>
-            <div>
-              <label htmlFor="cv-dt-gt" className="block text-xs text-fg-muted">{en ? "Partner's gender" : "Giới tính người liên quan"}</label>
-              <select
-                id="cv-dt-gt"
-                value={gioiTinhDoiTac}
-                onChange={(e) => setGioiTinhDoiTac(e.target.value as "nam" | "nu")}
-                className="mt-1 min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-sm text-fg"
-              >
-                <option value="nu">{en ? "Female" : "Nữ"}</option>
-                <option value="nam">{en ? "Male" : "Nam"}</option>
-              </select>
-            </div>
-            {ngaySinhDoiTac && (
+            </div>}
+            <ChonGioiTinh id="cv-dt-gt" nhan={en ? "Partner's gender" : "Giới tính người liên quan"} {...(en ? { chu: { nu: "Female", nam: "Male" } } : {})} gia={gioiTinhDoiTac} doi={setGioiTinhDoiTac} lopNhan="text-xs text-fg-muted" lopO="h-11" />
+            {ngayDu(nsDoiTac) && (
               <label className="flex items-start gap-2 text-xs text-fg-muted sm:col-span-3">
                 <input type="checkbox" checked={dongYDoiTac} onChange={(e) => setDongYDoiTac(e.target.checked)}
                   data-testid="co-van-doi-tac-dong-y" className="mt-0.5" />
@@ -435,7 +425,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
-            disabled={dang || cauHoi.trim().length < 3 || !ngaySinh}
+            disabled={dang || cauHoi.trim().length < 3 || !ngayDu(nsNhap)}
             data-testid="co-van-nut-gui"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-bg transition-opacity hover:opacity-95 disabled:opacity-60"
           >
@@ -547,7 +537,7 @@ export function CongCoVanTamTai({ macDinhCheDo = "doi_song" }: { macDinhCheDo?: 
               nhaHoSo={nhaHoSo}
               cuaHangHoSo={cuaHangHoSo}
               ngaySinh={ngaySinh}
-              gioiTinh={gioiTinh}
+              gioiTinh={gioiTinh || "nam"}
               onChon={(h, nguon) => {
                 const loai = (kq.can_bo_sung?.loai ?? kq.hieu_cau?.viec.khong_gian) as "mat_bang" | "nha_o";
                 const moi = loai === "mat_bang" ? { mat_bang: h, nguon } : { nha: h, nguon };

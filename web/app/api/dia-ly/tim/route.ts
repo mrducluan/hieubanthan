@@ -10,7 +10,7 @@ const Vao = z.object({ q: z.string().trim().max(40), vn: z.boolean().optional(),
 
 export async function POST(req: Request): Promise<NextResponse> {
   const v = Vao.safeParse(await req.json().catch(() => null));
-  if (!v.success || (v.data.q.length < 2 && !(v.data.vn && !v.data.q))) return NextResponse.json({ ket_qua: [] });
+  if (!v.success || (v.data.q.length < 2 && !v.data.vn)) return NextResponse.json({ ket_qua: [] });
   try {
     const nn = engineTheoReq(req, `/v1/dia-ly/tim?q=${encodeURIComponent(v.data.q)}&gh=${v.data.gh ?? 8}${v.data.vn ? "&vn=1" : ""}`);
     const r = await fetch(`${ENGINE_URL}${nn.duong}`, {

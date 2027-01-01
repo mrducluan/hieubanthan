@@ -13,7 +13,7 @@ test("ô nơi sinh: chạm hiện nơi hay chọn; tên quen, tự nhận khi r�
 
   await o.fill("sài gòn");                                     // tên quen → tỉnh; rời ô là nhận, không cần bấm
   await expect(khoi.getByRole("option").first()).toContainText("TP Hồ Chí Minh");
-  await page.getByLabel("Giới tính").first().focus();
+  await page.getByLabel("Giới tính").first().getByRole("button").last().focus();
   await expect(o).toHaveValue("TP Hồ Chí Minh");
   await expect(o).toHaveAttribute("data-ma", "tp-ho-chi-minh");
 

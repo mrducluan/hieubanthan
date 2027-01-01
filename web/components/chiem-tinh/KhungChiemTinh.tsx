@@ -4,6 +4,7 @@
 //   - Ma trận Lưới Góc Chiếu, Bản đồ 4 Nguyên tố × 3 Phẩm chất & Phẩm giá cổ điển Ptolemy, Đường thời gian Chu kỳ Đời
 //   - Cầu nối Đông – Tây (đặt cạnh Bát tự & Tử vi, không gộp điểm CD-1)
 //   - Tương tác 2 Bản đồ sao: Vòng đôi Góc chiếu chéo (Synastry) ↔ Bản đồ Điểm giữa (Composite Midpoint), bắt buộc đồng ý.
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
 import { D, maHien } from "@/components/khung/cau";
 import { localeCua } from "@/lib/dinh-dang";
 import { muiGioMay } from "@/lib/mui-gio-may";
@@ -15,6 +16,12 @@ import { CuoiBaiDoc, useBatDauDoc } from "@/components/khung/CuoiBaiDoc";
 import { ThanhMucLucNhanh } from "@/components/huyen-hoc/ThanhMucLucNhanh";
 import { maNoiSinh, NOI_TRONG, ONoiSinhGon, type NoiSinhChon } from "@/components/huyen-hoc/ONoiSinhGon";
 import { ghi } from "@/lib/do-luong";
+import { NhapHoSo } from "@/components/hoso/NhapHoSo";
+import { conThieuCho } from "@/components/hoso/NhapTungBuoc";
+import { nhomNhap } from "@/lib/thu-nghiem-nhap";
+import { ONgaySinh } from "@/components/hoso/ONgaySinh";
+import { postJson } from "@/lib/goi-api";
+import { isoDuong, NGAY_TRONG, ngayDu, raDuong, tuIso, type NgayNhap } from "@/lib/ngay-nhap";
 import { ngaySinhIso, NUOC_NGOAI, useHoSo } from "@/lib/hoso";
 import { urlTheoNgonNgu } from "@/lib/ngon-ngu";
 import { cn } from "@/lib/utils";
@@ -263,9 +270,10 @@ export function KhungChiemTinh() {
   const [cheDoHopDoi, setCheDoHopDoi] = useState<"synastry" | "composite">("synastry");
 
   // Không điền sẵn ngày / giờ của ai khác: giờ bịa = Cung Mọc và 12 nhà bịa. Có hồ sơ thì lấy từ hồ sơ (bên dưới).
-  const [ngaySinh, setNgaySinh] = useState("");
+  const [nsNhap, setNsNhap] = useState<NgayNhap>(NGAY_TRONG);
+  const ngaySinh = isoDuong(nsNhap);   // đang nhập âm lịch → "" cho tới khi bấm lập (engine đổi)
   const [gioSinh, setGioSinh] = useState("");
-  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
+  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu" | "">("");   // không chọn sẵn: bấm lướt là ra kết quả của người khác
   const [noiSinh, setNoiSinh] = useState<NoiSinhChon>(NOI_TRONG);
   const [heNha, setHeNha] = useState<"whole_sign" | "placidus">("whole_sign");
   const [ngayXem, setNgayXem] = useState("");
@@ -310,7 +318,7 @@ export function KhungChiemTinh() {
   }, [htChon, kq]);
 
   // Synastry & Composite state
-  const [nsDoiTac, setNsDoiTac] = useState("");
+  const [nsDoiTac, setNsDoiTac] = useState<NgayNhap>(NGAY_TRONG);
   const [gioDoiTac, setGioDoiTac] = useState("");
   const [noiDoiTac, setNoiDoiTac] = useState<NoiSinhChon>(NOI_TRONG);
   const [dongYDoiTac, setDongYDoiTac] = useState(false);
@@ -323,7 +331,9 @@ export function KhungChiemTinh() {
   useEffect(() => { if (window.location.hash === "#hop-doi") setTab("hop_doi"); }, []);
   // Máy chậm: gõ ngày / giờ trước khi trang chạy xong thì giá trị bị xoá im lặng, nút "Lập bản đồ" tắt mãi → khoá ô tới lúc sẵn sàng.
   const [sanSang, setSanSang] = useState(false);
-  useEffect(() => setSanSang(true), []);
+  // NHAP-CHUNG: điện thoại, bản Việt, hồ sơ chưa có hoặc còn thiếu → cùng màn nhập từng câu như mọi mảng; lưu xong thì bản đồ tự lập (useEffect bên dưới).
+  const [tungBuoc, setTungBuoc] = useState(false);
+  useEffect(() => { setSanSang(true); setTungBuoc(!en && !ban && nhomNhap() === "buoc"); }, [en, ban]);
   // Gate 1: bắt đầu đọc khi bản đồ sao hiện; "đọc xong" + góp ý + lối đi tiếp ở cuối khung (CuoiBaiDoc).
   useBatDauDoc("chiem_tinh", Boolean(kq?.hanh_tinh));
 
@@ -331,7 +341,7 @@ export function KhungChiemTinh() {
 
   useEffect(() => {
     if (!hs) return;
-    setNgaySinh(ngaySinhIso(hs));
+    setNsNhap(tuIso(ngaySinhIso(hs)));
     // Hồ sơ "không biết giờ" lưu giờ đại diện 12:00 — KHÔNG dùng: để trống thì engine không lập Cung Mọc, 12 nhà.
     setGioSinh(hs.gio && hs.do_tin_gio !== "unknown" ? hs.gio : "");
     if (hs.gioi_tinh === "nam" || hs.gioi_tinh === "nu") setGioiTinh(hs.gioi_tinh);
@@ -347,7 +357,7 @@ export function KhungChiemTinh() {
   useEffect(() => {
     if (!tuLap || !ngaySinh || !maNoiSinh(noiSinh)) return;
     setTuLap(false);
-    goiBanDo();
+    void goiBanDo();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chạy đúng một lần sau khi form nhận hồ sơ
   }, [tuLap, ngaySinh, noiSinh]);
 
@@ -394,10 +404,19 @@ export function KhungChiemTinh() {
     }
   }
 
-  function goiBanDo() {
+  /** Ngày dương của ô nhập; ngày âm hỏi engine (chỉ khi bấm nút). Không đổi được → báo lỗi, trả "". */
+  async function ngayDuong(v: NgayNhap, noi: NoiSinhChon, bao: (l: string) => void): Promise<string> {
+    try { return await raDuong(v, postJson, noi.tinh && noi.tinh !== NUOC_NGOAI ? noi.tinh : null); }
+    catch (er) { bao(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này, thử lại sau."); return ""; }
+  }
+
+  async function goiBanDo() {
     const ma = maNoiSinh(noiSinh);
     if (!ma) { setLoi(loiNoiSinh); return; }
-    const nguoi: NguoiThe = { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: ma, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) };
+    if (!gioiTinh) { setLoi(en ? D("Please choose your gender.") : "Hãy chọn giới tính."); return; }
+    const ns = ngaySinh || await ngayDuong(nsNhap, noiSinh, setLoi);
+    if (!ns) return;
+    const nguoi: NguoiThe = { ngay_sinh: ns, gio_sinh: gioSinh || null, noi_sinh: ma, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) };
     const than: Record<string, unknown> = {
       ...nguoi,
       gioi_tinh: gioiTinh,
@@ -425,7 +444,7 @@ export function KhungChiemTinh() {
 
   function lapBanDo(e: React.FormEvent) {
     e.preventDefault();
-    goiBanDo();
+    void goiBanDo();
   }
 
   async function soiSynastry(e: React.FormEvent) {
@@ -438,11 +457,14 @@ export function KhungChiemTinh() {
     }
     // Người A = bản đồ ĐANG HIỆN (không phải form đang sửa dở); chưa lập bản đồ thì lấy theo form.
     const maA0 = maNoiSinh(noiSinh);
+    const nsA = thanDaLapRef.current ? "" : ngaySinh || (ngayDu(nsNhap) ? await ngayDuong(nsNhap, noiSinh, setLoiSyn) : "");
     const nguoiA: NguoiThe | null = thanDaLapRef.current?.nguoi
-      ?? (maA0 ? { ngay_sinh: ngaySinh, gio_sinh: gioSinh || null, noi_sinh: maA0, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) } : null);
+      ?? (maA0 ? { ngay_sinh: nsA, gio_sinh: gioSinh || null, noi_sinh: maA0, ...(noiSinh.vung ? { vung_vn: noiSinh.vung } : {}) } : null);
     const maB = maNoiSinh(noiDoiTac);
     if (!nguoiA || !maB) { setLoiSyn(loiNoiSinh); return; }
-    const nguoiB: NguoiThe = { ngay_sinh: nsDoiTac, gio_sinh: gioDoiTac || null, noi_sinh: maB, ...(noiDoiTac.vung ? { vung_vn: noiDoiTac.vung } : {}) };
+    const nsB = await ngayDuong(nsDoiTac, noiDoiTac, setLoiSyn);
+    if (!nsB) return;
+    const nguoiB: NguoiThe = { ngay_sinh: nsB, gio_sinh: gioDoiTac || null, noi_sinh: maB, ...(noiDoiTac.vung ? { vung_vn: noiDoiTac.vung } : {}) };
     setDangTaiSyn(true);
     setLoiSyn(null);
     try {
@@ -512,29 +534,34 @@ export function KhungChiemTinh() {
   return (
     <div className="space-y-6" data-testid="khung-chiem-tinh">
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
-      <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
+      {tungBuoc && hs !== undefined && conThieuCho(hs, "day_du") ? (
+        <section className="rounded-3xl border border-gold/45 bg-surface/40 p-3.5" aria-label="Lập bản đồ sao của bạn" data-testid="ct-nhap-buoc">
+          <NhapHoSo macDinh={hs} can="day_du" moDun="chiem_tinh" nutGui="Lập bản đồ sao" onXong={() => { /* hồ sơ vừa lưu → bản đồ tự lập ở trên */ }} />
+        </section>
+      ) : <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="font-serif text-lg text-fg">{en ? D("Your birth details") : "Thông tin lúc sinh"}</h2>
           <p className="text-sm text-fg-muted">
             {en ? D("The more exact the birth time, the more exact the Rising sign and 12 houses.") : "Giờ sinh càng đúng, Cung Mọc và 12 nhà càng chính xác."}
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <label htmlFor="ct-ngay-sinh" className={LOP_NHAN}>{en ? D("Birth date (solar)") : "Ngày sinh (dương lịch)"}</label>
+        <div className={cn("grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-12", !en && "items-end")}>
+          <div className="sm:col-span-2 lg:col-span-4">
+            {!en ? <ONgaySinh id="ct" testId="ct-ngay-sinh" nhan="Ngày sinh" lopNhan="text-xs font-medium text-fg-muted" gia={nsNhap} doi={setNsNhap} lopO="h-11 sm:text-sm" /> : <>
+            <label htmlFor="ct-ngay-sinh" className={LOP_NHAN}>{D("Birth date (solar)")}</label>
             <input
               id="ct-ngay-sinh"
               data-testid="ct-ngay-sinh"
               type="date"
               disabled={!sanSang}
               value={ngaySinh}
-              onChange={(e) => setNgaySinh(e.target.value)}
+              onChange={(e) => setNsNhap(tuIso(e.target.value))}
               required
               className={LOP_O}
-            />
+            /></>}
           </div>
           <div className="lg:col-span-2">
-            <label htmlFor="ct-gio-sinh" className={LOP_NHAN}>{en ? D("Birth time") : "Giờ sinh"}</label>
+            <label htmlFor="ct-gio-sinh" className={LOP_NHAN}>{en ? D("Birth time") : "Giờ sinh (nếu biết)"}</label>
             <input
               id="ct-gio-sinh"
               data-testid="ct-gio-sinh"
@@ -542,27 +569,15 @@ export function KhungChiemTinh() {
               disabled={!sanSang}
               value={gioSinh}
               onChange={(e) => setGioSinh(e.target.value)}
-              aria-describedby="ct-gio-goi-y"
+              aria-describedby={en ? "ct-gio-goi-y" : undefined}
               className={LOP_O}
             />
-            <p id="ct-gio-goi-y" className={LOP_GOI_Y}>{en ? D("Leave blank if unknown") : "Để trống nếu chưa biết"}</p>
+            {en && <p id="ct-gio-goi-y" className={LOP_GOI_Y}>{D("Leave blank if unknown")}</p>}
           </div>
           <div className="lg:col-span-2">
-            <label htmlFor="ct-gioi-tinh" className={LOP_NHAN}>{en ? D("Gender") : "Giới tính"}</label>
-            <select
-              id="ct-gioi-tinh"
-              data-testid="ct-gioi-tinh"
-              value={gioiTinh}
-              onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
-              aria-describedby="ct-gioi-goi-y"
-              className={LOP_O}
-            >
-              <option value="nam">{en ? D("Male") : "Nam"}</option>
-              <option value="nu">{en ? D("Female") : "Nữ"}</option>
-            </select>
-            <p id="ct-gioi-goi-y" className={LOP_GOI_Y}>{en ? D("Used for the East–West bridge") : "Cho Cầu nối Đông – Tây"}</p>
+            <ChonGioiTinh id="ct-gioi-tinh" testId="ct-gioi-tinh" nhan={en ? D("Gender") : "Giới tính"} {...(en ? { chu: { nu: D("Female"), nam: D("Male") } } : {})} gia={gioiTinh} doi={setGioiTinh} lopNhan="text-xs font-medium text-fg-muted" lopO="h-11" />
           </div>
-          <div className="sm:col-span-2 lg:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-4">
             <ONoiSinhGon id="ct" nhan={en ? D("Birthplace") : "Nơi sinh"} giaTri={noiSinh} doi={setNoiSinh} en={en} lopO="h-11" lopNhan="block whitespace-nowrap text-xs font-medium text-fg-muted" />
           </div>
           <div className="lg:col-span-5">
@@ -581,7 +596,7 @@ export function KhungChiemTinh() {
           <div className="flex items-end sm:col-span-1 lg:col-span-4 lg:col-start-9">
             <button
               type="submit"
-              disabled={dangTai || !ngaySinh}
+              disabled={dangTai || !ngayDu(nsNhap)}
               data-testid="ct-nut-lap"
               className="btn-primary-v2 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-sm font-semibold transition-all disabled:opacity-50"
             >
@@ -591,7 +606,7 @@ export function KhungChiemTinh() {
           </div>
         </div>
         {loi && <p role="alert" className="mt-3 text-sm text-[rgb(var(--chuy-chu))]">{loi}</p>}
-      </form>
+      </form>}
 
       {/* THANH CHUYỂN 3 CHẾ ĐỘ */}
       <div
@@ -1126,20 +1141,20 @@ export function KhungChiemTinh() {
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
+              {!en ? <div className="sm:col-span-3"><ONgaySinh id="syn-b" testId="syn-ngay-sinh-b" nhan="Ngày sinh người liên quan" gia={nsDoiTac} doi={setNsDoiTac} lopO="h-11" /></div> : <div>
                 <label htmlFor="syn-ns-b" className="block text-sm text-fg-muted">
-                  {en ? D("Counterpart's birth date") : "Ngày sinh người liên quan"}
+                  {D("Counterpart's birth date")}
                 </label>
                 <input
                   id="syn-ns-b"
                   data-testid="syn-ngay-sinh-b"
                   type="date"
-                  value={nsDoiTac}
-                  onChange={(e) => setNsDoiTac(e.target.value)}
+                  value={isoDuong(nsDoiTac)}
+                  onChange={(e) => setNsDoiTac(tuIso(e.target.value))}
                   required
                   className="mt-1 h-10 w-full rounded-xl border border-line bg-bg/70 px-3 text-sm text-fg"
                 />
-              </div>
+              </div>}
               <div>
                 <label htmlFor="syn-gio-b" className="block text-sm text-fg-muted">
                   {en ? D("Birth time (optional)") : "Giờ sinh (tuỳ chọn)"}
@@ -1162,7 +1177,7 @@ export function KhungChiemTinh() {
               <div className="flex items-end sm:col-span-3">
                 <button
                   type="submit"
-                  disabled={dangTaiSyn || !nsDoiTac}
+                  disabled={dangTaiSyn || !ngayDu(nsDoiTac)}
                   data-testid="syn-nut-soi"
                   className="btn-primary-v2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-all disabled:opacity-50"
                 >

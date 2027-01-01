@@ -29,13 +29,15 @@ for (const duong of ["/nam/2027", "/nam/2027/sinh-con", "/xem-sao-han/2027"]) {
 
 // AUD-Q3: trang "ngày tốt {việc} tháng" có 0 ngày tốt → noindex + không có trong sitemap (mua xe tháng 1/2027: 0 ngày).
 test("việc-tháng 0 ngày tốt: noindex, không vào sitemap", async ({ request }) => {
+  const sau = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);      // tháng sau: luôn trong cửa sổ index
+  const cuoi = `/xem-ngay-tot/cuoi-hoi-thang-${sau.getMonth() + 1}-${sau.getFullYear()}`;
   const rong = await (await request.get("/xem-ngay-tot/mua-xe-thang-1-2027")).text();
   expect(rong).toMatch(/<meta name="robots" content="noindex/);
-  const co = await (await request.get("/xem-ngay-tot/cuoi-hoi-thang-12-2026")).text();
+  const co = await (await request.get(cuoi)).text();
   expect(co).not.toMatch(/<meta name="robots" content="noindex/);
   const sm = await (await request.get("/sitemap.xml")).text();
   expect(sm).not.toContain("/xem-ngay-tot/mua-xe-thang-1-2027<");
-  expect(sm).toContain("/xem-ngay-tot/cuoi-hoi-thang-12-2026<");
+  expect(sm).toContain(`${cuoi}<`);
 });
 
 // AUD-Q1: trang theo tuổi chỉ index MỘT năm — năm sắp tới (từ 11/2026: 2027; xông đất = Tết sắp tới). Năm đang qua noindex.

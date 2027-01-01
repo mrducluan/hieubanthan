@@ -772,6 +772,10 @@ class HomNayInput(BaseModel):
     ngay_xem: _dt.date | None = None     # trống = hôm nay theo giờ Việt Nam
     y_dinh: list[str] = Field(default_factory=list, max_length=11)   # HN-2: mã ý định chọn sẵn
     du_dinh: str | None = Field(default=None, max_length=200)        # HN-2: câu gõ tay — chỉ nhận diện, không lưu
+    # SAT-BAN: điều người dùng tự khai — chỉ để XẾP lại khối "Hôm nay nên làm" (việc hợp hoàn cảnh lên trước), không lưu, không trả lại.
+    tinh_trang: Literal["doc_than", "hen_ho", "ket_hon", "ly_hon", "goa", "tung_ket_hon", "co_doi"] | None = None
+    con_cai: Literal["chua_co", "con_nho", "con_lon"] | None = None
+    cong_viec: Literal["di_hoc", "lam_cong", "kinh_doanh", "tim_viec", "nghi_huu"] | None = None
 
 
 @app.post("/v1/thanso/hom-nay")
@@ -783,7 +787,8 @@ def api_hom_nay(inp: HomNayInput) -> dict:
         raise loi_http.loi(422, "ngay_khong_ton_tai", "Ngày không tồn tại")
     ngay_xem = inp.ngay_xem or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
     return {"engine_version": ENGINE_VERSION, **hom_nay.the_hom_nay(inp.ngay, inp.thang, inp.nam, ngay_xem,
-                                                                          inp.y_dinh, inp.du_dinh)}
+                                                                          inp.y_dinh, inp.du_dinh,
+                                                                          inp.model_dump(include={"tinh_trang", "con_cai", "cong_viec"}))}
 
 
 class TuanInput(BaseModel):
