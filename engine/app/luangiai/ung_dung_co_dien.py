@@ -283,11 +283,9 @@ def tu_bao_cao_phongthuy(bc: dict, bc_luan: dict | None = None, mq: dict | None 
     kb_pt = k["phongthuy"]
 
     ngay_str = dt_info.get("ngay_xem")
-    nam_xem = (
-        dt.date.fromisoformat(ngay_str).year
-        if isinstance(ngay_str, str) and len(ngay_str) >= 10
-        else config.hom_nay_vn().year
-    )
+    # GIAO-NAM: phi tinh năm đổi ở Lập xuân (≈ 4/2), không ở 1/1 — cùng mốc với chương "Năm nay" của bài
+    ngay_xem = dt.date.fromisoformat(ngay_str) if isinstance(ngay_str, str) and len(ngay_str) >= 10 else config.hom_nay_vn()
+    nam_xem = hk.nam_theo_lap_xuan(dt.datetime.combine(ngay_xem, dt.time(12)) - dt.timedelta(hours=7))
     ln_map = hk.luu_nien(nam_xem)["cung"]
     van = int(b_hk.get("van_nay") or b_hk.get("van") or 9)       # GHÉP-LỜI: trạng thái sao theo vận đang đi
     cung_theo_phuong = {c["phuong"]: c for c in b_hk["cung"] if c.get("phuong") and c.get("cung") != "Trung cung"}

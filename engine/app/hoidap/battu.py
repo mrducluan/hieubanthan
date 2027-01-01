@@ -922,6 +922,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
         van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["lich"].date(), ngay_xem,
                                  pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"]))
+        if pl["xu_ly"] not in chung.DAC_BIET and not goi["can_them"]:
+            van = chung.chen_giao_nam(van, pl["cau_chuan_hoa"], ngay_xem, "lap_xuan")     # GIAO-NAM
     co = list(ls["co_canh_bao"]) if ls else []
     if ls:
         co.append({"loai": "thang_diem", "chi_tiet": kb.luu_y("thang_diem")})

@@ -11,7 +11,6 @@ import { test, expect, type Page } from "@playwright/test";
 import { HO_SO_MAU, hoi, napHoSo } from "./_hoso";
 
 const LUAN = { ...HO_SO_MAU, ngay: 2, thang: 12, nam: 1988, gio: "23:00" };
-const namNayVN = () => Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric" }).format(new Date()));
 const yTren = (page: Page, chon: string) => page.locator(chon).first().evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
 
 /** Giả trạng thái đang thu Sao: lấy báo cáo THẬT của engine rồi cắt như máy chủ (chương đầu mở, còn lại chỉ lời mời). */
@@ -32,7 +31,6 @@ async function khoaSao(page: Page, mang: "tuvi" | "battu", hoiVien: boolean) {
 }
 
 test("Tử vi: Gương soi vẽ đúng mức engine, thứ tự trang, mốc đọc xong ngay sau bài luận, giai đoạn đang đi giữ năm nay", async ({ page }) => {
-  const namNay = namNayVN();
   await napHoSo(page, LUAN);
   const choBanDo = page.waitForResponse((r) => r.url().includes("/api/tuvi/ban-do") && r.status() === 200);
   await page.goto("/tu-vi");
@@ -73,7 +71,8 @@ test("Tử vi: Gương soi vẽ đúng mức engine, thứ tự trang, mốc đ�
   await page.getByTestId("ct-xem-dai-han-dang-chay").click();
   await expect(page.getByTestId("ct-trang-thai-dai-han")).toHaveAttribute("data-trang-thai", "dang_chay");
   await page.getByTestId("dai-han-nhay").locator("[aria-current='true']").click();
-  await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(String(namNay));
+  // GIAO-NAM: "năm nay" là năm engine báo (đổi ở Tết), không phải năm trên lịch treo tường
+  await expect(page.getByRole("group", { name: "Năm xem hạn" })).toContainText(String(bd.thoi_gian.nam_xem));
 });
 
 test("Bát tự đang khoá Sao: nút mở trọn lấy số từ báo cáo, câu mẫu không bị mời lại, Hội viên chỉ hiện khi đang bán", async ({ page }) => {

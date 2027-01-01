@@ -311,7 +311,7 @@ def api_tro_luc_cung(inp: TroLucCungInput) -> dict:
         raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
     dv = _DauVao(inp.la_so)
     s = _sinh(dv, inp.la_so.gender)
-    nam = inp.nam_xem or config.hom_nay_vn().year
+    nam = inp.nam_xem or lunar.nam_am(config.hom_nay_vn(), tuvi_an_sao.tz_cua(inp.la_so.lich))   # GIAO-NAM
     # TUOI-16: tuổi tròn theo sinh nhật HÔM NAY (giờ VN) — không theo năm đang xem (người đọc là người hôm nay).
     duoi_16 = tuvi_doi_tinh.tinh_tuoi_duong(dv.duong_goc) < config.TUOI_NGUOI_LON
     try:
@@ -354,7 +354,7 @@ def api_tro_luc_nam(inp: TroLucNamInput) -> dict:
         raise HTTPException(422, detail=tuvi_ban_do.loi_can_gio())
     dv = _DauVao(inp.la_so)
     s = _sinh(dv, inp.la_so.gender)
-    nam = inp.nam_xem or config.hom_nay_vn().year
+    nam = inp.nam_xem or lunar.nam_am(config.hom_nay_vn(), tuvi_an_sao.tz_cua(inp.la_so.lich))   # GIAO-NAM
     duoi_16 = tuvi_tro_luc.tinh_tuoi_duong(dv.duong_goc) < config.TUOI_NGUOI_LON
     try:
         la = _la(s)

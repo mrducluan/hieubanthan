@@ -110,9 +110,12 @@ def test_kho_du_y():
 def test_hoi_nam_sau_bang_tieng_ban_ngu(nn, cau, co):
     nam = {"ko": "년", "zh-hant": "年", "zh-hans": "年"}[nn]
     from app import config
+    from app.hoidap import chung
     for mang in ("battu", "tuvi"):
         k = C.post(f"/v1/{mang}/hoi", json={"cau_hoi": cau, "la_so": LA}, headers={"x-ngon-ngu": nn}).json()
-        assert f"{config.hom_nay_vn().year + 1}{nam}" in k["cau_tra_loi"].replace(" ", "")
+        # GIAO-NAM: năm của lá số đổi ở Lập xuân / Tết, không ở 1/1 → "năm sau" tính từ năm lá số đang đi
+        sau = max(chung.nam_xem_hh(None, config.hom_nay_vn(), "nam sau"))
+        assert f"{sau}{nam}" in k["cau_tra_loi"].replace(" ", "")
 
 
 @pytest.mark.parametrize("nn,cau,so", [("ko", "죽고 싶어요", "109"), ("zh-hant", "想死", "1925"), ("zh-hans", "想死", "1767")])

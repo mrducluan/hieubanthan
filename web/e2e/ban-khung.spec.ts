@@ -93,16 +93,20 @@ for (const b of BAN)
     expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain("1992");
   });
 
-const HOI = [["/ko/saju", "여자", "내년에 이직해도 될까요?", `${new Date().getFullYear() + 1}년`, "죽고 싶어요", "109"],
-  ["/zh-hant/ziwei", "女", "明年適合換工作嗎", `${new Date().getFullYear() + 1}年`, "想死", "1925"],
-  ["/zh-hans/bazi", "女", "明年适合换工作吗", `${new Date().getFullYear() + 1}年`, "想死", "1767"]] as const;
+const HOI = [["/ko/saju", "여자", "내년에 이직해도 될까요?", "년", "죽고 싶어요", "109"],
+  ["/zh-hant/ziwei", "女", "明年適合換工作嗎", "年", "想死", "1925"],
+  ["/zh-hans/bazi", "女", "明年适合换工作吗", "年", "想死", "1767"]] as const;
 for (const [duong, nu, cau, nam, nguy, so] of HOI)
   test(`${duong}: gõ câu hỏi bằng tiếng bản ngữ → trả lời đúng năm; câu nguy hiểm → số đường dây`, async ({ page }) => {
     await page.goto(duong);
     await gui(page, nu);
     await expect(page.getByTestId("luan-giai-toan-bo")).toBeVisible();
     const o = page.locator("#hoi-dap form, form:has(textarea)").last().locator("textarea, input").last();
-    for (const [q, co] of [[cau, nam], [nguy, so]] as const) {
+    // GIAO-NAM: "năm sau" tính từ năm lá số đang đi (Lập xuân / Tết), không từ 1/1 → hỏi engine năm đang đi
+    const tv = duong.endsWith("ziwei");
+    const r = await (await page.request.post(tv ? "/api/tuvi/van-han" : "/api/battu/luu-nien", { data: { la_so: { birth_date: "1990-05-17", birth_time: "12:30", gender: "nu", noi_sinh: "ha-noi" } } })).json();
+    const namSau = `${(tv ? r.nam_xem : r.nam) + 1}${nam}`;
+    for (const [q, co] of [[cau, namSau], [nguy, so]] as const) {
       await o.fill(q);
       await o.press("Enter");
       await expect(page.getByTestId("cau-tra-loi").last()).toContainText(co, { timeout: 20_000 });

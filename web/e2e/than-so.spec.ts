@@ -172,7 +172,7 @@ test("TS-SAU: chân dung 4 mặt có lớp riêng; dòng đời + đối chiếu
   await expect(page).toHaveURL(/\/than-so#dong-doi/);
   const dd = page.getByTestId("dong-doi");
   await expect(dd.getByRole("img", { name: /Dòng đời/ }).first()).toBeVisible();
-  await expect(dd.getByTestId("moc-sap-toi")).toContainText("2027");   // năm cá nhân 9 → khép chu kỳ
+  await expect(dd.getByTestId("moc-sap-toi")).toContainText("Khép chu kỳ 9 năm");   // năm cá nhân 9 — không ghi cứng năm
   const dc = page.getByTestId("doi-chieu-nam");
   await dc.getByLabel("Năm có biến cố").fill("2019");
   await dc.getByRole("button", { name: "Thêm năm" }).click();

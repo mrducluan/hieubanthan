@@ -116,9 +116,12 @@ export function TuVi() {
   const laSoGocChuan = goc ? { ...goc, ...(hoaLinh === "trung" ? { hoa_linh: hoaLinh } : {}), ...(thangNhuan !== "thang_sau" ? { thang_nhuan: thangNhuan } : {}), ...(lich !== "viet" ? { lich } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}) } : null;
   const laSo = laSoGocChuan ? { ...laSoGocChuan, ...(luuNguyet !== "dau_quan_thai_tue" ? { luu_nguyet: luuNguyet } : {}) } : null;
   const { data: ls, loi, thuLai } = usePost<LaSoOutputT>("/api/tuvi/la-so", laSoGocChuan);
-  const [namXem, setNamXem] = useState(namNayVN);
-  const { data: vh } = usePost<VanHanOutputT>("/api/tuvi/van-han", laSoGocChuan ? { la_so: laSoGocChuan, nam_xem: namXem } : null);
-  const { data: lnm } = usePost<LuuNguyetOutputT>("/api/tuvi/luu-nguyet", laSo ? { la_so: laSo, nam_am: namXem } : null);
+  // GIAO-NAM: chưa chọn năm thì để engine lấy năm âm lịch đang đi (đổi ở Tết, không ở 1/1) — web không tự tính.
+  const [namChon, datNamChon] = useState<number | null>(null);
+  const { data: vh } = usePost<VanHanOutputT>("/api/tuvi/van-han", laSoGocChuan ? { la_so: laSoGocChuan, ...(namChon ? { nam_xem: namChon } : {}) } : null);
+  const namXem = namChon ?? vh?.nam_xem ?? namNayVN();
+  const setNamXem = (f: number | ((n: number) => number)) => datNamChon((cu) => (typeof f === "function" ? f(cu ?? namXem) : f));
+  const { data: lnm } = usePost<LuuNguyetOutputT>("/api/tuvi/luu-nguyet", laSo ? { la_so: laSo, ...(namChon ? { nam_am: namChon } : {}) } : null);
   const khongBietGio = !nt && hoSo?.do_tin_gio === "unknown";
   // Một lượt gọi /api/tuvi/ban-do dùng chung cho Radar 6 mảng (GuongSoiTuVi) và Bánh xe 12 cung (BanDoTuVi).
   const { data: bd } = usePost<BanDoTuViT>("/api/tuvi/ban-do", !khongBietGio && laSoGocChuan ? { la_so: laSoGocChuan } : null);

@@ -87,10 +87,12 @@ export function BatTu() {
   const laSo = goc ? { ...goc, ...(gioTy === "sang_ngay" ? { gio_ty: gioTy } : {}), ...(gioSinh === "mat_troi" ? { gio_sinh: gioSinh } : {}),
     ...(dieuHau === "noi_sinh" ? { dieu_hau: dieuHau } : {}) } : null;
   const { data: ls, loi, thuLai } = usePost<LaSoBatTu>("/api/battu/la-so", laSo);
-  const [namXem, setNamXem] = useState(namNayVN);
+  const [namChon, datNamChon] = useState<number | null>(null);   // GIAO-NAM: chưa chọn → engine lấy năm theo Lập xuân
   // Một lượt gọi bản đồ lá số, dùng chung cho mức năm ở khối đầu trang và "Bản đồ lá số" bên dưới.
   const { data: bdBt } = usePost<BanDoBatTuT>("/api/battu/ban-do", laSo ? { la_so: laSo } : null);
-  const { data: ln } = usePost<LuuNienBatTu>("/api/battu/luu-nien", laSo ? { la_so: laSo, nam_xem: namXem } : null);
+  const { data: ln } = usePost<LuuNienBatTu>("/api/battu/luu-nien", laSo ? { la_so: laSo, ...(namChon ? { nam_xem: namChon } : {}) } : null);
+  const namXem = namChon ?? ln?.nam ?? namNayVN();
+  const setNamXem = (f: number | ((n: number) => number)) => datNamChon((cu) => (typeof f === "function" ? f(cu ?? namXem) : f));
   const [giaoDien, doiGiaoDien] = useGiaoDien("battu");
   const chatRef = useRef<HTMLElement>(null);
   const chiTietAnchorRef = useRef<HTMLDivElement>(null);

@@ -371,6 +371,42 @@ def nam_xem_hh(nam_cau: int | None, ngay_xem, t: str) -> tuple[int, int]:
 
 
 
+def dong_giao_nam(t: str, ngay_xem, kieu_nam: str) -> str | None:
+    """GIAO-NAM: từ 1/1 tới Lập xuân / Tết, "năm nay", "năm sau" của người hỏi (lịch treo tường) và của lá số lệch nhau một
+    năm → nói rõ MỘT câu đang tính năm nào. Ngoài quãng đó, hoặc câu nêu hẳn số năm / không nhắc năm → None."""
+    import datetime as _dt  # noqa: PLC0415
+    from app.calc import lunar, tietkhi  # noqa: PLC0415
+    sau = co(t, [r"nam sau", r"sang nam", r"nam toi(?! (dinh|sinh|la|muon|tinh|du|\d|duoc|nay))"])
+    if not sau and not co(t, [r"nam nay"]):
+        return None
+    lx, am = nam_xem_hh(None, ngay_xem, "")
+    nam = lx if kieu_nam == "lap_xuan" else am
+    if nam == ngay_xem.year:
+        return None
+    if kieu_nam == "lap_xuan":
+        moc = (tietkhi.thoi_diem(ngay_xem.year, 315) + _dt.timedelta(hours=7)).date()
+        ten = L("hoi.gn.lap_xuan", "tiết Lập xuân")
+    else:
+        d, m, y = lunar.lunar_to_solar(1, 1, ngay_xem.year, 0, 7.0)
+        moc, ten = _dt.date(y, m, d), L("hoi.gn.tet", "Tết")
+    cu, moi = (" ".join(lunar.can_chi_nam(n)) for n in (nam, nam + 1))
+    if not sau:
+        return L("hoi.gn.nay", "Cách tính năm: lá số đổi năm ở {ten} ({moc}), không phải ngày 1/1. Vì vậy \"năm nay\" ở đây vẫn là "
+                 "{cu} {n0}.", ten=ten, moc=dinh_dang.ngay(moc.day, moc.month, moc.year), cu=can_chi_hien(cu), n0=nam)
+    return L("hoi.gn.cau", "Cách tính năm: lá số đổi năm ở {ten} ({moc}), không phải ngày 1/1. Vì vậy \"năm nay\" ở đây là {cu} {n0}, "
+             "\"năm sau\" là {moi} {n1}.", ten=ten, moc=dinh_dang.ngay(moc.day, moc.month, moc.year), cu=can_chi_hien(cu), moi=can_chi_hien(moi),
+             n0=nam, n1=nam + 1)
+
+
+def chen_giao_nam(van: str, t: str, ngay_xem, kieu_nam: str) -> str:
+    """Câu `dong_giao_nam` đặt ngay sau đoạn trả lời đầu (sau AI, không vào gói bằng chứng)."""
+    cau = dong_giao_nam(t, ngay_xem, kieu_nam) if van else None
+    if not cau:
+        return van
+    p = van.split("\n\n")
+    return "\n\n".join(p[:1] + [cau] + p[1:])
+
+
 # ---- EN-3 (mục 3): "trả lời trước" — đoạn khớp câu hỏi nhất lên đầu phần thân (chỉ đổi thứ tự).
 _DAU_CO_DINH = (r"^Tứ trụ \(năm", r"^Tuổi mụ tại thời điểm xem", r"^Mệnh quái \(cung phi\) của bạn",
                 r"^Theo tục xếp theo tuổi", r"^Trong \d+ tháng tới")          # MT-ĐS B3: tập quán đứng trước lá số (có chủ ý)

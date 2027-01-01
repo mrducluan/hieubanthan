@@ -16,7 +16,7 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.luangiai import cach_doc_tai, hoan_canh, sach_ghi_mon, sach_xua
-from app.calc import battu, battu_mo_rong
+from app.calc import battu, battu_mo_rong, huyen_khong
 from app.kb import tu_dien
 from app import nhat_ky
 from app.config import ENGINE_VERSION, HourConfidence
@@ -105,14 +105,16 @@ class LuuNienBTInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     la_so: TuanTrietInput
-    nam_xem: int = Field(ge=1900, le=2100)
+    nam_xem: int | None = Field(default=None, ge=1900, le=2100, description="Mặc định: năm đang đi theo Lập xuân")
 
 
 @router.post("/luu-nien")
 def api_luu_nien(inp: LuuNienBTInput) -> dict:
     sinh, _ = _sinh(inp.la_so)
     ls = battu.la_so(sinh["lich"], sinh["gioi_tinh"], sinh["gio_ty"], sinh["utc_lich"], nam_ban_cau=sinh["nam_ban_cau"])
-    ra = {"engine_version": ENGINE_VERSION, **battu_mo_rong.luu_nien(ls, inp.nam_xem)}
+    # GIAO-NAM: cùng mốc với bài luận (`battu_doi_song._nam_bat_tu` — trưa hôm nay giờ Việt Nam).
+    trua = _dt.datetime.combine(config.hom_nay_vn(), _dt.time(12)) - _dt.timedelta(hours=7)
+    ra = {"engine_version": ENGINE_VERSION, **battu_mo_rong.luu_nien(ls, inp.nam_xem or huyen_khong.nam_theo_lap_xuan(trua))}
     if not ngon_ngu.la_viet() and ra.get("quan_he"):
         from app.luangiai import battu_hien  # noqa: PLC0415
         ra["quan_he"] = battu_hien.quan_he_ds(ra["quan_he"])

@@ -586,14 +586,16 @@ def api_van_han(inp: VanHanInput) -> dict:
     elif inp.nam_xem:
         ngay = _dt.date(inp.nam_xem, 7, 1)
     else:
-        ngay = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
+        ngay = config.hom_nay_vn()
+    # GIAO-NAM: năm của lưu niên đổi ở Tết, không ở 1/1 (cùng lịch với lá số) — nhãn năm phải đúng năm đã tính.
+    nam_am = lunar.nam_am(ngay, tuvi_an_sao.tz_cua(inp.la_so.lich))
     try:
         vh = tuvi_an_sao.van_han(cal.date(), ti, inp.la_so.gender, ngay, chi_tiet=True, tz_lich=dv.tz_lich,
                                  thang_nhuan=dv.tuy_chon["thang_nhuan"], lich=dv.tuy_chon["lich"])
     except tuvi_an_sao.AnSaoLoi as e:
         raise _loi_an_sao(e)
-    can, chi = lunar.can_chi_nam(lunar.solar_to_lunar(ngay.day, ngay.month, ngay.year, 7.0)[2])
-    return {"engine_version": ENGINE_VERSION, "ngay_xem": ngay.isoformat(), "nam_xem": ngay.year,
+    can, chi = lunar.can_chi_nam(nam_am)
+    return {"engine_version": ENGINE_VERSION, "ngay_xem": ngay.isoformat(), "nam_xem": nam_am,
             "can_chi_nam_xem": f"{can} {chi}" if ngon_ngu.la_viet() else tuvi_hien.can_chi(f"{can} {chi}"), **vh}
 
 
@@ -611,8 +613,7 @@ def api_luu_nguyet(inp: LuuNguyetInput) -> dict:
     cal = dv.tb.calendar_dt
     nam = inp.nam_am
     if nam is None:
-        hom_nay = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date()
-        nam = lunar.solar_to_lunar(hom_nay.day, hom_nay.month, hom_nay.year, tuvi_an_sao.tz_cua(inp.la_so.lich))[2]
+        nam = lunar.nam_am(config.hom_nay_vn(), tuvi_an_sao.tz_cua(inp.la_so.lich))
     sinh = {"ngay": cal.date(), "ti": tuvi_an_sao.time_index(cal.hour, cal.minute), "gioi_tinh": inp.la_so.gender,
             "tz_lich": dv.tz_lich, **dv.tuy_chon}
     try:

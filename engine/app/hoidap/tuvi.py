@@ -1890,6 +1890,8 @@ def _tra_loi(pl: dict, cau_hoi: str, sinh: dict | None, ngay_xem: dt.date, dung_
     dac_biet = pl["xu_ly"] in chung.DAC_BIET or bool(goi["can_them"])
     if ls is not None and sinh:                                            # HC-2d: lời theo hoàn cảnh tự khai (sau AI)
         van = dsm.chen_hoan_canh(van, goi, mo_dau._CHAN + chung._CHAN, sinh, sinh["ngay"], ngay_xem, dac_biet, ybs.la_doan_them)
+        if not dac_biet:
+            van = chung.chen_giao_nam(van, pl["cau_chuan_hoa"], ngay_xem, "am")           # GIAO-NAM
     co = []
     if ls is not None:
         co.append({"loai": "nam_phai", "chi_tiet": kb.luu_y("iztro")})

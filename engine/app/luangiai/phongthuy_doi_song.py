@@ -1066,7 +1066,8 @@ def luan_giai(sinh: dict | None, nha: dict, thanh_vien: list[dict] | None = None
     from app.luangiai import sach_ghi_mon as _sm  # noqa: PLC0415
     tuoi = _sm.tuoi_tu((sinh.get("ngay") or sinh.get("nam")) if sinh else None, ngay_xem)
     du_tuoi = tuoi is not None and tuoi >= _cfg.TUOI_NGUOI_LON
-    b = _trach_ban(nha, do, huong, ngay_xem.year, du_tuoi=du_tuoi, ngay_xem=ngay_xem)
+    nam_ln = hk.nam_theo_lap_xuan(dt.datetime(ngay_xem.year, ngay_xem.month, ngay_xem.day, 12) - dt.timedelta(hours=7))    # GIAO-NAM
+    b = _trach_ban(nha, do, huong, nam_ln, du_tuoi=du_tuoi, ngay_xem=ngay_xem)
     tvs = _thanh_vien(mq, thanh_vien or [])
     c1 = _chuong_ban_hop_huong(mq)
     c2 = _chuong_ngoi_nha(mq, huong, do, nha, b, tvs, bc_luan)
