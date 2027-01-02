@@ -41,3 +41,28 @@ def test_route():
     r = c.post("/v1/thanso/nhip", json={"ngay": 12, "thang": 5, "nam": 1988, "ngay_xem": "2026-10-14"})
     assert r.status_code == 200 and r.json()["ngay_ca_nhan"]["so"] == 6
     assert c.post("/v1/thanso/nhip", json={"ngay": 31, "thang": 2, "nam": 1990}).status_code == 422
+
+
+def test_bang_xem_truoc_khop_nhip_cua_tung_ngay_sinh():
+    """XEM-TRUOC: bảng tra ở form nhập và nhịp sau khi lập hồ sơ phải nói cùng một số, mọi ngày sinh."""
+    from app.luangiai.nhip_ca_nhan import bang_xem_truoc
+    b = bang_xem_truoc(2027)
+    assert b["theo_thang"][4][11] == "1"          # sinh 12/5: 2027 là năm cá nhân 1 (tính tay ở đầu tệp)
+    assert [len(x) for x in b["theo_thang"]] == [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    for m, hang in enumerate(b["theo_thang"], 1):
+        for d, so in enumerate(hang, 1):
+            that = nhip_ca_nhan(d, m, 1988, dt.date(2027, 6, 1))
+            assert int(so) == that["nam_ca_nhan"]["so"]
+            dong = b["theo_so"][so]
+            assert dong["chu_de"] == that["nam_ca_nhan"]["chu_de"] and dong["y_nghia"] and dong["cao_tuoi"]["y_nghia"]
+            ky = dong["chu_ky"]
+            assert ky[int(so) - 1] == 2027 and ky == list(range(ky[0], ky[0] + 9))
+    for so, dong in b["theo_so"].items():         # năm khác trong chu kỳ: đúng số khi tính riêng cho năm đó
+        d, m = next((d, m) for m, h in enumerate(b["theo_thang"], 1) for d, x in enumerate(h, 1) if x == so)
+        assert [nhip_ca_nhan(d, m, 1988, dt.date(y, 6, 1))["nam_ca_nhan"]["so"] for y in dong["chu_ky"]] == list(range(1, 10))
+
+
+def test_api_bang_xem_truoc_khong_nhan_ngay_sinh():
+    r = TestClient(app).get("/v1/thanso/nhip-9-nam")
+    assert r.status_code == 200 and set(r.json()["theo_so"]) == set("123456789")
+    assert len(r.content) < 12_000

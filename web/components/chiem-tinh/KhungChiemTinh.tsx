@@ -332,9 +332,9 @@ export function KhungChiemTinh() {
   useEffect(() => { if (window.location.hash === "#hop-doi") setTab("hop_doi"); }, []);
   // Máy chậm: gõ ngày / giờ trước khi trang chạy xong thì giá trị bị xoá im lặng, nút "Lập bản đồ" tắt mãi → khoá ô tới lúc sẵn sàng.
   const [sanSang, setSanSang] = useState(false);
-  // NHAP-CHUNG: điện thoại, bản Việt, hồ sơ chưa có hoặc còn thiếu → cùng màn nhập từng câu như mọi mảng; lưu xong thì bản đồ tự lập (useEffect bên dưới).
+  // NHAP-CHUNG: điện thoại, bản Việt hoặc Anh, hồ sơ chưa có hoặc còn thiếu → cùng màn nhập từng câu như mọi mảng; lưu xong thì bản đồ tự lập (useEffect bên dưới).
   const [tungBuoc, setTungBuoc] = useState(false);
-  useEffect(() => { setSanSang(true); setTungBuoc(!en && !ban && nhomNhap() === "buoc"); }, [en, ban]);
+  useEffect(() => { setSanSang(true); setTungBuoc(!ban && nhomNhap() === "buoc"); }, [ban]);
   // Vừa trả lời xong các câu → đưa bản đồ lên đầu màn, không để người đọc đứng lại ở form giờ sinh.
   const vuaNhap = useRef(false);
   const dauKq = useRef<HTMLDivElement>(null);

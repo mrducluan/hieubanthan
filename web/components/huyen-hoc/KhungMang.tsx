@@ -22,7 +22,7 @@ import { useChuGiaoDien } from "@/components/khung/chu-giao-dien";
 // chỉ lấy phần còn lại (≥ 34rem) → hình không đè chữ. Cửa: e2e/cong-bo-cuc.spec.ts "cửa hình đầu trang".
 export function DauMang({ Icon, ten, mo_ta, hinh, gon = false, gonKhiNhapBuoc = false, children }: { Icon: LucideIcon; ten: string; mo_ta: string; /** Đã có kết quả của người xem: điện thoại thu đầu trang (H1 nhỏ, ẩn lời dẫn + Trả lời nhanh) để kết quả lên ngay màn đầu. */ gon?: boolean; /** NHAP-BUOC: người thuộc nhóm nhập từng câu (điện thoại) thấy đầu trang gọn ngay từ lần vẽ đầu để câu hỏi đầu nằm trong màn đầu. */ gonKhiNhapBuoc?: boolean; /** Hình trang trí cột phải (khi đủ chỗ). */ hinh?: KieuMang; children?: ReactNode }) {
   const d = useDauCms(), c = useChu(), { ngonNgu: nn } = useNgonNgu();
-  const nb = gonKhiNhapBuoc && nn === "vi", an = nb && "nb-an";
+  const nb = gonKhiNhapBuoc, an = nb && "nb-an";
   return (
     <>
     {/* Nhóm nhập từng câu (lib/thu-nghiem-nhap.ts gắn data-nhap trước khi vẽ) thấy đầu trang gọn. Để ở đây, không ở globals.css: bảng CSS chung của mọi trang đã hết ngân sách. */}

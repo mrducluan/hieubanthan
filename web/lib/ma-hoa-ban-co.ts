@@ -13,7 +13,8 @@ export interface DoiTacBanCo {
   ngay: number;
   thang: number;
   nam: number;
-  gioi_tinh: "nam" | "nu";
+  /** "" = chưa chọn (không bao giờ tự đoán). */
+  gioi_tinh: "nam" | "nu" | "";
   gio?: string;
   ty_le_du_kien?: number;
 }

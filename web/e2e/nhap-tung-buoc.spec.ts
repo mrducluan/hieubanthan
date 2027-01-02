@@ -312,18 +312,101 @@ const cham1 = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) => may
   await expect(khoi(page).getByRole("button", { name: "Sửa: 24/10/1988" })).toBeVisible();
 });
 
-test("trang chủ: vẫn nhập được tên thường gọi; sang form đầy đủ không mất", async ({ page }) => {
+test("tên thường gọi: không hỏi nữa (Chaldea đã bỏ); hồ sơ cũ có sẵn thì vẫn sửa được", async ({ page }) => {
+  await page.goto("/?nhap=form");
+  await page.getByRole("button", { name: "Thêm giờ, nơi sinh (tuỳ chọn)" }).first().click();
+  await expect(page.locator("#gio-sinh")).toBeVisible();
+  await expect(page.locator("#ten-khac")).toHaveCount(0);
   await page.goto("/?nhap=buoc");
   await chonNgay(page, 15, 8, 1988);
-  await khoi(page).getByLabel("Họ và tên").fill("Nguyễn Văn An");
-  await khoi(page).getByTestId("mo-ten-khac").click();
-  await expect(khoi(page).getByLabel(/Tên thường gọi/)).toBeFocused();
-  await page.keyboard.type("Andy");
-  await khoi(page).getByTestId("nhap-sang-form").click();
-  await expect(page.locator("#ten-khac")).toHaveValue("Andy");
-  await page.getByRole("button", { name: /Đồng ý và xem/ }).first().click();
-  await expect.poll(() => hoSo(page)).toMatchObject({ ho_ten: "Nguyễn Văn An", ten_khac: "Andy" });
+  await expect(khoi(page).getByLabel("Họ và tên")).toBeVisible();
+  await expect(khoi(page).getByText(/thường gọi/)).toHaveCount(0);
 });
+
+test("trang trụ: Trả lời nhanh vẫn thấy được trên điện thoại, ngay dưới câu hỏi", async ({ page }) => {
+  for (const duong of ["/tu-vi", "/bat-tu", "/than-so"]) {
+    await page.goto(`${duong}?nhap=buoc`);
+    const nhanh = page.getByTestId("tra-loi-nhanh-dau").locator("visible=true");
+    await expect(nhanh, duong).toHaveCount(1);
+    expect((await nhanh.boundingBox())!.y, duong).toBeGreaterThan((await khoi(page).boundingBox())!.y);
+    await nhanh.locator("summary").click();
+    await expect(nhanh.locator("p").first(), duong).toBeVisible();
+  }
+});
+
+test("xem trước nhịp 9 năm: có ngay sau ngày sinh, không gửi ngày sinh đi; khớp số engine tính sau khi đồng ý", async ({ page }) => {
+  const gui: string[] = [];
+  page.on("request", (r) => { if (/\/api\//.test(r.url())) gui.push(`${r.url()} ${r.postData() ?? ""}`); });
+  await page.goto("/?nhap=buoc");
+  await chonNgay(page, 15, 8, 1988);
+  const the = khoi(page).getByTestId("xem-truoc-nhip");
+  await expect(the).toContainText(/Năm \d{4} của bạn/);
+  const nay = the.getByRole("button", { name: /năm nay$/ });
+  await expect(nay).toHaveAttribute("aria-pressed", "true");
+  const chu = (await nay.getAttribute("aria-label"))!, [, nam, so, chuDe] = /^(\d{4}): năm thứ (\d), (.*), năm nay$/.exec(chu)!;
+  const dau = the.getByRole("button").first();
+  await dau.tap();
+  await expect(the).toContainText("Năm khởi đầu");
+  expect(gui.filter((x) => /1988|"ngay"|ngay=/.test(x)), "chưa đồng ý thì ngày sinh không rời máy").toEqual([]);
+  const r = await page.request.post("/api/thanso/nhip", { data: { ngay: 15, thang: 8, nam: 1988 } });
+  expect((await r.json()).nam_ca_nhan).toMatchObject({ so: Number(so), nam: Number(nam), chu_de: chuDe });
+});
+
+test("xem trước: giữa form chỉ một dòng, chạm để mở; dưới 16 tuổi và ngày âm thì không hiện", async ({ page }) => {
+  await page.goto("/tu-vi?nhap=buoc");
+  await cham(page, "Nữ");
+  await chonNgay(page, 15, 8, 1988);
+  const the = khoi(page).getByTestId("xem-truoc-nhip");
+  await expect(the).toHaveAttribute("aria-expanded", "false");
+  await the.tap();
+  await expect(the.getByRole("button")).toHaveCount(9);
+  for (const am of [false, true]) {
+    await page.goto("/?nhap=buoc");
+    if (am) await khoi(page).getByRole("radio", { name: "Âm lịch" }).tap();
+    await chonNgay(page, 15, 8, am ? 1988 : 2015);
+    await expect(khoi(page).getByLabel("Họ và tên")).toBeVisible();
+    await expect(khoi(page).getByTestId("xem-truoc-nhip")).toHaveCount(0);
+  }
+});
+
+test("bản Anh: tháng trước ngày, giờ am/pm, gõ thành phố; lập được lá số", async ({ page }) => {
+  await page.goto("/en/zi-wei-dou-shu?nhap=buoc");
+  await cham(page, "Female");
+  await cham(page, "February");
+  await expect(khoi(page).getByRole("button", { name: "Day 30", exact: true })).toBeDisabled();
+  await cham(page, "Day 15");
+  await khoi(page).getByRole("button", { name: "Year 1988", exact: true }).tap();
+  await cham(page, /^8 am/);
+  await khoi(page).getByTestId("go-noi-sinh").fill("chica");
+  await khoi(page).getByRole("list", { name: "Suggested places" }).getByRole("button").first().tap();
+  for (let k = 0; k < 3 && !(await khoi(page).getByLabel("Full name").isVisible()); k++) { await khoi(page).getByRole("button", { name: /^Skip/ }).tap(); await page.waitForTimeout(250); }
+  await expect(khoi(page).getByTestId("xem-truoc-nhip")).toContainText(/Your \d{4}/);
+  await expect(khoi(page), "không lọt chữ Việt").not.toContainText(/[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]/i);
+  await khoi(page).getByLabel("Full name").fill("Jane Smith");
+  await cham(page, /^Agree/);
+  await expect.poll(() => hoSo(page)).toMatchObject({ ho_ten: "Jane Smith", ngay: 15, thang: 2, nam: 1988, gioi_tinh: "nu", gio: "08:30" });
+});
+
+for (const [ten, duong, gt, nam, thang, ngay, gio, noi] of [
+  ["Hàn", "/ko/saju", "여자", "1988년", "8월", "15일", /^8시/, "부산"],
+  ["Hoa phồn thể", "/zh-hant/ziwei", "女", "1988 年", "8 月", "15 日", /^8 時/, "高雄"],
+  ["Hoa giản thể", "/zh-hans/ziwei", "女", "1988 年", "8 月", "15 日", /^8 时/, "新加坡"],
+] as const) {
+  test(`bản ${ten}: năm – tháng – ngày, không hỏi tên, không lưu; ra lá số`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 680 });
+    await page.goto(`${duong}?nhap=buoc`);
+    await cham(page, gt);
+    await khoi(page).getByRole("button", { name: nam, exact: true }).tap();
+    for (const x of [thang, ngay, gio]) await cham(page, x);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), "không tràn").toBeLessThanOrEqual(0);
+    await cham(page, noi);
+    await expect(khoi(page).getByTestId("xem-truoc-nhip")).toBeVisible();
+    await expect(khoi(page)).not.toContainText(/Câu|Năm|year/i);
+    await khoi(page).locator("button[type=submit]").tap();
+    await expect(page.getByTestId("sinh-da-nhap")).toContainText(noi, { timeout: 30_000 });
+    expect(await hoSo(page), "không ghi hồ sơ xuống máy").toBeNull();
+  });
+}
 
 test("giờ Tý và không biết giờ: câu cuối nhắc điều cần biết", async ({ page }) => {
   await page.goto("/tu-vi?nhap=buoc");

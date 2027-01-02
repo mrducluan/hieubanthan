@@ -4,7 +4,8 @@
 //   2. Nhập trực tiếp 1–8 cộng sự (khi đã có thoả thuận & đồng ý theo Luật BVDLCN 91/2025/QH15 — checkbox chưa tích sẵn)
 //   3. Gửi link mời bảo mật AES-256-GCM (nhân sự tự xác nhận trên máy mình, không lộ ngày sinh cho ông chủ)
 import { useEffect, useRef, useState } from "react";
-import { ngaySinhIso, useHoSo } from "@/lib/hoso";
+import { ngayGui, NGUOI_TRONG, ONguoi, thieuNguoi, useNguoiChinh, type Nguoi } from "@/components/hoso/ONguoi";
+import { useHoSo } from "@/lib/hoso";
 import { Building2, Check, Copy, Link2, Lock, Plus, Sparkles, Trash2, UserPlus, Users } from "lucide-react";
 import { CHU_DOANH_CHU } from "@/lib/chu/doanh-chu";
 import type { CapQuanLy, KetQuaDoanhChu, NhomViec } from "@/lib/doanh-chu";
@@ -23,11 +24,8 @@ interface ThanhVienTuNhapForm {
   ten: string;
   vai_tro: string;
   nhom_viec: NhomViec;
-  ngay: string;
-  thang: string;
-  nam: string;
+  sinh: Nguoi;
   gio: string;
-  gioi_tinh: "nam" | "nu";
 }
 
 const GIO_HOP_LE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -38,11 +36,8 @@ function taoThanhVienTrong(thuTu: number): ThanhVienTuNhapForm {
     ten: "",
     vai_tro: "",
     nhom_viec: "",
-    ngay: "",
-    thang: "",
-    nam: "",
+    sinh: NGUOI_TRONG,
     gio: "",
-    gioi_tinh: "nam",
   };
 }
 
@@ -63,27 +58,20 @@ export function StudioDoanhChu() {
   const [tenChu, setTenChu] = useState<string>("");
   const [vaiTroChu, setVaiTroChu] = useState<string>("Chủ doanh nghiệp");
   // MASTER-2: không điền sẵn ngày sinh mẫu; có hồ sơ trên máy thì lấy ngày sinh của chính người dùng (effect bên dưới).
-  const [ngayChu, setNgayChu] = useState<string>("");
-  const [thangChu, setThangChu] = useState<string>("");
-  const [namChu, setNamChu] = useState<string>("");
+  const hoSo = useHoSo();
+  const [sinhChu, setSinhChu] = useNguoiChinh(hoSo);   // hồ sơ trên máy điền sẵn một lần; không có thì để trống
   const [gioChu, setGioChu] = useState<string>("");
-  const [gioiTinhChu, setGioiTinhChu] = useState<"nam" | "nu">("nam");
 
   // Bước 2A: Nhập trực tiếp (theo DC-1, checkbox cam kết chưa tích sẵn)
   const [dsTuNhap, setDsTuNhap] = useState<ThanhVienTuNhapForm[]>([
-    { id: "tv-init-1", ten: "", vai_tro: "Vận hành", nhom_viec: "van_hanh", ngay: "", thang: "", nam: "", gio: "", gioi_tinh: "nu" },
+    { id: "tv-init-1", ten: "", vai_tro: "Vận hành", nhom_viec: "van_hanh", sinh: NGUOI_TRONG, gio: "" },
   ]);
   const [camKetThoaThuan, setCamKetThoaThuan] = useState<boolean>(false);
-  // Hồ sơ đã có trên máy → điền ngày sinh của CHÍNH người dùng vào Bước 1 (một lần, khi ô còn trống); không có thì để trống.
-  const hoSo = useHoSo();
+  // Gõ giờ khi trang còn đang tải (mạng chậm): nhận lại điều đã gõ thay vì để ô tự xoá trắng.
+  const oGio = useRef<HTMLInputElement>(null);
+  useEffect(() => { const g = oGio.current?.value; if (g) setGioChu(g); }, []);
   useEffect(() => {
-    if (!hoSo || ngayChu || thangChu || namChu) return;
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ngaySinhIso(hoSo) ?? "");
-    if (!m) return;
-    setNamChu(String(Number(m[1]))); setThangChu(String(Number(m[2]))); setNgayChu(String(Number(m[3])));
-    if (hoSo.gioi_tinh === "nam" || hoSo.gioi_tinh === "nu") setGioiTinhChu(hoSo.gioi_tinh);
-    if (hoSo.gio && /^\d{2}:\d{2}$/.test(hoSo.gio)) setGioChu(hoSo.gio);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ điền khi hồ sơ vừa có
+    if (hoSo?.gio && /^\d{2}:\d{2}$/.test(hoSo.gio)) { const g = hoSo.gio; setGioChu((c) => c || g); }
   }, [hoSo]);
 
   // Bước 2B: Link mời bảo mật AES-256-GCM
@@ -110,7 +98,7 @@ export function StudioDoanhChu() {
       ? `${window.location.origin}/quan-ly-nhan-su/moi?ma=${encodeURIComponent(maMoi)}`
       : "";
 
-  function capNhatTuNhap(id: string, field: keyof ThanhVienTuNhapForm, value: string) {
+  function capNhatTuNhap<K extends keyof ThanhVienTuNhapForm>(id: string, field: K, value: ThanhVienTuNhapForm[K]) {
     setDsTuNhap((prev) => prev.map((x) => (x.id === id ? { ...x, [field]: value } : x)));
   }
 
@@ -184,15 +172,11 @@ export function StudioDoanhChu() {
     setLoi("");
     setXacNhanSao(null);
 
-    if (cheDoGoi !== "mau" && (!ngayChu || !thangChu || !namChu)) {
-      setLoi("Bạn chưa nhập đủ ngày, tháng, năm sinh của mình ở Bước 1.");
-      return;
-    }
+    const thieuChu = cheDoGoi === "mau" ? null : thieuNguoi(sinhChu, "của bạn ở Bước 1");
+    if (thieuChu) return setLoi(thieuChu);
     if (cheDoGoi === "tu_nhap") {
-      if (dsTuNhap.some((x) => !x.ngay || !x.thang || !x.nam)) {
-        setLoi("Có cộng sự chưa nhập đủ ngày, tháng, năm sinh.");
-        return;
-      }
+      const thieu = dsTuNhap.map((x, i) => thieuNguoi(x.sinh, `của cộng sự #${i + 1}`)).find(Boolean);
+      if (thieu) return setLoi(thieu);
       if (!camKetThoaThuan) {
         setLoi("Vui lòng tích xác nhận đã có thoả thuận riêng & sự đồng ý của từng thành viên trước khi phân tích.");
         return;
@@ -203,14 +187,19 @@ export function StudioDoanhChu() {
     setCheDoDangGoi(cheDoGoi);
     try {
       const gioChuSach = GIO_HOP_LE.test(gioChu.trim()) ? gioChu.trim() : undefined;
+      // Ngày âm đổi sang dương ở engine ngay trước khi gửi; ngày không có thật thì báo đúng câu đó.
+      const loiNgay = (er: unknown) => { setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này."); return null; };
+      const chu = cheDoGoi === "mau" ? undefined : await ngayGui(sinhChu).catch(loiNgay);
+      const doi = cheDoGoi === "tu_nhap" ? await Promise.all(dsTuNhap.map((x) => ngayGui(x.sinh))).catch(loiNgay) : [];
+      if (chu === null || !doi) return;
       const ongChuPayload = {
         ten: tenChu.trim() || "Người quản lý",
         vai_tro: vaiTroChu.trim() || "Chủ doanh nghiệp",
-        ngay: Number(ngayChu),
-        thang: Number(thangChu),
-        nam: Number(namChu),
+        ngay: chu?.ngay,
+        thang: chu?.thang,
+        nam: chu?.nam,
         ...(gioChuSach ? { gio: gioChuSach } : {}),
-        gioi_tinh: gioiTinhChu,
+        gioi_tinh: sinhChu.gt,
       };
 
       const body =
@@ -226,11 +215,11 @@ export function StudioDoanhChu() {
                     ten: tv.ten.trim() || `Cộng sự #${idx + 1}`,
                     vai_tro: tv.vai_tro.trim(),
                     nhom_viec: tv.nhom_viec,
-                    ngay: Number(tv.ngay),
-                    thang: Number(tv.thang),
-                    nam: Number(tv.nam),
+                    ngay: doi[idx]!.ngay,
+                    thang: doi[idx]!.thang,
+                    nam: doi[idx]!.nam,
                     ...(gioTv ? { gio: gioTv } : {}),
-                    gioi_tinh: tv.gioi_tinh,
+                    gioi_tinh: tv.sinh.gt,
                     dong_y_tu_nguyen: true as const,
                   };
                 }),
@@ -372,47 +361,14 @@ export function StudioDoanhChu() {
             </div>
           </div>
 
-          <div className="mt-3.5 grid grid-cols-3 gap-2.5">
-            <div>
-              <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.ngay_nhan}</label>
-              <input
-                type="number"
-                min={1}
-                max={31}
-                value={ngayChu}
-                onChange={(e) => setNgayChu(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-              />
-            </div>
-            <div>
-              <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.thang_nhan}</label>
-              <input
-                type="number"
-                min={1}
-                max={12}
-                value={thangChu}
-                onChange={(e) => setThangChu(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-              />
-            </div>
-            <div>
-              <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.nam_nhan}</label>
-              <input
-                type="number"
-                min={1930}
-                max={2025}
-                value={namChu}
-                onChange={(e) => setNamChu(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-              />
-            </div>
-          </div>
+          <div className="mt-3.5"><ONguoi id="dc-chu" nhan="Ngày sinh của bạn" v={sinhChu} doi={setSinhChu} hoSo={hoSo} /></div>
 
           <div className="mt-3.5">
             <label className="text-xs text-fg-muted" htmlFor="dc-gio-chu">{CHU_DOANH_CHU.buoc_nhap.gio_nhan}</label>
             <div className="mt-1 flex items-center gap-2">
               <input
                 id="dc-gio-chu"
+                ref={oGio}
                 type="time"
                 value={gioChu}
                 onChange={(e) => setGioChu(e.target.value)}
@@ -428,26 +384,7 @@ export function StudioDoanhChu() {
             <p className="mt-1 text-[11px] text-fg-faint">{CHU_DOANH_CHU.buoc_nhap.gio_goi_y}</p>
           </div>
 
-          <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
-            <div>
-              <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.gioi_tinh_nhan}</label>
-              <div className="mt-1 grid grid-cols-2 gap-2">
-                {(["nam", "nu"] as const).map((gt) => (
-                  <button
-                    key={gt}
-                    type="button"
-                    onClick={() => setGioiTinhChu(gt)}
-                    className={`rounded-xl border py-2 text-sm transition ${
-                      gioiTinhChu === gt
-                        ? "border-gold/60 bg-gold/15 text-gold"
-                        : "border-line/70 bg-bg/50 text-fg-muted hover:text-fg"
-                    }`}
-                  >
-                    {gt === "nam" ? CHU_DOANH_CHU.buoc_nhap.nam : CHU_DOANH_CHU.buoc_nhap.nu}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="mt-3.5">
             <div>
               <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.nam_xem_nhan}</label>
               <input
@@ -521,13 +458,13 @@ export function StudioDoanhChu() {
                         onChange={(e) => capNhatTuNhap(tv.id, "ten", e.target.value)}
                         placeholder={`Biệt danh (VD: Minh)`}
                         maxLength={60}
-                        className="rounded-xl border border-line bg-surface/70 px-3 py-1.5 text-xs text-fg placeholder:text-fg-faint"
+                        className="h-11 rounded-xl border border-line bg-surface/70 px-3 text-sm text-fg placeholder:text-fg-faint"
                       />
                       <select
                         value={tv.nhom_viec}
-                        onChange={(e) => capNhatTuNhap(tv.id, "nhom_viec", e.target.value)}
+                        onChange={(e) => capNhatTuNhap(tv.id, "nhom_viec", e.target.value as NhomViec)}
                         aria-label="Nhóm công việc chính"
-                        className="rounded-xl border border-line bg-surface/70 px-2.5 py-1.5 text-xs text-fg"
+                        className="h-11 rounded-xl border border-line bg-surface/70 px-3 text-sm text-fg"
                       >
                         {CHU_DOANH_CHU.buoc_nhap.nhom_viec_ds.map((nv) => (
                           <option key={nv.ma || "none"} value={nv.ma}>
@@ -541,56 +478,20 @@ export function StudioDoanhChu() {
                         onChange={(e) => capNhatTuNhap(tv.id, "vai_tro", e.target.value)}
                         placeholder="Chức danh (tùy chọn)"
                         maxLength={60}
-                        className="rounded-xl border border-line bg-surface/70 px-3 py-1.5 text-xs text-fg placeholder:text-fg-faint"
+                        className="h-11 rounded-xl border border-line bg-surface/70 px-3 text-sm text-fg placeholder:text-fg-faint"
                       />
                     </div>
-                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-                      <input
-                        type="number"
-                        min={1}
-                        max={31}
-                        value={tv.ngay}
-                        onChange={(e) => capNhatTuNhap(tv.id, "ngay", e.target.value)}
-                        aria-label="Ngày sinh"
-                        placeholder="Ngày"
-                        className="rounded-xl border border-line bg-surface/70 px-2.5 py-1.5 text-xs tabular-nums text-fg"
-                      />
-                      <input
-                        type="number"
-                        min={1}
-                        max={12}
-                        value={tv.thang}
-                        onChange={(e) => capNhatTuNhap(tv.id, "thang", e.target.value)}
-                        aria-label="Tháng sinh"
-                        placeholder="Tháng"
-                        className="rounded-xl border border-line bg-surface/70 px-2.5 py-1.5 text-xs tabular-nums text-fg"
-                      />
-                      <input
-                        type="number"
-                        min={1930}
-                        max={2025}
-                        value={tv.nam}
-                        onChange={(e) => capNhatTuNhap(tv.id, "nam", e.target.value)}
-                        aria-label="Năm sinh"
-                        placeholder="Năm"
-                        className="rounded-xl border border-line bg-surface/70 px-2.5 py-1.5 text-xs tabular-nums text-fg"
-                      />
-                      <input
-                        type="time"
-                        value={tv.gio}
-                        onChange={(e) => capNhatTuNhap(tv.id, "gio", e.target.value)}
-                        aria-label={CHU_DOANH_CHU.buoc_nhap.gio_nhan}
-                        className="rounded-xl border border-line bg-surface/70 px-2.5 py-1.5 text-xs tabular-nums text-fg"
-                      />
-                      <select
-                        value={tv.gioi_tinh}
-                        onChange={(e) => capNhatTuNhap(tv.id, "gioi_tinh", e.target.value as "nam" | "nu")}
-                        aria-label="Giới tính"
-                        className="col-span-2 rounded-xl border border-line bg-surface/70 px-2 py-1.5 text-xs text-fg sm:col-span-1"
-                      >
-                        <option value="nam">{CHU_DOANH_CHU.buoc_nhap.nam}</option>
-                        <option value="nu">{CHU_DOANH_CHU.buoc_nhap.nu}</option>
-                      </select>
+                    <div className="mt-3 grid gap-3">
+                      <ONguoi id={`dc-${tv.id}`} nhan="Ngày sinh" v={tv.sinh} doi={(sinh) => capNhatTuNhap(tv.id, "sinh", sinh)} />
+                      <label className="text-sm text-fg-muted">
+                        {CHU_DOANH_CHU.buoc_nhap.gio_nhan}
+                        <input
+                          type="time"
+                          value={tv.gio}
+                          onChange={(e) => capNhatTuNhap(tv.id, "gio", e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-line bg-surface/70 px-3 py-2 text-sm tabular-nums text-fg"
+                        />
+                      </label>
                     </div>
                   </div>
                 ))}

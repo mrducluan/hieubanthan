@@ -45,6 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return apDungSeo(kemHreflang(metaTrang({ tieuDe: MAC.tieuDe, moTa: MAC.moTa, duong: DUONG }), DUONG), await layNoiDungTrang(DUONG));
 }
 
+const CSS_NHAP_BUOC = "[data-nhap=buoc] .nb-sau{order:1;margin:2.5rem 0 0}[data-nhap=buoc] .nb-dau h1~*{display:none}";
+
 export default async function ChiemTinhPage() {
   const { ngonNgu } = await ngonNguMayChu();
   if (ngonNgu === "en") {
@@ -54,14 +56,15 @@ export default async function ChiemTinhPage() {
     const t = trangCongCuEn(DUONG)!;
     return (
       <TrangCongCu duong={DUONG} mang="chiem_tinh">
-        <div>
-          <TieuDeMuc
+        <div className="flex flex-col">
+          <style>{CSS_NHAP_BUOC}</style>
+          <div className="nb-dau"><TieuDeMuc
             cap={1}
             nho="Metaphysics · Natal, Transit & Composite Chart"
             lon="Western birth chart & East-West bridge"
             mo_ta="Enter your birth date and city to see where the Sun, Moon and planets sat when you were born, how they talk to each other and what today’s sky touches — placed next to BaZi and Zi Wei Dou Shu, never blended into one score."
-          />
-          <div className="mb-8"><TraLoiNhanh en gap={t.tra_loi_nhanh.hoi} chu={t.tra_loi_nhanh.dap} /></div>
+          /></div>
+          <div className="nb-sau mb-8"><TraLoiNhanh en gap={t.tra_loi_nhanh.hoi} chu={t.tra_loi_nhanh.dap} /></div>
           <KhungChiemTinh />
         </div>
       </TrangCongCu>
@@ -83,7 +86,7 @@ export default async function ChiemTinhPage() {
       <div className="nb-dau"><TieuDeMuc cap={1} nho="Huyền học · bản đồ sao" lon={h1} mo_ta={nd.dau.loiDan ?? MAC.loiDan} /></div>
       <KhoiCms ds={nd.khoi.tren} duong={DUONG} viTri="tren" className="mb-6" />
       {/* Điện thoại nhập từng câu: câu hỏi đầu nằm trong màn đầu, khối Trả lời nhanh xuống ngay dưới bản đồ (không cất đi). */}
-      <style>{"[data-nhap=buoc] .nb-sau{order:1;margin:2.5rem 0 0}[data-nhap=buoc] .nb-dau h1~*{display:none}"}</style>
+      <style>{CSS_NHAP_BUOC}</style>
       <div className="flex flex-col">
         <div className="nb-sau mb-8"><TraLoiNhanh gap="Bản đồ sao ở đây đọc những gì?" chu={TRA_LOI} /></div>
         <KhungChiemTinh />

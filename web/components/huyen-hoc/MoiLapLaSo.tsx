@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Clock, MessageCircleQuestion } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { ChuNhan } from "@/components/cms/ChuNhan";
-import { useChu } from "@/components/cms/DauCms";
+import { TraLoiNhanhDau, useChu } from "@/components/cms/DauCms";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { NhapTungBuoc } from "@/components/hoso/NhapTungBuoc";
 import { ghi } from "@/lib/do-luong";
@@ -39,9 +39,9 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
   const { c: cg, en } = useChuGiaoDien();
   const d = useDuong();
   const { ban } = useNgonNgu();
-  // NHAP-CHUNG: mọi mảng, bản Việt, trên điện thoại nhập từng câu. Khối này chỉ vẽ ở trình duyệt (chờ đọc hồ sơ trên
+  // NHAP-CHUNG: mọi mảng, bản Việt và Anh, trên điện thoại nhập từng câu. Khối này chỉ vẽ ở trình duyệt (chờ đọc hồ sơ trên
   // máy), nên đọc nhóm ngay lần vẽ đầu được. Người trong nhóm "buoc" tự sang form đầy đủ vẫn tính cho nhóm "buoc".
-  const [nhom] = useState(() => (!en && !ban ? nhomNhap() : null));
+  const [nhom] = useState(() => (!ban ? nhomNhap() : null));
   const [bienThe] = useState(() => maBienThe(nhom));
   const [dien, setDien] = useState<Partial<HoSo> | null>(null);
   const tungBuoc = nhom === "buoc" && !dien;
@@ -97,6 +97,7 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
 
   // Tên khối cố định (không trỏ vào h2): tiêu đề động "…còn thiếu: nơi sinh" sẽ trùng nhãn ô "Nơi sinh" của form.
   return (
+    <>
     <section ref={khoi} aria-label={cg(`moi.aria_${moDun}`)} data-testid="moi-lap-la-so"
       onPointerDownCapture={batDau} onKeyDownCapture={batDau}
       className={cn("relative overflow-hidden rounded-3xl border border-gold/45 bg-gradient-to-br from-gold/[0.09] via-surface/70 to-bg/40 p-5 shadow-[0_0_60px_-24px_rgb(var(--gold)/0.55)] sm:p-8", tungBuoc && "p-3.5")}>
@@ -145,5 +146,8 @@ export function MoiLapLaSo({ moDun, hoSo, onXong }: { moDun: MoDun; hoSo: HoSo |
         </div>
       </div>
     </section>
+    {/* Điện thoại: đầu trang cất "Trả lời nhanh" để câu hỏi đầu nằm trong màn đầu → đặt lại ngay dưới form (trang trụ, người tìm Google vẫn cần đọc). */}
+    {tungBuoc && <TraLoiNhanhDau className="mt-5" />}
+    </>
   );
 }

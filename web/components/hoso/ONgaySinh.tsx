@@ -26,26 +26,26 @@ export function ChonLich({ lich, doi, chu = { duong: "Dương lịch", am: "Âm 
 }
 
 /** Ba ô gõ. `onDu` chạy khi ô cuối vừa gõ đủ hoặc bấm Enter; `onVao` khi con trỏ vào một ô. */
-export function BaONgay({ gia, doi, nhan = CHU, goiY = CHU, id, namTruoc, tuDien, dang, onVao, onDu, lopO, loi }: {
+export function BaONgay({ gia, doi, nhan = CHU, goiY = CHU, id, namTruoc, thuTu: thuTuRieng, tuDien, dang, onVao, onDu, lopO, loi }: {
   gia: Pick<NgayNhap, PhanNgay>; doi: (v: Pick<NgayNhap, PhanNgay>, phan: PhanNgay) => void;
-  /** Tên từng ô cho trình đọc màn hình. */ nhan?: ChuNgay; goiY?: ChuNgay; id?: string; /** Hàn, Hoa: năm trước. */ namTruoc?: boolean;
+  /** Tên từng ô cho trình đọc màn hình. */ nhan?: ChuNgay; goiY?: ChuNgay; id?: string; /** Hàn, Hoa: năm trước. */ namTruoc?: boolean; /** Thứ tự ô khác nữa (Mỹ: tháng trước). */ thuTu?: PhanNgay[];
   /** Ngày sinh của chính người dùng: cho trình duyệt điền sẵn (chỉ dương lịch). */ tuDien?: { ten: string; bat: boolean };
   /** Ô đang chọn ở bảng chạm bên dưới. */ dang?: PhanNgay; onVao?: (p: PhanNgay) => void; onDu?: () => void; lopO?: string; /** id câu báo lỗi. */ loi?: string;
 }) {
   const o = useRef<Partial<Record<PhanNgay, HTMLInputElement | null>>>({});
-  const thuTu = namTruoc ? [...PHAN].reverse() : PHAN;
+  const thuTu = thuTuRieng ?? (namTruoc ? [...PHAN].reverse() : PHAN);
   const go = (p: PhanNgay, tho: string) => {
-    const ca = tachNgay(tho);
-    if (ca) { doi(ca, "nam"); o.current.nam?.focus(); return; }
+    const ca = tachNgay(tho, thuTu[0] === "thang");
+    if (ca) { const c = thuTu[2]!; doi(ca, c); o.current[c]?.focus(); return; }
     const v = chiSo(tho, p === "nam" ? 4 : 2);
     doi({ ngay: gia.ngay, thang: gia.thang, nam: gia.nam, [p]: v }, p);
     const sau = thuTu[thuTu.indexOf(p) + 1];
     if (sau && v.length > gia[p].length && duO(p, v)) o.current[sau]?.focus();
   };
   return (
-    <div className={cn("grid gap-2", namTruoc ? "grid-cols-[1.35fr_1fr_1fr]" : "grid-cols-[1fr_1fr_1.35fr]")}>
+    <div className={cn("grid gap-2", thuTu[0] === "nam" ? "grid-cols-[1.35fr_1fr_1fr]" : "grid-cols-[1fr_1fr_1.35fr]")}>
       {thuTu.map((p) => (
-        <Input key={p} ref={(e) => { o.current[p] = e; }} id={id ? `${id}-${p}` : undefined} aria-label={nhan[p]} placeholder={goiY[p]} value={gia[p]} inputMode="numeric" enterKeyHint={p === "nam" ? "done" : "next"}
+        <Input key={p} ref={(e) => { o.current[p] = e; }} id={id ? `${id}-${p}` : undefined} aria-label={nhan[p]} placeholder={goiY[p]} value={gia[p]} inputMode="numeric" enterKeyHint={p === thuTu[2] ? "done" : "next"}
           {...(tuDien ? { name: `${tuDien.ten}-${p}`, autoComplete: tuDien.bat ? { ngay: "bday-day", thang: "bday-month", nam: "bday-year" }[p] : "off" } : { autoComplete: "off" })}
           aria-invalid={loi ? true : undefined} aria-describedby={loi}
           onFocus={(e) => { e.target.select(); onVao?.(p); }} onChange={(e) => go(p, e.target.value)}

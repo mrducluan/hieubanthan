@@ -57,20 +57,20 @@ export function CongCuBan({ cc, form, doiNgay, goc, nam }: P) {
     <section aria-label={cc.ten} data-testid="moi-ban" aria-busy={dang || undefined}
       className="relative overflow-hidden rounded-3xl border border-gold/45 bg-gradient-to-br from-gold/[0.09] via-surface/70 to-bg/40 p-5 shadow-[0_0_60px_-24px_rgb(var(--gold)/0.55)] sm:p-8">
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-gold/10 blur-3xl" aria-hidden />
-      <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10">
-        <div className="lg:col-start-1">
+      <div className="relative grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10">
+        <div className="nb-loi lg:col-start-1">
           <p className="eyebrow text-gold">{m.nhanTren}</p>
           <h2 className="mt-2 text-2xl leading-snug sm:text-3xl"><ChuNhan chu={m.tieuDe} /></h2>
           <p className="mt-2 max-w-xl leading-relaxed text-fg-muted">{m.cauPhu}</p>
         </div>
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
+          <div className="nb-khung rounded-2xl border border-line/70 bg-bg/70 p-4 shadow-card sm:p-5">
             {dang ? <p role="status" className="grid min-h-64 place-items-center text-fg-muted">{form.dangTinh}</p>
               : <FormBan chu={form} rieng={`${goc.goc}/privacy`} nut={cc.nut} khiGui={(v) => chay.current(v)} />}
             <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-fg-faint"><Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden />{m.tranAn}</p>
           </div>
         </div>
-        <div className="space-y-5 lg:col-start-1 lg:row-start-2">
+        <div className="nb-kem space-y-5 lg:col-start-1 lg:row-start-2">
           <div>
             <p className="text-sm font-semibold">{m.nhanTieuDe}</p>
             <ul className="mt-2 space-y-2">{m.nhan.map((t) => <li key={t} className="flex items-start gap-2 text-[0.95rem] text-fg-muted"><Check className="mt-1 size-4 shrink-0 text-gold" aria-hidden /><span><ChuNhan chu={t} lopNhan="text-fg" /></span></li>)}</ul>

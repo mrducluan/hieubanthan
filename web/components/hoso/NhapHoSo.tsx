@@ -66,14 +66,14 @@ interface KetQuaDoi {
 // quả", và KHÔNG gửi gì lên máy chủ (kể cả xem trước đổi lịch) cho tới khi người dùng bấm. Đã đồng ý → nút như cũ + dòng
 // "Bạn đã đồng ý · Thu hồi" (thu hồi = xoá đồng ý + hồ sơ trên máy). Không modal che trang, không ô tích sẵn.
 /**
- * NHAP-CHUNG — cửa vào DUY NHẤT của mọi mảng cho hồ sơ người dùng. Điện thoại, bản Việt, hồ sơ còn thiếu gì đó → nhập từng câu (NhapTungBuoc);
+ * NHAP-CHUNG — cửa vào DUY NHẤT của mọi mảng cho hồ sơ người dùng. Điện thoại, bản Việt hoặc Anh, hồ sơ còn thiếu gì đó → nhập từng câu (NhapTungBuoc);
  * máy tính, ngôn ngữ khác, hoặc đang sửa hồ sơ đã đủ → form một trang bên dưới. Hai cách dùng chung ô ngày sinh, ô nơi sinh, nút hoàn cảnh.
  */
 export function NhapHoSo(p: Props) {
-  const { ngonNgu, ban } = useNgonNgu();
+  const { ban } = useNgonNgu();
   const c = useChuChung();
   const [dien, setDien] = useState<Partial<HoSo> | undefined>(p.dien);
-  const [tungBuoc] = useState(() => !p.dien && ngonNgu === "vi" && !ban && nhomNhap() === "buoc" && conThieuCho(p.macDinh, p.can));
+  const [tungBuoc] = useState(() => !p.dien && !ban && nhomNhap() === "buoc" && conThieuCho(p.macDinh, p.can));
   if (tungBuoc && !dien)
     return <NhapTungBuoc macDinh={p.macDinh ?? null} can={p.can} moDun={p.moDun ?? "ho_so"} bienThe={p.bienThe} nutGui={p.nutGui ?? c("ho_so.nut_xem")} onXong={p.onXong} onFormDayDu={setDien} />;
   return <FormHoSo {...p} dien={dien} />;
@@ -95,8 +95,8 @@ function FormHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
   const [nam, setNam] = useState(macDinh ? String(nhapAm ? macDinh.am!.nam : macDinh.nam) : String(dien?.nam ?? ""));
   const [nhuan, setNhuan] = useState(Boolean(nhapAm && macDinh.am!.nhuan));
   const [lichAm, setLichAm] = useState<"viet" | "trung">(macDinh?.lich_am === "trung" ? "trung" : "viet");
-  const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac || dien?.ten_khac));
-  const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? dien?.ten_khac ?? "");
+  const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac));
+  const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? "");
   // "Không biết giờ": giờ lưu là giờ đại diện 12:00 — ô giờ để trống, người dùng nhập khi đã biết.
   const [gio, setGio] = useState((macDinh?.do_tin_gio ?? dien?.do_tin_gio) === "unknown" ? "" : macDinh?.gio ?? dien?.gio ?? "");
   const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? dien?.do_tin_gio ?? "exact");
@@ -313,7 +313,8 @@ function FormHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
         </button>
         {moThem && (
           <div className="grid gap-4 border-t border-line/70 p-4 sm:grid-cols-2">
-            {can !== "day_du" && can !== "gioi_tinh" && (
+            {/* Bản Việt: tên thường gọi chỉ phục vụ cách Chaldea, nay đã bỏ → không hỏi nữa; hồ sơ cũ có sẵn thì vẫn sửa / xoá được. Bản Anh: tên để chào. */}
+            {can !== "day_du" && can !== "gioi_tinh" && (en || macDinh?.ten_khac) && (
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="ten-khac">{c("ho_so.ten_khac")}</Label>
                 <Input id="ten-khac" value={tenKhac} maxLength={80} onChange={(e) => setTenKhac(e.target.value)}

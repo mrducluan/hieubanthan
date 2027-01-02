@@ -2,6 +2,7 @@
 // Lịch Quyết Định 12 Tháng cho Chủ DN / Quản lý — Bát Tự Lưu Nguyệt + Thần Số + Hoàng Lịch (Zero-PII).
 import { useEffect, useState } from "react";
 import { AlertTriangle, CalendarDays, CheckCircle2, Clock, Compass, Shield, Sparkles } from "lucide-react";
+import { laHoSo, ngayGui, ONguoi, thieuNguoi, useNguoiChinh } from "@/components/hoso/ONguoi";
 import { ghi } from "@/lib/do-luong";
 import { gioHienThi, useHoSo } from "@/lib/hoso";
 import { cn } from "@/lib/utils";
@@ -111,10 +112,7 @@ function formatNgayVN(iso: string): string {
 export function LichQuyetDinh12Thang() {
   const hoSo = useHoSo();
   const namSau = Math.min(2050, Math.max(2020, new Date().getFullYear() + 1));
-  const [ngay, setNgay] = useState("15");
-  const [thang, setThang] = useState("8");
-  const [nam, setNam] = useState("1986");
-  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
+  const [nguoi, setNguoi] = useNguoiChinh(hoSo);
   // "toi" = 12 tháng kể từ tháng này (engine tự chọn mốc); "nam_sau" = từ tháng 1 năm sau.
   const [khung, setKhung] = useState<"toi" | "nam_sau">("toi");
   const [capQL, setCapQL] = useState<CapQuanLy>("chu_dn");
@@ -124,35 +122,28 @@ export function LichQuyetDinh12Thang() {
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaLich12 | null>(null);
 
-  useEffect(() => {
-    if (!hoSo) return;
-    setNgay(String(hoSo.ngay));
-    setThang(String(hoSo.thang));
-    setNam(String(hoSo.nam));
-    if (hoSo.gioi_tinh === "nam" || hoSo.gioi_tinh === "nu") {
-      setGioiTinh(hoSo.gioi_tinh);
-    }
-  }, [hoSo]);
-
   // Giờ sinh chỉ lấy từ hồ sơ khi người dùng thật sự biết giờ (không gửi giờ đại diện 12:00 của "Không biết giờ").
   // Ngày sinh trong form phải trùng hồ sơ thì mới kèm giờ (người dùng gõ ngày khác = xem cho người khác).
   const gioHoSo = gioHienThi(hoSo);
-  const cungNguoi = !!hoSo && String(hoSo.ngay) === ngay && String(hoSo.thang) === thang && String(hoSo.nam) === nam;
-  const gio = cungNguoi && gioHoSo && /^([01]\d|2[0-3]):[0-5]\d$/.test(gioHoSo) ? gioHoSo : undefined;
+  const gio = laHoSo(nguoi, hoSo) && gioHoSo && /^([01]\d|2[0-3]):[0-5]\d$/.test(gioHoSo) ? gioHoSo : undefined;
 
   async function xemLich(e: React.FormEvent) {
     e.preventDefault();
+    const thieu = thieuNguoi(nguoi, "người điều hành");
+    if (thieu) return setLoi(thieu);
     setDangTinh(true);
     setLoi(null);
     try {
+      const d = await ngayGui(nguoi).catch((er) => { setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này."); return null; });
+      if (!d) return;
       const r = await fetch("/api/doanh-chu/lich-12-thang", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          ngay: Number(ngay),
-          thang: Number(thang),
-          nam: Number(nam),
-          gioi_tinh: gioiTinh,
+          ngay: d.ngay,
+          thang: d.thang,
+          nam: d.nam,
+          gioi_tinh: nguoi.gt,
           ...(gio ? { gio } : {}),
           ...(khung === "nam_sau" ? { nam_xem: namSau } : {}),
           cap_quan_ly: capQL,
@@ -192,36 +183,20 @@ export function LichQuyetDinh12Thang() {
         </p>
 
         <form onSubmit={(e) => void xemLich(e)} className="mt-5 space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="max-w-2xl">
+            <ONguoi id="l12" nhan="Ngày sinh người điều hành" v={nguoi} doi={setNguoi} hoSo={hoSo} />
+            <p className="mt-1.5 text-xs text-fg-muted">
+              {gio ? `Giờ sinh từ hồ sơ: ${gio} (đọc thêm Bát tự)` : "Chưa có giờ sinh trong hồ sơ: lịch chưa đọc lớp Bát tự"}
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-fg-muted" htmlFor="l12-ngay">Ngày sinh người điều hành</label>
-              <div className="grid grid-cols-3 gap-1.5">
-                <input id="l12-ngay" inputMode="numeric" value={ngay} onChange={(e) => setNgay(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                  placeholder="Ngày" className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-center text-sm text-fg" />
-                <input aria-label="Tháng sinh" inputMode="numeric" value={thang} onChange={(e) => setThang(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                  placeholder="Tháng" className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-center text-sm text-fg" />
-                <input aria-label="Năm sinh" inputMode="numeric" value={nam} onChange={(e) => setNam(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                  placeholder="Năm" className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-center text-sm text-fg" />
-              </div>
-              <p className="mt-1 text-[11px] text-fg-faint">
-                {gio ? `Giờ sinh từ hồ sơ: ${gio} (đọc thêm Bát tự)` : "Chưa có giờ sinh trong hồ sơ: lịch chưa đọc lớp Bát tự"}
-              </p>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-medium text-fg-muted" htmlFor="l12-gt">Giới tính &amp; Khoảng xem</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                <select id="l12-gt" value={gioiTinh} onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
-                  className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-sm text-fg">
-                  <option value="nam">Nam</option>
-                  <option value="nu">Nữ</option>
-                </select>
-                <select aria-label="Khoảng xem" value={khung} onChange={(e) => setKhung(e.target.value as "toi" | "nam_sau")}
-                  className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-sm text-fg">
-                  <option value="toi">12 tháng tới</option>
-                  <option value="nam_sau">Xem trước năm {namSau}</option>
-                </select>
-              </div>
+              <label className="mb-1 block text-xs font-medium text-fg-muted" htmlFor="l12-khung">Khoảng xem</label>
+              <select id="l12-khung" value={khung} onChange={(e) => setKhung(e.target.value as "toi" | "nam_sau")}
+                className="w-full rounded-lg border border-line bg-bg/70 px-3 py-2 text-sm text-fg">
+                <option value="toi">12 tháng tới</option>
+                <option value="nam_sau">Xem trước năm {namSau}</option>
+              </select>
             </div>
 
             <div>

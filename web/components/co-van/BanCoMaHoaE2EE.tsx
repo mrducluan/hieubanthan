@@ -4,6 +4,8 @@
 // ngày sinh / hướng được gửi lên máy chủ để tính (không lưu) — giao diện nói rõ điều này.
 import { useEffect, useState } from "react";
 import { Download, KeyRound, Lock, Plus, ShieldCheck, Trash2, Unlock } from "lucide-react";
+import { ChonGioiTinh } from "@/components/hoso/ChonGioiTinh";
+import { BaONgay } from "@/components/hoso/ONgaySinh";
 import {
   docGoiBanCoMay,
   giaiMaBanCo,
@@ -31,6 +33,21 @@ const BAN_CO_RONG_EN: DuLieuBanCoKinhDoanh = {
   doi_tac: [],
   mat_bang: [],
 };
+
+/** Ngày sinh (dương lịch) + giới tính của một đối tác: cùng ô với form lá số. Sổ không gửi gì lên mạng nên không nhận ngày âm (đổi lịch phải hỏi máy chủ). */
+function SinhDoiTac({ v, doi, en }: { v: DoiTacBanCo; doi: (v: DoiTacBanCo) => void; en: boolean }) {
+  const [o, setO] = useState({ ngay: String(v.ngay || ""), thang: String(v.thang || ""), nam: String(v.nam || "") });
+  return (
+    <div className="col-span-2 grid gap-3 sm:grid-cols-2">
+      <div className="space-y-2">
+        <p className="text-sm text-fg-muted">{en ? "Birth date (Gregorian)" : "Ngày sinh (Dương lịch)"}</p>
+        <BaONgay gia={o} doi={(n) => { setO(n); doi({ ...v, ngay: Number(n.ngay), thang: Number(n.thang), nam: Number(n.nam) }); }}
+          nhan={en ? { ngay: "Birth day", thang: "Birth month", nam: "Birth year" } : { ngay: "Ngày sinh", thang: "Tháng sinh", nam: "Năm sinh" }} {...(en ? { goiY: { ngay: "Day", thang: "Month", nam: "Year" } } : {})} />
+      </div>
+      <ChonGioiTinh gia={v.gioi_tinh} doi={(gt) => doi({ ...v, gioi_tinh: gt })} lopNhan="text-sm text-fg-muted" {...(en ? { nhan: "Sex", chu: { nu: "Female", nam: "Male" } } : {})} />
+    </div>
+  );
+}
 
 export function BanCoMaHoaE2EE({
   onChuyenSangGopVon,
@@ -200,7 +217,7 @@ export function BanCoMaHoaE2EE({
                 type="button"
                 onClick={() => setBanCo({
                   ...banCo,
-                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: "", vai_tro_du_kien: "", ngay: 0, thang: 0, nam: 0, gioi_tinh: "nam", }],
+                  doi_tac: [...banCo.doi_tac, { id: `dt-${Date.now()}`, ten: "", vai_tro_du_kien: "", ngay: 0, thang: 0, nam: 0, gioi_tinh: "" }],
                 })}
                 className="inline-flex items-center gap-1 text-xs text-gold hover:underline"
               >
@@ -208,7 +225,7 @@ export function BanCoMaHoaE2EE({
               </button>
             </div>
             {banCo.doi_tac.map((dtItem, idx) => (
-              <div key={dtItem.id} className="grid grid-cols-2 gap-2 rounded-xl border border-line/60 bg-bg/60 p-2.5 text-xs sm:grid-cols-6">
+              <div key={dtItem.id} className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border border-line/60 bg-bg/60 p-3">
                 <input
                   type="text"
                   value={dtItem.ten}
@@ -219,52 +236,17 @@ export function BanCoMaHoaE2EE({
                     m[idx] = { ...dtItem, ten: e.target.value };
                     setBanCo({ ...banCo, doi_tac: m });
                   }}
-                  className="col-span-2 rounded border border-line bg-bg px-2 py-1 text-fg"
-                />
-                <input
-                  type="number"
-                  value={dtItem.ngay || ""}
-                  placeholder={en ? "Day" : "Ngày"}
-                  aria-label={en ? "Birth day" : "Ngày sinh"}
-                  onChange={(e) => {
-                    const m = [...banCo.doi_tac];
-                    m[idx] = { ...dtItem, ngay: Number(e.target.value) };
-                    setBanCo({ ...banCo, doi_tac: m });
-                  }}
-                  className="rounded border border-line bg-bg px-2 py-1 text-fg"
-                />
-                <input
-                  type="number"
-                  value={dtItem.thang || ""}
-                  placeholder={en ? "Month" : "Tháng"}
-                  aria-label={en ? "Birth month" : "Tháng sinh"}
-                  onChange={(e) => {
-                    const m = [...banCo.doi_tac];
-                    m[idx] = { ...dtItem, thang: Number(e.target.value) };
-                    setBanCo({ ...banCo, doi_tac: m });
-                  }}
-                  className="rounded border border-line bg-bg px-2 py-1 text-fg"
-                />
-                <input
-                  type="number"
-                  value={dtItem.nam || ""}
-                  placeholder={en ? "Year" : "Năm"}
-                  aria-label={en ? "Birth year" : "Năm sinh"}
-                  onChange={(e) => {
-                    const m = [...banCo.doi_tac];
-                    m[idx] = { ...dtItem, nam: Number(e.target.value) };
-                    setBanCo({ ...banCo, doi_tac: m });
-                  }}
-                  className="rounded border border-line bg-bg px-2 py-1 text-fg"
+                  className="h-11 min-w-0 rounded-xl border border-line bg-bg px-3 text-sm text-fg"
                 />
                 <button
                   type="button"
                   onClick={() => setBanCo({ ...banCo, doi_tac: banCo.doi_tac.filter((x) => x.id !== dtItem.id) })}
                   aria-label={en ? "Remove partner" : "Xoá đối tác"}
-                  className="justify-self-end text-fg-faint hover:text-cinnabar"
+                  className="grid size-11 place-items-center justify-self-end text-fg-faint hover:text-cinnabar"
                 >
                   <Trash2 className="size-4" />
                 </button>
+                <SinhDoiTac v={dtItem} en={en} doi={(d) => setBanCo({ ...banCo, doi_tac: banCo.doi_tac.map((x) => (x.id === d.id ? d : x)) })} />
               </div>
             ))}
             {banCo.doi_tac.length === 0 && (
