@@ -15,8 +15,8 @@ import { apDungSeo, layNoiDungTrang } from "@/lib/noi-dung-trang";
 import { anhDoHinh, danhMucDoHinh, DUONG_DO_HINH } from "@/lib/do-hinh";
 
 const MAC = {
-  tieuDe: "Đồ hình nhân tướng sách xưa có chú giải tiếng Việt",
-  moTa: "Bản khắc gỗ Thần Tướng Toàn Biên: 12 cung, 13 bộ vị, lưu niên 1–100 tuổi, nốt ruồi nam nữ, tam đình lục phủ — chạm vào chữ khắc để đọc nghĩa tiếng Việt.",
+  tieuDe: "Đồ hình tướng mặt: 12 cung, bộ vị, nốt ruồi",
+  moTa: "12 cung trên khuôn mặt, 13 bộ vị, vị trí nốt ruồi nam nữ trên bản khắc cổ. Chạm vào từng điểm để đọc nghĩa tiếng Việt.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {

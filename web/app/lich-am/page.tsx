@@ -23,8 +23,8 @@ import { CON_GIAP_EN } from "@/lib/chu/lich";
 import { dinhNgay } from "@/lib/dinh-dang";
 
 const DUONG = "/lich-am";
-const MAC = { tieuDe: "Lịch âm các năm: Tết, tháng nhuận, mùng 1 và rằm",
-  moTa: "Lịch âm Việt Nam từng năm: ngày Tết, năm có tháng nhuận không, mùng 1 và rằm từng tháng ứng với dương lịch, tháng đủ hay thiếu. Kèm công cụ đổi ngày âm dương." };
+const MAC = { tieuDe: "Lịch âm hôm nay: xem lịch âm dương, mùng 1, rằm",
+  moTa: "Xem lịch âm hôm nay và lịch âm dương từng tháng, từng năm: mùng 1, rằm, ngày Tết, tháng nhuận, ngày lễ theo âm lịch Việt Nam." };
 
 const DUONG_EN = "/en/lunar-calendar";
 
@@ -39,7 +39,7 @@ export default async function Page() {
   if ((await chuLichMayChu()).en) return <TrangEn />;
   const [namAm, nd] = await Promise.all([namAmHienTai(), layNoiDungTrang(DUONG)]);
   const ds = Array.from({ length: 6 }, (_, i) => namAm - 2 + i);
-  const h1 = nd.dau.h1 ?? "Lịch âm các năm: Tết ngày nào, năm nào nhuận?";
+  const h1 = nd.dau.h1 ?? "Lịch âm hôm nay và lịch âm dương từng năm";
   // SEO-O: bảng Tết 15 năm (engine tính) + trả lời nhanh + hỏi đáp — trước trang chỉ có 6 ô năm (~190 chữ).
   const [bang, lich] = await Promise.all([cacNamLich(namAm - 2, namAm + 12), lichNgayCongKhai(namAm)]);
   const toi = bang?.find((x) => x.nam === namAm + 1);

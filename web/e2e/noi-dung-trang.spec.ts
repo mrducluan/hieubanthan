@@ -106,11 +106,14 @@ test("sổ trang: không sót URL tĩnh của sitemap + mọi chủ đề; khôn
 
 // Sổ trang CHÉP chữ của hằng ND trong page.tsx (pha ND-0 không sửa page.tsx) → kiểm bằng HTML thật để không lệch.
 const giaiMa = (s: string) => s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** SEO-TP: `{nam}` trong chữ SEO của sổ trang = năm web điền lúc dựng trang. */
+const khuonNam = (s: string) => new RegExp(s.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replaceAll("{nam}", "20\\d{2}"));
 for (const m of SO_TRANG.filter((t) => t.nhom === "cong_cu" && t.mac_dinh.doan)) {
   test(`sổ trang trùng chữ đang hiện ở ${m.duong}`, async ({ request }) => {
     const html = giaiMa(await (await request.get(m.duong)).text());
-    expect(giaiMa(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "")).toContain(m.mac_dinh.tieu_de_seo!);
-    for (const s of [m.mac_dinh.mo_ta_seo!, ...m.mac_dinh.doan!, ...m.mac_dinh.hoi_dap!.flatMap((h) => [h.hoi, h.dap]),
+    expect(giaiMa(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "")).toMatch(khuonNam(m.mac_dinh.tieu_de_seo!));
+    expect(html, m.mac_dinh.mo_ta_seo!).toMatch(khuonNam(m.mac_dinh.mo_ta_seo!));
+    for (const s of [ ...m.mac_dinh.doan!, ...m.mac_dinh.hoi_dap!.flatMap((h) => [h.hoi, h.dap]),
       ...m.mac_dinh.lien_ket!.map((l) => l.ten)]) expect(html, s).toContain(s);
   });
 }
@@ -138,7 +141,7 @@ test("ND-2: CMS trống → metadata y nguyên bản code; ô SEO CMS phủ tiê
   expect(apDungSeo(goc, rong)).toBe(goc);                                   // cùng đối tượng → HTML không đổi
   const co = gopNoiDung("/tu-vi", md.mac_dinh, { tieu_de_seo: "Lá số Tử vi mới", mo_ta_seo: "Mô tả mới" }, null);
   const m = apDungSeo(goc, co);
-  expect(m.title).toBe("Lá số Tử vi mới");
+  expect(m.title).toEqual({ absolute: "Lá số Tử vi mới · Hieuban" });      // SEO-TP: trang trụ mang hậu tố ngắn
   expect(m.description).toBe("Mô tả mới");
   expect(m.alternates).toEqual(goc.alternates);
   // SEO-K: ảnh /og vẽ lại theo tiêu đề mới, giữ hình theo mảng (mang=…).

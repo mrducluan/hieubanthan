@@ -17,36 +17,59 @@ export type LoaiTrang = "so" | "que" | "sao" | "cung" | "thap_than" | "nhat_chu"
 
 /** `h1`: SEO-P — tiêu đề trang + H1 theo đúng câu người ta tìm (Search Console: "thập thần trong bát tự", "tứ hoá ở 12 cung"…);
  *  `ten` ngắn giữ cho breadcrumb, menu, thẻ. Không có `h1` → dùng `ten`. */
-type ChuDe = { loai: LoaiTrang; ten: string; mo_ta: string; mang: string; h1?: string };
+/** SEO-TP: `seo` = chữ cho kết quả tìm kiếm (<title>, mô tả) khi khác H1 / lời dẫn; `{nam}` = năm người ta đang tìm (`namTimKiem`). */
+type ChuDe = { loai: LoaiTrang; ten: string; mo_ta: string; mang: string; h1?: string; seo?: { tieu_de: string; mo_ta: string } };
 /** Khoá = mã chủ đề (giữ nguyên làm mã nội bộ: CMS, hình, llms); `duong` = URL cụm theo silo mảng (lib/chuyen-huong.json). */
 const CHU_DE_GOC: Record<string, ChuDe> = {
-  "than-so": { loai: "so", ten: "Ý nghĩa các con số", mang: "/than-so",
-    mo_ta: "12 con số của thần số học Pythagoras (1–9 và số cái 11, 22, 33): từ khoá, mặt tối, năm cá nhân, đỉnh cao, thử thách." },
+  "than-so": { loai: "so", ten: "Ý nghĩa các con số", h1: "Ý nghĩa các con số trong thần số học", mang: "/than-so",
+    mo_ta: "12 con số của thần số học Pythagoras (1–9 và số cái 11, 22, 33): từ khoá, mặt tối, năm cá nhân, đỉnh cao, thử thách.",
+    seo: { tieu_de: "Ý nghĩa các con số chủ đạo trong thần số học",
+      mo_ta: "Ý nghĩa số chủ đạo 1 đến 9 và 11, 22, 33 trong thần số học: tính cách, điểm mạnh, mặt tối, đỉnh cao và thử thách của từng con số." } },
   // SEO-G: cụm thần số theo câu người Việt hay tìm
   "hop-so": { loai: "cap_so", ten: "Số chủ đạo nào hợp nhau", h1: "Số chủ đạo nào hợp nhau? 45 cặp số thần số học", mang: "/hop-doi",
-    mo_ta: "45 cặp số chủ đạo 1–9: hai người dễ hoà ở đâu, dễ va ở đâu, cùng làm gì để êm. Không chấm điểm hợp – khắc." },
+    mo_ta: "45 cặp số chủ đạo 1–9: hai người dễ hoà ở đâu, dễ va ở đâu, cùng làm gì để êm. Không chấm điểm hợp – khắc.",
+    seo: { tieu_de: "Số chủ đạo nào hợp nhau? 45 cặp số thần số học",
+      mo_ta: "Số chủ đạo nào hợp nhau trong tình yêu, bạn bè, công việc? Xem 45 cặp số từ 1 đến 9: dễ hoà ở đâu, dễ va ở đâu, cùng làm gì cho êm." } },
   "nghe-nghiep": { loai: "nghe", ten: "Số chủ đạo hợp nghề gì", mang: "/than-so",
-    mo_ta: "12 số chủ đạo và sự nghiệp: nghề thường hợp, thế mạnh, môi trường, cái bẫy nghề nghiệp và chuyện tiền bạc." },
+    mo_ta: "12 số chủ đạo và sự nghiệp: nghề thường hợp, thế mạnh, môi trường, cái bẫy nghề nghiệp và chuyện tiền bạc.",
+    seo: { tieu_de: "Số chủ đạo hợp nghề gì? Nghề nghiệp của 12 con số",
+      mo_ta: "Số chủ đạo của bạn hợp nghề gì? Nghề phù hợp, thế mạnh, môi trường làm việc và chuyện tiền bạc của số 1 đến 9, 11, 22, 33." } },
   "tinh-yeu": { loai: "tinh_yeu", ten: "Số chủ đạo trong tình yêu", mang: "/hop-doi",
-    mo_ta: "12 số chủ đạo trong tình yêu: cách yêu, cần được gì, điểm mù, hợp kiểu người nào, dấu hiệu lệch nhịp." },
-  "nam-ca-nhan": { loai: "nam_ca_nhan", ten: "Năm cá nhân 1–9", mang: "/than-so",
-    mo_ta: "Năm cá nhân số 1 đến 9: chủ đề của năm, nên làm, nên tránh, chuyện hay gặp và cách tự tính năm cá nhân." },
-  "no-nghiep": { loai: "no_nghiep", ten: "Nợ nghiệp 13, 14, 16, 19", mang: "/than-so",
-    mo_ta: "Bốn số nợ nghiệp trong thần số học: ý nghĩa, khi nào được xem là có, và cách hiểu như bài học cần luyện." },
+    mo_ta: "12 số chủ đạo trong tình yêu: cách yêu, cần được gì, điểm mù, hợp kiểu người nào, dấu hiệu lệch nhịp.",
+    seo: { tieu_de: "Số chủ đạo trong tình yêu: 12 con số yêu thế nào?",
+      mo_ta: "Số chủ đạo trong tình yêu: mỗi con số yêu thế nào, cần gì ở người kia, hợp kiểu người nào, dễ lệch nhịp ở đâu. Đủ số 1–9, 11, 22, 33." } },
+  "nam-ca-nhan": { loai: "nam_ca_nhan", ten: "Năm cá nhân 1–9", h1: "Năm cá nhân số 1 đến 9: cách tính và ý nghĩa", mang: "/than-so",
+    mo_ta: "Năm cá nhân số 1 đến 9: chủ đề của năm, nên làm, nên tránh, chuyện hay gặp và cách tự tính năm cá nhân.",
+    seo: { tieu_de: "Năm cá nhân {nam}: cách tính, ý nghĩa số 1 đến 9",
+      mo_ta: "Cách tính năm cá nhân {nam} theo ngày sinh và ý nghĩa năm cá nhân số 1 đến 9: nên làm gì, nên tránh gì, chuyện hay gặp trong năm." } },
+  "no-nghiep": { loai: "no_nghiep", ten: "Nợ nghiệp 13, 14, 16, 19", h1: "Nợ nghiệp trong thần số học: 13, 14, 16, 19", mang: "/than-so",
+    mo_ta: "Bốn số nợ nghiệp trong thần số học: ý nghĩa, khi nào được xem là có, và cách hiểu như bài học cần luyện.",
+    seo: { tieu_de: "Nợ nghiệp thần số học: 13/4, 14/5, 16/7, 19/1",
+      mo_ta: "Nợ nghiệp 13/4, 14/5, 16/7, 19/1 trong thần số học là gì, khi nào được xem là có, và cách hiểu như bài học cần luyện." } },
   "so-kep": { loai: "so_kep", ten: "Số kép Chaldea 10–52", mang: "/than-so",
-    mo_ta: "43 số kép trong thần số học phái Chaldea: hình ảnh biểu tượng, xu hướng, mặt tối, rút gọn về số gốc nào." },
+    mo_ta: "43 số kép trong thần số học phái Chaldea: hình ảnh biểu tượng, xu hướng, mặt tối, rút gọn về số gốc nào.",
+    seo: { tieu_de: "Ý nghĩa số kép 10–52 trong thần số học Chaldea",
+      mo_ta: "Ý nghĩa 43 số kép từ 10 đến 52 trong thần số học Chaldea: hình ảnh biểu tượng, xu hướng, mặt tối và số gốc của từng số." } },
   "kinh-dich": { loai: "que", ten: "64 quẻ Kinh Dịch", h1: "64 quẻ Kinh Dịch: ý nghĩa từng quẻ", mang: "/kinh-dich",
-    mo_ta: "Ý nghĩa 64 quẻ Kinh Dịch theo Nghĩa Lý: lời khuyên, mặt tối, theo từng lĩnh vực, trích Chu Dịch." },
+    mo_ta: "Ý nghĩa 64 quẻ Kinh Dịch theo Nghĩa Lý: lời khuyên, mặt tối, theo từng lĩnh vực, trích Chu Dịch.",
+    seo: { tieu_de: "64 quẻ Kinh Dịch: ý nghĩa, luận giải từng quẻ",
+      mo_ta: "Ý nghĩa 64 quẻ Kinh Dịch, luận giải từng quẻ theo công việc, tình cảm, tiền bạc, kèm lời quẻ và lời hào trong Chu Dịch." } },
   "tu-vi": { loai: "sao", ten: "14 chính tinh Tử vi", h1: "14 chính tinh Tử vi: ý nghĩa từng sao", mang: "/tu-vi",
-    mo_ta: "14 chính tinh trong Tử vi Đẩu Số: ngũ hành, tính chất, điểm mạnh, mặt tối, ý nghĩa ở 12 cung." },
+    mo_ta: "14 chính tinh trong Tử vi Đẩu Số: ngũ hành, tính chất, điểm mạnh, mặt tối, ý nghĩa ở 12 cung.",
+    seo: { tieu_de: "14 chính tinh trong Tử vi: ý nghĩa từng sao",
+      mo_ta: "14 chính tinh trong Tử vi là những sao nào? Ý nghĩa, ngũ hành, điểm mạnh, mặt tối của từng sao và khi sao đứng ở 12 cung." } },
   "cung-tu-vi": { loai: "cung", ten: "12 cung Tử vi", h1: "12 cung Tử vi: mỗi cung nói về điều gì", mang: "/tu-vi",
-    mo_ta: "12 cung trong lá số Tử vi: mỗi cung nói về điều gì, không trả lời được gì, 14 chính tinh và tứ hoá ở từng cung." },
+    mo_ta: "12 cung trong lá số Tử vi: mỗi cung nói về điều gì, không trả lời được gì, 14 chính tinh và tứ hoá ở từng cung.",
+    seo: { tieu_de: "12 cung trong lá số Tử vi: ý nghĩa từng cung",
+      mo_ta: "Ý nghĩa 12 cung trong lá số Tử vi: Mệnh, Phu Thê, Tài Bạch, Quan Lộc… mỗi cung nói về điều gì, có sao nào thì đọc ra sao." } },
   // SEO-H: "sao X ở cung Y" — 14 chính tinh × 12 cung
   "sao-cung": { loai: "sao_cung", ten: "Chính tinh ở từng cung Tử vi", h1: "Chính tinh ở 12 cung Tử vi: ý nghĩa 168 vị trí", mang: "/tu-vi",
     mo_ta: "168 trường hợp 14 chính tinh đứng ở 12 cung: ý nghĩa, sáng hay hãm theo từng chi, sao đồng cung, xung chiếu, tam hợp và tứ hoá." },
   // SEO-I: "Hoá X ở cung Y" — 4 tứ hoá × 12 cung
   "tu-hoa": { loai: "hoa_cung", ten: "Tứ hoá ở 12 cung Tử vi", h1: "Tứ hoá ở 12 cung Tử vi: Hoá Lộc, Quyền, Khoa, Kỵ", mang: "/tu-vi",
-    mo_ta: "48 trường hợp Hoá Lộc, Quyền, Khoa, Kỵ rơi vào 12 cung: ý nghĩa, năm sinh nào có, sao nào mang hoá, tam phương tứ chính." },
+    mo_ta: "48 trường hợp Hoá Lộc, Quyền, Khoa, Kỵ rơi vào 12 cung: ý nghĩa, năm sinh nào có, sao nào mang hoá, tam phương tứ chính.",
+    seo: { tieu_de: "Tứ hoá trong Tử vi: Hoá Lộc, Quyền, Khoa, Kỵ",
+      mo_ta: "Tứ hoá trong Tử vi: ý nghĩa Hoá Lộc, Hoá Quyền, Hoá Khoa, Hoá Kỵ ở từng cung trong 12 cung và năm sinh nào mang hoá nào." } },
   // SEO-J: "sinh năm X mệnh gì" — 1950–2027
   "menh-tuoi": { loai: "menh_nam", ten: "Sinh năm nào mệnh gì", h1: "Sinh năm nào mệnh gì? Bảng tra mệnh 1950–2027", mang: "/bat-tu",
     mo_ta: "Tra mệnh theo năm sinh 1950–2027: tuổi can chi, mệnh nạp âm và ý nghĩa, màu hợp theo ngũ hành, tuổi hợp – xung, cung phi nam nữ, mốc Tết và Lập xuân." },
@@ -56,19 +79,29 @@ const CHU_DE_GOC: Record<string, ChuDe> = {
     mo_ta: "10 nhật chủ (can ngày sinh) trong Bát tự: hình tượng, tính chất, điểm mạnh, mặt tối và ảnh hưởng của mùa sinh." },
   // Y5: dấu hiệu nhà ở — một trang cho mỗi dấu hiệu của form Khảo sát nhà (engine kb/trang_phongthuy.py)
   "dau-hieu": { loai: "dau_hieu", ten: "Dấu hiệu nhà ở", h1: "Dấu hiệu nhà ở trong phong thuỷ: 23 điều nên biết", mang: "/phong-thuy",
-    mo_ta: "23 dấu hiệu nhà ở hay gặp (gương đối giường, xà ngang, nhà vệ sinh giữa nhà…): sách xưa nói gì, nhìn theo đời sống hiện đại, việc nên làm từ 0 đồng." },
+    mo_ta: "23 dấu hiệu nhà ở hay gặp (gương đối giường, xà ngang, nhà vệ sinh giữa nhà…): sách xưa nói gì, nhìn theo đời sống hiện đại, việc nên làm từ 0 đồng.",
+    seo: { tieu_de: "Dấu hiệu nhà có phong thuỷ xấu: 23 điều nên xem",
+      mo_ta: "23 dấu hiệu phong thuỷ hay gặp trong nhà: gương đối giường, xà ngang, nhà vệ sinh giữa nhà… nên hiểu thế nào và cách xử lý từ 0 đồng." } },
   // TV-CTP: cổ thư Tử vi — nguyên văn chữ Hán, phiên âm, nghĩa đời thường (engine kb/trang_co_thu.py)
   // NT-1: bộ vị gương mặt — một trang cho mỗi vùng của khảo sát tự quan sát (engine kb/trang_nhan_tuong.py)
-  "bo-vi": { loai: "bo_vi", ten: "Bộ vị gương mặt", mang: "/nhan-tuong",
-    mo_ta: "25 vùng trên gương mặt theo tướng pháp xưa (Ấn Đường, Sơn Căn, Pháp Lệnh, Địa Các…): nói về gì, các nét hay gặp, tuổi lưu niên, cách tự quan sát trong gương." },
+  "bo-vi": { loai: "bo_vi", ten: "Bộ vị gương mặt", h1: "Bộ vị trên khuôn mặt", mang: "/nhan-tuong",
+    mo_ta: "25 vùng trên gương mặt theo tướng pháp xưa (Ấn Đường, Sơn Căn, Pháp Lệnh, Địa Các…): nói về gì, các nét hay gặp, tuổi lưu niên, cách tự quan sát trong gương.",
+    seo: { tieu_de: "Các bộ vị trên khuôn mặt: ý nghĩa 25 vùng",
+      mo_ta: "Các bộ vị trên khuôn mặt trong nhân tướng học: Ấn Đường, Sơn Căn, Pháp Lệnh, Địa Các… nằm ở đâu, nói về điều gì, ứng với tuổi nào." } },
   // TR-1: 78 lá bài Tarot — một trang mỗi lá (engine kb/trang_tarot.py)
   "la-bai": { loai: "la_bai", ten: "Ý nghĩa 78 lá bài Tarot", mang: "/tarot",
-    mo_ta: "78 lá Tarot: 22 ẩn chính và 56 ẩn phụ (Gậy, Cốc, Kiếm, Tiền) — ý nghĩa xuôi, ngược, theo tình cảm, công việc, tiền bạc; bốn trường phái Waite, Golden Dawn, Marseille, B.O.T.A.; decan và nhịp thời gian." },
+    mo_ta: "78 lá Tarot: 22 ẩn chính và 56 ẩn phụ (Gậy, Cốc, Kiếm, Tiền) — ý nghĩa xuôi, ngược, theo tình cảm, công việc, tiền bạc; bốn trường phái Waite, Golden Dawn, Marseille, B.O.T.A.; decan và nhịp thời gian.",
+    seo: { tieu_de: "Ý nghĩa 78 lá bài Tarot: xuôi, ngược, tình yêu",
+      mo_ta: "Ý nghĩa 78 lá bài Tarot xuôi và ngược trong tình yêu, công việc, tiền bạc: 22 lá Ẩn Chính và 56 lá Ẩn Phụ Gậy, Cốc, Kiếm, Tiền." } },
   // CHT-1: 12 cung hoàng đạo — một trang mỗi cung, giờ Mặt Trời vào cung từng năm do engine tính (kb/trang_chiem_tinh.py)
   "cung-hoang-dao": { loai: "cung_hd", ten: "12 cung hoàng đạo", h1: "12 cung hoàng đạo: sinh ngày nào thuộc cung gì?", mang: "/chiem-tinh",
-    mo_ta: "12 cung hoàng đạo theo ngày sinh: ngày bắt đầu và kết thúc từng cung, giờ Mặt Trời đổi cung mỗi năm, sinh ngày giáp ranh là cung gì; tính cách, tình yêu, công việc của từng cung." },
+    mo_ta: "12 cung hoàng đạo theo ngày sinh: ngày bắt đầu và kết thúc từng cung, giờ Mặt Trời đổi cung mỗi năm, sinh ngày giáp ranh là cung gì; tính cách, tình yêu, công việc của từng cung.",
+    seo: { tieu_de: "12 cung hoàng đạo: sinh ngày nào thuộc cung gì?",
+      mo_ta: "Tra cung hoàng đạo theo ngày sinh: bảng ngày của 12 cung, sinh ngày giáp ranh là cung gì, tính cách, tình yêu, công việc từng cung." } },
   "co-thu": { loai: "co_thu", ten: "Cổ thư Tử vi", mang: "/tu-vi",
-    mo_ta: "Phú Tử vi trong Tử Vi Đẩu Số Toàn Thư đọc từng câu: nguyên văn chữ Hán, phiên âm Hán Việt, nghĩa đời thường và câu nào ứng với lá số khi nào." },
+    mo_ta: "Phú Tử vi trong Tử Vi Đẩu Số Toàn Thư đọc từng câu: nguyên văn chữ Hán, phiên âm Hán Việt, nghĩa đời thường và câu nào ứng với lá số khi nào.",
+    seo: { tieu_de: "Cổ thư Tử vi: phú Tử vi giải nghĩa từng câu",
+      mo_ta: "Phú Tử vi trong Tử Vi Đẩu Số Toàn Thư đọc từng câu: chữ Hán, phiên âm Hán Việt, nghĩa dễ hiểu và câu nào ứng với lá số nào." } },
 };
 // QH-URL (phương án B): cụm kiến thức nằm dưới trang công cụ của mảng — /{mảng}/{cụm}/{trang}. URL cũ /kien-thuc/{khoá}/…
 // chuyển 308 (next.config.mjs đọc cùng lib/chuyen-huong.json).

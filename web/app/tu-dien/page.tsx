@@ -1,5 +1,6 @@
 // GN — Từ điển thuật ngữ dễ hiểu (trang công khai, SEO): giải nghĩa đời thường cho mọi thuật ngữ 5 mảng.
 // Nội dung từ KB của engine (nháp AI, luôn gắn nhãn); render phía server để máy tìm kiếm và AI đọc được.
+import { tieuDeSeo } from "@/lib/tieu-de-seo";
 import Link from "@/components/khung/Lien";
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
@@ -31,8 +32,8 @@ const TEN_MANG_EN: Record<string, string> = {
 };
 
 const META: Metadata = {
-  title: "Từ điển thuật ngữ Tử vi, Bát tự, Kinh Dịch, Phong thuỷ",
-  description: "Hơn 200 thuật ngữ huyền học giải nghĩa bằng ngôn ngữ đời thường: cung Mệnh, Hoá Kỵ, nhật chủ, dụng thần, hào động, quẻ biến, sơn tinh, hướng tinh, số đường đời…",
+  title: tieuDeSeo("Từ điển thuật ngữ Tử vi, Bát tự, phong thuỷ", "/tu-dien"),
+  description: "Giải nghĩa hơn 200 thuật ngữ huyền học bằng lời dễ hiểu: cung Mệnh, Hoá Kỵ, nhật chủ, dụng thần, hào động, quẻ biến, số đường đời.",
   alternates: { canonical: "/tu-dien", types: { "text/markdown": "/tu-dien.md" } },
 };
 

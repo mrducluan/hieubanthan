@@ -4,7 +4,7 @@
 export const CHU_DOANH_CHU = {
   meta: {
     tieu_de: "Quản lý nhân sự theo ngũ hành: bản đồ đội ngũ",
-    mo_ta: "Bản đồ quản lý nhân sự cho chủ doanh nghiệp, trưởng nhóm: 5 hành của cả đội, cách phối hợp với từng người, tình huống hay gặp và kế hoạch 30 ngày. Xem mẫu miễn phí.",
+    mo_ta: "Bản đồ quản lý nhân sự cho chủ doanh nghiệp, trưởng nhóm: 5 hành của cả đội, cách phối hợp từng người, tình huống hay gặp, kế hoạch 30 ngày.",
     moi_tieu_de: "Xác nhận tham gia bản đồ đội ngũ — Hiểu Bản Thân",
     moi_mo_ta: "Tự nguyện xác nhận tham gia xem phong cách phối hợp đội ngũ. Ngày sinh của bạn được mã hóa riêng, không lưu trên máy chủ.",
   },

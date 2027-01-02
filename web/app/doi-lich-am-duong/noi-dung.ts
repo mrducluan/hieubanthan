@@ -4,7 +4,7 @@ import type { NoiDungCongCu } from "@/components/seo/GioiThieuCongCu";
 export const ND_DOI_LICH: NoiDungCongCu = {
   duong: "/doi-lich-am-duong",
   ten: "Đổi lịch âm dương",
-  moTa: "Đổi ngày dương lịch sang âm lịch và ngược lại theo âm lịch Việt Nam (giờ Hà Nội), kèm can chi ngày, tháng, năm, tháng nhuận và chỗ lệch với lịch Trung Quốc.",
+  moTa: "Đổi ngày âm sang dương, dương sang âm theo lịch Việt Nam, kèm can chi và tháng nhuận. Dùng cho ngày sinh, ngày giỗ, ngày cưới.",
   doan: [
     "Âm lịch Việt Nam tính theo giờ Hà Nội (UTC+7) theo phép tính thiên văn: mùng 1 là ngày có điểm sóc (trăng non), tháng nhuận là tháng đầu tiên trong năm không chứa trung khí.",
     "Lịch Trung Quốc tính theo giờ Bắc Kinh (UTC+8), nên có năm Tết hai nước lệch nhau một ngày hoặc cả tháng (như năm 1985). Công cụ ghi rõ khi hai lịch khác nhau.",

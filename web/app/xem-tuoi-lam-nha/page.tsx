@@ -19,7 +19,7 @@ import { chuNamTuoi, lienNN } from "@/lib/chu/nam-tuoi";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/vietnamese-customs/house-building-age là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_LAM_NHA.duong);
-  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem tuổi làm nhà, cưới hỏi: Kim lâu, Hoang ốc, Tam tai", moTa: ND_LAM_NHA.moTa, duong: ND_LAM_NHA.duong }), await layNoiDungTrang(ND_LAM_NHA.duong)), ND_LAM_NHA.duong);
+  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem tuổi làm nhà, cưới hỏi: Kim lâu, Tam tai", moTa: ND_LAM_NHA.moTa, duong: ND_LAM_NHA.duong }), await layNoiDungTrang(ND_LAM_NHA.duong)), ND_LAM_NHA.duong);
 }
 
 export default async function Page() {

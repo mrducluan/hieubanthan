@@ -18,10 +18,11 @@ import { ThoiGianToi } from "./ThoiGianToi";
 
 type P = { searchParams: Promise<{ nam?: string; kw?: string }> };
 
+/** SEO-TP: tiêu đề + mô tả có `{nam}` ở sổ trang — `layNoiDungTrang` điền năm, `apDungSeo` đặt lên metadata nền dưới đây. */
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/year-ahead là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_THOI_GIAN_TOI.duong);
-  return apDungSeo(kemHreflang(metaTrang({ tieuDe: "3 tháng tới, 12 tháng tới và năm tới của bạn", moTa: ND_THOI_GIAN_TOI.moTa,
+  return apDungSeo(kemHreflang(metaTrang({ tieuDe: "Tử vi theo ngày giờ sinh: vận hạn 12 tháng", moTa: "",
     duong: ND_THOI_GIAN_TOI.duong }), ND_THOI_GIAN_TOI.duong), await layNoiDungTrang(ND_THOI_GIAN_TOI.duong));
 }
 

@@ -4,7 +4,7 @@ import type { NoiDungCongCu } from "@/components/seo/GioiThieuCongCu";
 export const ND_THOI_GIAN_TOI: NoiDungCongCu = {
   duong: "/thoi-gian-toi",
   ten: "Thời gian tới của bạn",
-  moTa: "Xem 3 tháng tới, 12 tháng tới và năm tới của riêng bạn: tháng cá nhân thần số, nhịp tháng Tử vi, tháng theo tiết Bát tự, sao hạn, Tam tai, Kim lâu theo tuổi — lời đời thường, không phán định.",
+  moTa: "Xem tử vi {nam} theo ngày tháng năm sinh của riêng bạn: tháng nào thuận, tháng nào nên đi chậm, việc gì nên làm. Ba tháng tới miễn phí.",
   doan: [
     "Bạn muốn biết ba tháng tới nên dồn sức vào đâu, mười hai tháng tới tháng nào hợp để bắt đầu việc mới, và năm tới mở ra thế nào? Trang ghép ba cách xem từ chính ngày sinh của bạn — thần số học, lá số Tử vi, lá số Bát tự — cùng tập quán theo tuổi (sao hạn, Tam tai, Kim lâu), rồi nói bằng lời thường.",
     "Chỉ cần tên và ngày sinh là có tháng cá nhân, năm cá nhân và tập quán theo tuổi. Thêm giờ sinh, giới tính, nơi sinh để có thêm nhịp tháng Tử vi và tháng theo tiết Bát tự; tháng nào hai lá số cùng thuận hay cùng nên đi chậm được đưa lên đầu.",

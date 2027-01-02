@@ -31,8 +31,8 @@ export const CHU_NAM_TUOI_UI = {
 
   // ---- /nam (mục lục)
   "muc.ten": m("Xem theo năm", "Lunar year guide"),
-  "muc.seo_tieu_de": m("Xem theo năm: năm con gì, Tam tai, làm nhà, xông đất", "Lunar year guide: zodiac animal, Tam Tai, house-building, first-footer"),
-  "muc.seo_mo_ta": m("Tra từng năm âm lịch: can chi, mệnh nạp âm, ngày Tết, tuổi Tam tai, năm tuổi, sao hạn, tuổi làm nhà, cưới hỏi, xông đất, sinh con — và xem 3 tháng, 12 tháng tới của riêng bạn.",
+  "muc.seo_tieu_de": m("Tra năm âm lịch: năm con gì, mệnh gì, Tam tai", "Lunar year guide: zodiac animal, Tam Tai, house-building, first-footer"),
+  "muc.seo_mo_ta": m("Tra từng năm âm lịch: năm con gì, mệnh gì, Tết ngày nào, tuổi nào Tam tai. Kèm bảng tuổi làm nhà, cưới hỏi, xông đất, sinh con.",
     "Look up each Vietnamese lunar year: stem and branch, Na Yin element, Lunar New Year date, Tam Tai signs, yearly stars, house-building ages, weddings, first-footers and babies."),
   "muc.h1": m("Xem theo năm: năm con gì, mệnh gì, tuổi nào cần lưu ý", "Lunar year guide: which animal, which element, which signs need care"),
   "muc.nho": m("Lịch · tuổi · tập quán", "Calendar · age · custom"),
@@ -113,7 +113,7 @@ export const CHU_NAM_TUOI_UI = {
 
   // ---- /nam/{năm}
   "nam.seo_tieu_de": m("Năm {nam} là năm con gì, mệnh gì? Tết, Tam tai", "Lunar year {nam}: zodiac animal, element, Lunar New Year, Tam Tai"),
-  "nam.seo_mo_ta": m("Năm {nam} theo âm lịch Việt Nam: can chi, mệnh nạp âm, ngày Tết, tháng nhuận, tuổi Tam tai, năm tuổi, tuổi xung, mốc lễ trong năm và lối tra sao hạn, tuổi làm nhà, xông đất, cưới hỏi.",
+  "nam.seo_mo_ta": m("Năm {nam} là năm con gì, mệnh gì, Tết ngày nào, tuổi nào Tam tai, tuổi nào xung? Kèm tử vi theo tuổi, sao hạn, tuổi làm nhà, xông đất.",
     "{nam} on the Vietnamese lunar calendar: stem and branch, Na Yin element, Lunar New Year date, leap month, Tam Tai signs, clashing sign, key dates, and look-ups by birth year."),
   "nam.ve_muc": m("Xem theo năm", "Lunar year guide"),
   "nam.sr_thong_tin": m("Năm {nam} con gì, mệnh gì, Tết ngày nào", "{nam}: animal, element and Lunar New Year date"),
@@ -172,7 +172,7 @@ export const CHU_NAM_TUOI_UI = {
 
   // ---- /nam/{năm}/sinh-con
   "sc.seo_tieu_de": m("Sinh con năm {nam} hợp tuổi bố mẹ nào? Mệnh gì?", "A baby born in {nam}: which parents' signs suit it?"),
-  "sc.seo_mo_ta": m("Con sinh năm {nam} tuổi gì, mệnh gì, hợp và xung với tuổi bố mẹ nào theo địa chi; bảng từng năm sinh của bố mẹ kèm quan hệ mệnh nạp âm. Tập quán tham khảo, không thay lời bác sĩ.",
+  "sc.seo_mo_ta": m("Sinh con năm {nam} tuổi gì, mệnh gì, hợp tuổi bố mẹ nào? Bảng tra theo năm sinh của bố và mẹ, tham khảo theo tập quán.",
     "A child born in {nam}: its sign and element, and which parents' birth years suit or clash with it by earthly branch, with the Na Yin relationship. A custom to consult, not medical advice."),
   "sc.ld_ten": m("Sinh con", "Having a baby"),
   "sc.o_tuoi_con": m("Tuổi con", "Child's sign"),
@@ -191,7 +191,7 @@ export const CHU_NAM_TUOI_UI = {
 
   // ---- /nam/{năm}/cuoi-hoi
   "ch.seo_tieu_de": m("Cưới năm {nam} tuổi nào? Kim lâu theo tuổi cô dâu", "Marrying in {nam}: Kim Lau by the bride's age"),
-  "ch.seo_mo_ta": m("Năm {nam} cô dâu tuổi nào cưới không phạm Kim lâu: bảng tuổi mụ từng năm sinh, Kim lâu Thân, Thê, Tử, Lục súc, năm gần nhất không phạm và ngày tốt cưới hỏi từng tháng.",
+  "ch.seo_mo_ta": m("Cưới năm {nam} tuổi nào không phạm Kim lâu? Bảng tra theo năm sinh cô dâu, năm gần nhất không phạm và ngày tốt cưới hỏi từng tháng.",
     "Which brides' ages are clear of Kim Lau for a wedding in {nam}: lunar age by birth year, the four kinds of Kim Lau, and the nearest clear year for each."),
   "ch.ld_ten": m("Cưới hỏi", "Weddings"),
   "ch.cot_co_dau": m("Cô dâu sinh", "Bride born"),
@@ -374,8 +374,8 @@ export const CHU_NAM_TUOI_UI = {
     "The sides of a home tradition advises leaving undisturbed during the year: no ground-breaking, demolition or major repairs."),
 
   // ---- trang theo năm của từng công cụ
-  "shn.seo_tieu_de": m("Sao hạn năm {nam} theo tuổi — nam và nữ, lời đời thường", "Yearly stars {nam} by age, men and women"),
-  "shn.seo_mo_ta": m("Bảng sao hạn năm {nam} cho tuổi sinh 1960–2005 (nam, nữ): La Hầu, Thổ Tú, Thuỷ Diệu, Thái Bạch, Thái Dương, Vân Hán, Kế Đô, Thái Âm, Mộc Đức — mỗi sao đọc bằng việc nên làm, không cúng sao.",
+  "shn.seo_tieu_de": m("Bảng sao hạn {nam} các tuổi: nam mạng, nữ mạng", "Yearly stars {nam} by age, men and women"),
+  "shn.seo_mo_ta": m("Bảng sao hạn năm {nam} cho tuổi sinh 1960–2005, nam và nữ: sao nào chiếu mệnh, hạn gì, việc nên làm trong năm. Tra nhanh theo năm sinh.",
     "The {nam} yearly star for each birth year 1960–2005, men and women, under the Vietnamese nine-star custom: each star read as things worth doing, no rituals."),
   "shn.ve": m("Sao hạn theo tuổi", "Yearly star by age"),
   "shn.cot_nam_sinh": m("Năm sinh", "Birth year"),
@@ -386,8 +386,8 @@ export const CHU_NAM_TUOI_UI = {
   "shn.tam_han": m("Tám hạn đi kèm, hiểu theo đời thường", "The eight phases that go with them, in plain words"),
   "shn.tam_han_mo_ta": m("Tên gọi cổ nghe nặng, nghĩa đời thường chỉ là chỗ nên để ý trong năm; hệ thống không dùng chúng để đoán chuyện gì.",
     "The old names sound heavy; in everyday terms they are simply things to keep an eye on during the year. We do not use them to predict anything."),
-  "lnn.seo_tieu_de": m("Tuổi nào làm nhà năm {nam}? Kim lâu, Hoang ốc, Tam tai", "Which ages can build a house in {nam}? Kim Lau, Hoang Oc, Tam Tai"),
-  "lnn.seo_mo_ta": m("Năm {nam}: tuổi sinh 1960–2005 nào làm nhà, cưới hỏi được, tuổi nào phạm Kim lâu, Hoang ốc, Tam tai — tính theo tuổi mụ âm lịch.",
+  "lnn.seo_tieu_de": m("Tuổi làm nhà năm {nam}: tuổi nào đẹp, nên tránh?", "Which ages can build a house in {nam}? Kim Lau, Hoang Oc, Tam Tai"),
+  "lnn.seo_mo_ta": m("Xem tuổi làm nhà năm {nam}: tuổi sinh 1960–2005 nào đẹp, tuổi nào phạm Kim lâu, Hoang ốc, Tam tai. Có bảng tra từng năm sinh.",
     "{nam}: which birth years from 1960 to 2005 are clear to build a house or marry, and which fall on Kim Lau, Hoang Oc or Tam Tai, by lunar age."),
   "lnn.ve": m("Xem tuổi làm nhà", "House-building age"),
   "lnn.ld_muc": m("Tuổi {can_chi} {nam_sinh}", "Born {nam_sinh} ({can_chi})"),
@@ -395,8 +395,8 @@ export const CHU_NAM_TUOI_UI = {
   "lnn.nam_n": m("Năm {nam}", "{nam}"),
   "lnn.han": m("Hướng xấu năm {nam}", "Annual afflictions {nam}"),
   "lnn.xong_dat": m("Tuổi xông đất Tết {nam}", "First-footers for Lunar New Year {nam}"),
-  "xdn.seo_tieu_de": m("Tuổi xông đất Tết {nam} hợp gia chủ, giờ đẹp mùng 1", "First-footers for Lunar New Year {nam} by the host's age"),
-  "xdn.seo_mo_ta": m("Tết {nam}: tuổi nào hợp xông đất cho gia chủ sinh 1960–2005, tuổi nên tránh (xung năm, Tam tai), giờ hoàng đạo và hướng xuất hành mùng 1.",
+  "xdn.seo_tieu_de": m("Tuổi xông đất {nam} hợp gia chủ, giờ đẹp mùng 1", "First-footers for Lunar New Year {nam} by the host's age"),
+  "xdn.seo_mo_ta": m("Tuổi xông đất {nam} hợp gia chủ sinh 1960–2005: tuổi đẹp nên mời, tuổi nên tránh, giờ hoàng đạo và hướng xuất hành mùng 1 Tết.",
     "Lunar New Year {nam}: which ages suit first-footing for hosts born 1960–2005, ages best avoided (clash, Tam Tai), and the auspicious hours of the first day."),
   "xdn.ve": m("Tuổi xông đất", "First-footer"),
   "xdn.ld_muc": m("Gia chủ tuổi {can_chi} {nam_sinh}", "Host born {nam_sinh} ({can_chi})"),

@@ -27,9 +27,27 @@ export function botVe(t: string, toiDa: number): string | null {
   return s;
 }
 
-/** Tiêu đề cho metadata Next: chuỗi (layout tự thêm " · Hiểu Bản Thân") hoặc { absolute } — luôn khác chữ gốc khi chữ gốc ≤ 70. */
-export function tieuDeSeo(t: string): string | { absolute: string } {
+/** SEO-TP (2027-01-02): TRANG TRỤ — công cụ, hub, mục lục cụm, bảng theo năm. Hậu tố ngắn " · Hieuban" thay " · Hiểu Bản Thân":
+ *  16 ký tự tên dài đẩy 45/65 tiêu đề quá 60 ký tự (Google cắt ~580px), và "hiểu bản thân" là cụm người ta gõ để tìm bài tâm lý,
+ *  không phải tên site; người tìm site gõ "hieuban". Trang chủ giữ tên đầy đủ. Trang lá (bài kiến thức, blog) giữ luật cũ. */
+const TRU = new Set(["/huyen-hoc", "/than-so", "/hom-nay", "/hop-doi", "/tu-vi", "/bat-tu", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/chi-tay",
+  "/tarot", "/ky-mon", "/chiem-tinh", "/xem-ngay-tot", "/lich-am", "/doi-lich-am-duong", "/xem-tuoi-lam-nha", "/tuoi-xong-dat", "/xem-sao-han",
+  "/nam", "/thoi-gian-toi", "/chan-dung", "/co-van", "/co-van-kinh-doanh", "/quan-ly-nhan-su", "/goi-xem", "/kien-thuc", "/tu-dien", "/blog",
+  "/sinh-o-nuoc-ngoai", "/phong-thuy/huong-hop-tuoi", "/phong-thuy/huong-xau-nam", "/nhan-tuong/do-hinh", "/tu-vi/la-so-mau",
+  "/nhan-tuong/bo-vi", "/tarot/la-bai", "/kinh-dich/que", "/tu-vi/chinh-tinh", "/tu-vi/cung", "/tu-vi/sao-o-cung", "/tu-vi/tu-hoa", "/tu-vi/co-thu",
+  "/bat-tu/thap-than", "/bat-tu/nhat-chu", "/bat-tu/menh-theo-nam", "/than-so/y-nghia-so", "/than-so/nghe-nghiep", "/than-so/tinh-yeu",
+  "/than-so/nam-ca-nhan", "/than-so/no-nghiep", "/than-so/so-kep", "/hop-doi/cap-so", "/phong-thuy/dau-hieu", "/chiem-tinh/cung-hoang-dao"]);
+/** Bảng theo năm: /nam/2027, /nam/2027/sinh-con, /lich-am/2027, /xem-tuoi-lam-nha/2027… (không gồm trang theo năm sinh). */
+const TRU_NAM = /^\/(?:nam|lich-am|xem-tuoi-lam-nha|tuoi-xong-dat|xem-sao-han|phong-thuy\/huong-xau-nam)\/\d{4}(?:\/(?:sinh-con|cuoi-hoi))?$/;
+export const laTrangTru = (duong: string): boolean => TRU.has(duong) || TRU_NAM.test(duong);
+/** Danh sách đường dẫn trang trụ cố định (cho kiểm thử). */
+export const DS_TRANG_TRU: readonly string[] = [...TRU];
+
+/** Tiêu đề cho metadata Next: chuỗi (layout tự thêm " · Hiểu Bản Thân") hoặc { absolute } — luôn khác chữ gốc khi chữ gốc ≤ 70.
+ *  `duong` là trang trụ → luôn hậu tố ngắn (SEO-TP). */
+export function tieuDeSeo(t: string, duong?: string | null): string | { absolute: string } {
   t = t.trim();
+  if (duong && laTrangTru(duong) && t.length + HAU_TO_NGAN.length <= TRAN) return { absolute: t + HAU_TO_NGAN };
   if (t.length + HAU_TO_DAI.length <= TRAN) return t;
   if (t.length + HAU_TO_NGAN.length <= TRAN) return { absolute: t + HAU_TO_NGAN };
   const gon = botVe(t, TRAN - HAU_TO_NGAN.length);
@@ -39,7 +57,7 @@ export function tieuDeSeo(t: string): string | { absolute: string } {
 }
 
 /** Chữ <title> sau cùng (để kiểm thử / so với H1). */
-export function chuTieuDe(t: string): string {
-  const r = tieuDeSeo(t);
+export function chuTieuDe(t: string, duong?: string | null): string {
+  const r = tieuDeSeo(t, duong);
   return typeof r === "string" ? r + HAU_TO_DAI : r.absolute;
 }

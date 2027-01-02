@@ -253,7 +253,7 @@ export function metaTrang({ tieuDe, moTa, duong, md, anh: anhRieng }: { tieuDe: 
   const d = catMoTa(moTa);
   const anh = anhRieng ?? anhBai({ tieuDe, mang: mangTheoDuong(duong) });
   return {
-    title: tieuDeSeo(tieuDe),
+    title: tieuDeSeo(tieuDe, duong),
     description: d,
     alternates: { canonical: duong, ...(md ? { types: { "text/markdown": md } } : {}) },
     openGraph: { type: "website" as const, title: tieuDe, description: d, url: duong, locale: "vi_VN", siteName: TEN_SITE,

@@ -15,6 +15,13 @@ export const SO_TU_KHOA: Record<string, string> = {
   "xem than so hoc": "/than-so", "tra cuu than so hoc": "/than-so", "than so hoc online": "/than-so",
   "gieo que kinh dich": "/kinh-dich", "gieo que kinh dich online": "/kinh-dich", "xem que kinh dich": "/kinh-dich",
   "xem huong nha hop tuoi": "/phong-thuy", "huong nha hop tuoi": "/phong-thuy",
+  // SEO-TP (2027-01-02): câu người ta gõ đã giao cho trang trụ (tiêu đề web/lib/so-trang.ts, web/lib/kien-thuc.ts)
+  "xem menh khuyet": "/bat-tu", "menh khuyet gi": "/bat-tu", "xem chi tay qua anh": "/chi-tay", "y nghia duong chi tay": "/chi-tay",
+  "xem tuong mat": "/nhan-tuong", "xem tuong mat qua anh": "/nhan-tuong", "ban do sao ca nhan": "/chiem-tinh", "lap ban do sao": "/chiem-tinh",
+  "than so hoc tinh yeu": "/hop-doi", "xem hop doi": "/hop-doi", "xem ngay tot xau hom nay": "/xem-ngay-tot", "lich am hom nay": "/lich-am",
+  "doi lich am duong": "/doi-lich-am-duong", "xem tarot": "/tarot", "y nghia 78 la bai tarot": "/tarot/la-bai",
+  "tu vi 2027 theo ngay sinh": "/thoi-gian-toi", "xem tu vi 2027 theo ngay thang nam sinh": "/thoi-gian-toi",
+  "xem sao han": "/xem-sao-han", "xem tuoi lam nha": "/xem-tuoi-lam-nha", "xem tuoi xong dat": "/tuoi-xong-dat",
   // bài trụ blog (đợt gộp BV-1)
   "tu vi la gi": "/blog/tu-vi-la-gi-cau-truc-la-so-cach-doc-va-gioi-han",
   "cau truc la so tu vi": "/blog/tu-vi-la-gi-cau-truc-la-so-cach-doc-va-gioi-han",
