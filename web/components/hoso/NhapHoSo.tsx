@@ -95,8 +95,8 @@ function FormHoSo({ macDinh, dien, nutGui, can, onXong, className }: Props) {
   const [nam, setNam] = useState(macDinh ? String(nhapAm ? macDinh.am!.nam : macDinh.nam) : String(dien?.nam ?? ""));
   const [nhuan, setNhuan] = useState(Boolean(nhapAm && macDinh.am!.nhuan));
   const [lichAm, setLichAm] = useState<"viet" | "trung">(macDinh?.lich_am === "trung" ? "trung" : "viet");
-  const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac));
-  const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? "");
+  const [moThem, setMoThem] = useState(Boolean(can) || Boolean(macDinh?.gio || macDinh?.ten_khac || dien?.ten_khac));
+  const [tenKhac, setTenKhac] = useState(macDinh?.ten_khac ?? dien?.ten_khac ?? "");
   // "Không biết giờ": giờ lưu là giờ đại diện 12:00 — ô giờ để trống, người dùng nhập khi đã biết.
   const [gio, setGio] = useState((macDinh?.do_tin_gio ?? dien?.do_tin_gio) === "unknown" ? "" : macDinh?.gio ?? dien?.gio ?? "");
   const [doTin, setDoTin] = useState<string>(macDinh?.do_tin_gio ?? dien?.do_tin_gio ?? "exact");

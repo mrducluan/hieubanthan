@@ -937,7 +937,7 @@ def api_timebase(inp: TimebaseInput) -> dict:
     if inp.do_tin_gio is not HourConfidence.EXACT:
         flags.append({
             "loai": "hour_confidence",
-            "chi_tiet": L("timebase.hour_confidence", f"Độ tin giờ sinh: {inp.do_tin_gio.value}. Nên đối chiếu "
+            "chi_tiet": L("timebase.hour_confidence", ("Giờ sinh bạn ghi là áng chừng. " if inp.do_tin_gio.value == "approx" else "Bạn chưa rõ giờ sinh. ") + "Nên đối chiếu "
                           "các canh giờ lân cận thay vì tin một lá số duy nhất.", muc=inp.do_tin_gio.value),
         })
 

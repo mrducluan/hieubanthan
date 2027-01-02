@@ -89,3 +89,5 @@ def test_timebase_gio_ang_chung_bao_co() -> None:
     })
     loai = {f["loai"] for f in r.json()["co_canh_bao"]}
     assert "hour_confidence" in loai
+    loi = " ".join(f["chi_tiet"] for f in r.json()["co_canh_bao"])
+    assert "áng chừng" in loi and "approx" not in loi   # người đọc không thấy mã nội bộ

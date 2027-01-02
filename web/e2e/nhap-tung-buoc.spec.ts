@@ -311,3 +311,48 @@ const cham1 = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) => may
   await khoi(page).getByRole("button", { name: "Năm 1988", exact: true }).tap();
   await expect(khoi(page).getByRole("button", { name: "Sửa: 24/10/1988" })).toBeVisible();
 });
+
+test("trang chủ: vẫn nhập được tên thường gọi; sang form đầy đủ không mất", async ({ page }) => {
+  await page.goto("/?nhap=buoc");
+  await chonNgay(page, 15, 8, 1988);
+  await khoi(page).getByLabel("Họ và tên").fill("Nguyễn Văn An");
+  await khoi(page).getByTestId("mo-ten-khac").click();
+  await expect(khoi(page).getByLabel(/Tên thường gọi/)).toBeFocused();
+  await page.keyboard.type("Andy");
+  await khoi(page).getByTestId("nhap-sang-form").click();
+  await expect(page.locator("#ten-khac")).toHaveValue("Andy");
+  await page.getByRole("button", { name: /Đồng ý và xem/ }).first().click();
+  await expect.poll(() => hoSo(page)).toMatchObject({ ho_ten: "Nguyễn Văn An", ten_khac: "Andy" });
+});
+
+test("giờ Tý và không biết giờ: câu cuối nhắc điều cần biết", async ({ page }) => {
+  await page.goto("/tu-vi?nhap=buoc");
+  await cham(page, "Nữ");
+  await chonNgay(page, 15, 8, 1988);
+  await expect(khoi(page).getByText(/trước nửa đêm chạm 23h/)).toBeVisible();
+  await cham(page, /^23 giờ/);
+  await cham(page, "Hà Nội");
+  await boQua(page);
+  await expect(khoi(page).getByTestId("nhac-gio-ty")).toContainText("ngày âm hôm sau");
+  await cham(page, "Sửa: khoảng 23 giờ");
+  await cham(page, "Không biết giờ");
+  await expect(khoi(page).getByTestId("nhac-khong-biet-gio")).toContainText("Định giờ sinh");
+  await expect(khoi(page).getByTestId("nhac-gio-ty")).toHaveCount(0);
+});
+
+test("chiêm tinh: hỏi cả phút trước; giờ áng chừng thì nói rõ Cung Mọc có thể lệch; xong là thấy bản đồ", async ({ page }) => {
+  await page.goto("/chiem-tinh?nhap=buoc");
+  const nhanh = page.getByText("Bản đồ sao ở đây đọc những gì?").first();
+  await expect(nhanh, "Trả lời nhanh vẫn có trên điện thoại").toBeVisible();
+  expect((await nhanh.boundingBox())!.y).toBeGreaterThan((await khoi(page).boundingBox())!.y);
+  await cham(page, "Nữ");
+  await chonNgay(page, 15, 8, 1988);
+  await expect(khoi(page).getByLabel(/Giờ và phút/)).toBeVisible();
+  await cham(page, /^8 giờ/);
+  await cham(page, "Hà Nội");
+  await boQua(page);
+  await khoi(page).getByLabel("Họ và tên").fill("Trần Thị B");
+  await cham(page, /Đồng ý và xem/);
+  await expect(page.getByTestId("ct-gio-ang-chung")).toContainText("08:30", { timeout: 20_000 });
+  await expect.poll(async () => Math.round((await page.getByTestId("tab-ct-ban-do").boundingBox())!.y), "bản đồ lên đầu màn").toBeLessThan(220);
+});

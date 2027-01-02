@@ -35,7 +35,7 @@ type Phan = PhanNgay;
 export type CanGi = "day_du" | "gioi_tinh" | undefined;
 interface TraLoi {
   gioi_tinh?: "nam" | "nu"; lich: "duong" | "am"; ngay?: number; thang?: number; nam?: number;
-  gio?: string; do_tin_gio?: HoSo["do_tin_gio"]; noi_sinh: string; mui_gio: string; ten: string;
+  gio?: string; do_tin_gio?: HoSo["do_tin_gio"]; noi_sinh: string; mui_gio: string; ten: string; ten_khac?: string;
   hoan_canh: HoanCanh; /** Đã trả lời hoặc bỏ qua câu hoàn cảnh. */ qua_hoan_canh?: boolean;
 }
 interface KetQuaDoi { duong: { ngay: number; thang: number; nam: number }; am: NonNullable<HoSo["am"]>; thang_nhuan_nam: number | null }
@@ -101,7 +101,9 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
   const [goiY, setGoiY] = useState<NoiSinh[]>([]);
   const [goNoi, setGoNoi] = useState(false);
   const [dangGo, setDangGo] = useState(false);      // đang gõ nơi sinh: bỏ dòng phụ, thêm chỗ cho gợi ý
-  const [moPhut, setMoPhut] = useState(false);
+  const canPhut = moDun === "chiem_tinh";   // Cung Mọc và 12 nhà đổi theo từng phút: ô giờ phút đứng trước lưới giờ
+  const [moPhut, setMoPhut] = useState(canPhut);
+  const [moTenKhac, setMoTenKhac] = useState(false);
   const [hoi, setHoi] = useState<"nhuan" | "vung" | null>(null);
   const [nhuan, setNhuan] = useState<boolean | undefined>();
   const [loi, setLoi] = useState<string | null>(null);
@@ -191,7 +193,7 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
     if (n?.tinh && n.vung === null && ngaySinhIso(ngaySinh) < "1975-06-13" && !vung) { setHoi("vung"); return; }
     ghiBuoc(cac[cac.length - 1]!);
     const h = luuHoSo({
-      ...(macDinh ?? { lich_nhap: x.lich }), ho_ten: x.ten.trim(), ...ngaySinh, ...(am ? { am } : {}),
+      ...(macDinh ?? { lich_nhap: x.lich }), ho_ten: x.ten.trim(), ...(x.ten_khac?.trim() ? { ten_khac: x.ten_khac.trim() } : {}), ...ngaySinh, ...(am ? { am } : {}),
       ...(x.gio ? { gio: x.gio, do_tin_gio: x.do_tin_gio } : {}), ...(x.gioi_tinh ? { gioi_tinh: x.gioi_tinh } : {}), ...(x.noi_sinh ? { noi_sinh: x.noi_sinh } : {}),
       ...(hoanCanhDeLuu(x.hoan_canh, tuoiTron(ngaySinh, new Date())) as Partial<HoSo>),
       ...(x.noi_sinh === NUOC_NGOAI && x.mui_gio ? { mui_gio: x.mui_gio } : {}), ...(vung ? { vung } : {}),
@@ -268,7 +270,7 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
     hoan_canh: Object.keys(t.hoan_canh).length ? `${g(NHAN_KHAI[Object.values(t.hoan_canh)[0]!] ?? "").replace(/ \(.*/, "")}${Object.keys(t.hoan_canh).length > 1 ? ` +${Object.keys(t.hoan_canh).length - 1}` : ""}` : "chưa kể hoàn cảnh",
   };
   const cauHoi = hoi === "nhuan" ? `Năm ${t.nam} có hai tháng ${t.thang} âm. Bạn sinh tháng nào?` : hoi === "vung" ? g("hs.vung") : buoc === "hoan_canh" ? HOI_HC[muc].hoi : CAU[buoc].hoi;
-  const cauPhu = hoi === "nhuan" ? "Giấy tờ không ghi chữ nhuận thì chọn tháng thường." : hoi ? "" : buoc === "noi" && dangGo ? "" : buoc === "gioi_tinh" && can === "gioi_tinh" ? "Cùng năm sinh, hướng hợp của nam và nữ khác nhau." : CAU[buoc].phu;
+  const cauPhu = hoi === "nhuan" ? "Giấy tờ không ghi chữ nhuận thì chọn tháng thường." : hoi ? "" : buoc === "noi" && dangGo ? "" : buoc === "gioi_tinh" && can === "gioi_tinh" ? "Cùng năm sinh, hướng hợp của nam và nữ khác nhau." : buoc === "gio" && canPhut ? "Bản đồ sao đổi theo từng phút. Biết phút thì ghi cả phút, không thì chạm giờ áng chừng." : CAU[buoc].phu;
 
   // Lỗi ngày hiện ngay dưới ba ô (bàn phím đang mở che phần dưới); câu khác hiện cuối khối.
   const baoLoi = <p id="buoc-loi" role="alert" className="mt-3 rounded-xl bg-cinnabar/10 px-4 py-3 text-sm text-cinnabar">{loi}</p>;
@@ -352,6 +354,7 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
 
           {!hoi && buoc === "gio" && (
             <div className="space-y-2">
+              {canPhut && <GioPhut dau={t.do_tin_gio === "exact" ? t.gio ?? "" : ""} onXong={(v) => traLoi({ gio: v, do_tin_gio: "exact" })} />}
               {BUOI.map((b, k) => (
                 <div key={b}>
                   <p className="mb-1 text-xs font-medium text-fg-muted">{b}</p>
@@ -369,12 +372,14 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
                   </div>
                 </div>
               ))}
+              {/* Canh Tý nằm hai bên nửa đêm, Tử vi tính hai ngày âm khác nhau: chỉ nhớ "giờ Tý" thì phải biết chạm ô nào. */}
+              <p className="text-xs text-fg-muted">Giờ Tý có hai ô: trước nửa đêm chạm 23h, sau nửa đêm chạm 0h.</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <button type="button" onClick={() => traLoi({ gio: GIO_DAI_DIEN_KHONG_BIET, do_tin_gio: "unknown" })} aria-pressed={t.do_tin_gio === "unknown"}
                   className={cn(O, oChon(t.do_tin_gio === "unknown"), "min-h-11 flex-1 px-3 text-sm")}>Không biết giờ</button>
-                <button type="button" onClick={() => setMoPhut((v) => !v)} aria-expanded={moPhut} className={cn(O, oChon(moPhut), "min-h-11 flex-1 px-3 text-sm")}>Biết cả phút</button>
+                {!canPhut && <button type="button" onClick={() => setMoPhut((v) => !v)} aria-expanded={moPhut} className={cn(O, oChon(moPhut), "min-h-11 flex-1 px-3 text-sm")}>Biết cả phút</button>}
               </div>
-              {moPhut && <GioPhut dau={t.do_tin_gio === "exact" ? t.gio ?? "" : ""} onXong={(v) => traLoi({ gio: v, do_tin_gio: "exact" })} />}
+              {moPhut && !canPhut && <GioPhut dau={t.do_tin_gio === "exact" ? t.gio ?? "" : ""} onXong={(v) => traLoi({ gio: v, do_tin_gio: "exact" })} />}
             </div>
           )}
 
@@ -421,6 +426,18 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
                     <Input id="buoc-ho-ten" name="ho-ten" autoComplete="name" autoCapitalize="words" enterKeyHint="go" value={t.ten} maxLength={80} placeholder={c("ho_so.ho_ten_vi_du")}
                       onChange={(e) => setT({ ...t, ten: e.target.value })} />
                   </div>
+                  {/* Như form đầy đủ: tên thường gọi chỉ hỏi ở trang chủ và Thần số (cách Chaldea đọc theo tên gọi hằng ngày). */}
+                  {!can && (moTenKhac ? (
+                    <div className="space-y-1.5">
+                      <Label htmlFor="buoc-ten-khac">{c("ho_so.ten_khac")}</Label>
+                      <Input id="buoc-ten-khac" autoComplete="nickname" value={t.ten_khac ?? ""} maxLength={80} placeholder={g("hs.ten_khac_vi_du")} onChange={(e) => setT({ ...t, ten_khac: e.target.value })} />
+                    </div>
+                  ) : (
+                    <button type="button" data-testid="mo-ten-khac" onClick={() => { flushSync(() => setMoTenKhac(true)); document.getElementById("buoc-ten-khac")?.focus(); }}
+                      className="min-h-9 text-sm text-gold underline underline-offset-2">Thêm tên thường gọi (nếu có)</button>
+                  ))}
+                  {t.do_tin_gio === "unknown" && <p className="text-xs text-fg-muted" data-testid="nhac-khong-biet-gio">{g("hs.khong_biet_gio")}</p>}
+                  {t.do_tin_gio !== "unknown" && (t.gio ?? "") >= "23:00" && <p className="text-xs text-fg-muted" data-testid="nhac-gio-ty">{g("hs.gio_ty")}</p>}
                 </>
               )}
               {!coDongY && (
@@ -452,7 +469,7 @@ export function NhapTungBuoc({ macDinh, can, moDun, bienThe, nutGui, onXong, onF
         onClick={() => {
           ghi("chart_interacted", { mo_dun: moDun, kind: "nhap_sang_form", muc: buoc, bien_the: bienThe });
           onFormDayDu({
-            ho_ten: t.ten, ngay: t.ngay, thang: t.thang, nam: t.nam, gioi_tinh: t.gioi_tinh, gio: t.gio, do_tin_gio: t.do_tin_gio,
+            ho_ten: t.ten, ten_khac: t.ten_khac || undefined, ngay: t.ngay, thang: t.thang, nam: t.nam, gioi_tinh: t.gioi_tinh, gio: t.gio, do_tin_gio: t.do_tin_gio,
             noi_sinh: t.noi_sinh || undefined, mui_gio: t.mui_gio || undefined, lich_nhap: t.lich, ...(t.hoan_canh as Partial<HoSo>),
           });
         }}>Nhập bằng form đầy đủ</button>
