@@ -22,8 +22,8 @@ import { kemHreflang } from "@/lib/noi-dung-trang";
 import { siteUrl, urlDayDu } from "@/lib/seo";
 
 const MAC = {
-  tieuDe: "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?",
-  moTa: "Lập bàn Kỳ Môn Độn Giáp theo giờ, miễn phí: tám hướng của giờ này hướng nào thuận, hợp gặp gỡ, ký kết, đi xa hay nộp hồ sơ; giờ tốt trong ngày cho việc bạn định làm. Có giải nghĩa và câu sách xưa.",
+  tieuDe: "Kỳ Môn Độn Giáp online: xem giờ tốt, hướng tốt",
+  moTa: "Lập quẻ Kỳ Môn Độn Giáp theo giờ: tám hướng lúc này hướng nào thuận, giờ nào hợp gặp gỡ, ký kết, đi xa, nộp hồ sơ. Miễn phí, có giải nghĩa.",
 };
 
 const HOI_DAP = [
@@ -63,7 +63,7 @@ export default async function Page() {
   const c = CHU_GIAI_NGHIA_KM[en ? "en" : "vi"];
   const [[ban, ngay, dm], ndVi] = await Promise.all([layKyMonHomNay(), en ? null : layNoiDungTrang(DUONG_KY_MON)]);
   const nd = ndVi ?? { dau: { h1: null, loiDan: null }, khoi: { tren: [], duoi: [], cuoi: [] } };
-  const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? MAC.tieuDe;
+  const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?";
   const dd = duongDanCongCu(DUONG_KY_MON, "Kỳ Môn Độn Giáp");
   const hoiDap = en ? HOI_DAP_EN : HOI_DAP;
   return (

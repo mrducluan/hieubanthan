@@ -1,4 +1,5 @@
 // Thư viện kiến thức (hub SEO/GEO) — liên kết nội bộ tới mọi chủ đề.
+import { tieuDeSeo } from "@/lib/tieu-de-seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/khung/Lien";
@@ -44,8 +45,8 @@ const CUM_PHU_EN: Record<string, { ten: string; mo_ta: string }> = {
 };
 
 const META: Metadata = {
-  title: "Thư viện kiến thức huyền học và thần số học",
-  description: MO_TA,
+  title: tieuDeSeo("Thư viện kiến thức huyền học và thần số học", "/kien-thuc"),
+  description: "Tra ý nghĩa số chủ đạo, 64 quẻ Kinh Dịch, 14 chính tinh và 12 cung Tử vi, thập thần, nhật chủ Bát tự. Bài nào cũng ghi nguồn, đọc miễn phí.",
   alternates: { canonical: "/kien-thuc", types: { "text/markdown": "/kien-thuc.md" } },
   openGraph: { title: "Thư viện kiến thức", description: MO_TA, url: "/kien-thuc", images: ["/og?tieu_de=Th%C6%B0%20vi%E1%BB%87n%20ki%E1%BA%BFn%20th%E1%BB%A9c"] },
   twitter: { card: "summary_large_image", title: "Thư viện kiến thức", description: MO_TA },

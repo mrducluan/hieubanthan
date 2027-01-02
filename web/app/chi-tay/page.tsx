@@ -23,10 +23,14 @@ import { kemHreflang } from "@/lib/noi-dung-trang";
 
 const CAP_NHAT = "2026-11-24";
 const MAC = {
-  tieuDe: "Xem chỉ tay online: sách tướng xưa & phương Tây",
-  moTa: "Xem chỉ tay Đông – Tây miễn phí: chụp lòng bàn tay ngay trên trình duyệt (ảnh không rời máy) để đo tám cung, 60+ hình vân Thần Tướng Toàn Biên và chỉ tay Cheiro.",
+  tieuDe: "Xem chỉ tay qua ảnh: ý nghĩa đường chỉ tay nam, nữ",
+  moTa: "Xem chỉ tay online miễn phí: chụp lòng bàn tay để đọc đường Sinh, đường Trí, đường Tâm, đường Sự Nghiệp. Ảnh không rời khỏi máy của bạn.",
 };
 const HOI_DAP_CHI_TAY = [
+  {
+    hoi: "Xem chỉ tay nam và nữ có khác nhau không?",
+    dap: "Dân gian hay dặn nam xem tay trái, nữ xem tay phải. Công cụ này đọc cả hai tay cho cả nam và nữ, và đọc đường Sinh, đường Trí, đường Tâm, đường Sự Nghiệp theo cùng một cách. Một vài hình vân trong sách xưa có lời ghi riêng cho nam hoặc nữ, khi đó lời đọc nói rõ.",
+  },
   {
     hoi: "Xem chỉ tay nên xem tay trái hay tay phải?",
     dap: "Công cụ đọc tay trái là phần Tiên Thiên (nền sẵn có) và tay phải là phần Hậu Thiên (thói quen, lựa chọn đã bồi đắp), rồi đặt hai tay cạnh nhau để bạn tự so. Chỉ tay phương Tây thường đọc tay không thuận là nền, tay thuận là hiện tại.",
@@ -96,7 +100,7 @@ export default async function Page() {
   const c = CHU_TRANG_CHI_TAY[en ? "en" : "vi"];
   const [tv, ndVi, tvTay] = await Promise.all([layThuVienChiTay(), en ? null : layNoiDungTrang(DUONG_CHI_TAY), layThuVienChiTayTay()]);
   const nd = ndVi ?? { dau: { h1: null, loiDan: null }, khoi: { tren: [], duoi: [], cuoi: [] } };
-  const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? "Xem chỉ tay theo sách xưa";
+  const h1 = en ? MAC_EN.tieuDe : nd.dau.h1 ?? "Xem chỉ tay: đường chỉ tay của bạn nói gì?";
   const hoiDap = en ? HOI_DAP_CHI_TAY_EN : HOI_DAP_CHI_TAY;
   const dd = [...duongDanCongCu("/nhan-tuong", "Nhân tướng"), { ten: "Xem chỉ tay", duong: DUONG_CHI_TAY }];   // chỉ tay thuộc mảng Nhân tướng
   const tl = en

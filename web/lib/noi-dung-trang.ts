@@ -10,6 +10,7 @@ import { cookies } from "next/headers";
 import { capCuaVi, capHreflang, duongTheo } from "@/lib/duong-en";
 import { anhCms, COOKIE_PHAM_VI, dangHien, docPhamVi, duongLienKet, goiCms, chuoiTruyVan, type AnhCms, type LienKetCms } from "@/lib/cms";
 import { catMoTa, metaTrang, tieuDeSeo } from "@/lib/seo";
+import { namTuoiSeo } from "@/lib/nam";
 import { khopMauCum, mucSoTrang, type MacDinhTrang, type NhomTrang } from "@/lib/so-trang";
 import { hreflangBa } from "@/lib/zh/hreflang";
 
@@ -189,7 +190,16 @@ export async function layNoiDungTrang(duong: string, bien: Record<string, string
     cum ? goiCms<{ docs?: MauCms[] }>(`/api/mau-cum?${tv({ ...theoCheDo(nhap, { mau_duong: { equals: cum.mau.mau_duong } }), limit: 1, depth: 1 })}`,
       { hanMs: HAN, the: [theTrang(cum.mau.mau_duong)], nhap }) : Promise.resolve(null),
   ]);
-  return gopNoiDung(duong, macDinh, r?.docs?.[0] ?? null, m?.docs?.[0] ?? null, { ...(cum?.bien ?? {}), ...bien });
+  return dienNamSeo(gopNoiDung(duong, macDinh, r?.docs?.[0] ?? null, m?.docs?.[0] ?? null, { ...(cum?.bien ?? {}), ...bien }));
+}
+
+/** SEO-TP: `{nam}` trong tiêu đề / mô tả SEO (mặc định code hay chữ CMS) = năm người ta đang tìm — năm của menu (`namTuoiSeo`:
+ *  năm tới khi Tết còn ≤ 120 ngày), tự sang năm, không phải sửa tay. Trang không dùng {nam} thì không gọi engine. */
+async function dienNamSeo(nd: NoiDungTrang): Promise<NoiDungTrang> {
+  const { tieuDe, moTa } = nd.seo;
+  if (!tieuDe?.includes("{nam}") && !moTa?.includes("{nam}")) return nd;
+  const nam = String(await namTuoiSeo());
+  return { ...nd, seo: { ...nd.seo, tieuDe: tieuDe?.replaceAll("{nam}", nam) ?? null, moTa: moTa?.replaceAll("{nam}", nam) ?? null } };
 }
 
 /** LANG-2: chữ trên trang bản TIẾNG ANH của một URL, đã xuất bản ở CMS (ô `chu`, locale en, không rơi về tiếng Việt). Chỉ đọc
@@ -237,7 +247,7 @@ export function apDungSeo(goc: Metadata, nd: NoiDungTrang, { tuyetDoi = false } 
   const them = { ...(tieuDe ? { title: tieuDe } : {}), ...(moTa ? { description: moTa } : {}), ...(anhMoi ? { images: anhMoi } : {}) };
   return {
     ...goc,
-    ...(tieuDe ? { title: tuyetDoi ? { absolute: tieuDe } : tieuDeSeo(tieuDe) } : {}),
+    ...(tieuDe ? { title: tuyetDoi ? { absolute: tieuDe } : tieuDeSeo(tieuDe, nd.duong) } : {}),
     ...(moTa ? { description: moTa } : {}),
     openGraph: { ...og, ...them } as Metadata["openGraph"],
     twitter: { ...tw, ...them } as Metadata["twitter"],

@@ -16,7 +16,7 @@ import { ChanDung } from "./ChanDung";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/portrait là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_CHAN_DUNG.duong);
-  return apDungSeo(kemHreflang(metaTrang({ tieuDe: "Chân dung tổng hợp: bạn là người thế nào", moTa: ND_CHAN_DUNG.moTa,
+  return apDungSeo(kemHreflang(metaTrang({ tieuDe: "Xem tính cách theo ngày tháng năm sinh của bạn", moTa: ND_CHAN_DUNG.moTa,
     duong: ND_CHAN_DUNG.duong }), ND_CHAN_DUNG.duong), await layNoiDungTrang(ND_CHAN_DUNG.duong));
 }
 

@@ -21,7 +21,7 @@ import { chuLichMayChu, voiHreflang } from "@/lib/en/lich";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/lunar-converter là rewrite của trang này.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_DOI_LICH.duong);
-  const tieuDe = "Đổi lịch âm dương: ngày âm hôm nay, can chi";
+  const tieuDe = "Đổi lịch âm sang dương, dương sang âm online";
   return voiHreflang(apDungSeo(metaTrang({ tieuDe, moTa: ND_DOI_LICH.moTa, duong: ND_DOI_LICH.duong, anh: anhBai({ tieuDe: "Đổi lịch âm dương", mang: "lich" }) }),
     await layNoiDungTrang(ND_DOI_LICH.duong)), ND_DOI_LICH.duong, "/en/lunar-converter");
 }

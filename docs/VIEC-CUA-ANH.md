@@ -8,6 +8,15 @@
 
 ---
 
+## SEO-TP (02/01/2027) — tiêu đề + mô tả mới của trang trụ
+
+- Không migration, không env mới. Chỉ web (và sổ từ khoá ở CMS).
+- [ ] Sau khi lên web: Search Console → Kiểm tra URL → Yêu cầu lập chỉ mục cho `/tu-vi`, `/bat-tu`, `/chi-tay`, `/than-so`, `/chiem-tinh`,
+  `/thoi-gian-toi`, `/lich-am`, `/hop-doi`.
+- [ ] Sau 4 tuần: Search Console → Hiệu suất → so 28 ngày trước / sau theo Trang, gửi em ảnh chụp.
+
+---
+
 ## SAT-BAN + GIAO-NAM (01/01/2027) — dùng hết điều khách nhập; đầu năm không lẫn hai năm
 
 - Không migration, không env mới. Deploy engine trước, web sau.

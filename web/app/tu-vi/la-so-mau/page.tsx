@@ -21,7 +21,7 @@ export const revalidate = 21600;
 
 const META: Metadata = metaTrang({
   tieuDe: "Lá số Tử vi mẫu — đọc từng bước cho người mới",
-  moTa: "6 lá số Tử vi minh hoạ được đọc từng bước: Mệnh–Thân, chính tinh, độ sáng, tam phương tứ chính, cách cục, tứ hoá, đại hạn, lưu niên — kèm giải nghĩa thuật ngữ.",
+  moTa: "6 lá số Tử vi mẫu được đọc từng bước cho người mới: cung Mệnh, chính tinh, tam phương tứ chính, đại hạn, lưu niên, kèm giải nghĩa thuật ngữ.",
   duong: "/tu-vi/la-so-mau",
 });
 

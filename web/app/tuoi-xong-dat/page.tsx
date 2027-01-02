@@ -18,7 +18,7 @@ import { chuNamTuoi, lienNN } from "@/lib/chu/nam-tuoi";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/vietnamese-customs/first-footer là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_XONG_DAT.duong);
-  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem tuổi xông đất đầu năm hợp gia chủ, giờ đẹp mùng 1", moTa: ND_XONG_DAT.moTa, duong: ND_XONG_DAT.duong }), await layNoiDungTrang(ND_XONG_DAT.duong)), ND_XONG_DAT.duong);
+  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem tuổi xông đất, xông nhà hợp tuổi gia chủ", moTa: ND_XONG_DAT.moTa, duong: ND_XONG_DAT.duong }), await layNoiDungTrang(ND_XONG_DAT.duong)), ND_XONG_DAT.duong);
 }
 
 export default async function Page() {

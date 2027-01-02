@@ -186,3 +186,41 @@ mệnh gì" dẫn tới "Ngũ hành là gì" / "Vòng tròn ngũ hành" (đang �
 **E-E-A-T / brand SERP**: Organization `sameAs` đã có (Facebook, TikTok, YouTube, X). Person Đức Luân `sameAs` = Facebook cá nhân
 (chủ dự án gửi), nút `rel="me"` ở trang tác giả; bài blog do Đức Luân ký nhúng Person đầy đủ (trước chỉ `@id`). Khoá env `MXH_GOOGLE`
 cho hồ sơ Google Business Profile. Còn thiếu: ảnh chân dung (schema `image`).
+
+## 10. Đợt 7 (SEO-TP, 2027-01-02) — bộ tiêu đề + mô tả trang trụ theo câu người ta thật sự gõ
+
+**Vì sao**: chủ dự án chỉ ra `/chi-tay` có tiêu đề "Xem chỉ tay online: sách tướng xưa & phương Tây · Hiểu Bản Thân" — từ không ai tìm, và
+tên thương hiệu dài chiếm chỗ. Rà 65 trang trụ trên site thật (02/01/2027): 45 tiêu đề > 60 ký tự, 22 mô tả bị cắt "…", 34 mô tả > 150.
+
+**Nguồn số** (lần đầu có số, thay phỏng đoán của mục 4.1): Google Trends Việt Nam 12 tháng (40 nhóm, 5 cụm mỗi nhóm, số tương đối
+0–100 TRONG nhóm) + gợi ý tìm kiếm của Google (hl=vi, gl=vn, ~150 cụm). Không phải lượng tìm tuyệt đối — muốn số tuyệt đối cần
+Keyword Planner hoặc Semrush.
+
+| Điều đo được | Kéo theo |
+|---|---|
+| "chỉ tay phương tây" 0; "sách tướng" có lượt nhưng gợi ý là tên sách / pdf | bỏ khỏi tiêu đề `/chi-tay` |
+| "đường chỉ tay" 39 ≥ "xem chỉ tay" 33; gợi ý đầu: nam, nữ, qua hình ảnh | "Xem chỉ tay qua ảnh: ý nghĩa đường chỉ tay nam, nữ" |
+| "mệnh khuyết" 21 (4 tuần gần đây 81), "vượng gì" 19 > "xem bát tự" 14; "thiếu hành gì" 10 | "mệnh khuyết gì, vượng gì" + một câu hỏi đáp giải nghĩa "khuyết" |
+| "bản đồ sao" 47 so "chiêm tinh" 16 | "Bản đồ sao cá nhân" đứng đầu |
+| "tính số chủ đạo" 40 so "tra cứu thần số học" 2 (nhóm khác) | "tính số chủ đạo" |
+| "gieo quẻ" 49 so "xin quẻ" 1 (nhóm khác; "xin quẻ" nghiêng về xăm Quan Âm) | bỏ "xin quẻ", giữ "hỏi việc" |
+| "lá số tử vi" 46 so "xem tử vi" 23 | "Lập lá số Tử vi" đứng đầu, "xem Tử vi trọn đời" vế sau |
+| gợi ý thứ 3 của "xem tử vi": "xem tử vi 2027 theo ngày tháng năm sinh" | `/thoi-gian-toi` (trước: "3 tháng tới, 12 tháng tới…", không ai gõ) |
+| "hiểu bản thân" gợi ý: "là gì", "để chọn nghề"…; người tìm site gõ "hieuban" | hậu tố trang trụ " · Hieuban" (10 ký tự thay 16) |
+
+**Hai hướng đã cân**: (A) *ăn theo từ khoá to nhất* — "Tử vi 2027, lá số tử vi, xem tử vi online"; (B) *một trang một ý định* — từ khoá
+chính đúng câu người ta gõ + một ý định phụ + tên ngắn. Chọn **B**: site mới nên chưa lên được từ khoá đầu; A nhồi chữ nên Google
+hay tự viết lại tiêu đề, và hai trang cùng từ khoá tranh nhau (trái SEO-1).
+
+**Luật mới** (test `web/lib/tieu-de-tru.test.mjs` khoá): tiêu đề ≤ 60 ký tự kể cả hậu tố; mô tả 90–150 ký tự, ý chính nằm trong ~110 ký
+tự đầu (điện thoại cắt ở đó); từ khoá đứng đầu; không hai trang trụ trùng bốn chữ đầu; tiêu đề hứa gì thì trang phải có. `{nam}` trong
+tiêu đề / mô tả SEO = năm của menu, tự sang năm.
+
+**Gỡ tranh từ khoá**: `/tarot` bỏ "ý nghĩa 78 lá" (của `/tarot/la-bai`) · `/phong-thuy` giữ "hướng nhà hợp tuổi", `/phong-thuy/huong-hop-tuoi`
+chuyển "hướng nhà theo năm sinh" · `/doi-lich-am-duong` bỏ "ngày âm hôm nay", `/lich-am` giữ "lịch âm hôm nay". Sổ từ khoá CMS
+(`cms/src/lib/so-tu-khoa.ts`) thêm các ý định này để bài blog máy viết không tranh.
+
+**Cụm có người tìm mà chưa có trang** (đề xuất, chưa làm): "hợp tuổi vợ chồng" (39 so "thần số học tình yêu" 6; `/hop-doi` chỉ xem thần
+số nên không được hứa "hợp tuổi") và "nốt ruồi trên mặt" (50 so "xem tướng mặt" 18).
+
+**Đo**: Search Console, 28 ngày trước / sau, theo trang: lượt hiện, tỉ lệ bấm, vị trí. Chờ 3–4 tuần rồi mới kết luận.

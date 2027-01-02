@@ -243,7 +243,7 @@ test("CV-4: /co-van mở cho tìm kiếm (không noindex), có hỏi đáp + sch
   const res = await page.goto("/co-van");
   expect(res?.status()).toBe(200);
   for (const r of await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((e) => e.getAttribute("content") ?? ""))) expect(r).not.toContain("noindex");
-  await expect(page).toHaveTitle(/Có nên mở shop, mua nhà, nghỉ việc/);
+  await expect(page).toHaveTitle(/Có nên nghỉ việc, mua nhà/);
   const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(" ");
   for (const k of ["FAQPage", "Service", "BreadcrumbList"]) expect(ld).toContain(k);
   await expect(page.getByTestId("tra-loi-nhanh").or(page.locator("main details").first()).first()).toBeVisible();

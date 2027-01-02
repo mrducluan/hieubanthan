@@ -3,7 +3,7 @@ import type { NoiDungCongCu } from "@/components/seo/GioiThieuCongCu";
 export const ND_LAM_NHA: NoiDungCongCu = {
   duong: "/xem-tuoi-lam-nha",
   ten: "Xem tuổi làm nhà, cưới hỏi",
-  moTa: "Xem tuổi làm nhà, cưới hỏi theo dân gian Việt: tuổi mụ có phạm Kim lâu, Hoang ốc, Tam tai không, năm nào thuận, hướng nên giữ yên trong năm.",
+  moTa: "Xem tuổi làm nhà, cưới hỏi theo năm sinh: năm nay có phạm Kim lâu, Hoang ốc, Tam tai không, năm nào thuận để động thổ.",
   doan: [
     "Dân gian Việt xét ba điều khi định làm nhà hoặc cưới hỏi: Kim lâu (tuổi mụ chia 9 dư 1, 3, 6, 8), Hoang ốc (đếm tay sáu cung Nhất Cát, Nhì Nghi, Tam Địa Sát, Tứ Tấn Tài, Ngũ Thọ Tử, Lục Hoang Ốc) và Tam tai (ba năm liên tiếp theo tam hợp của tuổi).",
     "Tuổi tính là tuổi mụ theo năm âm lịch Việt Nam: năm định làm trừ năm sinh âm lịch rồi cộng một. Người sinh trước Tết thuộc năm âm lịch trước — nhập đủ ngày sinh (hoặc dùng hồ sơ trên máy) để tính chính xác.",
@@ -23,7 +23,7 @@ export const ND_LAM_NHA: NoiDungCongCu = {
 export const ND_XONG_DAT: NoiDungCongCu = {
   duong: "/tuoi-xong-dat",
   ten: "Xem tuổi xông đất",
-  moTa: "Chọn tuổi xông đất đầu năm hợp với gia chủ: tam hợp, lục hợp với năm và tuổi chủ nhà, can và mệnh nạp âm tương sinh; tránh tuổi xung, tuổi đang Tam tai; giờ đẹp mùng 1.",
+  moTa: "Xem tuổi xông đất đầu năm hợp tuổi gia chủ: chọn năm sinh chủ nhà, có ngay các tuổi hợp, tuổi nên tránh và giờ đẹp mùng 1 Tết.",
   doan: [
     "Người xông đất (xông nhà) là người đầu tiên bước vào nhà sau giao thừa. Dân gian chọn tuổi hợp với năm mới và với gia chủ để mở đầu năm thuận hoà.",
     "Trang xét: địa chi tam hợp / lục hợp với năm và với tuổi gia chủ; thiên can ngũ hợp hoặc sinh can gia chủ; mệnh nạp âm sinh hoặc cùng hành với gia chủ. Bỏ tuổi xung năm, xung gia chủ và tuổi đang Tam tai.",
@@ -42,7 +42,7 @@ export const ND_XONG_DAT: NoiDungCongCu = {
 export const ND_HAN_NAM: NoiDungCongCu = {
   duong: "/phong-thuy/huong-xau-nam",
   ten: "Hướng xấu theo năm",
-  moTa: "Hướng nên giữ yên trong năm theo phong thuỷ truyền thống: Thái Tuế, Tuế Phá, Tam Sát, Ngũ Hoàng, Nhị Hắc, kèm bàn phi tinh 9 cung của năm — để tránh động thổ, sửa chữa lớn phía đó.",
+  moTa: "Hướng nên tránh động thổ, sửa nhà trong năm: Thái Tuế, Tam Sát, Ngũ Hoàng nằm ở phía nào, kèm bàn phi tinh 9 cung từng năm.",
   doan: [
     "Thái Tuế là phương của chi năm, Tuế Phá là phương đối diện. Tam Sát là ba sơn đối với tam hợp của năm. Ngũ Hoàng và Nhị Hắc là nơi sao 5 và sao 2 bay tới trong bàn phi tinh lưu niên (Huyền Không).",
     "Năm phong thuỷ đổi tại Lập xuân (khoảng 4/2 dương lịch), không phải 1/1 hay mùng 1 Tết.",
@@ -60,7 +60,7 @@ export const ND_HAN_NAM: NoiDungCongCu = {
 export const ND_SAO_HAN: NoiDungCongCu = {
   duong: "/xem-sao-han",
   ten: "Xem sao hạn theo tuổi",
-  moTa: "Xem sao hạn năm nay theo tuổi mụ và giới tính (La Hầu, Thổ Tú, Thuỷ Diệu, Thái Bạch, Thái Dương, Vân Hán, Kế Đô, Thái Âm, Mộc Đức) — lời đời thường, việc nên làm, không hướng dẫn cúng sao, không bán vật phẩm.",
+  moTa: "Xem sao hạn theo tuổi và giới tính: năm nay sao nào chiếu mệnh (La Hầu, Kế Đô, Thái Bạch, Thái Dương…), việc nên làm trong năm.",
   doan: [
     "Sao hạn là tập quán xếp theo tuổi mụ và giới tính của người Việt: chín sao Cửu Diệu xoay vòng từ tuổi 10, mọi người cùng tuổi cùng giới đều chung một sao. Trang tính đúng theo bảng lịch vạn niên, rồi đọc mỗi sao bằng lời đời thường: năm nên để ý điều gì, việc nhỏ nên làm.",
     "Đây là tục lệ, không phải phép tính từ ngày giờ sinh của riêng bạn. Lá số Tử vi, Bát tự tính từ ngày giờ sinh sát với bạn hơn — khi hai bên nói khác nhau, hãy tin phần đọc từ lá số của bạn.",

@@ -73,8 +73,8 @@ const tuNd = (nd: NoiDungCongCu, tieu_de_seo: string, chu: BangChu): MucSoTrang 
 export const SO_TRANG: readonly MucSoTrang[] = [
   // ---------------- A · trang công cụ (hằng ND trong app/<mảng>/page.tsx)
   { duong: "/than-so", nhom: "cong_cu", ten: "Thần số học", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem thần số học online ở đây được gì?", "dap": "Nhập họ tên và ngày sinh, bạn có ngay số chủ đạo (đường đời), số sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh và năm cá nhân, mỗi số kèm cách tính từng bước để tự kiểm. Có hai cách cộng đường đời và trường phái Pitago, Phillips (4 Kim Tự Tháp). Miễn phí, không cần tài khoản.", "lien_ket": [{"href": "/than-so/y-nghia-so", "ten": "Ý nghĩa 12 con số"}, {"href": "/than-so/nam-ca-nhan", "ten": "Năm cá nhân 1–9"}]}, chu: CHU_THAN_SO,
-    tieu_de_seo: "Xem thần số học online miễn phí: tra số chủ đạo",
-    mo_ta_seo: "Xem thần số học online miễn phí theo họ tên và ngày sinh: tính số chủ đạo, sứ mệnh, linh hồn, nhân cách từng bước, biểu đồ ngày sinh và năm cá nhân.",
+    tieu_de_seo: "Xem thần số học online: tính số chủ đạo miễn phí",
+    mo_ta_seo: "Xem thần số học theo tên và ngày tháng năm sinh: tính số chủ đạo, biểu đồ ngày sinh, năm cá nhân, kèm ý nghĩa và cách tính từng con số. Miễn phí.",
     doan: [
       "Nhập họ tên khai sinh và ngày sinh (dương lịch, hoặc âm lịch để hệ thống đổi giúp). Máy tính ra số đường đời, số sứ mệnh, số linh hồn, số nhân cách — mỗi con số hiện rõ từng bước cộng rút gọn, giữ số cái 11, 22, 33.",
       "Mỗi con số có ba phần: diễn giải từ kho tri thức có ghi nguồn (kèm mặt tối, không chỉ lời hay), phần kiểm chứng để bạn tích những nét đúng với mình, và cách tính từng bước để tự kiểm lại. Ngoài bốn số cốt lõi còn có dải đời (đỉnh cao, thử thách), năm và tháng cá nhân, biểu đồ ngày sinh và mũi tên, nợ nghiệp.",
@@ -95,8 +95,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     // MENU-HN (2026-12-24): trang đã gộp /ban-than (HN-GOP) và có "nên làm · nên cân nhắc" (HN-NL) — chữ SEO nói đúng trang đang có.
     // Từ khoá của trang: "ngày cá nhân hôm nay", "hôm nay nên làm gì theo ngày sinh". KHÔNG nhắm "tử vi hôm nay 12 con giáp"
     // (trang không viết dự đoán theo con giáp) và "ngày tốt / lịch âm hôm nay" (thuộc /xem-ngay-tot, /lich-am — SEO-1).
-    tieu_de_seo: "Hôm nay của bạn: ngày cá nhân, việc nên làm theo ngày sinh",
-    mo_ta_seo: "Mỗi ngày một trang theo ngày sinh của bạn: số ngày cá nhân, việc nên làm và nên cân nhắc, giờ tốt, ba lá của ngày, tuần này và tháng này. Miễn phí.",
+    tieu_de_seo: "Ngày cá nhân hôm nay: nên làm gì theo ngày sinh",
+    mo_ta_seo: "Hôm nay nên làm gì theo ngày sinh của bạn: ngày cá nhân số mấy, giờ tốt, việc nên làm và nên cân nhắc, ba lá của ngày. Miễn phí.",
     doan: [
       "Ngày cá nhân tính từ ngày và tháng sinh của bạn cộng với ngày đang xem, rút gọn về 1–9. Mỗi con số gợi một chủ đề cho ngày: bắt đầu, lắng nghe, gặp gỡ, sắp xếp, thay đổi, chăm sóc, suy ngẫm, quyết định, khép lại.",
       "Trang chia ba nhịp. Hôm nay: thẻ ngày, việc nên làm và nên cân nhắc, ba lá của ngày, giờ tốt sắp tới. Tuần & tháng: bảy ngày tới, tháng và năm cá nhân. Về tôi: bốn con số của bạn, các cách nhìn khác về bạn, bài đã lưu.",
@@ -112,8 +112,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/xem-ngay-tot", ten: "Xem ngày tốt hôm nay" }, { href: "/than-so/nam-ca-nhan", ten: "Năm cá nhân 1–9" }, { href: "/than-so", ten: "Thần số học" }, { href: "/co-van", ten: "Hỏi một quyết định" }, { href: "/hop-doi", ten: "Hợp đôi" }],
   } },
   { duong: "/hop-doi", nhom: "cong_cu", ten: "Hợp đôi", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem hợp đôi theo ngày sinh ở đây thế nào?", "dap": "Chọn người ấy là người yêu, bạn bè, đồng nghiệp, sếp hay người thân, rồi nhập ngày sinh. Thần số so số chủ đạo và các cặp số theo tên, nói chỗ hai người dễ hoà, chỗ dễ va và việc nên cùng làm, không chấm điểm hợp hay khắc. Muốn điểm tham khảo theo Tử vi thì dùng mục Xem lá số 2 người.", "lien_ket": [{"href": "/tu-vi#hop-tham", "ten": "Xem lá số 2 người (Tử vi)"}, {"href": "/hop-doi/cap-so", "ten": "Số chủ đạo nào hợp nhau"}]}, chu: CHU_HOP_DOI,
-    tieu_de_seo: "Xem hợp đôi theo ngày sinh: thần số học hai người",
-    mo_ta_seo: "Xem hợp đôi theo ngày sinh bằng thần số học cho người yêu, vợ chồng, bạn bè, đồng nghiệp: hai người hoà ở đâu, va ở đâu, việc nên cùng làm. Miễn phí.",
+    tieu_de_seo: "Thần số học tình yêu: xem hợp đôi theo ngày sinh",
+    mo_ta_seo: "Xem hợp đôi bằng thần số học theo ngày sinh hai người: hợp ở đâu, dễ va ở đâu, nên cùng làm gì. Dùng cho người yêu, vợ chồng, bạn bè.",
     doan: [
       "Chọn người ấy là ai với bạn — người yêu, bạn bè, đồng nghiệp, sếp hay người thân — rồi nhập ngày sinh (tên không bắt buộc). Hệ thống so cặp số đường đời và các cặp số theo tên, đọc theo đúng loại quan hệ đó, kèm nhịp năm cá nhân của hai người.",
       "Thần số không chấm điểm “hợp” hay “khắc”: hai con số nào cũng có chỗ dễ hoà và chỗ dễ va. Bạn có thể gửi link mời để người ấy tự nhập ngày sinh của họ — link chỉ chứa tên hiển thị và con số, không chứa ngày sinh.",
@@ -129,8 +129,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/than-so", ten: "Thần số học của bạn" }, { href: "/hop-doi/cap-so", ten: "Số chủ đạo nào hợp nhau" }, { href: "/than-so/tinh-yeu", ten: "Số chủ đạo trong tình yêu" }, { href: "/than-so/y-nghia-so", ten: "Ý nghĩa 12 con số" }],
   } },
   { duong: "/tu-vi", nhom: "cong_cu", ten: "Tử vi", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem Tử vi online ở đây được gì?", "dap": "Nhập ngày giờ sinh, giới tính và nơi sinh, bạn có ngay lá số Tử vi 12 cung tính theo âm lịch Việt Nam, kèm bài đọc trọn đời theo từng mảng: tính cách, công việc, tiền bạc, tình cảm, sức khoẻ, các giai đoạn 10 năm, năm nay và 3 tháng tới. Lá số và ba chương đầu miễn phí, không cần tài khoản.", "lien_ket": [{"href": "/nam/{nam}#theo-tuoi", "ten": "Tử vi năm {nam} theo tuổi"}, {"href": "/thoi-gian-toi", "ten": "12 tháng tới theo lá số của bạn"}, {"href": "/tu-vi/la-so-mau", "ten": "Cách đọc lá số Tử vi"}]}, chu: CHU_TU_VI,
-    tieu_de_seo: "Xem Tử vi online: lập lá số Tử vi trọn đời miễn phí",
-    mo_ta_seo: "Lập lá số Tử vi trọn đời miễn phí theo giờ, ngày, nơi sinh (âm lịch Việt Nam): 12 cung, đại hạn 10 năm, năm nay, 3 tháng tới, bài đọc bằng lời thường.",
+    tieu_de_seo: "Lập lá số Tử vi, xem Tử vi trọn đời miễn phí",
+    mo_ta_seo: "Lập lá số Tử vi theo ngày giờ sinh, có ngay lá số 12 cung và bài đọc dễ hiểu về công việc, tiền bạc, tình cảm, vận hạn từng giai đoạn.",
     doan: [
       "Bạn nhập ngày giờ sinh, giới tính và nơi sinh (63 tỉnh thành hoặc nước ngoài). Lá số 12 cung hiện ngay, tính theo âm lịch Việt Nam, có xử lý giờ lịch sử trước năm 1975; sinh ở nước ngoài thì lập theo giờ nơi sinh. Chạm vào cung nào cũng thấy các sao trong cung, độ sáng của sao và lối đọc kỹ từng sao.",
       "Dưới lá số là bài đọc từng mảng đời bằng lời thường: con người bạn, các giai đoạn cuộc đời, công việc, tiền bạc, tình yêu, gia đình, sức khoẻ, bạn bè, nhà cửa, mảng nào kéo mảng nào, năm nay và 3 tháng tới, mười năm tới, lời khuyên. Ba chương đầu đọc ngay; các chương sau có thể cần Sao. Mỗi mảng có mức Thuận lợi, Cân bằng hoặc Cần lưu ý, kèm việc nên làm. Thuật ngữ gom ở mục “Vì sao nói vậy” cho ai muốn đối chiếu sách.",
@@ -149,8 +149,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/tu-vi/chinh-tinh", ten: "14 chính tinh" }, { href: "/tu-vi/cung", ten: "12 cung" }, { href: "/tu-vi/la-so-mau", ten: "Lá số mẫu đọc từng bước" }],
   } },
   { duong: "/bat-tu", nhom: "cong_cu", ten: "Bát tự", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem Bát tự (Tứ trụ) online ở đây được gì?", "dap": "Từ giờ, ngày, tháng, năm sinh, hệ thống lập bốn trụ theo tiết khí, chấm sức năm hành Kim, Mộc, Thuỷ, Hoả, Thổ để thấy hành nào nhiều, hành nào thiếu, nêu dụng thần theo hai cách, đại vận 10 năm, rồi đọc từng mảng đời bằng lời thường. Lá số và ba chương đầu miễn phí.", "lien_ket": [{"href": "/bat-tu/menh-theo-nam", "ten": "Sinh năm nào mệnh gì"}, {"href": "/bat-tu/thap-than", "ten": "10 thập thần là gì"}]}, chu: CHU_BAT_TU,
-    tieu_de_seo: "Xem Bát tự online: lá số Tứ trụ, ngũ hành thiếu gì",
-    mo_ta_seo: "Xem Bát tự (Tứ trụ) miễn phí theo giờ sinh: mệnh thiếu hành gì, ngũ hành chấm điểm công khai, thập thần, dụng thần hai cách, đại vận 10 năm, bài đọc lời thường.",
+    tieu_de_seo: "Xem Bát tự online: mệnh khuyết gì, vượng gì?",
+    mo_ta_seo: "Xem Bát tự (Tứ trụ) theo ngày giờ sinh: mệnh khuyết hành gì, vượng hành gì, nên bù ra sao. Lá số và ba chương đầu bài đọc miễn phí.",
     doan: [
       "Bạn từng được bảo mình thiếu Thuỷ nên đặt cái này, đeo cái kia? Trước khi bù, cần biết thật sự mình thiếu gì. Trang lập bốn trụ từ ngày giờ sinh, chấm năm hành theo thang điểm ghi rõ, rồi cho bạn xem hành nào dư, hành nào hụt và sức của chính bạn đang mạnh hay yếu. Thiếu một hành chưa hẳn là phải bù đúng hành đó.",
       "Hay bị nhầm nhất: “mệnh” theo năm sinh (như Hải Trung Kim, Lư Trung Hoả) khác với hành của bạn trong Bát tự. Bát tự lấy hành từ can của ngày sinh, nên hai người cùng tuổi vẫn có thể mang hai hành khác nhau. Bảng chi tiết vẫn ghi mệnh theo năm để bạn đối chiếu với điều đã nghe.",
@@ -158,6 +158,7 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     ],
     hoi_dap: [
       { hoi: "Mệnh tôi thiếu hành gì, nên bù thế nào?", dap: "Bài đọc có biểu đồ năm cột cho thấy hành nào dư, hành nào hụt. Thiếu một hành chưa hẳn phải bù đúng hành đó, còn tuỳ sức bạn mạnh hay yếu. Bài đọc gợi ý bằng thói quen, ví dụ thiếu Kim dễ khó nói “không”, nên lập danh sách việc mỗi sáng. “Mệnh” theo năm sinh (như Hải Trung Kim) khác với hành của bạn trong Bát tự." },
+      { hoi: "Mệnh khuyết là gì, xem mệnh khuyết gì ở đâu trên trang?", dap: "“Mệnh khuyết” là cách gọi quen của hành mà lá số cần thêm cho cân, thường tìm theo mùa sinh và sức của chính bạn. Nó không hẳn là hành vắng mặt trong tám chữ. Trên trang, biểu đồ năm hành cho thấy hành nào vượng, hành nào yếu; phần dụng thần nói hành nên thêm theo hai cách và ghi rõ khi hai cách khác nhau." },
       { hoi: "Bát tự là gì, tứ trụ là gì?", dap: "Bát tự là tám chữ can chi của năm, tháng, ngày, giờ sinh. Mỗi cặp can chi là một trụ, bốn trụ gọi là tứ trụ. Từ tám chữ ấy, người xưa xét năm hành Kim, Mộc, Thuỷ, Hoả, Thổ nhiều ít ra sao, và hành của chính bạn (gọi là nhật chủ, lấy từ can ngày sinh) đứng ở đâu giữa chúng." },
       { hoi: "Dụng thần là gì, vì sao trang đưa hai cách?", dap: "Dụng thần là hành giúp lá số cân hơn. Sách xưa có nhiều lối tìm, trang đưa hai lối hay dùng: cân sức mạnh yếu (có xét nóng lạnh theo mùa sinh) và theo tháng sinh. Hai lối có khi ra cùng hành, có khi không. Khi khác nhau, mục “Cách nào đúng với bạn?” giúp bạn tự so bằng vài năm đã qua." },
       { hoi: "Không biết giờ sinh thì có xem được không?", dap: "Xem được, nhưng có giới hạn. Chọn “Không biết giờ”, trang tạm lấy 12 giờ trưa và ghi rõ trên bài. Ba trụ năm, tháng, ngày thường vẫn tính đủ nên hành của bạn thường không đổi, trừ khi bạn sinh đúng ngày chuyển tiết hay ngày Lập xuân; phần dựa vào trụ giờ như tỉ lệ năm hành, con cái, tuổi về sau chỉ nên đọc để tham khảo. Hỏi lại người nhà nếu được." },
@@ -169,8 +170,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/bat-tu/thap-than", ten: "10 thập thần" }, { href: "/bat-tu/nhat-chu", ten: "10 nhật chủ" }, { href: "/tu-dien", ten: "Từ điển thuật ngữ" }],
   } },
   { duong: "/kinh-dich", nhom: "cong_cu", ten: "Kinh Dịch", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Gieo quẻ Kinh Dịch online ở đây thế nào?", "dap": "Gõ điều bạn đang phân vân rồi gieo ba đồng xu sáu lần. Hệ thống lập quẻ chủ, hào động và quẻ biến trong 64 quẻ, 384 hào, rồi trả lời đúng việc bạn hỏi bằng lời thường, kèm nguyên văn lời quẻ. Quẻ là gợi ý để cân nhắc, không quyết thay bạn.", "lien_ket": [{"href": "/kinh-dich/que", "ten": "Ý nghĩa 64 quẻ Kinh Dịch"}]}, chu: CHU_KINH_DICH,
-    tieu_de_seo: "Gieo quẻ Kinh Dịch online miễn phí: xin quẻ hỏi việc",
-    mo_ta_seo: "Gieo quẻ Kinh Dịch online miễn phí, xin quẻ cho một việc cụ thể: gieo đồng xu hoặc Mai Hoa theo giờ, 64 quẻ, 384 hào, trả lời đúng việc bạn hỏi.",
+    tieu_de_seo: "Gieo quẻ Kinh Dịch online hỏi việc, miễn phí",
+    mo_ta_seo: "Gieo quẻ Kinh Dịch online cho việc bạn đang phân vân: công việc, tiền bạc, tình cảm. Gieo ba đồng xu hoặc Mai Hoa, lời giải quẻ dễ hiểu.",
     doan: [
       "Đang phân vân một việc — nhận lời mời, dọn nhà, mở quán, nói chuyện lại với một người? Gieo một quẻ, nhận câu trả lời ngắn bằng lời thường: việc đang thuận hay cần đổi cách, và nên làm gì trong tuần này. Quẻ do máy gieo ngẫu nhiên, theo giờ, theo số hay phương vị (Mai Hoa), hoặc bạn tự gieo ba đồng xu — không bước nào tự chọn quẻ thay bạn.",
       "Lời đọc gồm quẻ chủ, hào động, quẻ biến; trích nguyên văn Chu Dịch (quái từ, hào từ, Thoán truyện) kèm dịch nghĩa và lời giải thích dễ hiểu. Mỗi lời đọc có mặt tối và câu hỏi tự soi.",
@@ -187,8 +188,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/kinh-dich/que", ten: "64 quẻ Kinh Dịch" }, { href: "/tu-dien", ten: "Từ điển thuật ngữ" }],
   } },
   { duong: "/phong-thuy", nhom: "cong_cu", ten: "Phong thuỷ", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem hướng nhà hợp tuổi ở đây thế nào?", "dap": "Nhập năm sinh và giới tính để biết cung phi, bốn hướng tốt và bốn hướng nên tránh theo Bát trạch. Đo hướng cửa bằng la bàn điện thoại hoặc trên bản đồ, rồi khảo sát từng phòng để biết chỗ hợp, chỗ nên điều chỉnh, kèm việc làm được ngay không tốn tiền. Dùng được cho nhà phố và chung cư.", "lien_ket": [{"href": "/phong-thuy/huong-hop-tuoi", "ten": "Bảng tuổi nào hợp hướng nào"}, {"href": "/xem-tuoi-lam-nha", "ten": "Xem tuổi làm nhà"}]}, chu: CHU_PHONG_THUY,
-    tieu_de_seo: "Xem hướng nhà hợp tuổi: phong thuỷ nhà ở online",
-    mo_ta_seo: "Xem hướng nhà hợp tuổi theo năm sinh và giới tính (Bát trạch): 4 hướng tốt, 4 hướng xấu, đo hướng cửa bằng la bàn điện thoại, phong thuỷ từng phòng.",
+    tieu_de_seo: "Xem hướng nhà hợp tuổi, phong thuỷ nhà ở online",
+    mo_ta_seo: "Xem hướng nhà hợp tuổi theo năm sinh: 4 hướng tốt, 4 hướng xấu. Đo hướng cửa bằng điện thoại, xem hướng bếp, bàn thờ, giường ngủ.",
     doan: [
       "Nhà bạn đang ở — hay căn định mua — có hợp bạn không, và nếu chỉ kê lại một món đồ thì kê gì? Nhập năm sinh, đo hướng cửa bằng điện thoại, trang đọc cho bạn bằng lời thường: bạn hợp phía nào, từng phòng nên đặt gì, tháng nào nên sửa. Phần sách vở (du niên, phi tinh) gập lại cho ai muốn mở.",
       "Bạn có thể đo hướng nhà bằng la bàn điện thoại hoặc nhập độ, xem bàn Huyền Không phi tinh theo vận, và khai bố cục nhà (phòng nào ở phương nào, 18 dấu hiệu quan sát được) để nhận nhận xét gắn với từng mục kho tri thức.",
@@ -206,8 +207,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
   } },
   // NT-1: Nhân tướng học — tự quan sát gương mặt trong gương, không cần ảnh.
   { duong: "/nhan-tuong", nhom: "cong_cu", ten: "Nhân tướng học", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem tướng mặt online ở đây thế nào?", "dap": "Bạn tự soi gương theo 6 bước, hoặc chọn ảnh để máy đặt điểm mốc ngay trên điện thoại (ảnh không gửi đi), rồi trả lời vài câu về trán, mắt, mũi, miệng, cằm. Bài đọc theo Tam đình, Ngũ quan và 12 cung tướng mặt của sách xưa, bằng lời thường. Chỉ xem tướng chính mình.", "lien_ket": [{"href": "/nhan-tuong/bo-vi", "ten": "Các bộ vị trên gương mặt"}]}, chu: CHU_NHAN_TUONG,
-    tieu_de_seo: "Xem tướng mặt online: nhân tướng học khuôn mặt",
-    mo_ta_seo: "Nhân tướng học tự quan sát: trả lời 31 câu về trán, mày, mắt, mũi, miệng, cằm trong gương — bài đọc 8 chương theo Ma Y, Băng Giám, Nội Kinh: tính cách, công việc, sức khoẻ, tuổi lưu niên. Không cần gửi ảnh.",
+    tieu_de_seo: "Xem tướng mặt qua ảnh: nhân tướng học nam và nữ",
+    mo_ta_seo: "Xem tướng mặt online theo nhân tướng học: trán, mắt, mũi, miệng, cằm nói gì về tính cách, công việc, tình cảm. Ảnh được đo ngay trên máy bạn.",
     doan: [
       "Gương mặt kể gì về bạn? Đứng trước gương, trả lời 31 câu ngắn theo sáu bước (tổng thể, trán và mày, mắt, mũi và gò má, miệng cằm tai, giọng và dáng) — trang ghép điều bạn thấy với cách đọc của sách tướng xưa thành bài đọc tám chương: dáng mặt theo năm hành, tính cách, công việc và tiền bạc, tình cảm, sức khoẻ, năm nay nhìn vào đâu, tướng và lá số, việc nên làm.",
       "Không cần gửi ảnh: mọi câu trả lời nằm trên máy bạn. Phần ‘Y tướng’ chỉ nói hệ cơ quan sách xưa gắn với từng vùng và việc đi khám, không đoán bệnh. Không điểm số, không ‘tướng xấu’, không xem tướng người khác.",
@@ -225,8 +226,8 @@ export const SO_TRANG: readonly MucSoTrang[] = [
   } },
   // TR-1: Tarot — tự xáo, rút, lật; bốn trường phái có sách; không phán.
   { duong: "/tarot", nhom: "cong_cu", ten: "Tarot", o: O_CONG_CU, mac_dinh: { tra_loi_nhanh: {"hoi": "Xem Tarot online ở đây thế nào?", "dap": "Gõ câu hỏi, chọn trải bài (một lá, ba lá, Hai lựa chọn, Khi nào…), xáo rồi tự rút từ 78 lá. Bài đọc trả lời đúng câu bạn hỏi, kể các lá theo thứ tự, nói lá xuôi hay ngược và việc nên làm trong 72 giờ. Tarot là tấm gương để suy nghĩ, không phải lời dự báo.", "lien_ket": [{"href": "/tarot/la-bai", "ten": "Ý nghĩa 78 lá bài Tarot"}]}, chu: CHU_TAROT,
-    tieu_de_seo: "Xem Tarot online miễn phí: rút bài, ý nghĩa 78 lá",
-    mo_ta_seo: "Trải bài Tarot online: nhấn giữ xáo bài, tự rút từ quạt 78 lá, lật từng lá. Bài đọc ghép Waite, Golden Dawn (Thoth), Marseille, B.O.T.A.: từng vị trí, phẩm giá nguyên tố, nhịp thời gian gợi ý, việc nên làm. Ý nghĩa 78 lá xuôi và ngược.",
+    tieu_de_seo: "Xem Tarot online miễn phí: tình yêu, công việc",
+    mo_ta_seo: "Rút bài Tarot online miễn phí: gõ câu hỏi về tình yêu, công việc, tiền bạc, tự xáo và rút bài, có lời giải từng lá cho điều bạn hỏi.",
     doan: [
       "Tarot ở đây là cách nhìn lại một việc qua hình ảnh: bạn đặt câu hỏi, nhấn giữ để xáo (nhịp tay bạn thành hạt giống xáo bài), tự rút lá từ quạt 78 lá úp rồi lật từng lá. Bài đọc tám chương mở bằng phần trả lời đúng câu bạn hỏi (nghiêng về có, có điều kiện hay chưa nên vội — vì sao, điều cần gỡ trước, 3 việc nên làm), rồi ghép bốn trường phái có sách — Waite (chuyện gì đang diễn ra), Golden Dawn và Thoth (phẩm giá nguyên tố giữa các lá, decan hoàng đạo), Marseille (hướng nhìn của nhân vật, việc để làm), B.O.T.A. (lá soi nếp nghĩ nào của bạn).",
       "Năm kiểu trải bài: một lá, ba lá (quá khứ – hiện tại – sắp tới, hoặc tình huống – điều cản – lời khuyên), năm lá chữ thập, Celtic Cross mười lá. Có hồ sơ Nhân tướng (bạn tự soi gương) thì chương “Tướng và lá bài” chọn lá đại diện cho chính bạn.",
@@ -243,14 +244,14 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     lien_ket: [{ href: "/tarot/la-bai", ten: "Ý nghĩa 78 lá bài" }, { href: "/kinh-dich", ten: "Kinh Dịch (gieo quẻ cho một việc)" }, { href: "/nhan-tuong", ten: "Nhân tướng học (lá đại diện)" }, { href: "/huyen-hoc", ten: "Các hệ thống khác" }],
   } },
   // HL-1 / TDG-1: công cụ hoàng lịch + tuổi — giới thiệu + hỏi đáp mặc định ở app/*/noi-dung.ts.
-  tuNd(ND_XEM_NGAY, "Xem ngày tốt hôm nay: lịch vạn niên, giờ hoàng đạo", CHU_XEM_NGAY),
-  tuNd(ND_LAM_NHA, "Xem tuổi làm nhà, cưới hỏi: Kim lâu, Hoang ốc, Tam tai", CHU_LAM_NHA),
-  tuNd(ND_XONG_DAT, "Xem tuổi xông đất đầu năm hợp gia chủ, giờ đẹp mùng 1", CHU_XONG_DAT),
+  tuNd(ND_XEM_NGAY, "Xem ngày tốt xấu hôm nay: lịch vạn niên, ngày đẹp", CHU_XEM_NGAY),
+  tuNd(ND_LAM_NHA, "Xem tuổi làm nhà, cưới hỏi: Kim lâu, Tam tai", CHU_LAM_NHA),
+  tuNd(ND_XONG_DAT, "Xem tuổi xông đất, xông nhà hợp tuổi gia chủ", CHU_XONG_DAT),
   tuNd(ND_HAN_NAM, "Hướng xấu theo năm: Thái Tuế, Tam Sát, Ngũ Hoàng", CHU_HAN_NAM),
-  tuNd(ND_SAO_HAN, "Xem sao hạn theo tuổi: La Hầu, Kế Đô, Thái Bạch", CHU_SAO_HAN),   // MT-ĐS B3
-  tuNd(ND_DOI_LICH, "Đổi lịch âm dương: ngày âm hôm nay, can chi", CHU_DOI_LICH),   // SEO-L5
-  tuNd(ND_THOI_GIAN_TOI, "3 tháng tới, 12 tháng tới và năm tới của bạn", CHU_THOI_GIAN_TOI),   // NAM-2
-  tuNd(ND_CHAN_DUNG, "Chân dung tổng hợp: bạn là người thế nào", CHU_CHAN_DUNG),   // CD-1
+  tuNd(ND_SAO_HAN, "Xem sao hạn theo tuổi năm nay: nam mạng, nữ mạng", CHU_SAO_HAN),   // MT-ĐS B3
+  tuNd(ND_DOI_LICH, "Đổi lịch âm sang dương, dương sang âm online", CHU_DOI_LICH),   // SEO-L5
+  tuNd(ND_THOI_GIAN_TOI, "Tử vi {nam} theo ngày giờ sinh: vận hạn 12 tháng", CHU_THOI_GIAN_TOI),   // NAM-2
+  tuNd(ND_CHAN_DUNG, "Xem tính cách theo ngày tháng năm sinh của bạn", CHU_CHAN_DUNG),   // CD-1
   { duong: "/ban-than", nhom: "cong_cu", ten: "Hồ sơ bản thân", o: ["seo", "khoi_duoi", "khoi_cuoi"], mac_dinh: {
     tieu_de_seo: "Hồ sơ bản thân",
     mo_ta_seo: "Trang của bạn: bốn con số chủ đạo, nhịp ngày – tháng – năm cá nhân, bản đồ con số và lối tắt sang hợp đôi, huyền học.",
@@ -262,12 +263,12 @@ export const SO_TRANG: readonly MucSoTrang[] = [
   // GIA-99: bảng giá + lối vào các gói xem theo nhu cầu (docs/GOI-XEM-VA-GIA-2026-11.md).
   { duong: "/goi-xem", nhom: "cong_cu", ten: "Gói xem luận giải", o: O_TRANG_PHU, mac_dinh: {
     tieu_de_seo: "Gói xem luận giải: Tử vi, Bát tự, Thần số, năm mới", h1: "Gói xem luận giải: chọn theo điều bạn đang cần biết",
-    mo_ta_seo: "Các gói xem luận giải theo nhu cầu: năm mới, lá số Tử vi trọn đời, Bát tự, bản đồ con số, chân dung tổng hợp. Chương đầu miễn phí; trả từng lần, gói nhiều lần hoặc hội viên năm.",
+    mo_ta_seo: "Các gói xem luận giải Tử vi, Bát tự, thần số học, năm mới: giá từng lần, gói nhiều lần và hội viên năm. Chương đầu đọc miễn phí.",
   } },
   // QLNS-1 (chủ dự án 2026-11-25): trang sở hữu cụm "quản lý nhân sự" kèm bổ ngữ "theo ngũ hành" (SEO-1).
   { duong: "/quan-ly-nhan-su", nhom: "cong_cu", ten: "Bản đồ quản lý nhân sự", o: O_TRANG_PHU, mac_dinh: {
     tieu_de_seo: "Quản lý nhân sự theo ngũ hành: bản đồ đội ngũ", h1: "Quản lý nhân sự theo ngũ hành: giao đúng việc, giảm va chạm",
-    mo_ta_seo: "Bản đồ quản lý nhân sự cho chủ doanh nghiệp, trưởng nhóm: 5 hành của cả đội, cách phối hợp với từng người, tình huống hay gặp và kế hoạch 30 ngày. Xem mẫu miễn phí.",
+    mo_ta_seo: "Bản đồ quản lý nhân sự cho chủ doanh nghiệp, trưởng nhóm: 5 hành của cả đội, cách phối hợp từng người, tình huống hay gặp, kế hoạch 30 ngày.",
   } },
   { duong: "/hoi-vien", nhom: "cong_cu", ten: "Hội viên năm", o: O_TRANG_PHU, mac_dinh: {
     tieu_de_seo: "Hội viên năm — mở mọi luận giải, mua một lần", h1: "Hội viên năm",
@@ -286,48 +287,48 @@ export const SO_TRANG: readonly MucSoTrang[] = [
 
   // ---------------- B · trang tĩnh / giới thiệu
   { duong: "/", nhom: "tinh", ten: "Trang chủ", o: O_TINH, mac_dinh: {
-    tieu_de_seo: "Hiểu Bản Thân — Huyền học & thấu hiểu bản thân miễn phí", h1: "Bạn là số mấy?",
+    tieu_de_seo: "Hiểu Bản Thân (Hieuban): xem huyền học online miễn phí", h1: "Bạn là số mấy?",
     loi_dan: "Nhập tên và ngày sinh. 30 giây sau bạn biết mình mạnh ở đâu, hay vấp ở đâu, và *năm nay nên dồn sức vào việc gì*.",
     chu: CHU_TRANG_CHU, hinh: HINH_TRANG_CHU,
     mo_ta_seo: "Thần số học, Tử vi, Bát tự, Kinh Dịch, Phong thuỷ, Nhân tướng, Tarot: tính toán minh bạch, diễn giải có nguồn, câu hỏi để tự soi. Miễn phí.",
   } },
   // Hub Huyền học (trước 2026-10-27 là /kham-pha "Khám phá" — 308 về đây, lib/chuyen-huong.json).
   { duong: "/huyen-hoc", nhom: "tinh", ten: "Huyền học", o: O_TINH, mac_dinh: { chu: CHU_HUYEN_HOC, hinh: HINH_HUYEN_HOC,
-    tieu_de_seo: "Huyền học là gì? Tám môn huyền học xem online miễn phí",
-    mo_ta_seo: "Huyền học và thần số học trong một hồ sơ: lá số Tử vi, Bát tự, quẻ Kinh Dịch, phong thuỷ, nhân tướng, Tarot, Kỳ Môn Độn Giáp. Minh bạch, có nguồn, miễn phí.",
+    tieu_de_seo: "Huyền học là gì, gồm những gì? Xem online miễn phí",
+    mo_ta_seo: "Huyền học gồm những môn nào: Tử vi, Bát tự, Kinh Dịch, phong thuỷ, nhân tướng, Tarot, Kỳ Môn, chiêm tinh. Hiểu nhanh từng môn và xem ngay.",
     h1: "Huyền học — chín cách nhìn lại mình",
     // AIO: câu đầu định nghĩa thẳng "huyền học là gì" (≤ 45 chữ) để máy tìm kiếm / AI trích nguyên câu.
     loi_dan: "Huyền học là những hệ thống người xưa dùng để đọc nhịp của con người và thời gian — qua con số, ngày giờ sinh, quẻ dịch, nơi ở, gương mặt, lá bài, giờ và hướng. Thần số học là cửa vào nhanh nhất; Tử vi, Bát tự, Kinh Dịch, Phong thuỷ, Nhân tướng đi sâu hơn; Tarot nhìn lại một việc cụ thể; Kỳ Môn chọn giờ, chọn hướng trong ngày. Mảng nào cần ngày sinh thì dùng chung một hồ sơ; mọi mảng tính từng bước, có nguồn sách.",
   } },
   // NAM-1 (2026-10-30): mục lục năm + mục lục lịch âm (trước 404).
   { duong: "/nam", nhom: "tinh", ten: "Xem theo năm", o: O_TINH, mac_dinh: {
-    tieu_de_seo: "Xem theo năm: năm con gì, Tam tai, làm nhà, xông đất", h1: "Xem theo năm: năm con gì, mệnh gì, tuổi nào cần lưu ý",
-    mo_ta_seo: "Tra từng năm âm lịch: can chi, mệnh nạp âm, ngày Tết, tuổi Tam tai, năm tuổi, sao hạn, tuổi làm nhà, cưới hỏi, xông đất, sinh con — và xem 3 tháng, 12 tháng tới của riêng bạn.",
+    tieu_de_seo: "Tra năm âm lịch: năm con gì, mệnh gì, Tam tai", h1: "Xem theo năm: năm con gì, mệnh gì, tuổi nào cần lưu ý",
+    mo_ta_seo: "Tra từng năm âm lịch: năm con gì, mệnh gì, Tết ngày nào, tuổi nào Tam tai. Kèm bảng tuổi làm nhà, cưới hỏi, xông đất, sinh con.",
     loi_dan: "Mỗi năm âm lịch một trang: năm con gì, Tết ngày nào, tuổi nào Tam tai, xung năm — kèm mọi bảng tra theo tuổi của năm đó.",
   } },
   { duong: "/nhan-tuong/do-hinh", nhom: "tinh", ten: "Đồ hình nhân tướng sách xưa", o: O_TINH, mac_dinh: {   // SX-C lớp phủ đồ hình
-    tieu_de_seo: "Đồ hình nhân tướng sách xưa có chú giải tiếng Việt", h1: "Đồ hình nhân tướng trong sách xưa",
-    mo_ta_seo: "Bản khắc gỗ Thần Tướng Toàn Biên: 12 cung, 13 bộ vị, lưu niên 1–100 tuổi, nốt ruồi nam nữ, tam đình lục phủ — chạm vào chữ khắc để đọc nghĩa tiếng Việt.",
+    tieu_de_seo: "Đồ hình tướng mặt: 12 cung, bộ vị, nốt ruồi", h1: "Đồ hình nhân tướng trong sách xưa",
+    mo_ta_seo: "12 cung trên khuôn mặt, 13 bộ vị, vị trí nốt ruồi nam nữ trên bản khắc cổ. Chạm vào từng điểm để đọc nghĩa tiếng Việt.",
     loi_dan: "Bản khắc gỗ giữ nguyên, phủ thêm điểm chú giải: chạm vào chữ khắc để đọc âm Hán Việt và nghĩa bằng lời thường.",
   } },
   { duong: "/chi-tay", nhom: "tinh", ten: "Xem chỉ tay theo sách xưa", o: O_TINH, mac_dinh: {   // chỉ tay quyển 10 Toàn Biên
-    tieu_de_seo: "Xem chỉ tay online: sách tướng xưa & phương Tây", h1: "Xem chỉ tay theo sách xưa",
-    mo_ta_seo: "Xem chỉ tay Đông – Tây miễn phí: chụp lòng bàn tay ngay trên trình duyệt (ảnh không rời máy) để đo tám cung, 60+ hình vân Thần Tướng Toàn Biên và chỉ tay Cheiro.",
+    tieu_de_seo: "Xem chỉ tay qua ảnh: ý nghĩa đường chỉ tay nam, nữ", h1: "Xem chỉ tay: đường chỉ tay của bạn nói gì?",
+    mo_ta_seo: "Xem chỉ tay online miễn phí: chụp lòng bàn tay để đọc đường Sinh, đường Trí, đường Tâm, đường Sự Nghiệp. Ảnh không rời khỏi máy của bạn.",
     loi_dan: "Chụp lòng bàn tay (ảnh không rời máy) để thấy tám cung trên tay mình, hoặc ngửa tay ra chỗ sáng, chọn hình vân giống tay mình để đọc sách xưa nói gì. Muốn xem theo lối phương Tây (dáng tay, các gò, đường chỉ) thì đổi trường phái ngay dưới.",
   } },
   { duong: "/ky-mon", nhom: "tinh", ten: "Kỳ Môn Độn Giáp", o: O_TINH, mac_dinh: {   // KM-2: bàn theo giờ
-    tieu_de_seo: "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?", h1: "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?",
-    mo_ta_seo: "Lập bàn Kỳ Môn Độn Giáp theo giờ, miễn phí: tám hướng của giờ này hướng nào thuận, hợp gặp gỡ, ký kết, đi xa hay nộp hồ sơ; giờ tốt trong ngày cho việc bạn định làm. Có giải nghĩa và câu sách xưa.",
+    tieu_de_seo: "Kỳ Môn Độn Giáp online: xem giờ tốt, hướng tốt", h1: "Kỳ Môn Độn Giáp: giờ này nên đi hướng nào?",
+    mo_ta_seo: "Lập quẻ Kỳ Môn Độn Giáp theo giờ: tám hướng lúc này hướng nào thuận, giờ nào hợp gặp gỡ, ký kết, đi xa, nộp hồ sơ. Miễn phí, có giải nghĩa.",
     loi_dan: "Mỗi hai tiếng, tám hướng quanh bạn đổi vai một lần. Xem giờ này hướng nào thuận, hợp việc gì, và hôm nay giờ nào hợp việc bạn định làm.",
   } },
   { duong: "/chiem-tinh", nhom: "tinh", ten: "Chiêm tinh phương Tây", o: O_TINH, mac_dinh: {   // CHANG-4: bản đồ sao ngày sinh
-    tieu_de_seo: "Chiêm tinh online: lập bản đồ sao cá nhân miễn phí", h1: "Chiêm tinh: bản đồ sao ngày sinh của bạn nói gì?",
-    mo_ta_seo: "Lập bản đồ sao theo ngày, giờ, nơi sinh: cung Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà, góc chiếu, đặt cạnh Bát tự và Tử vi. Miễn phí, không lưu dữ liệu.",
+    tieu_de_seo: "Bản đồ sao cá nhân: xem chiêm tinh online miễn phí", h1: "Chiêm tinh: bản đồ sao ngày sinh của bạn nói gì?",
+    mo_ta_seo: "Lập bản đồ sao cá nhân theo ngày, giờ, nơi sinh: cung Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà, góc chiếu. Chưa biết giờ sinh vẫn xem được.",
     loi_dan: "Nhập ngày sinh để xem các hành tinh nằm ở cung hoàng đạo nào lúc bạn ra đời. Có giờ và nơi sinh thì xem thêm Cung Mọc, 12 nhà; chưa biết giờ vẫn xem được cung Mặt Trời và cung Mặt Trăng.",
   } },
   { duong: "/co-van", nhom: "tinh", ten: "Hỏi một quyết định (Cố vấn)", o: O_TINH, mac_dinh: {   // CV-4: mở cho tìm kiếm
-    tieu_de_seo: "Có nên mở shop, mua nhà, nghỉ việc? Hỏi theo ngày sinh", h1: "Có nên mở shop, mua nhà, nghỉ việc? Hỏi một quyết định, xem ba cách nhìn",
-    mo_ta_seo: "Nêu việc bạn định làm và ngày sinh: hệ thống nói tháng nào hợp, cần chuẩn bị gì, hướng cửa có hợp không, và nói rõ khi các cách xem nhìn khác nhau. Miễn phí, không lưu.",
+    tieu_de_seo: "Có nên nghỉ việc, mua nhà? Hỏi theo ngày sinh", h1: "Có nên mở shop, mua nhà, nghỉ việc? Hỏi một quyết định, xem ba cách nhìn",
+    mo_ta_seo: "Có nên nghỉ việc, đổi việc, mua nhà, mở quán lúc này? Nhập ngày sinh để xem tháng nào hợp, cần chuẩn bị gì trước khi quyết. Miễn phí.",
     loi_dan: "Nêu điều bạn đang cân nhắc và ngày sinh (chưa biết giờ sinh vẫn xem được). Ba cách xem đọc riêng: sức của chính bạn, thời điểm của đúng năm hoặc tháng bạn hỏi, và không gian khi việc đụng tới. Khi chúng nói khác nhau, trang nói rõ chứ không chọn thay bạn.",
   } },
   { duong: "/li-xi-tet-2027", nhom: "tinh", ten: "LÌ XÌ TẾT 2027", o: O_TINH, mac_dinh: {   // LX-2027 (0042)
@@ -336,32 +337,32 @@ export const SO_TRANG: readonly MucSoTrang[] = [
     loi_dan: "Một phong bao tinh tế thay lời chúc đầu xuân: chọn chất liệu gấm lụa, hoạ tiết hoa mai – hoa đào – Linh Vật Đinh Mùi và pháo hoa; người nhận tự mở bao, tự nhập ngày giờ sinh để đọc trọn bản đồ 12 tháng năm 2027.",
   } },
   { duong: "/lich-am", nhom: "tinh", ten: "Lịch âm các năm", o: O_TINH, mac_dinh: {
-    tieu_de_seo: "Lịch âm các năm: Tết, tháng nhuận, mùng 1 và rằm", h1: "Lịch âm các năm: Tết ngày nào, năm nào nhuận?",
-    mo_ta_seo: "Lịch âm Việt Nam từng năm: ngày Tết, năm có tháng nhuận không, mùng 1 và rằm từng tháng ứng với dương lịch, tháng đủ hay thiếu. Kèm công cụ đổi ngày âm dương.",
+    tieu_de_seo: "Lịch âm hôm nay: xem lịch âm dương, mùng 1, rằm", h1: "Lịch âm hôm nay và lịch âm dương từng năm",
+    mo_ta_seo: "Xem lịch âm hôm nay và lịch âm dương từng tháng, từng năm: mùng 1, rằm, ngày Tết, tháng nhuận, ngày lễ theo âm lịch Việt Nam.",
     loi_dan: "Tính theo giờ Hà Nội (thuật toán Hồ Ngọc Đức). Chọn một năm để xem Tết, tháng nhuận, mùng 1 và rằm từng tháng.",
   } },
   { duong: "/sinh-o-nuoc-ngoai", nhom: "tinh", ten: "Sinh ở nước ngoài (mục lục)", o: O_TINH, mac_dinh: {       // Ý3
-    tieu_de_seo: "Sinh ở nước ngoài: lập lá số Tử vi, Bát tự thế nào?", h1: "Sinh ở nước ngoài, lập lá số thế nào?",
-    mo_ta_seo: "Người Việt sinh ở Mỹ, Úc, Canada, Đức, Nhật, Hàn, Đài Loan, Pháp, Séc, Anh, Ba Lan, Nga, Thái Lan, Lào, Campuchia: nhập giờ nào, múi giờ và giờ mùa hè tự tính ra sao, lịch âm Việt – Trung lệch ngày nào, khi nào nên xem thêm giờ mặt trời thực.",
+    tieu_de_seo: "Sinh ở nước ngoài, lập lá số Tử vi theo giờ nào?", h1: "Sinh ở nước ngoài, lập lá số thế nào?",
+    mo_ta_seo: "Sinh ở nước ngoài thì lập lá số Tử vi, Bát tự theo giờ nào? Chọn nước và thành phố, múi giờ và giờ mùa hè được tự tính theo ngày sinh.",
     loi_dan: "Giờ trên giấy khai sinh là giờ đồng hồ nơi sinh. Chọn đúng nước và thành phố, phần còn lại (múi giờ, giờ mùa hè tại ngày sinh) hệ thống tự tra theo lịch sử nơi đó.",
   } },
   { duong: "/kien-thuc", nhom: "tinh", ten: "Thư viện kiến thức", o: O_TINH, mac_dinh: { chu: CHU_KIEN_THUC,
     tieu_de_seo: "Thư viện kiến thức huyền học và thần số học",
-    mo_ta_seo: "Ý nghĩa 12 con số thần số học, 64 quẻ Kinh Dịch, 14 chính tinh và 12 cung Tử vi, 10 thập thần, 10 nhật chủ Bát tự — có nguồn, có mặt tối, có câu tự soi.",
+    mo_ta_seo: "Tra ý nghĩa số chủ đạo, 64 quẻ Kinh Dịch, 14 chính tinh và 12 cung Tử vi, thập thần, nhật chủ Bát tự. Bài nào cũng ghi nguồn, đọc miễn phí.",
     h1: "Thư viện kiến thức",
     loi_dan: "Ý nghĩa 12 con số thần số học, 64 quẻ Kinh Dịch, 14 chính tinh và 12 cung Tử vi, 10 thập thần, 10 nhật chủ Bát tự — có nguồn, có mặt tối, có câu tự soi.",
   } },
   { duong: "/tu-vi/la-so-mau", nhom: "tinh", ten: "Lá số mẫu", o: O_TINH, mac_dinh: {
     tieu_de_seo: "Lá số Tử vi mẫu — đọc từng bước cho người mới", h1: "Lá số Tử vi mẫu — đọc từng bước",
-    mo_ta_seo: "6 lá số Tử vi minh hoạ được đọc từng bước: Mệnh–Thân, chính tinh, độ sáng, tam phương tứ chính, cách cục, tứ hoá, đại hạn, lưu niên — kèm giải nghĩa thuật ngữ.",
+    mo_ta_seo: "6 lá số Tử vi mẫu được đọc từng bước cho người mới: cung Mệnh, chính tinh, tam phương tứ chính, đại hạn, lưu niên, kèm giải nghĩa thuật ngữ.",
   } },
   { duong: "/tu-dien", nhom: "tinh", ten: "Từ điển thuật ngữ", o: O_TINH, mac_dinh: {
-    tieu_de_seo: "Từ điển thuật ngữ Tử vi, Bát tự, Kinh Dịch, Phong thuỷ", h1: "Từ điển thuật ngữ — nói cho dễ hiểu",
-    mo_ta_seo: "Hơn 200 thuật ngữ huyền học giải nghĩa bằng ngôn ngữ đời thường: cung Mệnh, Hoá Kỵ, nhật chủ, dụng thần, hào động, quẻ biến, sơn tinh, hướng tinh, số đường đời…",
+    tieu_de_seo: "Từ điển thuật ngữ Tử vi, Bát tự, phong thuỷ", h1: "Từ điển thuật ngữ — nói cho dễ hiểu",
+    mo_ta_seo: "Giải nghĩa hơn 200 thuật ngữ huyền học bằng lời dễ hiểu: cung Mệnh, Hoá Kỵ, nhật chủ, dụng thần, hào động, quẻ biến, số đường đời.",
   } },
   { duong: "/phong-thuy/huong-hop-tuoi", nhom: "tinh", ten: "Hướng hợp tuổi", o: O_TINH, mac_dinh: {
-    tieu_de_seo: "Hướng hợp tuổi: tuổi nào hợp hướng nào (1960–2005)", h1: "Tuổi nào hợp hướng nào?",
-    mo_ta_seo: "Tra hướng nhà, hướng bếp, hướng giường hợp tuổi theo Bát trạch cho nam và nữ sinh từ 1960 đến 2005: mệnh quái, 4 hướng tốt, 4 hướng nên tránh.",
+    tieu_de_seo: "Hướng nhà theo năm sinh: bảng tra tuổi 1960–2005", h1: "Tuổi nào hợp hướng nào?",
+    mo_ta_seo: "Bảng tra hướng nhà theo năm sinh 1960–2005 cho nam và nữ: cung phi, 4 hướng tốt, 4 hướng xấu, hướng hợp cả hai vợ chồng.",
   } },
   { duong: "/blog", nhom: "blog_khung", ten: "Blog", o: O_TINH, mac_dinh: {
     tieu_de_seo: "Blog thần số học, Tử vi, phong thuỷ, Kinh Dịch", h1: "Blog hiểu bản thân: thần số học, Tử vi, phong thuỷ, Kinh Dịch",
@@ -402,7 +403,7 @@ export const SO_TRANG: readonly MucSoTrang[] = [
 
   // ---------------- chủ đề kiến thức (tên + mô tả = CHU_DE trong lib/kien-thuc.ts)
   ...Object.entries(CHU_DE).map(([k, c]): MucSoTrang => ({
-    duong: c.duong, nhom: "chu_de", ten: c.ten, o: O_CHU_DE, mac_dinh: { h1: c.h1 ?? c.ten, loi_dan: c.mo_ta },
+    duong: c.duong, nhom: "chu_de", ten: c.ten, o: O_CHU_DE, mac_dinh: { h1: c.h1 ?? c.ten, loi_dan: c.mo_ta, ...(c.seo ? { tieu_de_seo: c.seo.tieu_de, mo_ta_seo: c.seo.mo_ta } : {}) },
   })),
 ];
 

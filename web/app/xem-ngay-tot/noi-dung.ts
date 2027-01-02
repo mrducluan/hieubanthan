@@ -3,7 +3,7 @@ import type { NoiDungCongCu } from "@/components/seo/GioiThieuCongCu";
 export const ND_XEM_NGAY: NoiDungCongCu = {
   duong: "/xem-ngay-tot",
   ten: "Xem ngày tốt",
-  moTa: "Xem ngày tốt hôm nay theo lịch Việt: ngày hoàng đạo hay hắc đạo, trực, giờ hoàng đạo, việc nên làm và nên kiêng, tuổi xung, hướng xuất hành, tìm ngày đẹp cho cưới hỏi, khai trương, về nhà mới.",
+  moTa: "Xem ngày tốt xấu hôm nay theo lịch vạn niên: giờ hoàng đạo, việc nên làm, tuổi xung. Tìm ngày đẹp cưới hỏi, khai trương, về nhà mới, mua xe.",
   doan: [
     "Mỗi ngày có một vị thần trực theo vòng mười hai thần: sáu thần hoàng đạo (Thanh Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh) và sáu thần hắc đạo. Trực (Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế) tính theo chi của ngày và tháng tiết khí.",
     "Danh sách việc nên làm và nên kiêng lấy theo bảng của sách Hiệp kỷ biện phương thư — sách chọn ngày được các bộ lịch vạn niên dùng phổ biến. Trang ghi thêm các ngày dân gian Việt hay kiêng: Tam nương, Nguyệt kỵ, Dương Công kỵ.",

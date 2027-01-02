@@ -20,9 +20,9 @@ import { trangCongCuEn } from "@/lib/so-trang-en";
 
 const DUONG = "/chiem-tinh";
 const MAC = {
-  tieuDe: "Chiêm tinh online: lập bản đồ sao cá nhân miễn phí",
+  tieuDe: "Bản đồ sao cá nhân: xem chiêm tinh online miễn phí",
   h1: "Chiêm tinh: bản đồ sao ngày sinh của bạn nói gì?",
-  moTa: "Lập bản đồ sao theo ngày, giờ, nơi sinh: cung Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà, góc chiếu, đặt cạnh Bát tự và Tử vi. Miễn phí, không lưu dữ liệu.",
+  moTa: "Lập bản đồ sao cá nhân theo ngày, giờ, nơi sinh: cung Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà, góc chiếu. Chưa biết giờ sinh vẫn xem được.",
   loiDan: "Nhập ngày sinh để xem các hành tinh nằm ở cung hoàng đạo nào lúc bạn ra đời. Có giờ và nơi sinh thì xem thêm Cung Mọc, 12 nhà; chưa biết giờ vẫn xem được cung Mặt Trời và cung Mặt Trăng.",
 };
 

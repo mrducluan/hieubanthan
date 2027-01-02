@@ -4,7 +4,7 @@ import type { NoiDungCongCu } from "@/components/seo/GioiThieuCongCu";
 export const ND_CHAN_DUNG: NoiDungCongCu = {
   duong: "/chan-dung",
   ten: "Chân dung tổng hợp",
-  moTa: "Bạn là người thế nào qua năm cách xem: Tử vi, Bát tự, thần số, chiêm tinh và nhân tướng. Nét nào nhiều cách cùng nhắc, hiếm hay phổ biến, chỗ nào bạn có hai mặt.",
+  moTa: "Xem tính cách theo ngày tháng năm sinh qua năm cách: Tử vi, Bát tự, thần số học, chiêm tinh, nhân tướng. Nét nào nhiều cách cùng nhắc tới?",
   doan: [
     "Tử vi, Bát tự, thần số, chiêm tinh và nhân tướng đều có lời về tính người, nhưng đọc riêng từng bài thì khó ghép thành một hình. Trang này gom các câu ấy lại quanh sáu cặp nét, như quyết nhanh hay làm chắc, cởi mở hay kín lòng, rồi cho bạn thấy mỗi cách xem nghiêng về phía nào.",
     "Nét nào từ hai cách xem trở lên cùng nhắc thì đứng đầu bài, kèm con số đo được: thử trên 3.000 ngày giờ sinh ngẫu nhiên thì cứ 100 người có khoảng mấy người như vậy. Chỗ các cách nói ngược nhau thì bài đọc thành hai mặt của bạn, không chọn bên nào đúng.",

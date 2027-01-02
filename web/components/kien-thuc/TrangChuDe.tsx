@@ -1,5 +1,6 @@
 // Trang cụm kiến thức (vd /kinh-dich/que, /tu-vi/sao-o-cung): danh sách mọi bài, render phía server. Schema: CollectionPage +
 // ItemList. QH-URL: cụm nằm dưới trang công cụ của mảng (trang trụ) — breadcrumb Trang chủ › {mảng} › {cụm}.
+import { namTuoiSeo } from "@/lib/nam";
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/khung/Lien";
@@ -36,6 +37,8 @@ export const MANG_CONG_CU: Record<string, string> = {
 
 // SEO-O: "Trả lời nhanh" cho trang cụm (GEO — câu AI trích đầu tiên). `{so}` = số trang của cụm (đếm từ engine).
 const TRA_LOI_CUM: Record<string, string> = {
+  // SEO-TP: tiêu đề hứa "cách tính năm cá nhân {nam}" → trang nói luôn cách tính. Cùng quy ước engine (`calc/thanso.nam_ca_nhan`, mốc 1/1).
+  "nam-ca-nhan": "Cách tính năm cá nhân {nam}: cộng ngày sinh, tháng sinh và các chữ số của năm {nam} ({chu_so}), rồi cộng dồn tới khi còn một số từ 1 đến 9. Năm sinh không tham gia phép tính, số mới bắt đầu từ ngày 1/1 dương lịch. Cụm này có {so} trang, mỗi số một trang: chủ đề của năm, việc nên làm, nên tránh.",
   "sao-cung": "Mỗi lá số Tử vi có 14 chính tinh rải trong 12 cung, nên có 168 trường hợp \"sao X ở cung Y\". Cụm này có {so} trang, mỗi trang nói sao đó sáng hay hãm theo từng vị trí, sao nào thường đi cùng hay chiếu tới, và đọc thành lời đời thường cho cung đó.",
   "tu-hoa": "Tứ hoá gồm Hoá Lộc, Hoá Quyền, Hoá Khoa, Hoá Kỵ, gắn vào bốn sao theo can năm sinh. Cụm này có {so} trang cho từng hoá rơi vào từng cung: ý nghĩa, năm sinh nào có, nên làm gì khi gặp.",
   "menh-tuoi": "Mệnh theo năm sinh là mệnh nạp âm của năm can chi, tính theo năm âm lịch (từ Tết). Cụm này có {so} trang, mỗi năm sinh một trang: can chi, mệnh, màu và nghề hợp theo ngũ hành, tuổi hợp, tuổi xung, cung phi nam và nữ.",
@@ -59,7 +62,7 @@ export async function metaChuDe(khoa: string | null): Promise<Metadata> {
     return metaEn({ title: ce.tieu_de_seo, description: ce.mo_ta, path: en, vi: cd.duong });
   }
   // SEO-K: metaTrang dựng đủ bộ OG + Twitter (trước đây twitter kế thừa tiêu đề trang chủ) + ảnh có hình theo mảng.
-  const meta = apDungSeo(metaTrang({ tieuDe: cd.h1 ?? cd.ten, moTa: cd.mo_ta, duong: cd.duong, md: `${cd.duong}.md` }), await layNoiDungTrang(cd.duong));
+  const meta = apDungSeo(metaTrang({ tieuDe: cd.seo?.tieu_de ?? cd.h1 ?? cd.ten, moTa: cd.seo?.mo_ta ?? cd.mo_ta, duong: cd.duong, md: `${cd.duong}.md` }), await layNoiDungTrang(cd.duong));
   // EN-ALL: cụm đã mở bản Anh → hreflang hai chiều (bản Việt là x-default).
   return en ? { ...meta, alternates: { ...meta.alternates, languages: hreflangBa(cd.duong, en) } } : meta;
 }
@@ -71,7 +74,8 @@ export async function TrangChuDe({ khoa, traLoi, giua }: { khoa: string | null; 
   if (!khoa || !cd) notFound();
   if ((await ngonNguMayChu()).ngonNgu === "en") return <TrangChuDeEn khoa={khoa} cd={cd} />;
   const duong = cd.duong, tru = truCua(duong);
-  const [tatCa, nd] = await Promise.all([mucLuc(), layNoiDungTrang(duong)]);
+  const [tatCa, nd, nam] = await Promise.all([mucLuc(), layNoiDungTrang(duong),
+    TRA_LOI_CUM[khoa]?.includes("{nam}") ? namTuoiSeo().then(String) : ""]);
   const ds = tatCa.filter((t) => t.loai === cd.loai);
   // SEO-L3: cụm rỗng = engine chưa trả mục lục (lỗi) → 5xx thay vì trang 200 rỗng (soft-404).
   if (ds.length === 0) throw new Error("engine chưa trả mục lục kiến thức");
@@ -92,7 +96,7 @@ export async function TrangChuDe({ khoa, traLoi, giua }: { khoa: string | null; 
       <HinhMang kieu={HINH_CHU_DE[khoa] ?? "than-so"} className="mt-4 h-20" />
       <h1 className="mt-3 text-4xl sm:text-5xl">{nd.dau.h1 ?? cd.h1 ?? cd.ten}</h1>
       <LoiDanCms nd={nd} className="mt-3 max-w-2xl text-fg-muted">{cd.mo_ta}</LoiDanCms>
-      {(traLoi || TRA_LOI_CUM[khoa]) && <div className="mt-6 max-w-3xl"><TraLoiNhanh chu={traLoi || TRA_LOI_CUM[khoa]!.replace("{so}", String(ds.length))} /></div>}
+      {(traLoi || TRA_LOI_CUM[khoa]) && <div className="mt-6 max-w-3xl"><TraLoiNhanh chu={traLoi || TRA_LOI_CUM[khoa]!.replace("{so}", String(ds.length)).replaceAll("{nam}", nam).replace("{chu_so}", nam.split("").join(" + "))} /></div>}
       {giua}
       <KhoiCms ds={nd.khoi.tren} duong={duong} viTri="tren" className="mt-8" />
       {ml ? <DanhSachCum ml={ml} /> : <ul className="mt-8 grid gap-3 sm:grid-cols-2">

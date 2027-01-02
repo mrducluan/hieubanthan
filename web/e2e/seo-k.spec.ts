@@ -41,7 +41,7 @@ test("robots khai 2 sitemap; sitemap ngày đúng cửa sổ; /blog/trang/1 → 
 
 test("trang chủ + blog có tiêu đề chứa từ khoá; WebSite có keywords", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  expect(html).toContain("<title>Hiểu Bản Thân — Huyền học &amp; thấu hiểu bản thân miễn phí</title>");
+  expect(html).toContain("<title>Hiểu Bản Thân (Hieuban): xem huyền học online miễn phí</title>");
   expect(html).toContain('"alternateName":["hieuban.com","Hieuban","Hieu Ban Than","Hiểu Bản"]');
   const blog = await (await request.get("/blog")).text();
   expect(blog).toMatch(/<title>Blog thần số học, Tử vi, phong thuỷ, Kinh Dịch/);
@@ -55,26 +55,27 @@ test("SEO-N: trang dịch vụ có từ khoá + thương hiệu trong tiêu đ�
   expect(tieuDeChu).toContain("Hiểu Bản Thân");
   expect(tieuDeChu).not.toMatch(/Tử vi|Bát tự|Thần số học/i);
   expect(chu).toMatch(/"@type":"Service","@id":"[^"]*\/#ung-dung"/);
-  for (const [duong, tu] of [["/tu-vi", "Xem Tử vi"], ["/bat-tu", "Xem Bát tự"], ["/kinh-dich", "Gieo quẻ Kinh Dịch"], ["/phong-thuy", "Xem hướng nhà hợp tuổi"], ["/than-so", "Xem thần số học"]] as const) {
+  for (const [duong, tu] of [["/tu-vi", "Lập lá số Tử vi, xem Tử vi"], ["/bat-tu", "Xem Bát tự"], ["/kinh-dich", "Gieo quẻ Kinh Dịch"], ["/phong-thuy", "Xem hướng nhà hợp tuổi"], ["/than-so", "Xem thần số học"]] as const) {
     const html = await (await request.get(duong)).text();
     const t = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
     expect(t.startsWith(tu), `${duong}: ${t}`).toBe(true);
-    expect(t.endsWith("· Hiểu Bản Thân"), `${duong}: ${t}`).toBe(true);
-    expect(t.length).toBeLessThanOrEqual(70);
+    expect(t.endsWith("· Hieuban"), `${duong}: ${t}`).toBe(true);   // SEO-TP: hậu tố ngắn
+    expect(t.length, t).toBeLessThanOrEqual(60);
     expect(html).not.toMatch(/"@type":"Service","@id":"[^"]*\/#ung-dung"/);
     expect(html).toMatch(new RegExp(`"@type":"Service","@id":"[^"]*${duong}#ung-dung"`));
   }
 });
 
-test("SEO-N: mọi trang dịch vụ / trang trụ mang thương hiệu trong tiêu đề (≤ 70 ký tự) và có đúng một H1 dài hơn một từ khoá trần", async ({ request }) => {
-  const TRANG = ["/tu-vi", "/bat-tu", "/than-so", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/hop-doi", "/huyen-hoc", "/kien-thuc", "/blog",
+test("SEO-N: mọi trang dịch vụ / trang trụ mang thương hiệu trong tiêu đề (≤ 61 ký tự) và có đúng một H1 dài hơn một từ khoá trần", async ({ request }) => {
+  const TRANG = ["/chi-tay", "/chiem-tinh", "/ky-mon", "/than-so/nam-ca-nhan", "/nhan-tuong/bo-vi", "/tu-vi", "/bat-tu", "/than-so", "/kinh-dich", "/phong-thuy", "/nhan-tuong", "/tarot", "/hop-doi", "/huyen-hoc", "/kien-thuc", "/blog",
     "/nam", "/nam/2027", "/xem-ngay-tot", "/xem-tuoi-lam-nha", "/tuoi-xong-dat", "/xem-sao-han", "/chan-dung", "/thoi-gian-toi", "/tu-dien",
     "/doi-lich-am-duong", "/lich-am", "/sinh-o-nuoc-ngoai", "/xem-tuoi-lam-nha/2027", "/tuoi-xong-dat/2027", "/xem-sao-han/2027"];
   for (const duong of TRANG) {
     const html = await (await request.get(duong)).text();
     const t = (/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "").replace(/&amp;/g, "&");
-    expect(t, duong).toContain("Hiểu Bản Thân");
-    expect(t.length, `${duong}: ${t}`).toBeLessThanOrEqual(70);
+    expect(t, duong).toContain("· Hieuban");
+    expect(t, duong).not.toMatch(/\{nam\}|Hiểu Bản Thân/);
+    expect(t.length, `${duong}: ${t}`).toBeLessThanOrEqual(61);
     expect(html.match(/<h1[\s>]/g)?.length, duong).toBe(1);
   }
   for (const [duong, tu] of [["/kinh-dich", "Gieo quẻ Kinh Dịch"], ["/phong-thuy", "Xem phong thuỷ"], ["/nhan-tuong", "Xem tướng mặt"], ["/tarot", "Xem Tarot"]] as const) {
@@ -197,7 +198,7 @@ test("SEO-GEO: cẩm nang pillar mở, /quan-ly-nhan-su & /chi-tay đủ schema,
   for (const duong of ["/quan-ly-nhan-su", "/chi-tay"] as const) {
     const html = await (await request.get(duong)).text();
     const t = (/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "").replace(/&amp;/g, "&");
-    expect(t, duong).toContain("· Hiểu Bản Thân");
+    expect(t, duong).toContain("· Hieuban");   // SEO-TP
     expect(t.length, `${duong}: ${t}`).toBeLessThanOrEqual(70);
     expect(html, duong).toContain('"@type":"Service"');
     expect(html, duong).toContain('"@type":"FAQPage"');

@@ -20,7 +20,7 @@ import { chuNamTuoi, lienNN } from "@/lib/chu/nam-tuoi";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/vietnamese-customs/yearly-star là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_SAO_HAN.duong);
-  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem sao hạn theo tuổi: La Hầu, Kế Đô, Thái Bạch", moTa: ND_SAO_HAN.moTa, duong: ND_SAO_HAN.duong }), await layNoiDungTrang(ND_SAO_HAN.duong)), ND_SAO_HAN.duong);
+  return themHreflangVi(apDungSeo(metaTrang({ tieuDe: "Xem sao hạn theo tuổi năm nay: nam mạng, nữ mạng", moTa: ND_SAO_HAN.moTa, duong: ND_SAO_HAN.duong }), await layNoiDungTrang(ND_SAO_HAN.duong)), ND_SAO_HAN.duong);
 }
 
 export default async function Page() {

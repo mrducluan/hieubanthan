@@ -19,9 +19,9 @@ import { trangCongCuEn } from "@/lib/so-trang-en";
 
 const DUONG = "/co-van";
 const MAC = {
-  tieuDe: "Có nên mở shop, mua nhà, nghỉ việc? Hỏi theo ngày sinh",
+  tieuDe: "Có nên nghỉ việc, mua nhà? Hỏi theo ngày sinh",
   h1: "Có nên mở shop, mua nhà, nghỉ việc? Hỏi một quyết định, xem ba cách nhìn",
-  moTa: "Nêu việc bạn định làm và ngày sinh: hệ thống nói tháng nào hợp, cần chuẩn bị gì, hướng cửa có hợp không, và nói rõ khi các cách xem nhìn khác nhau. Miễn phí, không lưu.",
+  moTa: "Có nên nghỉ việc, đổi việc, mua nhà, mở quán lúc này? Nhập ngày sinh để xem tháng nào hợp, cần chuẩn bị gì trước khi quyết. Miễn phí.",
   loiDan: "Nêu điều bạn đang cân nhắc và ngày sinh (chưa biết giờ sinh vẫn xem được). Ba cách xem đọc riêng: sức của chính bạn, thời điểm của đúng năm hoặc tháng bạn hỏi, và không gian khi việc đụng tới. Khi chúng nói khác nhau, trang nói rõ chứ không chọn thay bạn.",
 };
 

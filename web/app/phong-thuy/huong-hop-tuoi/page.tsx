@@ -23,8 +23,8 @@ import { tenTheo } from "@/lib/ten-hien";
 export const revalidate = 21600;
 
 const META: Metadata = metaTrang({
-  tieuDe: "Hướng hợp tuổi: tuổi nào hợp hướng nào (1960–2005)",
-  moTa: "Bảng cung phi nam và nữ sinh 1960–2005, hướng tốt chung của vợ chồng cùng tuổi, và 8 trang hướng tốt, xấu, cách đặt cửa, bếp, giường theo từng cung (Bát trạch).",
+  tieuDe: "Hướng nhà theo năm sinh: bảng tra tuổi 1960–2005",
+  moTa: "Bảng tra hướng nhà theo năm sinh 1960–2005 cho nam và nữ: cung phi, 4 hướng tốt, 4 hướng xấu, hướng hợp cả hai vợ chồng.",
   duong: "/phong-thuy/huong-hop-tuoi",
   md: "/phong-thuy/huong-hop-tuoi.md",
 });

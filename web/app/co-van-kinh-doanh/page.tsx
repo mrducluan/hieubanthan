@@ -1,5 +1,6 @@
 // Chặng 2 — Trang "/co-van-kinh-doanh": Không gian riêng cho Chủ cơ sở & Co-founder (Cố vấn Tam Tài · Góp vốn · Sổ nháp trên máy).
 // Đặt noindex và không trùng lặp từ khoá SEO với /quan-ly-nhan-su.
+import { tieuDeSeo } from "@/lib/tieu-de-seo";
 import type { Metadata } from "next";
 import { DuongDan } from "@/components/khung/DuongDan";
 import { TieuDeMuc } from "@/components/khung/TieuDe";
@@ -21,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     });
   }
   return kemHreflang({
-    title: "Cố vấn kinh doanh: góp vốn, mặt bằng & sổ nháp đối tác",
-    description: "Không gian cho chủ cơ sở và người định góp vốn: hỏi một quyết định kinh doanh, xem vai trò thiên hướng của 2–4 người góp vốn và giữ sổ nháp đối tác, mặt bằng trên máy.",
+    title: tieuDeSeo("Cố vấn kinh doanh: góp vốn, chọn mặt bằng", "/co-van-kinh-doanh"),
+    description: "Dành cho chủ cơ sở và người định góp vốn: hỏi một quyết định kinh doanh, xem vai trò thiên hướng của 2–4 người góp vốn, so sánh mặt bằng.",
     alternates: { canonical: DUONG },
     robots: { index: false, follow: true },
   }, DUONG);

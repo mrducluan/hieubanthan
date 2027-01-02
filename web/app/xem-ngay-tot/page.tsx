@@ -24,7 +24,7 @@ import { chuNamTuoi } from "@/lib/chu/nam-tuoi";
 export async function generateMetadata(): Promise<Metadata> {
   // EN-ALL GĐ 8: /en/auspicious-dates là rewrite của trang này — metadata bản Anh từ lib/so-trang-en.ts.
   if ((await ngonNguMayChu()).ngonNgu === "en") return metaCongCuEn(ND_XEM_NGAY.duong);
-  return voiHreflang(apDungSeo(metaTrang({ tieuDe: "Xem ngày tốt hôm nay: lịch vạn niên, giờ hoàng đạo", moTa: ND_XEM_NGAY.moTa, duong: "/xem-ngay-tot" }), await layNoiDungTrang(ND_XEM_NGAY.duong)),
+  return voiHreflang(apDungSeo(metaTrang({ tieuDe: "Xem ngày tốt xấu hôm nay: lịch vạn niên, ngày đẹp", moTa: ND_XEM_NGAY.moTa, duong: "/xem-ngay-tot" }), await layNoiDungTrang(ND_XEM_NGAY.duong)),
     ND_XEM_NGAY.duong, GOC_EN);
 }
 
