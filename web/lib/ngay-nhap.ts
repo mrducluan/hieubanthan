@@ -12,11 +12,11 @@ const coThat = (d: number, m: number, y: number) => { const t = new Date(Date.UT
 /** Ô này gõ đủ chưa (để nhảy sang ô sau): "4" ở ô ngày là đủ vì không có ngày 40, "1" thì còn chờ. */
 export const duO = (p: PhanNgay, v: string) => (p === "nam" ? v.length === 4 : v.length === 2 || (v.length === 1 && Number(v) > (p === "ngay" ? 3 : 1)));
 
-/** Dán hoặc gõ liền cả ngày: "24/10/1988", "24-10-1988", "24101988", "1988-10-24". Không đọc được → null. */
-export function tachNgay(s: string): { ngay: string; thang: string; nam: string } | null {
+/** Dán hoặc gõ liền cả ngày: "24/10/1988", "24-10-1988", "24101988", "1988-10-24". Không đọc được → null. `thangTruoc` = lối Mỹ "10/24/1988". */
+export function tachNgay(s: string, thangTruoc = false): { ngay: string; thang: string; nam: string } | null {
   const t = s.trim();
   const x = /^(\d{1,2})\s*[/.\-\s]\s*(\d{1,2})\s*[/.\-\s]\s*(\d{4})$/.exec(t) ?? /^(\d{2})(\d{2})(\d{4})$/.exec(t);
-  const r = x ? { ngay: x[1]!, thang: x[2]!, nam: x[3]! } : null;
+  const r = x ? { ngay: x[thangTruoc ? 2 : 1]!, thang: x[thangTruoc ? 1 : 2]!, nam: x[3]! } : null;
   const y = r ? null : /^(\d{4})[/.\-](\d{1,2})[/.\-](\d{1,2})$/.exec(t);
   const k = r ?? (y ? { ngay: y[3]!, thang: y[2]!, nam: y[1]! } : null);
   return k && Number(k.ngay) >= 1 && Number(k.ngay) <= 31 && Number(k.thang) >= 1 && Number(k.thang) <= 12 ? k : null;

@@ -50,6 +50,8 @@ def _loi_an_sao(e: Exception) -> HTTPException:
 
 _NGAY_THONG_NHAT_MUI_GIO = _dt.date(1975, 6, 13)
 _TET_EDGE_DAYS = 2
+LOI_DO_TIN_GIO = {"approx": "Giờ sinh bạn ghi là áng chừng; nếu sinh gần lúc đổi canh thì nên xem thêm canh liền kề.",
+                  "unknown": "Bạn chưa rõ giờ sinh nên lá số đang an tạm."}
 _CHI = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")   # sinh cách mùng 1 Tết ≤ 2 ngày → gắn cờ nhạy cảm
 
 
@@ -335,7 +337,7 @@ class _DauVao:
                 "sai số vài phút và với quy ước ranh giới chưa chốt."))})
         if inp.do_tin_gio is not HourConfidence.EXACT:
             flags.append({"loai": "hour_confidence",
-                          "chi_tiet": L("co.hour_confidence." + inp.do_tin_gio.value, f"Độ tin giờ sinh: {inp.do_tin_gio.value}.")})
+                          "chi_tiet": L("co.hour_confidence." + inp.do_tin_gio.value, LOI_DO_TIN_GIO[inp.do_tin_gio.value])})
 
         # Sát Tết: cách mùng 1 âm ≤ 2 ngày (về cả hai phía) → năm can chi nhạy cảm
         try:

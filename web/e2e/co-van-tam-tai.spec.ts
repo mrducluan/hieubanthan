@@ -155,6 +155,8 @@ test("/co-van-kinh-doanh: cẩm nang không xếp hạng; sổ nháp khoá mật
     await so.getByLabel("Ngày sinh", { exact: true }).nth(i).fill(d);
     await so.getByLabel("Tháng sinh").nth(i).fill(m);
     await so.getByLabel("Năm sinh").nth(i).fill(y);
+    await expect(so.getByRole("button", { name: "Nam", exact: true }).nth(i)).toHaveAttribute("aria-pressed", "false");   // không chọn sẵn
+    await so.getByRole("button", { name: "Nam", exact: true }).nth(i).click();
   }
   await page.getByTestId("e2ee-nut-luu").click();
   await expect(page.getByTestId("e2ee-thong-bao")).toContainText("Đã lưu");

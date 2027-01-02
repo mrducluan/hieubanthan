@@ -153,10 +153,15 @@ test("QLNS-1: người được mời xác nhận xong nhận bản 'Cách làm 
   await page.goto(`/quan-ly-nhan-su/moi?ma=${encodeURIComponent(ma_moi)}`);
   await page.getByPlaceholder(/VD: Minh, An/).fill("An");
   // MASTER-2b: ô ngày sinh để TRỐNG (trước điền sẵn 15/8/1995 — người vội bấm là gửi ngày sinh không phải của mình)
-  const so = page.locator('input[type="number"]');
-  await expect(so.nth(0)).toHaveValue("");
-  await so.nth(0).fill("15"); await so.nth(1).fill("8"); await so.nth(2).fill("1995");
+  for (const [o, v] of [["ngay", "15"], ["thang", "8"], ["nam", "1995"]] as const) {
+    await expect(page.locator(`#dc-moi-${o}`)).toHaveValue("");
+    await page.locator(`#dc-moi-${o}`).fill(v);
+  }
   await page.getByRole("checkbox").check();
+  // Chưa chọn giới tính thì báo, không tự lấy "Nam"
+  await page.getByRole("button", { name: /Xác nhận & Tạo mã/ }).click();
+  await expect(page.getByText("Bạn chọn giới tính của bạn nhé.")).toBeVisible();
+  await page.getByRole("button", { name: "Nữ", exact: true }).click();
   await page.getByRole("button", { name: /Xác nhận & Tạo mã/ }).click();
   const cn = page.getByTestId("ban-ca-nhan");
   await expect(cn).toBeVisible({ timeout: 20_000 });

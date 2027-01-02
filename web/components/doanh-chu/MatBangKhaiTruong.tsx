@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { DoHuongDienThoai } from "@/components/huyen-hoc/DoHuongDienThoai";
+import { ngayGui, ONguoi, thieuNguoi, useNguoiChinh } from "@/components/hoso/ONguoi";
+import { isoDuong } from "@/lib/ngay-nhap";
 import { ghi } from "@/lib/do-luong";
 import { useHoSo } from "@/lib/hoso";
 import { docMatBang, luuMatBang, type CachNamXay, type LoaiHinh } from "@/lib/mat-bang";
@@ -116,27 +118,16 @@ function ngayVN(iso: string): string {
 export function MatBangKhaiTruong() {
   const hoSo = useHoSo();
   const [loaiHinh, setLoaiHinh] = useState<LoaiHinh>("cua_hang");
-  const [doHuong, setDoHuong] = useState("180");
+  const [doHuong, setDoHuong] = useState("");
   const [cachNam, setCachNam] = useState<CachNamXay>("chinh_xac");
   const [namXay, setNamXay] = useState("");
   const [khoang, setKhoang] = useState<number>(KHOANG_NAM[2]!.nam);
-  const [ngay, setNgay] = useState("15");
-  const [thang, setThang] = useState("8");
-  const [nam, setNam] = useState("1986");
-  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
+  const [nguoi, setNguoi] = useNguoiChinh(hoSo);
   const [moDoHuong, setMoDoHuong] = useState(false);
   const [dangTinh, setDangTinh] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaMatBang | null>(null);
   const daNap = useRef(false);
-
-  useEffect(() => {
-    if (!hoSo) return;
-    setNgay(String(hoSo.ngay));
-    setThang(String(hoSo.thang));
-    setNam(String(hoSo.nam));
-    if (hoSo.gioi_tinh === "nam" || hoSo.gioi_tinh === "nu") setGioiTinh(hoSo.gioi_tinh);
-  }, [hoSo]);
 
   // Hồ sơ cửa hàng đã lưu trên máy → điền lại một lần khi mở tab.
   useEffect(() => {
@@ -160,13 +151,7 @@ export function MatBangKhaiTruong() {
     return n;
   }
 
-  const ngaySinhIso = (() => {
-    const d = Number(ngay), m = Number(thang), y = Number(nam);
-    if (!(d >= 1 && m >= 1 && m <= 12 && y >= 1930)) return null;
-    const t = new Date(Date.UTC(y, m - 1, d));
-    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return null;
-    return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-  })();
+  const ngaySinhIso = nguoi.gt ? isoDuong(nguoi.ns) : "";   // cho la bàn; ngày âm chỉ đổi khi bấm nút
 
   async function xemMatBang() {
     const doSo = Number(doHuong.replace(",", "."));
@@ -179,19 +164,23 @@ export function MatBangKhaiTruong() {
       setLoi("Năm xây cần đủ 4 chữ số (1864–2043). Nếu không nhớ, hãy chọn khoảng năm hoặc tích \"Không rõ năm xây\".");
       return;
     }
+    const thieu = thieuNguoi(nguoi, "chủ cơ sở");
+    if (thieu) return setLoi(thieu);
     setDangTinh(true);
     setLoi(null);
     try {
+      const d = await ngayGui(nguoi).catch((er) => { setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này."); return null; });
+      if (!d) return;
       const r = await fetch("/api/doanh-chu/mat-bang", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           do_huong: doSo,
           ...(nx != null ? { nam_xay: nx } : {}),
-          ngay_sinh: Number(ngay),
-          thang_sinh: Number(thang),
-          nam_sinh: Number(nam),
-          gioi_tinh: gioiTinh,
+          ngay_sinh: d.ngay,
+          thang_sinh: d.thang,
+          nam_sinh: d.nam,
+          gioi_tinh: nguoi.gt,
           loai_hinh: loaiHinh,
         }),
       });
@@ -244,7 +233,7 @@ export function MatBangKhaiTruong() {
               <div className="grid grid-cols-2 gap-1.5">
                 <input id="mb-do" inputMode="decimal" value={doHuong}
                   onChange={(e) => setDoHuong(e.target.value.replace(/[^\d.,]/g, "").slice(0, 5))}
-                  placeholder="180" className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-center text-sm text-fg" />
+                  placeholder="Ví dụ 180" className="rounded-lg border border-line bg-bg/70 px-2.5 py-2 text-center text-sm text-fg" />
                 <select aria-label="Chọn nhanh 8 hướng" value={HUONG_NHANH.find((h) => String(h.do) === doHuong)?.do ?? ""}
                   onChange={(e) => { if (e.target.value !== "") setDoHuong(e.target.value); }}
                   className="rounded-lg border border-line bg-bg/70 px-2 py-2 text-xs text-fg">
@@ -292,20 +281,7 @@ export function MatBangKhaiTruong() {
             </fieldset>
 
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-fg-muted" htmlFor="mb-ngay">Ngày sinh chủ cơ sở</label>
-              <div className="grid max-w-sm grid-cols-4 gap-1">
-                <input id="mb-ngay" inputMode="numeric" value={ngay} onChange={(e) => setNgay(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                  placeholder="Ngày" className="rounded-lg border border-line bg-bg/70 px-1.5 py-2 text-center text-xs text-fg" />
-                <input aria-label="Tháng sinh" inputMode="numeric" value={thang} onChange={(e) => setThang(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                  placeholder="Tháng" className="rounded-lg border border-line bg-bg/70 px-1.5 py-2 text-center text-xs text-fg" />
-                <input aria-label="Năm sinh" inputMode="numeric" value={nam} onChange={(e) => setNam(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                  placeholder="Năm" className="rounded-lg border border-line bg-bg/70 px-1.5 py-2 text-center text-xs text-fg" />
-                <select aria-label="Giới tính" value={gioiTinh} onChange={(e) => setGioiTinh(e.target.value as "nam" | "nu")}
-                  className="rounded-lg border border-line bg-bg/70 px-1 py-2 text-xs text-fg">
-                  <option value="nam">Nam</option>
-                  <option value="nu">Nữ</option>
-                </select>
-              </div>
+              <ONguoi id="mb" nhan="Ngày sinh chủ cơ sở" v={nguoi} doi={setNguoi} hoSo={hoSo} />
             </div>
           </div>
 
@@ -325,7 +301,7 @@ export function MatBangKhaiTruong() {
             Đứng ở cửa chính, quay mặt ra ngoài đường để đo. Bấm Chốt xong, số độ mặt tiền tự điền vào ô phía trên (không đổi hồ sơ nhà ở của bạn).
           </p>
           <DoHuongDienThoai
-            sinh={ngaySinhIso ? { birth_date: ngaySinhIso, gender: gioiTinh } : null}
+            sinh={ngaySinhIso && nguoi.gt ? { birth_date: ngaySinhIso, gender: nguoi.gt } : null}
             luuNha={false}
             onChot={(r) => { setDoHuong(String(r.do_huong)); setLoi(null); }}
           />

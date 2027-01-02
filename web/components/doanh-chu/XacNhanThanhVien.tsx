@@ -5,17 +5,15 @@ import { Check, Copy, Lock, ShieldCheck } from "lucide-react";
 import Link from "@/components/khung/Lien";
 import { CHU_DOANH_CHU } from "@/lib/chu/doanh-chu";
 import type { CaNhanDoiNgu } from "@/lib/doanh-chu";
+import { ngayGui, NGUOI_TRONG, ONguoi, thieuNguoi } from "@/components/hoso/ONguoi";
 import { ghi } from "@/lib/do-luong";
 
 export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: string }) {
   const [bietDanh, setBietDanh] = useState<string>("");
   const [vaiTro, setVaiTro] = useState<string>("");
   // MASTER-2: không điền sẵn ngày sinh mẫu — người được mời từng có thể bấm xác nhận một ngày sinh không phải của mình.
-  const [ngay, setNgay] = useState<string>("");
-  const [thang, setThang] = useState<string>("");
-  const [nam, setNam] = useState<string>("");
+  const [sinh, setSinh] = useState(NGUOI_TRONG);
   const [gio, setGio] = useState<string>("");
-  const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">("nam");
   const [dongY, setDongY] = useState<boolean>(false);
 
   const [dangGui, setDangGui] = useState<boolean>(false);
@@ -31,12 +29,12 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
       setLoi("Bạn cần tự nguyện tích đồng ý trước khi tạo mã bảo mật.");
       return;
     }
-    if (!ngay || !thang || !nam) {
-      setLoi("Bạn chưa nhập đủ ngày, tháng, năm sinh của mình.");
-      return;
-    }
+    const thieu = thieuNguoi(sinh, "của bạn");
+    if (thieu) return setLoi(thieu);
     setDangGui(true);
     try {
+      const d = await ngayGui(sinh).catch((er) => { setLoi(er instanceof Error ? er.message : "Chưa đổi được ngày âm lúc này."); return null; });
+      if (!d) return;
       const gioSach = /^([01]\d|2[0-3]):[0-5]\d$/.test(gio.trim()) ? gio.trim() : undefined;
       const r = await fetch("/api/doanh-chu/xac-nhan", {
         method: "POST",
@@ -45,11 +43,11 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
           ma_moi: maMoi,
           biet_danh: bietDanh.trim() || "Cộng sự",
           vai_tro: vaiTro.trim(),
-          ngay: Number(ngay),
-          thang: Number(thang),
-          nam: Number(nam),
+          ngay: d.ngay,
+          thang: d.thang,
+          nam: d.nam,
           ...(gioSach ? { gio: gioSach } : {}),
-          gioi_tinh: gioiTinh,
+          gioi_tinh: sinh.gt,
           dong_y_tu_nguyen: true,
         }),
       });
@@ -143,76 +141,18 @@ export function XacNhanThanhVien({ maMoi, tenNhom }: { maMoi: string; tenNhom: s
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5">
-        <div>
-          <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.ngay_nhan}</label>
-          <input
-            type="number"
-            min={1}
-            max={31}
-            required
-            value={ngay}
-            onChange={(e) => setNgay(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-          />
-        </div>
-        <div>
-          <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.thang_nhan}</label>
-          <input
-            type="number"
-            min={1}
-            max={12}
-            required
-            value={thang}
-            onChange={(e) => setThang(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-          />
-        </div>
-        <div>
-          <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.nam_nhan}</label>
-          <input
-            type="number"
-            min={1930}
-            max={2025}
-            required
-            value={nam}
-            onChange={(e) => setNam(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-          />
-        </div>
-      </div>
+      <ONguoi id="dc-moi" nhan="Ngày sinh của bạn" v={sinh} doi={setSinh} />
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <div>
-          <label className="text-xs text-fg-muted">{CHU_DOANH_CHU.buoc_nhap.gioi_tinh_nhan}</label>
-          <div className="mt-1 grid grid-cols-2 gap-2">
-            {(["nam", "nu"] as const).map((gt) => (
-              <button
-                key={gt}
-                type="button"
-                onClick={() => setGioiTinh(gt)}
-                className={`rounded-xl border py-2 text-sm transition ${
-                  gioiTinh === gt
-                    ? "border-gold/60 bg-gold/15 text-gold"
-                    : "border-line/70 bg-bg/50 text-fg-muted hover:text-fg"
-                }`}
-              >
-                {gt === "nam" ? CHU_DOANH_CHU.buoc_nhap.nam : CHU_DOANH_CHU.buoc_nhap.nu}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <label className="text-xs text-fg-muted" htmlFor="dc-moi-gio">{CHU_DOANH_CHU.buoc_nhap.gio_nhan}</label>
-          <input
-            id="dc-moi-gio"
-            type="time"
-            value={gio}
-            onChange={(e) => setGio(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
-          />
-          <p className="mt-1 text-[11px] text-fg-faint">{CHU_DOANH_CHU.buoc_nhap.gio_goi_y}</p>
-        </div>
+      <div>
+        <label className="text-xs text-fg-muted" htmlFor="dc-moi-gio">{CHU_DOANH_CHU.buoc_nhap.gio_nhan}</label>
+        <input
+          id="dc-moi-gio"
+          type="time"
+          value={gio}
+          onChange={(e) => setGio(e.target.value)}
+          className="mt-1 w-full rounded-xl border border-line bg-bg/70 px-3 py-2 text-sm tabular-nums text-fg"
+        />
+        <p className="mt-1 text-[11px] text-fg-faint">{CHU_DOANH_CHU.buoc_nhap.gio_goi_y}</p>
       </div>
 
       <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-line/70 bg-bg/50 p-3.5 text-sm text-fg">

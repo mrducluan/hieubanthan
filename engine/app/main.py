@@ -859,6 +859,13 @@ def api_nhip(inp: NhipInput) -> dict:
     return {"engine_version": ENGINE_VERSION, **nhip.nhip_ca_nhan(inp.ngay, inp.thang, inp.nam, ngay_xem)}
 
 
+@app.get("/v1/thanso/nhip-9-nam")
+def api_nhip_9_nam() -> dict:
+    """XEM-TRUOC — bảng tra cho form nhập, KHÔNG nhận ngày sinh. Năm theo giờ Việt Nam."""
+    nam = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).year
+    return {"engine_version": ENGINE_VERSION, **nhip.bang_xem_truoc(nam)}
+
+
 @app.post("/v1/thanso/chu-ky")
 def api_chu_ky(inp: ChuKyInput) -> dict:
     """Bảng năm cá nhân, đỉnh cao, thử thách — để đối chiếu hồi tố."""
@@ -937,7 +944,7 @@ def api_timebase(inp: TimebaseInput) -> dict:
     if inp.do_tin_gio is not HourConfidence.EXACT:
         flags.append({
             "loai": "hour_confidence",
-            "chi_tiet": L("timebase.hour_confidence", f"Độ tin giờ sinh: {inp.do_tin_gio.value}. Nên đối chiếu "
+            "chi_tiet": L("timebase.hour_confidence", ("Giờ sinh bạn ghi là áng chừng. " if inp.do_tin_gio.value == "approx" else "Bạn chưa rõ giờ sinh. ") + "Nên đối chiếu "
                           "các canh giờ lân cận thay vì tin một lá số duy nhất.", muc=inp.do_tin_gio.value),
         })
 

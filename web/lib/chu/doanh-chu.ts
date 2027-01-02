@@ -40,7 +40,7 @@ export const CHU_DOANH_CHU = {
     tab_tu_nhap: "Nhập trực tiếp (nhanh)",
     tab_gui_link: "Gửi link để cộng sự tự điền",
     tu_nhap_mo_ta: "Phù hợp khi bạn đang ngồi trao đổi trực tiếp cùng cộng sự hoặc đã có thoả thuận đồng ý từ trước. Hệ thống tính xong là xoá, không lưu ngày sinh.",
-    nut_them_dong: "+ Thêm cộng sự",
+    nut_them_dong: "Thêm cộng sự",
     cam_ket_tu_nhap: "Tôi xác nhận đã trao đổi và có sự đồng ý tự nguyện của từng cộng sự trước khi nhập ngày sinh và giờ sinh nếu có (theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15); tôi tự chịu trách nhiệm về dữ liệu nhập vào và chỉ dùng kết quả để tham khảo giao tiếp, không dùng để sàng lọc hay phân biệt đối xử lao động.",
     buoc_2_mo_ta: "Phù hợp khi bạn muốn cộng sự tự chủ và giữ kín ngày sinh: tạo link gửi qua Zalo/Email, mỗi người tự điền trên máy của họ rồi gửi lại một mã bảo mật ngắn cho bạn dán vào đây (bạn không nhìn thấy ngày sinh gốc trong mã).",
     ten_nhom_nhan: "Tên nhóm / phòng ban",

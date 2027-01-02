@@ -19,6 +19,7 @@ import { ghi } from "@/lib/do-luong";
 import { NhapHoSo } from "@/components/hoso/NhapHoSo";
 import { conThieuCho } from "@/components/hoso/NhapTungBuoc";
 import { nhomNhap } from "@/lib/thu-nghiem-nhap";
+import { caoDinhTren } from "@/lib/thanh-mang";
 import { ONgaySinh } from "@/components/hoso/ONgaySinh";
 import { postJson } from "@/lib/goi-api";
 import { isoDuong, NGAY_TRONG, ngayDu, raDuong, tuIso, type NgayNhap } from "@/lib/ngay-nhap";
@@ -331,9 +332,17 @@ export function KhungChiemTinh() {
   useEffect(() => { if (window.location.hash === "#hop-doi") setTab("hop_doi"); }, []);
   // Máy chậm: gõ ngày / giờ trước khi trang chạy xong thì giá trị bị xoá im lặng, nút "Lập bản đồ" tắt mãi → khoá ô tới lúc sẵn sàng.
   const [sanSang, setSanSang] = useState(false);
-  // NHAP-CHUNG: điện thoại, bản Việt, hồ sơ chưa có hoặc còn thiếu → cùng màn nhập từng câu như mọi mảng; lưu xong thì bản đồ tự lập (useEffect bên dưới).
+  // NHAP-CHUNG: điện thoại, bản Việt hoặc Anh, hồ sơ chưa có hoặc còn thiếu → cùng màn nhập từng câu như mọi mảng; lưu xong thì bản đồ tự lập (useEffect bên dưới).
   const [tungBuoc, setTungBuoc] = useState(false);
-  useEffect(() => { setSanSang(true); setTungBuoc(!en && !ban && nhomNhap() === "buoc"); }, [en, ban]);
+  useEffect(() => { setSanSang(true); setTungBuoc(!ban && nhomNhap() === "buoc"); }, [ban]);
+  // Vừa trả lời xong các câu → đưa bản đồ lên đầu màn, không để người đọc đứng lại ở form giờ sinh.
+  const vuaNhap = useRef(false);
+  const dauKq = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!kq || !vuaNhap.current) return;
+    vuaNhap.current = false;
+    window.setTimeout(() => window.scrollBy({ top: (dauKq.current?.getBoundingClientRect().top ?? 0) - caoDinhTren() - 12, behavior: "instant" as ScrollBehavior }), 120);
+  }, [kq]);
   // Gate 1: bắt đầu đọc khi bản đồ sao hiện; "đọc xong" + góp ý + lối đi tiếp ở cuối khung (CuoiBaiDoc).
   useBatDauDoc("chiem_tinh", Boolean(kq?.hanh_tinh));
 
@@ -536,7 +545,7 @@ export function KhungChiemTinh() {
       {/* FORM LẬP BẢN ĐỒ SAO GỐC */}
       {tungBuoc && hs !== undefined && conThieuCho(hs, "day_du") ? (
         <section className="rounded-3xl border border-gold/45 bg-surface/40 p-3.5" aria-label="Lập bản đồ sao của bạn" data-testid="ct-nhap-buoc">
-          <NhapHoSo macDinh={hs} can="day_du" moDun="chiem_tinh" nutGui="Lập bản đồ sao" onXong={() => { /* hồ sơ vừa lưu → bản đồ tự lập ở trên */ }} />
+          <NhapHoSo macDinh={hs} can="day_du" moDun="chiem_tinh" nutGui="Lập bản đồ sao" onXong={() => { vuaNhap.current = true; /* hồ sơ vừa lưu → bản đồ tự lập ở trên */ }} />
         </section>
       ) : <form onSubmit={lapBanDo} className="rounded-2xl border border-line/80 bg-surface/40 p-5 sm:p-6" data-testid="ct-form">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -610,6 +619,7 @@ export function KhungChiemTinh() {
 
       {/* THANH CHUYỂN 3 CHẾ ĐỘ */}
       <div
+        ref={dauKq}
         className="flex flex-wrap gap-2 border-b border-line/70 pb-3"
         role="tablist"
         aria-label={en ? D("Astrology modes") : "Chế độ Chiêm tinh"}
@@ -657,6 +667,12 @@ export function KhungChiemTinh() {
           {en ? D("Synastry & Composite (2 Charts)") : "Hai người: soi chéo & bản đồ chung"}
         </button>
       </div>
+
+      {!en && !ban && kq?.hanh_tinh && hs?.do_tin_gio === "approx" && gioSinh === hs.gio && (
+        <p className="rounded-xl border border-line bg-surface/40 px-4 py-3 text-sm text-fg-muted" data-testid="ct-gio-ang-chung">
+          Bạn ghi giờ sinh áng chừng, bản đồ đang lấy {gioSinh}. Cung Mọc đổi chừng hai giờ một lần nên có thể lệch sang cung bên cạnh. Biết phút thì sửa ở ô Giờ sinh phía trên.
+        </p>
+      )}
 
       {kq?.chuyen_huong_tuoi && (
         <div className="rounded-2xl border border-line bg-surface/40 p-5 text-sm text-fg-muted">

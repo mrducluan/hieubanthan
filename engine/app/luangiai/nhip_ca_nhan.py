@@ -10,8 +10,9 @@ import datetime as dt
 
 from app.kb.loi import L
 
+from app import config
 from app.calc import thanso, thanso_mo_rong as mr
-from app.kb import store, thanso_v2
+from app.kb import nap, store, thanso_v2
 
 
 def _thang(d: int, m: int, nam: int, thang: int) -> dict:
@@ -43,4 +44,33 @@ def nhip_ca_nhan(ngay: int, thang: int, nam: int, ngay_xem: dt.date) -> dict:
         "nguon": meta["nguon"], "source_id": meta["source_id"], "school_id": meta["school_id"],
         "trang_thai": meta["trang_thai"],
         "luu_y": L("nhip.luu_y", "Nhịp theo thần số học để tự soi — gợi chủ đề, không dự báo việc sẽ xảy ra."),
+    }
+
+
+def bang_xem_truoc(nam: int) -> dict:
+    """XEM-TRUOC — bảng tra "nhịp 9 năm" cho form nhập: số năm cá nhân của MỌI ngày sinh dương lịch trong năm `nam`.
+
+    Form nhập hứa chưa bấm đồng ý thì không gửi ngày sinh đi đâu. Vì vậy engine tính sẵn cả bảng (không nhận gì của người
+    đọc), trình duyệt chỉ tra một ô: `theo_thang[m-1][d-1]` = chữ số 1–9. `chu_ky[so]` = năm thứ 1 … thứ 9 của chu kỳ."""
+    theo_thang = ["".join(str(int(thanso.nam_ca_nhan(d, m, nam, "duong_lich"))) for d in range(1, so_ngay + 1))
+                  for m, so_ngay in enumerate((31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31), 1)]
+    cao = nap.doc("tuoi_cao_kb.json")["nam_ca_nhan"]
+    mau: dict[int, tuple[int, int]] = {}
+    for m, hang in enumerate(theo_thang, 1):
+        for d, so in enumerate(hang, 1):
+            mau.setdefault(int(so), (d, m))
+
+    def loi(n: dict) -> dict:
+        return {k: n.get(k) for k in ("chu_de", "y_nghia", "nen")}
+
+    def chu_ky(so: int) -> list[int]:
+        quanh = {int(thanso.nam_ca_nhan(*mau[so], y, "duong_lich")): y for y in range(nam - so + 1, nam - so + 10)}
+        return [quanh[k] for k in range(1, 10)]
+
+    return {
+        "nam": nam,
+        "theo_thang": theo_thang,
+        "theo_so": {str(so): {**loi(store.nghia_nam_ca_nhan(so) or {}), "cao_tuoi": loi(cao[str(so)]), "chu_ky": chu_ky(so)}
+                    for so in sorted(mau)},
+        "tuoi_cao": config.TUOI_CAO,
     }
