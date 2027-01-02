@@ -132,8 +132,10 @@ test("/chan-dung: 'Một câu hỏi, hai lá số trả lời' — hai cột T�
 
 test("/quan-ly-nhan-su đội mẫu: nhãn tách 'hành lá số cần thêm' với 'hành ít nhất'; form nhập không điền sẵn ngày sinh mẫu", async ({ page }) => {
   await page.goto("/quan-ly-nhan-su");
-  const so = page.locator("#cong-cu-dieu-hanh input[type='number']");
-  if (await so.count()) await expect(so.first()).toHaveValue("");
+  for (const id of ["dc-chu", "dc-tv-init-1"]) {
+    for (const o of ["ngay", "thang", "nam"]) await expect(page.locator(`#${id}-${o}`)).toHaveValue("");
+    await expect(page.locator(`#${id}-gt`)).toHaveAttribute("data-gia-tri", "");
+  }
   await page.getByRole("button", { name: /Xem thử đội ngũ mẫu/ }).click();
   await expect(page.getByTestId("radar-can-them")).toContainText("Hành lá số bạn cần thêm", { timeout: 30_000 });
   await expect(page.locator("#cong-cu-dieu-hanh")).not.toContainText("Bù đúng hành bạn đang thiếu");
